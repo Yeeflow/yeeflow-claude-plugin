@@ -1,9 +1,5 @@
 {
-  "name": "yeeflow",
   "displayName": "Yeeflow",
-  "version": "1.20.1",
-  "description": "Build and maintain Yeeflow business applications with guided skills and hosted MCP.",
-  "license": "MIT",
   "author": {
     "name": "Yeeflow",
     "url": "https://www.yeeflow.com",
@@ -18,9 +14,12 @@
     "applications",
     "workflow"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "documentationUrl": "https://support.yeeflow.com/en/articles/16391707-connect-yeeflow-mcp-servers-to-your-ai-tool",
   "supportUrl": "https://support.yeeflow.com/en/",
-  "termsOfServiceUrl": "https://www.yeeflow.com/terms"
+  "termsOfServiceUrl": "https://www.yeeflow.com/terms",
+  "description": "Build Yeeflow object definitions with the bundled SDK and operate Yeeflow through MCP.",
+  "mcpServers": "./.mcp.json",
+  "name": "yeeflow",
+  "skills": "./skills/",
+  "version": "2.0.0-rc.55"
 }

@@ -3,12 +3,12 @@
   "owner": {
     "name": "Yeeflow"
   },
-  "description": "Yeeflow plugin for Claude: guided skills for Yeeflow business applications, workflows and AI agents with the hosted Yeeflow MCP connection.",
+  "description": "Build Yeeflow object definitions with the bundled SDK and operate Yeeflow through MCP.",
   "plugins": [
     {
       "name": "yeeflow",
       "source": "./",
-      "description": "Build and maintain Yeeflow business applications with guided skills and hosted MCP."
+      "description": "Build Yeeflow object definitions with the bundled SDK and operate Yeeflow through MCP."
     }
   ]
 }

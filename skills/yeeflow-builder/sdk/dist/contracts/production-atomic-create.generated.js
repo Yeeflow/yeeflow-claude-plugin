@@ -1,0 +1,4 @@
+// Frozen declaration content; runtime availability is checked by the host.
+export const productionAppCreateHash = "799f208303f57761048df96245019d31d748bac9e8b5978b480df989ce63a123";
+export const productionListObjectWriteHash = "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5";
+export const productionViewToolHashes = { "appbuilder_list_contract": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8", "appbuilder_list_metadata_get": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe", "appbuilder_list_object_get": "0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0", "appbuilder_list_object_write": "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5", "appbuilder_list_objects_list": "9e8516d22473d879a40c936c9033c53c20ac13f86ab0c44aa2b0a46a2875920f" };

@@ -1,0 +1,2 @@
+// T18 native nullable fields and Int32 read representation; no IDs or dynamic JSON conversion.
+export default { "formatVersion": "T18-AppNativeReadShapes-1.0", "nullableTextPaths": { "Group": ["Code", "Description"], "Metadata": ["Code", "Description", "Metadatas/*/Code", "Metadatas/*/Description"], "Tag": ["Description"] }, "nullableJsonPaths": { "Metadata": ["Ext", "Metadatas/*/Ext"], "Tag": ["Ext", "Tags/*/Ext"] }, "int32ReadStrings": "Canonical signed Int32 only; decode by reflected Format=Int32, preserve raw wire; never decode Int64 IDs or dynamic JSON" };
