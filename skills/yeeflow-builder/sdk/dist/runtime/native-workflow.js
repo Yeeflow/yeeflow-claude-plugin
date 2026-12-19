@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { validateResourceContents } from '../contracts/fixed-resources.js';
 import { assertJson, deepFreeze, exact, object, requireValue, sha256 } from '../contracts/values.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
@@ -74,7 +74,7 @@ export class NativeWorkflowAdapter {
     preparationContexts = new WeakMap();
     constructor(connection, pluginRelease, dependencies = {}) {
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'WorkflowAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'WorkflowAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         this.dependencies = Object.freeze({ ...dependencies });
         if (pluginRelease?.appEnvironment) {

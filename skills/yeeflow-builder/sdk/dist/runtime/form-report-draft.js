@@ -1,5 +1,5 @@
 import { registeredTool } from '../contracts/tool-names.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { checkedResourceReleaseLock } from './catalog-binding.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, ProtocolError, requireValue, sha256, text } from '../contracts/values.js';
 import { checkedFormReportExecutionInput, fixedFormReportSource, formReportSourceAppId, prepareFormReportMapping, FORM_REPORT_RESOURCE_REQUIREMENTS, realSourceFormReportSchema, validateFormReportDraftResources, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportStatusRepairResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS } from '../core/index.js';
@@ -7,7 +7,6 @@ import { formReportDraftWireProjection, parseMcpBody } from '../adapters/index.j
 import { prepareNativeRealSourceFormReport, realSourceFormReportFactsHash } from './form-report-real-source.js';
 import { contentHash } from './content-hash.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
-import sourcePins from '../contracts/native-form-report.generated.js';
 const json = (value) => { assertJson(value); return value; };
 const same = (a, b) => canonicalJson(json(a)) === canonicalJson(json(b));
 export class FormReportParentStatusError extends ProtocolError {
@@ -34,8 +33,7 @@ function publication(pub) {
     text(pub.pluginVersion, 'value');
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && pub.environment === 'uat' && isNativeHost(pub.host)
-        && pub.endpoint === sourcePins.endpoint && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0', 'ReportDraftPublicationMismatch', 'publication');
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && matchesMcpEndpoint(pub) && isNativeHost(pub.host) && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0', 'ReportDraftPublicationMismatch', 'publication');
 }
 export function validateFormReportDraftAllocation(a, ids) {
     exact(a, ['registeredToolName', 'rawResponse', 'responseHash'], [], 'allocation');

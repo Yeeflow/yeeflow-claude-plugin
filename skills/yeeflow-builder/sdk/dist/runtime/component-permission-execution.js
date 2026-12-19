@@ -1,4 +1,4 @@
-import { product } from '../contracts/product-profile.js';
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import permissionTools from '../contracts/native-permission-tools.generated.js';
 import { assertJson, canonicalJson, deepFreeze, exact, requireValue, sha256, text } from '../contracts/values.js';
 import { checkedComponentPermissionExecutionInput } from '../core/index.js';
@@ -18,7 +18,7 @@ export function componentPermissionExecutionArguments(value) {
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);
     text(pub.pluginVersion, 'pluginVersion');
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && pub.environment === 'uat' && pub.endpoint === product.endpoints.uat
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && matchesMcpEndpoint(pub)
         && ['codex', 'claude', 'workbuddy', 'product'].includes(pub.host) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0'
         && pub.parameters.appId === p.input.scope.AppID && p.toolHash === componentPermissionToolHash, 'PermissionPublicationMismatch', 'publication');
     return json(p.arguments);

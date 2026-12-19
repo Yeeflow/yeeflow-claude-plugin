@@ -1,9 +1,8 @@
 import { assertAkAgentSecretFree } from '../contracts/agent-secret-boundary.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, int64, object, requireValue, text } from '../contracts/values.js';
 import { parseMcpBody } from '../adapters/index.js';
 import { cliReleaseRoot, contentHash, NativeAgentRunStore } from '../runtime/index.js';
-import pins from '../contracts/native-agent-copilot.generated.js';
 export const AGENT_RUNTIME_COMMANDS = Object.freeze({ prepare: 'agent runtime-prepare', claim: 'agent runtime-claim',
     accept: 'agent runtime-accept', status: 'agent runtime-status' });
 export const AGENT_RUNTIME_COMMAND_INPUTS = Object.freeze({
@@ -13,7 +12,7 @@ export const AGENT_RUNTIME_COMMAND_INPUTS = Object.freeze({
     [AGENT_RUNTIME_COMMANDS.status]: ['identity', 'stepKey', 'requestHash'],
 });
 export function assertAgentRunPublication(release) {
-    requireValue(release?.environment === 'uat' && isNativeHost(release.host)
+    requireValue(release && matchesMcpEndpoint(release) && isNativeHost(release.host)
         && release.capabilities?.agentRuntime?.available === true
         && release.hostActions?.some(action => action.id === 'AIAgent/Run' && action.toolName === 'agents_run'
             && action.path.prepare.includes(AGENT_RUNTIME_COMMANDS.prepare)
@@ -86,7 +85,7 @@ export class AgentRuntimeCliAdapter {
         const run = object(raw.identity, 'identity');
         const scope = object(raw.scope, 'scope');
         const actionKey = text(raw.stepKey, 'stepKey'), attempt = Number(raw.attempt), agentID = int64(raw.agentID, 'agentID');
-        requireValue(isNativeHost(run.host) && run.environment === 'uat' && run.endpoint === pins.endpoint, 'AgentRunHostUnsupported', 'identity');
+        requireValue(isNativeHost(run.host) && matchesMcpEndpoint(run), 'AgentRunHostUnsupported', 'identity');
         requireValue(scope.applicationId === scope.listSetId && (scope.appId === 30 || scope.appId === 41), 'AgentRunScopeMismatch', 'scope');
         const membership = checkPublishedMember(scope, agentID, need(raw.publishedListRead, 'publishedListRead'));
         const { detail, material: agentMaterial } = checkAgentRead(agentID, need(raw.agentRead, 'agentRead'));

@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { requireListTarget } from './step-record.js';
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
@@ -49,8 +49,8 @@ export class UatViewRuntime {
         checkConnection(this.connection);
         checkBinding(this.binding);
         requireValue(usesUatViewRevision20261106(this.binding) === revision20261106, 'AdapterRevisionMismatch', 'binding.adapterBinding');
-        requireValue(this.connection.environment === 'uat' && isNativeHost(this.connection.host) && this.connection.endpoint === UAT_VIEW_CONTRACT.endpoint
-            && this.binding.environment === 'uat' && this.binding.host === this.connection.host && this.binding.objectId === 'list.view' && this.binding.operation === operation
+        requireValue(matchesMcpEndpoint(this.connection) && isNativeHost(this.connection.host)
+            && this.binding.environment === this.connection.environment && this.binding.host === this.connection.host && this.binding.objectId === 'list.view' && this.binding.operation === operation
             && this.binding.toolName === 'appbuilder_list_object_write'
             && this.binding.contractHash === UAT_VIEW_CONTRACT.tools.appbuilder_list_object_write.safeContentHash, 'AdapterBindingMismatch', 'binding');
         this.assertSession();

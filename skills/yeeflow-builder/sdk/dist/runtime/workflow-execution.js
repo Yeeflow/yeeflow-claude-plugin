@@ -1,5 +1,5 @@
 import { pinnedTool } from '../contracts/tool-names.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { SCHEDULED_WORKFLOW_DRAFT_BINDING, isNativeScheduledDraftInput, scheduledDraftExecutionArguments } from './scheduled-workflow-draft.js';
 import { isScheduledWorkflowExecutionInput } from '../core/index.js';
 import { scheduledWorkflowExecutionArguments, SCHEDULED_WORKFLOW_EXECUTION_BINDING } from './scheduled-workflow-native-codec.js';
@@ -48,8 +48,7 @@ export function rebuildPreservedWorkflowExecutionArguments(value) {
         requireValue(input.nativeSaveContractHash === workflowSaveContractHash, 'WorkflowSaveContractMismatch', 'nativeSaveContractHash');
     exact(pub, ['kind', 'formatVersion', 'environment', 'endpoint', 'host', 'pluginVersion', 'sdkVersion', 'protocolVersion', 'manifestHash', 'configurationHash', 'parameters'], [], 'publication');
     exact(pub.parameters, ['appId'], [], 'publication.parameters');
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && pub.environment === 'uat' && isNativeHost(pub.host)
-        && pub.endpoint === pins.endpoint && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0', 'WorkflowPublicationMismatch', 'publication');
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && matchesMcpEndpoint(pub) && isNativeHost(pub.host) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0', 'WorkflowPublicationMismatch', 'publication');
     text(pub.pluginVersion, 'pluginVersion');
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);

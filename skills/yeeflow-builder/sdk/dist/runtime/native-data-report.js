@@ -1,6 +1,6 @@
 import { dataReportResources, dataReportScopes } from './data-report-resources.js';
 import { captureCatalogLock } from './catalog-binding.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { prepareDataReportParent, validateDataReportParent } from './data-report-parent.js';
 import { assertJson, deepFreeze, exact, object, ProtocolError, requireValue, sha256, text } from '../contracts/values.js';
 import { dashboardStorageType, isDashboardSystemField, dataReportCalculatedSourceType, dataReportGraphStorageType, isActiveDataReportSourceField, validateDashboardTableSource, validateDataReportResources, validateOfflineDataReportCandidate, prepareDataReport, prepareDataReportUpdate, validateDataReportSource, validateDataReportGraphSource } from '../core/index.js';
@@ -125,7 +125,7 @@ export class NativeDataReportAdapter {
     constructor(connection, logger) {
         this.logger = logger;
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'DataReportAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'DataReportAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         Object.freeze(this);
     }

@@ -1,5 +1,5 @@
 import { registeredTool } from '../contracts/tool-names.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { requireListTarget } from './step-record.js';
 import { DOCUMENT_LAYOUT_CARRIER_PATH, DOCUMENT_MCP_CONTRACT_HASHES, DOCUMENT_SAMPLE_PATH } from '../contracts/document-library.js';
 import { canonicalJson, deepFreeze, exact, int64, object, ProtocolError, requireValue, sha256 } from '../contracts/values.js';
@@ -22,10 +22,10 @@ import { nativeLayoutResources } from '../contracts/layout.js';
 import { decodeFieldLookupSources } from '../adapters/index.js';
 import { contentDigest } from '../contracts/content-digest.js';
 const childOperations = { Fields: 'Create', View: 'Update', Form: 'Update', Notification: 'Create' };
-function bindingFor(kind, operation, host, published) {
+function bindingFor(kind, operation, { host, environment }, published) {
     const unit = { DocumentLibrary: 'info', Fields: 'fields', View: 'view', Form: 'form', Notification: 'notification' }[kind];
     const toolName = kind === 'DocumentLibrary' ? 'appbuilder_list_write' : kind === 'Fields' ? 'appbuilder_list_fields_write' : 'appbuilder_list_object_write';
-    return deepFreeze({ host, environment: 'uat', objectId: 'document.' + unit, operation: operation.toLowerCase(), toolName,
+    return deepFreeze({ host, environment, objectId: 'document.' + unit, operation: operation.toLowerCase(), toolName,
         contractHash: sha256(published ? DOCUMENT_MCP_CONTRACT_HASHES[toolName] : pins.tools[toolName].declarationHash), adapterBinding: pins.adapterBinding });
 }
 function operationFor(input) {
@@ -55,7 +55,7 @@ export class NativeDocumentLibraryAdapter {
         this.dateContext = dateContext;
         this.publication = publication;
         checkIdentity(identity);
-        requireValue(isNativeHost(identity.host) && identity.environment === 'uat' && identity.endpoint === pins.endpoint, 'DocumentAdapterBindingMismatch', 'identity');
+        requireValue(isNativeHost(identity.host) && matchesMcpEndpoint(identity), 'DocumentAdapterBindingMismatch', 'identity');
         if (publication)
             cliReleaseRoot(publication);
         this.identity = deepFreeze(structuredClone(identity));
@@ -63,7 +63,7 @@ export class NativeDocumentLibraryAdapter {
     publishedOperation(kind, operation) {
         if (operation !== 'Create' && operation !== 'Update' || kind !== 'DocumentLibrary' && childOperations[kind] !== operation)
             return false;
-        const binding = bindingFor(kind, operation, this.identity.host, true);
+        const binding = bindingFor(kind, operation, this.identity, true);
         const actionId = kind === 'DocumentLibrary' ? `DocumentLibrary/${operation}` : `DocumentLibrary/${kind}/${operation}`;
         return this.publication?.environment === this.identity.environment && this.publication.host === this.identity.host
             && this.publication.endpoint === this.identity.endpoint && this.publication.contractHashes.includes(binding.contractHash)
@@ -252,7 +252,7 @@ export class NativeDocumentLibraryAdapter {
             signal?.throwIfAborted();
             if (built.input.baseline)
                 built = { ...built, baselineEvidence: { source: 'McpRead', complete: true, contentHash: contentHash(asJson(built.input.baseline)) } };
-            const args = encodeDocument(built), binding = bindingFor(input.kind, input.operation, this.identity.host, this.publication !== undefined);
+            const args = encodeDocument(built), binding = bindingFor(input.kind, input.operation, this.identity, this.publication !== undefined);
             // An interrupted local preparation may already have recorded the read action.
             const boundRun = currentAttempt(step).readAction ? run
                 : (await store.bindDocumentReads(this.identity, revision, stepKey, attempt, binding, sources, signal)).run;
@@ -291,7 +291,7 @@ export class NativeDocumentLibraryAdapter {
             requireValue((input.objectKind === 'DocumentLibrary' || input.objectKind === 'Fields' || input.objectKind === 'View'
                 || input.objectKind === 'Form' || input.objectKind === 'Notification') && (input.operation === 'Create' || input.operation === 'Update')
                 && this.publishedOperation(input.objectKind, input.operation)
-                && same(request.binding, bindingFor(input.objectKind, input.operation, this.identity.host, true)), 'DocumentReleaseScopeUnavailable', 'request.binding');
+                && same(request.binding, bindingFor(input.objectKind, input.operation, this.identity, true)), 'DocumentReleaseScopeUnavailable', 'request.binding');
         }
         const context = request.candidate.input.resources.filter(r => r.relativePath === 'defaults/datalist/document/fixed-read.json');
         validateResourceContents(request.candidate.input.resources);

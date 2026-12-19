@@ -1,6 +1,6 @@
 import { openCurrentResourceAuthority } from './current-resource-authority.js';
 import { captureCatalogLock } from './catalog-binding.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, object, ProtocolError, requireValue, sha256, text } from '../contracts/values.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
 import { DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_RESOURCE_REQUIREMENTS, dashboardResourceRequirements, controlTreeEntries, validateDashboardResources, validateOfflineDashboardCandidate, prepareDashboardPage, prepareDashboardPageUpdate } from '../core/index.js';
@@ -82,7 +82,7 @@ export class NativeDashboardAdapter {
     constructor(connection, logger) {
         this.logger = logger;
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'DashboardAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'DashboardAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         Object.freeze(this);
     }

@@ -1,7 +1,7 @@
 import { isFieldWriteAcknowledgement } from '../contracts/form.js';
 import { registeredTool } from '../contracts/tool-names.js';
 import { requireListOperation } from './list-operation-contract.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { requireListTarget } from './step-record.js';
 import { deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import pins from '../contracts/native-public-form.generated.js';
@@ -28,10 +28,10 @@ export class NativePublicFormAdapter {
         this.operation = operation;
         this.logger = logger;
         checkIdentity(identity);
-        requireValue(isNativeHost(identity.host) && identity.environment === 'uat' && identity.endpoint === pins.endpoint
+        requireValue(isNativeHost(identity.host) && matchesMcpEndpoint(identity)
             && ['create', 'update'].includes(operation), 'AdapterBindingMismatch', 'identity');
         this.identity = deepFreeze(structuredClone(identity));
-        this.binding = deepFreeze({ host: identity.host, environment: 'uat', objectId: 'list.public-form', operation,
+        this.binding = deepFreeze({ host: identity.host, environment: identity.environment, objectId: 'list.public-form', operation,
             toolName: 'appbuilder_list_object_write', contractHash: sha256(pins.tools.appbuilder_list_object_write.declarationHash), adapterBinding: pins.adapterBinding });
     }
     capabilities() {
@@ -71,7 +71,7 @@ export class NativePublicFormAdapter {
     async fields(source) {
         exact(source, ['directory', 'identity', 'stepKey', 'attempt', 'references'], [], 'fieldSource');
         requireValue(source.identity.connectionIdentity === this.identity.connectionIdentity && source.identity.endpoint === this.identity.endpoint
-            && source.identity.environment === 'uat' && Array.isArray(source.references), 'FieldSourceMismatch', 'fieldSource');
+            && source.identity.environment === this.identity.environment && Array.isArray(source.references), 'FieldSourceMismatch', 'fieldSource');
         const store = await LocalStepStore.open({ directory: source.directory }), adapter = new NativeFieldsAdapter(source.identity), fields = [];
         for (const ref of source.references) {
             const f = await adapter.confirmedField(store, source.stepKey, source.attempt, ref);

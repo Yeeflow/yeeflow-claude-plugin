@@ -2,7 +2,7 @@ import { isFieldWriteAcknowledgement } from '../contracts/form.js';
 import { addSubmitConfirmation } from './form-submit-confirmation.js';
 import { registeredTool } from '../contracts/tool-names.js';
 import { isAtomicNativeConnection } from './atomic-native-policy.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { requireListTarget } from './step-record.js';
 import { deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import pins from '../contracts/native-form.generated.js';
@@ -160,7 +160,7 @@ export class NativeFormAdapter {
         return this.savePrepared(store, revision, stepKey, attempt, ctx.sources, prepared, { input, fields, reads: ctx.reads });
     }
     async prepareExistingFields(store, revision, stepKey, attempt, reads, sources, input) {
-        requireValue(this.operation === 'form' && this.identity.environment === 'uat' && !this.listPlan, 'StandaloneFormCreateOutsideScope', stepKey);
+        requireValue(this.operation === 'form' && matchesMcpEndpoint(this.identity) && !this.listPlan, 'StandaloneFormCreateOutsideScope', stepKey);
         const fixed = deepFreeze(structuredClone(asJson(input)));
         const ctx = await this.prepareContext(store, revision, stepKey, attempt, reads, sources);
         requireValue(!ctx.step.definition.identitySource && ctx.step.definition.operation === 'Create', 'StandaloneFormCreateOutsideScope', stepKey);
@@ -289,7 +289,7 @@ export class NativeFormAdapter {
             const input = context.input;
             const target = requireListTarget(step.definition.target);
             if (context.existingFields === true) {
-                requireValue(verified && 'definition' in input && this.identity.environment === 'uat' && !this.listPlan && !step.definition.identitySource
+                requireValue(verified && 'definition' in input && matchesMcpEndpoint(this.identity) && !this.listPlan && !step.definition.identitySource
                     && same(context.fields, []), 'StandaloneFormCreateOutsideScope', stepKey);
                 expected = this.buildExistingFieldsForm(target, input, verified.decoded, resources);
             }

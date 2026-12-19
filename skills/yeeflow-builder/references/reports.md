@@ -59,7 +59,7 @@ A static Dashboard can use source=null. Resolve data widgets against their actua
 
 For both report types, submit the arguments returned by the approved SDK claim verbatim. The static component contract describes the wire format. The SDK generates the report-specific backing fields and layout and validates their source bindings. After an ambiguous save, retain the original response and read the exact report ID in the same application with `appbuilder_component_get`. Record the observed definition alongside the original outcome and keep dependent steps paused until the route confirms completion. An immediate empty component list is insufficient to establish that creation failed.
 
-## UAT procedures
+## Execution procedures
 
 Use these procedures when the current release exposes the specified route and commands.
 

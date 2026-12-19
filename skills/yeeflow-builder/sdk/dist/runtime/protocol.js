@@ -1,3 +1,4 @@
+import { productionListObjectWriteHash } from '../contracts/production-atomic-create.generated.js';
 import { COMPONENT_PERMISSION_BINDING, componentPermissionToolHash, componentPermissionExecutionArguments } from './component-permission-execution.js';
 import { akAgentExecutionBinding, anyAkAgentExecutionArguments, isNativeAkAgentSaveInput } from './akagent-save.js';
 import { isNativeDashboardSaveInput } from './dashboard-save.js';
@@ -114,22 +115,23 @@ export function fixRequest(input) {
         const unit = { DocumentLibrary: 'info', BasicList: 'info', View: 'view', Form: 'form', ListInfo: 'info', Fields: 'fields', FormDisplay: 'form-display', Notification: 'notification', PublicForm: 'public-form' }[fixedCandidate.input.objectKind];
         const domain = fixedCandidate.input.target.listType === 16 ? 'document' : 'list';
         // The observed native list-object tool also carries library Views. Its fixed route is
-        // retained only with the original UAT declaration; ordinary document bindings stay distinct.
+        // validated against its bound declaration; ordinary document bindings stay distinct.
         const nativeLibraryView = fixedCandidate.input.target.listType === 16 && fixedCandidate.input.objectKind === 'View'
-            && binding.environment === 'uat' && ['codex', 'claude', 'workbuddy', 'product'].includes(binding.host)
+            && ['codex', 'claude', 'workbuddy', 'product'].includes(binding.host)
             && binding.adapterBinding === nativeView.adapterBinding && binding.toolName === 'appbuilder_list_object_write'
-            && binding.contractHash === nativeView.tools.appbuilder_list_object_write.declarationHash;
-        const completeUatLibraryCreate = fixedCandidate.input.target.listType === 16 && fixedCandidate.input.objectKind === 'View'
-            && fixedCandidate.input.operation === 'Create' && binding.environment === 'uat' && ['codex', 'claude', 'workbuddy', 'product'].includes(binding.host)
+            && binding.contractHash === (binding.environment === 'production' ? productionListObjectWriteHash
+                : nativeView.tools.appbuilder_list_object_write.declarationHash);
+        const completeLibraryCreate = fixedCandidate.input.target.listType === 16 && fixedCandidate.input.objectKind === 'View'
+            && fixedCandidate.input.operation === 'Create' && ['codex', 'claude', 'workbuddy', 'product'].includes(binding.host)
             && binding.adapterBinding === uatViewRevision.adapterBinding && binding.toolName === 'appbuilder_list_object_write'
             && binding.contractHash === UAT_VIEW_CONTRACT.tools.appbuilder_list_object_write.safeContentHash;
-        const libraryForm = fixedCandidate.input.target.listType === 16 && binding.environment === 'uat'
+        const libraryForm = fixedCandidate.input.target.listType === 16
             && binding.adapterBinding === nativeForm.adapterBinding
             && (fixedCandidate.input.objectKind === 'Form' && binding.objectId === 'list.form' && binding.toolName === 'appbuilder_list_object_write'
                 && binding.contractHash === nativeForm.tools.appbuilder_list_object_write.declarationHash
                 || fixedCandidate.input.objectKind === 'FormDisplay' && binding.objectId === 'list.form-display' && binding.toolName === 'appbuilder_list_write'
                     && binding.contractHash === nativeForm.tools.appbuilder_list_write.declarationHash);
-        requireValue((binding.objectId === `${domain}.${unit}` || (nativeLibraryView || completeUatLibraryCreate) && binding.objectId === 'list.view' || libraryForm)
+        requireValue((binding.objectId === `${domain}.${unit}` || (nativeLibraryView || completeLibraryCreate) && binding.objectId === 'list.view' || libraryForm)
             && binding.operation === fixedCandidate.input.operation.toLowerCase(), 'OperationMismatch', 'binding');
         const outer = exact(args, ['applicationId', 'listId', 'input'], ['View', 'Form', 'Notification', 'PublicForm'].includes(fixedCandidate.input.objectKind) ? ['kind'] : [], 'arguments');
         requireValue(outer.applicationId === fixedCandidate.input.target.applicationId && outer.listId === fixedCandidate.input.target.listId, 'IdentityMismatch', 'arguments');

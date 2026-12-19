@@ -2,7 +2,7 @@
 const pins = {
     "task": "T21",
     "date": "2026-11-07",
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "connector": "yeeflow_mcp",
     "applicationId": "2115949048789471233",
     "contract": {
@@ -164,7 +164,7 @@ const pins = {
     },
     "release": {
         "formatVersion": "1.0",
-        "resourceVersion": "uat-03d6b3f46d3053055451191ac7375dd98083643a96653a9d64e1e17e053ebc66",
+        "resourceVersion": "historical-03d6b3f46d3053055451191ac7375dd98083643a96653a9d64e1e17e053ebc66",
         "packageSha256": "1809462c765493d8ca988556e1c9bf0ef208ea37e254840b8a8197058a44a38e",
         "manifestSha256": "75980dee82061c463c5788b45c81b2afe51d31ffac681aeb5f9aa74d7cb77c36",
         "sourceRevision": "4c840cdd42359875095ee1ed535ebe3546c47047",

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { product } from '../contracts/product-profile.js';
 import { ComponentPermissionStoreAdapter } from '../runtime/index.js';
 import { NativeFileHostAdapter } from '../adapters/index.js';
@@ -455,11 +456,11 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
         requirePlanForNativeClaim: Boolean(planning) });
     if (Object.hasOwn(managedUpdateInputs, command)) {
         const id = command.startsWith('scheduled ') ? 'ScheduledWorkflow/Manage' : 'Connection/Update';
-        requireValue(release?.environment === 'uat' && release.hostActions?.some(action => action.id === id), 'ManagedActionUnavailable', 'release');
+        requireValue(release && matchesMcpEndpoint(release) && release.hostActions?.some(action => action.id === id), 'ManagedActionUnavailable', 'release');
         return managedUpdate(command, input, await openStore(input.directory), command.startsWith('connection ') ? currentCliResourceCatalog(release) : undefined);
     }
     if (Object.hasOwn(BUSINESS_COMPONENT_COMMAND_INPUTS, command)) {
-        requireValue(release?.environment === 'uat', 'BusinessComponentPublicationRequired', 'release');
+        requireValue(release && matchesMcpEndpoint(release), 'BusinessComponentPublicationRequired', 'release');
         const fixed = deepFreeze(structuredClone(input));
         assertJson(fixed);
         const raw = fixed;
@@ -1318,7 +1319,7 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
         const prepared = await bundle.prepareCreate(resourceCatalog, required(input.bundleReads, 'bundleReads'), required(input.bundleInput, 'bundleInput'), required(input.bundleAllowedScopes, 'bundleAllowedScopes'), signal);
         return { status: 'Ready', proof: 'OfflineHardValidatedCandidate', preparedBundle: prepared, nativeSubmit: false };
     }
-    const environment = input.environment ?? input.identity?.environment ?? input.host?.connection.environment ?? 'uat';
+    const environment = release?.environment ?? input.environment ?? input.identity?.environment ?? input.host?.connection.environment ?? 'uat';
     if (command === 'list create-preflight') {
         return listCreatePreflight(required(input.listPlan, 'listPlan'), required(input.listDefaultOperations, 'listDefaultOperations'), input.listPreflightContracts);
     }
@@ -1454,7 +1455,6 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
             return { ...await coordinator.resume(selectedRevision) };
         if (command === 'list repair')
             return { ...await coordinator.repair(selectedRevision, required(input.stepKey, 'stepKey'), required(input.attempt, 'attempt')) };
-        requireValue(input.listMissingViewId === undefined || identity.environment === 'uat', 'ReleaseCapabilityUnavailable', 'listMissingViewId');
         await coordinator.attachDefaults(selectedRevision, required(input.listMetadata, 'listMetadata'), input.listMissingViewId);
         return { ...await coordinator.summary() };
     }

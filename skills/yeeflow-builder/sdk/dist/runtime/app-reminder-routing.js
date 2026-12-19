@@ -2,7 +2,7 @@ import { registeredTool, pinnedTool } from '../contracts/tool-names.js';
 import { isMcpPermissionDenied, parseMcpBody } from '../adapters/index.js';
 import bundlePins from '../contracts/native-bundle.generated.js';
 import workflowPins from '../contracts/native-workflow.generated.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { fixedAppEngineScope } from './app-navigation-host.js';
 import { contentHash } from './content-hash.js';
@@ -59,8 +59,7 @@ export async function queryNativeAppListReminders(host, app, input, signal) {
     requireValue(/^[a-zA-Z0-9_-]{1,200}$/.test(workflowKey), 'InvalidAppReminderWorkflowKey', 'workflowKey');
     const checkReadAuthority = () => {
         signal?.throwIfAborted();
-        requireValue(connection.environment === 'uat' && isNativeHost(connection.host) && connection.endpoint === bundlePins.endpoint
-            && connection.endpoint === workflowPins.endpoint && same(host.currentConnection(), connection), 'AppReminderConnectionMismatch', 'scope');
+        requireValue(matchesMcpEndpoint(connection) && isNativeHost(connection.host) && same(host.currentConnection(), connection), 'AppReminderConnectionMismatch', 'scope');
         for (const tool of [workflowRead, listIndex, bundleRead]) {
             requireValue(host.declarationHash(tool), 'AppReminderDeclarationChanged', tool);
         }

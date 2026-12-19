@@ -6,10 +6,10 @@ const pins = {
         "2118594465856741376",
         "2118594465856741377"
     ],
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "release": {
         "formatVersion": "1.0",
-        "resourceVersion": "uat-905a892d1a71634a87a69e68bb715c5aca8d165346134973932dcc6597e55f93",
+        "resourceVersion": "historical-905a892d1a71634a87a69e68bb715c5aca8d165346134973932dcc6597e55f93",
         "packageSha256": "59c290593dc7aec795b57fe7815aaacacf931c470f4b9bcfd5e4b0fc48e496ea",
         "manifestSha256": "ab979e1afd6160dc1148098bab61e411daefde3854497ab7f20be60a718d61ea",
         "sourceRevision": "fe19c4071f1b1bd3623106b7cc61370fb746c2f3",

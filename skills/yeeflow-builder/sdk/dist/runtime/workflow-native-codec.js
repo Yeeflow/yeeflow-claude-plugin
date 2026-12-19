@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { compressMarkedWorkflowResource, decompressMarkedWorkflowResource, WORKFLOW_RESOURCE_MARKER } from './workflow-resource-container.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, ProtocolError, requireValue } from '../contracts/values.js';
 import { validateApprovalWorkflow, validateEditedVariableBindings } from '../core/index.js';
@@ -14,8 +14,7 @@ export const workflowNativeFactsHash = contentHash(facts);
 const json = (value) => { assertJson(value); return value; };
 const equal = (a, b) => canonicalJson(json(a)) === canonicalJson(json(b));
 function publicationAppId(publication) {
-    requireValue(publication.kind === 'AppPluginPublication' && publication.environment === 'uat' && isNativeHost(publication.host)
-        && publication.endpoint === pins.endpoint && Number.isInteger(publication.parameters.appId)
+    requireValue(publication.kind === 'AppPluginPublication' && matchesMcpEndpoint(publication) && isNativeHost(publication.host) && Number.isInteger(publication.parameters.appId)
         && publication.parameters.appId > 0 && publication.parameters.appId <= 999, 'WorkflowPublicationMismatch', 'publication');
     return publication.parameters.appId;
 }

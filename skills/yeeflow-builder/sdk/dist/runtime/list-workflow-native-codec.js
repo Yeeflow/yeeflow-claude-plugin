@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { listWorkflowInitialLayout } from '../contracts/list-workflow-layout.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { editListWorkflowTrigger, prepareListWorkflowTrigger, replaceListWorkflowConditions, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, validateListWorkflowBundle } from '../core/index.js';
@@ -24,8 +24,8 @@ function appId(publication) {
     sha256(publication.manifestHash);
     sha256(publication.configurationHash);
     exact(publication.parameters, ['appId'], [], 'parameters');
-    requireValue(publication.kind === 'AppPluginPublication' && publication.formatVersion === '1.0' && publication.environment === 'uat'
-        && isNativeHost(publication.host) && publication.endpoint === pins.endpoint && publication.sdkVersion === '0.1.0' && publication.protocolVersion === '1.0'
+    requireValue(publication.kind === 'AppPluginPublication' && publication.formatVersion === '1.0' && matchesMcpEndpoint(publication)
+        && isNativeHost(publication.host) && publication.sdkVersion === '0.1.0' && publication.protocolVersion === '1.0'
         && Number.isInteger(publication.parameters.appId) && publication.parameters.appId > 0 && publication.parameters.appId <= 999, 'BundlePublicationMismatch', 'publication');
     return publication.parameters.appId;
 }

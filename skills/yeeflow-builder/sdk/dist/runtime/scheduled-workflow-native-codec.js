@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { checkScheduledWorkflowTarget, validateScheduledWorkflowResources, checkedWorkflowExecutionInput, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS } from '../core/index.js';
@@ -13,7 +13,7 @@ export function validateScheduledWorkflowPublication(publication) {
     exact(publication, ['kind', 'formatVersion', 'environment', 'endpoint', 'host', 'pluginVersion', 'sdkVersion', 'protocolVersion', 'manifestHash', 'configurationHash', 'parameters'], [], 'publication');
     exact(publication.parameters, ['appId'], [], 'parameters');
     requireValue(publication.kind === 'AppPluginPublication' && publication.formatVersion === '1.0' && isNativeHost(publication.host)
-        && publication.environment === 'uat' && publication.endpoint === pins.endpoint && publication.sdkVersion === '0.1.0'
+        && matchesMcpEndpoint(publication) && publication.sdkVersion === '0.1.0'
         && publication.protocolVersion === '1.0' && Number.isInteger(publication.parameters.appId)
         && publication.parameters.appId >= 1 && publication.parameters.appId <= 999, 'ScheduledPublicationMismatch', 'publication');
     text(publication.pluginVersion, 'pluginVersion');

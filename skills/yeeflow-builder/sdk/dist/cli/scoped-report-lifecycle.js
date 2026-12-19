@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { registeredTool } from '../contracts/tool-names.js';
 import { join } from 'node:path';
 import { assertJson, deepFreeze, exact, object, requireValue, sha256 } from '../contracts/values.js';
@@ -22,7 +23,7 @@ export const SCOPED_REPORT_LIFECYCLE_INPUTS = {
     [commands.verifyDataReport]: ['identity', 'revision', 'binding', 'requestHash', 'reportRead'],
 };
 export async function executeScopedReportLifecycle(command, raw, openStore, release, signal, plan) {
-    requireValue(Object.hasOwn(SCOPED_REPORT_LIFECYCLE_INPUTS, command) && release?.environment === 'uat', 'ScopedReportPublicationRequired', 'release');
+    requireValue(Object.hasOwn(SCOPED_REPORT_LIFECYCLE_INPUTS, command) && release && matchesMcpEndpoint(release), 'ScopedReportPublicationRequired', 'release');
     assertJson(raw);
     const keys = SCOPED_REPORT_LIFECYCLE_INPUTS[command];
     const optional = ['stepKey', 'operation'];

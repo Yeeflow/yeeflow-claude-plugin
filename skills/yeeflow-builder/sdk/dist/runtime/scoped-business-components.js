@@ -1,7 +1,7 @@
 import { pinnedTool } from '../contracts/tool-names.js';
 import { copilotDeploymentSaveToolHash } from './mcp-tool-revisions.js';
 import { assertAkAgentSecretFree } from '../contracts/agent-secret-boundary.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { checkBusinessComponentScope } from '../contracts/scoped-business-components.js';
 import { assertJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { akAgentDefinitionFromCarrier, decodeAkAgentCarrier, encodeAkAgentCandidate, decodeCustomServiceDetail, decodeKnowledgeDetail, encodeCustomServiceDetail, encodeKnowledgeDetail, isMcpPermissionDenied, readBusinessComponentContract, readBusinessComponentDetail, parseMcpBody } from '../adapters/index.js';
@@ -21,7 +21,7 @@ export const legacyCopilotDeploymentTool = 'appbuilder_copilot_deploy';
 function checkContext(context) {
     checkBusinessComponentScope(context.scope);
     checkIdentity(context.run);
-    requireValue(isNativeHost(context.run.host) && context.run.environment === 'uat' && context.run.endpoint === pins.endpoint, 'BusinessComponentHostUnsupported', 'run');
+    requireValue(isNativeHost(context.run.host) && matchesMcpEndpoint(context.run), 'BusinessComponentHostUnsupported', 'run');
     text(context.actionKey, 'actionKey');
     requireValue(Number.isSafeInteger(context.attempt) && context.attempt > 0, 'BusinessComponentInvalidAttempt', 'attempt');
 }

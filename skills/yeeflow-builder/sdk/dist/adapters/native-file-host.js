@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { product } from '../contracts/product-profile.js';
 import { deepFreeze, exact, requireValue } from '../contracts/values.js';
 export class NativeFileHostAdapter {
@@ -8,7 +9,7 @@ export class NativeFileHostAdapter {
         if (evidence) {
             exact(evidence, ['mode', 'pluginIdentity', 'connector', 'connection', 'binding', 'capabilities'], [], 'host');
             requireValue(evidence.mode === 'offline-simulation' && evidence.pluginIdentity === this.pluginIdentity && evidence.connector === product.connector
-                && evidence.connection.environment === 'uat' && evidence.connection.host === host && evidence.binding.host === host, 'UntrustedHostEvidence', 'host');
+                && matchesMcpEndpoint(evidence.connection) && evidence.binding.environment === evidence.connection.environment && evidence.connection.host === host && evidence.binding.host === host, 'UntrustedHostEvidence', 'host');
             exact(evidence.capabilities, ['fileRead', 'fileWrite', 'execution', 'confirmation', 'cancellation'], [], 'capabilities');
             requireValue(Object.values(evidence.capabilities).every(value => typeof value === 'boolean'), 'InvalidHostCapabilities', 'host');
             this.evidence = deepFreeze(structuredClone(evidence));

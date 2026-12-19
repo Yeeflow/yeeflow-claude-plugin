@@ -25,9 +25,9 @@ Open `AppChatAgent`, `ConnectionPlanAgent` and `AppAgent`. Check the exact route
 
 For App creation, workspace Perm=2 (Write) or Perm=4 (Manage) is sufficient when present. If Perm is absent, verify the workspace identity and let the write endpoint decide. Do not check the workspace object Status or invent permission evidence.
 
-This production candidate supports App shell Create and atomic List creation with fields, default form, view and display through the manifest commands. Use app store-prepare-create in the App shell plan, then use its own accepted receipt identity in the List plan. Plan a missing default View with native prepare-layout-create, including the approved columns and default status in the validated request. Resources retain their original content provenance; their UAT-prefixed version is not the execution environment. The current manifest and these production bindings govern SDK execution. Resolve each logical MCP tool from the plugin current authenticated production connector, prepare validated arguments and report errors returned by the live tool. A legacy whole-app tool does not satisfy these atomic bindings; report the actual mismatch. Use the matching host action once and report only the response returned for that dispatch.
+Use the same action paths in each environment. Resolve tools on the current authenticated connector. For a new App use `app store-prepare-create` and the accepted receipt identity in the List plan. For an existing App use `AppRoot/Update` and `app store-prepare-settings` for menu edits. Preserve unrelated entries, including hidden ones. For a missing default View use `native prepare-layout-create` with the approved columns and default status. Check the installed manifest and verified resource binding before each handoff. If the selected server lacks a required tool, report the mismatch and stop that operation. Never switch environments or substitute a whole-app write.
 
-## UAT procedures
+## Execution procedures
 
 Use these procedures when the current release exposes the specified route and commands.
 

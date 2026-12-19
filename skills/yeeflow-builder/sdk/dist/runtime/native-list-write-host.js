@@ -9,7 +9,7 @@ import { decodeSampleRecordsReceipt, reconcileSampleRecordReadbacks, revalidateL
 import { decodeListChildDraftReceipt, prepareExistingListChildDraft } from './native-list-child-draft.js';
 function bind(step, artifact) {
     checkIdentity(step.identity);
-    requireValue(step.identity.environment === 'uat' && isNativeHost(step.identity.host) && isAtomicNativeConnection(step.identity), 'NativeListWriteHostUnsupported', 'identity');
+    requireValue(isNativeHost(step.identity.host) && isAtomicNativeConnection(step.identity), 'NativeListWriteHostUnsupported', 'identity');
     requireValue(Number.isSafeInteger(step.attempt) && step.attempt > 0, 'InvalidListWriteAttempt', 'attempt');
     const { requestHash, ...prepared } = artifact;
     requireValue(sha256(requestHash) === contentHash(asJson(prepared)), 'ListWriteArtifactMismatch', 'requestHash');

@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { compileJsonSchema } from '../core/index.js';
 import { openCurrentResourceAuthority } from './current-resource-authority.js';
 import { randomUUID } from 'node:crypto';
@@ -72,7 +73,7 @@ export async function managedUpdate(command, input, store, catalog) {
     const applicationId = int64(target.applicationId), id = int64(isSchedule ? target.workflowId : target.connectionId);
     const run = await store.loadRun(identity.runId);
     const accept = command.endsWith('-accept');
-    requireValue(identity.environment === 'uat' && same(identity, run.identity) && (accept || !run.cancelled)
+    requireValue(matchesMcpEndpoint(identity) && same(identity, run.identity) && (accept || !run.cancelled)
         && run.steps.some(step => step.definition.target.applicationId === applicationId), 'ManagedRunMismatch', 'identity');
     const change = isSchedule ? exact(input.change, ['action'], [], 'change') : exact(input.change, [], ['Name', 'Description'], 'change');
     if (isSchedule)

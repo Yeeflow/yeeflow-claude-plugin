@@ -4,7 +4,7 @@ import { assertAkAgentSecretFree } from '../contracts/agent-secret-boundary.js';
 import pins from '../contracts/native-agent-copilot.generated.js';
 import allocationPins from '../contracts/native-fields.generated.js';
 import dataReportPins from '../contracts/native-data-report.generated.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { checkBusinessComponentScope } from '../contracts/scoped-business-components.js';
 import { assertJson, deepFreeze, exact, int64, object, ProtocolError, requireValue, sha256, text } from '../contracts/values.js';
 import { permissionPrincipalKey, prepareComponentPermissionChanges, validateComponentPermissionSnapshot, validatePermissionConfiguration, nativeJsonNodeDeepEquals, nativeNodeObject, initializeCompleteNativeAkAgentDocumentSettings, prepareCompleteNativeAkAgentSelectedSource, completeNativeAkAgentSelectedSourceBindings, NativeJsonElement, initializeCompleteNativeAkAgentListBindings } from '../core/index.js';
@@ -37,7 +37,7 @@ const accessMatches = (current, expected) => expected.Type === 'DeploymentAccess
 function checkBusinessComponentConnection(host, run, signal) {
     signal?.throwIfAborted();
     checkIdentity(run);
-    requireValue(isNativeHost(run.host) && run.environment === 'uat' && run.endpoint === pins.endpoint
+    requireValue(isNativeHost(run.host) && matchesMcpEndpoint(run)
         && same(host.currentConnection(), connection(run)), 'BusinessComponentConnectionMismatch', 'run');
 }
 export function resolveCopilotDeploymentBinding(host, run, signal) {

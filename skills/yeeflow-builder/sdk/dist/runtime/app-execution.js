@@ -47,9 +47,7 @@ export function validateAppAppearanceGuidSource(input) {
 export function appToolHash(toolName, environment = 'uat') {
     if (toolName === 'appbuilder_application_save')
         return applicationSaveToolHash;
-    if (environment === 'production') {
-        requireValue(false, 'ProductionOperationUnavailable', 'toolName');
-    }
+    requireValue(['production', 'uat'].includes(environment), 'InvalidEnvironment', 'environment');
     if (toolName === 'appbuilder_resource_list')
         return sha256(appResourceListToolHash);
     requireValue(toolName !== 'appbuilder_resource_get', 'AppToolOutsideScope', 'toolName');
@@ -66,7 +64,6 @@ export function appExecutionArguments(input) {
     text(pub.pluginVersion, 'pluginVersion');
     requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isAtomicNativeConnection(input.publication) && isNativeHost(pub.host) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0'
         && input.publication.parameters.appId === input.target.appId, 'AppPublicationBindingMismatch', 'publication');
-    requireValue(pub.environment !== 'production' || input.preparation.kind === 'Create', 'ProductionOperationUnavailable', 'app.preparation');
     let prepared;
     if (input.preparation.kind === 'Create') {
         exact(input.preparation, ['kind', 'input'], [], 'preparation');

@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { validateListWorkflowCreateReads } from './list-workflow-create-reads.js';
 import { assertJson, deepFreeze, exact, requireValue, sha256 } from '../contracts/values.js';
 import pins from '../contracts/native-bundle.generated.js';
@@ -50,7 +50,7 @@ export class NativeWorkflowBundleAdapter {
     constructor(connection, logger, pluginRelease) {
         this.logger = logger;
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'BundleAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'BundleAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         if (pluginRelease?.appEnvironment) {
             this.publication = captureAppPluginPublication(pluginRelease);

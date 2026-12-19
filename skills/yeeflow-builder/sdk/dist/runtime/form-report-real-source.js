@@ -1,6 +1,5 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, canonicalJson, deepFreeze, exact, requireValue, sha256, text } from '../contracts/values.js';
-import pins from '../contracts/native-form-report.generated.js';
 import { checkedFormReportExecutionInput, prepareRealSourceFormReport, formReportSourceAppId, realSourceFormReportSchema, REAL_SOURCE_FORM_REPORT_REQUIREMENTS } from '../core/index.js';
 import { encodeFormReportCarrier } from '../adapters/index.js';
 import { encodeRealSourceFormReportUpdate, formReportExecutionArguments, formReportNativeFactsHash, projectFormReportBackingField } from './form-report-execution.js';
@@ -40,8 +39,7 @@ export function anyFormReportExecutionArguments(value) {
     text(pub.pluginVersion, 'pluginVersion');
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && pub.environment === 'uat'
-        && pub.endpoint === pins.endpoint && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0' && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0' && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999
         && input.nativeFactsHash === realSourceFormReportFactsHash, 'ReportRealPublicationMismatch', 'publication/release/facts');
     const scopes = normalizedScopes(input.allowedScopes);
     for (const [path] of REAL_SOURCE_FORM_REPORT_REQUIREMENTS)

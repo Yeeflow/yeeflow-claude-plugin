@@ -1,6 +1,6 @@
 import { pinnedTool } from '../contracts/tool-names.js';
 import { assertResourceReleaseIdentity } from '../contracts/fixed-resources.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { isNativeDashboardSaveInput, dashboardSaveExecutionArguments, DASHBOARD_SAVE_BINDING } from './dashboard-save.js';
 import contract from '../contracts/dashboard-native-schema.generated.js';
 import { assertJson, canonicalJson, deepFreeze, exact, object, requireValue, sha256, text } from '../contracts/values.js';
@@ -44,8 +44,7 @@ export function dashboardExecutionArguments(value) {
     text(pub.pluginVersion, 'pluginVersion');
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && pub.environment === 'uat'
-        && pub.endpoint === pins.endpoint && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0'
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0'
         && input.nativeFactsHash === dashboardNativeFactsHash, 'DashboardExecutionPublicationMismatch', 'publication/release/facts');
     const scopes = normalizedScopes(input.allowedScopes);
     for (const { relativePath } of input.resources)

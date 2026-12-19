@@ -1,5 +1,5 @@
 import { assertResourceReleaseIdentity } from '../contracts/fixed-resources.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { dashboardSaveContractHash } from '../contracts/dashboard-save.generated.js';
 import pins from '../contracts/native-dashboard.generated.js';
@@ -90,7 +90,7 @@ export function dashboardSaveExecutionArguments(value) {
     text(pub.pluginVersion, 'pluginVersion');
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && pub.environment === 'uat' && pub.endpoint === pins.endpoint && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0' && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && input.nativeFactsHash === dashboardNativeFactsHash, 'DashboardSavePublicationMismatch', 'publication');
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0' && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && input.nativeFactsHash === dashboardNativeFactsHash, 'DashboardSavePublicationMismatch', 'publication');
     const scopes = normalizedScopes(input.allowedScopes);
     for (const r of input.resources)
         requireValue(scopeAllows(r.relativePath, scopes), 'ResourceScopeDenied', r.relativePath);

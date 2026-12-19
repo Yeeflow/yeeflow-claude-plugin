@@ -582,7 +582,7 @@ const pins = {
         "Target": "WorkflowBundle",
         "ToolName": "appbuilder_list_object_write"
     },
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "fieldBindingHash": "dcc9f757aa44b42205999d8c685eef06e4ac15434fff05d6158040385a0a6d1a",
     "formatVersion": "1.0",
     "release": {
@@ -590,7 +590,7 @@ const pins = {
         "manifestSha256": "96a6b212a470d6b7138cd581e8d398e603b8f2b3a561ba0db6fa43ddc23f5701",
         "packageSha256": "1154f38d6db8edd8d372c5a15bf1d5730ea8dca749a29e570a72c071d66476e5",
         "protocolVersion": "1.0",
-        "resourceVersion": "uat-562f399d18b4afc33de21c5c06d43d4259a8610d5618a0540bbde5110bc7a43d",
+        "resourceVersion": "historical-562f399d18b4afc33de21c5c06d43d4259a8610d5618a0540bbde5110bc7a43d",
         "sdkVersion": "0.1.0",
         "sourceRevision": "c3c74c42b79ee320ca25d8d7b79059793b23fbb3"
     },

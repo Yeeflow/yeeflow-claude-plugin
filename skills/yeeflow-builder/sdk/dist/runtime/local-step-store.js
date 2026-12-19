@@ -1,7 +1,7 @@
 import { registeredTool } from '../contracts/tool-names.js';
 import { checkPlannedUpdate, planDefinitionEvidence, plannedDefinition } from './plan-definition-checks.js';
 import { COMPONENT_PERMISSION_BINDING, isComponentPermissionInput, componentPermissionReadbackCall, componentPermissionToolHash, validateComponentPermissionResponse, validatePermissionReadbackAction } from './component-permission-execution.js';
-import { checkProductionAtomicBinding, isProductionAtomicSnapshotBound } from './atomic-native-policy.js';
+import { isProductionAtomicSnapshotBound } from './atomic-native-policy.js';
 import { AKAGENT_SAVE_BINDINGS, isAkAgentSaveBinding, isNativeAkAgentSaveInput, validateAkAgentSaveResponse, validateAkAgentSaveParent } from './akagent-save.js';
 import { DASHBOARD_SAVE_BINDING, isNativeDashboardSaveInput, validateDashboardSaveResponse, validateDashboardSaveParent, validateDashboardSaveDispatch } from './dashboard-save.js';
 import { DATA_REPORT_DRAFT_BINDING, isNativeDataReportDraftInput, validateDataReportDraftResponse, validateDataReportDraftParent } from './data-report-draft.js';
@@ -408,8 +408,7 @@ export class LocalStepStore {
                 return snapshot.ref.release.resourceVersion.startsWith(run.identity.environment + '-');
             if (newPreparation)
                 return isProductionAtomicSnapshotBound(prepared.binding, snapshot.ref.release, this.options.publication);
-            checkProductionAtomicBinding(prepared.binding);
-            return true;
+            return snapshot.ref.release.resourceVersion.startsWith('production-');
         }), 'SnapshotEnvironmentMismatch', 'snapshots');
         for (const previousStep of run.steps)
             for (const previousAttempt of previousStep.attempts)
@@ -794,7 +793,7 @@ export class LocalStepStore {
         return this.locked(async () => {
             const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
             const defaultForm = step.definition.stepKey === 'default-form' && step.definition.identitySource?.kind === 'McpNecessaryIdentityRead';
-            const standaloneForm = !step.definition.identitySource && run.identity.environment === 'uat' && fixed.binding.environment === 'uat'
+            const standaloneForm = !step.definition.identitySource && run.identity.environment === fixed.binding.environment
                 && fixed.binding.host === run.identity.host && fixed.binding.objectId === 'list.form' && fixed.binding.operation === 'update'
                 && fixed.binding.toolName === 'appbuilder_list_object_write' && fixed.binding.contractHash === formNative.tools.appbuilder_list_object_write.declarationHash;
             const form = step.definition.objectKind === 'Form' && (step.definition.operation === 'Create'
@@ -804,7 +803,7 @@ export class LocalStepStore {
                 && step.definition.stepKey === 'default-view' && step.definition.identitySource?.kind === 'McpNecessaryIdentityRead';
             requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === 'Pending' && !current.readAction
                 && (defaultView ? view : form || display)
-                && (step.definition.target.listType === 1 || !defaultView && run.identity.environment === 'uat' && step.definition.target.listType === 16)
+                && (step.definition.target.listType === 1 || !defaultView && step.definition.target.listType === 16)
                 && fixed.binding.adapterBinding === (defaultView ? native.adapterBinding : formNative.adapterBinding), 'ReadNotAvailable', stepKey);
             checkBinding(fixed.binding);
             await this.targetAvailable(run, step);

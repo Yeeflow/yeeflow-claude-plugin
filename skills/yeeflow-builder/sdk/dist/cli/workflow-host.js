@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, requireValue } from '../contracts/values.js';
 import { assertCliRelease, currentAttempt, currentCliResourceCatalog, NativeWorkflowDraftEditStoreAdapter, ScheduledWorkflowPublicationStore, SCHEDULED_PUBLICATION_COMMANDS, WORKFLOW_LIFECYCLE_HOST_COMMAND, WORKFLOW_PUBLICATION_STATUS_COMMAND, WORKFLOW_PUBLISH_COMMAND, WORKFLOW_SAVE_HOST_COMMAND, WorkflowHostExecutor, WorkflowPublicationStore, workflowDraftMcpAccess } from '../runtime/index.js';
 /** Only advertise host dispatch paths present in this installed release. */
@@ -88,7 +89,7 @@ export async function executeWorkflowHostCommand(command, raw, openStore, releas
     if (listWorkflow || Object.hasOwn(scheduledInputs, command)) {
         const commands = listWorkflow ? listPublication : scheduled;
         const { directory, identity, [listWorkflow ? 'listPublicationTarget' : 'scheduledPublicationTarget']: target, [listWorkflow ? 'listPublicationRead' : 'scheduledPublicationRead']: read, approvedRequestHash, actionRef, requestHash, response } = input;
-        requireValue(release.environment === 'uat', 'ScheduledPublicationHostMismatch', 'release');
+        requireValue(matchesMcpEndpoint(release), 'ScheduledPublicationHostMismatch', 'release');
         exact(target, listWorkflow ? ['applicationId', 'workflowId', 'key', 'listId'] : ['applicationId', 'workflowId', 'key'], [], 'target');
         const store = new ScheduledWorkflowPublicationStore(await openStore(directory));
         if (command === commands.prepare)

@@ -29,13 +29,13 @@ Open `ServicePortalChatAgent`, `ServicePortalPlanAgent` and `ServicePortalAgent`
 
 Check the selected route for guidance-only or host-dependent operations.
 
-Use the UAT procedures below for list, library and dashboard grants, default group assignment, menu structure, list form routing and login welcome text. Portal group membership alone does not grant list access.
+Use the procedures below for list, library and dashboard grants, default group assignment, menu structure, list form routing and login welcome text. Portal group membership alone does not grant list access.
 
 For a full portal save, first read appbuilder_portal_get. Require positive Portal.ID, nonblank Portal.Name, PortalUser.List.Type 128 and a ListID matching Portal.ID. Fields and Layouts have no minimum count. Preserve existing values and keep DeleteMissing false for ordinary edits. With DeleteMissing=true, missing or empty Groups, LoginAuths, Fields and Layouts can delete existing entries. Require explicit approval for those deletions.
 
 The Portal MCP tools use `appbuilder_portal_create` for initialization, `appbuilder_portal_definition_save` for a complete definition and `appbuilder_portal_section_write` for section updates. The Copilot lifecycle uses `appbuilder_copilot_deployment_save` to create a disabled deployment or change its status. Verify the approved access before enabling. Only change permissions when requested.
 
-## UAT procedures
+## Execution procedures
 
 Use these procedures when the current release exposes the specified route and commands.
 

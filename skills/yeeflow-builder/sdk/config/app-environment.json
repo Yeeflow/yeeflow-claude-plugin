@@ -1,11 +1,1 @@
-{
-  "formatVersion": "T18-AppEnvironment-1.0",
-  "environments": {
-    "uat": {
-      "appId": 41
-    },
-    "production": {
-      "appId": 41
-    }
-  }
-}
+{"environments":{"production":{"appId":41}},"formatVersion":"T18-AppEnvironment-1.0"}

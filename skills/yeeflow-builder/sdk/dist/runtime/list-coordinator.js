@@ -101,8 +101,7 @@ export class ListCoordinator {
         this.store = store;
         checkIdentity(identity);
         requireValue(identity.planHash === basicListPlanHash(plan), 'ListPlanBindingMismatch', 'planHash');
-        requireValue(isNativeHost(identity.host) && (identity.environment === 'uat' || isAtomicNativeConnection(identity)), 'ListCoordinatorOutsideScope', 'identity');
-        requireValue(identity.environment !== 'production' || !plan.notificationId, 'ProductionOperationUnavailable', 'notification');
+        requireValue(isNativeHost(identity.host) && isAtomicNativeConnection(identity), 'ListCoordinatorOutsideScope', 'identity');
         this.identity = deepFreeze(structuredClone(identity));
         this.plan = deepFreeze(structuredClone(plan));
     }
@@ -156,7 +155,7 @@ export class ListCoordinator {
             if (i)
                 requireValue(same(step.definition.dependencyStepKeys, [keys[i - 1]]), 'ListStepOrderMismatch', 'dependencies');
             const expected = j === 2 || j === 3 ? form.definition.operation : modes[j];
-            const mixedDefaults = j === 3 && this.identity.environment === 'uat' && ['Create', 'Update'].includes(step.definition.operation);
+            const mixedDefaults = j === 3 && ['Create', 'Update'].includes(step.definition.operation);
             requireValue(step.definition.objectKind === kinds[j] && (step.definition.operation === expected || mixedDefaults)
                 && (!(j === 2 || j === 3) || ['Create', 'Update'].includes(step.definition.operation)), 'ListStepOrderMismatch', 'operation');
             if ([1, 4].includes(j))
@@ -173,7 +172,7 @@ export class ListCoordinator {
     async attachDefaults(revision, metadata, missingViewId, missingFormId) {
         const newViewId = missingViewId === undefined ? undefined : int64(missingViewId, 'missingViewId');
         const newFormId = missingFormId === undefined ? undefined : int64(missingFormId, 'missingFormId');
-        requireValue(newFormId === undefined || (newViewId === undefined && this.identity.environment === 'uat'), 'DefaultRecoveryOutsideScope', 'identities');
+        requireValue(newFormId === undefined || newViewId === undefined, 'DefaultRecoveryOutsideScope', 'identities');
         const captured = structuredClone(asJson(metadata));
         const run = await this.run();
         requireValue(!run.cancelled && this.confirmed(run.steps[0]).length === 1, 'ListNotReceiptConfirmed', rootKey);
@@ -202,7 +201,7 @@ export class ListCoordinator {
         const layouts = items.filter(v => v.Kind === 'View'), defaults = layouts.filter(v => v.IsDefault === true);
         requireValue(newViewId === undefined ? defaults.length === 1 && defaults[0].Type === 0
             && (newFormId === undefined || layouts.every(item => typeof item.IsDefault === 'boolean'))
-            : this.identity.environment === 'uat' && layouts.length === 0 && !items.some(item => item.ObjectID === newViewId), 'DefaultIdentityUnavailable', 'ObjectIndex');
+            : layouts.length === 0 && !items.some(item => item.ObjectID === newViewId), 'DefaultIdentityUnavailable', 'ObjectIndex');
         const viewId = newViewId ?? int64(defaults[0].ObjectID), ids = [this.plan.listId, formId, viewId, ...this.plan.fields.map(f => f.fieldId),
             ...(this.plan.titleFieldId ? [this.plan.titleFieldId] : []), ...(this.plan.notificationId ? [this.plan.notificationId] : [])];
         requireValue(new Set(ids).size === ids.length, 'DuplicateListIdentity', 'defaults');

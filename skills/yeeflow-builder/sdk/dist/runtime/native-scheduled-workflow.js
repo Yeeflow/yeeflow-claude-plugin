@@ -1,5 +1,5 @@
 import { captureCatalogLock } from './catalog-binding.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, object, ProtocolError, requireValue, sha256 } from '../contracts/values.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
 import { prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, validateScheduledWorkflowResources, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowConstructionResources } from '../core/index.js';
@@ -68,7 +68,7 @@ export class NativeScheduledWorkflowAdapter {
     constructor(connection, logger, pluginRelease) {
         this.logger = logger;
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'ScheduledAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'ScheduledAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         if (pluginRelease) {
             const publication = captureAppPluginPublication(pluginRelease);

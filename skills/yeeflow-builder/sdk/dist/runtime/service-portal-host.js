@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, int64, requireValue, sha256, text } from '../contracts/values.js';
 import { PORTAL_SETTINGS_RESOURCE_PATHS } from '../core/index.js';
 import { normalizedScopes } from '../resources/index.js';
@@ -49,7 +50,7 @@ async function buildPortalExecution(host, input, signal) {
     const identity = deepFreeze(structuredClone(input.identity)), intent = deepFreeze(structuredClone(input.intent));
     const { catalog } = input, resourceScopes = normalizedScopes(input.allowedScopes);
     checkIdentity(identity);
-    requireValue(identity.environment === 'uat', 'PortalHostEnvironmentUnsupported', 'identity');
+    requireValue(matchesMcpEndpoint(identity), 'PortalHostEnvironmentUnsupported', 'identity');
     const connection = connectionOf(identity), applicationId = validateIntent(intent);
     const operation = portalIntentOperation(intent);
     const authority = await openCurrentResourceAuthority(catalog, signal);
@@ -110,7 +111,7 @@ function validatePreparedPortalIntent(execution) {
     const { scope, intent, preparation } = execution;
     validateIntent(intent);
     checkIdentity(scope.identity);
-    requireValue(scope.identity.environment === 'uat'
+    requireValue(matchesMcpEndpoint(scope.identity)
         && scope.applicationId === validateIntent(intent) && scope.operation === portalIntentOperation(intent)
         && scope.intentHash === portalApprovedIntentHash(intent) && preparation.connectionHash === portalConnectionHash(connectionOf(scope.identity))
         && preparation.requestHash === portalRequestHash(preparation.request) && preparation.request.arguments.applicationId === scope.applicationId, 'PortalPreparedIntentBindingMismatch', 'execution');
@@ -132,7 +133,7 @@ export function acceptPortalIntentWrite(execution, claim, response) {
     const fixed = deepFreeze(structuredClone(execution));
     validateIntent(fixed.intent);
     checkIdentity(fixed.scope.identity);
-    requireValue(fixed.scope.identity.environment === 'uat' && fixed.scope.applicationId === validateIntent(fixed.intent)
+    requireValue(matchesMcpEndpoint(fixed.scope.identity) && fixed.scope.applicationId === validateIntent(fixed.intent)
         && fixed.scope.operation === portalIntentOperation(fixed.intent)
         && fixed.scope.intentHash === portalApprovedIntentHash(fixed.intent)
         && fixed.preparation.connectionHash === portalConnectionHash(connectionOf(fixed.scope.identity))
@@ -167,7 +168,7 @@ async function executePortalIntent(host, input, signal) {
 export async function readBackUnknownPortalWrite(host, scope, preparation, unknown, signal) {
     const fixed = deepFreeze(structuredClone({ scope, preparation, unknown }));
     checkIdentity(fixed.scope.identity);
-    requireValue(fixed.scope.identity.environment === 'uat'
+    requireValue(matchesMcpEndpoint(fixed.scope.identity)
         && fixed.scope.applicationId === fixed.preparation.request.arguments.applicationId
         && fixed.scope.operation === (fixed.preparation.request.tool === 'appbuilder_portal_create' ? 'Initialize' : fixed.preparation.request.arguments.section)
         && fixed.preparation.connectionHash === portalConnectionHash(connectionOf(fixed.scope.identity))

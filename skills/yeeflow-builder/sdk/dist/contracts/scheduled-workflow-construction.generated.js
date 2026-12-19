@@ -2,13 +2,13 @@
 const pins = {
     "task": "T21",
     "date": "2026-11-10",
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "contractHash": "d35c455ec1abb18fa709c15c14b72d8d98df8825d9f2ef71a612e1b25706cbe7",
     "factPath": "sdk/workflow/scheduled-construction-facts.json",
     "factDoc": "docs/plugins/shared-builder/Scheduled-workflow-construction-facts.20261110.json",
     "release": {
         "formatVersion": "1.0",
-        "resourceVersion": "uat-d7ef1b68d1e530605f6ba57927cf28045101b64de2f707d45a1d08dd27745c49",
+        "resourceVersion": "historical-d7ef1b68d1e530605f6ba57927cf28045101b64de2f707d45a1d08dd27745c49",
         "packageSha256": "f2a331b7ad6684f5e802197bf074410c37bc2a7cfcb9859c45dd715311079c72",
         "manifestSha256": "b5d38e1adc3d2e55691edf28b606785b6c1c98fae74620d062aee210e131a335",
         "sourceRevision": "2d9aed04e3cc14135a754f36c7737a964494d14a",

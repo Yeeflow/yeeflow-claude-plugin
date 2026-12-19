@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { parseMcpBody } from '../adapters/index.js';
 import { deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import approvalPins from '../contracts/native-workflow.generated.js';
 import bundlePins from '../contracts/native-bundle.generated.js';
 import { WORKFLOW_LIFECYCLE_TOOLS } from '../contracts/workflow-lifecycle-tools.js';
@@ -148,7 +148,7 @@ function observe(response, resourceId) {
 }
 function scheduledPublicationRequest(identity, target) {
     checkIdentity(identity);
-    requireValue(identity.environment === 'uat' && isNativeHost(identity.host), 'ScheduledPublicationHostMismatch', 'identity');
+    requireValue(matchesMcpEndpoint(identity) && isNativeHost(identity.host), 'ScheduledPublicationHostMismatch', 'identity');
     exact(target, ['applicationId', 'workflowId', 'key'], ['listId'], 'target');
     if (target.listId !== undefined)
         int64(target.listId, 'target.listId');
@@ -360,7 +360,7 @@ export class WorkflowPublicationStore {
     async publish(store, revision, stepKey, attempt, signal) {
         assertCliRelease(this.release, WORKFLOW_PUBLISH_COMMAND, { identity: this.#identity });
         const host = this.host;
-        requireValue(host && this.#identity.environment === 'uat', 'WorkflowPublicationHostRequired', 'host');
+        requireValue(host && matchesMcpEndpoint(this.#identity), 'WorkflowPublicationHostRequired', 'host');
         const requireRun = async () => {
             const run = await store.loadRun(this.#identity.runId);
             requireValue(same(run.identity, this.#identity) && run.revision === revision && !run.cancelled && !run.workflowLifecycle, 'WorkflowPublicationRunMismatch', 'run');

@@ -1,7 +1,7 @@
 // Frozen T24 UAT contract and resources. Checked by check:dashboard-inputs.
 const pins = {
     "task": "T24",
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "applicationId": "2115949048789471233",
     "sourceListId": "2115956900214738944",
     "sourceFieldIds": [
@@ -17,7 +17,7 @@ const pins = {
         "formatVersion": "1.0",
         "sdkVersion": "0.1.0",
         "protocolVersion": "1.0",
-        "resourceVersion": "uat-a1bdd2e886cf3b2fd64ec7e3920e966fd1d92b5468ce6f0358ef77ba70f8c2bc",
+        "resourceVersion": "historical-a1bdd2e886cf3b2fd64ec7e3920e966fd1d92b5468ce6f0358ef77ba70f8c2bc",
         "sourceRevision": "ee7fa56e6fd6268abc13cd59dee96c00c80a63a2",
         "packageSha256": "b98dca340072457d9f3b63c98a0cad802ce389e3f84d59594457dab2362733ff",
         "manifestSha256": "90e8818c702bbdb4eb9db7c29afee6e9965caac11e0c45721f499bb0b5c596f8"

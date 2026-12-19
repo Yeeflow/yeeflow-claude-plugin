@@ -1,6 +1,6 @@
 import { registeredTool } from '../contracts/tool-names.js';
 import { requireListOperation } from './list-operation-contract.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { currentCliResourceSource } from './cli-release.js';
 import { requireListTarget } from './step-record.js';
 import { deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
@@ -37,7 +37,7 @@ export class NativeNotificationAdapter {
     constructor(identity, operation, listPlan, authoritySource) {
         this.operation = operation;
         checkIdentity(identity);
-        requireValue(isNativeHost(identity.host) && identity.environment === 'uat' && identity.endpoint === pins.endpoint
+        requireValue(isNativeHost(identity.host) && matchesMcpEndpoint(identity)
             && ['create', 'update'].includes(operation), 'AdapterBindingMismatch', 'identity');
         this.identity = deepFreeze(structuredClone(identity));
         if (authoritySource) {
@@ -51,7 +51,7 @@ export class NativeNotificationAdapter {
             requireValue(operation === 'create' && identity.planHash === basicListPlanHash(listPlan), 'ListPlanBindingMismatch', 'listPlan');
             this.listPlan = deepFreeze(structuredClone(listPlan));
         }
-        this.binding = deepFreeze({ host: identity.host, environment: 'uat', objectId: 'list.notification', operation,
+        this.binding = deepFreeze({ host: identity.host, environment: identity.environment, objectId: 'list.notification', operation,
             toolName: 'appbuilder_list_object_write', contractHash: sha256(pins.tools.appbuilder_list_object_write.declarationHash), adapterBinding: pins.adapterBinding });
     }
     capabilities() {

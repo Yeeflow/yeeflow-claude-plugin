@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { canonicalJson, deepFreeze, object, requireValue, sha256 } from '../contracts/values.js';
 import { resourcePath } from '../resources/index.js';
@@ -5,16 +6,37 @@ export const resourceDigest = (bytes) => sha256(createHash('sha256').update(byte
 export const canonicalReleaseJson = (value) => canonicalJson(value) + '\n';
 export function parseReleaseBytes(packageText, manifestText, lockText) {
     const pkg = JSON.parse(packageText), manifest = JSON.parse(manifestText), lock = JSON.parse(lockText);
-    requireValue(pkg.formatVersion === '1.0' && lock.formatVersion === '1.0' && manifest.formatVersion === '1.0', 'ReleaseFormatMismatch', 'release');
+    requireValue((pkg.formatVersion === '1.0' || pkg.formatVersion === '2.0') && lock.formatVersion === '1.0' && manifest.formatVersion === '1.0', 'ReleaseFormatMismatch', 'release');
     requireValue(resourceDigest(packageText) === sha256(lock.packageSha256), 'PackageHashMismatch', 'release');
     requireValue(resourceDigest(manifestText) === sha256(lock.manifestSha256), 'ManifestHashMismatch', 'release');
-    requireValue(canonicalReleaseJson(pkg.manifest) === manifestText, 'MixedManifest', 'release');
-    requireValue(manifest.environment === 'uat' && manifest.sdkVersion === '0.1.0' && manifest.protocolVersion === '1.0'
+    if (pkg.formatVersion === '1.0') {
+        requireValue(canonicalReleaseJson(pkg.manifest) === manifestText, 'MixedManifest', 'release');
+    }
+    else {
+        requireValue(pkg.manifestSha256 === lock.manifestSha256 && Array.isArray(pkg.blocks)
+            && pkg.blocks.length > 0 && pkg.blocks.length <= 16, 'MixedManifest', 'release');
+        const files = [];
+        for (const block of pkg.blocks) {
+            requireValue(typeof block === 'string', 'InvalidResourceBlock', 'release');
+            const bytes = Buffer.from(block, 'base64');
+            requireValue(bytes.toString('base64') === block, 'NonCanonicalBase64', 'release');
+            const content = JSON.parse(gunzipSync(bytes, { maxOutputLength: 4 * 1024 * 1024 }).toString('utf8'));
+            requireValue(Array.isArray(content) && content.length > 0, 'InvalidResourceBlock', 'release');
+            for (const text of content) {
+                const file = manifest.files[files.length];
+                requireValue(file && typeof text === 'string', 'PackageFileSetMismatch', 'release');
+                files.push({ path: file.path, base64: Buffer.from(text).toString('base64') });
+            }
+        }
+        pkg.files = files;
+    }
+    requireValue((manifest.environment === 'uat' || manifest.environment === 'production') && manifest.sdkVersion === '0.1.0' && manifest.protocolVersion === '1.0'
         && lock.sdkVersion === manifest.sdkVersion && lock.protocolVersion === manifest.protocolVersion, 'ReleaseVersionMismatch', 'release');
+    requireValue(pkg.formatVersion === (manifest.environment === 'production' ? '2.0' : '1.0'), 'ReleaseEnvironmentMismatch', 'package');
     requireValue(lock.sourceRevision === manifest.source.revision && /^[a-f0-9]{40}$/.test(lock.sourceRevision), 'MixedSourceRevision', 'release');
     requireValue(lock.resourceVersion === manifest.resourceVersion, 'MixedResourceVersion', 'release');
     const { resourceVersion, ...material } = manifest;
-    requireValue(resourceVersion === 'uat-' + resourceDigest(canonicalReleaseJson(material)), 'ResourceVersionMismatch', 'release');
+    requireValue(resourceVersion === manifest.environment + '-' + resourceDigest(canonicalReleaseJson(material)), 'ResourceVersionMismatch', 'release');
     const paths = manifest.files.map(file => resourcePath(file.path));
     requireValue(canonicalReleaseJson(paths) === canonicalReleaseJson([...new Set(paths)].sort()), 'UnsortedOrDuplicateFiles', 'release');
     requireValue(new Set(paths.map(path => path.toLowerCase())).size === paths.length, 'CaseAlias', 'release');

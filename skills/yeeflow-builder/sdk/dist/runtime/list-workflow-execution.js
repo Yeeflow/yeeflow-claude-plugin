@@ -1,5 +1,5 @@
 import { pinnedTool } from '../contracts/tool-names.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { parseMcpBody } from '../adapters/index.js';
 import { checkedListWorkflowExecutionInput, listWorkflowLogicalTarget, prepareListWorkflowBundle } from '../core/index.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
@@ -16,8 +16,8 @@ export const listWorkflowSaveToolHash = sha256(pins.tools[pinnedTool('appbuilder
 export const listWorkflowExecutionFactsHash = contentHash(json({ original: listWorkflowNativeFactsHash, policies: policies.map(p => ({ path: p.relativePath, hash: p.contentHash })) }));
 export function rebuildListWorkflowExecution(value) {
     const input = checkedListWorkflowExecutionInput(value), prep = input.preparation;
-    requireValue(input.nativeFactsHash === listWorkflowExecutionFactsHash && input.publication.environment === 'uat'
-        && isNativeHost(input.publication.host) && input.publication.endpoint === pins.endpoint, 'BundleStorePublicationMismatch', 'publication/facts');
+    requireValue(input.nativeFactsHash === listWorkflowExecutionFactsHash && matchesMcpEndpoint(input.publication)
+        && isNativeHost(input.publication.host), 'BundleStorePublicationMismatch', 'publication/facts');
     const scopes = normalizedScopes(input.allowedScopes);
     requireValue(input.resources.every(r => scopeAllows(r.relativePath, scopes)), 'BundleStoreScopeMismatch', 'resources');
     const resources = input.resources.filter(r => r.kind !== 'Default');

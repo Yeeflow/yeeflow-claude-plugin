@@ -1,6 +1,5 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { deepFreeze, exact, requireValue, text } from '../contracts/values.js';
-import pins from '../contracts/native-app.generated.js';
 import { validateAppIdentity, validateAppWorkspace } from '../core/index.js';
 import { asJson, checkConnection, confirmedSubmission, connectionOf, currentAttempt, same } from './step-record.js';
 import { contentHash } from './protocol.js';
@@ -38,7 +37,7 @@ export class AppCoordinator {
         checkConnection(connection);
         exact(input, ['planRef', 'workspace', 'components'], ['app'], 'appPlan');
         text(input.planRef, 'planRef');
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'AppAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'AppAdapterBindingMismatch', 'connection');
         validateAppWorkspace(input.workspace);
         requireValue(Array.isArray(input.components), 'InvalidAppComponents', 'components');
         const keys = new Set();

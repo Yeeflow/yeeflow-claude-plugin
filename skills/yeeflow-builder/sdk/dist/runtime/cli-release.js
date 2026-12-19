@@ -99,7 +99,9 @@ export async function loadCliRelease(packageRoot) {
 function currentResourceSource(release, root) {
     const current = release.components?.resources?.current;
     requireValue(current?.source === 'resources', 'CurrentResourcePublicationRequired', 'resources');
-    requireValue(/^uat-[a-f0-9]{64}$/.test(current.release?.resourceVersion), 'ReleaseVersionMismatch', 'resources');
+    requireValue(/^(?:uat|production)-[a-f0-9]{64}$/.test(current.release?.resourceVersion), 'ReleaseVersionMismatch', 'resources');
+    requireValue(current.release.resourceVersion.startsWith(release.environment + '-')
+        && (release.environment !== 'production' || release.components.resources.productionBinding === true), 'ReleaseEnvironmentMismatch', 'resources');
     return { releaseDirectory: join(root, 'resources', current.release.resourceVersion), lock: current.release };
 }
 /** Select only the complete publication in this installed, verified package. */
@@ -187,8 +189,6 @@ export function assertCliRelease(release, command, input) {
             && release.endpoint === product.endpoints[release.environment], 'ReleaseConnectionMismatch', 'product');
     }
     requireValue(release.commands.includes(command), 'ReleaseCapabilityUnavailable', 'command');
-    requireValue(!(command.startsWith('form ') && input.formOperation === 'form-update' && release.environment !== 'uat'), 'ReleaseCapabilityUnavailable', 'formOperation');
-    requireValue(!(command === 'list attach-defaults' && input.listMissingViewId !== undefined && release.environment !== 'uat'), 'ReleaseCapabilityUnavailable', 'listMissingViewId');
     const connections = [input.identity, ...Object.entries(input).filter(([key]) => key.endsWith('Connection')).map(([, value]) => value)];
     const host = input.host === undefined ? undefined : object(input.host, 'host');
     if (host) {
@@ -216,7 +216,7 @@ export function assertCliRelease(release, command, input) {
                 const ref = object(object(value, key).ref, 'ref');
                 const resource = object(ref.release, 'release');
                 const publication = release.components.resources;
-                requireValue((release.environment === 'uat' || publication.productionBinding === true) && String(resource.resourceVersion).startsWith('uat-'), 'ReleaseEnvironmentMismatch', key);
+                requireValue((release.environment === 'uat' || publication.productionBinding === true) && String(resource.resourceVersion).startsWith(release.environment + '-'), 'ReleaseEnvironmentMismatch', key);
                 requireValue(canonicalReleaseJson(publication.current.release) === canonicalReleaseJson(resource)
                     && publication.bundles.some(bundle => bundle.agentType === ref.agentType
                         && canonicalReleaseJson(bundle.profile) === canonicalReleaseJson(ref.profile)), 'ReleaseSnapshotMismatch', key);

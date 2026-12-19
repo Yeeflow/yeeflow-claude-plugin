@@ -1,6 +1,6 @@
 import { registeredTool } from '../contracts/tool-names.js';
 import { join, resolve } from 'node:path';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, object, requireValue, sha256, text } from '../contracts/values.js';
 import { asJson, assertCliRelease, checkIdentity, cliReleaseRoot, contentHash, createResourceSnapshot, currentAttempt, currentCliResourceCatalog, decodeListChildDraftReceipt, decodeNativeListMaintenanceReceipt, decodeNotificationDelete, decodeSampleRecordsReceipt, isAtomicNativeConnection, LocalStepStore, NativeListWriteJournal, prepareExistingListChildDraft, prepareListSampleRecords, prepareNativeListMaintenance, prepareNotificationDelete, same } from '../runtime/index.js';
 export const LIST_WRITE_CLI_COMMANDS = Object.freeze({
@@ -57,7 +57,7 @@ async function prepareArtifact(preparation, source, services, signal) {
 }
 function operationBinding(step, revision, artifact) {
     checkIdentity(step.identity);
-    requireValue(step.identity.environment === 'uat' && isNativeHost(step.identity.host) && isAtomicNativeConnection(step.identity), 'NativeListWriteHostUnsupported', 'identity');
+    requireValue(isNativeHost(step.identity.host) && isAtomicNativeConnection(step.identity), 'NativeListWriteHostUnsupported', 'identity');
     requireValue(Number.isSafeInteger(step.attempt) && step.attempt > 0 && Number.isSafeInteger(revision) && revision > 0, 'InvalidListWriteStep', 'attempt/revision');
     const { requestHash, ...prepared } = artifact;
     requireValue(sha256(requestHash) === contentHash(asJson(prepared)), 'ListWriteArtifactMismatch', 'requestHash');
@@ -85,7 +85,7 @@ function expectedRunStep(artifact) {
     return { objectKind: artifact.expectedReceipt.Kind, operations: ['Update'] };
 }
 function bindRunStep(run, stepKey, attempt, target, artifact, revision, phase) {
-    requireValue(run.identity.environment === 'uat' && (phase === 'Accept' ? run.revision >= revision : run.revision === revision), 'ListWriteRunUnavailable', 'run');
+    requireValue(matchesMcpEndpoint(run.identity) && (phase === 'Accept' ? run.revision >= revision : run.revision === revision), 'ListWriteRunUnavailable', 'run');
     const step = run.steps.find(value => value.definition.stepKey === stepKey);
     requireValue(step, 'ListWriteRunStepMissing', 'stepKey');
     const expected = expectedRunStep(artifact);

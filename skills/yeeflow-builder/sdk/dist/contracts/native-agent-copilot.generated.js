@@ -1,7 +1,7 @@
 // Frozen T25 UAT contracts and resources. Checked by check:agent-copilot-inputs.
 const pins = {
     "task": "T25",
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "applicationId": "2115949048789471233",
     "appId": 41,
     "sourceListId": "2115956900214738944",
@@ -12,7 +12,7 @@ const pins = {
     },
     "release": {
         "formatVersion": "1.0",
-        "resourceVersion": "uat-752fc8469785f581f9b73ac13dbc9112a0f1fc6c8aa80a23ed5e0d6f92c84458",
+        "resourceVersion": "historical-752fc8469785f581f9b73ac13dbc9112a0f1fc6c8aa80a23ed5e0d6f92c84458",
         "packageSha256": "31b3dd3870eed6ea6518e8c2927631de2fe850a658ebabd9d7b2362a00b0b58a",
         "manifestSha256": "ca42f28fca2e82907a3c89d4f718983e86fd4b8f25dc902f468f391fbc8dc0b6",
         "sourceRevision": "7baf5e2006455c2d3e3e568ba9cad6d383d00140",

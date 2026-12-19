@@ -1,4 +1,4 @@
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { openCurrentResourceAuthority } from './current-resource-authority.js';
 import { FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources } from '../core/index.js';
 import { assertJson, deepFreeze, exact, requireValue, sha256 } from '../contracts/values.js';
@@ -48,7 +48,7 @@ export class RealSourceFormReportAdapter {
     connection;
     constructor(connection) {
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'ReportAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'ReportAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         Object.freeze(this);
     }

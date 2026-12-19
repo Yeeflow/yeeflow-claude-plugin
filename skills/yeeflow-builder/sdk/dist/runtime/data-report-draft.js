@@ -1,5 +1,5 @@
 import { registeredTool } from '../contracts/tool-names.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, requireValue, sha256, text, } from "../contracts/values.js";
 import { prepareDataReportDraftDomain, checkedDataReportExecutionInput, } from "../core/index.js";
 import { inspectDataReportDraftBaseline, decodeDataReportCarrier, parseMcpBody, } from "../adapters/index.js";
@@ -152,8 +152,7 @@ export function dataReportDraftExecutionArguments(value) {
     requireValue(pub.kind === "AppPluginPublication" &&
         pub.formatVersion === "1.0" &&
         isNativeHost(pub.host) &&
-        pub.environment === "uat" &&
-        pub.endpoint === sourcePins.endpoint &&
+        matchesMcpEndpoint(pub) &&
         pub.sdkVersion === "0.1.0" &&
         pub.protocolVersion === "1.0" &&
         Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 &&

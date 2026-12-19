@@ -4,7 +4,7 @@ import { contentDigest } from './content-digest.js';
 export function assertResourceReleaseIdentity(value) {
     const lock = exact(value, ['formatVersion', 'resourceVersion', 'packageSha256', 'manifestSha256', 'sourceRevision', 'sdkVersion', 'protocolVersion'], [], 'release');
     requireValue(lock.formatVersion === '1.0' && lock.sdkVersion === '0.1.0' && lock.protocolVersion === '1.0'
-        && typeof lock.resourceVersion === 'string' && /^uat-[a-f0-9]{64}$/.test(lock.resourceVersion)
+        && typeof lock.resourceVersion === 'string' && /^(?:uat|production)-[a-f0-9]{64}$/.test(lock.resourceVersion)
         && typeof lock.sourceRevision === 'string' && /^[a-f0-9]{40}$/.test(lock.sourceRevision), 'InvalidResourceReleaseLock', 'release');
     sha256(lock.packageSha256);
     sha256(lock.manifestSha256);

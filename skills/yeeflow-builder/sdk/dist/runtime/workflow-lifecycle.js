@@ -1,5 +1,5 @@
 import { registeredTool, pinnedTool } from '../contracts/tool-names.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, canonicalJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { WORKFLOW_LIFECYCLE_TOOLS } from '../contracts/workflow-lifecycle-tools.js';
 import { contentHash } from './content-hash.js';
@@ -12,7 +12,7 @@ const taskPageSize = 100;
 export function workflowLifecycleSource(run, lifecycle) {
     const step = run.steps.find(s => s.definition.stepKey === lifecycle.sourceStepKey), state = step?.attempts.at(-1);
     const request = state?.prepared?.request, input = request?.candidate.input;
-    requireValue(run.identity.environment === 'uat' && isNativeHost(run.identity.host) && state?.attempt === lifecycle.sourceAttempt
+    requireValue(matchesMcpEndpoint(run.identity) && isNativeHost(run.identity.host) && state?.attempt === lifecycle.sourceAttempt
         && state.state === 'Succeeded' && state.result?.status === 'Succeeded' && state.result.receipt?.kind === 'WorkflowSaveAcknowledgement'
         && request?.requestHash === lifecycle.sourceRequestHash && input?.objectKind === 'Workflow'
         && input.target.workflowType === 2 && 'nativeSaveContractHash' in input, 'WorkflowLifecycleSaveUnconfirmed', 'source');

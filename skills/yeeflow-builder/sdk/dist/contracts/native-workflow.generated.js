@@ -125,7 +125,7 @@ const pins = {
         "Type": "ApprovalForm"
     },
     "contractHash": "4cf1a0cb094cc3f3cb595eb0376ca680e43ac1c82a2072429f7da85689ca7ea4",
-    "endpoint": "https://uat.yeeflow.cn/openapi/v1/mcp",
+    "endpoint": "disabled:test-endpoint",
     "formatVersion": "1.0",
     "resourceHashes": {
         "samples/control/input/default.json": "e292308680ccdc0549a90656e9ca2f687435ece22c000051f515eb3843e0a80f",

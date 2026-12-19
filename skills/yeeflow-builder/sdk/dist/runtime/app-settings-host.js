@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, object, requireValue, sha256, text } from '../contracts/values.js';
 import { APPROVED_APP_SETTINGS_INPUT_REQUIREMENTS, completeAppSettingsInputFailure } from '../core/index.js';
 import { normalizedScopes } from '../resources/index.js';
@@ -62,7 +63,7 @@ export function executeApprovedStandaloneAppSettings(host, input, signal) {
 async function prepareAppSettings(host, input, request, signal) {
     const scope = fixedAppEngineScope(input.scope), intent = request.arguments, approvalRef = text(input.approvalRef, 'approvalRef');
     const resourceScopes = normalizedScopes(input.allowedScopes), catalog = input.catalog, contractHash = sha256(host.verifiedContractHash);
-    requireValue(scope.identity.environment === 'uat', 'AppSettingsHostEnvironmentUnsupported', 'identity');
+    requireValue(matchesMcpEndpoint(scope.identity), 'AppSettingsHostEnvironmentUnsupported', 'identity');
     const authority = await openCurrentResourceAuthority(catalog, signal), resources = [];
     for (const path of APPROVED_APP_SETTINGS_INPUT_REQUIREMENTS) {
         const schema = await authority.read(path, resourceScopes, signal);

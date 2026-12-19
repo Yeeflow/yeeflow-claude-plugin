@@ -1,3 +1,4 @@
+import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { assertJson, deepFreeze, exact, object, requireValue, sha256 } from '../contracts/values.js';
@@ -24,7 +25,7 @@ export const SERVICE_PORTAL_LIFECYCLE_INPUTS = {
     [commands.readback]: [...inputs[commands.readback], 'portalReads']
 };
 export async function executeServicePortalLifecycle(command, raw, openStore, release, signal) {
-    requireValue(Object.hasOwn(SERVICE_PORTAL_LIFECYCLE_INPUTS, command) && release?.environment === 'uat', 'ServicePortalPublicationRequired', 'release');
+    requireValue(Object.hasOwn(SERVICE_PORTAL_LIFECYCLE_INPUTS, command) && release && matchesMcpEndpoint(release), 'ServicePortalPublicationRequired', 'release');
     assertJson(raw);
     const keys = SERVICE_PORTAL_LIFECYCLE_INPUTS[command];
     const input = deepFreeze(structuredClone(exact(raw, keys, ['directory'], 'input')));

@@ -1,5 +1,5 @@
 import { assertResourceReleaseIdentity } from '../contracts/fixed-resources.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { isNativeDataReportDraftInput, dataReportDraftExecutionArguments, DATA_REPORT_DRAFT_BINDING } from './data-report-draft.js';
 import { bindDataReportNativeBaseline } from './data-report-codec.js';
 import { DATA_REPORT_PARENT_BINDING, validateDataReportParent } from './data-report-parent.js';
@@ -55,8 +55,7 @@ export function dataReportExecutionArguments(value) {
     text(pub.pluginVersion, 'pluginVersion');
     sha256(pub.manifestHash);
     sha256(pub.configurationHash);
-    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && pub.environment === 'uat'
-        && pub.endpoint === pins.endpoint && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0'
+    requireValue(pub.kind === 'AppPluginPublication' && pub.formatVersion === '1.0' && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === '0.1.0' && pub.protocolVersion === '1.0'
         && input.nativeFactsHash === dataReportNativeFactsHash, 'DataReportExecutionPublicationMismatch', 'publication/release/facts');
     const scopes = normalizedScopes(input.allowedScopes);
     for (const [path] of DATA_REPORT_RESOURCE_REQUIREMENTS)

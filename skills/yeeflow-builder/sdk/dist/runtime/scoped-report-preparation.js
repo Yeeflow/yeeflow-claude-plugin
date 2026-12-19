@@ -6,7 +6,7 @@ import dataReportPins from '../contracts/native-data-report.generated.js';
 import allocationPins from '../contracts/native-fields.generated.js';
 import formReportPins from '../contracts/native-form-report.generated.js';
 import workflowPins from '../contracts/native-workflow.generated.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { deepFreeze, exact, int64, object, requireValue, text } from '../contracts/values.js';
 import { formReportViewSample, formReportListViewSample, prepareDashboardPageUpdate, workflowIdentifier } from '../core/index.js';
 import { captureDashboardCatalogEntry, dashboardPageResources, dashboardScopes } from './native-dashboard-page.js';
@@ -83,7 +83,7 @@ export class ScopedReportPreparation {
         const fixed = freezeCopy(identity);
         const verify = async () => {
             signal?.throwIfAborted();
-            requireValue(fixed.environment === 'uat' && isNativeHost(fixed.host) && fixed.endpoint === dataReportPins.endpoint
+            requireValue(matchesMcpEndpoint(fixed) && isNativeHost(fixed.host)
                 && same(connectionOf(fixed), this.host.connection), 'ScopedReportConnectionMismatch', 'host');
             const run = await this.store.loadRun(fixed.runId);
             requireValue(same(run.identity, fixed) && run.revision === revision && !run.cancelled, 'ScopedReportRunMismatch', 'run');

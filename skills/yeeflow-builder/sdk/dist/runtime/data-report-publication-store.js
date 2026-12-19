@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { parseMcpBody } from '../adapters/index.js';
 import pins from '../contracts/native-data-report.generated.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { WORKFLOW_LIFECYCLE_TOOLS } from '../contracts/workflow-lifecycle-tools.js';
 import { deepFreeze, exact, int64, object, requireValue, sha256 } from '../contracts/values.js';
 import { contentHash } from './content-hash.js';
@@ -135,7 +135,7 @@ export class DataReportPublicationStore {
     async prepare(identity, revision, target, read) {
         checkIdentity(identity);
         checkTarget(target);
-        requireValue(identity.environment === 'uat' && isNativeHost(identity.host) && identity.endpoint === pins.endpoint, 'DataReportPublicationHostMismatch', 'host');
+        requireValue(matchesMcpEndpoint(identity) && isNativeHost(identity.host), 'DataReportPublicationHostMismatch', 'host');
         const fixed = deepFreeze(structuredClone({ identity, target, read }));
         exact(fixed.read, ['toolName', 'contractHash', 'arguments', 'response'], [], 'read');
         requireValue(fixed.read.toolName === 'appbuilder_component_get'
@@ -185,7 +185,7 @@ export class DataReportPublicationStore {
         checkIdentity(identity);
         checkTarget(target);
         const fixed = deepFreeze(structuredClone({ identity, target }));
-        const checkHost = () => requireValue(fixed.identity.environment === 'uat' && isNativeHost(fixed.identity.host) && fixed.identity.endpoint === pins.endpoint
+        const checkHost = () => requireValue(matchesMcpEndpoint(fixed.identity) && isNativeHost(fixed.identity.host)
             && same(host.connection, connectionOf(fixed.identity)) && host.declarations.componentGet && host.declarations.componentPublish, 'DataReportPublicationHostMismatch', 'host');
         checkHost();
         signal?.throwIfAborted();

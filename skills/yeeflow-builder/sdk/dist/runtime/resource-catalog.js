@@ -55,7 +55,7 @@ export class LocalResourceCatalog {
     constructor(options) {
         // A directory alone cannot select a version or trust a replaced lock.
         requireValue(options.lock.formatVersion === '1.0' && options.lock.sdkVersion === '0.1.0' && options.lock.protocolVersion === '1.0'
-            && /^uat-[a-f0-9]{64}$/.test(options.lock.resourceVersion), 'ReleaseVersionMismatch', 'lock');
+            && /^(?:uat|production)-[a-f0-9]{64}$/.test(options.lock.resourceVersion), 'ReleaseVersionMismatch', 'lock');
         sha256(options.lock.packageSha256);
         sha256(options.lock.manifestSha256);
         this.releaseDirectory = options.releaseDirectory;

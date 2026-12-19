@@ -63,7 +63,7 @@ When reporting a workflow capability gap, name the selected object's operation a
 
 For each approval assignee, add a separate item to `usertaskassignment`. For a confirmed group, compile one flow segment with `type: "usergroup"`, `param.id` set to the resolved group ID, `prop: "Users_ID"`, and `label: "<group name>:All users"`. Copy validation.html from workflow compile-expression verbatim, preserving its internal encoding. Do not HTML-escape the wrapper again. Use the resulting HTML as the `value` of a `type: "user", method: "expression"` item, and prefix that HTML with `User: ` in its `title`. For a confirmed job position, use `type: "position", method: "position"` with its ID in `position` and a `Job position: <position name>` title. Use the node schema's position methods when the plan scopes the assignment by department or location.
 
-## UAT procedures
+## Execution procedures
 
 Use these procedures when the current release exposes the specified route and commands.
 

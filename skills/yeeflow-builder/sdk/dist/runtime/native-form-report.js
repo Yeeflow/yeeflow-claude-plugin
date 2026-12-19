@@ -1,6 +1,6 @@
 import { openCurrentResourceAuthority } from './current-resource-authority.js';
 import { captureCatalogLock } from './catalog-binding.js';
-import { isNativeHost } from '../contracts/native-host.js';
+import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
 import { assertJson, deepFreeze, exact, object, ProtocolError, requireValue, sha256, text } from '../contracts/values.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
 import { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateOfflineFormReportCandidate, prepareFormReport, prepareFormReportUpdate, validateFormReportSource, projectReportVariables } from '../core/index.js';
@@ -66,7 +66,7 @@ export class NativeFormReportAdapter {
     constructor(connection, logger) {
         this.logger = logger;
         checkConnection(connection);
-        requireValue(isNativeHost(connection.host) && connection.environment === 'uat' && connection.endpoint === pins.endpoint, 'ReportAdapterBindingMismatch', 'connection');
+        requireValue(isNativeHost(connection.host) && matchesMcpEndpoint(connection), 'ReportAdapterBindingMismatch', 'connection');
         this.connection = deepFreeze(structuredClone(connection));
         Object.freeze(this);
     }
