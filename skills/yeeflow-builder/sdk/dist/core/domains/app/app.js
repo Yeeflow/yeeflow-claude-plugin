@@ -232,13 +232,15 @@ function assembleAppearance(patch, prior, context) {
     return { attrs: json(attrs), validationBaseline: json(validationBaseline) };
 }
 export function prepareAppSettings(input) {
-    exact(input, ['baseline', 'category', 'patch', 'references', 'resources'], ['appearanceAssembly', 'reorderMenus', 'removeEmptyMenuGroupIds'], 'input');
+    exact(input, ['baseline', 'category', 'patch', 'references', 'resources'], ['appearanceAssembly', 'reorderMenus', 'removeEmptyMenuGroupIds', 'removeMenuItemIds'], 'input');
     validateAppBaseline(input.baseline);
     requireValue(input.appearanceAssembly === undefined || input.category === 'Appearance', 'AppAppearanceContextCategory', 'appearanceAssembly');
     requireValue(input.reorderMenus === undefined || input.category === 'Menus' && typeof input.reorderMenus === 'boolean', 'AppMenuContextCategory', 'reorderMenus');
     requireValue(input.removeEmptyMenuGroupIds === undefined || input.category === 'Menus' && Array.isArray(input.removeEmptyMenuGroupIds) && input.removeEmptyMenuGroupIds.length > 0, 'AppMenuContextCategory', 'removeEmptyMenuGroupIds');
+    requireValue(input.removeMenuItemIds === undefined || input.category === 'Menus' && Array.isArray(input.removeMenuItemIds)
+        && input.removeMenuItemIds.length > 0, 'AppMenuContextCategory', 'removeMenuItemIds');
     const baseline = input.baseline.definition, definition = structuredClone(baseline), patch = structuredClone(object(input.patch, 'patch'));
-    requireValue((Object.keys(patch).length > 0 || !!input.removeEmptyMenuGroupIds?.length) && Array.isArray(input.references), 'EmptyAppSettingsPatch', 'patch');
+    requireValue((Object.keys(patch).length > 0 || !!input.removeEmptyMenuGroupIds?.length || !!input.removeMenuItemIds?.length) && Array.isArray(input.references), 'EmptyAppSettingsPatch', 'patch');
     if (input.category === 'Info') {
         exact(patch, [], ['Title', 'Description', 'IconUrl'], 'patch');
         for (const [key, value] of Object.entries(patch)) {
@@ -273,11 +275,11 @@ export function prepareAppSettings(input) {
         }
         if (input.category === 'Menus') {
             exact(patch, [], ['sort', 'sortVer', 'closeautoadd'], 'patch');
-            if (Object.hasOwn(patch, 'sort') || input.removeEmptyMenuGroupIds !== undefined) {
+            if (Object.hasOwn(patch, 'sort') || input.removeEmptyMenuGroupIds !== undefined || input.removeMenuItemIds !== undefined) {
                 if (!Object.hasOwn(patch, 'sort'))
                     patch.sort = [];
                 requireValue(Array.isArray(patch.sort) && (layout.sort === undefined || Array.isArray(layout.sort)), 'AppMenuCollectionType', 'sort');
-                layout.sort = mergeAppMenus(layout.sort ?? [], patch.sort, input.baseline.identity, input.references, input.reorderMenus, input.removeEmptyMenuGroupIds);
+                layout.sort = mergeAppMenus(layout.sort ?? [], patch.sort, input.baseline.identity, input.references, input.reorderMenus, input.removeEmptyMenuGroupIds, input.removeMenuItemIds);
                 if (layout.sortVer === undefined)
                     layout.sortVer = 1;
                 if (layout.closeautoadd === undefined)

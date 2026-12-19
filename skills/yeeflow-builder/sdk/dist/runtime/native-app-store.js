@@ -24,7 +24,7 @@ export class NativeAppStoreAdapter {
     }
     capabilities() {
         return deepFreeze({ object: 'App', storeIntegration: 'OriginalLocalStepStore', nativeCreate: true,
-            nativeUpdate: ['Info', 'Appearance/header-navigation', 'Appearance/custom-colors-fonts', 'Css', 'Menus/append-empty-top-level-group', 'Menus/move-existing-items', 'Menus/icons-display-names', 'Menus/process-items', 'Menus/verified-components', 'Group', 'Metadata', 'Tag', 'Theme/master'],
+            nativeUpdate: ['Info', 'Appearance/header-navigation', 'Appearance/custom-colors-fonts', 'Css', 'Menus/append-empty-top-level-group', 'Menus/move-existing-items', 'Menus/icons-display-names', 'Menus/process-items', 'Menus/remove-items', 'Menus/remove-empty-groups', 'Menus/verified-components', 'Group', 'Metadata', 'Tag', 'Theme/master'],
             navigation: 'GroupsMoveIconsDisplayNamesAndVerifiedComponents',
             runtimeProofRequired: true, clientResourceIds: true, controlThemeCreate: false, permissions: false, groupMembers: false,
             publication: false, automaticReplay: false, automaticReadback: false });

@@ -9,7 +9,9 @@ import { createHash } from 'node:crypto';
 import { assertJson, canonicalJson, exact, object, requireValue, sha256, text } from '../contracts/values.js';
 export const APP_EXECUTION_BINDING = pins.adapterBinding;
 // Compare every saved entry, including its extensions. Only an explicit move may change its parent.
-function validateMenuUpdate(before, after, reorder) {
+function validateMenuUpdate(before, after, settings) {
+    const reorder = settings.reorderMenus === true;
+    const removed = new Set([...(settings.removeMenuItemIds ?? []), ...(settings.removeEmptyMenuGroupIds ?? [])]);
     function entries(nodes, parent = '') {
         return nodes.flatMap(raw => {
             const node = object(raw, 'menu');
@@ -30,6 +32,10 @@ function validateMenuUpdate(before, after, reorder) {
     }
     const remaining = entries(after);
     for (const old of entries(before)) {
+        if (removed.has(old.id)) {
+            requireValue(!remaining.some(item => item.id === old.id), 'AppMenuRemovalConflict', old.id);
+            continue;
+        }
         const index = remaining.findIndex(item => item.fixed === old.fixed);
         requireValue(index >= 0, 'AppMenuProtectedFields', old.id);
         remaining.splice(index, 1);
@@ -78,12 +84,12 @@ export function appExecutionArguments(input) {
         const settings = input.preparation.input;
         prepared = prepareAppSettings({ ...settings, resources: input.resources });
         if (settings.category === 'Menus') {
-            const patch = exact(settings.patch, ['sort'], [], 'patch');
+            const patch = exact(settings.patch, [], ['sort'], 'patch');
             const before = object(settings.baseline.definition.LayoutView ?? {}, 'LayoutView').sort ?? [];
             const after = object(object(prepared.definition, 'application').LayoutView, 'LayoutView').sort;
-            requireValue(settings.removeEmptyMenuGroupIds === undefined && Array.isArray(patch.sort) && patch.sort.length > 0
+            requireValue((!!settings.removeMenuItemIds?.length || !!settings.removeEmptyMenuGroupIds?.length || Array.isArray(patch.sort) && patch.sort.length > 0)
                 && Array.isArray(before) && Array.isArray(after), 'AppMenuPatchInvalid', 'sort');
-            validateMenuUpdate(before, after, settings.reorderMenus === true);
+            validateMenuUpdate(before, after, settings);
         }
     }
     else {

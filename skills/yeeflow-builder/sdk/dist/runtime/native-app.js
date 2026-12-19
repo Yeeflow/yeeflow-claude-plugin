@@ -98,7 +98,7 @@ export class NativeAppAdapter {
         Object.defineProperty(this, 'publication', { value: this.publication, enumerable: true, writable: false, configurable: false });
     }
     capabilities() {
-        return deepFreeze({ object: 'app', prepareCreate: true, prepareSettings: ['Info', 'Appearance/header-navigation', 'Appearance/custom-colors-fonts', 'Appearance/global-colors-fonts', 'Menus/numeric-components-classes', 'Menus/icons-display-names', 'Menus/process-items', 'Css', 'Theme/master', 'Group', 'Metadata', 'Tag'],
+        return deepFreeze({ object: 'app', prepareCreate: true, prepareSettings: ['Info', 'Appearance/header-navigation', 'Appearance/custom-colors-fonts', 'Appearance/global-colors-fonts', 'Menus/numeric-components-classes', 'Menus/icons-display-names', 'Menus/process-items', 'Menus/remove-items', 'Menus/remove-empty-groups', 'Css', 'Theme/master', 'Group', 'Metadata', 'Tag'],
             nativeCreate: false, nativeUpdate: false, identityRules: 'UserConfirmedPluginPublication',
             formalIdentity: this.publication ? 'BoundResponseAnalysis' : 'PublicationAndActionContextRequired',
             nativeBlockers: ['LocalFacadeRequiresOriginalAppStoreAdapter'], issueId: pins.safety.issueId,

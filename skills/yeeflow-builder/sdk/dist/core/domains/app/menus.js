@@ -25,9 +25,26 @@ export function appMenuValidationBaseline(prior, updated) {
     return align(updated);
 }
 /** Move a resource by its identity; preserve omitted siblings and extensions. */
-export function mergeAppMenus(prior, patches, identity, references, reorder = false, removeEmptyGroupIds = []) {
+export function mergeAppMenus(prior, patches, identity, references, reorder = false, removeEmptyGroupIds = [], removeItemIds = []) {
     const originals = flatten(prior), requested = flatten(patches), requestedIds = new Set(requested.map(key));
     requireValue(requestedIds.size === requested.length, 'DuplicateAppMenu', 'sort');
+    // The saved menu is authoritative even when its target no longer exists.
+    const removals = new Set([...removeItemIds, ...removeEmptyGroupIds]);
+    requireValue(removals.size === removeItemIds.length + removeEmptyGroupIds.length, 'DuplicateAppMenuRemoval', 'Menus');
+    for (const id of removals) {
+        requireValue(text(id, 'menu/removal').trim().length > 0 && !requestedIds.has(id), 'AppMenuRemovalConflict', id);
+        const matches = originals.filter(node => key(node) === id);
+        requireValue(matches.length === 1, 'AppMenuRemovalNotUnique', id);
+        const saved = object(matches[0], 'menu');
+        requireValue((saved.AppID === undefined || saved.AppID === identity.appId || saved.AppID === String(identity.appId))
+            && (saved.ListSetID === undefined || saved.ListSetID === identity.listSetId), 'WrongAppMenuOwner', id);
+        if (removeItemIds.includes(id)) {
+            requireValue((saved.Type === 'link' ? saved.ID === id : movable(matches[0]) && saved.ListID === id)
+                && (saved.list == null || Array.isArray(saved.list) && saved.list.length === 0), 'AppMenuLeafRequired', id);
+        }
+        else
+            requireValue(saved.Type === 'classes', 'AppMenuGroupMissing', id);
+    }
     const oldResources = originals.filter(movable), resources = new Map(oldResources.map(node => [key(node), node]));
     const duplicates = new Set(oldResources.filter(node => oldResources.filter(other => key(other) === key(node)).length > 1).map(key));
     requireValue(![...duplicates].some(id => requestedIds.has(id)), 'AmbiguousAppMenuResource', 'sort');
@@ -136,25 +153,26 @@ export function mergeAppMenus(prior, patches, identity, references, reorder = fa
         })
         && originals.every(node => !requestedIds.has(key(node)));
     const result = appendEmptyGroups ? [...structuredClone(prior), ...level([], patches)] : level(prior, patches);
-    requireValue(new Set(removeEmptyGroupIds).size === removeEmptyGroupIds.length, 'DuplicateAppMenuRemoval', 'removeEmptyMenuGroupIds');
-    for (const id of removeEmptyGroupIds) {
-        text(id, 'removeEmptyMenuGroupIds');
-        requireValue(originals.some(node => key(node) === id && object(node, 'menu').Type === 'classes'), 'AppMenuGroupMissing', id);
-        const remove = (nodes) => {
-            const index = nodes.findIndex(node => key(node) === id && object(node, 'menu').Type === 'classes');
-            if (index >= 0) {
-                const children = object(nodes[index], 'menu').list;
-                requireValue(Array.isArray(children) && children.length === 0, 'AppMenuGroupNotEmpty', id);
-                nodes.splice(index, 1);
-                return true;
-            }
-            return nodes.some(node => Array.isArray(object(node, 'menu').list) && remove(object(node, 'menu').list));
-        };
-        requireValue(remove(result), 'AppMenuGroupMissing', id);
+    // Items precede groups so an explicitly selected parent can become empty in this edit.
+    function remove(nodes, id) {
+        const index = nodes.findIndex(node => key(node) === id);
+        if (index < 0)
+            return nodes.some(node => {
+                const children = object(node, 'menu').list;
+                return Array.isArray(children) && remove(children, id);
+            });
+        const node = object(nodes[index], 'menu');
+        if (node.Type === 'classes')
+            requireValue(Array.isArray(node.list) && node.list.length === 0, 'AppMenuGroupNotEmpty', id);
+        nodes.splice(index, 1);
+        return true;
     }
+    for (const id of removals)
+        requireValue(remove(result, id), 'AppMenuRemovalConflict', id);
     const ids = new Set();
     for (const node of flatten(result)) {
         const id = key(node);
+        requireValue(!removals.has(id), 'AppMenuRemovalConflict', id);
         requireValue(!ids.has(id) || resource(node) && duplicates.has(id), 'DuplicateAppMenu', id);
         ids.add(id);
     }
