@@ -134,8 +134,14 @@ export class NativeAppStoreAdapter {
         signal?.throwIfAborted();
         return { run, step, state, request, input };
     }
-    async submitHandoff(store, revision, stepKey, attempt, scopes, signal) {
+    async submitHandoff(store, revision, stepKey, attempt, scopes, signal, freshRead) {
+        const observed = structuredClone(freshRead);
         const fixed = await this.fixed(store, revision, stepKey, attempt, scopes, signal);
+        const preparation = fixed.input.preparation;
+        if (observed && preparation.kind === 'Settings') {
+            const { baseline } = await this.resolveIdentity(store, revision, stepKey, observed);
+            requireValue(same(baseline.wire, preparation.input.baseline.wire), 'AppSettingsBaselineChanged', 'response');
+        }
         return store.fileHandoff(this.identity, revision, stepKey, attempt, 'Submit', fixed.request.binding, connectionOf(this.identity));
     }
     async dispatchGate(store, revision, action, scopes, signal) {

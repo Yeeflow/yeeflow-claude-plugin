@@ -1,19 +1,24 @@
+import { parseMcpBody, readBusinessCopilotDeployments } from '../adapters/index.js';
 import { join } from 'node:path';
 import { assertAkAgentSecretFree } from '../contracts/agent-secret-boundary.js';
-import { assertJson, canonicalJson, deepFreeze, exact, int64, requireValue, sha256, text } from '../contracts/values.js';
+import { assertJson, canonicalJson, deepFreeze, exact, int64, object, requireValue, sha256, text } from '../contracts/values.js';
 import { contentHash } from './content-hash.js';
 import { checkScopedBusinessAction } from './scoped-business-components.js';
 import { observeScopedBusinessComponentResponse } from './scoped-business-components.js';
 import { LocalWriter, atomicReplace, errorCode, privateDirectory, readPrivate } from './step-file.js';
 function decodeOutcome(value, call) {
     const result = exact(value, ['status', 'requestHash'], ['responseHash', 'resourceId', 'definitionHash', 'identityConfirmed',
-        'deploymentId', 'deploymentStatus', 'originalResponseHash'], 'outcome');
+        'deploymentId', 'deploymentStatus', 'pendingDeploymentId', 'originalResponseHash'], 'outcome');
     checkScopedBusinessAction(call, call.run, sha256(result.requestHash));
     const { action } = call;
     const save = action.operation === 'Create' || action.operation === 'Update';
     switch (result.status) {
         case 'Unknown':
-            exact(result, ['status', 'requestHash'], ['originalResponseHash'], 'outcome');
+            exact(result, ['status', 'requestHash'], ['originalResponseHash', 'pendingDeploymentId'], 'outcome');
+            if (result.pendingDeploymentId !== undefined) {
+                const id = int64(result.pendingDeploymentId);
+                requireValue(action.operation === 'Deploy' && (!action.arguments.deploymentId || action.arguments.deploymentId === id), 'BusinessComponentOutcomeMismatch', 'outcome');
+            }
             break;
         case 'PermissionDenied':
             exact(result, ['status', 'requestHash', 'responseHash'], ['originalResponseHash'], 'outcome');
@@ -186,7 +191,7 @@ export class NativeBusinessComponentStore {
             await atomicReplace(join(directory, 'outcome.json'), canonicalJson(unknown));
             try {
                 const observed = decodeOutcome(await invoke(), call);
-                if (observed.status !== 'Unknown') {
+                if (observed.status !== 'Unknown' || 'pendingDeploymentId' in observed) {
                     assertJson(observed);
                     await atomicReplace(join(directory, 'outcome.json'), canonicalJson(observed));
                 }
@@ -200,6 +205,48 @@ export class NativeBusinessComponentStore {
     async recoverClaimWriter(call, expectedToken) {
         requireValue(await this.lookup(call), 'BusinessComponentClaimMissing', 'action');
         await new LocalWriter(await privateDirectory(this.actionDirectory(call))).recover(expectedToken);
+    }
+    /** Rebuild the verified receipt in memory. Never persist permission principals or return them to the CLI. */
+    deploymentReceipt(call, evidence, outcome) {
+        const { action } = call;
+        requireValue(action.operation === 'Deploy', 'BusinessComponentReadbackUnsupported', 'action');
+        const reads = exact(evidence, ['deploymentsResponse', 'permissionsResponse'], ['originalResponse'], 'deploymentReadback');
+        const expected = action.arguments;
+        let id;
+        if ('originalResponseHash' in outcome) {
+            // Existing CLI runs retain only the digest of the exact response envelope.
+            requireValue(reads.originalResponse && outcome.originalResponseHash === contentHash(reads.originalResponse), 'BusinessComponentOriginalResponseMismatch', 'originalResponse');
+            const original = object(parseMcpBody(reads.originalResponse), 'originalResponse');
+            id = int64(original.DeploymentId);
+            requireValue(original.Status === 'Unknown' && (!expected.deploymentId || expected.deploymentId === id), 'CopilotDeploymentReceiptMismatch', 'DeploymentId');
+        }
+        else {
+            requireValue('pendingDeploymentId' in outcome, 'BusinessComponentOriginalResponseMismatch', 'originalResponse');
+            id = int64(outcome.pendingDeploymentId);
+        }
+        const list = reads.deploymentsResponse;
+        const scope = { applicationId: expected.targetApplicationId, listSetId: expected.targetApplicationId, appId: action.targetAppId };
+        const deployments = readBusinessCopilotDeployments(scope, list, expected.sourceCopilotId);
+        const index = deployments.items.findIndex(item => item.id === id && item.status === expected.status);
+        requireValue(deployments.isComplete && index >= 0, 'CopilotDeploymentReceiptMismatch', 'deployments');
+        const items = object(parseMcpBody(list), 'deployments').Items;
+        return { structuredContent: { Status: 'Deployed', DeploymentId: id, Deployment: items[index],
+                Permissions: parseMcpBody(reads.permissionsResponse) } };
+    }
+    async reconcileDeployment(call, evidence) {
+        const directory = await privateDirectory(this.actionDirectory(call));
+        return new LocalWriter(directory).withWriter(async () => {
+            const current = await this.lookup(call);
+            requireValue(current, 'BusinessComponentClaimMissing', 'action');
+            if (current.status !== 'Unknown')
+                return current;
+            const receipt = this.deploymentReceipt(call, evidence, current);
+            const verified = observeScopedBusinessComponentResponse(call, call.run, call.requestHash, receipt);
+            requireValue(verified.status === 'Deployed', 'CopilotDeploymentReceiptMismatch', 'deploymentReadback');
+            const accepted = 'originalResponseHash' in current ? { ...verified, originalResponseHash: current.originalResponseHash } : verified;
+            await atomicReplace(join(directory, 'outcome.json'), canonicalJson(accepted));
+            return accepted;
+        });
     }
     async recordReadback(call, next) {
         const directory = await privateDirectory(this.actionDirectory(call));

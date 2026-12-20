@@ -279,7 +279,10 @@ export function observeScopedBusinessComponentResponse(call, claimedRun, claimed
         }
         else if (call.action.operation === 'Deploy') {
             const { action } = call, expected = action.arguments;
-            const deployment = object(body.Deployment, 'Deployment'), deploymentId = int64(body.DeploymentId);
+            const deploymentId = int64(body.DeploymentId);
+            if (body.Status === 'Unknown' && (!expected.deploymentId || expected.deploymentId === deploymentId))
+                return deepFreeze({ status: 'Unknown', requestHash, pendingDeploymentId: deploymentId });
+            const deployment = object(body.Deployment, 'Deployment');
             requireValue(body.Status === 'Deployed' && deployment.Id === deploymentId && deployment.SourceCopilotId === expected.sourceCopilotId
                 && (deployment.SourceApplicationId === undefined || deployment.SourceApplicationId === expected.sourceApplicationId)
                 && deployment.TargetApplicationId === expected.targetApplicationId && deployment.Status === expected.status

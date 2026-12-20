@@ -573,6 +573,23 @@ export class NativeBusinessComponentExecutor {
     }
     async reconcileSave(context, call, signal) {
         const { action } = call;
+        if (action.operation === 'Deploy') {
+            checkScopedBusinessAction(call, context.run, call.requestHash);
+            requireValue(same(context.scope, call.scope) && context.actionKey !== call.actionKey, 'BusinessComponentReadbackUnsupported', 'action');
+            const { targetApplicationId: applicationId, sourceCopilotId } = action.arguments;
+            const target = { applicationId, listSetId: applicationId, appId: action.targetAppId };
+            const { run } = await this.authorize(context, { operation: 'ReconcileDeployment', resourceId: action.resourceId,
+                target, requestHash: call.requestHash }, signal);
+            const current = await this.store.lookup(call);
+            requireValue(current, 'BusinessComponentClaimMissing', 'action');
+            if (current.status !== 'Unknown' || !('pendingDeploymentId' in current))
+                return current;
+            const deploymentsResponse = await this.read('appbuilder_copilot_deployments_list', { applicationId, sourceCopilotId }, run, signal);
+            const permissionsResponse = await this.read('appbuilder_component_permissions_get', { applicationId, component: 'CopilotDeployment', componentId: int64(current.pendingDeploymentId) }, run, signal);
+            const evidence = { deploymentsResponse, permissionsResponse };
+            assertJson(evidence);
+            return this.store.reconcileDeployment(call, evidence);
+        }
         requireValue((action.operation === 'Create' || action.operation === 'Update') && same(context.scope, call.scope)
             && (context.actionKey !== call.actionKey), 'BusinessComponentReadbackUnsupported', 'action');
         const { componentType } = action.arguments;

@@ -213,8 +213,8 @@ const keys = {
     "app store-prepare-create": ["identity", "revision", "stepKey", "appSource", "appAllowedScopes", "appReads", "appCreateInput"],
     "app store-prepare-settings": ["identity", "revision", "stepKey", "appSource", "appAllowedScopes", "appSettingsInput", "response"],
     "app store-prepare-resources": ["identity", "revision", "stepKey", "appSource", "appAllowedScopes", "appResourceInput", "appResourceBaseline"],
-    "app store-submit-handoff": ["identity", "revision", "stepKey", "attempt", "appAllowedScopes"],
-    "app store-dispatch-gate": ["identity", "revision", "action", "appAllowedScopes"],
+    "app store-submit-handoff": ["identity", "revision", "stepKey", "attempt", "appAllowedScopes", "response", "compactAppResult"],
+    "app store-dispatch-gate": ["identity", "revision", "action", "appAllowedScopes", "compactAppResult"],
     "app store-accept-response": ["identity", "revision", "action", "response", "appAllowedScopes"],
     "app store-resolve-identity": ["identity", "revision", "stepKey", "response"],
     "app store-confirmed-identity": ["identity", "stepKey"],
@@ -1197,10 +1197,16 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
         if (command === 'app store-confirmed-identity')
             return { status: 'Ready', formalIdentity: await app.confirmedApp(store, required(fixed.stepKey, 'stepKey')) };
         const revision = required(fixed.revision, 'revision'), scopes = required(fixed.appAllowedScopes, 'appAllowedScopes');
-        if (command === 'app store-submit-handoff')
-            return { status: 'Accepted', ...await app.submitHandoff(store, revision, required(fixed.stepKey, 'stepKey'), required(fixed.attempt, 'attempt'), scopes, signal) };
-        if (command === 'app store-dispatch-gate')
-            return { status: 'Ready', ...await app.dispatchGate(store, revision, required(fixed.action, 'action'), scopes, signal) };
+        if (command === 'app store-submit-handoff') {
+            const handoff = await app.submitHandoff(store, revision, required(fixed.stepKey, 'stepKey'), required(fixed.attempt, 'attempt'), scopes, signal, fixed.response);
+            return fixed.compactAppResult === true ? { status: 'Accepted', revision: handoff.run.revision, action: handoff.action }
+                : { status: 'Accepted', ...handoff };
+        }
+        if (command === 'app store-dispatch-gate') {
+            const claim = await app.dispatchGate(store, revision, required(fixed.action, 'action'), scopes, signal);
+            return fixed.compactAppResult === true ? { status: 'Ready', revision: claim.run.revision, action: claim.action, call: claim.call }
+                : { status: 'Ready', ...claim };
+        }
         if (command === 'app store-accept-response')
             return { ...summary((await app.acceptResponse(store, revision, required(fixed.action, 'action'), required(fixed.response, 'response'), scopes)).run) };
         const source = required(fixed.appSource, 'appSource'), catalog = new LocalResourceCatalog(source), stepKey = required(fixed.stepKey, 'stepKey');

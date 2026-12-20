@@ -220,14 +220,20 @@ export class BusinessComponentCliAdapter {
         const binding = this.deploymentBinding(ctx.run, raw.availableHostTools);
         return this.store.prepare(prepareScopedCopilotDeployment(ctx, id, source, target, { status: 'Disabled' }, binding));
     }
+    async confirmedDisabled(disabled, value) {
+        const raw = need(value, 'disabledResponse');
+        const disabledOutcome = await this.store.lookup(disabled);
+        requireValue(disabledOutcome?.status === 'Deployed' && disabledOutcome.deploymentStatus === 'Disabled', 'CopilotDeploymentDisabledReceiptMismatch', 'disabledResponse');
+        const disabledResponse = Object.hasOwn(object(raw, 'disabledResponse'), 'originalResponse')
+            ? this.store.deploymentReceipt(disabled, raw, disabledOutcome) : response(raw, 'disabledResponse');
+        requireValue(disabledOutcome.responseHash === contentHash(parseMcpBody(disabledResponse)), 'CopilotDeploymentDisabledReceiptMismatch', 'disabledResponse');
+        return { disabledResponse, disabledOutcome };
+    }
     async prepareDeploymentAccess(raw) {
         const ctx = deploymentContext(raw, this.catalog), id = int64(raw.resourceId, 'resourceId');
         const disabled = object(raw.disabledAction, 'disabledAction');
         requireValue(disabled.action.operation === 'Deploy' && disabled.action.arguments.status === 'Disabled', 'CopilotDeploymentStageMismatch', 'disabledAction');
-        const disabledResponse = response(need(raw.disabledResponse, 'disabledResponse'), 'disabledResponse');
-        const savedDisabledReceipt = await this.store.lookup(disabled);
-        requireValue(savedDisabledReceipt?.status === 'Deployed' && savedDisabledReceipt.deploymentStatus === 'Disabled'
-            && savedDisabledReceipt.responseHash === contentHash(parseMcpBody(disabledResponse)), 'CopilotDeploymentDisabledReceiptMismatch', 'disabledResponse');
+        const { disabledResponse } = await this.confirmedDisabled(disabled, raw.disabledResponse);
         const receipt = observeScopedBusinessComponentResponse(disabled, ctx.run, disabled.requestHash, disabledResponse);
         requireValue(receipt.status === 'Deployed' && receipt.deploymentStatus === 'Disabled', 'CopilotDeploymentNotConfirmed', 'disabledResponse');
         const prepared = prepareNativeComponentPermissions(object(raw.permissionInput, 'permissionInput'));
@@ -249,10 +255,7 @@ export class BusinessComponentCliAdapter {
         const ctx = deploymentContext(raw, this.catalog), id = int64(raw.resourceId, 'resourceId'), target = object(raw.target, 'target');
         const disabled = object(raw.disabledAction, 'disabledAction');
         const accessReadback = response(need(raw.accessReadback, 'accessReadback'), 'accessReadback');
-        const disabledResponse = response(need(raw.disabledResponse, 'disabledResponse'), 'disabledResponse');
-        const disabledOutcome = await this.store.lookup(disabled);
-        requireValue(disabledOutcome?.status === 'Deployed' && disabledOutcome.deploymentStatus === 'Disabled'
-            && disabledOutcome.responseHash === contentHash(parseMcpBody(disabledResponse)), 'CopilotDeploymentDisabledReceiptMismatch', 'disabledResponse');
+        const { disabledResponse, disabledOutcome } = await this.confirmedDisabled(disabled, raw.disabledResponse);
         const source = deploymentSource(raw, ctx);
         if (raw.preserveAccess !== undefined) {
             requireValue(raw.accessAction === undefined && raw.permissionPreparation === undefined, 'CopilotDeploymentStageMismatch', 'preserveAccess');
@@ -338,6 +341,8 @@ export class BusinessComponentCliAdapter {
         const call = await this.store.restoreClaimed(run, actionKey, requestHash);
         if (!call)
             return null;
+        if (call.action.operation === 'Deploy')
+            return this.store.reconcileDeployment(call, freshBaselineResponse);
         if (call.action.operation !== 'Create' && call.action.operation !== 'Update')
             requireValue(false, 'BusinessComponentReadbackUnsupported', 'action');
         const current = await this.store.lookup(call);

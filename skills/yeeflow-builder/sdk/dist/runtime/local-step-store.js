@@ -316,7 +316,7 @@ export class LocalStepStore {
         return Boolean(source && attempt.pausedBy === source && attempt.state === 'WaitingManual'
             && !attempt.result && !attempt.fileAction && attempt.uncertainty?.error?.code === 'DependencyPaused');
     }
-    async targetAvailable(run, step) {
+    async targetAvailable(run, step, request = currentAttempt(step).prepared?.request) {
         const key = targetKey(run, step);
         for (const existing of await this.allRuns())
             for (const other of existing.steps) {
@@ -332,10 +332,21 @@ export class LocalStepStore {
                 if (existing.cancelled && this.dependencyPaused(previous))
                     continue;
                 if (existing.identity.runId === run.identity.runId) {
-                    if (dependsOn(run, step, other.definition.stepKey) && previous.state === 'Succeeded')
+                    if (dependsOn(run, step, other.definition.stepKey) && previous.state === 'Succeeded' && step.definition.objectKind !== 'Fields')
                         continue;
                     if (dependsOn(run, other, step.definition.stepKey) && ['Pending', 'Prepared'].includes(previous.state))
                         continue;
+                }
+                // Fields targets the list for mutual exclusion. Only the submitted field IDs are created.
+                if (previous.state === 'Succeeded' && step.definition.objectKind === 'Fields' && step.definition.operation === 'Create') {
+                    const input = request?.candidate.input;
+                    if (input?.objectKind === 'Fields') {
+                        const prior = previous.prepared?.request?.candidate.input;
+                        requireValue(prior?.objectKind === 'Fields', 'AlreadySucceededTarget', step.definition.stepKey);
+                        const created = new Set(prior.definition.Upserts.map(field => field.FieldID));
+                        requireValue(input.definition.Upserts.every(field => !created.has(field.FieldID)), 'AlreadySucceededTarget', step.definition.stepKey);
+                    }
+                    continue;
                 }
                 requireValue(previous.state === 'Succeeded' ? step.definition.operation !== 'Create' : previous.state === 'Failed' && previous.noWrite, previous.state === 'Succeeded' ? 'AlreadySucceededTarget' : 'SharedTargetPausedOrOwned', step.definition.stepKey);
             }
@@ -489,7 +500,7 @@ export class LocalStepStore {
         return this.locked(async () => {
             const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
             requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === 'Pending', 'StepNotPreparable', stepKey);
-            await this.targetAvailable(run, step);
+            await this.targetAvailable(run, step, fixed.request);
             signal?.throwIfAborted();
             const snapshots = [];
             for (const source of fixed.sources) {

@@ -510,9 +510,14 @@ export async function executeObjectPlanCommand(command, raw, projectRoot, releas
             requireValue(attempt.prepared?.objectPlanHash === planHash, 'ObjectPlanPreparationMismatch', step.stepKey);
             const keys = commandInputs[action.path.handoff];
             const available = { ...execution.input, identity, revision, stepKey: step.stepKey, attempt: attempt.attempt };
-            const input = Object.fromEntries(keys.filter(key => available[key] !== undefined).map(key => [key, available[key]]));
+            // The full application baseline is already bound to the prepared request.
+            const handoffKeys = action.path.handoff === 'app store-submit-handoff'
+                ? keys.filter(key => key !== 'response' && key !== 'compactAppResult') : keys;
+            const input = Object.fromEntries(handoffKeys.filter(key => available[key] !== undefined).map(key => [key, available[key]]));
+            if (action.path.handoff === 'app store-submit-handoff' && 'category' in step.target && step.target.category === 'Menus')
+                input.compactAppResult = true;
             return { ...base, status: 'Prepared', steps: [details], next: { command: action.path.handoff,
-                    input: { ...input, directory: store.directory }, remainingInputKeys: keys.filter(key => !Object.hasOwn(input, key)) } };
+                    input: { ...input, directory: store.directory }, remainingInputKeys: handoffKeys.filter(key => !Object.hasOwn(input, key)) } };
         }
         if (attempt.state === 'Failed' && attempt.noWrite?.source === 'VerifiedReadback') {
             return { ...base, status: 'RepairRequired', steps: [details], next: { command: 'run new-attempt',

@@ -433,7 +433,10 @@ export function validateDashboardPage(definition, target, source, resources, bas
     validateDashboardResources(resources);
     text(definition.Title, 'Title');
     const page = object(definition.LayoutView, 'LayoutView');
-    requireValue(page.ver === 2 && typeof page.title === 'string' && Array.isArray(page.children) && Array.isArray(page.exts), 'DashboardPageInvalid', 'LayoutView');
+    requireValue(page.ver === 2, 'DashboardPageInvalid', '/LayoutView/ver');
+    requireValue(typeof page.title === 'string', 'DashboardPageInvalid', '/LayoutView/title');
+    requireValue(Array.isArray(page.children), 'DashboardPageInvalid', '/LayoutView/children');
+    requireValue(Array.isArray(page.exts), 'DashboardPageInvalid', '/LayoutView/exts');
     const analytics = dashboardAnalyticsEntries(page);
     const hasDimensionChart = analytics.some(({ control }) => dimensionCharts.includes(String(control.type)));
     const documents = new Set(controlTreeEntries(page).filter(e => e.control.type === 'document-library')

@@ -75,7 +75,7 @@ Pass the returned definition to the existing validated Create route, or definiti
 
 For a submit confirmation on an existing ordinary list form, check formActionAuthoring.submitConfirmation first. When present, this SDK operation works without either designer tool. Retain the original Form read and verify the exact target and an unbound formAction.onSubmit. Use the approved Form/Update flow with formOperation=form-update and form prepare-update. Supply only `{"submitConfirmation":{"actionId":"<fresh UUID>","question":"是否确认提交？"}}` as formUpdateInput, preserving the requested question verbatim. Reuse the same UUID for the approved plan. The SDK adds a temporary variable, a confirm step and a single submit step conditional on true. Stop on an existing binding and inspect it before proposing any change. After a successful receipt, read the same Form ID and verify the binding, both steps, variable and unchanged layout. Test Add and Edit separately with authorized test data before claiming runtime success. Cancel must keep the form open without saving and confirm must submit exactly once.
 
-The Fields/Create Upserts array can contain multiple fields. Prepare every requested field type supported by the current release's schemas, samples and Hard Validation.
+The Fields/Create Upserts array can contain multiple fields. To append another batch after a confirmed save, keep the project directory and start a new approved Run for the same list. Refresh list metadata and field definitions and allocate new field IDs. Resolve any pending or uncertain write before starting the next batch. Prepare every requested field type supported by the current release's schemas, samples and Hard Validation.
 
 ## Execution procedures
 
