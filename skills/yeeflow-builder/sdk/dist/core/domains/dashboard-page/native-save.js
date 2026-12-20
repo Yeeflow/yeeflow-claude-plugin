@@ -32,7 +32,7 @@ export function prepareDashboardNativeDomain(p, resources) {
         requireValue(!i.filterPositive && i.nativeActionStep === undefined && i.stateExpression === undefined, 'DashboardSaveIntentInvalid', 'source/actions');
         const page = structuredClone(base.definition.LayoutView);
         const analytics = dashboardAnalyticsEntries(page);
-        if (analytics.some(({ control }) => ['bar-chart', 'pie-chart'].includes(String(control.type)))) {
+        if (analytics.some(({ control }) => !['summary', 'dashboard-chart'].includes(String(control.type)))) {
             requireValue(base.source?.proof === 'McpListMetadata', 'DashboardSaveRealSourceRequired', 'source');
             page.exts = analytics.map(({ control }) => {
                 assertJson(control.exts);
@@ -87,7 +87,7 @@ export function prepareDashboardNativeDomain(p, resources) {
     validateControlIds({ children: [{ id: i.actionId, type: 'action' }] });
     requireValue(!nodes.some(e => e.control.id === i.actionId), 'DashboardSaveActionIdCollision', 'id');
     validateDashboardActions(page);
-    page.actions[0].steps[0].attrs.setvar_var.id = '__temp_t24State';
+    object(page.actions[0].steps[0].attrs.setvar_var, 'setvar_var').id = '__temp_t24State';
     if (i.nativeActionStep !== undefined) {
         requireValue(i.nativeActionStep === true, 'DashboardSaveIntentInvalid', 'nativeActionStep');
         const step = page.actions[0].steps[0];

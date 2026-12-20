@@ -1,5 +1,5 @@
 export * from './registry.js';
-export { managedUpdate, managedUpdateInputs } from './managed-update.js';
+export { connectionSummaries, managedUpdate, managedUpdateInputs } from './managed-update.js';
 export { checkPlannedUpdate } from './plan-definition-checks.js';
 export * from './protocol.js';
 export * from './receipts.js';
@@ -405,6 +405,7 @@ export * from './native-workflow-node-build-guide-tool.js';
 export * from './native-workflow-node-edit-tools.js';
 export * from './native-workflow-designer-artifact-delivery.js';
 export * from './dashboard-layout.js';
+export * from './form-compose.js';
 export * from './native-app-direct-write-guard.js';
 export * from './native-get-app-settings-tool.js';
 export * from './native-save-app-settings-tool.js';

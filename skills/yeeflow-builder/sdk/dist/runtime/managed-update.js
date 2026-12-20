@@ -25,11 +25,23 @@ function read(raw, toolName, args) {
     requireValue(observation.toolName === toolName && same(observation.arguments, args) && response.isError !== true, 'ManagedReadMismatch', 'read');
     return object(parseMcpBody(response), 'response');
 }
-function connection(raw, applicationId, id) {
+function connectionInventory(raw, applicationId) {
     const body = read(raw, 'appbuilder_resource_list', { applicationId, resourceType: 'Connection' });
     requireValue(body.Status === 0 && Array.isArray(body.Data) && (body.TotalCount == null || body.TotalCount === body.Data.length), 'ConnectionInventoryIncomplete', 'Data');
-    const rows = body.Data.map(item => object(item, 'Connection'));
-    const matches = rows.filter(item => item.ID === id);
+    return body.Data.map(item => object(item, 'Connection'));
+}
+/** Host-side discovery projection. Never echo Config, raw credentials or per-user identifiers. */
+export function connectionSummaries(raw, applicationId) {
+    return connectionInventory(raw, int64(applicationId)).map(row => {
+        const { ID, Name, Type, Status, UserConnectionID } = row;
+        requireValue(typeof Type === 'number' && typeof Status === 'number', 'ConnectionSchemaMismatch', 'Connection');
+        return { ID: int64(ID), Name: text(Name, 'Name'), Type, Status,
+            hasUserConnection: typeof UserConnectionID === 'string' && /^[1-9][0-9]*$/.test(UserConnectionID) };
+    });
+}
+function connection(raw, applicationId, id) {
+    const inventory = connectionInventory(raw, applicationId);
+    const matches = inventory.filter(item => item.ID === id);
     requireValue(matches.length === 1, 'ConnectionTargetMismatch', 'ID');
     const selected = exact(matches[0], ['ID', 'Name', 'Type', 'Status', 'Config'], ['Description', 'UserConnectionID'], 'Connection');
     requireValue([1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].includes(selected.Type)
@@ -45,7 +57,7 @@ function connection(raw, applicationId, id) {
         && (config.Timeout === undefined || typeof config.Timeout === 'number' || typeof config.Timeout === 'string' && /^\d+$/.test(config.Timeout))
         && (config.AllowedMethods === undefined || Array.isArray(config.AllowedMethods) && config.AllowedMethods.every(v => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(v)))
         && (config.AllowedDomains === undefined || Array.isArray(config.AllowedDomains) && config.AllowedDomains.every(v => typeof v === 'string' && /^[a-z0-9.-]+$/i.test(v))), 'ConnectionRequiresPrivateConfigurationHost', 'Config');
-    return { selected, rows };
+    return { selected, rows: inventory.map(({ ID, Name }) => ({ ID, Name })) };
 }
 function schedule(raw, applicationId, workflowId) {
     const state = read(raw, management, { applicationId, workflowId, action: 'GetStatus' });

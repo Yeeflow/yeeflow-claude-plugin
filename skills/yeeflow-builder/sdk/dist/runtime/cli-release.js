@@ -1,3 +1,4 @@
+import { formAuthoring } from './form-compose.js';
 import { product } from '../contracts/product-profile.js';
 import { logicalTool } from '../contracts/tool-names.js';
 import { isNativeHost } from '../contracts/native-host.js';
@@ -234,14 +235,16 @@ export function cliReleaseStatus(release, designPlanTransport, availableHostTool
     const permissionTools = permissionRoute?.requiredHostTools;
     const designerTools = ['form_get_actions', 'form_upsert_action'];
     const formDefinitionSave = release.hostActions?.find(action => action.id === 'Form/Update');
+    const canCompose = release.commands.includes(formAuthoring.command);
     const formActionAuthoring = {
+        compose: canCompose ? formAuthoring : null,
         designerProfile: 'ListFormAgent',
-        requiresBuilderFormContext: true,
+        requiresBuilderFormContext: !canCompose,
         designerTools,
         submitConfirmation: formDefinitionSave?.path.prepare.includes('form prepare-update') && release.commands.includes('form prepare-update')
             ? { command: 'form prepare-update', input: 'formUpdateInput.submitConfirmation', fields: ['actionId', 'question'],
                 listType: 1, requiresBuilderFormContext: false, requiresUnboundOnSubmit: true } : null,
-        registeredSdkCommands: designerTools.filter(name => release.commands.includes(name)),
+        registeredSdkCommands: [...designerTools, formAuthoring.command].filter(name => release.commands.includes(name)),
         hostToolInventory: available ? 'Reported' : 'NotProvided',
         ...(available ? { missingHostTools: designerTools.filter(name => !available.has(name)) } : {}),
         definitionSave: formDefinitionSave ? { actionId: formDefinitionSave.id, toolName: formDefinitionSave.toolName,

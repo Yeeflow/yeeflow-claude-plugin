@@ -2,6 +2,10 @@
 
 When a lookup requires a workflow key and you only have an ID, find the matching component in the current application using `get_app_components` or the host's `appbuilder_component_list`. Use the exact returned key. On `workflow_key_invalid`, resolve the key again before retrying the read. Stop if the match is missing or ambiguous.
 
+## Workflow forms
+
+Use `builder form-compose` for request and approval page controls and Actions even when host designer tools are absent. Supply formDesign with host `workflow.form`, definition set to one complete page including formdef, and edits as described in [Forms and fields](data-list.md#forms-and-fields). For approval pages only, onReject requires a submit step with submitType "2". Keep all other pages and replace the edited page by ID in the owning workflow. Validate and save the complete workflow draft through its route. A local draft does not publish the workflow.
+
 ## Approval Workflow
 
 Open `WorkflowChatAgent` and `ApprovalWorkflowPlanAgent`. Use `WorkflowDesignerChatAgent` for an open draft.

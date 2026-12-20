@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isDashboardFieldPath } from '../runtime/index.js';
 import { matchesMcpEndpoint } from '../contracts/native-host.js';
 import { product } from '../contracts/product-profile.js';
 import { ComponentPermissionStoreAdapter } from '../runtime/index.js';
@@ -42,7 +43,7 @@ import { NativeAgentStoreAdapter, NativeCopilotStoreAdapter } from '../runtime/i
 import { executeStandaloneWorkflowExpression } from './standalone-workflow-artifacts.js';
 import { preparePublishedApprovalWorkflow } from '../runtime/workbuddy-local/index.js';
 import { workflowLifecycleSummary } from '../runtime/index.js';
-import { composeDashboardLayout, runControlStyles } from '../runtime/index.js';
+import { composeForm, composeDashboardLayout, runControlStyles } from '../runtime/index.js';
 function summary(run) {
     const attempts = run.steps.map(currentAttempt);
     const status = attempts.some(a => a.state === 'WaitingManual') ? 'Unknown' : run.cancelled ? 'Cancelled' : attempts.some(a => a.state === 'Submitting') ? 'Accepted'
@@ -391,6 +392,7 @@ const keys = {
     'accept-receipt': ['identity', 'revision', 'receipt'],
     'diagnostics status': ['runId', 'environment'], 'diagnostics logs': ['diagnostics', 'environment'], 'diagnostics export': ['diagnostics', 'outputDirectory', 'runId', 'environment'],
     'builder profile': ['builderAgentType'],
+    'builder form-compose': ['formDesign'],
     'builder dashboard-layout': ['dashboardLayout'],
     'builder control-styles': ['controlStyle'],
     'builder validate-custom-code': ['customCode']
@@ -1242,6 +1244,9 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
                 : await app.prepareResources(resourceCatalog, required(input.appResourceInput, 'appResourceInput'), required(input.appResourceBaseline, 'appResourceBaseline'), scopes, signal);
         return { status: 'Ready', proof: 'OfflineHardValidatedCandidateAndCodec', preparedApp: prepared, nativeSubmit: false, issueId: 'AUTO-008' };
     }
+    if (command === 'builder form-compose') {
+        return composeForm(required(input.formDesign, 'formDesign'), release ? currentCliResourceCatalog(release) : undefined, signal);
+    }
     if (command === 'builder dashboard-layout') {
         requireValue(release, 'VerifiedPluginPublicationRequired', 'release');
         return composeDashboardLayout(currentCliResourceCatalog(release), required(input.dashboardLayout, 'dashboardLayout'), signal);
@@ -1706,6 +1711,15 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
 }
 const localSystemErrorCodes = new Set(['EACCES', 'EPERM', 'ENOENT', 'EEXIST', 'ENOTDIR', 'EISDIR', 'ELOOP', 'ENOSPC', 'EROFS', 'EIO', 'EMFILE', 'EBUSY', 'EXDEV']);
 const localSystemOperations = new Set(['realpath', 'lstat', 'stat', 'access', 'mkdir', 'open', 'read', 'write', 'fsync', 'rename', 'unlink', 'link', 'chmod', 'scandir']);
+// A validator path can contain user-supplied keys. Never emit an arbitrary exception or value.
+export function dashboardFieldDiagnostic(error) {
+    if (!(error instanceof ProtocolError) || !/^(?:UnknownField|MissingField|Dashboard\w+|Invalid(?:String|Object|Int64))$/.test(error.code))
+        return undefined;
+    const path = error.path;
+    if (!isDashboardFieldPath(path))
+        return undefined;
+    return { field: path, invalidPaths: [path] };
+}
 function localSystemDiagnostic(error) {
     const { code, syscall } = error ?? {};
     return typeof code === 'string' && localSystemErrorCodes.has(code)
@@ -1806,7 +1820,7 @@ export async function main(argv = process.argv.slice(2), hostServices = {}) {
                                         : code === 'RequiredFormIdMissing' ? { field: 'Model.Settings.Fields', requiredSystemKey: 'FormID', count: 1 }
                                             : code === 'AppSchemaConst' ? schemaValidationDiagnostic(error)
                                                 : code === 'InvalidMcpEvidenceJson' ? { inputStage: 'McpEvidence' }
-                                                    : workflowFormDiagnostic(command, error) ?? (code === 'ObjectPlanPublicationMismatch' || code === 'RunSnapshotBindingMismatch' ? { recoveryDiscovery: 'OriginalPublicationOrCompatibleMigrationRequired' }
+                                                    : workflowFormDiagnostic(command, error) ?? dashboardFieldDiagnostic(error) ?? (code === 'ObjectPlanPublicationMismatch' || code === 'RunSnapshotBindingMismatch' ? { recoveryDiscovery: 'OriginalPublicationOrCompatibleMigrationRequired' }
                                                         : code === 'CliOperationFailed' ? localSystemDiagnostic(error) : undefined);
         const diagnostic = { level: 'ERROR', event: 'runtime.error', component: 'CLI', phase, status, errorCode: code,
             retryDisposition: 'none', ...(details ? { details } : {}) };

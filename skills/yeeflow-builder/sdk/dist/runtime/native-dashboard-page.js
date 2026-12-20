@@ -1,9 +1,10 @@
 import { openCurrentResourceAuthority } from './current-resource-authority.js';
 import { captureCatalogLock } from './catalog-binding.js';
 import { isNativeHost, matchesMcpEndpoint } from '../contracts/native-host.js';
+import { dashboardActionSteps, dashboardControlTypes, dashboardStepTypes, dashboardCollectionStepTypes } from '../contracts/dashboard-page.js';
 import { assertJson, deepFreeze, exact, object, ProtocolError, requireValue, sha256, text } from '../contracts/values.js';
 import { normalizedScopes, scopeAllows } from '../resources/index.js';
-import { DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_RESOURCE_REQUIREMENTS, dashboardResourceRequirements, controlTreeEntries, validateDashboardResources, validateOfflineDashboardCandidate, prepareDashboardPage, prepareDashboardPageUpdate } from '../core/index.js';
+import { DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_RESOURCE_REQUIREMENTS, dashboardResourceRequirements, dashboardOptionalControls, controlTreeEntries, validateDashboardResources, validateOfflineDashboardCandidate, prepareDashboardPage, prepareDashboardPageUpdate } from '../core/index.js';
 import { parseMcpBody } from '../adapters/index.js';
 import { prepareNativeDashboardUpdate } from './dashboard-execution.js';
 import pins from '../contracts/native-dashboard.generated.js';
@@ -43,21 +44,36 @@ export function captureDashboardCatalogEntry(resourceCatalog, signal) {
     return { release: binding.release, releaseDirectory, check };
 }
 /** Authorize exactly the optional schemas used by the baseline and incoming subtrees. */
-export function dashboardPageResources(catalog, scopes, signal, page, edits = []) {
-    requireValue(Array.isArray(edits), 'InvalidArray', 'edits');
+export function dashboardPageResources(catalog, scopes, signal, page, edits) {
+    requireValue(edits === undefined || Array.isArray(edits), 'InvalidArray', 'edits');
     const trees = page === undefined ? [] : [page];
-    for (const edit of edits) {
+    // Saved actions are opaque on a scoped update. Read schemas only for authored steps.
+    const authored = edits === undefined && page ? object(page, 'page').actions : [];
+    requireValue(authored == null || Array.isArray(authored), 'DashboardActionInvalid', 'actions');
+    const actions = [...(authored ?? [])];
+    for (const edit of edits ?? []) {
+        if (edit?.kind === 'UpsertAction')
+            actions.push(edit.action);
         object(edit, 'edit');
         if (edit.kind === 'AppendControl' || edit.kind === 'ReplaceControl')
             trees.push(edit.control);
     }
-    const types = new Set(controlTreeEntries(trees).map(({ control }) => control.type));
-    return dashboardResources(catalog, scopes, signal, types.has('bar-chart'), types.has('data-list'), types.has('pie-chart'));
+    const controls = controlTreeEntries(trees);
+    const types = new Set(controls.map(({ control }) => String(control.type)));
+    const authoredTrees = edits === undefined ? trees : trees.slice(page === undefined ? 0 : 1);
+    for (const { control } of controlTreeEntries(authoredTrees)) {
+        if (control.type !== 'collection' && control.type !== 'kanban')
+            continue;
+        const local = object(control.attrs, 'attrs').actions;
+        if (Array.isArray(local))
+            actions.push(...local);
+    }
+    return dashboardResources(catalog, scopes, signal, types.has('bar-chart'), types.has('data-list'), types.has('pie-chart'), actions.flatMap(a => Array.isArray(a?.steps) ? a.steps.map(step => step?.type) : []), [...types]);
 }
-export async function dashboardResources(resourceCatalog, allowedScopes, signal, includeBarChart = false, includeDataList = false, includePieChart = false) {
+export async function dashboardResources(resourceCatalog, allowedScopes, signal, includeBarChart = false, includeDataList = false, includePieChart = false, stepTypes = [], controls = []) {
     const scopes = dashboardScopes(allowedScopes, signal), source = await openCurrentResourceAuthority(resourceCatalog, signal);
     const resources = [];
-    const requirements = dashboardResourceRequirements(includeBarChart, includeDataList, includePieChart), normalized = normalizedScopes(scopes);
+    const requirements = dashboardResourceRequirements(includeBarChart, includeDataList, includePieChart, stepTypes, controls), normalized = normalizedScopes(scopes);
     for (const [path, kind] of requirements) {
         if (!scopeAllows(path, normalized))
             throw new DashboardResourceScopeDenied(path);
@@ -88,6 +104,7 @@ export class NativeDashboardAdapter {
     }
     capabilities() {
         return deepFreeze({ object: 'dashboard.page', offlineCreate: true, offlineNarrowUpdate: true, carrierCodec: true,
+            controlTypes: dashboardControlTypes, pageStepTypes: dashboardStepTypes, collectionOnlyStepTypes: dashboardCollectionStepTypes,
             controlsPersistedIndependently: false, preparationSnapshots: true, restoreOriginalRelease: true, nativeNarrowUpdateCodec: true, offlineCreateCodec: true,
             nativeSubmit: false, nativeBaselineRead: false, formalIdentityConfirmed: false, publication: false,
             nativeLayoutProven: false, nativeDataFilterProven: false, nativeSummaryProven: false, nativeActionsProven: false,
@@ -176,7 +193,7 @@ export class NativeDashboardAdapter {
             && same(fixed.release, entry.release) && fixed.releaseDirectory === text(entry.releaseDirectory, 'catalog.releaseDirectory') && same(fixed.allowedScopes, scopes)
             && sha256(snapshotHash) === contentHash(material), 'DashboardSnapshotMismatch', 'snapshot');
         this.validateCandidate(fixed.candidate);
-        const reread = await dashboardResources(resourceCatalog, scopes, signal, fixed.candidate.resources.some(r => r.relativePath === DASHBOARD_BAR_CHART_SCHEMA), fixed.candidate.resources.some(r => r.relativePath === DASHBOARD_DATA_LIST_SCHEMA), fixed.candidate.resources.some(r => r.relativePath === DASHBOARD_PIE_CHART_SCHEMA));
+        const reread = await dashboardResources(resourceCatalog, scopes, signal, fixed.candidate.resources.some(r => r.relativePath === DASHBOARD_BAR_CHART_SCHEMA), fixed.candidate.resources.some(r => r.relativePath === DASHBOARD_DATA_LIST_SCHEMA), fixed.candidate.resources.some(r => r.relativePath === DASHBOARD_PIE_CHART_SCHEMA), dashboardActionSteps.filter(t => fixed.candidate.resources.some(r => r.relativePath === 'schemas/action/step/' + t + '/schema.json')), dashboardOptionalControls(fixed.candidate.resources));
         requireValue(same(reread, fixed.candidate.resources), 'DashboardSnapshotResourcesMismatch', 'resources');
         entry.check();
         return fixed;

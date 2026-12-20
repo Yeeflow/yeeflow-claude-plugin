@@ -65,7 +65,13 @@ For a Type 1 List with a new standard default Form and View, use one approved pl
 
 For an independent List Form Create or Update, use the accepted save receipt to confirm completion.
 
-For List Form Actions, read formActionAuthoring from release status with this session's availableHostTools. The ListFormAgent profile describes form_get_actions and form_upsert_action in a Builder Form context. Report missing tools for general Action design.
+Read `formActionAuthoring.compose` in release status. When available, use `builder form-compose` even without form_get_actions or form_upsert_action. Supply `formDesign` with `host` set to `datalist.form` or `publicform`, the full new or freshly decoded `definition` containing LayoutView or Resource, and ordered `edits`. Use the pinned control and Action step schemas.
+
+- Use `{"kind":"AppendControl","parentId":"…","control":{"id":"…","type":"action_button","attrs":{}}}` (omit parentId for the root). Use `PatchControl` with controlId and a patch. Nested objects merge, arrays replace, and existing IDs and children are preserved.
+- Use `UpsertAction` with action.id, name and ordered steps. Reuse the same ID to edit. Set ownerControlId for a list, collection or kanban Action. Public forms only support the published publicform normalSteps and the appropriate local categories.
+- Use `BindAction` with actionId and event (onLoad, onSubmit, or list onReject). For a control, include controlId and use control_action, input_change_action or control_event_rule as supported by its schema. Include the required submit step for save or delete.
+
+Pass the returned definition to the existing validated Create route, or definition and changedPaths to the approved Update route. Preserve metadata, permissions, public status and share code. Draft output alone never confirms a save.
 
 For a submit confirmation on an existing ordinary list form, check formActionAuthoring.submitConfirmation first. When present, this SDK operation works without either designer tool. Retain the original Form read and verify the exact target and an unbound formAction.onSubmit. Use the approved Form/Update flow with formOperation=form-update and form prepare-update. Supply only `{"submitConfirmation":{"actionId":"<fresh UUID>","question":"是否确认提交？"}}` as formUpdateInput, preserving the requested question verbatim. Reuse the same UUID for the approved plan. The SDK adds a temporary variable, a confirm step and a single submit step conditional on true. Stop on an existing binding and inspect it before proposing any change. After a successful receipt, read the same Form ID and verify the binding, both steps, variable and unchanged layout. Test Add and Edit separately with authorized test data before claiming runtime success. Cancel must keep the form open without saving and confirm must submit exactly once.
 

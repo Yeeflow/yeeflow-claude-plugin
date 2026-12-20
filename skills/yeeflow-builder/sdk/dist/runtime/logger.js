@@ -30,6 +30,10 @@ function label(value) {
     const cleaned = sanitizeText(value);
     return /^[A-Za-z0-9_.:/~[\]-]{1,256}$/.test(cleaned) ? cleaned : `[redacted:${digest(value).slice(0, 16)}]`;
 }
+export function isDashboardFieldPath(path) {
+    return path.length <= 190 && /^(?:\/?LayoutView|actions|step|tempVars|filterVars|formAction|setvar_var|setvar_val|edit|page|control|attrs)(?:[/.](?:[a-zA-Z_][a-zA-Z0-9_-]{0,38}|\d{1,6}))*$/.test(path)
+        && !/secret|token|password|authorization|cookie|api[_-]?key|bearer/i.test(path);
+}
 export function redactDetails(value, depth = 0, seen = new Set()) {
     if (depth > 8)
         return opaque(value);
@@ -54,6 +58,10 @@ export function redactDetails(value, depth = 0, seen = new Set()) {
         for (const [key, item] of Object.entries(value).slice(0, 100)) {
             if (sensitive.test(key))
                 continue;
+            if (key === 'invalidPaths' && Array.isArray(item) && item.length === 1 && typeof item[0] === 'string' && isDashboardFieldPath(item[0])) {
+                safe[key] = [item[0]];
+                continue;
+            }
             if (key === 'schemaPath' && typeof item === 'string' && /^(?:\/[A-Za-z0-9_$-]+)*\/const$/.test(item)) {
                 safe[key] = item;
                 continue;
