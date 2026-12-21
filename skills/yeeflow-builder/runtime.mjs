@@ -30,8 +30,20 @@ export async function inspectSkill(root) {
     assert.equal(bytes.length, file.length, 'ChatSkillPackageMismatch');
     assert.equal(digest(bytes), file.sha256, 'ChatSkillPackageMismatch');
   }
-  const manifest = JSON.parse(await readFile(join(root, 'sdk/release.manifest.json')));
-  assert.equal(digest(await readFile(join(root, 'sdk/release.manifest.json'))), lock.manifestSha256, 'ChatSkillPackageMismatch');
+  const manifestPath = join(root, 'sdk/release.manifest.json');
+  let bytes = await readFile(manifestPath);
+  const index = JSON.parse(bytes);
+  if (Object.hasOwn(index, 'resourceParts')) {
+    const { resourceParts: count, sha256, ...published } = index;
+    assert.ok(Number.isInteger(count) && count >= 2 && count <= 128, 'ChatSkillPackageMismatch');
+    bytes = Buffer.concat(await Promise.all(Array.from({ length: count }, (_, i) =>
+      readFile(manifestPath + '.' + String(i + 1).padStart(3, '0') + '.txt'))));
+    assert.equal(digest(bytes), sha256, 'ChatSkillPackageMismatch');
+    const { source, ...expected } = JSON.parse(bytes);
+    assert.deepEqual(published, expected, 'ChatSkillPackageMismatch');
+  }
+  assert.equal(digest(bytes), lock.manifestSha256, 'ChatSkillPackageMismatch');
+  const manifest = JSON.parse(bytes);
   assert.equal(manifest.pluginVersion, lock.version, 'ChatSkillPackageMismatch');
   assert.equal(manifest.environment, lock.environment, 'ChatSkillPackageMismatch');
   assert.equal(manifest.host, 'claude', 'ChatSkillPackageMismatch');
