@@ -29,8 +29,8 @@ export function decodeFormUpdateLayout(value, target) {
     const args = { applicationId: target.applicationId, listId: target.listId, kind: 'Form', input: { Mode: 'Update', ObjectId: target.objectId, Definition: { Layout: wire } } };
     validateFormWire(args, pins.formOperation.InputSchema);
     requireValue((target.listType === 1 || target.listType === 16) && wire.ListID === target.listId && wire.LayoutID === target.objectId && wire.Type === 1, 'FormOwnerMismatch', 'Layout');
-    // The reviewed Form/Update schema allows both omission and null. Keep the original key presence for encoding.
-    requireValue(typeof wire.Title === 'string' && (!Object.hasOwn(wire, 'LayoutView') || wire.LayoutView === null)
+    // With Ext2.src the owned resource is authoritative, even if an old inline copy remains.
+    requireValue(typeof wire.Title === 'string'
         && wire.IsDefault === false && typeof wire.IsItemPerm === 'boolean'
         && typeof wire.Ext2 === 'string' && Array.isArray(wire.LayoutInResources), 'IncompleteFormBaseline', 'Layout');
     const ext = object(JSON.parse(wire.Ext2), 'Ext2');
@@ -66,6 +66,8 @@ export function encodeFormUpdate(decoded, definition) {
     if (!same(definition.LayoutView, original.definition.LayoutView)) {
         const resource = object(wire.LayoutInResources[decoded.resourceIndex], 'Resource');
         resource.Resource = canonicalJson(asJson(definition.LayoutView));
+        if (typeof wire.LayoutView === 'string')
+            wire.LayoutView = null;
     }
     const args = { applicationId: decoded.target.applicationId, listId: decoded.target.listId, kind: 'Form',
         input: { Mode: 'Update', ObjectId: decoded.target.objectId, Definition: { Layout: wire } } };

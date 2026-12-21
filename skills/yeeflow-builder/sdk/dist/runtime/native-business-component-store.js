@@ -228,7 +228,8 @@ export class NativeBusinessComponentStore {
         const scope = { applicationId: expected.targetApplicationId, listSetId: expected.targetApplicationId, appId: action.targetAppId };
         const deployments = readBusinessCopilotDeployments(scope, list, expected.sourceCopilotId);
         const index = deployments.items.findIndex(item => item.id === id && item.status === expected.status);
-        requireValue(deployments.isComplete && index >= 0, 'CopilotDeploymentReceiptMismatch', 'deployments');
+        // An exact positive match is sufficient. A missing item never authorizes a retry.
+        requireValue(index >= 0, 'CopilotDeploymentReceiptMismatch', 'deployments');
         const items = object(parseMcpBody(list), 'deployments').Items;
         return { structuredContent: { Status: 'Deployed', DeploymentId: id, Deployment: items[index],
                 Permissions: parseMcpBody(reads.permissionsResponse) } };
