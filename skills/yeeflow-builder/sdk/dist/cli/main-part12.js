@@ -109,27 +109,19 @@ var ServicePortalIntentStore = class {
     const fixed = {
       identity: deepFreeze(structuredClone(input2.identity)),
       approvalRef: text(input2.approvalRef, "approvalRef"),
-      catalog: input2.catalog,
-      allowedScopes: deepFreeze([...input2.allowedScopes])
+      allowedScopes: normalizedScopes(input2.allowedScopes)
     };
     const { directory, path, id: id2 } = await this.path(fixed.identity, fixed.approvalRef);
     return new LocalWriter(directory).withWriter(async () => {
       const record3 = await this.load(path, id2, fixed.identity, fixed.approvalRef);
       requireValue(record3?.status === "Prepared", "PortalIntentNotClaimable", "attempt");
-      requireValue(same26(normalizedScopes(fixed.allowedScopes), record3.execution.scope.resourceScopes), "PortalIntentResourceScopeMismatch", "allowedScopes");
-      const reconstructed = await prepareApprovedPortalIntent(this.#host, {
-        identity: fixed.identity,
-        approvalRef: fixed.approvalRef,
-        catalog: fixed.catalog,
-        allowedScopes: record3.execution.scope.resourceScopes,
-        intent: record3.execution.intent
-      }, signal);
-      requireValue(fixed.catalog.lock?.manifestSha256 === reconstructed.scope.publicationHash, "PortalHostAuthorityChanged", "catalog");
-      requireValue(same26(reconstructed, record3.execution), "PortalIntentPreparationStale", "reads");
-      const claim = await claimApprovedPortalIntent(this.#host, reconstructed, signal);
+      requireValue(same26(fixed.allowedScopes, record3.execution.scope.resourceScopes), "PortalIntentResourceScopeMismatch", "allowedScopes");
+      const { execution } = record3;
+      await this.#host.authorizePreparation(execution.scope, signal);
+      const claim = await claimApprovedPortalIntent(this.#host, execution, signal);
       const next = { ...record3, status: "Claimed", claim };
       await this.persist(path, next);
-      return deepFreeze({ record: next, request: reconstructed.preparation.request, claim });
+      return deepFreeze({ record: next, request: execution.preparation.request, claim });
     });
   }
   async accept(identity2, approvalRef, response3) {
@@ -955,11 +947,8 @@ function checkBusinessComponentConnection(host, run, signal) {
 function resolveCopilotDeploymentBinding(host, run, signal) {
   checkBusinessComponentConnection(host, run, signal);
   const currentHash = host.declarationHash(registeredTool(currentCopilotDeploymentTool));
-  if (currentHash !== void 0)
-    return { toolName: currentCopilotDeploymentTool, contractHash: sha256(currentHash, currentCopilotDeploymentTool) };
-  const contractHash = sha256(hashes[legacyCopilotDeploymentTool]);
-  checkCopilotDeploymentBinding(host, run, { toolName: legacyCopilotDeploymentTool, contractHash }, signal);
-  return { toolName: legacyCopilotDeploymentTool, contractHash };
+  requireValue(currentHash !== void 0, "BusinessComponentRegisteredContractMismatch", currentCopilotDeploymentTool);
+  return { toolName: currentCopilotDeploymentTool, contractHash: sha256(currentHash, currentCopilotDeploymentTool) };
 }
 function checkCopilotDeploymentBinding(host, run, binding, signal) {
   const { toolName, contractHash } = binding;
@@ -1382,7 +1371,6 @@ var NativeBusinessComponentExecutor = class {
     const snapshot = await this.readDeploymentAccess(request.run, intent, signal);
     const configuration2 = prepareComponentPermissionChanges(snapshot, { Mode: intent.access.Mode, Read: intent.access.Read });
     requireValue(configuration2.Type === "DeploymentAccess" && accessMatches(configuration2, intent.access), "CopilotDeploymentAccessUnconfirmed", "access");
-    await this.verifyBaseline(request, "Copilot", resourceId, sourceHash2, signal);
     return this.register(bindCopilotDeploymentAccess(request, {
       resourceId,
       targetAppId: target2.appId,
@@ -1481,10 +1469,6 @@ var NativeBusinessComponentExecutor = class {
     const { Configuration: current } = await this.readDeploymentAccess(run, intent, signal);
     requireValue(current.Type === "DeploymentAccess" && accessMatches(current, intent.access), "CopilotDeploymentAccessUnconfirmed", "access");
   }
-  async verifyBaseline(context2, kind, resourceId, expected, signal) {
-    const current = await this.baseline(context2, kind, resourceId, signal);
-    requireValue(expected === contentHash(readBusinessComponentDetail(context2.scope, kind, resourceId, current)), "BusinessComponentBaselineChanged", "baseline");
-  }
   register(call, request) {
     requireValue(isPreparedScopedBusinessAction(call) && same26(call.scope, request.scope) && call.actionKey === request.actionKey && call.attempt === request.attempt, "BusinessComponentNotPrepared", "action");
     checkScopedBusinessAction(call, request.run, call.requestHash);
@@ -1501,15 +1485,6 @@ var NativeBusinessComponentExecutor = class {
     const toolName = this.tool(call.toolName, run, signal, action.contractHash);
     const permit = await this.host.confirmWrite(toolName, call, signal);
     requireValue(permit && same26(permit.run, run) && permit.requestHash === call.requestHash, "BusinessComponentPermitMismatch", "action");
-    if (action.baselineHash && !(action.operation === "Publish" && action.saveSource)) {
-      const kind = action.operation === "Deploy" || action.operation === "ConfigureDeploymentAccess" ? "Copilot" : action.operation === "Publish" ? action.arguments.kind : action.arguments.componentType;
-      await this.verifyBaseline(request, kind, action.resourceId, action.baselineHash, signal);
-    }
-    if (action.operation === "ConfigureDeploymentAccess") {
-      requireValue(intent.operation === action.operation, "BusinessComponentDeploymentIntentMismatch", "intent");
-      const before = await this.readDeploymentAccess(run, intent, signal);
-      requireValue(digest2(before) === action.permissionBaselineHash, "BusinessComponentBaselineChanged", "access");
-    }
     if (intent.operation === "EnableDeployment")
       await this.verifyAccess(run, intent, signal);
     await this.sourceRevalidation.get(call)?.(signal);
@@ -1736,7 +1711,7 @@ var NativeBusinessComponentStore = class {
     const unknown2 = decodeOutcome({ status: "Unknown", requestHash: call.requestHash }, call);
     return new LocalWriter(directory).withWriter(async () => {
       requireValue(!await this.lookup(call), "BusinessComponentAlreadyClaimed", "action");
-      requireValue(call.action.operation !== "Deploy" || call.toolName === "appbuilder_copilot_deployment_save" || validatePrepared, "BusinessComponentToolRevisionChanged", "toolName");
+      requireValue(call.action.operation !== "Deploy" || call.toolName === currentCopilotDeploymentTool, "BusinessComponentToolRevisionChanged", "toolName");
       await validatePrepared?.(call);
       assertJson(call);
       await atomicReplace(join15(directory, "request.json"), canonicalJson(call));
@@ -2116,7 +2091,8 @@ function patchExistingListFields(fields, patches, resources) {
       requireValue(typeof original[key2] === "string" && original[key2].trim().length > 0, "IncompleteFieldCarrier", key2);
     for (const key2 of ["Category", "FieldIndex", "Status"])
       requireValue(Number.isSafeInteger(original[key2]), "IncompleteFieldCarrier", key2);
-    requireValue(original.IsIndex !== true && (original.IsIndex === void 0 || original.IsIndex === false) && typeof original.IsSort === "boolean" && typeof original.IsUnique === "boolean", "UnmappedFieldCarrier", "field");
+    const renameOnly = patch.displayName !== void 0 && Object.keys(patch).every((key2) => key2 === "fieldId" || key2 === "displayName");
+    requireValue((original.IsIndex === void 0 || original.IsIndex === false || original.IsIndex === true && renameOnly) && typeof original.IsSort === "boolean" && typeof original.IsUnique === "boolean", "UnmappedFieldCarrier", "field");
     for (const key2 of nullableFieldKeys)
       requireValue(original[key2] == null || typeof original[key2] === "string", "IncompleteFieldCarrier", key2);
     const definition = Object.fromEntries([...fieldKeys, ...nullableFieldKeys].filter((key2) => Object.hasOwn(original, key2)).map((key2) => [key2, source3.definition[key2]]));
@@ -3150,4 +3126,4 @@ var NativeListFormAgentContext = class _NativeListFormAgentContext extends Nativ
     return bindings.GetRequiredDataList(scope2);
   }
 };
-export { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, legacyCopilotDeploymentTool, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction, prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore };
+export { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction, prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore };

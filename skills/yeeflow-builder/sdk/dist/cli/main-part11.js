@@ -1,10 +1,10 @@
 import "./main-part10.js";
 import { checkIdentity, connectionOf, same26, fixRequest, asJson3, currentAttempt, workflowLifecycleSummary, dependsOn, nextWorkflowLifecyclePhase, workflowLifecycleCallData, LocalWriter, readPrivate, errorCode, atomicReplace, privateDirectory } from "./main-part6.js";
-import { deepFreeze, requireValue, candidate, normalizedScopes, scopeAllows, isScheduledWorkflowExecutionInput, registeredTool, object, parseMcpBody, scheduledDraftContractHash, assertJson, prepareScheduledWorkflow, validateCustomCode, exact, contentDigest, validateWorkflowPermissionSnapshot, text, sha256, normalizeApprovalComponentRead, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, int64, matchesMcpEndpoint, isNativeHost, decodeDashboardCarrier, requireDashboardCarrierSourceExtension, prepareDashboardPageUpdate, decodeFormReportCarrier, native_form_report_generated_default, workflowIdentifier, formReportViewSample, formReportListViewSample, canonicalJson, isBuilderWhitespace, trimBuilderWhitespace, PORTAL_SETTINGS_RESOURCE_PATHS } from "./main-part0.js";
+import { deepFreeze, requireValue, candidate, normalizedScopes, scopeAllows, isScheduledWorkflowExecutionInput, registeredTool, scheduledDraftContractHash, assertJson, prepareScheduledWorkflow, parseMcpBody, validateCustomCode, exact, contentDigest, readControlSchemaBehavior, object, validateWorkflowPermissionSnapshot, text, sha256, normalizeApprovalComponentRead, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, int64, matchesMcpEndpoint, isNativeHost, decodeDashboardCarrier, requireDashboardCarrierSourceExtension, prepareDashboardPageUpdate, decodeFormReportCarrier, native_form_report_generated_default, workflowIdentifier, formReportViewSample, formReportListViewSample, canonicalJson, isBuilderWhitespace, trimBuilderWhitespace, PORTAL_SETTINGS_RESOURCE_PATHS } from "./main-part0.js";
 import { NativeWorkflowAdapter, listWorkflowBundleResources, NativeScheduledWorkflowAdapter, scheduledWorkflowScopes, scheduledWorkflowDraftResources, validateNativePortalGrantMutation, validatePortalInitialize, portalSectionRead, portalConnectionHash, portalRequestHash, preparePortalInitialize, portalDomainCheck, portalSummaryRead, observePortalSummary, portalInfoRead, preparePortalInfoUpdate, portalDashboardRead, portalGrantListRead, prepareNativePortalGrantMutation, portalResourceTarget, preparePortalSectionUpdate, observeUnknownPortalWrite, observePortalWrite, comparePortalWriteReadback, portalListOperationBits } from "./main-part9.js";
 import { workflowSaveContractHash, workflowSaveToolHash, WORKFLOW_NATIVE_SAVE_BINDING, WORKFLOW_EXECUTION_BINDING, workflowExecutionArguments, issueWorkflowExecutionAuthority, createCatalogSnapshot, restoreCatalogSnapshot, workflowPrincipalFromReads, workflowNativeSaveResponse, workflowSimulationResponse, LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowExecutionArguments, listWorkflowSaveResponse, captureAppPluginPublication, withWorkflowDraftEditAuthority, workflowPrincipalFromCurrentUser, assertCliRelease, native_fields_generated_default } from "./main-part3.js";
 import { workflowNativeFactsHash, workflowNodeContextSnapshot, workflowNodeFinalizedContext, validateNativeApprovalDefinition, workflowNodeRunValidation, scheduledWorkflowSaveToolHash, SCHEDULED_WORKFLOW_DRAFT_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, SCHEDULED_WORKFLOW_EXECUTION_BINDING, scheduledNativeContractHash, scheduledWorkflowExecutionArguments, scheduledConstructionFactsHash, isNativeScheduledDraftInput, approvalWorkflowInitialViewport, prepareScheduledDraftCreate, prepareScheduledDraftRename, captureCatalogLock, validateScheduledDraftParent, scheduledDraftSaveResponse, DATA_REPORT_PARENT_BINDING, DATA_REPORT_DRAFT_BINDING, dataReportSaveToolHash, dataReportExecutionBinding, DATA_REPORT_EXECUTION_BINDING, dataReportDraftResources, prepareDataReportDraft, dataReportNativeFactsHash, validateDataReportDraftParent, dataReportExecutionArguments, isNativeDataReportDraftInput, dataReportDraftSaveResponse, dataReportScopes, dataReportSimulationResponse, dashboardSaveToolHash, dashboardExecutionBinding, DASHBOARD_EXECUTION_BINDING, dashboardNativeFactsHash2, dashboardExecutionArguments, dashboardSimulationResponse, openCurrentResourceAuthority, encodeExistingSchedule, encodeScheduledDraftSettingsEdit, native_workflow_generated_default, prepareNativeDashboardUpdate, prepareCurrentDataReportGraphSave, prepareScopedFormReportViewColumns, prepareScopedFormReportViews, prepareScopedFormReportUpdate } from "./main-part2.js";
-import { contentHash, DASHBOARD_SAVE_BINDING, prepareDashboardSave, validateDashboardSaveParent, isNativeDashboardSaveInput, dashboardSaveResponse, akAgentObjectId, AKAGENT_SAVE_BINDINGS, akAgentSaveToolHash, akAgentExecutionBinding, AKAGENT_EXECUTION_BINDINGS, prepareAkAgentSave, akAgentNativeFactsHash, validateAkAgentSaveParent, anyAkAgentExecutionArguments, isNativeAkAgentSaveInput, akAgentSaveResponse, prepareNativeAkAgentUpdate, akAgentExecutionArguments, akAgentSimulationResponse, native_data_report_generated_default, dashboard_native_schema_generated_default, inspectDataReportDraftBaseline, data_report_native_schema_generated_default, projectDataReportBaselineDefinition } from "./main-part1.js";
+import { contentHash, DASHBOARD_SAVE_BINDING, prepareDashboardSave, validateDashboardSaveParent, isNativeDashboardSaveInput, dashboardSaveResponse, akAgentObjectId, AKAGENT_SAVE_BINDINGS, akAgentSaveToolHash, akAgentExecutionBinding, AKAGENT_EXECUTION_BINDINGS, prepareAkAgentSave, akAgentNativeFactsHash, validateAkAgentSaveParent, anyAkAgentExecutionArguments, isNativeAkAgentSaveInput, akAgentSaveResponse, prepareNativeAkAgentUpdate, akAgentExecutionArguments, akAgentSimulationResponse, canonicalReleaseJson, resourceDigest, native_data_report_generated_default, dashboard_native_schema_generated_default, inspectDataReportDraftBaseline, data_report_native_schema_generated_default, projectDataReportBaselineDefinition } from "./main-part1.js";
 import { readStandaloneApprovalWorkflowResources, readCompleteWorkflowResources } from "./main-part7.js";
 import { NativeDataReportAdapter, NativeDashboardAdapter, captureDashboardCatalogEntry, dashboardPageResources, dashboardScopes, NativeAgentAdapter, NativeCopilotAdapter, captureAkAgentCatalogEntry, akAgentResources, akAgentScopes, withWorkflowHostAction, recordWorkflowPublication, verifyWorkflowPublicationBaseline, ensureNoWorkflowPublicationClaim, projectDashboardTableSource, projectDataReportGraphSource, formReportResources, projectFormReportSource } from "./main-part10.js";
 
@@ -487,15 +487,9 @@ var NativeListWorkflowStoreAdapter = class {
     await this.abortBarrier(store, handoff2.run.revision, signal);
     return handoff2;
   }
-  async dispatchGate(store, revision, action, scopes, signal, freshBundle) {
-    const current = structuredClone(freshBundle);
+  async dispatchGate(store, revision, action, scopes, signal, _freshBundle) {
     const fixedAction = deepFreeze(structuredClone(action)), fixed = await this.restorePrepared(store, revision, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
     requireValue(same26(fixedAction, fixed.state.fileAction), "FileActionMismatch", "action");
-    if (fixed.input.preparation.kind === "DefinitionEdit") {
-      requireValue(current, "BundleFreshReadRequired", "freshBundle");
-      const body = object(parseMcpBody(current), "freshBundle");
-      requireValue(body.Status === 0 && same26(object(body.Data, "freshBundle.Data").WorkflowBundle, fixed.input.preparation.baseline), "BundleDraftChanged", "freshBundle");
-    }
     const claim = await store.claimNativeDispatch(this.identity, revision, fixedAction);
     await this.abortBarrier(store, claim.run.revision, signal);
     return { ...claim, call: { registeredToolName: registeredTool("appbuilder_list_object_write"), arguments: claim.request.arguments } };
@@ -1547,6 +1541,45 @@ function createSnapshotCustomCodeCompiler(resources) {
   } };
 }
 
+// dist/runtime/builder-instruction-profile.js
+function readBuilderControlSchemaBehavior(document) {
+  if (document.kind === "Schema" && /^schemas\/control\/.+\/schema\.json$/.test(document.relativePath))
+    return readControlSchemaBehavior(JSON.parse(document.content));
+  return void 0;
+}
+async function buildBuilderInstructionProfile(resourceCatalog, agentType, signal) {
+  const release = deepFreeze(structuredClone(resourceCatalog.lock));
+  const unchanged = () => requireValue(canonicalReleaseJson(resourceCatalog.lock) === canonicalReleaseJson(release), "ProfileReleaseMismatch", "profile");
+  const publication2 = await resourceCatalog.getReleaseManifest(signal);
+  unchanged();
+  requireValue(publication2.sourceInventory?.agents === publication2.agents.length, "CompleteBuilderResourcePublicationRequired", "profile");
+  const instruction = await resourceCatalog.resolveInstruction(agentType, signal);
+  unchanged();
+  requireValue(instruction.binding, "MissingProfileBinding", agentType);
+  const snapshot = await resourceCatalog.resolveBuilderSnapshot(agentType, signal);
+  unchanged();
+  signal?.throwIfAborted();
+  const schemas = { plan: snapshot.planSchemaJson, output: snapshot.outputSchemaJson, result: snapshot.resultSchemaJson };
+  return deepFreeze({
+    content: snapshot.instructions,
+    stateBackedContent: snapshot.stateBackedInstructions,
+    manifest: {
+      formatVersion: "builder-profile-1.0",
+      agentType,
+      release,
+      snapshotId: snapshot.snapshotId,
+      contentHash: resourceDigest(snapshot.instructions),
+      length: Buffer.byteLength(snapshot.instructions),
+      stateBackedContentHash: resourceDigest(snapshot.stateBackedInstructions),
+      stateBackedLength: Buffer.byteLength(snapshot.stateBackedInstructions),
+      binding: instruction.binding,
+      allowedScopes: instruction.allowedScopes,
+      schemaHashes: Object.fromEntries(Object.entries(schemas).map(([role, content]) => [role, content === null ? null : resourceDigest(content)])),
+      resourceHashes: snapshot.resources.map((resource) => ({ relativePath: resource.relativePath, kind: resource.kind, contentHash: resource.contentHash }))
+    }
+  });
+}
+
 // dist/runtime/native-workflow-draft-edit-store.js
 import { join as join12 } from "node:path";
 function workflowDraftMcpAccess(reads) {
@@ -1807,14 +1840,14 @@ var NativeWorkflowDraftEditStoreAdapter = class {
     validateNativeApprovalDefinition(input2.definition.definition, input2.definition.target, principal, { resources: source3.resources, finalizedContext: workflowNodeFinalizedContext(node) }, input2.publication, signal, workflowNodeRunValidation(node, this.#validation));
   }
   async claimMcpEdit(store, revision, stepKey, attempt, scopes, approvedRequestHash, reads, signal) {
-    const { request, run, state: state2, input: input2, baseline } = await this.restore(store, revision, stepKey, attempt, scopes, signal);
+    const { request, run, state: state2, input: input2 } = await this.restore(store, revision, stepKey, attempt, scopes, signal);
     requireValue(!run.cancelled && state2.state === "Prepared" && !state2.fileAction, "WorkflowDraftEditNotSubmittable", "state");
     requireValue(isNativeScheduledDraftInput(input2) ? input2.preparation.kind === "ScheduledDraftEdit" && "changes" in input2.preparation : input2.preparation.kind === "ApprovalDraftEdit" && input2.nodeContextSnapshot?.kind === "StandaloneWorkflowNodeSnapshot" && !input2.preparation.confirmedCreate, "WorkflowDraftEditBindingRequired", "preparation");
     requireValue(sha256(approvedRequestHash) === request.requestHash, "WorkflowDraftApprovalMismatch", "approvedRequestHash");
-    const access2 = isNativeScheduledDraftInput(input2) ? { baselineRead: reads.baselineRead } : workflowDraftMcpAccess(reads);
-    requireValue(same26(completeBaseline(access2.baselineRead, input2.target), baseline), "WorkflowDraftBaselineChanged", "carrier");
-    if (!isNativeScheduledDraftInput(input2))
-      await this.#validateApproval(store, state2, input2, access2, signal);
+    if (!isNativeScheduledDraftInput(input2)) {
+      requireValue(reads, "WorkflowApprovalAuthorityRequired", "reads");
+      await this.#validateApproval(store, state2, input2, workflowDraftMcpAccess(reads), signal);
+    }
     return withWorkflowDraftEditAuthority(input2, async (authority) => {
       const handoff2 = await store.fileHandoff(this.#identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.#identity), signal, authority);
       const claim = await store.claimNativeDispatch(this.#identity, handoff2.run.revision, handoff2.action, signal, authority);
@@ -1860,7 +1893,6 @@ var NativeWorkflowDraftEditStoreAdapter = class {
       requestHash: request.requestHash,
       ...nodeIdentity ? { nodeContextRef: { tenantId: nodeIdentity.tenantId, planId: nodeIdentity.planId, nodeRunId: nodeIdentity.nodeRunId } } : {}
     }, async (access2) => {
-      requireValue(same26(completeBaseline(access2.baselineRead, input2.target), baseline), "WorkflowDraftBaselineChanged", "carrier");
       const save = access2.save;
       requireValue(typeof save === "function", "WorkflowDraftWriteLeaseRequired", "host");
       if (input2.preparation.kind === "ApprovalDraftEdit" && !isNativeScheduledDraftInput(input2)) {
@@ -2829,7 +2861,7 @@ var FileScopedReportSaveStore = class {
       requireValue(same29(record3.identity, identity2) && record3.revision === revision, "ScopedReportSaveRunMismatch", "prepared");
       const request = object(record3.request, "prepared/request");
       const rebuilt = makeStoreRequest(preparationFromStoreRequest(request));
-      requireValue(requestHash === request.requestHash && same29(rebuilt, request), "ScopedReportSaveRequestMismatch", "request");
+      requireValue(same29(binding, request.binding) && requestHash === request.requestHash && same29(rebuilt, request), "ScopedReportSaveRequestMismatch", "request");
       if (request.object === "Dashboard") {
         const payload = object(rebuilt.request, "request");
         requireDashboardCarrierSourceExtension(object(payload.detail, "request/detail"));
@@ -3307,4 +3339,4 @@ async function executeApprovedAppPortalGrantReduction(host, app, input2, approva
   const outcome = result.outcome.status === "Saved" ? { ...result.outcome, status: "SectionAcknowledged" } : result.outcome;
   return deepFreeze({ ...result, outcome });
 }
-export { portalApprovedIntentHash, portalIntentOperation, portalExecutionScopeHash, acceptPortalIntentWrite, prepareApprovedPortalIntent, claimApprovedPortalIntent, verifySavedPortalSection, readBackUnknownPortalWrite, fixedAppEngineScope, executeApprovedAppPortalGrantReduction, executeApprovedAppPortalGrantMutation, executeApprovedPortalIntent, createSnapshotCustomCodeCompiler, FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter };
+export { portalApprovedIntentHash, portalIntentOperation, portalExecutionScopeHash, acceptPortalIntentWrite, prepareApprovedPortalIntent, claimApprovedPortalIntent, verifySavedPortalSection, readBackUnknownPortalWrite, fixedAppEngineScope, executeApprovedAppPortalGrantReduction, executeApprovedAppPortalGrantMutation, executeApprovedPortalIntent, createSnapshotCustomCodeCompiler, FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior };

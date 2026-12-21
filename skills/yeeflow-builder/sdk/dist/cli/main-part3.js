@@ -1,6 +1,6 @@
 import "./main-part2.js";
-import { exact, object, parseMcpBody, requireValue, int64, text, workflowGraphElements, assertJson, canonicalJson, WORKFLOW_SAVE_CONTRACT, isScheduledWorkflowExecutionInput, sha256, pinnedTool, checkedWorkflowExecutionInput, matchesMcpEndpoint, isNativeHost, normalizedScopes, WORKFLOW_RESOURCE_PATHS, scopeAllows, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflow, deepFreeze, listWorkflowInitialLayout, decodeNotificationRules, validateListWorkflowBundle, validateWorkflowBundleCarrier, replaceListWorkflowConditions, editListWorkflowTrigger, prepareListWorkflowTrigger, encodeWorkflowTriggerCandidate, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowCaseLabel, LIST_WORKFLOW_NAME, checkedListWorkflowExecutionInput, listWorkflowLogicalTarget, prepareListWorkflowBundle, native_app_generated_default, dashboardStepTypes, dashboardControlTypes, dashboardCollectionStepTypes, ProtocolError, canonicalFormControlType, isNativeGuid, readControlSchemaBehavior, resourcePath, SDK_VERSION, PROTOCOL_VERSION, product, logicalTool, native_form_generated_default, checkedAppExecutionInput, prepareAppCreate, prepareAppSettings, prepareAppResources, encodeAppResources, encodeApp, submittedAppIds } from "./main-part0.js";
-import { contentHash, bytesHash, native_agent_copilot_generated_default, canonicalReleaseJson, resourceDigest, LocalResourceCatalog, catalogKind, readReleaseText, productionListObjectWriteHash, productionViewToolHashes } from "./main-part1.js";
+import { exact, object, parseMcpBody, requireValue, int64, text, workflowGraphElements, assertJson, canonicalJson, WORKFLOW_SAVE_CONTRACT, isScheduledWorkflowExecutionInput, sha256, pinnedTool, checkedWorkflowExecutionInput, matchesMcpEndpoint, isNativeHost, normalizedScopes, WORKFLOW_RESOURCE_PATHS, scopeAllows, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflow, deepFreeze, listWorkflowInitialLayout, decodeNotificationRules, validateListWorkflowBundle, validateWorkflowBundleCarrier, replaceListWorkflowConditions, editListWorkflowTrigger, prepareListWorkflowTrigger, encodeWorkflowTriggerCandidate, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowCaseLabel, LIST_WORKFLOW_NAME, checkedListWorkflowExecutionInput, listWorkflowLogicalTarget, prepareListWorkflowBundle, native_app_generated_default, dashboardStepTypes, dashboardControlTypes, dashboardCollectionStepTypes, ProtocolError, canonicalFormControlType, isNativeGuid, resourcePath, SDK_VERSION, PROTOCOL_VERSION, product, logicalTool, native_form_generated_default, checkedAppExecutionInput, prepareAppCreate, prepareAppSettings, prepareAppResources, encodeAppResources, encodeApp, submittedAppIds } from "./main-part0.js";
+import { contentHash, bytesHash, native_agent_copilot_generated_default, resourceDigest, canonicalReleaseJson, LocalResourceCatalog, catalogKind, readReleaseText, productionListObjectWriteHash, productionViewToolHashes } from "./main-part1.js";
 import { SCHEDULED_WORKFLOW_EXECUTION_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, SCHEDULED_WORKFLOW_DRAFT_BINDING, isNativeScheduledDraftInput, native_workflow_generated_default, scheduledDraftExecutionArguments, scheduledWorkflowExecutionArguments, scheduledConstructionExecutionArguments, rebuildPreservedFinalizedApprovalCreate, encodeApprovalDraftEdit, prepareNativeApprovalRename, workflowNativeFactsHash, workflowNodeContextSnapshot, assertWorkflowNodeContextResourceSource, assertWorkflowNodeContextDefinition, workflowNodeFinalizedContext, workflowNodeRunValidation, prepareNativeApprovalCreate, readNativeApprovalBaseline, WORKFLOW_RESOURCE_MARKER, compressMarkedWorkflowResource, readWorkflowResource, openCurrentResourceAuthority, native_basic_list_generated_default } from "./main-part2.js";
 
 
@@ -2775,48 +2775,12 @@ async function composeForm(design, catalog, signal) {
   return { status: "Draft", remoteWrite: false, definition, changedPaths: ["/" + key2] };
 }
 
+// dist/runtime/public-mcp-catalog.generated.js
+var public_mcp_catalog_generated_default = { "tools": ["agents_get", "agents_list", "agents_run", "ai_runs_get", "app_install", "app_package_export", "app_package_manage", "app_template_import", "app_upgrade", "appbuilder_application_delete", "appbuilder_application_get", "appbuilder_application_move_workspace", "appbuilder_application_save", "appbuilder_component_contract", "appbuilder_component_delete", "appbuilder_component_get", "appbuilder_component_list", "appbuilder_component_permissions_apply", "appbuilder_component_permissions_get", "appbuilder_component_publish", "appbuilder_component_save", "appbuilder_component_types", "appbuilder_copilot_deployment_save", "appbuilder_copilot_deployments_list", "appbuilder_group_members_manage", "appbuilder_list_contract", "appbuilder_list_fields_write", "appbuilder_list_metadata_get", "appbuilder_list_object_get", "appbuilder_list_object_write", "appbuilder_list_objects_list", "appbuilder_list_sample_records_create", "appbuilder_list_write", "appbuilder_portal_create", "appbuilder_portal_definition_save", "appbuilder_portal_delete", "appbuilder_portal_domain_check", "appbuilder_portal_get", "appbuilder_portal_section_get", "appbuilder_portal_section_write", "appbuilder_portal_summary_get", "appbuilder_resource_contract", "appbuilder_resource_delete", "appbuilder_resource_list", "appbuilder_resource_save", "appbuilder_resource_types", "appbuilder_workflow_key_check", "appbuilder_workflow_manage", "appbuilder_workflow_metadata_get", "appbuilder_workspace_application_list", "copilots_get_sharing", "copilots_list_shared", "copilots_run", "copilots_set_sharing", "current_user_get", "data_export", "data_fields_get", "data_import", "departments_create", "departments_delete", "departments_list", "departments_update", "files_content_get", "files_upload", "get_profile", "lists_advanced_permissions_change", "lists_advanced_permissions_get", "lists_get", "lists_item_create", "lists_item_delete", "lists_item_file_add", "lists_item_get", "lists_item_update", "lists_item_versions_query", "lists_items_batch_create", "lists_items_batch_delete", "lists_items_batch_update", "lists_items_query", "lists_library_file_add", "lists_library_file_content_get", "lists_library_file_copy", "locations_create", "locations_delete", "locations_get", "locations_list", "locations_update", "metadata_manage", "organization_object_get", "positions_create", "positions_delete", "positions_list", "positions_update", "positions_users_add", "positions_users_list", "positions_users_remove", "public_form_manage", "scheduled_work_manage", "scheduled_work_query", "service_portal_group_create", "service_portal_group_delete", "service_portal_group_update", "service_portal_group_users_add", "service_portal_group_users_list", "service_portal_group_users_remove", "service_portal_groups_list", "service_portal_user_groups_list", "service_portal_users_manage", "service_portal_users_search", "service_portals_search", "tags_manage", "tenant_groups_create", "tenant_groups_delete", "tenant_groups_list", "tenant_groups_update", "tenant_groups_users_add", "tenant_groups_users_list", "tenant_groups_users_remove", "tenant_users_account_key_get", "tenant_users_create", "tenant_users_delete", "tenant_users_disable", "tenant_users_enable", "tenant_users_get", "tenant_users_manage", "tenant_users_search", "tenant_users_update", "utils_apppackage_set_sign", "utils_apppackage_verify_sign", "utils_compress_resource", "utils_decompress_resource", "utils_generate_guid", "utils_generate_ids", "webhooks_create", "webhooks_delete", "webhooks_get", "workflow_application_get", "workflow_applications_list", "workflow_delegations_manage", "workflow_delegations_query", "workflow_drafts_manage", "workflow_drafts_query", "workflow_form_start", "workflow_form_variables_get", "workflow_form_variables_update", "workflow_instance_tasks_list", "workflow_list_instances_list", "workflow_my_requests_list", "workflow_my_requests_manage", "workflow_runtime_manage", "workflow_runtime_query", "workflow_task_handle", "workflow_task_variables_get", "workflow_tasks_manage", "workflow_tasks_query", "workspace_create", "workspace_list"], "renamedTools": { "appbuilder_copilot_deploy": "appbuilder_copilot_deployment_save", "appbuilder_resource_get": "appbuilder_resource_list", "appbuilder_portal_save": "appbuilder_portal_definition_save", "app_import": "app_template_import", "groups_list": "tenant_groups_list", "groups_create": "tenant_groups_create", "groups_update": "tenant_groups_update", "groups_delete": "tenant_groups_delete", "groups_users_add": "tenant_groups_users_add", "groups_users_remove": "tenant_groups_users_remove", "groups_users_list": "tenant_groups_users_list", "users_account_key_get": "tenant_users_account_key_get", "users_search": "tenant_users_search", "users_get": "tenant_users_get", "users_create": "tenant_users_create", "users_update": "tenant_users_update", "users_enable": "tenant_users_enable", "users_disable": "tenant_users_disable", "users_delete": "tenant_users_delete", "workflow_instance_get": "workflow_application_get", "appbuilder_workspace_application_create": "appbuilder_application_save" }, "replacedTools": { "lists_fields_get": "data_fields_get", "service_portal_group_users_count": "service_portal_group_users_list", "service_portal_user_id_delete": "service_portal_users_manage", "workflow_tasks_todo": "workflow_tasks_query", "workflow_delegate_update": "workflow_delegations_manage", "workflow_delegate_enable": "workflow_delegations_manage", "workflow_delegate_disable": "workflow_delegations_manage", "workflow_delegate_get": "workflow_delegations_query", "workflow_delegate_create": "workflow_delegations_manage", "workflow_delegate_delete": "workflow_delegations_manage", "workflow_delegates_list": "workflow_delegations_query" }, "sourceHash": "42ffcb03c3b55ecc0ec8616dde09e0a7f94d7127f136ed419109bf3166505217" };
+
 // dist/runtime/cli-release.js
 import { readFile as readFile2, lstat as lstat3 } from "node:fs/promises";
 import { join as join2, resolve as resolve2 } from "node:path";
-
-// dist/runtime/builder-instruction-profile.js
-function readBuilderControlSchemaBehavior(document) {
-  if (document.kind === "Schema" && /^schemas\/control\/.+\/schema\.json$/.test(document.relativePath))
-    return readControlSchemaBehavior(JSON.parse(document.content));
-  return void 0;
-}
-async function buildBuilderInstructionProfile(resourceCatalog, agentType, signal) {
-  const release = deepFreeze(structuredClone(resourceCatalog.lock));
-  const unchanged = () => requireValue(canonicalReleaseJson(resourceCatalog.lock) === canonicalReleaseJson(release), "ProfileReleaseMismatch", "profile");
-  const publication2 = await resourceCatalog.getReleaseManifest(signal);
-  unchanged();
-  requireValue(publication2.sourceInventory?.agents === publication2.agents.length, "CompleteBuilderResourcePublicationRequired", "profile");
-  const instruction = await resourceCatalog.resolveInstruction(agentType, signal);
-  unchanged();
-  requireValue(instruction.binding, "MissingProfileBinding", agentType);
-  const snapshot = await resourceCatalog.resolveBuilderSnapshot(agentType, signal);
-  unchanged();
-  signal?.throwIfAborted();
-  const schemas = { plan: snapshot.planSchemaJson, output: snapshot.outputSchemaJson, result: snapshot.resultSchemaJson };
-  return deepFreeze({
-    content: snapshot.instructions,
-    stateBackedContent: snapshot.stateBackedInstructions,
-    manifest: {
-      formatVersion: "builder-profile-1.0",
-      agentType,
-      release,
-      snapshotId: snapshot.snapshotId,
-      contentHash: resourceDigest(snapshot.instructions),
-      length: Buffer.byteLength(snapshot.instructions),
-      stateBackedContentHash: resourceDigest(snapshot.stateBackedInstructions),
-      stateBackedLength: Buffer.byteLength(snapshot.stateBackedInstructions),
-      binding: instruction.binding,
-      allowedScopes: instruction.allowedScopes,
-      schemaHashes: Object.fromEntries(Object.entries(schemas).map(([role, content]) => [role, content === null ? null : resourceDigest(content)])),
-      resourceHashes: snapshot.resources.map((resource) => ({ relativePath: resource.relativePath, kind: resource.kind, contentHash: resource.contentHash }))
-    }
-  });
-}
 
 // dist/runtime/compact-profiles.js
 var prefix = "<!-- builder-catalog-profile-v1 ";
@@ -2834,10 +2798,12 @@ async function readProfile(catalog, agentType, root, relativePath, signal, expec
     ...signal ? { signal } : {}
   });
   let document = { content: file.content, contentHash: file.contentHash, length: file.length };
-  if (relativePath === `host-profiles/claude/current/${agentType}.md` && file.content.startsWith(prefix)) {
-    const { content, manifest } = await buildBuilderInstructionProfile(catalog, agentType, signal);
-    requireValue(file.content === profileReference(agentType, catalog.lock.resourceVersion, manifest), "CurrentResourceProfileMismatch", relativePath);
-    document = { content, contentHash: manifest.contentHash, length: manifest.length };
+  if (file.content.startsWith(prefix)) {
+    const host = relativePath.split("/")[1];
+    requireValue(isNativeHost(host) && relativePath === `host-profiles/${host}/current/${agentType}.md`, "CurrentResourceProfileMismatch", relativePath);
+    const { instructions: content } = await catalog.resolveBuilderInstructions(agentType, signal);
+    document = { content, contentHash: resourceDigest(content), length: Buffer.byteLength(content) };
+    requireValue(file.content === profileReference(agentType, catalog.lock.resourceVersion, document), "CurrentResourceProfileMismatch", relativePath);
   }
   if (expected) {
     requireValue(document.contentHash === expected.contentHash, "FileHashMismatch", relativePath);
@@ -3218,6 +3184,12 @@ function cliReleaseStatus(release, designPlanTransport, availableHostTools) {
   const customServiceRoute = publishedObjectRoutes.get(release)?.routes.find((route2) => route2.object === "Custom Service");
   const permissionRoute = publishedObjectRoutes.get(release)?.routes.find((route2) => route2.object === "Component permissions")?.operations.update;
   const available = availableHostTools && new Set(availableHostTools.map(logicalTool));
+  const catalog = new Set(public_mcp_catalog_generated_default.tools);
+  const missingCatalogTools = available ? public_mcp_catalog_generated_default.tools.filter((name) => !available.has(name)) : [];
+  const obsoleteTools = available ? Object.entries(public_mcp_catalog_generated_default.renamedTools).filter(([previous]) => available.has(previous)).map(([previous, current]) => ({ previous, current, currentAvailable: available.has(current) })) : [];
+  const replacedTools = available ? Object.entries(public_mcp_catalog_generated_default.replacedTools).filter(([previous]) => available.has(previous)).map(([previous, current]) => ({ previous, current, currentAvailable: available.has(current), requiresNewArguments: true })) : [];
+  const unrecognizedTools = available ? [...available].filter((name) => !catalog.has(name) && !name.startsWith("mcp__") && !Object.hasOwn(public_mcp_catalog_generated_default.renamedTools, name) && !Object.hasOwn(public_mcp_catalog_generated_default.replacedTools, name)).sort() : [];
+  const missingHostActions = available ? (release.hostActions ?? []).filter((action) => !available.has(action.toolName)).map((action) => ({ actionId: action.id, toolName: action.toolName })) : [];
   const planning = cliObjectPlanPublication(release);
   const permissionTools = permissionRoute?.requiredHostTools;
   const designerTools = ["form_get_actions", "form_upsert_action"];
@@ -3281,6 +3253,16 @@ function cliReleaseStatus(release, designPlanTransport, availableHostTools) {
   return {
     status: "Ready",
     release,
+    ...available ? { mcpToolInventory: {
+      expectedToolCount: catalog.size,
+      status: obsoleteTools.length || replacedTools.length || missingCatalogTools.length || unrecognizedTools.length || missingHostActions.length ? "Mismatch" : "NamesMatch",
+      missingCatalogTools,
+      obsoleteTools,
+      replacedTools,
+      unrecognizedTools,
+      missingHostActions,
+      evidence: "ReportedToolNamesOnly"
+    } } : {},
     ...release.formatVersion === "plugin-release-1.0" ? { formActionAuthoring, directMcpOperations } : {},
     ...Object.keys(customServiceOperations).length ? { customService: { operations: customServiceOperations } } : {},
     ...permissionTools && planning ? { componentPermissions: {
@@ -3358,12 +3340,12 @@ function validateAppAppearanceGuidSource(input2) {
     requireValue(allocation.toolName === "utils_generate_guid", "AppAppearanceGuidSource", "guidAllocation/toolName");
 }
 function appToolHash(toolName, environment = "uat") {
+  requireValue(["production", "uat"].includes(environment), "InvalidEnvironment", "environment");
+  requireValue(!Object.hasOwn(public_mcp_catalog_generated_default.renamedTools, toolName), "AppToolOutsideScope", "toolName");
   if (toolName === "appbuilder_application_save")
     return applicationSaveToolHash;
-  requireValue(["production", "uat"].includes(environment), "InvalidEnvironment", "environment");
   if (toolName === "appbuilder_resource_list")
     return sha256(appResourceListToolHash);
-  requireValue(toolName !== "appbuilder_resource_get", "AppToolOutsideScope", "toolName");
   const tool2 = native_app_generated_default.tools.find((t) => t.name === pinnedTool(toolName));
   requireValue(tool2, "AppToolOutsideScope", "toolName");
   return sha256(createHash4("sha256").update(tool2.description).digest("hex"));
@@ -3412,4 +3394,4 @@ function validateAppResult(input2, requestHash, result) {
   const r = result.receipt;
   requireValue(r?.kind === "AppAcknowledgement" && result.actualStatus === 0 && r.workspaceId === input2.target.workspaceId && r.appId === input2.target.appId && r.category === input2.target.category && r.requestHash === requestHash && JSON.stringify(r.submittedIds) === JSON.stringify(submittedAppIds(input2)) && (input2.operation === "Create" ? r.data === r.applicationId : r.applicationId === input2.target.applicationId && (input2.objectKind === "AppRoot" ? r.data === r.applicationId : r.data === true)), "ReceiptTargetMismatch", "app.receipt");
 }
-export { LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, WORKFLOW_EXECUTION_BINDING, WORKFLOW_NATIVE_SAVE_BINDING, workflowSaveToolHash, APP_EXECUTION_BINDING, appToolHash, native_fields_generated_default, native_view_generated_default, listWorkflowExecutionArguments, workflowExecutionBinding, workflowExecutionArguments, appExecutionArguments, isNativeWorkflowExecutionInput, validateNativeWorkflowResult, validateWorkflowSaveResponse, validateAppResult, validateWorkflowResult, validateListWorkflowResult, isWorkflowStoreBinding, validateWorkflowSimulationObservation, validateListWorkflowSaveResponse, restoreCatalogSnapshot, restoreResourceSnapshot, isProductionAtomicSnapshotBound, assertWorkflowExecutionAuthority, isLocalWorkflowBinding, isAtomicNativeConnection, nativeViewReadTools, currentCliResourceSource, captureAppPluginPublication, workflowPrincipalFromCurrentUser, workflowPrincipalFromReads, validateStandaloneWorkflowListMappings, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, currentCliResourceSnapshot, validateAppAppearanceGuidSource, cliReleaseRoot, currentCliResourceCatalog, createResourceSnapshot, createCatalogSnapshot, decodeListWorkflowDefinition, assertCliRelease, cliObjectPlanPublication, verifyCliPreparationResources, workflowSaveContractHash, issueWorkflowExecutionAuthority, workflowNativeSaveResponse, workflowSimulationResponse, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowSaveResponse, withWorkflowDraftEditAuthority, copilotDeploymentSaveToolHash, cliReleaseStatus, isNewResourcePreparation, composeForm, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior, loadCliRelease };
+export { LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, WORKFLOW_EXECUTION_BINDING, WORKFLOW_NATIVE_SAVE_BINDING, workflowSaveToolHash, APP_EXECUTION_BINDING, appToolHash, native_fields_generated_default, native_view_generated_default, listWorkflowExecutionArguments, workflowExecutionBinding, workflowExecutionArguments, appExecutionArguments, isNativeWorkflowExecutionInput, validateNativeWorkflowResult, validateWorkflowSaveResponse, validateAppResult, validateWorkflowResult, validateListWorkflowResult, isWorkflowStoreBinding, validateWorkflowSimulationObservation, validateListWorkflowSaveResponse, restoreCatalogSnapshot, restoreResourceSnapshot, isProductionAtomicSnapshotBound, assertWorkflowExecutionAuthority, isLocalWorkflowBinding, isAtomicNativeConnection, nativeViewReadTools, currentCliResourceSource, captureAppPluginPublication, workflowPrincipalFromCurrentUser, workflowPrincipalFromReads, validateStandaloneWorkflowListMappings, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, currentCliResourceSnapshot, validateAppAppearanceGuidSource, cliReleaseRoot, currentCliResourceCatalog, createResourceSnapshot, createCatalogSnapshot, decodeListWorkflowDefinition, assertCliRelease, cliObjectPlanPublication, verifyCliPreparationResources, workflowSaveContractHash, issueWorkflowExecutionAuthority, workflowNativeSaveResponse, workflowSimulationResponse, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowSaveResponse, withWorkflowDraftEditAuthority, copilotDeploymentSaveToolHash, cliReleaseStatus, isNewResourcePreparation, composeForm, loadCliRelease };

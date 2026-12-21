@@ -1,8 +1,8 @@
 import "./main-part12.js";
-import { NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomArray, nativeContextScopeChainJsonType, isBuilderWhitespace, nativeControlFormulaArtifactJsonType, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, emptyNativeContextScope, nativeControlExpressionArtifactJsonType, nativeListObject, nativeListAgentFrameFromDefinition, frame, NativeChildRuntimeError, readNativeFormDefinition, NativeJsonDomNode, validateNativeFormControlTypeName, canonicalFormControlType, nativeFormSchemaTypesContain, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeFormControlRunContextDefaults, publishNativeFormControlNode, nativeFormTraverse, nativeFormDomView, nativeFormDomNode, NativeFormTreeVisitAction, nativeControlSortingProducerContextJsonType, isNativeFormAnalyticsControlType, prepareNativeFormControlReplacement, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, projectNativeFormControlDetails, nativeChildAgentRequest, parseNativeFormControlBuildContract, buildNativeFormCodeInitialDefinition, NativeJsonElement, buildNativeFormFormulaInitialDefinition, parseNativeFormControlRequest, resolveNativeFormControlAgentType, isNativeFormAgentProperty, setNativeFormControlOneRow, applyNativeFormControlOverrides, applyNativeFormControlPresentationDefaults, readNativeFormRequiredString, NativeFormJsonPointer, NativeDirectFormulaBuildError, nativeDataListInfoDefinitionJsonType, nativeDataListFieldDefinitionJsonType, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, nativeDataListLayoutDefinitionJsonType, nativeListReminderMetadataJsonType, nativeListTriggerBindingJsonType, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, resolveNativeJsonSerializerPolicy, NativeFormPropertySchemaCore, trimBuilderWhitespace, validateNativeWorkflowFormPropertyIssues, prepareNativeLegacyFormControlForEdit, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, NativeLookupControlFieldError, applyNativeControlToolOverrides, resolveNativeFormRoot, evaluateEmbeddedSchema, exact, object, text, requireValue, formPointerSet, NativeDesignPlanBaselineContextCore, mapNativeListSequence, NativeAkAgentBaselineComponent, NativeAkAgentBaselineDirectory, NativeDesignPlanBaselineFrame, nativeDesignPlanJsonPolicy, nativeFormulaWorkflowFrameValue, readNativeFormulaWorkflowFrame, NativeToolExecutionStatus, nativeDataListMetadataJsonTypes, NativeDesignerClientToolBridgeCore, nativeDesignerClientToolBridgeMaxResultBytes, NativeDesignerClientToolOptions, NativeDesignerClientToolCall, nativeDesignerJsonPayloadWireOptions, NativeDesignerClientToolStatus, NativeTaskStatus, NativeSuspendReason, NativeJsonDocument, NativeControlOperationKind, NativeCollectionSceneToolSupport, controlTreeEntries, initializeCompleteDashboardForm, regenerateInsertedControlIds, validateControlIds, ProtocolError, WorkflowGraphValidationError, logicalTool, deepFreeze, int64, sha256, pinnedTool, parseMcpBody, assertJson, validateHostModelOptions, assertAkAgentSecretFree, matchesMcpEndpoint, isNativeHost } from "./main-part0.js";
+import { NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomArray, nativeContextScopeChainJsonType, isBuilderWhitespace, nativeControlFormulaArtifactJsonType, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, emptyNativeContextScope, nativeControlExpressionArtifactJsonType, nativeListObject, nativeListAgentFrameFromDefinition, frame, NativeChildRuntimeError, readNativeFormDefinition, NativeJsonDomNode, validateNativeFormControlTypeName, canonicalFormControlType, nativeFormSchemaTypesContain, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeFormControlRunContextDefaults, publishNativeFormControlNode, nativeFormTraverse, nativeFormDomView, nativeFormDomNode, NativeFormTreeVisitAction, nativeControlSortingProducerContextJsonType, isNativeFormAnalyticsControlType, prepareNativeFormControlReplacement, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, projectNativeFormControlDetails, nativeChildAgentRequest, parseNativeFormControlBuildContract, buildNativeFormCodeInitialDefinition, NativeJsonElement, buildNativeFormFormulaInitialDefinition, parseNativeFormControlRequest, resolveNativeFormControlAgentType, isNativeFormAgentProperty, setNativeFormControlOneRow, applyNativeFormControlOverrides, applyNativeFormControlPresentationDefaults, readNativeFormRequiredString, NativeFormJsonPointer, NativeDirectFormulaBuildError, nativeDataListInfoDefinitionJsonType, nativeDataListFieldDefinitionJsonType, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, nativeDataListLayoutDefinitionJsonType, nativeListReminderMetadataJsonType, nativeListTriggerBindingJsonType, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, resolveNativeJsonSerializerPolicy, NativeFormPropertySchemaCore, trimBuilderWhitespace, validateNativeWorkflowFormPropertyIssues, prepareNativeLegacyFormControlForEdit, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, NativeLookupControlFieldError, applyNativeControlToolOverrides, resolveNativeFormRoot, evaluateEmbeddedSchema, exact, object, text, requireValue, formPointerSet, NativeDesignPlanBaselineContextCore, mapNativeListSequence, NativeAkAgentBaselineComponent, NativeAkAgentBaselineDirectory, NativeDesignPlanBaselineFrame, nativeDesignPlanJsonPolicy, nativeFormulaWorkflowFrameValue, readNativeFormulaWorkflowFrame, NativeToolExecutionStatus, nativeDataListMetadataJsonTypes, NativeDesignerClientToolBridgeCore, nativeDesignerClientToolBridgeMaxResultBytes, NativeDesignerClientToolOptions, NativeDesignerClientToolCall, nativeDesignerJsonPayloadWireOptions, NativeDesignerClientToolStatus, NativeTaskStatus, NativeSuspendReason, NativeJsonDocument, NativeControlOperationKind, NativeCollectionSceneToolSupport, controlTreeEntries, initializeCompleteDashboardForm, regenerateInsertedControlIds, validateControlIds, ProtocolError, WorkflowGraphValidationError, logicalTool, deepFreeze, int64, parseMcpBody, sha256, assertJson, validateHostModelOptions, assertAkAgentSecretFree, matchesMcpEndpoint, isNativeHost } from "./main-part0.js";
 import { nativeChildArgument, createNativeContextFrame, NativeToolExecutionResult, appendNativeContextFrame, withNativeWorkflowConnectionEndpoints, NativeDesignerClientToolInvocation, designerReceiptHash, NativeTaskRuntimeStateAccessor, NativeAIBuilderTool } from "./main-part8.js";
-import { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, legacyCopilotDeploymentTool, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction } from "./main-part12.js";
-import { contentHash, decodeBusinessIdAllocation, native_agent_copilot_generated_default, prepareNativeComponentPermissions, readBusinessComponentDetail, compareNativeComponentPermissionReadback, readBusinessComponentContract, akAgentDefinitionFromCarrier, decodeAkAgentCarrier } from "./main-part1.js";
+import { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction } from "./main-part12.js";
+import { contentHash, decodeBusinessIdAllocation, prepareNativeComponentPermissions, readBusinessComponentDetail, compareNativeComponentPermissionReadback, readBusinessComponentContract, native_agent_copilot_generated_default, akAgentDefinitionFromCarrier, decodeAkAgentCarrier } from "./main-part1.js";
 import { same26, checkPlannedUpdate, asJson3 } from "./main-part6.js";
 import { openCurrentResourceAuthority } from "./main-part2.js";
 import { createSnapshotCustomCodeCompiler } from "./main-part11.js";
@@ -2966,13 +2966,8 @@ var BusinessComponentCliAdapter = class {
     if (this.deploymentRegistry)
       return resolveCopilotDeploymentBinding(this.deploymentRegistry, run);
     const inventory = deploymentToolInventory(tools);
-    if (inventory?.has(currentCopilotDeploymentTool))
-      return { toolName: currentCopilotDeploymentTool, contractHash: copilotDeploymentWireHash, evidence: "WireContract" };
-    requireValue(inventory === void 0 || inventory.has(legacyCopilotDeploymentTool), "BusinessComponentRegisteredContractMismatch", currentCopilotDeploymentTool);
-    return {
-      toolName: legacyCopilotDeploymentTool,
-      contractHash: sha256(native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_copilot_deploy")].declarationHash)
-    };
+    requireValue(inventory?.has(currentCopilotDeploymentTool), "BusinessComponentRegisteredContractMismatch", currentCopilotDeploymentTool);
+    return { toolName: currentCopilotDeploymentTool, contractHash: copilotDeploymentWireHash, evidence: "WireContract" };
   }
   async prepareDefinition(raw2, signal, plan2) {
     const ctx = context(raw2, this.catalog), kind = raw2.componentType, operation4 = raw2.operation;
@@ -3166,7 +3161,7 @@ var BusinessComponentCliAdapter = class {
     }, binding);
     return this.store.prepare(call);
   }
-  claim(run, actionKey, requestHash, freshBaselineResponse, freshModelContractResponse, availableHostTools) {
+  claim(run, actionKey, requestHash, _freshBaselineResponse, freshModelContractResponse, availableHostTools) {
     return this.store.claim(run, actionKey, requestHash, async (call) => {
       requireCliSourceFree(call);
       if (call.action.operation === "Create" && call.action.arguments.componentType === "Copilot") {
@@ -3174,17 +3169,17 @@ var BusinessComponentCliAdapter = class {
         const model = object(draft.Model, "Model");
         if (model.Id !== "default" || model.Type !== "" || model.ConnectionId !== "" || model.Temperature != null) {
           requireValue(freshModelContractResponse !== void 0, "AkAgentModelOptionsUnavailable", "freshModelContractResponse");
-          const fresh2 = response2(freshModelContractResponse, "freshModelContractResponse");
-          requireValue(fresh2.isError !== true, "AkAgentModelOptionsUnavailable", "freshModelContractResponse");
-          readBusinessComponentContract(fresh2, "Copilot");
-          const body = parseMcpBody(fresh2);
+          const fresh = response2(freshModelContractResponse, "freshModelContractResponse");
+          requireValue(fresh.isError !== true, "AkAgentModelOptionsUnavailable", "freshModelContractResponse");
+          readBusinessComponentContract(fresh, "Copilot");
+          const body = parseMcpBody(fresh);
           requireValue(object(body, "contract").Type === "Copilot", "AkAgentSaveContractMismatch", "contract");
           validateHostModelOptions(model, body);
         }
       }
       if (call.action.operation === "Deploy") {
         const { toolName } = call;
-        requireValue(toolName === currentCopilotDeploymentTool || toolName === legacyCopilotDeploymentTool, "BusinessComponentRegisteredContractMismatch", toolName);
+        requireValue(toolName === currentCopilotDeploymentTool, "BusinessComponentRegisteredContractMismatch", toolName);
         const inventory = this.deploymentRegistry ? void 0 : deploymentToolInventory(availableHostTools);
         if (call.action.bindingEvidence === "WireContract") {
           requireValue(!this.deploymentRegistry && toolName === currentCopilotDeploymentTool && inventory?.has(toolName) && call.action.contractHash === copilotDeploymentWireHash, "BusinessComponentRegisteredContractMismatch", toolName);
@@ -3203,13 +3198,6 @@ var BusinessComponentCliAdapter = class {
         requireValue(same26(call, expected), "BusinessComponentSaveDependencyMismatch", "afterSave");
         return;
       }
-      requireValue(freshBaselineResponse !== void 0, call.action.operation === "Publish" ? "BusinessComponentFreshPublishBaselineRequired" : "BusinessComponentFreshUpdateBaselineRequired", "freshBaselineResponse");
-      const kind = call.action.operation === "Publish" ? call.action.arguments.kind : call.action.arguments.componentType;
-      const resourceId = call.action.resourceId;
-      const fresh = scopedRead2({ run: call.run, scope: call.scope, actionKey, attempt: call.attempt, catalog: this.catalog, allowedScopes: [] }, kind, resourceId, freshBaselineResponse);
-      const detail = readBusinessComponentDetail(call.scope, kind, resourceId, fresh);
-      const sameBaseline = contentHash(detail) === call.action.baselineHash;
-      requireValue(sameBaseline, call.action.operation === "Publish" ? "BusinessComponentPublishBaselineChanged" : "BusinessComponentUpdateBaselineChanged", "freshBaselineResponse");
     });
   }
   async reconcileSave(run, actionKey, requestHash, freshBaselineResponse) {

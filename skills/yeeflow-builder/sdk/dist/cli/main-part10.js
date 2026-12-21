@@ -1,7 +1,7 @@
 import "./main-part9.js";
 import { contentHash, LocalResourceCatalog, bytesHash, decodeUatLayoutContext, decodeNumericReceipt, decodeStatusReceipt, validateReceipt, validateResult, native_data_report_generated_default, native_dashboard_generated_default, native_agent_copilot_generated_default, validateFixedAkAgentResources, validateFixedAkAgentInput, encodeValidatedAkAgentCandidate } from "./main-part1.js";
 import { asJson3, same26, checkIdentity, checkDefinition, targetKey, connectionOf, currentAttempt, checkConnection, confirmedSubmission, document_library_create_generated_default, requireListTarget, fixRequest, interruptedSubmission, readPrivate, errorCode, LocalWriter, atomicReplace, readDefinitionChecks, completeNewFormRequiredFlags, createPrivateFile, privateDirectory, planDefinitionEvidence, plannedDefinition } from "./main-part6.js";
-import { exact, text, sha256, requireValue, topologicalOrder, int64, deepFreeze, isNativeHost, matchesMcpEndpoint, validateAppWorkspace, validateAppIdentity, DOCUMENT_MCP_CONTRACT_HASHES, native_document_library_generated_default, DOCUMENT_SAMPLE_PATH, datePickerTimeZoneResource, notificationSamplePath, LIST_FORM_SECTION_SAMPLE, object, documentReadBody, nativeLayoutResources, parseMcpBody, validateDocumentMetadata, DocumentLibraryFacade, decodeDocumentList, decodeFieldLookupSources, decodeDocumentLayout, canonicalJson, DOCUMENT_LAYOUT_CARRIER_PATH, decodeUatView, decodeUatLayoutMetadataRead, contentDigest, prepareViewLayoutUpdate, decodeFormUpdateLayout, encodeDocument, ProtocolError, validateResourceContents, registeredTool, native_form_report_generated_default, normalizedScopes, FORM_REPORT_RESOURCE_REQUIREMENTS, scopeAllows, validateFormReportResources, assertJson, projectReportVariables, validateFormReportSource, prepareFormReport, prepareFormReportUpdate, validateOfflineFormReportCandidate, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, validateRealSourceFormReportResources, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, candidate, isDashboardSystemField, isActiveDataReportSourceField, dashboardStorageType, validateDashboardTableSource, validateDataReportGraphSource, dataReportGraphStorageType, dataReportCalculatedSourceType, prepareDataReport, prepareDataReportUpdate, validateOfflineDataReportCandidate, DASHBOARD_RESOURCE_REQUIREMENTS, validateDashboardResources, controlTreeEntries, dashboardResourceRequirements, dashboardControlTypes, dashboardStepTypes, dashboardCollectionStepTypes, prepareDashboardPage, prepareDashboardPageUpdate, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, dashboardActionSteps, dashboardOptionalControls, validateOfflineDashboardCandidate, AKAGENT_RESOURCE_REQUIREMENTS, prepareAkAgentCreate, prepareAkAgentUpdate, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, readJsonPointer, objectPlanId, decodeAppBaseline, validateAppBaseline, checkedAppExecutionInput, isMcpPermissionDenied, submittedAppIds } from "./main-part0.js";
+import { exact, text, sha256, requireValue, topologicalOrder, int64, deepFreeze, isNativeHost, matchesMcpEndpoint, validateAppWorkspace, validateAppIdentity, DOCUMENT_MCP_CONTRACT_HASHES, native_document_library_generated_default, DOCUMENT_SAMPLE_PATH, datePickerTimeZoneResource, notificationSamplePath, LIST_FORM_SECTION_SAMPLE, object, documentReadBody, nativeLayoutResources, parseMcpBody, validateDocumentMetadata, DocumentLibraryFacade, decodeDocumentList, decodeFieldLookupSources, decodeDocumentLayout, canonicalJson, DOCUMENT_LAYOUT_CARRIER_PATH, decodeUatView, decodeUatLayoutMetadataRead, contentDigest, prepareViewLayoutUpdate, decodeFormUpdateLayout, encodeDocument, ProtocolError, validateResourceContents, registeredTool, native_form_report_generated_default, normalizedScopes, FORM_REPORT_RESOURCE_REQUIREMENTS, scopeAllows, validateFormReportResources, assertJson, projectReportVariables, validateFormReportSource, prepareFormReport, prepareFormReportUpdate, validateOfflineFormReportCandidate, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, validateRealSourceFormReportResources, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, candidate, isDashboardSystemField, isActiveDataReportSourceField, dashboardStorageType, validateDashboardTableSource, validateDataReportGraphSource, dataReportGraphStorageType, dataReportCalculatedSourceType, prepareDataReport, prepareDataReportUpdate, validateOfflineDataReportCandidate, DASHBOARD_RESOURCE_REQUIREMENTS, validateDashboardResources, controlTreeEntries, dashboardResourceRequirements, dashboardControlTypes, dashboardStepTypes, dashboardCollectionStepTypes, prepareDashboardPage, prepareDashboardPageUpdate, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, dashboardActionSteps, dashboardOptionalControls, validateOfflineDashboardCandidate, AKAGENT_RESOURCE_REQUIREMENTS, prepareAkAgentCreate, prepareAkAgentUpdate, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, readJsonPointer, objectPlanId, decodeAppBaseline, validateAppBaseline, checkedAppExecutionInput, logicalTool, isMcpPermissionDenied, submittedAppIds } from "./main-part0.js";
 import { cliReleaseRoot, currentCliResourceCatalog, createResourceSnapshot, restoreResourceSnapshot, captureAppPluginPublication, createCatalogSnapshot, native_bundle_generated_default, decodeListWorkflowDefinition, assertCliRelease, cliObjectPlanPublication, verifyCliPreparationResources, APP_EXECUTION_BINDING, appToolHash, appExecutionArguments, restoreCatalogSnapshot } from "./main-part3.js";
 import { openCurrentResourceAuthority, captureCatalogLock, prepareNativeFormReportUpdate, prepareNativeRealSourceFormReport, FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING, formReportStatusRepairContractHash, formReportSaveToolHash, REAL_SOURCE_FORM_REPORT_BINDING, FORM_REPORT_EXECUTION_BINDING, formReportNativeFactsHash, formReportExecutionArguments, realSourceFormReportFactsHash, anyFormReportExecutionArguments, isNativeFormReportDraftInput, formReportDraftExecutionArguments, prepareFormReportDraft, formReportDraftContractHash, validateFormReportDraftParent, formReportDraftSaveResponse, formReportSimulationResponse, dataReportScopes, dataReportResources, prepareDataReportParent, validateDataReportParent, prepareNativeDataReportUpdate, prepareNativeDashboardUpdate, native_workflow_generated_default, readNativeApprovalBaseline, readWorkflowResource } from "./main-part2.js";
 import { captureListFieldDatePreparation } from "./main-part8.js";
@@ -3180,8 +3180,7 @@ async function executeObjectPlanCommand(command, raw2, projectRoot, release, com
             attempt: attempt.attempt,
             workflowAllowedScopes: execution2.input.workflowAllowedScopes,
             approvedRequestHash: attempt.prepared.request.requestHash
-          },
-          requiredInput: "workflowDraftReads"
+          }
         } };
       }
     }
@@ -3443,20 +3442,17 @@ var NativeAppStoreAdapter = class {
     signal?.throwIfAborted();
     return { run, step, state: state2, request, input: input2 };
   }
-  async submitHandoff(store, revision, stepKey, attempt, scopes, signal, freshRead) {
-    const observed = structuredClone(freshRead);
+  async submitHandoff(store, revision, stepKey, attempt, scopes, signal, _freshRead) {
     const fixed = await this.fixed(store, revision, stepKey, attempt, scopes, signal);
-    const preparation = fixed.input.preparation;
-    if (observed && preparation.kind === "Settings") {
-      const { baseline } = await this.resolveIdentity(store, revision, stepKey, observed);
-      requireValue(same26(baseline.wire, preparation.input.baseline.wire), "AppSettingsBaselineChanged", "response");
-    }
     return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity));
   }
-  async dispatchGate(store, revision, action, scopes, signal) {
+  async dispatchGate(store, revision, action, scopes, signal, availableHostTools) {
     const frozen = deepFreeze(structuredClone(action));
+    const inventory = availableHostTools?.map(logicalTool);
     const fixed = await this.fixed(store, revision, frozen.stepKey, frozen.attempt, scopes, signal);
     requireValue(same26(frozen, fixed.state.fileAction) && same26(frozen.identity, this.identity), "FileActionMismatch", "action");
+    const toolName = fixed.request.binding.toolName;
+    requireValue(!inventory || inventory.includes(toolName), "HostToolUnavailable", toolName);
     const claim = await store.claimNativeDispatch(this.identity, revision, frozen);
     signal?.throwIfAborted();
     return { ...claim, call: { toolName: claim.request.binding.toolName, registeredToolName: registeredTool(claim.request.binding.toolName), arguments: claim.request.arguments } };

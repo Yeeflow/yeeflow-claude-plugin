@@ -1356,14 +1356,14 @@ async function runFiles(directory) {
 var management = "appbuilder_workflow_manage";
 var resourceSave = "appbuilder_resource_save";
 var base = ["identity", "target", "change"];
-var scheduledAccept = [...base, "actionRef", "response"];
+var acceptFields = [...base, "actionRef", "response"];
 var managedUpdateInputs = {
   "scheduled management-prepare": [...base, "reads"],
   "scheduled management-claim": [...base, "reads", "approvedRequestHash"],
-  "scheduled management-accept": [...scheduledAccept, "readback"],
+  "scheduled management-accept": [...acceptFields, "readback"],
   "connection update-prepare": [...base, "reads"],
   "connection update-claim": [...base, "reads", "approvedRequestHash"],
-  "connection update-accept": [...base, "actionRef", "response", "readback"]
+  "connection update-accept": [...acceptFields, "readback"]
 };
 function read(raw2, toolName, args) {
   const observation = exact(raw2, ["toolName", "arguments", "response"], [], "read");
@@ -1405,8 +1405,10 @@ function schedule(raw2, applicationId, workflowId) {
 }
 async function managedUpdate(command, input2, store, catalog) {
   assertJson(input2);
-  if (command === "scheduled management-accept")
-    exact(input2, scheduledAccept, ["directory", "readback"], "input");
+  if (command.endsWith("-accept"))
+    exact(input2, acceptFields, ["directory", "readback"], "input");
+  else if (command.endsWith("-claim"))
+    exact(input2, [...base, "approvedRequestHash"], ["directory", "reads"], "input");
   else
     exact(input2, managedUpdateInputs[command], ["directory"], "input");
   const identity2 = input2.identity;
@@ -1442,24 +1444,35 @@ async function managedUpdate(command, input2, store, catalog) {
       const raw2 = input2.response;
       try {
         const body = object(parseMcpBody(raw2), "response");
-        if (isSchedule && raw2.isError !== true && body.WorkflowId === id2 && body.DefinitionId === prior.expected && (body.Status === "Failed" || body.Status === "Succeeded" && body.DefinitionStatus === desired)) {
+        if (isSchedule && prior.expected && raw2.isError !== true && body.WorkflowId === id2 && body.DefinitionId === prior.expected && (body.Status === "Failed" || body.Status === "Succeeded" && body.DefinitionStatus === desired)) {
           prior.finished = true;
           await save();
           if (body.Status === "Failed")
             return { status: "Failed", automaticReplay: false };
           return { status: "Succeeded", proof: "WriteAcknowledged", definitionId: prior.expected, requestedStatus: desired };
         }
-        if (!isSchedule && raw2.isError !== true && body.Status === 0 && body.Data === true && contentHash(asJson3(connection(input2.readback, applicationId, id2).selected)) === prior.expected) {
+        if (!isSchedule && raw2.isError !== true && body.Status === 0 && body.Data === true) {
           prior.finished = true;
           await save();
-          return { status: "Succeeded" };
+          return { status: "Succeeded", proof: "WriteAcknowledged" };
         }
       } catch {
       }
       return { status: "Unknown", automaticReplay: false };
     }
     requireValue(!history.some((row) => row.actionRef && !row.finished) && !prior?.actionRef, "ManagedAlreadyClaimed", "target");
-    let nativeInvocation, expected, baseline;
+    const claim = async (record3, nativeInvocation2) => {
+      requireValue(sha256(input2.approvedRequestHash) === record3.requestHash, "ManagedApprovalMismatch", "approvedRequestHash");
+      record3.actionRef = randomUUID2();
+      delete record3.nativeInvocation;
+      await save();
+      return { status: "Ready", requestHash: record3.requestHash, actionRef: record3.actionRef, nativeInvocation: nativeInvocation2 };
+    };
+    if (command.endsWith("-claim") && prior?.nativeInvocation) {
+      requireValue(contentHash(asJson3({ nativeInvocation: prior.nativeInvocation, intentHash })) === prior.requestHash, "ManagedRecordMismatch", "request");
+      return claim(prior, prior.nativeInvocation);
+    }
+    let nativeInvocation, expected, legacyBaseline;
     if (isSchedule) {
       const reads = exact(input2.reads, ["metadata", "status"], [], "reads");
       const metadata2 = object(reads.metadata, "metadata");
@@ -1469,7 +1482,7 @@ async function managedUpdate(command, input2, store, catalog) {
       const state2 = schedule(reads.status, applicationId, id2);
       if (state2.state === desired)
         return { status: "AlreadyInRequestedState", schedule: state2 };
-      baseline = contentHash(asJson3([state2.definitionId, state2.state]));
+      legacyBaseline = [state2.definitionId, state2.state];
       expected = state2.definitionId;
       nativeInvocation = { toolName: management, arguments: { applicationId, workflowId: id2, action: change.action } };
     } else {
@@ -1481,23 +1494,22 @@ async function managedUpdate(command, input2, store, catalog) {
       const { allowedScopes } = await catalog.resolveInstruction("AppAgent");
       const schema = await (await openCurrentResourceAuthority(catalog)).read("schemas/app/connection/schema.json", allowedScopes);
       compileJsonSchema(JSON.parse(schema.content)).validate(asJson3(updated), asJson3(selected2));
-      baseline = contentHash(asJson3(selected2));
-      expected = contentHash(asJson3(updated));
+      legacyBaseline = selected2;
       nativeInvocation = { toolName: resourceSave, arguments: { applicationId, resourceType: "Connection", deleteMissing: false, items: [updated] } };
     }
-    const requestHash = contentHash(asJson3({ nativeInvocation, intentHash, baseline }));
     if (command.endsWith("-prepare")) {
-      if (!prior)
-        history.push({ intentHash, expected, requestHash });
+      const requestHash = contentHash(asJson3({ nativeInvocation, intentHash }));
+      const prepared2 = { intentHash, requestHash, nativeInvocation, ...expected ? { expected } : {} };
+      if (prior)
+        Object.assign(prior, prepared2);
       else
-        requireValue(prior.requestHash === requestHash, "ManagedBaselineChanged", "reads");
+        history.push(prepared2);
       await save();
       return { status: "Prepared", requestHash };
     }
-    requireValue(prior && prior.requestHash === requestHash && sha256(input2.approvedRequestHash) === requestHash, "ManagedApprovalMismatch", "approvedRequestHash");
-    prior.actionRef = randomUUID2();
-    await save();
-    return { status: "Ready", requestHash, actionRef: prior.actionRef, nativeInvocation };
+    const baseline = contentHash(asJson3(legacyBaseline));
+    requireValue(prior && prior.requestHash === contentHash(asJson3({ nativeInvocation, intentHash, baseline })), "ManagedApprovalMismatch", "approvedRequestHash");
+    return claim(prior, nativeInvocation);
   });
 }
 
@@ -1594,7 +1606,7 @@ import { createHash as createHash5 } from "node:crypto";
 import { performance as performance5 } from "node:perf_hooks";
 
 // dist/runtime/log-policy.generated.js
-var log_policy_generated_default = { "sourceHash": "d4e85dbf4469925f734e2cdaac0b3149a7e6ac86ba7789aea5f6aa4329c8171a", "policy": { "version": "1.0", "spec": "Plugin-debugging-and-logging.md", "implementationStatus": "T02-runtime-implemented; host/CLI integration and release validation pending", "format": "jsonl", "stdoutReservedForProtocol": true, "redaction": "event-field-allowlist + recursive sensitive filtering + free-text sanitization; opaque payloads omitted", "maxEventBytes": 16384, "rotationFileBytes": 10485760, "maxEnvironmentBytes": 104857600, "diagnosticMaxDurationSeconds": 1800, "automaticUpload": false, "runtimeLevelVariable": "YEEFLOW_BUILDER_LOG_LEVEL", "runtimeDiagnosticDurationVariable": "YEEFLOW_BUILDER_DIAGNOSTIC_SECONDS", "logSchemaVersion": "1.0" }, "environments": { "production": { "defaultLevel": "INFO", "allowedRuntimeLevels": ["info", "warn", "error", "debug"], "retentionDays": 14, "temporaryLevels": ["debug"], "filePathPattern": ".ai-builder/logs/shared-builder/production/YYYY-MM-DD/<processInstanceId>.jsonl", "payloadBodyLogging": false }, "uat": { "defaultLevel": "DEBUG", "allowedRuntimeLevels": ["info", "warn", "error", "debug", "trace"], "retentionDays": 7, "temporaryLevels": ["trace"], "filePathPattern": ".ai-builder/logs/shared-builder/uat/YYYY-MM-DD/<processInstanceId>.jsonl", "payloadBodyLogging": false } } };
+var log_policy_generated_default = { "sourceHash": "dba7d55dd9e15e86ac233ff843f3e7653b41bac81a2488137cec8664789dbffb", "policy": { "version": "1.0", "spec": "Plugin-debugging-and-logging.md", "implementationStatus": "T02-runtime-implemented; host/CLI integration and release validation pending", "format": "jsonl", "stdoutReservedForProtocol": true, "redaction": "event-field-allowlist + recursive sensitive filtering + free-text sanitization; opaque payloads omitted", "maxEventBytes": 16384, "rotationFileBytes": 10485760, "maxEnvironmentBytes": 104857600, "diagnosticMaxDurationSeconds": 1800, "automaticUpload": false, "runtimeLevelOption": "--log-level", "runtimeDiagnosticDurationOption": "--diagnostic-seconds", "logSchemaVersion": "1.0" }, "environments": { "production": { "defaultLevel": "INFO", "allowedRuntimeLevels": ["info", "warn", "error", "debug"], "retentionDays": 14, "temporaryLevels": ["debug"], "filePathPattern": ".ai-builder/logs/shared-builder/production/YYYY-MM-DD/<processInstanceId>.jsonl", "payloadBodyLogging": false }, "uat": { "defaultLevel": "DEBUG", "allowedRuntimeLevels": ["info", "warn", "error", "debug", "trace"], "retentionDays": 7, "temporaryLevels": ["trace"], "filePathPattern": ".ai-builder/logs/shared-builder/uat/YYYY-MM-DD/<processInstanceId>.jsonl", "payloadBodyLogging": false } } };
 
 // dist/runtime/log-file.js
 import { access, chmod, mkdir as mkdir2, lstat as lstat5, open as open3, readdir as readdir3, stat, unlink as unlink2 } from "node:fs/promises";
@@ -1906,7 +1918,7 @@ var RuntimeLogger = class {
   baseLevel;
   requested;
   diagnosticMs;
-  levelFromEnvironment;
+  levelSource;
   constructor(options) {
     this.options = options;
     requireValue(["uat", "production"].includes(options.environment), "InvalidEnvironment", "logging");
@@ -1919,16 +1931,12 @@ var RuntimeLogger = class {
     requireValue(Number.isSafeInteger(options.traceEvery ?? 1) && (options.traceEvery ?? 1) > 0, "InvalidTraceSampling", "logging");
     const policy2 = log_policy_generated_default.environments[options.environment];
     this.baseLevel = policy2.defaultLevel;
-    const env = options.env ?? {
-      YEEFLOW_BUILDER_LOG_LEVEL: process.env.YEEFLOW_BUILDER_LOG_LEVEL,
-      YEEFLOW_BUILDER_DIAGNOSTIC_SECONDS: process.env.YEEFLOW_BUILDER_DIAGNOSTIC_SECONDS
-    };
-    const value = env.YEEFLOW_BUILDER_LOG_LEVEL;
-    this.levelFromEnvironment = value !== void 0;
+    const value = options.logLevel ?? options.env?.YEEFLOW_BUILDER_LOG_LEVEL;
+    this.levelSource = options.logLevel !== void 0 ? "explicit" : value !== void 0 ? "environment" : "package-default";
     requireValue(value === void 0 || policy2.allowedRuntimeLevels.includes(value.toLowerCase()), "InvalidLogLevel", "YEEFLOW_BUILDER_LOG_LEVEL");
     this.requested = value?.toUpperCase() ?? this.baseLevel;
     if (policy2.temporaryLevels.includes(this.requested.toLowerCase())) {
-      const duration = env.YEEFLOW_BUILDER_DIAGNOSTIC_SECONDS;
+      const duration = options.diagnosticSeconds ?? options.env?.YEEFLOW_BUILDER_DIAGNOSTIC_SECONDS;
       requireValue(duration && /^\d+$/.test(duration) && Number(duration) >= 1 && Number(duration) <= log_policy_generated_default.policy.diagnosticMaxDurationSeconds, "InvalidDiagnosticDuration", "YEEFLOW_BUILDER_DIAGNOSTIC_SECONDS");
       this.diagnosticMs = Number(duration) * 1e3;
     }
@@ -1939,7 +1947,7 @@ var RuntimeLogger = class {
     return {
       environment: this.options.environment,
       level,
-      source: active ? "temporary" : this.diagnosticMs !== void 0 ? "package-default-after-expiry" : this.levelFromEnvironment ? "environment" : "package-default",
+      source: active ? "temporary" : this.diagnosticMs !== void 0 ? "package-default-after-expiry" : this.levelSource,
       ...active ? { expiresInMs: Math.max(0, this.diagnosticMs - (this.monotonic() - this.started)), expiresAt: new Date(this.utc().getTime() + Math.max(0, this.diagnosticMs - (this.monotonic() - this.started))).toISOString() } : {},
       policyVersion: log_policy_generated_default.policy.version,
       policyHash: log_policy_generated_default.sourceHash,

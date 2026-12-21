@@ -33,7 +33,7 @@ Work with AI and MCP use one audience. If asked to enable only one channel, expl
    ```
 
    Use `GlobalGroup` for global groups. Use empty arrays for Everyone and NotShared. On validation failure stop and clarify the intended scope. Removing the last member requires an explicit stop-sharing decision. On hosts without local execution apply the same checks and set operations using the live tool schema. Add takes the union, Remove takes the difference. Reject incremental edits to Everyone and removal from NotShared. Never send an empty Selected list.
-4. Skip unchanged writes. `copilots_set_sharing` replaces the complete audience. Map the entire validated `next` mode and member list to the live input schema for the same ID. Never submit only the delta or local action names. Refresh a stale baseline before writing and recalculate if it changed.
+4. Skip unchanged writes. `copilots_set_sharing` replaces the complete audience. Send `copilotID` and `sharingMode` from the confirmed ID and validated `next.mode`. Only for Selected, include the complete `members` array of `{type, id}` with decimal string IDs. Map local User, Department and GlobalGroup to User, Organization and Group respectively. Reverse this mapping for reads. Check Status and boolean Data before readback. Never submit only the delta or local action names. Refresh a stale baseline before writing and recalculate if it changed.
 5. Read back with `copilots_get_sharing` and compare the mode and full set of typed IDs ignoring order. Report a mismatch or unavailable verification as unconfirmed. Never replay an uncertain replacement automatically.
 
 ## Component deletion
@@ -142,6 +142,8 @@ Use `workflow_drafts_manage` with `input.Action`. For `Create`, use `WorkflowKey
 Check `Saved`, `Deleted`, `Submitted`, `Rejected` or `Unknown`. `Submitted` includes `DraftId`, runtime `ApplicationId` and `InstanceId`. Read back the draft or runtime request as applicable. A draft summary does not verify saved field values, and disappearance alone cannot verify submission. Reconcile `Unknown` without repeating the write. For these workflow tools, send only fields allowed by the selected Action and omit unused fields.
 
 ## Service Portal users
+
+For group membership use `service_portal_group_users_list` with integer `portalid` and decimal string group `id`. For a full membership count pass `countOnly: true`, omit keywords and paging, and read `TotalCount` even when Data is empty.
 
 Resolve the application and its Portal with `appbuilder_portal_summary_get`. Use the returned Portal ID as `portalid` on the same connection. Use `service_portal_users_search` to resolve each account in that Portal before updates, resends or deletions. Pass account IDs as positive decimal strings. Managing users requires Portal management permission.
 

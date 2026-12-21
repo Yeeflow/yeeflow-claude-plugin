@@ -963,8 +963,15 @@ function validatePermissionReadbackAction(input2, requestHash, action) {
 }
 
 // dist/contracts/production-atomic-create.generated.js
-var productionListObjectWriteHash = "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5";
-var productionViewToolHashes = { "appbuilder_list_contract": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8", "appbuilder_list_metadata_get": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe", "appbuilder_list_object_get": "0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0", "appbuilder_list_object_write": "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5", "appbuilder_list_objects_list": "9e8516d22473d879a40c936c9033c53c20ac13f86ab0c44aa2b0a46a2875920f" };
+var productionAppCreateHash = sha256("sha256:799f208303f57761048df96245019d31d748bac9e8b5978b480df989ce63a123".slice("sha256:".length));
+var productionListObjectWriteHash = sha256("sha256:45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5".slice("sha256:".length));
+var productionViewToolHashes = {
+  "appbuilder_list_contract": sha256("sha256:8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8".slice("sha256:".length)),
+  "appbuilder_list_metadata_get": sha256("sha256:64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe".slice("sha256:".length)),
+  "appbuilder_list_object_get": sha256("sha256:0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0".slice("sha256:".length)),
+  "appbuilder_list_object_write": sha256("sha256:45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5".slice("sha256:".length)),
+  "appbuilder_list_objects_list": sha256("sha256:9e8516d22473d879a40c936c9033c53c20ac13f86ab0c44aa2b0a46a2875920f".slice("sha256:".length))
+};
 
 // dist/contracts/akagent-save.generated.js
 var akAgentSaveContractHash = sha256("f06abc54b9f9c31d51408d767b029c07f54cf88c1ad792edba35c62ffd88d98c");
@@ -3149,7 +3156,7 @@ var ResourceFileCache = class {
   inFlight = /* @__PURE__ */ new Map();
   bytes = 0;
   // Keep a complete resource publication and its manifest resident during scoped batch reads.
-  constructor(telemetry = new CatalogTelemetry(), maxEntries = 64, maxBytes = 32 * 1024 * 1024) {
+  constructor(telemetry = new CatalogTelemetry(), maxEntries = 128, maxBytes = 32 * 1024 * 1024) {
     this.telemetry = telemetry;
     this.maxEntries = maxEntries;
     this.maxBytes = maxBytes;
@@ -3305,6 +3312,9 @@ var LocalResourceCatalog = class {
   lock;
   fileCache;
   release;
+  // Only the two immutable release payloads use this index. Every hit rechecks each
+  // file through the authorized cache, without rebuilding multi-MiB JSON strings.
+  verifiedParts = /* @__PURE__ */ new Map();
   documents = new BoundedCache(64);
   parsed = new BoundedCache();
   compiled = new BoundedCache();
@@ -3373,7 +3383,22 @@ var LocalResourceCatalog = class {
         const file = await readFile4(name);
         if (file.contentHash === hash2)
           return file;
-        const content = await readReleaseText(name, async (path) => path === name ? file.content : (await readFile4(path)).content, hash2);
+        const previous = this.release && this.verifiedParts.get(name);
+        if (previous && previous.indexHash === file.contentHash) {
+          await Promise.all([...previous.parts].map(async ([path, digest3]) => {
+            requireValue((await readFile4(path)).contentHash === digest3, "FileHashMismatch", path);
+          }));
+          return void 0;
+        }
+        const parts = /* @__PURE__ */ new Map();
+        const content = await readReleaseText(name, async (path) => {
+          if (path === name)
+            return file.content;
+          const part = await readFile4(path);
+          parts.set(path, part.contentHash);
+          return part.content;
+        }, hash2);
+        this.verifiedParts.set(name, { indexHash: file.contentHash, parts });
         return { content, length: Buffer.byteLength(content) };
       };
       const manifest = await read3("manifest.json", this.lock.manifestSha256);
@@ -3381,6 +3406,7 @@ var LocalResourceCatalog = class {
       if (!this.release) {
         const start = performance4.now(), finish3 = this.fileCache.telemetry.stage("build");
         try {
+          requireValue(pkg && manifest, "FileChangedDuringRead", "release");
           this.release = parseReleaseBytes(pkg.content, manifest.content, lock.content);
           this.fileCache.telemetry.record({
             phase: "build",

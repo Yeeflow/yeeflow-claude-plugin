@@ -34,7 +34,7 @@ For a command that requires snapshots, use resources snapshot-create with {"buil
 
 Preserve host-managed yeeflow_mcp OAuth and the same environment, endpoint and connection. For SDK actions, also preserve the contract and original Run identity. Do not read or copy credentials. Unknown retains its action/attempt and pauses dependencies; never replay it. Keep old Runs and snapshots immutable. Use the route's own receipt and its declared reconciliation command for identity verification. Preserve mismatches as observations and obtain independent authorization for any new write. If permission preflight is unavailable, let the platform enforce permissions for the authorized operation. Stop on explicit denial.
 
-Pick the route’s initializer, templates and preparation command for creation. For updates, load the saved baseline or the supported Designer draft and preserve unrelated content. Validate against the publication bound to the Run.
+Pick the route’s initializer, templates and preparation command for creation. For updates, load the saved baseline or the supported Designer draft and preserve unrelated content. Validate against the publication bound to the Run. Dispatch the validated request once. Skip repeat reads solely to check for concurrent changes. If the server reports a conflict, reload the affected data and reapply the approved plan. Reconcile an uncertain outcome before any retry.
 
 Report the outcome of each requested step using its actual receipt. A locally prepared definition or a saved shell is partial progress when the request requires more.
 

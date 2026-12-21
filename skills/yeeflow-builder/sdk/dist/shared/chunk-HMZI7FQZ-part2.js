@@ -1,27 +1,7 @@
-import "./chunk-5P5TM7TU-part1.js";
-import { __commonJS, require_util, require_codegen, require_names, __toESM } from "./chunk-5P5TM7TU-part0.js";
-import { require_dependentRequired, require_dependentSchemas, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri } from "./chunk-5P5TM7TU-part1.js";
+import "./chunk-HMZI7FQZ-part1.js";
+import { __commonJS, require_codegen, require_util, require_names, __toESM } from "./chunk-HMZI7FQZ-part0.js";
+import { require_dependentRequired, require_dependentSchemas, require_limitContains, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri } from "./chunk-HMZI7FQZ-part1.js";
 
-
-// node_modules/ajv/dist/vocabularies/validation/limitContains.js
-var require_limitContains = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/limitContains.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var util_1 = require_util();
-    var def = {
-      keyword: ["maxContains", "minContains"],
-      type: "array",
-      schemaType: "number",
-      code({ keyword, parentSchema, it }) {
-        if (parentSchema.contains === void 0) {
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignored`);
-        }
-      }
-    };
-    exports.default = def;
-  }
-});
 
 // node_modules/ajv/dist/vocabularies/next.js
 var require_next = __commonJS({
@@ -1567,6 +1547,9 @@ function logicalTool(name) {
   const appPrefix = `mcp__codex_apps__${product.connector}_`;
   if (name.startsWith(appPrefix))
     return name.slice(appPrefix.length);
+  const registeredAppPrefix = `mcp__codex_apps__${product.id}_`;
+  if (name.startsWith(registeredAppPrefix))
+    return name.slice(registeredAppPrefix.length);
   return name.startsWith(toolPrefix) ? name.slice(toolPrefix.length) : name;
 }
 function pinnedTool(name) {
@@ -1610,8 +1593,8 @@ var DOCUMENT_LAYOUT_CARRIER_PATH = "defaults/datalist/document/layout-carrier.js
 var DOCUMENT_ROOT_MCP_CONTRACT_HASH = "e8c4a89d54246e1a33d39105423445bed3357dab221a165664a5dccd9915bb39";
 var DOCUMENT_MCP_CONTRACT_HASHES = Object.freeze({
   appbuilder_list_write: DOCUMENT_ROOT_MCP_CONTRACT_HASH,
-  appbuilder_list_fields_write: "06cf00fb4e11ceb9139c92e93edd1186acc1bfb94f5ab9f16a7eef3d1c866a3f",
-  appbuilder_list_object_write: "575350e0faa88f2d760955008b4591d399371cfa31232421898a3e142b23a058"
+  appbuilder_list_fields_write: sha256("sha256:06cf00fb4e11ceb9139c92e93edd1186acc1bfb94f5ab9f16a7eef3d1c866a3f".slice("sha256:".length)),
+  appbuilder_list_object_write: sha256("sha256:575350e0faa88f2d760955008b4591d399371cfa31232421898a3e142b23a058".slice("sha256:".length))
 });
 
 // dist/contracts/dashboard-page.js

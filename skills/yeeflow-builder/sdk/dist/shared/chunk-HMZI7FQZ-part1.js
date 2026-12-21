@@ -1,5 +1,5 @@
-import "./chunk-5P5TM7TU-part0.js";
-import { __commonJS, require_codegen, require_util, require_names, require_errors, require_boolSchema, require_dataType, require_applicability, require_defaults, require_rules } from "./chunk-5P5TM7TU-part0.js";
+import "./chunk-HMZI7FQZ-part0.js";
+import { __commonJS, require_codegen, require_util, require_names, require_errors, require_boolSchema, require_dataType, require_applicability, require_defaults, require_rules } from "./chunk-HMZI7FQZ-part0.js";
 
 
 // node_modules/ajv/dist/vocabularies/code.js
@@ -5397,4 +5397,24 @@ var require_dependentSchemas = __commonJS({
     exports.default = def;
   }
 });
-export { require_dependentRequired, require_dependentSchemas, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri };
+
+// node_modules/ajv/dist/vocabularies/validation/limitContains.js
+var require_limitContains = __commonJS({
+  "node_modules/ajv/dist/vocabularies/validation/limitContains.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var util_1 = require_util();
+    var def = {
+      keyword: ["maxContains", "minContains"],
+      type: "array",
+      schemaType: "number",
+      code({ keyword, parentSchema, it }) {
+        if (parentSchema.contains === void 0) {
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignored`);
+        }
+      }
+    };
+    exports.default = def;
+  }
+});
+export { require_dependentRequired, require_dependentSchemas, require_limitContains, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri };

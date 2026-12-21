@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import "./main-part13.js";
-import { requireValue, matchesMcpEndpoint, assertJson, deepFreeze, exact, sha256, object, registeredTool, isNativeHost, text, int64, canonicalJson, prepareLocalApprovalWorkflow, FormMutationError, ProtocolError, NativeFileHostAdapter, CodexHostAdapter, product, ListFieldFormulaError } from "./main-part0.js";
-import { checkIdentity, same26, asJson3, connectionOf, checkPlannedUpdate, currentAttempt, managedUpdateInputs, managedUpdate, workflowLifecycleSummary, requireListTarget, isDashboardFieldPath, canonicalLocalPath, createRuntimeLogger } from "./main-part6.js";
-import { FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator, portalExecutionScopeHash, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, fixedAppEngineScope, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter } from "./main-part11.js";
-import { currentCliResourceCatalog, cliReleaseRoot, createResourceSnapshot, isAtomicNativeConnection, assertCliRelease, captureAppPluginPublication, cliObjectPlanPublication, cliReleaseStatus, isNewResourcePreparation, currentCliResourceSource, verifyCliPreparationResources, decodeListWorkflowDefinition, composeForm, currentCliResourceSnapshot, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior, loadCliRelease } from "./main-part3.js";
+import { requireValue, matchesMcpEndpoint, assertJson, object, deepFreeze, exact, sha256, registeredTool, isNativeHost, text, int64, canonicalJson, prepareLocalApprovalWorkflow, FormMutationError, ProtocolError, NativeFileHostAdapter, CodexHostAdapter, product, ListFieldFormulaError } from "./main-part0.js";
+import { checkIdentity, same26, asJson3, currentAttempt, connectionOf, checkPlannedUpdate, managedUpdateInputs, managedUpdate, workflowLifecycleSummary, requireListTarget, isDashboardFieldPath, canonicalLocalPath, createRuntimeLogger } from "./main-part6.js";
+import { FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator, portalExecutionScopeHash, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, fixedAppEngineScope, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior } from "./main-part11.js";
+import { currentCliResourceCatalog, cliReleaseRoot, createResourceSnapshot, isAtomicNativeConnection, assertCliRelease, captureAppPluginPublication, cliObjectPlanPublication, cliReleaseStatus, isNewResourcePreparation, currentCliResourceSource, verifyCliPreparationResources, decodeListWorkflowDefinition, composeForm, currentCliResourceSnapshot, loadCliRelease } from "./main-part3.js";
 import { prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore } from "./main-part12.js";
 import { contentHash, LocalResourceCatalog, ClaudeCodeHostAdapter, ExecutionObservation } from "./main-part1.js";
 import { LocalStepStore, readCompleteWorkflowExpressionResources, readCompleteWorkflowResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, ListCoordinator, NativeViewAdapter, schemaValidationDiagnostic } from "./main-part7.js";
@@ -31,7 +31,7 @@ var SCOPED_REPORT_LIFECYCLE_INPUTS = {
   [commands.formReport]: [...preparationKeys, "stepKey"],
   [commands.dataReport]: [...preparationKeys, "stepKey"],
   [commands.dataReportCreate]: [...preparationKeys, "stepKey"],
-  [commands.claim]: [...preparationKeys, "objectKind", "requestHash", "stepKey", "operation"],
+  [commands.claim]: [...preparationKeys, "binding", "objectKind", "requestHash", "stepKey", "operation"],
   [commands.accept]: ["identity", "revision", "reportRequest", "action", "response"],
   [commands.verifyDataReport]: ["identity", "revision", "binding", "requestHash", "reportRead"]
 };
@@ -40,6 +40,11 @@ async function executeScopedReportLifecycle(command, raw2, openStore, release, s
   assertJson(raw2);
   const keys2 = SCOPED_REPORT_LIFECYCLE_INPUTS[command];
   const optional = ["stepKey", "operation"];
+  if (command === commands.claim) {
+    optional.push("binding");
+    if (Object.hasOwn(object(raw2, "input"), "binding"))
+      optional.push("reportInput", "reportReads");
+  }
   const input2 = deepFreeze(structuredClone(exact(raw2, keys2.filter((key2) => !optional.includes(key2)), ["directory", ...keys2.filter((key2) => optional.includes(key2))], "input")));
   const identity2 = input2.identity, revision = input2.revision;
   checkIdentity(identity2);
@@ -57,6 +62,17 @@ async function executeScopedReportLifecycle(command, raw2, openStore, release, s
   }
   signal?.throwIfAborted();
   requireValue(!run.cancelled && run.revision === revision, "ScopedReportRunMismatch", "revision");
+  if (command === commands.claim && input2.binding !== void 0) {
+    const binding = exact(input2.binding, ["runId", "revision", "stepKey", "attempt"], [], "binding");
+    const step = run.steps.find((item) => item.definition.stepKey === binding.stepKey);
+    requireValue(step && step.definition.objectKind === input2.objectKind && step.definition.operation === (input2.operation ?? "Update") && (input2.stepKey === void 0 || binding.stepKey === input2.stepKey), "ScopedReportRunTargetMismatch", "stepKey");
+    const attempt = currentAttempt(step);
+    requireValue(attempt.state === "Pending" && attempt.attempt === binding.attempt, "ScopedReportStepNotPending", binding.stepKey);
+    if (step.definition.operation === "Create")
+      requireValue(input2.objectKind === "DataReport" && release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
+    const claim2 = await store.claimOnce(asJson3(identity2), revision, binding, sha256(input2.requestHash));
+    return { status: "Ready", ...claim2, nativeInvocation: claim2.call };
+  }
   requireValue(Array.isArray(input2.reportReads), "ScopedReportOriginalReadsRequired", "reportReads");
   const evidence = input2.reportReads.map((entry, index) => exact(entry, ["call", "response"], [], "reportReads/" + index));
   const scoped2 = new ScopedReportPreparation(runStore, {
@@ -311,16 +327,17 @@ async function executeListWriteCliCommand(command, rawInput, projectRoot, logger
 // dist/cli/service-portal-lifecycle.js
 import { randomUUID as randomUUID20 } from "node:crypto";
 import { join as join20 } from "node:path";
-var portalToolDeclarations = Object.freeze({
-  appbuilder_component_get: "cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6",
-  appbuilder_list_metadata_get: "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe",
+var portalDeclarationDigests = Object.freeze({
+  appbuilder_component_get: "sha256:cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6",
+  appbuilder_list_metadata_get: "sha256:64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe",
   // UAT MCP declaration with the required string type parameter (Bug 26271).
-  appbuilder_portal_create: "5ebe10cd562ef709aa9f2c484cb432c7776a474174eda1ab920cada3ac8e6d9e",
-  appbuilder_portal_domain_check: "bb1109f3115cc1e9f3ac68f8e087ae7e41fe9a2b268bcf3dd753ded799e15f25",
-  appbuilder_portal_section_get: "e1236c8b09a45f8872d82ffd202a64e118bbc1c6f4506e35339f8b76f6fa3a75",
-  appbuilder_portal_section_write: "56858efbd452892a0d7861637dff6a6308dacb0ce37586f70eb15fc95a8c0956",
-  appbuilder_portal_summary_get: "6d9383efc717722cd81c978268a8223d6a94eae054a6976eff47659dbd25c3ac"
+  appbuilder_portal_create: "sha256:5ebe10cd562ef709aa9f2c484cb432c7776a474174eda1ab920cada3ac8e6d9e",
+  appbuilder_portal_domain_check: "sha256:bb1109f3115cc1e9f3ac68f8e087ae7e41fe9a2b268bcf3dd753ded799e15f25",
+  appbuilder_portal_section_get: "sha256:e1236c8b09a45f8872d82ffd202a64e118bbc1c6f4506e35339f8b76f6fa3a75",
+  appbuilder_portal_section_write: "sha256:56858efbd452892a0d7861637dff6a6308dacb0ce37586f70eb15fc95a8c0956",
+  appbuilder_portal_summary_get: "sha256:6d9383efc717722cd81c978268a8223d6a94eae054a6976eff47659dbd25c3ac"
 });
+var portalToolDeclarations = Object.freeze(Object.fromEntries(Object.entries(portalDeclarationDigests).map(([tool2, digest3]) => [tool2, sha256(digest3.slice("sha256:".length), tool2)])));
 var contracts = "service-portal host-contracts";
 var commands2 = SERVICE_PORTAL_COMMANDS;
 var inputs = SERVICE_PORTAL_COMMAND_INPUTS;
@@ -336,7 +353,9 @@ async function executeServicePortalLifecycle(command, raw2, openStore, release, 
   requireValue(Object.hasOwn(SERVICE_PORTAL_LIFECYCLE_INPUTS, command) && release && matchesMcpEndpoint(release), "ServicePortalPublicationRequired", "release");
   assertJson(raw2);
   const keys2 = SERVICE_PORTAL_LIFECYCLE_INPUTS[command];
-  const input2 = deepFreeze(structuredClone(exact(raw2, keys2, ["directory"], "input")));
+  const required3 = command === commands2.claim ? [...inputs[commands2.claim], "approvedRequestHash"] : keys2;
+  const optional = command === commands2.claim ? ["directory", "portalReads"] : ["directory"];
+  const input2 = deepFreeze(structuredClone(exact(raw2, required3, optional, "input")));
   if (command === contracts)
     return { status: "Ready", declarations: portalToolDeclarations };
   const identity2 = input2.identity;
@@ -500,7 +519,9 @@ async function executeWorkflowHostCommand(command, raw2, openStore, release, hos
     optional.push("workflowDraftConfirmedCreate");
   if (command === mcpAccept)
     optional.push("readbackResponse");
-  const required3 = command === mcpAccept ? mcpAcceptRequired : WORKFLOW_HOST_COMMAND_INPUTS[command];
+  if (command === mcpClaim)
+    optional.push("workflowDraftReads");
+  const required3 = command === mcpAccept ? mcpAcceptRequired : WORKFLOW_HOST_COMMAND_INPUTS[command].filter((key2) => !optional.includes(key2));
   const input2 = deepFreeze(structuredClone(exact(raw2, required3, optional, "input")));
   requireValue(release, "WorkflowPublicationRequired", "verifiedPluginRelease");
   assertCliRelease(release, command, { identity: input2.identity });
@@ -577,7 +598,7 @@ async function executeWorkflowHostCommand(command, raw2, openStore, release, hos
     }
     const adapter2 = new NativeWorkflowDraftEditStoreAdapter(identity2, release);
     if (command === mcpClaim)
-      return { status: "Ready", ...await adapter2.claimMcpEdit(store2, revision, stepKey, attempt, scopes2, need3(input2.approvedRequestHash, "approvedRequestHash"), need3(input2.workflowDraftReads, "workflowDraftReads"), signal) };
+      return { status: "Ready", ...await adapter2.claimMcpEdit(store2, revision, stepKey, attempt, scopes2, need3(input2.approvedRequestHash, "approvedRequestHash"), input2.workflowDraftReads, signal) };
     const result2 = await adapter2.acceptMcpEdit(store2, revision, stepKey, attempt, scopes2, need3(input2.actionRef, "actionRef"), need3(input2.response, "response"), void 0, signal);
     return observedSave(result2.run, stepKey);
   }
@@ -857,7 +878,7 @@ var keys = {
   "app store-prepare-settings": ["identity", "revision", "stepKey", "appSource", "appAllowedScopes", "appSettingsInput", "response"],
   "app store-prepare-resources": ["identity", "revision", "stepKey", "appSource", "appAllowedScopes", "appResourceInput", "appResourceBaseline"],
   "app store-submit-handoff": ["identity", "revision", "stepKey", "attempt", "appAllowedScopes", "response", "compactAppResult"],
-  "app store-dispatch-gate": ["identity", "revision", "action", "appAllowedScopes", "compactAppResult"],
+  "app store-dispatch-gate": ["identity", "revision", "action", "appAllowedScopes", "compactAppResult", "availableHostTools"],
   "app store-accept-response": ["identity", "revision", "action", "response", "appAllowedScopes"],
   "app store-resolve-identity": ["identity", "revision", "stepKey", "response"],
   "app store-confirmed-identity": ["identity", "stepKey"],
@@ -1029,7 +1050,7 @@ var keys = {
   "resources snapshot-create": ["builderAgentType"],
   "run init": ["identity", "steps"],
   "run status": ["runId", "environment"],
-  "run resume": ["identity", "revision", "recoveryToken"],
+  "run resume": ["identity", "revision", "writerOwnerId", "recoveryToken"],
   "run cancel": ["identity", "revision"],
   "run new-attempt": ["identity", "revision", "stepKey", "attempt"],
   "view prepare": ["identity", "revision", "stepKey", "attempt", "value", "fixedRequest", "host"],
@@ -1091,11 +1112,13 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     signal?.throwIfAborted();
   if (command.startsWith("document ") && command !== "document accept-response")
     signal?.throwIfAborted();
-  if (command === "release status") {
-    exact(input2, [], ["availableHostTools"], "input");
+  if (command === "release status" || command === "app store-dispatch-gate") {
     const tools = input2.availableHostTools;
     requireValue(tools === void 0 || Array.isArray(tools) && tools.every((name) => typeof name === "string" && name.length > 0), "InvalidHostToolInventory", "availableHostTools");
-    return cliReleaseStatus(release, hostServices.builderDesignPlan, tools);
+  }
+  if (command === "release status") {
+    exact(input2, [], ["availableHostTools"], "input");
+    return cliReleaseStatus(release, hostServices.builderDesignPlan, input2.availableHostTools);
   }
   if (release && isNewResourcePreparation(command)) {
     const sources = publicationSourceInputs.filter((key2) => keys[command].includes(key2) && input2[key2] === void 0);
@@ -1920,7 +1943,7 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       return fixed.compactAppResult === true ? { status: "Accepted", revision: handoff3.run.revision, action: handoff3.action } : { status: "Accepted", ...handoff3 };
     }
     if (command === "app store-dispatch-gate") {
-      const claim = await app.dispatchGate(store2, revision2, required2(fixed.action, "action"), scopes, signal);
+      const claim = await app.dispatchGate(store2, revision2, required2(fixed.action, "action"), scopes, signal, fixed.availableHostTools);
       return fixed.compactAppResult === true ? { status: "Ready", revision: claim.run.revision, action: claim.action, call: claim.call } : { status: "Ready", ...claim };
     }
     if (command === "app store-accept-response")
@@ -2385,8 +2408,11 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     return { ...summary(run), preparedView: prepared2.kind === "PreparedView" ? prepared2.view : null, fixedRequest: prepared2.request };
   }
   if (command === "run resume") {
-    if (input2.recoveryToken)
-      await store.recoverWriter(input2.recoveryToken);
+    const { writerOwnerId, recoveryToken: legacyOwnerId } = input2;
+    requireValue(writerOwnerId === void 0 || legacyOwnerId === void 0 || writerOwnerId === legacyOwnerId, "WriterRecoveryIdentityMismatch", "writerOwnerId");
+    const ownerId = writerOwnerId ?? legacyOwnerId;
+    if (ownerId !== void 0)
+      await store.recoverWriter(text(ownerId, "writerOwnerId"));
     return summary(await store.resume(identity2, revision));
   }
   if (command === "run cancel")
@@ -2459,12 +2485,13 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
         words.push(arg);
         continue;
       }
-      requireValue(["--input", "--project-root"].includes(arg) && !Object.hasOwn(options, arg) && argv[i + 1] && !argv[i + 1].startsWith("--"), "InvalidArguments", "arguments");
+      requireValue(["--input", "--project-root", "--log-level", "--diagnostic-seconds"].includes(arg) && !Object.hasOwn(options, arg) && argv[i + 1] && !argv[i + 1].startsWith("--"), "InvalidArguments", "arguments");
       options[arg] = argv[++i];
     }
     command = words.join(" ");
     requireValue(Object.hasOwn(keys, command), "UnknownCommand", "command");
     const projectRoot = resolve9(required2(options["--project-root"], "project-root"));
+    const loggingOptions = { logLevel: options["--log-level"], diagnosticSeconds: options["--diagnostic-seconds"] };
     requireValue(await canonicalLocalPath(projectRoot) === projectRoot, "InvalidProjectRoot", "project-root");
     const release = await loadCliRelease(fileURLToPath(new URL("../../", import.meta.url)));
     let input2 = {};
@@ -2477,6 +2504,7 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
         if (!(error2 instanceof SyntaxError))
           throw error2;
         logger = await createRuntimeLogger({
+          ...loggingOptions,
           projectRoot,
           environment: release?.environment ?? "uat",
           host: release?.host ?? "codex",
@@ -2499,7 +2527,7 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
       ...input2.stepKey ? { stepKey: input2.stepKey, attempt: input2.attempt } : {},
       ...input2.receipt?.action ? { actionRef: input2.receipt.action.actionRef } : {}
     };
-    logger = await createRuntimeLogger({ projectRoot, environment: release?.environment ?? input2.environment ?? input2.identity?.environment ?? input2.host?.connection.environment ?? "uat", host: release?.host ?? input2.identity?.host ?? input2.host?.connection.host ?? "codex", pluginVersion: release?.pluginVersion ?? "0.1.0", sdkVersion: "0.1.0", processInstanceId: "cli-" + randomUUID22() });
+    logger = await createRuntimeLogger({ ...loggingOptions, projectRoot, environment: release?.environment ?? input2.environment ?? input2.identity?.environment ?? input2.host?.connection.environment ?? "uat", host: release?.host ?? input2.identity?.host ?? input2.host?.connection.host ?? "codex", pluginVersion: release?.pluginVersion ?? "0.1.0", sdkVersion: "0.1.0", processInstanceId: "cli-" + randomUUID22() });
     finish3("Succeeded");
     finish3 = void 0;
     logger.log({ level: "INFO", event: "runtime.started", component: "CLI", context: context2 });
