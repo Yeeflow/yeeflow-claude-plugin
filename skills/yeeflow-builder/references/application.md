@@ -4,6 +4,8 @@
 
 Open `AppChatAgent`, `AppPlanAgent` and `AppAgent`. Check `AppRoot` actions for the exact settings or shell operation.
 
+For an approved application or resource save with creationExecution, use [plan execute](planning.md#executing-an-approved-application-or-standard-list). It handles the dispatch gate and claim internally. Use the manual dispatch instructions below only for the legacy path.
+
 Resolve `appbuilder_application_save` on the selected connector for both AppRoot/Create and AppRoot/Update. The SDK supplies `workspaceId` and `application`, omitting `application.ID` on creation and preserving it on update. Pass the selected connection's current tool names as `availableHostTools` to `app store-dispatch-gate` for application and resource saves. On HostToolUnavailable the claim is still pending. Refresh discovery on the same connection and resume only when the expected tool is present. Use the exact claimed arguments. The successful application save response contains the application ID in Data.
 
 Use `applicationHost.settingsActions` from the CLI profile or check the installed manifest. The following embedded names describe intent. Do not search for them as MCP registrations.

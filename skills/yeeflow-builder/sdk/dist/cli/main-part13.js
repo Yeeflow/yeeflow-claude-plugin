@@ -10,10 +10,10 @@ import { cliReleaseRoot } from "./main-part3.js";
 
 
 // dist/runtime/native-sample-json-id-regenerator.js
-import { randomUUID as randomUUID18 } from "node:crypto";
+import { randomUUID as randomUUID19 } from "node:crypto";
 var NativeSampleJsonIdRegenerator = class {
   static CreateId() {
-    return randomUUID18();
+    return randomUUID19();
   }
   static RegenerateIds(sample) {
     if (sample instanceof NativeJsonDomObject) {
@@ -2678,7 +2678,7 @@ var emptyProperties2 = new NativeJsonElement("[]");
 var emptyProperties3 = new NativeJsonElement("[]");
 
 // dist/runtime/dashboard-layout.js
-import { randomUUID as randomUUID19 } from "node:crypto";
+import { randomUUID as randomUUID20 } from "node:crypto";
 function slot(root, name) {
   const matches = controlTreeEntries(root).filter(({ control }) => control.nv_label === name);
   requireValue(matches.length === 1, "DashboardTemplateSlotInvalid", name);
@@ -2694,7 +2694,7 @@ async function composeDashboardLayout(catalog, design, signal) {
   const layoutDir = "samples/dashboard/layout/";
   const [form, index] = await Promise.all(["samples/dashboard/form/default.json", layoutDir + "index.json"].map((path) => catalog.get(path, allowedScopes, signal)));
   const { relativePath, kind, contentHash: contentHash2, content } = form;
-  const page = initializeCompleteDashboardForm(title, design.description ?? null, [{ relativePath, kind, contentHash: contentHash2, content }], randomUUID19);
+  const page = initializeCompleteDashboardForm(title, design.description ?? null, [{ relativePath, kind, contentHash: contentHash2, content }], randomUUID20);
   page.actions ??= [];
   const body = slot(page, "content");
   if (design.showHeading === false) {
@@ -2725,7 +2725,7 @@ async function composeDashboardLayout(catalog, design, signal) {
   })));
   const instantiate = (id2) => {
     const root = JSON.parse(samples.get(id2));
-    regenerateInsertedControlIds(root, randomUUID19);
+    regenerateInsertedControlIds(root, randomUUID20);
     return root;
   };
   const planned = /* @__PURE__ */ new Map();
@@ -2779,7 +2779,7 @@ async function composeDashboardLayout(catalog, design, signal) {
 // dist/cli/main.js
 import { readFile as readFile3 } from "node:fs/promises";
 import { join as join21, relative as relative3, resolve as resolve9 } from "node:path";
-import { randomUUID as randomUUID22 } from "node:crypto";
+import { randomUUID as randomUUID23 } from "node:crypto";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
 // dist/cli/workflow-diagnostic.js
@@ -3378,4 +3378,4 @@ function agentRunMcpCall(call) {
     arguments: { agentID: call.agentID, request: structuredClone(call.request) }
   });
 }
-export { AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID22, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL };
+export { AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL };

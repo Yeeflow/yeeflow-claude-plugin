@@ -1200,9 +1200,9 @@ async function syncDirectory(path) {
     await file.close();
   }
 }
-async function atomicReplace(path, content, fault, revision) {
+async function atomicReplace(path, content, fault, revision2) {
   const temporary = join3(dirname(path), "." + randomUUID() + ".tmp");
-  const point = (point2) => fault?.({ point: point2, path, ...revision === void 0 ? {} : { revision } });
+  const point = (point2) => fault?.({ point: point2, path, ...revision2 === void 0 ? {} : { revision: revision2 } });
   try {
     await point("beforeWrite");
     const file = await open2(temporary, "wx", 384);
@@ -2810,10 +2810,10 @@ var ViewCreatePreparer = class {
   validator;
   previous;
   rulesHash;
-  constructor(options, revision) {
+  constructor(options, revision2) {
     this.options = options;
-    requireValue(revision === void 0 || revision === UAT_VIEW_REVISION_20261106.snapshotHash, "OperationContractMismatch", "create.revision");
-    this.rulesHash = revision === void 0 ? VIEW_CREATE_RULES_HASH : VIEW_CREATE_REVISION_20261106_RULES_HASH;
+    requireValue(revision2 === void 0 || revision2 === UAT_VIEW_REVISION_20261106.snapshotHash, "OperationContractMismatch", "create.revision");
+    this.rulesHash = revision2 === void 0 ? VIEW_CREATE_RULES_HASH : VIEW_CREATE_REVISION_20261106_RULES_HASH;
   }
   async prepareCreate(inputValue2, fixed, signal) {
     const observation = new ExecutionObservation(this.options.now), total = observation.stage("prepare"), start = performance7.now();

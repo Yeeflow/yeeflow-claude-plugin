@@ -1,479 +1,17 @@
 import "./main-part8.js";
-import { requireValue, assertJson, NativeJsonDomHashContext, workflowExpressionHtmlEncode, NativeJsonDomNode, workflowGraphElements, requireFixedResource, readNativeWorkflowNodeBuildContract, tryReadNativeJsonDecimal, trimBuilderWhitespace, NativeToolExecutionStatus, deepFreeze, normalizedScopes, WORKFLOW_RESOURCE_PATHS, scopeAllows, WORKFLOW_VARIABLE_SCHEMA, initializeWorkflowDefinition, WorkflowFormulaValidator, evaluateWorkflowFormulaSubmission, isNativeHost, matchesMcpEndpoint, exact, object, parseMcpBody, sha256, prepareApprovalWorkflowDefinition, prepareApprovalWorkflow, prepareApprovalWorkflowUpdate, validateResourceContents, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowResources, validateScheduledWorkflowConstructionResources, ProtocolError, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, LIST_WORKFLOW_RESOURCE_PATHS, requireFixedResources, prepareListWorkflowBundle, prepareListWorkflowBundleUpdate, rebuildListWorkflowBundleCreate, decodePublicForm, registeredTool, isFieldWriteAcknowledgement, decodeUatMetadataReadV2, encodePublicForm, validateFormWire, text, prepareCompletePublicForm, preparePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, int64, candidate, hasCalculatedFieldFormula, prepareBasicList, encodeBasicList, dataListLookupSourceIssue, collectFieldLookupBindings, allocateStandardListDefaultFormControls, NativeJsonElement, nativeJsonNodeDeepEquals, NativeServicePortalDefinitionValidator, NativeServicePortalResourceConstants, canonicalJson, product, isMcpPermissionDenied, verifyPortalBasicPatch, preparePortalSettings, native_app_generated_default, APP_SCHEMA_PATHS, prepareAppCreate, encodeApp, prepareAppSettings, prepareAppResources, encodeAppResources, PORTAL_SETTINGS_RESOURCE_PATHS, assertResourceReleaseIdentity } from "./main-part0.js";
-import { randomBytes, standaloneWorkflowLayoutPrimitives, randomUUID6, arrangeNativeWorkflowGraph, expandNativeWorkflowRejectEndCapacity, normalizeApprovalDraft, NativeFieldsAdapter, completeFormResources, NativeFormAdapter } from "./main-part8.js";
-import { decodeStandaloneWorkflowHtml, native_workflow_generated_default, openCurrentResourceAuthority, hasOwnedWorkflowNodeRunValidation, prepareNativeApprovalCreate, workflowNodeRunValidation, readNativeApprovalBaseline, editApprovalVariables, finalizeStandaloneWorkflowNodes, captureWorkflowNodeContext, workflowNodeContextSnapshot, encodeApprovalDraftEdit, validateNativeApprovalDefinition, workflowNodeFinalizedContext, prepareNativeApprovalRename, workflowNativeFactsHash, assertWorkflowNodeContextDefinition, assertWorkflowNodeContextResourceSource, restoreWorkflowNodeContext, native_scheduled_workflow_generated_default, captureCatalogLock, validateScheduledCreateReads, prepareNativeScheduledRename, scheduledNativeContractHash, prepareNativeScheduledCreate, prepareNativeScheduledCarrierRename, prepareScheduledDraftEdit, scheduledConstructionFactsHash, native_basic_list_generated_default, basic_list_execution_generated_default } from "./main-part2.js";
-import { readWorkflowFormulaResources, readCompleteWorkflowResources, readStandaloneApprovalWorkflowResources, requireListOperation, LocalStepStore, formValidationFields, basicListPlanHash, planStandardListDefaults, listOperationMismatches, ListCoordinator, listCurrentResources, STANDARD_LIST_DEFAULT_VIEW_URL, resolveStandardListDefaultFields, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback } from "./main-part7.js";
-import { checkConnection, same26, checkIdentity, currentAttempt, requireListTarget, privateDirectory, LocalWriter, readPrivate, errorCode, asJson3, atomicReplace, fixRequest, connectionOf, interruptedSubmission, parseEnvelope, basicListCreateReadbackCalls, basicListCreateReadbackResult, LIST_FIELDS_ABSENT, listFieldsReadbackCalls, listDefaultStep, listDefaultReadbackCalls, listDefaultReadbackResult } from "./main-part6.js";
-import { captureAppPluginPublication, workflowPrincipalFromCurrentUser, workflowPrincipalFromReads, validateStandaloneWorkflowListMappings, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, restoreResourceSnapshot, isAtomicNativeConnection, currentCliResourceSnapshot, validateAppAppearanceGuidSource } from "./main-part3.js";
+import { deepFreeze, requireValue, normalizedScopes, scopeAllows, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowResources, validateScheduledWorkflowConstructionResources, isNativeHost, matchesMcpEndpoint, ProtocolError, assertJson, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, exact, sha256, object, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, LIST_WORKFLOW_RESOURCE_PATHS, requireFixedResources, prepareListWorkflowBundle, prepareListWorkflowBundleUpdate, rebuildListWorkflowBundleCreate, parseMcpBody, decodePublicForm, registeredTool, isFieldWriteAcknowledgement, decodeUatMetadataReadV2, encodePublicForm, validateFormWire, text, prepareCompletePublicForm, preparePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, int64, candidate, prepareBasicList, encodeBasicList, dataListLookupSourceIssue, collectFieldLookupBindings, allocateStandardListDefaultFormControls, NativeJsonElement, nativeJsonNodeDeepEquals, NativeServicePortalDefinitionValidator, NativeServicePortalResourceConstants, canonicalJson, product, isMcpPermissionDenied, verifyPortalBasicPatch, preparePortalSettings, native_app_generated_default, APP_SCHEMA_PATHS, prepareAppCreate, encodeApp, prepareAppSettings, prepareAppResources, encodeAppResources, PORTAL_SETTINGS_RESOURCE_PATHS, assertResourceReleaseIdentity, topologicalOrder, validateAppWorkspace, validateAppIdentity } from "./main-part0.js";
+import { native_scheduled_workflow_generated_default, openCurrentResourceAuthority, captureCatalogLock, validateScheduledCreateReads, prepareNativeScheduledRename, scheduledNativeContractHash, prepareNativeScheduledCreate, prepareNativeScheduledCarrierRename, prepareScheduledDraftEdit, scheduledConstructionFactsHash, native_basic_list_generated_default, basic_list_execution_generated_default } from "./main-part2.js";
+import { checkConnection, same26, checkIdentity, currentAttempt, requireListTarget, privateDirectory, LocalWriter, readPrivate, errorCode, asJson3, atomicReplace, fixRequest, connectionOf, interruptedSubmission, parseEnvelope, basicListCreateReadbackCalls, basicListCreateReadbackResult, LIST_FIELDS_ABSENT, listFieldsReadbackCalls, listDefaultStep, listDefaultReadbackCalls, listDefaultReadbackResult, checkDefinition, targetKey, confirmedSubmission } from "./main-part6.js";
+import { captureAppPluginPublication, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, restoreResourceSnapshot, currentCliResourceCatalog, isAtomicNativeConnection, currentCliResourceSnapshot, validateAppAppearanceGuidSource } from "./main-part3.js";
 import { contentHash, resourceDigest, decodeNumericReceipt, validateReceipt, validateResult, nativeComponentPermissionTools, componentPermissionToolHash, COMPONENT_PERMISSION_BINDING, validateNativeComponentPermissionTools, prepareNativeComponentPermissions, componentPermissionExecutionArguments, isComponentPermissionInput, componentPermissionResponse, componentPermissionReadbackCall, compareNativeComponentPermissionReadback } from "./main-part1.js";
 import { native_public_form_generated_default } from "./main-part5.js";
+import { requireListOperation, LocalStepStore, formValidationFields, basicListPlanHash, checkListFieldDesign, checkListFieldResources, planStandardListDefaults, listOperationMismatches, ListCoordinator, listCurrentResources, STANDARD_LIST_DEFAULT_VIEW_URL, resolveStandardListDefaultFields, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback } from "./main-part7.js";
+import { NativeFieldsAdapter, completeFormResources, NativeFormAdapter } from "./main-part8.js";
 
-
-// dist/runtime/standalone-workflow-layout.js
-async function layoutStandaloneApprovalWorkflow(body, resources, signal) {
-  signal?.throwIfAborted();
-  requireValue(Array.isArray(body.childshapes), "WorkflowNodeResultSchemaInvalid", "childshapes");
-  assertJson(body.childshapes);
-  const hashContext = new NativeJsonDomHashContext(randomBytes(8).readBigUInt64LE());
-  const Primitives = standaloneWorkflowLayoutPrimitives(hashContext);
-  const Outcomes = {
-    RegexServices: { cultureName: "", clock: { tickCount64: () => BigInt(Math.floor(performance.now())) } },
-    RegexTimeoutMilliseconds: 5e3,
-    NewGuidString: randomUUID6,
-    Expression: {
-      HashContext: hashContext,
-      InvariantTextContext: null,
-      HtmlEncode: (value) => value === null ? null : workflowExpressionHtmlEncode(value),
-      HtmlDecode: (value) => value === null ? null : decodeStandaloneWorkflowHtml(value),
-      Substring: (value, start, length) => value.slice(start, start + length),
-      ConvertToInt32FromBase: (value, base3) => Number.parseInt(value, base3),
-      FormatCurrentCultureInt64: String
-    },
-    ToDictionaryOrdinal: (source3, select) => new Map([...source3].map((node) => [select(node), node])),
-    GetValueOrDefault: (source3, key2, fallback) => key2 === null ? fallback : source3?.get(key2) ?? fallback
-  };
-  const graph = NativeJsonDomNode.parse(JSON.stringify({ nodes: body.childshapes }), void 0, {}, hashContext).asObject();
-  let elements = new Map(workflowGraphElements(body.childshapes).map((node) => [node.id, { Id: node.id, ResourceId: node.resourceid, StencilId: node.stencil.id, ContainerId: null }]));
-  for (; ; ) {
-    signal?.throwIfAborted();
-    const current = { State: { Elements: elements } };
-    const result = await arrangeNativeWorkflowGraph(graph, current, { Primitives, Outcomes }, async (required3) => {
-      const expanded = await expandNativeWorkflowRejectEndCapacity(graph, current, { Primitives, GuidPrimitives: Outcomes }, required3, async () => {
-        const schema = requireFixedResource(resources, "schemas/workflow/node/EndRejectEvent/schema.json", "Schema");
-        return readNativeWorkflowNodeBuildContract(schema.content, "EndRejectEvent", {
-          HashContext: hashContext,
-          TrimStart: (value) => value.trimStart(),
-          TryParseInvariantDecimalNumber: (value) => tryReadNativeJsonDecimal(trimBuilderWhitespace(value)) ?? null,
-          TryParseInvariantInt32Integer: (value) => {
-            const text6 = trimBuilderWhitespace(value), number = Number(text6);
-            return /^[+-]?\d+$/u.test(text6) && number >= -2147483648 && number <= 2147483647 ? number : null;
-          },
-          TryParseBoolean: (value) => {
-            const text6 = trimBuilderWhitespace(value).toLowerCase();
-            return text6 === "true" ? true : text6 === "false" ? false : null;
-          }
-        });
-      });
-      if (expanded === null)
-        return false;
-      elements = expanded;
-      return true;
-    });
-    if (result === null)
-      continue;
-    requireValue(result.Status === NativeToolExecutionStatus.Completed, "WorkflowNodeValidationFailed", JSON.stringify(result.Content));
-    signal?.throwIfAborted();
-    const { nodes } = JSON.parse(graph.toJsonString());
-    return { ...body, childshapes: nodes };
-  }
-}
-
-// dist/runtime/native-workflow.js
-deepFreeze(native_workflow_generated_default);
-function graphLayoutInputs(nodes) {
-  return nodes.map(({ id: id2, stencil, source: source3, target: target2, children, bodyRef, position, vertices, size }) => [
-    id2,
-    stencil.id,
-    source3 ?? null,
-    target2 ?? null,
-    bodyRef ?? null,
-    position ?? null,
-    vertices ?? null,
-    size ?? null,
-    graphLayoutInputs(children ?? [])
-  ]);
-}
-function permittedScopes(allowedScopes, signal) {
-  signal?.throwIfAborted();
-  requireValue(Array.isArray(allowedScopes), "WorkflowAllowedScopesRequired", "allowedScopes");
-  const fixed = deepFreeze([...allowedScopes]), normalized = normalizedScopes(fixed);
-  for (const path of WORKFLOW_RESOURCE_PATHS)
-    requireValue(scopeAllows(path, normalized), "ResourceScopeDenied", path);
-  return fixed;
-}
-async function initializeCurrentWorkflowDefinition(catalog, allowedScopes, input2, signal) {
-  requireValue(Array.isArray(allowedScopes), "WorkflowAllowedScopesRequired", "allowedScopes");
-  const fixed = deepFreeze(structuredClone(input2)), scopes = [...allowedScopes];
-  const authority = await openCurrentResourceAuthority(catalog, signal);
-  const { relativePath, content, contentHash: contentHash2, kind } = await authority.read(WORKFLOW_VARIABLE_SCHEMA, scopes, signal);
-  return initializeWorkflowDefinition(fixed, [{ relativePath, content, contentHash: contentHash2, kind }]);
-}
-async function evaluateCurrentWorkflowFormula(catalog, allowedScopes, expressionJson, frames, state2, signal) {
-  const { resources } = await readWorkflowFormulaResources(catalog, allowedScopes, signal);
-  const schema = (path) => requireFixedResource(resources, path, "Schema");
-  const validator = new WorkflowFormulaValidator({
-    resultSchema: schema("agents/workflow-agent/formula-agent/schemas/result.schema.json"),
-    catalog: schema("schemas/workflow/formula/schema.json"),
-    functionIndex: schema("schemas/workflow/function/index.json"),
-    functionSchemas: resources.filter((resource) => /^schemas\/workflow\/function\/[^/]+\/schema\.json$/.test(resource.relativePath))
-  });
-  signal?.throwIfAborted();
-  return evaluateWorkflowFormulaSubmission(expressionJson, validator, frames, state2);
-}
-async function workflowResourceSource(resourceCatalog, allowedScopes, signal) {
-  return readCompleteWorkflowResources(resourceCatalog, permittedScopes(allowedScopes, signal), signal);
-}
-var NativeWorkflowAdapter = class {
-  connection;
-  publication;
-  dependencies;
-  standaloneCreate;
-  snapshotContexts = /* @__PURE__ */ new WeakMap();
-  preparationContexts = /* @__PURE__ */ new WeakMap();
-  constructor(connection3, pluginRelease, dependencies = {}) {
-    checkConnection(connection3);
-    requireValue(isNativeHost(connection3.host) && matchesMcpEndpoint(connection3), "WorkflowAdapterBindingMismatch", "connection");
-    this.connection = deepFreeze(structuredClone(connection3));
-    this.dependencies = Object.freeze({ ...dependencies });
-    if (pluginRelease?.appEnvironment) {
-      this.publication = captureAppPluginPublication(pluginRelease);
-      requireValue(this.publication.environment === connection3.environment && this.publication.endpoint === connection3.endpoint && this.publication.host === connection3.host, "WorkflowPublicationBindingMismatch", "publication/connection");
-    }
-    this.standaloneCreate = Boolean(this.publication && pluginRelease?.capabilities.workflowStandaloneCreate === true);
-    Object.defineProperty(this, "connection", { writable: false, configurable: false });
-    Object.defineProperty(this, "publication", { value: this.publication, enumerable: true, writable: false, configurable: false });
-  }
-  capabilities() {
-    const nodeContextHostInstalled = !!this.dependencies.nodeContexts && typeof this.dependencies.nodeContexts.capture === "function" && typeof this.dependencies.nodeContexts.restore === "function";
-    const nodeArtifactValidatorInstalled = hasOwnedWorkflowNodeRunValidation(this.dependencies.nodeContexts) || typeof this.dependencies.finalizedValidation?.validateNodeArtifacts === "function";
-    const completeCreate = {
-      nodeContextHostInstalled,
-      nodeArtifactValidatorInstalled,
-      dependenciesInstalled: this.standaloneCreate || nodeContextHostInstalled && nodeArtifactValidatorInstalled,
-      bundledNodeRunProducer: false,
-      requiresOriginalOwnedNodeRun: !this.standaloneCreate,
-      ...this.standaloneCreate ? { standaloneNodeValidation: true } : {},
-      blockers: this.standaloneCreate ? [] : [
-        ...nodeContextHostInstalled ? [] : ["WorkflowNodeContextHostUnavailable"],
-        ...nodeArtifactValidatorInstalled ? [] : ["NodeArtifacts.FormulaExpressionAndNestedProperties"]
-      ]
-    };
-    return deepFreeze({
-      object: "workflow.approval",
-      workflowType: 2,
-      prepareCreate: true,
-      offlineRenameUpdate: true,
-      completeCreate,
-      nativeSubmit: false,
-      nativeBaselineRead: false,
-      strictIdentityConfirmed: false,
-      automaticReadback: false,
-      automaticReplay: false,
-      publication: false,
-      runtimeProven: false,
-      saveSemantics: native_workflow_generated_default.saveSemantics,
-      nativeCodec: "Type2OriginalPagesSaveOnly",
-      nativePreparation: this.publication !== void 0,
-      capabilityScope: "PreparationOnly",
-      directSubmitBlockers: ["WorkflowIdentityReceiptUnconfirmed"],
-      nativeBlockers: completeCreate.blockers
-    });
-  }
-  requirePublication() {
-    requireValue(this.publication, "WorkflowPublicationRequired", "verifiedPluginRelease/appEnvironment");
-    return this.publication;
-  }
-  async prepareNativeCreateContext(resourceCatalog, reads, input2, allowedScopes, signal) {
-    const scopes = permittedScopes(allowedScopes, signal), publication2 = this.requirePublication();
-    exact(input2, ["workflow", "nativeIds"], ["nodeContextRef", "nodeSource", "emailExpressions"], "input");
-    const fixed = deepFreeze(structuredClone(input2));
-    requireValue(fixed.nodeSource === void 0 && fixed.emailExpressions === void 0 || fixed.nodeSource === "Standalone" && fixed.nodeContextRef === void 0, "WorkflowNodeSourceInvalid", "nodeSource/nodeContextRef/emailExpressions");
-    const snapshot = await this.prepareCreateSnapshot(resourceCatalog, reads, fixed.workflow, scopes, signal, fixed.nodeContextRef, fixed.nodeSource === "Standalone" ? fixed.emailExpressions === void 0 ? {} : { emailExpressions: fixed.emailExpressions } : void 0);
-    const capability2 = this.snapshotContexts.get(snapshot);
-    const candidate3 = prepareNativeApprovalCreate(snapshot.candidate, snapshot.principal, publication2, fixed.nativeIds, signal, workflowNodeRunValidation(capability2, this.dependencies.finalizedValidation));
-    return this.nativeContext({ operation: "Create", snapshot, nativeIds: fixed.nativeIds }, candidate3, capability2);
-  }
-  async prepareDraftDefinitionEdit(resourceCatalog, input2, allowedScopes, signal) {
-    const { candidate: candidate3, changedPaths, source: source3, snapshot, baselineReadHash } = await this.prepareDraftEditContext(resourceCatalog, input2, allowedScopes, signal);
-    return deepFreeze({
-      kind: "ApprovalDraftDefinitionEdit",
-      operation: "Update",
-      target: candidate3.target,
-      changedPaths,
-      definition: candidate3.definition,
-      request: candidate3.request,
-      requestHash: candidate3.requestHash,
-      baselineReadHash,
-      resourceRelease: source3.release,
-      originalNodeSnapshotHash: snapshot.snapshotHash,
-      nativeSubmit: false
-    });
-  }
-  async prepareDraftEditContext(resourceCatalog, input2, allowedScopes, signal) {
-    const scopes = permittedScopes(allowedScopes, signal), publication2 = this.requirePublication();
-    assertJson(input2);
-    exact(input2, ["target", "baselineRead", "principalRead"], ["forms", "nodeContextRef", "nodes", "listFieldAdditions", "variables", "emailExpressions"], "input");
-    const fixed = deepFreeze(structuredClone(input2)), result = object(parseMcpBody(fixed.baselineRead), "baselineRead");
-    requireValue(fixed.baselineRead.isError !== true && result.Status === 0, "WorkflowNativeBaselineUnconfirmed", "baselineRead");
-    const baseline = object(result.Data, "baseline");
-    assertJson(baseline);
-    const principal = workflowPrincipalFromCurrentUser(fixed.principalRead);
-    requireValue(fixed.emailExpressions === void 0 || !fixed.nodeContextRef, "WorkflowNodeSourceInvalid", "nodeContextRef/emailExpressions");
-    const reuseGraph = fixed.nodes === void 0 && fixed.nodeContextRef === void 0 && (fixed.variables !== void 0 || fixed.forms !== void 0 || fixed.listFieldAdditions !== void 0);
-    requireValue(reuseGraph || fixed.nodes !== void 0 !== (fixed.nodeContextRef !== void 0), "WorkflowDraftGraphRequired", "nodes/nodeContextRef");
-    if (fixed.nodes !== void 0)
-      requireValue(Array.isArray(fixed.nodes), "InvalidWorkflowNodes", "nodes");
-    const source3 = await (fixed.nodes || reuseGraph ? readStandaloneApprovalWorkflowResources : workflowResourceSource)(resourceCatalog, scopes, signal);
-    const original = fixed.nodes || reuseGraph ? readNativeApprovalBaseline(baseline, fixed.target, publication2, signal).definition : void 0;
-    let definition, emailExpressions;
-    if (original) {
-      const normalized = normalizeApprovalDraft(fixed.nodes ?? original.childshapes, source3.resources, fixed.emailExpressions);
-      const { childshapes: childshapes2 } = normalized;
-      emailExpressions = normalized.emailExpressions;
-      definition = {
-        ...original,
-        variables: editApprovalVariables(original.variables, fixed.variables, fixed.listFieldAdditions),
-        childshapes: childshapes2,
-        pageurls: fixed.forms ?? original.pageurls
-      };
-      if (!reuseGraph && !same26(graphLayoutInputs(original.childshapes), graphLayoutInputs(childshapes2)))
-        definition = await layoutStandaloneApprovalWorkflow(definition, source3.resources, signal);
-    }
-    const capability2 = definition ? finalizeStandaloneWorkflowNodes(this.standaloneIdentity(fixed.target, principal), definition, source3, emailExpressions, void 0, original) : await captureWorkflowNodeContext(this.dependencies.nodeContexts, this.nodeIdentity(fixed.nodeContextRef, fixed.target, principal), signal);
-    const snapshot = workflowNodeContextSnapshot(capability2);
-    const childshapes = snapshot.material.graph.nodes;
-    this.bindNodeContext(capability2, fixed.target, childshapes, source3);
-    const encoded = encodeApprovalDraftEdit(baseline, fixed.target, publication2, childshapes, fixed.forms, signal, fixed.listFieldAdditions, fixed.variables);
-    validateNativeApprovalDefinition(encoded.candidate.definition, fixed.target, principal, {
-      resources: source3.resources,
-      finalizedContext: workflowNodeFinalizedContext(capability2)
-    }, publication2, signal, workflowNodeRunValidation(capability2, this.dependencies.finalizedValidation));
-    return deepFreeze({ ...encoded, principal, source: source3, snapshot, baselineReadHash: contentHash(fixed.baselineRead) });
-  }
-  async prepareNativeRenameContext(resourceCatalog, input2, allowedScopes, signal) {
-    const scopes = permittedScopes(allowedScopes, signal), publication2 = this.requirePublication();
-    exact(input2, ["target", "baseline", "name", "principal"], [], "input");
-    const fixed = deepFreeze(structuredClone(input2));
-    const source3 = await workflowResourceSource(resourceCatalog, scopes, signal);
-    const candidate3 = prepareNativeApprovalRename(fixed.baseline, fixed.name, fixed.target, publication2, signal);
-    return this.nativeContext({ operation: "Rename", ...fixed, ...source3 }, candidate3);
-  }
-  nativeContext(source3, candidate3, capability2) {
-    const material2 = {
-      kind: "WorkflowNativePreparationContext",
-      formatVersion: "1.0",
-      connection: this.connection,
-      publication: this.requirePublication(),
-      factsHash: workflowNativeFactsHash,
-      source: source3,
-      candidate: candidate3
-    };
-    const context2 = deepFreeze(structuredClone({ ...material2, contextHash: contentHash(material2) }));
-    if (capability2)
-      this.preparationContexts.set(context2, capability2);
-    return context2;
-  }
-  nodeContextForPreparation(context2) {
-    const capability2 = this.preparationContexts.get(context2);
-    requireValue(context2.source.operation !== "Create" || !context2.source.snapshot.nodeContextSnapshot || capability2, "WorkflowNodeContextCapabilityRequired", "preparation");
-    return capability2;
-  }
-  async restoreNativeContext(resourceCatalog, context2, allowedScopes, signal) {
-    const scopes = permittedScopes(allowedScopes, signal), publication2 = this.requirePublication(), fixed = deepFreeze(structuredClone(context2));
-    assertJson(fixed);
-    exact(fixed, ["kind", "formatVersion", "connection", "publication", "factsHash", "source", "candidate", "contextHash"], [], "context");
-    const { contextHash, ...material2 } = fixed;
-    requireValue(fixed.kind === "WorkflowNativePreparationContext" && fixed.formatVersion === "1.0" && same26(fixed.connection, this.connection) && same26(fixed.publication, publication2) && fixed.factsHash === workflowNativeFactsHash && sha256(contextHash) === contentHash(material2), "WorkflowNativeContextMismatch", "context");
-    const source3 = fixed.source;
-    let candidate3;
-    let capability2;
-    if (source3.operation === "Create") {
-      exact(source3, ["operation", "snapshot", "nativeIds"], [], "source");
-      const restored = await this.restorePreparation(resourceCatalog, source3.snapshot, scopes, signal);
-      capability2 = this.snapshotContexts.get(restored);
-      candidate3 = prepareNativeApprovalCreate(restored.candidate, restored.principal, publication2, source3.nativeIds, signal, workflowNodeRunValidation(capability2, this.dependencies.finalizedValidation));
-    } else {
-      requireValue(source3.operation === "Rename", "WorkflowNativeContextMismatch", "source/operation");
-      exact(source3, ["operation", "target", "baseline", "name", "principal", "resources", "release", "builderBindings"], [], "source");
-      const current = await workflowResourceSource(resourceCatalog, scopes, signal);
-      requireValue(same26(source3.release, current.release) && same26(source3.resources, current.resources) && same26(source3.builderBindings, current.builderBindings), "WorkflowSnapshotMismatch", "resources/builderBindings");
-      candidate3 = prepareNativeApprovalRename(source3.baseline, source3.name, source3.target, publication2, signal);
-    }
-    requireValue(same26(candidate3, fixed.candidate), "WorkflowNativeCandidateMismatch", "candidate");
-    signal?.throwIfAborted();
-    if (capability2)
-      this.preparationContexts.set(fixed, capability2);
-    return fixed;
-  }
-  /** Definition-only preparation. No artifact authorization, native envelope, or save capability. */
-  async prepareCreate(resourceCatalog, reads, input2, allowedScopes, signal) {
-    exact(input2, ["target", "name", "definitionJson"], ["description"], "input");
-    const fixed = deepFreeze(structuredClone(input2));
-    const principal = workflowPrincipalFromReads(deepFreeze(structuredClone(reads)), fixed.target);
-    const { resources } = await workflowResourceSource(resourceCatalog, allowedScopes, signal);
-    return prepareApprovalWorkflowDefinition({ ...fixed, principal, resources });
-  }
-  async prepareCreateSnapshot(resourceCatalog, reads, input2, allowedScopes, signal, nodeContextRef, standalone) {
-    const scopes = permittedScopes(allowedScopes, signal), fixed = deepFreeze(structuredClone(input2));
-    const fixedReads = deepFreeze(structuredClone(reads)), actor = workflowPrincipalFromReads(fixedReads, fixed.target);
-    requireValue(fixed.finalizedContext === void 0, "WorkflowNodeContextCapabilityRequired", "generated.finalizedContext");
-    requireValue(fixed.definitionJson, "WorkflowDefinitionRequired", "definitionJson");
-    if (standalone)
-      requireValue(this.standaloneCreate && !nodeContextRef, "WorkflowStandaloneCreateUnavailable", "release/nodeSource");
-    else
-      requireValue(nodeContextRef, "WorkflowDependencyIncomplete", "WorkflowNodeAgent.originalRun");
-    const source3 = await this.preparationStage("read", async () => {
-      const deadline = AbortSignal.timeout(6e4);
-      const readSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
-      try {
-        return await (standalone ? readStandaloneApprovalWorkflowResources : workflowResourceSource)(resourceCatalog, scopes, readSignal);
-      } catch (error2) {
-        signal?.throwIfAborted();
-        requireValue(!deadline.aborted, "WorkflowResourceReadTimedOut", "resources");
-        throw error2;
-      }
-    });
-    const definitionJson = standalone ? await this.preparationStage("build", () => layoutStandaloneApprovalWorkflow(fixed.definitionJson, source3.resources, signal)) : fixed.definitionJson;
-    return this.preparationStage("validate", async () => {
-      const capability2 = standalone ? finalizeStandaloneWorkflowNodes(this.standaloneIdentity(fixed.target, actor), definitionJson, source3, standalone.emailExpressions) : await captureWorkflowNodeContext(this.dependencies.nodeContexts, this.nodeIdentity(nodeContextRef, fixed.target, actor), signal);
-      if (standalone)
-        validateStandaloneWorkflowListMappings(definitionJson, fixedReads.listMetadata ?? []);
-      this.bindNodeContext(capability2, fixed.target, definitionJson.childshapes, source3);
-      const candidate3 = prepareApprovalWorkflow({
-        ...fixed,
-        definitionJson,
-        principal: actor,
-        resources: source3.resources,
-        finalizedContext: workflowNodeFinalizedContext(capability2)
-      }, workflowNodeRunValidation(capability2, this.dependencies.finalizedValidation));
-      signal?.throwIfAborted();
-      return this.snapshot(candidate3, actor, source3, capability2);
-    });
-  }
-  async preparationStage(phase, work) {
-    const observe3 = this.dependencies.observePreparation;
-    await observe3?.(phase, "Started");
-    const started = performance.now();
-    let status = "Failed";
-    try {
-      const result = await work();
-      status = "Finished";
-      return result;
-    } finally {
-      await observe3?.(phase, status, performance.now() - started);
-    }
-  }
-  async prepareOfflineUpdate(resourceCatalog, target2, baseline, actor, allowedScopes, signal) {
-    return (await this.prepareOfflineUpdateSnapshot(resourceCatalog, target2, baseline, actor, allowedScopes, signal)).candidate;
-  }
-  async prepareOfflineUpdateSnapshot(resourceCatalog, target2, baseline, actor, allowedScopes, signal) {
-    const scopes = permittedScopes(allowedScopes, signal), fixed = deepFreeze(structuredClone({ target: target2, baseline, actor }));
-    const source3 = await workflowResourceSource(resourceCatalog, scopes, signal);
-    const candidate3 = prepareApprovalWorkflowUpdate(fixed.target, fixed.baseline, fixed.actor, source3);
-    signal?.throwIfAborted();
-    return this.snapshot(candidate3, fixed.actor, source3);
-  }
-  snapshot(candidate3, principal, source3, capability2) {
-    const material2 = {
-      kind: "WorkflowPreparationSnapshot",
-      formatVersion: "1.0",
-      connection: this.connection,
-      principal,
-      release: source3.release,
-      candidate: candidate3,
-      builderBindings: source3.builderBindings,
-      ...capability2 ? { nodeContextSnapshot: workflowNodeContextSnapshot(capability2) } : {}
-    };
-    const snapshot = deepFreeze(structuredClone({ ...material2, snapshotHash: contentHash(material2) }));
-    if (capability2)
-      this.snapshotContexts.set(snapshot, capability2);
-    return snapshot;
-  }
-  /** Explicit restart/review: verify the original release without replacing captured content with new disk data. */
-  async restorePreparation(resourceCatalog, snapshot, allowedScopes, signal) {
-    const scopes = permittedScopes(allowedScopes, signal), fixed = deepFreeze(structuredClone(snapshot));
-    assertJson(fixed);
-    exact(fixed, ["kind", "formatVersion", "connection", "principal", "release", "candidate", "snapshotHash", "builderBindings"], ["nodeContextSnapshot"], "snapshot");
-    const { snapshotHash, ...material2 } = fixed;
-    requireValue(fixed.kind === "WorkflowPreparationSnapshot" && fixed.formatVersion === "1.0" && same26(fixed.connection, this.connection) && same26(fixed.release, resourceCatalog.lock) && sha256(snapshotHash) === contentHash(material2), "WorkflowSnapshotMismatch", "snapshot");
-    const readSource = fixed.nodeContextSnapshot?.kind === "StandaloneWorkflowNodeSnapshot" ? readStandaloneApprovalWorkflowResources : workflowResourceSource;
-    const current = await readSource(resourceCatalog, scopes, signal);
-    requireValue(same26(fixed.candidate.resources, current.resources) && same26(fixed.builderBindings ?? null, current.builderBindings ?? null), "WorkflowSnapshotMismatch", "resources/builderBindings");
-    let capability2;
-    if (fixed.candidate.operation === "Create") {
-      requireValue(fixed.nodeContextSnapshot, "WorkflowNodeContextCapabilityRequired", "snapshot.nodeContextSnapshot");
-      capability2 = await this.restoreNodeContext(fixed.nodeContextSnapshot, fixed.principal, fixed.candidate.target, current, signal, fixed.candidate.definition.definitionJson);
-    } else
-      requireValue(fixed.nodeContextSnapshot === void 0, "WorkflowNodeContextOutsideCompleteCreate", "snapshot.nodeContextSnapshot");
-    this.validateCandidate(fixed.candidate, fixed.principal, scopes, signal, capability2);
-    if (capability2)
-      this.snapshotContexts.set(fixed, capability2);
-    signal?.throwIfAborted();
-    return fixed;
-  }
-  validateCandidate(prepared2, actor, allowedScopes, signal, capability2) {
-    permittedScopes(allowedScopes, signal);
-    assertJson(prepared2);
-    exact(prepared2, ["kind", "operation", "target", "definition", "diff", "resources"], ["baseline", "createName", "createDefinition", "createDescription", "constructionMode", "finalizedContext"], "prepared");
-    requireValue(["Create", "Update"].includes(prepared2.operation) && (prepared2.operation === "Update" ? prepared2.baseline !== void 0 : prepared2.baseline === void 0), "InvalidWorkflowCandidate", "operation/baseline");
-    requireValue(prepared2.kind === "WorkflowCandidate", "InvalidWorkflowCandidate", "kind");
-    requireValue(prepared2.operation === "Create" || prepared2.createName === void 0, "InvalidWorkflowCandidate", "createName");
-    validateResourceContents(prepared2.resources);
-    const complete = prepared2.operation === "Create";
-    requireValue(complete ? prepared2.constructionMode === "CompleteFinalized" : prepared2.constructionMode === void 0, "InvalidWorkflowCandidate", "constructionMode");
-    if (complete) {
-      requireValue(capability2, "WorkflowNodeContextCapabilityRequired", "candidate");
-      const nodes = prepared2.definition.definitionJson.childshapes;
-      assertJson(nodes);
-      assertWorkflowNodeContextDefinition(capability2, prepared2.target, nodes);
-      requireValue(same26(prepared2.finalizedContext, workflowNodeFinalizedContext(capability2)), "WorkflowNodeContextDefinitionMismatch", "finalizedContext");
-    } else
-      requireValue(prepared2.finalizedContext === void 0, "WorkflowNodeContextOutsideCompleteCreate", "candidate");
-    const expected = prepared2.operation === "Update" ? prepareApprovalWorkflowUpdate(prepared2.target, prepared2.baseline, actor, prepared2) : prepareApprovalWorkflow({
-      target: prepared2.target,
-      ...prepared2.createName === void 0 ? {} : { name: prepared2.createName },
-      principal: actor,
-      resources: prepared2.resources,
-      ...prepared2.finalizedContext === void 0 ? {} : { finalizedContext: prepared2.finalizedContext },
-      ...prepared2.createDescription === void 0 ? {} : { description: prepared2.createDescription },
-      ...prepared2.createDefinition ? { definitionJson: prepared2.createDefinition } : {}
-    }, workflowNodeRunValidation(capability2, this.dependencies.finalizedValidation));
-    requireValue(same26(prepared2.definition, expected.definition) && same26(prepared2.diff, expected.diff), "WorkflowCandidateDiffMismatch", "diff");
-    signal?.throwIfAborted();
-  }
-  nodeIdentity(ref, target2, principal) {
-    exact(ref, ["tenantId", "planId", "nodeRunId"], [], "nodeContextRef");
-    requireValue(isNativeHost(this.connection.host), "WorkflowNodeContextIdentityMismatch", "host");
-    return { ...this.connection, ...ref, principalId: principal.id, target: target2 };
-  }
-  bindNodeContext(capability2, target2, nodes, source3) {
-    assertJson(nodes);
-    requireValue(Array.isArray(nodes), "InvalidWorkflowNodes", "nodes");
-    const binding = source3.builderBindings?.find((value) => value.agentType === "WorkflowNodeAgent");
-    requireValue(binding, "WorkflowBuilderSnapshotRequired", "WorkflowNodeAgent");
-    assertWorkflowNodeContextDefinition(capability2, target2, nodes);
-    assertWorkflowNodeContextResourceSource(capability2, source3.release, binding);
-  }
-  standaloneIdentity(target2, principal) {
-    const { host } = this.connection;
-    requireValue(this.standaloneCreate && isNativeHost(host), "WorkflowStandaloneCreateUnavailable", "release");
-    return { ...this.connection, host, principalId: principal.id, target: target2 };
-  }
-  async restoreNodeContext(snapshot, principal, target2, source3, signal, body, editBaseline) {
-    if (snapshot.kind === "StandaloneWorkflowNodeSnapshot") {
-      signal?.throwIfAborted();
-      requireValue(body, "WorkflowDefinitionRequired", "definitionJson");
-      return finalizeStandaloneWorkflowNodes(this.standaloneIdentity(target2, principal), body, source3, snapshot.material.emailExpressions, snapshot, editBaseline && readNativeApprovalBaseline(editBaseline, target2, this.requirePublication(), signal).definition);
-    }
-    const { tenantId, planId, nodeRunId } = snapshot.material.identity;
-    const capability2 = await restoreWorkflowNodeContext(this.dependencies.nodeContexts, this.nodeIdentity({ tenantId, planId, nodeRunId }, target2, principal), snapshot, signal);
-    this.bindNodeContext(capability2, target2, snapshot.material.graph.nodes, source3);
-    return capability2;
-  }
-  /** Fail before exposing any action or transport arguments. No local Run is unlocked or fabricated. */
-  submitHandoff() {
-    requireValue(false, "WorkflowSaveContractUnconfirmed", "formalIdentityReceipt/WorkflowStoreDispatch");
-  }
-  /** Local native read fixtures do not satisfy the original Create identity/Store dependency. */
-  prepareUpdateFromNativeBaseline() {
-    requireValue(false, "WorkflowNativeBaselineUnconfirmed", "CreateIdentity/WorkflowStoreReceipt");
-  }
-};
-var workflowContractHash = sha256(native_workflow_generated_default.contractHash);
 
 // dist/runtime/native-scheduled-workflow.js
 import { performance as performance8 } from "node:perf_hooks";
-import { randomUUID as randomUUID7 } from "node:crypto";
+import { randomUUID as randomUUID8 } from "node:crypto";
 deepFreeze(native_scheduled_workflow_generated_default);
 function checkedScopes(allowedScopes, requirements2, signal) {
   signal?.throwIfAborted();
@@ -560,7 +98,7 @@ var NativeScheduledWorkflowAdapter = class {
     });
   }
   async observe(operation4, work) {
-    const started = performance8.now(), requestId = randomUUID7(), context2 = { requestId, traceId: requestId, objectKind: "ScheduledWorkflow", operation: operation4 };
+    const started = performance8.now(), requestId = randomUUID8(), context2 = { requestId, traceId: requestId, objectKind: "ScheduledWorkflow", operation: operation4 };
     this.logger?.log({ level: "INFO", event: "stage.started", component: "HostMcpAdapter", phase: "prepare", context: context2 });
     try {
       const result = await work();
@@ -1017,7 +555,7 @@ var NativeWorkflowBundleAdapter = class {
 
 // dist/runtime/public-form-baseline-read.js
 import { join as join9 } from "node:path";
-import { randomUUID as randomUUID8 } from "node:crypto";
+import { randomUUID as randomUUID9 } from "node:crypto";
 function decodePublicFormRead(response3, target2) {
   const body = object(parseMcpBody(response3), "response");
   requireValue(body.Status === 0, "PublicFormBaselineUnavailable", "Status");
@@ -1063,7 +601,7 @@ var PublicFormBaselineReader = class {
       const action = {
         kind: "Read",
         stepKey: "read-t16-public-form-baseline",
-        actionRef: randomUUID8(),
+        actionRef: randomUUID9(),
         identity: this.identity,
         target: target2,
         create,
@@ -1172,7 +710,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
       }), "DedicatedPublicFormAlreadyExists", "ObjectIndex");
     return data3;
   }
-  async bindReads(store, revision, stepKey, attempt, reads, sources) {
+  async bindReads(store, revision2, stepKey, attempt, reads, sources) {
     asJson3({ reads, sources });
     reads = deepFreeze(structuredClone(reads));
     sources = deepFreeze(structuredClone(sources));
@@ -1182,7 +720,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
     this.verifyReads(reads, target2);
     if (reads.existing !== void 0)
       decodePublicFormRead(reads.existing, target2);
-    return store.bindPublicFormReads(this.identity, revision, stepKey, attempt, this.binding, sources);
+    return store.bindPublicFormReads(this.identity, revision2, stepKey, attempt, this.binding, sources);
   }
   async fields(source3) {
     exact(source3, ["directory", "identity", "stepKey", "attempt", "references"], [], "fieldSource");
@@ -1207,17 +745,17 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
       requireValue(typeof matches[0].Rules === "string" && same26(JSON.parse(matches[0].Rules), field.Rules), "ConfirmedFieldMetadataMismatch", "Rules");
     }
   }
-  async context(store, revision, stepKey, attempt, reads, sources, includeGrid = false) {
+  async context(store, revision2, stepKey, attempt, reads, sources, includeGrid = false) {
     reads = deepFreeze(structuredClone(reads));
     sources = deepFreeze(structuredClone(sources));
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey), action = step && currentAttempt(step).readAction;
-    requireValue(same26(run.identity, this.identity) && run.revision === revision && step && action && currentAttempt(step).attempt === attempt && sources.length === 1 && same26(action.snapshots, sources.map((s) => s.ref)), "ReadPreparationBindingMismatch", "reads");
+    requireValue(same26(run.identity, this.identity) && run.revision === revision2 && step && action && currentAttempt(step).attempt === attempt && sources.length === 1 && same26(action.snapshots, sources.map((s) => s.ref)), "ReadPreparationBindingMismatch", "reads");
     const data3 = this.verifyReads(reads, requireListTarget(step.definition.target)), source3 = sources[0], snapshot = await restoreResourceSnapshot(source3.ref, { releaseDirectory: source3.releaseDirectory }, source3.profileRoot);
     const resources = await completeFormResources(source3, snapshot, true, 1, includeGrid);
     const trustedValidationFields = formValidationFields(decodeUatMetadataReadV2(data3, requireListTarget(step.definition.target)));
     return { run, step, data: data3, reads, sources, resources, trustedValidationFields };
   }
-  async save(store, revision, stepKey, attempt, sources, domain, context2, baseline) {
+  async save(store, revision2, stepKey, attempt, sources, domain, context2, baseline) {
     this.requireSaveCandidate(domain);
     const content = JSON.stringify(context2), resources = [...domain.input.resources, { relativePath: contextPath3, content, contentHash: resourceDigest(content), kind: "Default" }];
     domain = { ...domain, input: { ...domain.input, resources } };
@@ -1239,7 +777,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
         checkedPaths: domain.input.changedPaths
       }
     });
-    const run = await store.prepareRequest(this.identity, revision, stepKey, attempt, request, sources);
+    const run = await store.prepareRequest(this.identity, revision2, stepKey, attempt, request, sources);
     this.logger?.log({
       level: "INFO",
       event: "stage.finished",
@@ -1251,7 +789,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
     });
     return { run, candidate: domain, fixedRequest: request };
   }
-  async prepare(store, revision, stepKey, attempt, reads, sources, input2) {
+  async prepare(store, revision2, stepKey, attempt, reads, sources, input2) {
     input2 = deepFreeze(structuredClone(input2));
     requireValue(this.operation === "create", "AdapterBindingMismatch", "operation");
     const complete = "definition" in input2;
@@ -1261,7 +799,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
     if (!("definition" in input2))
       requireValue(typeof input2.description === "string", "InvalidPublicFormDescription", "description");
     const includeGrid = !("definition" in input2) && input2.sectionLayout === "section-1-column-w-grid";
-    const ctx = await this.context(store, revision, stepKey, attempt, reads, sources, includeGrid), fields = await this.fields(input2.fieldSource);
+    const ctx = await this.context(store, revision2, stepKey, attempt, reads, sources, includeGrid), fields = await this.fields(input2.fieldSource);
     const index = object(ctx.data.ObjectIndex, "ObjectIndex");
     requireValue(!index.Items.some((raw2) => {
       const item = object(raw2, "item");
@@ -1283,15 +821,15 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
       resources: ctx.resources,
       trustedValidationFields: ctx.trustedValidationFields
     });
-    return { ...await this.save(store, revision, stepKey, attempt, ctx.sources, prepared2.candidate, { input: input2, fields, reads: ctx.reads }), prepared: prepared2 };
+    return { ...await this.save(store, revision2, stepKey, attempt, ctx.sources, prepared2.candidate, { input: input2, fields, reads: ctx.reads }), prepared: prepared2 };
   }
-  async prepareUpdate(store, revision, stepKey, attempt, reads, sources, createStepKey, createAttempt, baselineDirectory, input2) {
+  async prepareUpdate(store, revision2, stepKey, attempt, reads, sources, createStepKey, createAttempt, baselineDirectory, input2) {
     requireValue(this.operation === "update", "AdapterBindingMismatch", "operation");
     requireValue(input2, "PublicFormUpdateInputRequired", "input");
     exact(input2, ["definition", "changedPaths"], ["fieldSource"], "input");
     requireValue(Array.isArray(input2.changedPaths) && input2.changedPaths.every((path) => typeof path === "string"), "InvalidPublicFormChangedPaths", "changedPaths");
     const approvedInput = deepFreeze(structuredClone(input2));
-    const ctx = await this.context(store, revision, stepKey, attempt, reads, sources);
+    const ctx = await this.context(store, revision2, stepKey, attempt, reads, sources);
     const target2 = requireListTarget(ctx.step.definition.target);
     let fieldSource = approvedInput.fieldSource;
     let baseline;
@@ -1314,7 +852,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
     const fields = fieldSource ? await this.fields(fieldSource) : [];
     this.verifyFields(fields, ctx.data, target2);
     const built = prepareCompletePublicFormUpdate(target2, baseline.definition, approvedInput.definition, fields, approvedInput.changedPaths, ctx.resources, ctx.trustedValidationFields);
-    return this.save(store, revision, stepKey, attempt, ctx.sources, built, {
+    return this.save(store, revision2, stepKey, attempt, ctx.sources, built, {
       input: approvedInput,
       ...fieldSource ? { fieldSource } : {},
       ...parent,
@@ -1372,28 +910,28 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
     validateFormWire(args, native_public_form_generated_default.createOperation.InputSchema);
     return { run, step, current, request };
   }
-  async restorePrepared(store, revision, stepKey, attempt) {
+  async restorePrepared(store, revision2, stepKey, attempt) {
     const fixed = await this.fixed(store, stepKey, attempt);
-    requireValue(fixed.run.revision === revision, "RevisionConflict", "revision");
-    return store.restoreFixedRequest(this.identity, revision, stepKey, attempt);
+    requireValue(fixed.run.revision === revision2, "RevisionConflict", "revision");
+    return store.restoreFixedRequest(this.identity, revision2, stepKey, attempt);
   }
-  async submitHandoff(store, revision, stepKey, attempt) {
+  async submitHandoff(store, revision2, stepKey, attempt) {
     const fixed = await this.fixed(store, stepKey, attempt);
     this.requireSaveCandidate(fixed.request.candidate);
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", this.binding, connectionOf(this.identity));
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", this.binding, connectionOf(this.identity));
   }
-  async dispatchGate(store, revision, action) {
+  async dispatchGate(store, revision2, action) {
     requireValue(same26(action.identity, this.identity) && same26(action.binding, this.binding) && action.kind === "Submit", "FileActionMismatch", "action");
     const fixed = await this.fixed(store, action.stepKey, action.attempt);
     this.requireSaveCandidate(fixed.request.candidate);
-    const claim = await store.claimNativeDispatch(this.identity, revision, action);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, action);
     return { ...claim, call: { action, registeredToolName: registeredTool("appbuilder_list_object_write"), arguments: claim.request.arguments }, dispatch: "native-host-once" };
   }
   requireSaveCandidate(candidate3) {
     requireValue(candidate3.input.objectKind === "PublicForm", "PublicFormOwnerMismatch", "candidate");
     requirePublicFormTitlesWithoutReadback(candidate3.input.definition, candidate3.input.baseline);
   }
-  async acceptResponse(store, revision, action, response3) {
+  async acceptResponse(store, revision2, action, response3) {
     requireValue(same26(action.identity, this.identity) && same26(action.binding, this.binding) && action.kind === "Submit", "FileActionMismatch", "action");
     await this.fixed(store, action.stepKey, action.attempt);
     let result, body;
@@ -1414,7 +952,7 @@ var NativePublicFormAdapter = class _NativePublicFormAdapter {
       }
     if (response3.serverRequestId)
       result = validateResult({ ...result, serverRequestId: response3.serverRequestId });
-    return store.acceptReceipt(this.identity, revision, { action, outcome: { result } });
+    return store.acceptReceipt(this.identity, revision2, { action, outcome: { result } });
   }
   async confirmedPublicForm(store, stepKey, attempt) {
     requireValue(this.operation === "create", "AdapterBindingMismatch", "operation");
@@ -1441,61 +979,61 @@ var ComponentPermissionStoreAdapter = class {
   capabilities() {
     return deepFreeze({ storeIntegration: "OriginalLocalStepStore", components: ["ApprovalForm", "DataList", "DocumentLibrary", "DataReport", "FormReport", "Dashboard", "View", "CopilotDeployment", "Application"], completeConfiguration: true, nativeInvocation: false, onceDispatchClaim: true, unknownAutomaticReplay: false, readback: "ExplicitReadOnlyHandoff", retry: "OriginalStoreKnownNoWriteOnly" });
   }
-  async prepare(store, revision, stepKey, attempt, value, declarations, signal) {
+  async prepare(store, revision2, stepKey, attempt, value, declarations, signal) {
     signal?.throwIfAborted();
     validateNativeComponentPermissionTools(declarations);
     const p = prepareNativeComponentPermissions(value, true), t = p.target;
     const input2 = { objectKind: "ComponentPermissions", operation: "Update", target: { applicationId: t.ListSetID, appId: t.AppID, component: t.Component, componentId: t.ID, ...t.ParentListID == null ? {} : { parentListId: t.ParentListID } }, definition: p, baseline: p.baseline, changedPaths: ["/Configuration"], references: [], resources: [], declarations: structuredClone(declarations), publication: this.publication };
     const built = { ...candidate(input2), baselineEvidence: { source: "McpRead", complete: true, contentHash: contentHash(asJson3(p.baseline)) } }, args = componentPermissionExecutionArguments(input2);
     const request = fixRequest({ candidate: built, binding: this.binding(), arguments: args, resourceSnapshotHash: contentHash(asJson3([])), validation: { candidateHash: contentHash(asJson3(built)), encodedArgumentsHash: contentHash(args), schemaHash: componentPermissionToolHash, policy: "ProductChangeScopedCompatibility", checkedPaths: ["/Configuration"] } });
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [], signal);
   }
-  async restore(store, revision, stepKey, attempt, signal) {
-    const request = await store.restoreFixedRequest(this.identity, revision, stepKey, attempt, signal), input2 = request.candidate.input;
+  async restore(store, revision2, stepKey, attempt, signal) {
+    const request = await store.restoreFixedRequest(this.identity, revision2, stepKey, attempt, signal), input2 = request.candidate.input;
     requireValue(isComponentPermissionInput(input2) && same26(input2.publication, this.publication) && same26(request.binding, this.binding()) && same26(request.arguments, componentPermissionExecutionArguments(input2)), "PermissionStoreRequestMismatch", "request");
     return request;
   }
-  async handoff(store, revision, stepKey, attempt, signal) {
-    const request = await this.restore(store, revision, stepKey, attempt, signal);
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+  async handoff(store, revision2, stepKey, attempt, signal) {
+    const request = await this.restore(store, revision2, stepKey, attempt, signal);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
   }
-  async dispatchGate(store, revision, action, signal) {
+  async dispatchGate(store, revision2, action, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restore(store, revision, fixed.stepKey, fixed.attempt, signal);
-    const claimed = await store.claimNativeDispatch(this.identity, revision, fixed, signal);
+    await this.restore(store, revision2, fixed.stepKey, fixed.attempt, signal);
+    const claimed = await store.claimNativeDispatch(this.identity, revision2, fixed, signal);
     return { ...claimed, call: { toolName: claimed.request.binding.toolName, arguments: claimed.request.arguments }, nativeInvocation: false, automaticReplay: false };
   }
-  async acceptResponse(store, revision, action, response3) {
-    const fixed = deepFreeze(structuredClone({ action, response: response3 })), request = await this.restore(store, revision, fixed.action.stepKey, fixed.action.attempt), input2 = request.candidate.input;
+  async acceptResponse(store, revision2, action, response3) {
+    const fixed = deepFreeze(structuredClone({ action, response: response3 })), request = await this.restore(store, revision2, fixed.action.stepKey, fixed.action.attempt), input2 = request.candidate.input;
     requireValue(isComponentPermissionInput(input2), "PermissionStoreRequestMismatch", "input");
     const outcome = componentPermissionResponse(input2, request.requestHash, asJson3(fixed.response));
-    return store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome });
+    return store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome });
   }
-  async newAttempt(store, revision, stepKey, attempt) {
+  async newAttempt(store, revision2, stepKey, attempt) {
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey);
     requireValue(step?.definition.objectKind === "ComponentPermissions" && same26(run.identity, this.identity), "PermissionStepMismatch", "step");
-    return store.newAttempt(this.identity, revision, stepKey, attempt);
+    return store.newAttempt(this.identity, revision2, stepKey, attempt);
   }
-  async readback(store, revision, stepKey, attempt, signal) {
-    await this.restore(store, revision, stepKey, attempt, signal);
-    return store.permissionReadbackHandoff(this.identity, revision, stepKey, attempt, signal);
+  async readback(store, revision2, stepKey, attempt, signal) {
+    await this.restore(store, revision2, stepKey, attempt, signal);
+    return store.permissionReadbackHandoff(this.identity, revision2, stepKey, attempt, signal);
   }
-  async acceptReadback(store, revision, readAction, response3) {
-    const fixed = deepFreeze(structuredClone({ readAction, response: response3 })), request = await this.restore(store, revision, fixed.readAction.stepKey, fixed.readAction.attempt), input2 = request.candidate.input;
+  async acceptReadback(store, revision2, readAction, response3) {
+    const fixed = deepFreeze(structuredClone({ readAction, response: response3 })), request = await this.restore(store, revision2, fixed.readAction.stepKey, fixed.readAction.attempt), input2 = request.candidate.input;
     requireValue(isComponentPermissionInput(input2), "PermissionStoreRequestMismatch", "input");
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === fixed.readAction.stepKey);
     requireValue(step, "UnknownStep", "step");
     const attempt = currentAttempt(step);
     requireValue(attempt.attempt === fixed.readAction.attempt && same26(attempt.permissionReadbackAction, fixed.readAction) && attempt.fileAction, "PermissionReadbackActionMismatch", "action");
     const outcome = componentPermissionResponse(input2, request.requestHash, asJson3(fixed.response), "Readback", contentHash(asJson3(fixed.readAction)));
-    return store.acceptReceipt(this.identity, revision, { action: attempt.fileAction, outcome });
+    return store.acceptReceipt(this.identity, revision2, { action: attempt.fileAction, outcome });
   }
-  async verifyApplied(store, revision, stepKey, attempt, response3, signal) {
-    const request = await this.restore(store, revision, stepKey, attempt, signal), input2 = request.candidate.input;
+  async verifyApplied(store, revision2, stepKey, attempt, response3, signal) {
+    const request = await this.restore(store, revision2, stepKey, attempt, signal), input2 = request.candidate.input;
     requireValue(isComponentPermissionInput(input2), "PermissionStoreRequestMismatch", "input");
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((item) => item.definition.stepKey === stepKey);
     const current = step && currentAttempt(step), receipt = current?.result?.receipt;
-    requireValue(run.revision === revision && current?.attempt === attempt && current.state === "Succeeded" && receipt?.kind === "ComponentPermissionAcknowledgement" && receipt.requestHash === request.requestHash, "PermissionVerificationNotAvailable", "step");
+    requireValue(run.revision === revision2 && current?.attempt === attempt && current.state === "Succeeded" && receipt?.kind === "ComponentPermissionAcknowledgement" && receipt.requestHash === request.requestHash, "PermissionVerificationNotAvailable", "step");
     if (response3 === void 0)
       return { status: "NeedsReads", call: componentPermissionReadbackCall(input2), remoteWrite: false };
     const observed = compareNativeComponentPermissionReadback(input2.definition, response3, true);
@@ -1510,7 +1048,7 @@ var ComponentPermissionStoreAdapter = class {
 };
 
 // dist/runtime/list-create-continuation.js
-import { randomUUID as randomUUID9 } from "node:crypto";
+import { randomUUID as randomUUID10 } from "node:crypto";
 
 // dist/runtime/list-create-preflight.js
 var defaultOperations = {
@@ -1536,14 +1074,28 @@ function checks(plan2, defaults) {
 }
 function listCreatePreflight(plan2, defaults, responses) {
   const planHash = basicListPlanHash(plan2);
-  const incomplete = plan2.fields.filter((field) => field.type.trim() === "calculated-column" && !hasCalculatedFieldFormula(field));
-  if (incomplete.length) {
-    return { status: "Failed", planHash, error: {
-      code: "ListFieldFormulaDefinitionRequired",
-      operations: incomplete.map((field) => ({ id: "Fields/Create", fieldName: field.displayName, compatible: false }))
-    }, remoteWrite: false };
-  }
+  const error2 = checkListFieldDesign(plan2.fields);
+  if (error2)
+    return { status: "Failed", planHash, error: error2, remoteWrite: false };
   return checkPreflightContracts(plan2, defaults, planHash, responses);
+}
+async function publishedListCreatePreflight(release, plan2, defaults, responses, signal) {
+  const result = listCreatePreflight(plan2, defaults, responses);
+  if (!release || !plan2.fields.length || result.status === "Failed")
+    return result;
+  const error2 = await preflightListFields(release, plan2.fields, signal);
+  return error2 ? { status: "Failed", planHash: result.planHash, error: error2, remoteWrite: false } : result;
+}
+async function preflightListFields(release, fields, signal) {
+  const catalog = currentCliResourceCatalog(release);
+  const [authority, instruction] = await Promise.all([
+    openCurrentResourceAuthority(catalog, signal),
+    catalog.resolveInstruction("ListAgent", signal)
+  ]);
+  return checkListFieldResources(fields, {
+    manifest: authority.manifest,
+    get: (path) => authority.read(path, instruction.allowedScopes, signal)
+  });
 }
 function checkPreflightContracts(plan2, defaults, planHash, responses) {
   const { form: formFields, view: viewFields } = planStandardListDefaults(plan2);
@@ -1604,18 +1156,23 @@ var NativeBasicListAdapter = class {
       return entry.ID === this.plan.listId || String(entry.Name).trim().toLowerCase() === this.plan.title.trim().toLowerCase();
     }), "DedicatedListAlreadyExists", "components");
   }
-  async prepare(store, revision, reads, sources) {
+  async prepare(store, revision2, reads, sources) {
     requireValue(this.plan.titleFieldId || this.plan.systemFieldMode === "ServerDefault", "BasicListTitleFieldRequired", "plan/titleFieldId");
     asJson3({ reads, sources });
     const captured = deepFreeze(structuredClone({ reads, sources }));
     this.reads(captured.reads);
     const coordinator = new ListCoordinator(store, this.identity, this.plan), summary2 = await coordinator.summary();
-    requireValue(summary2.revision === revision && summary2.status === "Ready" && summary2.nextStepKey === "create-list", "ListStepPaused", "create-list");
+    requireValue(summary2.revision === revision2 && summary2.status === "Ready" && summary2.nextStepKey === "create-list", "ListStepPaused", "create-list");
     requireValue(captured.sources.length === 1 && captured.sources[0].ref.agentType === "ListAgent", "SnapshotBindingMismatch", "sources");
     const target2 = { applicationId: this.plan.applicationId, listId: this.plan.listId, objectId: this.plan.listId, listType: 1 };
     const context2 = JSON.stringify({ plan: this.plan, reads: captured.reads });
     const source3 = captured.sources[0], snapshot = await restoreResourceSnapshot(source3.ref, { releaseDirectory: source3.releaseDirectory }, source3.profileRoot);
-    await listCurrentResources(source3, snapshot);
+    const current = await listCurrentResources(source3, snapshot);
+    if (this.plan.fields.length) {
+      const error2 = await checkListFieldResources(this.plan.fields, current);
+      if (error2)
+        requireValue(false, error2.code, error2.operations[0].path);
+    }
     const resources = [
       { relativePath: contextPath4, content: context2, contentHash: resourceDigest(context2), kind: "Default" }
     ];
@@ -1636,11 +1193,11 @@ var NativeBasicListAdapter = class {
       }
     });
     coordinator.requireNativeCreate(request);
-    return store.prepareRequest(this.identity, revision, "create-list", 1, request, captured.sources);
+    return store.prepareRequest(this.identity, revision2, "create-list", 1, request, captured.sources);
   }
-  async fixed(store, revision, action) {
+  async fixed(store, revision2, action) {
     const run = await store.loadRun(this.identity.runId), root = run.steps[0], attempt = currentAttempt(root), request = attempt.prepared?.request;
-    requireValue(same26(run.identity, this.identity) && run.revision === revision && request && attempt.attempt === 1, "MissingFixedRequest", "create-list");
+    requireValue(same26(run.identity, this.identity) && run.revision === revision2 && request && attempt.attempt === 1, "MissingFixedRequest", "create-list");
     if (action)
       requireValue(action.stepKey === "create-list" && action.attempt === 1 && action.kind === "Submit" && same26(action.identity, this.identity) && same26(action.binding, this.binding), "FileActionMismatch", "action");
     parseEnvelope({ protocolVersion: "1.0", sdkVersion: "0.1.0", context: { requestId: "list-create", traceId: "list-create" }, message: "FixedRequest", payload: request });
@@ -1657,48 +1214,48 @@ var NativeBasicListAdapter = class {
     validateFormWire(request.arguments, native_basic_list_generated_default.createOperation.InputSchema);
     return { run, root, attempt, request, preflight: reads.preflight };
   }
-  async preflightedDefaultOperations(store, revision) {
-    return requireListCreatePreflight(this.plan, (await this.fixed(store, revision)).preflight);
+  async preflightedDefaultOperations(store, revision2) {
+    return requireListCreatePreflight(this.plan, (await this.fixed(store, revision2)).preflight);
   }
-  async restorePrepared(store, revision) {
-    return deepFreeze(structuredClone((await this.fixed(store, revision)).request));
+  async restorePrepared(store, revision2) {
+    return deepFreeze(structuredClone((await this.fixed(store, revision2)).request));
   }
-  async submitHandoff(store, revision) {
-    const fixed = await this.fixed(store, revision);
+  async submitHandoff(store, revision2) {
+    const fixed = await this.fixed(store, revision2);
     new ListCoordinator(store, this.identity, this.plan).requireNativeCreate(fixed.request);
-    return store.fileHandoff(this.identity, revision, "create-list", 1, "Submit", this.binding, connectionOf(this.identity));
+    return store.fileHandoff(this.identity, revision2, "create-list", 1, "Submit", this.binding, connectionOf(this.identity));
   }
-  async dispatchGate(store, revision, action) {
-    const fixed = await this.fixed(store, revision, action);
+  async dispatchGate(store, revision2, action) {
+    const fixed = await this.fixed(store, revision2, action);
     new ListCoordinator(store, this.identity, this.plan).requireNativeCreate(fixed.request);
-    const claim = await store.claimNativeDispatch(this.identity, revision, action);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, action);
     return { ...claim, call: {
       toolName: this.binding.toolName,
       registeredToolName: registeredTool("appbuilder_list_write"),
       arguments: claim.request.arguments
     }, authorization: "human-instruction-at-host", automaticReplay: false };
   }
-  async reconcileCreate(store, revision, reads) {
+  async reconcileCreate(store, revision2, reads) {
     const captured = reads === void 0 ? void 0 : structuredClone(reads);
-    const { run, attempt, request } = await this.fixed(store, revision);
+    const { run, attempt, request } = await this.fixed(store, revision2);
     const action = attempt.fileAction;
     requireValue(action?.kind === "Submit" && !run.cancelled, "ListCreateReadbackUnavailable", "create-list");
     if (captured === void 0) {
       requireValue(attempt.state === "WaitingManual" && attempt.result?.status === "Unknown", "ListCreateReadbackUnavailable", "create-list");
       return {
         status: "NeedsReads",
-        revision,
+        revision: revision2,
         actionRef: action.actionRef,
         calls: basicListCreateReadbackCalls(this.plan.applicationId, this.plan.listId),
         automaticReplay: false
       };
     }
     const result = basicListCreateReadbackResult(request, captured);
-    const saved = await store.acceptReceipt(this.identity, revision, { action, outcome: { result, basicListCreateReadback: captured } });
+    const saved = await store.acceptReceipt(this.identity, revision2, { action, outcome: { result, basicListCreateReadback: captured } });
     return { ...await new ListCoordinator(store, this.identity, this.plan).summary(), duplicate: saved.duplicate };
   }
-  async acceptResponse(store, revision, action, response3) {
-    await this.fixed(store, revision, action);
+  async acceptResponse(store, revision2, action, response3) {
+    await this.fixed(store, revision2, action);
     let result;
     try {
       result = decodeNumericReceipt(parseMcpBody({ ...response3, isError: false }), "List", { success: 0, failed: [] }, { ListId: this.plan.listId, Kind: "List", ObjectIds: [this.plan.listId] }, response3.isError === true);
@@ -1707,7 +1264,7 @@ var NativeBasicListAdapter = class {
     }
     if (response3.serverRequestId)
       result = validateResult({ ...result, serverRequestId: response3.serverRequestId });
-    return store.acceptReceipt(this.identity, revision, { action, outcome: { result } });
+    return store.acceptReceipt(this.identity, revision2, { action, outcome: { result } });
   }
 };
 
@@ -1735,10 +1292,10 @@ function route(step) {
       requireValue(false, "ListCreateContinuationOutsideScope", step.stepKey);
   }
 }
-function selected(coordinator, receipt, revision) {
+function selected(coordinator, receipt, revision2) {
   requireValue(!coordinator.plan.notificationId, "ListCreateContinuationOutsideScope", "notification");
-  if (revision !== void 0)
-    requireValue(receipt.revision === revision, "RevisionConflict", "revision");
+  if (revision2 !== void 0)
+    requireValue(receipt.revision === revision2, "RevisionConflict", "revision");
   return receipt.nextStepKey;
 }
 function preparationUpgrade(run, release) {
@@ -1752,10 +1309,10 @@ function preparationUpgrade(run, release) {
       recovery: "OriginalPublicationOrCompatibleMigrationRequired"
     };
 }
-async function listRunPreparationUpgrade(coordinator, release, revision) {
+async function listRunPreparationUpgrade(coordinator, release, revision2) {
   const receipt = await coordinator.summary();
   const run = await coordinator.store.loadRun(coordinator.identity.runId);
-  requireValue(run.revision === revision && receipt.revision === revision, "RevisionConflict", "revision");
+  requireValue(run.revision === revision2 && receipt.revision === revision2, "RevisionConflict", "revision");
   return preparationUpgrade(run, release);
 }
 function listFieldLookupReads(plan2) {
@@ -1882,12 +1439,12 @@ function standardListRootSnapshots(release, step, signal) {
   requireValue(step.objectKind === "BasicList" && step.operation === "Create", "ListCreateContinuationOutsideScope", step.stepKey);
   return listRouteSnapshots(release, route(step).profiles, signal);
 }
-async function prepareStandardListChild(coordinator, release, revision, titles, reads, logger, signal) {
-  const receipt = await coordinator.summary(), key2 = selected(coordinator, receipt, revision);
+async function prepareStandardListChild(coordinator, release, revision2, titles, reads, logger, signal) {
+  const receipt = await coordinator.summary(), key2 = selected(coordinator, receipt, revision2);
   requireValue(key2 && key2 !== "create-list", "ListStepPaused", receipt.status);
   const { store, identity: identity2, plan: plan2 } = coordinator;
   const run = await store.loadRun(identity2.runId);
-  requireValue(run.revision === revision, "RevisionConflict", "revision");
+  requireValue(run.revision === revision2, "RevisionConflict", "revision");
   const step = run.steps.find((entry) => entry.definition.stepKey === key2);
   const current = currentAttempt(step), attempt = current.attempt;
   if (current.prepared)
@@ -1901,9 +1458,9 @@ async function prepareStandardListChild(coordinator, release, revision, titles, 
     const adapter2 = new NativeFieldsAdapter(identity2, logger);
     const additions = plan2.fields.map((field) => {
       const choices = field.rules?.choices;
-      return field.generatedIds === void 0 && field.type === "radio" && field.rules?.show_color === true && Array.isArray(choices) ? { ...field, generatedIds: choices.map(() => randomUUID9()) } : field;
+      return field.generatedIds === void 0 && field.type === "radio" && field.rules?.show_color === true && Array.isArray(choices) ? { ...field, generatedIds: choices.map(() => randomUUID10()) } : field;
     });
-    await adapter2.prepare(store, revision, key2, attempt, observed2, snapshots, additions, coordinator.approvedFields());
+    await adapter2.prepare(store, revision2, key2, attempt, observed2, snapshots, additions, coordinator.approvedFields());
     return saved();
   }
   if (step.definition.objectKind === "Form" || step.definition.objectKind === "FormDisplay") {
@@ -1919,22 +1476,22 @@ async function prepareStandardListChild(coordinator, release, revision, titles, 
       const currentResources = await listCurrentResources(source3, published, signal);
       const resources = await Promise.all([currentResources.get("samples/datalist/form/default.json", signal), currentResources.sectionSample(signal)]);
       const title = text(formTitle, "listDefaultTitles.form");
-      const ids = allocateStandardListDefaultFormControls(title, fields2.form, resources, randomUUID9);
+      const ids = allocateStandardListDefaultFormControls(title, fields2.form, resources, randomUUID10);
       if (!current.readAction)
-        revision = (await adapter2.bindReads(store, revision, key2, attempt, observed2, snapshots)).run.revision;
-      await adapter2.prepareListCreate(store, revision, key2, attempt, observed2, snapshots, { title, ...ids, standardDefaults: true });
+        revision2 = (await adapter2.bindReads(store, revision2, key2, attempt, observed2, snapshots)).run.revision;
+      await adapter2.prepareListCreate(store, revision2, key2, attempt, observed2, snapshots, { title, ...ids, standardDefaults: true });
     } else {
       const confirmed2 = await coordinator.form();
       if (!current.readAction)
-        revision = (await adapter2.bindReads(store, revision, key2, attempt, observed2, snapshots)).run.revision;
-      await adapter2.prepareDisplay(store, revision, key2, attempt, observed2, snapshots, confirmed2.stepKey, confirmed2.attempt);
+        revision2 = (await adapter2.bindReads(store, revision2, key2, attempt, observed2, snapshots)).run.revision;
+      await adapter2.prepareDisplay(store, revision2, key2, attempt, observed2, snapshots, confirmed2.stepKey, confirmed2.attempt);
     }
     return saved();
   }
   requireValue(step.definition.objectKind === "View" && step.definition.operation === "Create", "StandardListCreationOutsideScope", key2);
   const observed = exact(exact(reads, ["view"], [], "listChildReads").view, ["contract", "metadata", "objects", "views"], [], "view");
   const adapter = new NativeViewAdapter(identity2, "create", logger);
-  const handoff2 = current.readAction ? { action: current.readAction, run } : await adapter.readHandoff(store, revision, key2, attempt, snapshots, true);
+  const handoff2 = current.readAction ? { action: current.readAction, run } : await adapter.readHandoff(store, revision2, key2, attempt, snapshots, true);
   const viewReads = { ...observed, action: handoff2.action };
   const context2 = await adapter.decodeReads(store, handoff2.run.revision, viewReads);
   requireValue(context2.layoutContext && context2.metadata.owner.listType === 1, "IncompleteLayoutContext", "view");
@@ -1976,11 +1533,11 @@ function childAdapter(coordinator, step, logger) {
       requireValue(false, "ListCreateContinuationOutsideScope", step.stepKey);
   }
 }
-async function uncertainListChild(coordinator, revision, stepKey, errorCode2) {
-  selected(coordinator, await coordinator.summary(), revision);
+async function uncertainListChild(coordinator, revision2, stepKey, errorCode2) {
+  selected(coordinator, await coordinator.summary(), revision2);
   const { store, identity: identity2 } = coordinator;
   const run = await store.loadRun(identity2.runId);
-  requireValue(run.revision === revision, "RevisionConflict", "revision");
+  requireValue(run.revision === revision2, "RevisionConflict", "revision");
   const step = run.steps.find((entry) => entry.definition.stepKey === stepKey);
   requireValue(step && !run.cancelled, errorCode2, stepKey);
   const current = currentAttempt(step);
@@ -1988,24 +1545,24 @@ async function uncertainListChild(coordinator, revision, stepKey, errorCode2) {
   requireValue(action?.kind === "Submit" && request, errorCode2, stepKey);
   return { store, identity: identity2, step, current, action, request };
 }
-async function reconcileListFields(coordinator, revision, reads) {
+async function reconcileListFields(coordinator, revision2, reads) {
   const receipt = await coordinator.summary();
   selected(coordinator, receipt);
   const step = receipt.steps.filter((entry) => entry.stepKey === "fields").at(-1);
   requireValue(step, "ListFieldsReadbackUnavailable", "fields");
   const { store, identity: identity2 } = coordinator;
-  const recovered = await new NativeFieldsAdapter(identity2).reconcileUnknown(store, revision, "fields", step.attempt, reads);
+  const recovered = await new NativeFieldsAdapter(identity2).reconcileUnknown(store, revision2, "fields", step.attempt, reads);
   return "calls" in recovered ? recovered : { ...await coordinator.summary(), duplicate: recovered.duplicate };
 }
-async function reconcileListDefault(coordinator, revision, stepKey, reads) {
-  const { store, identity: identity2, step, current, action, request } = await uncertainListChild(coordinator, revision, stepKey, "ListDefaultReadbackUnavailable");
+async function reconcileListDefault(coordinator, revision2, stepKey, reads) {
+  const { store, identity: identity2, step, current, action, request } = await uncertainListChild(coordinator, revision2, stepKey, "ListDefaultReadbackUnavailable");
   const defaultStep = listDefaultStep(request);
   requireValue(current.prepared?.objectPlanHash && defaultStep === stepKey, "ListDefaultReadbackUnavailable", stepKey);
   if (reads === void 0) {
     requireValue(current.state === "WaitingManual" && current.result?.status === "Unknown" && !current.result.partialReceipts.length, "ListDefaultReadbackUnavailable", stepKey);
     return {
       status: "NeedsReads",
-      revision,
+      revision: revision2,
       actionRef: action.actionRef,
       calls: listDefaultReadbackCalls(defaultStep, requireListTarget(step.definition.target)),
       automaticReplay: false
@@ -2013,28 +1570,28 @@ async function reconcileListDefault(coordinator, revision, stepKey, reads) {
   }
   const captured = structuredClone(reads);
   const result = listDefaultReadbackResult(request, captured);
-  const saved = await store.acceptReceipt(identity2, revision, { action, outcome: { result, listDefaultReadback: captured } });
+  const saved = await store.acceptReceipt(identity2, revision2, { action, outcome: { result, listDefaultReadback: captured } });
   return { ...await coordinator.summary(), duplicate: saved.duplicate };
 }
-async function claimNextListWrite(coordinator, revision, logger) {
-  const receipt = await coordinator.summary(), key2 = selected(coordinator, receipt, revision);
+async function claimNextListWrite(coordinator, revision2, logger) {
+  const receipt = await coordinator.summary(), key2 = selected(coordinator, receipt, revision2);
   requireValue(key2, "ListStepPaused", receipt.status);
   const { store, identity: identity2, plan: plan2 } = coordinator;
   const run = await store.loadRun(identity2.runId);
-  requireValue(run.revision === revision, "RevisionConflict", "revision");
+  requireValue(run.revision === revision2, "RevisionConflict", "revision");
   const step = run.steps.find((entry) => entry.definition.stepKey === key2);
   const current = currentAttempt(step);
   requireValue(current.prepared?.objectPlanHash, "ObjectPlanApprovalRequired", key2);
   const root = new NativeBasicListAdapter(identity2, plan2);
-  const defaults = await root.preflightedDefaultOperations(store, revision);
+  const defaults = await root.preflightedDefaultOperations(store, revision2);
   requireValue(defaults === "discover" || !["Form", "View"].includes(step.definition.objectKind) || step.definition.operation === "Create", "ListDefaultOperationNotPreflighted", key2);
   const claim = await (async () => {
     if (step.definition.objectKind === "BasicList") {
-      const handoff3 = await root.submitHandoff(store, revision);
+      const handoff3 = await root.submitHandoff(store, revision2);
       return root.dispatchGate(store, handoff3.run.revision, handoff3.action);
     }
     const adapter = childAdapter(coordinator, step.definition, logger);
-    const handoff2 = await adapter.submitHandoff(store, revision, key2, current.attempt);
+    const handoff2 = await adapter.submitHandoff(store, revision2, key2, current.attempt);
     return adapter.dispatchGate(store, handoff2.run.revision, handoff2.action);
   })();
   return {
@@ -2046,7 +1603,7 @@ async function claimNextListWrite(coordinator, revision, logger) {
     automaticReplay: false
   };
 }
-async function acceptNextListWrite(coordinator, revision, action, response3, logger, durationMs) {
+async function acceptNextListWrite(coordinator, revision2, action, response3, logger, durationMs) {
   if (durationMs !== void 0)
     requireValue(Number.isFinite(durationMs) && durationMs >= 0, "InvalidHostDuration", "durationMs");
   const { store, identity: identity2, plan: plan2 } = coordinator;
@@ -2056,7 +1613,7 @@ async function acceptNextListWrite(coordinator, revision, action, response3, log
   const step = run.steps.find((entry) => entry.definition.stepKey === action.stepKey);
   requireValue(step && same26(currentAttempt(step).fileAction, action), "FileActionMismatch", "action");
   const adapter = step.definition.objectKind === "BasicList" ? new NativeBasicListAdapter(identity2, plan2) : childAdapter(coordinator, step.definition, logger);
-  const accepted = await adapter.acceptResponse(store, revision, action, response3);
+  const accepted = await adapter.acceptResponse(store, revision2, action, response3);
   const outcome = currentAttempt(accepted.run.steps.find((entry) => entry.definition.stepKey === action.stepKey)).result;
   if (!accepted.duplicate)
     logger.log({
@@ -3237,4 +2794,359 @@ var NativeAppAdapter = class {
     requireValue(false, "AppNativeCreateUnavailable", "AppRootStore/nativeSaveEvidence");
   }
 };
-export { listCreatePreflight, listFieldLookupReads, listCreateContinuation, standardListRootSnapshots, NativeAppAdapter, appWorkspace, NativeWorkflowAdapter, listWorkflowBundleResources, NativeScheduledWorkflowAdapter, scheduledWorkflowScopes, scheduledWorkflowDraftResources, validateNativePortalGrantMutation, validatePortalInitialize, portalSectionRead, portalConnectionHash, portalRequestHash, preparePortalInitialize, portalDomainCheck, portalSummaryRead, observePortalSummary, portalInfoRead, preparePortalInfoUpdate, portalDashboardRead, portalGrantListRead, prepareNativePortalGrantMutation, portalResourceTarget, preparePortalSectionUpdate, observeUnknownPortalWrite, observePortalWrite, comparePortalWriteReadback, portalListOperationBits, previewPortalMenuAccess, ComponentPermissionStoreAdapter, initializeCurrentWorkflowDefinition, evaluateCurrentWorkflowFormula, NativeWorkflowBundleAdapter, verifyListCreate, prepareStandardListChild, NativeBasicListAdapter, reconcileListDefault, reconcileListFields, claimNextListWrite, acceptNextListWrite, listRunPreparationUpgrade, NativePublicFormAdapter, PublicFormBaselineReader };
+
+// dist/runtime/app-plan.js
+var categories = ["Permissions", "Samples", "Publication", "Deployment", "Connection", "Runtime"];
+function appExecutionPlanHash(input2, plan2) {
+  return contentHash(asJson3({ input: input2, mode: plan2.mode, components: plan2.components }));
+}
+function validateAppExecutionPlan(input2, plan2) {
+  exact(plan2, ["mode", "approval", "components"], [], "execution");
+  exact(plan2.approval, ["reference", "planHash"], [], "approval");
+  text(plan2.approval.reference, "approval.reference");
+  sha256(plan2.approval.planHash);
+  requireValue(plan2.mode === "LocalIntegration" && Array.isArray(plan2.components) && plan2.components.length > 0, "AppExecutionOutsideScope", "execution");
+  requireValue(same26(plan2.components.map((c) => c.stepKey), input2.components.map((c) => c.stepKey)), "AppComponentPlanMismatch", "components");
+  const runIds = /* @__PURE__ */ new Set();
+  for (const c of plan2.components) {
+    exact(c, ["stepKey", "dependencyStepKeys", "references", "manual"], ["child"], "component");
+    text(c.stepKey, "stepKey");
+    requireValue(Array.isArray(c.dependencyStepKeys) && Array.isArray(c.references) && Array.isArray(c.manual), "InvalidAppDependencies", c.stepKey);
+    for (const key2 of c.dependencyStepKeys)
+      text(key2, "dependency");
+    const base3 = input2.components.find((b) => b.stepKey === c.stepKey);
+    if (c.child) {
+      exact(c.child, ["identity", "steps", "mode"], [], "child");
+      checkIdentity(c.child.identity);
+      requireValue(["Execute", "EvidenceOnly"].includes(c.child.mode) && c.child.identity.planRef === base3.childPlanRef && !runIds.has(c.child.identity.runId) && Array.isArray(c.child.steps) && c.child.steps.length > 0, "AppChildPlanMismatch", c.stepKey);
+      runIds.add(c.child.identity.runId);
+      const keys2 = /* @__PURE__ */ new Set();
+      for (const s of c.child.steps) {
+        exact(s, ["definition", "submittedSchemaHash"], [], "step");
+        checkDefinition(s.definition);
+        sha256(s.submittedSchemaHash);
+        const target2 = s.definition.target;
+        const appCreate = s.definition.objectKind === "AppRoot" && s.definition.operation === "Create";
+        requireValue(input2.app && (appCreate || target2.applicationId === input2.app.applicationId) && (!("kind" in target2) || target2.workspaceId === input2.app.workspaceId && (!("appId" in target2) || target2.appId === input2.app.appId)) && !keys2.has(s.definition.stepKey), "AppChildOwnerMismatch", c.stepKey);
+        keys2.add(s.definition.stepKey);
+      }
+      requireValue(c.child.steps.some((s) => s.definition.objectKind === base3.objectKind), "AppChildKindMismatch", c.stepKey);
+      topologicalOrder([...keys2], c.child.steps.flatMap((s) => s.definition.dependencyStepKeys.map((dependency) => ({ node: s.definition.stepKey, dependency }))));
+      if (base3.objectKind === "BasicList")
+        for (const kind of ["BasicList", "Fields", "Form", "View", "FormDisplay"])
+          requireValue(c.child.steps.some((s) => s.definition.objectKind === kind), "AppRequiredListBehaviorMissing", kind);
+    }
+    const refs = /* @__PURE__ */ new Set();
+    for (const ref of c.references) {
+      exact(ref, ["componentKey", "stepKey", "sourceSchemaHash", "expectedIds"], [], "reference");
+      text(ref.stepKey, "reference.stepKey");
+      sha256(ref.sourceSchemaHash);
+      const source3 = plan2.components.find((s) => s.stepKey === ref.componentKey)?.child?.steps.find((s) => s.definition.stepKey === ref.stepKey);
+      const key2 = ref.componentKey + ":" + ref.stepKey;
+      requireValue(c.dependencyStepKeys.includes(ref.componentKey) && source3 && source3.submittedSchemaHash === ref.sourceSchemaHash && !refs.has(key2) && Array.isArray(ref.expectedIds) && ref.expectedIds.length > 0, "AppReferencePlanMismatch", key2);
+      for (const id2 of ref.expectedIds)
+        int64(id2);
+      requireValue(new Set(ref.expectedIds).size === ref.expectedIds.length, "DuplicateAppReferenceId", key2);
+      refs.add(key2);
+    }
+    const manualKeys = /* @__PURE__ */ new Set();
+    for (const m of c.manual) {
+      exact(m, ["key", "category"], [], "manual");
+      text(m.key, "manual.key");
+      requireValue(categories.includes(m.category) && !manualKeys.has(m.key), "InvalidAppManualRequirement", m.key);
+      manualKeys.add(m.key);
+    }
+  }
+  requireValue(plan2.approval.planHash === appExecutionPlanHash(input2, plan2), "AppApprovalHashMismatch", "planHash");
+  const order = topologicalOrder(plan2.components.map((c) => c.stepKey), plan2.components.flatMap((c) => c.dependencyStepKeys.map((dependency) => ({ node: c.stepKey, dependency }))));
+  const dependsOn2 = (key2, dependency) => plan2.components.find((c) => c.stepKey === key2).dependencyStepKeys.some((d) => d === dependency || dependsOn2(d, dependency));
+  for (const [index, c] of plan2.components.entries())
+    for (const other of plan2.components.slice(index + 1)) {
+      const left = c.child, right = other.child;
+      if (!left || !right)
+        continue;
+      const shared = left.steps.some((s) => right.steps.some((o) => targetKey({ identity: left.identity }, s) === targetKey({ identity: right.identity }, o)));
+      requireValue(!shared || dependsOn2(c.stepKey, other.stepKey) || dependsOn2(other.stepKey, c.stepKey), "AppSharedTargetDependencyRequired", c.stepKey);
+    }
+  return order;
+}
+function validateAppManualAcknowledgements(input2, plan2, acknowledgements) {
+  requireValue(Array.isArray(acknowledgements), "InvalidAppManualAcknowledgements", "manual");
+  const keys2 = /* @__PURE__ */ new Set();
+  for (const a of acknowledgements) {
+    exact(a, ["componentKey", "key", "category", "planHash", "applicationId", "source", "status", "reference"], [], "acknowledgement");
+    text(a.reference, "acknowledgement.reference");
+    const requirement = plan2.components.find((c) => c.stepKey === a.componentKey)?.manual.find((m) => m.key === a.key), key2 = a.componentKey + ":" + a.key;
+    requireValue(requirement?.category === a.category && a.planHash === plan2.approval.planHash && input2.app?.applicationId === a.applicationId && a.source === "LocalSimulation" && ["Acknowledged", "Unknown", "Failed", "Cancelled"].includes(a.status) && !keys2.has(key2), "AppManualBindingMismatch", key2);
+    keys2.add(key2);
+  }
+}
+function captureAppManualAcknowledgements(input2, plan2, acknowledgements) {
+  const fixed = structuredClone(acknowledgements);
+  validateAppManualAcknowledgements(input2, plan2, fixed);
+  return deepFreeze(fixed);
+}
+function validateAppChildConnection(plan2, connection3) {
+  for (const c of plan2.components)
+    if (c.child)
+      requireValue(same26(connectionOf(c.child.identity), connection3), "AppChildConnectionMismatch", c.stepKey);
+}
+
+// dist/runtime/app-coordinator.js
+var nativeIssues = {
+  BasicList: "AUTO-007",
+  DocumentLibrary: "AUTO-010",
+  WorkflowBundle: "AUTO-006",
+  ListWorkflowBundle: "AUTO-006",
+  Workflow: "AUTO-002",
+  ScheduledWorkflow: "AUTO-011",
+  FormReport: "AUTO-014",
+  DataReport: "AUTO-016",
+  DashboardPage: "AUTO-017",
+  Agent: "AUTO-019",
+  AIAgent: "AUTO-019",
+  Copilot: "AUTO-019",
+  Dashboard: "AUTO-017",
+  Knowledge: "AUTO-022",
+  CustomService: "AUTO-022",
+  Portal: "AUTO-024"
+};
+var executableKinds = ["Fields", "View", "Form", "FormDisplay", "ListInfo", "Notification", "PublicForm"];
+function executableStep(step) {
+  if (executableKinds.includes(step.definition.objectKind))
+    return true;
+  const { objectKind, operation: operation4, target: target2 } = step.definition, request = currentAttempt(step).prepared?.request;
+  if (!request || !same26(request.candidate.input.target, target2) || request.candidate.input.objectKind !== objectKind || request.candidate.input.operation !== operation4)
+    return false;
+  if (objectKind === "ListWorkflowBundle")
+    return operation4 === "Update" || operation4 === "Create";
+  if (operation4 !== "Update")
+    return false;
+  return ["AppRoot", "AppResource", "DocumentLibrary", "FormReport", "DataReport", "Dashboard", "AIAgent", "Copilot"].includes(objectKind) || objectKind === "Workflow" && "workflowType" in target2 && [2, 3].includes(target2.workflowType);
+}
+var AppCoordinator = class {
+  store;
+  connection;
+  input;
+  execution;
+  advancing = false;
+  order;
+  constructor(store, connection3, input2, execution) {
+    this.store = store;
+    this.connection = connection3;
+    checkConnection(connection3);
+    exact(input2, ["planRef", "workspace", "components"], ["app"], "appPlan");
+    text(input2.planRef, "planRef");
+    requireValue(isNativeHost(connection3.host) && matchesMcpEndpoint(connection3), "AppAdapterBindingMismatch", "connection");
+    validateAppWorkspace(input2.workspace);
+    requireValue(Array.isArray(input2.components), "InvalidAppComponents", "components");
+    const keys2 = /* @__PURE__ */ new Set();
+    for (const component of input2.components) {
+      exact(component, ["stepKey", "objectKind", "childPlanRef"], [], "component");
+      text(component.stepKey, "stepKey");
+      text(component.objectKind, "objectKind");
+      text(component.childPlanRef, "childPlanRef");
+      requireValue(!keys2.has(component.stepKey), "DuplicateAppComponentStep", "stepKey");
+      keys2.add(component.stepKey);
+    }
+    if (input2.app) {
+      validateAppIdentity(input2.app);
+      requireValue(input2.app.workspaceId === input2.workspace.workspaceId, "WrongAppWorkspace", "app");
+    }
+    this.input = deepFreeze(structuredClone(input2));
+    this.connection = deepFreeze(structuredClone(connection3));
+    this.order = execution ? validateAppExecutionPlan(this.input, execution) : [];
+    if (execution) {
+      validateAppChildConnection(execution, this.connection);
+      this.execution = deepFreeze(structuredClone(execution));
+    }
+  }
+  summary() {
+    return {
+      status: this.input.app ? "Ready" : "WaitingIdentity",
+      app: this.input.app ?? null,
+      components: this.input.components,
+      nativeAppCreate: false,
+      fullAppScheduling: false,
+      blockedIssue: this.input.app ? null : "AUTO-008"
+    };
+  }
+  async componentResult(stepKey, runId2, childStepKey, attempt) {
+    requireValue(this.input.app, "AppIdentityUnconfirmed", "app");
+    const component = this.input.components.find((c) => c.stepKey === stepKey);
+    requireValue(component, "UnknownAppComponentStep", "stepKey");
+    const child3 = this.execution?.components.find((c) => c.stepKey === stepKey)?.child;
+    if (this.execution)
+      requireValue(child3 && child3.identity.runId === runId2, "AppChildRunDrift", stepKey);
+    const run = child3 ? await this.store.loadRetainedRun(runId2) : await this.store.loadRun(runId2);
+    if (child3)
+      this.checkChild(stepKey, child3, run);
+    const step = run.steps.find((s) => s.definition.stepKey === childStepKey), state2 = step && currentAttempt(step);
+    const submission = confirmedSubmission(run, childStepKey, attempt);
+    requireValue(same26(connectionOf(run.identity), this.connection) && run.identity.planRef === component.childPlanRef && step && state2?.attempt === attempt && (step.definition.target.applicationId === this.input.app.applicationId || step.definition.objectKind === "AppRoot" && step.definition.operation === "Create" && same26(submission?.confirmedIds ?? [], [this.input.app.applicationId])) && (!("kind" in step.definition.target) || step.definition.target.workspaceId === this.input.app.workspaceId && (!("appId" in step.definition.target) || step.definition.target.appId === this.input.app.appId)) && step.definition.objectKind === component.objectKind, "AppComponentOwnerMismatch", "child");
+    const componentId = step.definition.objectKind === "AppRoot" ? this.input.app.applicationId : "objectId" in step.definition.target ? step.definition.target.objectId : void 0;
+    requireValue(submission && componentId && submission.confirmedIds.includes(componentId), "AppComponentReceiptUnconfirmed", "receipt");
+    return deepFreeze({
+      applicationId: this.input.app.applicationId,
+      componentId,
+      objectKind: component.objectKind,
+      runId: runId2,
+      planRef: run.identity.planRef,
+      stepKey: childStepKey,
+      attempt,
+      actionRef: submission.actionRef,
+      requestHash: submission.requestHash,
+      proof: "OwnComponentReceiptConfirmed"
+    });
+  }
+  plan() {
+    requireValue(this.execution, "AppExecutionPlanMissing", "execution");
+    return this.execution;
+  }
+  checkChild(key2, child3, run) {
+    requireValue(same26(run.identity, child3.identity) && same26(run.steps.map((s) => s.definition), child3.steps.map((s) => s.definition)), "AppChildRunDrift", key2);
+    for (const s of child3.steps) {
+      const request = currentAttempt(run.steps.find((step) => step.definition.stepKey === s.definition.stepKey)).prepared?.request;
+      if (request)
+        requireValue(contentHash(asJson3(request.candidate.input.definition)) === s.submittedSchemaHash, "AppSubmittedSchemaDrift", s.definition.stepKey);
+      if (s.definition.objectKind === "AppRoot") {
+        const submission = confirmedSubmission(run, s.definition.stepKey);
+        if (submission)
+          requireValue(same26(submission.confirmedIds, [this.input.app.applicationId]), "AppChildOwnerMismatch", key2);
+      }
+    }
+  }
+  async runs(verifyRetained = true) {
+    const runs = /* @__PURE__ */ new Map();
+    for (const c of this.plan().components)
+      if (c.child) {
+        const run = verifyRetained ? await this.store.loadRetainedRun(c.child.identity.runId) : await this.store.loadRun(c.child.identity.runId);
+        this.checkChild(c.stepKey, c.child, run);
+        runs.set(c.stepKey, run);
+      }
+    return runs;
+  }
+  aggregate(runs, acknowledgements) {
+    const plan2 = this.plan();
+    const components = [];
+    let next = null;
+    for (const key2 of this.order) {
+      const c = plan2.components.find((c2) => c2.stepKey === key2), run = runs.get(key2), kind = this.input.components.find((c2) => c2.stepKey === key2).objectKind;
+      const submissions = new Map(run?.steps.map((s) => [s.definition.stepKey, confirmedSubmission(run, s.definition.stepKey)]) ?? []);
+      const steps = run?.steps.map((s) => {
+        const submission = submissions.get(s.definition.stepKey);
+        let reference2 = null;
+        if (submission) {
+          const { sourceSchema: _schema, ...ref } = submission;
+          reference2 = ref;
+        }
+        const attempts = s.attempts.map((a) => ({
+          attempt: a.attempt,
+          operationId: a.operationId,
+          state: a.state,
+          evidenceLevel: a.evidenceLevel,
+          ...a.fileAction ? { actionRef: a.fileAction.actionRef } : {},
+          ...a.prepared?.request ? { requestHash: a.prepared.request.requestHash } : {},
+          ...a.result ? { result: a.result } : {},
+          ...a.uncertainty ? { uncertainty: a.uncertainty } : {},
+          ...a.noWrite ? { noWrite: a.noWrite } : {},
+          ...a.pausedBy ? { pausedBy: a.pausedBy } : {}
+        }));
+        return { stepKey: s.definition.stepKey, attempts, submission: reference2 };
+      }) ?? [];
+      const manual = c.manual.map((m) => {
+        const a = acknowledgements.find((a2) => a2.componentKey === key2 && a2.key === m.key);
+        return { ...m, status: a?.status ?? "WaitingManual", ...a ? { reference: a.reference } : {} };
+      });
+      const unresolved2 = run?.steps.filter((s) => !submissions.get(s.definition.stepKey)) ?? [];
+      const runnable = unresolved2.find((s) => {
+        const state2 = currentAttempt(s).state;
+        return (state2 === "Pending" || state2 === "Prepared") && executableStep(s) && s.definition.dependencyStepKeys.every((dep) => submissions.get(dep));
+      });
+      const states = unresolved2.map((s) => currentAttempt(s));
+      const save = !this.input.app || !run ? "Blocked" : run.cancelled ? "Cancelled" : c.child?.mode === "Execute" && runnable ? "Ready" : states.some((a) => ["WaitingManual", "Submitting", "Succeeded"].includes(a.state)) ? "Unknown" : states.some((a) => a.result?.status === "Cancelled") ? "Cancelled" : states.some((a) => a.state === "Failed") ? "Failed" : unresolved2.length === 0 ? "Saved" : "Blocked";
+      const blockedBy = c.dependencyStepKeys.filter((dep) => components.find((s) => s.stepKey === dep)?.status !== "Saved");
+      const dependencyStates = blockedBy.map((dep) => components.find((s) => s.stepKey === dep).status);
+      for (const ref of c.references) {
+        const source3 = components.find((s) => s.stepKey === ref.componentKey)?.steps.find((s) => s.stepKey === ref.stepKey)?.submission;
+        if (source3)
+          requireValue(source3.sourceSchemaHash === ref.sourceSchemaHash && same26(source3.confirmedIds, ref.expectedIds), "AppReferenceDrift", ref.stepKey);
+      }
+      const status2 = save === "Unknown" || dependencyStates.includes("Unknown") || manual.some((m) => m.status === "Unknown") ? "Unknown" : save === "Cancelled" || manual.some((m) => m.status === "Cancelled") ? "Cancelled" : save === "Failed" || manual.some((m) => m.status === "Failed") ? "Failed" : save === "Blocked" ? "Blocked" : blockedBy.length ? dependencyStates.includes("WaitingManual") ? "WaitingManual" : "Blocked" : save === "Saved" && manual.some((m) => m.status !== "Acknowledged") ? "WaitingManual" : save;
+      const issueId = !this.input.app ? "AUTO-008" : save === "Blocked" ? kind === "Workflow" && unresolved2.some((s) => "workflowType" in s.definition.target && s.definition.target.workflowType === 3) ? "AUTO-011" : nativeIssues[kind] ?? "AUTO-025" : null;
+      components.push({ stepKey: key2, status: status2, save, steps, manual, blockedBy, issueId });
+      if (status2 === "Ready" && !next && run && runnable) {
+        next = { componentKey: key2, stepKey: runnable.definition.stepKey, attempt: currentAttempt(runnable).attempt, revision: run.revision };
+      }
+    }
+    const statuses = components.map((c) => c.status);
+    const status = next ? "Ready" : statuses.includes("Unknown") ? "Unknown" : statuses.includes("Cancelled") ? "Cancelled" : statuses.includes("Failed") ? "Failed" : components.some((c) => c.save === "Blocked") ? "Blocked" : statuses.includes("WaitingManual") ? "WaitingManual" : statuses.includes("Blocked") ? "Blocked" : statuses.every((s) => s === "Saved") ? "LocallyComplete" : "Ready";
+    return deepFreeze({
+      planRef: this.input.planRef,
+      planHash: plan2.approval.planHash,
+      status,
+      components,
+      next,
+      proof: "LocalIntegrationOnly",
+      nativeAppStatus: "Incomplete",
+      automaticReadback: false,
+      automaticReplay: false
+    });
+  }
+  async capturedSummary(acknowledgements) {
+    return this.aggregate(await this.runs(), acknowledgements);
+  }
+  async executionSummary(acknowledgements = []) {
+    const fixed = captureAppManualAcknowledgements(this.input, this.plan(), acknowledgements);
+    return this.capturedSummary(fixed);
+  }
+  /** One unfinished child step, using the very same domain handler as an independent operation. */
+  async advance(handler, acknowledgements = []) {
+    requireValue(!this.advancing, "AppCoordinatorBusy", "advance");
+    this.advancing = true;
+    try {
+      const fixed = captureAppManualAcknowledgements(this.input, this.plan(), acknowledgements);
+      const runs = await this.runs(), receipt = this.aggregate(runs, fixed), next = receipt.next;
+      requireValue(next, "AppExecutionPaused", receipt.status);
+      const run = runs.get(next.componentKey), step = run.steps.find((s) => s.definition.stepKey === next.stepKey);
+      const component = this.plan().components.find((c) => c.stepKey === next.componentKey);
+      const references = component.references.map((ref) => confirmedSubmission(runs.get(ref.componentKey), ref.stepKey));
+      const submittedSchemaHash = component.child.steps.find((s) => s.definition.stepKey === next.stepKey).submittedSchemaHash;
+      await handler(deepFreeze({
+        componentKey: next.componentKey,
+        identity: run.identity,
+        revision: run.revision,
+        step: step.definition,
+        attempt: next.attempt,
+        references,
+        submittedSchemaHash,
+        mode: "LocalIntegration"
+      }));
+      return await this.capturedSummary(fixed);
+    } finally {
+      this.advancing = false;
+    }
+  }
+  /** Original retained packages/actions and original Store recovery; never creates or resends a child. */
+  async resume(acknowledgements = []) {
+    requireValue(!this.advancing, "AppCoordinatorBusy", "resume");
+    this.advancing = true;
+    try {
+      const fixed = captureAppManualAcknowledgements(this.input, this.plan(), acknowledgements);
+      const runs = await this.runs(false);
+      const failures = [];
+      for (const run of runs.values())
+        try {
+          await this.store.resume(run.identity, run.revision);
+        } catch (error2) {
+          failures.push(error2);
+        }
+      if (failures.length)
+        throw failures[0];
+      return await this.capturedSummary(fixed);
+    } finally {
+      this.advancing = false;
+    }
+  }
+};
+export { publishedListCreatePreflight, listFieldLookupReads, listCreateContinuation, standardListRootSnapshots, NativeAppAdapter, appWorkspace, listWorkflowBundleResources, NativeScheduledWorkflowAdapter, scheduledWorkflowScopes, scheduledWorkflowDraftResources, validateNativePortalGrantMutation, validatePortalInitialize, portalSectionRead, portalConnectionHash, portalRequestHash, preparePortalInitialize, portalDomainCheck, portalSummaryRead, observePortalSummary, portalInfoRead, preparePortalInfoUpdate, portalDashboardRead, portalGrantListRead, prepareNativePortalGrantMutation, portalResourceTarget, preparePortalSectionUpdate, observeUnknownPortalWrite, observePortalWrite, comparePortalWriteReadback, portalListOperationBits, previewPortalMenuAccess, ComponentPermissionStoreAdapter, NativeWorkflowBundleAdapter, preflightListFields, AppCoordinator, verifyListCreate, prepareStandardListChild, NativeBasicListAdapter, reconcileListDefault, reconcileListFields, claimNextListWrite, acceptNextListWrite, listRunPreparationUpgrade, NativePublicFormAdapter, PublicFormBaselineReader };

@@ -2321,7 +2321,7 @@ function scalar2(type3, value, rules) {
 function sampleOwner(metadata2, target2) {
   exact(target2, ["applicationId", "listId", "objectId", "listType"], [], "target");
   const owner = decodeMaintenanceOwner(metadata2, target2);
-  requireValue(target2.objectId === target2.listId && target2.listType === 1 && owner.metadataAppId === 41, "SampleListScopeUnsupported", "target");
+  requireValue(target2.objectId === target2.listId && target2.listType === 1 && (owner.metadataAppId === 30 || owner.metadataAppId === 41), "SampleListScopeUnsupported", "target");
   return owner;
 }
 function sampleLookupReadCall(target2, metadata2, fieldName, reference2) {
@@ -2330,7 +2330,7 @@ function sampleLookupReadCall(target2, metadata2, fieldName, reference2) {
   const field = destination.definitions.find((field2) => !field2.ReadOnly && field2.Definition.IsSystem === false && field2.Definition.FieldName === fieldName);
   requireValue(field?.Definition.Type === "lookup" && typeof field.Definition.Rules === "string", "SampleLookupFieldUnsupported", fieldName);
   const rule2 = object(JSON.parse(field.Definition.Rules), "lookup.Rules");
-  requireValue(rule2.appid === 41 && rule2.listsetid === target2.applicationId && rule2.listid === int64(reference2.listId) && rule2["max-selection"] === 1 && rule2.readonly !== true && typeof rule2.listfield === "string" && /^[A-Za-z][A-Za-z0-9_]*$/.test(rule2.listfield), "SampleLookupSourceMismatch", fieldName);
+  requireValue(rule2.appid === destination.metadataAppId && rule2.listsetid === target2.applicationId && rule2.listid === int64(reference2.listId) && rule2["max-selection"] === 1 && rule2.readonly !== true && typeof rule2.listfield === "string" && /^[A-Za-z][A-Za-z0-9_]*$/.test(rule2.listfield), "SampleLookupSourceMismatch", fieldName);
   return deepFreeze(recordCall(reference2.listId, reference2.recordId, [rule2.listfield]));
 }
 function prepareListSampleRecords(target2, records, contract3, metadata2, lookupEvidence = [], codec) {
@@ -2377,6 +2377,7 @@ function prepareListSampleRecords(target2, records, contract3, metadata2, lookup
       const key2 = contentHash(asJson3(call)), matched = evidenceByCall.get(key2);
       requireValue(matched && matched.target.applicationId === target2.applicationId && matched.target.listId === reference2.listId, "SampleLookupSourceMismatch", fieldName);
       const source3 = sampleOwner(matched.metadata, matched.target);
+      requireValue(source3.metadataAppId === owner.metadataAppId, "SampleLookupSourceMismatch", fieldName);
       requireValue(source3.updateFields.some((field2) => field2.fieldName === rules.listfield), "SampleLookupSourceFieldMissing", fieldName);
       const row = readExactRecord(matched.read, call);
       requireValue(typeof row[String(rules.listfield)] === "string", "SampleLookupSourceFieldMissing", fieldName);
@@ -2578,7 +2579,7 @@ function decodeNotificationDelete(artifact, response3, _legacyReadback) {
 }
 
 // dist/runtime/native-list-write-journal.js
-import { randomUUID as randomUUID17 } from "node:crypto";
+import { randomUUID as randomUUID18 } from "node:crypto";
 import { join as join17 } from "node:path";
 var NativeListWriteJournal = class _NativeListWriteJournal {
   directory;
@@ -2611,7 +2612,7 @@ var NativeListWriteJournal = class _NativeListWriteJournal {
     return this.writer.withWriter(async () => {
       if (await this.read(path))
         return null;
-      const claim = deepFreeze({ binding: fixed, actionRef: randomUUID17() });
+      const claim = deepFreeze({ binding: fixed, actionRef: randomUUID18() });
       await atomicReplace(path, canonicalJson(asJson3({ claim, outcome: null })));
       return claim;
     });

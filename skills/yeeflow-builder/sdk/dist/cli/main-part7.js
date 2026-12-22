@@ -1,7 +1,7 @@
 import "./main-part6.js";
 import { contentHash, COMPONENT_PERMISSION_BINDING, ExecutionObservation, readReleaseText, DASHBOARD_SAVE_BINDING, isAkAgentSaveBinding, isAkAgentBinding, validateResult, AKAGENT_EXECUTION_BINDINGS, AKAGENT_SAVE_BINDINGS, isNativeAkAgentSaveInput, validateAkAgentSaveParent, isNativeDashboardSaveInput, validateDashboardSaveDispatch, validateDashboardSaveParent, isComponentPermissionInput, componentPermissionReadbackCall, componentPermissionToolHash, validatePermissionReadbackAction, validateComponentPermissionResponse, validateAkAgentSaveResponse, validateAkAgentResult, validateAkAgentSimulationResponse, validateDashboardSaveResponse, validateReceipt, LocalResourceCatalog, catalogKind, productionListObjectWriteHash, productionViewToolHashes, resourceDigest, decodeUatLayoutContext, decodeNumericReceipt } from "./main-part1.js";
 import { asJson3, document_library_create_generated_default, currentAttempt, randomUUID3, LocalWriter, privateDirectory, join6, targetKey, same26, checkPlannedUpdate, plannedDefinition, readPrivate, checkedRun, confirmedSubmission, checkedWorkflowLifecycleInput, workflowLifecycleSource, nextWorkflowLifecyclePhase, workflowLifecycleCallData, decodeWorkflowLifecycleResponse, runFiles, errorCode, atomicReplace, checkIdentity, transitionStep, workflowLifecycleSummary, dependsOn, retainFile, resolve5, requireInstructionSource, createPreparationRevision, ViewCreatePreparer, ViewPreparer, checkBinding, validateWorkflowPreparedBinding, parseEnvelope, interruptedSubmission, validateNoWrite, businessReceipt, connectionOf, validateListWriteReadback, listDefaultStep, fixRequest, viewRawFilterOutputPath, requireListTarget, viewCreateMetadataHash, VIEW_CREATE_REVISION_20261106_RULES_HASH, UAT_VIEW_REVISION_20261106, captureNativeDateContext, restoreViewNativeDateContext, viewRawFilterBaselinePath } from "./main-part6.js";
-import { requireValue, object, canonicalJson, registeredTool, objectPlanId, exact, deepFreeze, ProtocolError, text, sha256, isViewCreateInput, native_document_library_generated_default, native_form_generated_default, isAkAgentKind, DOCUMENT_MCP_CONTRACT_HASHES, JsonSchemaValidationError, encodeUatViewCreate, encodeUatView, assertJson, trimBuilderWhitespace, ordinalIgnoreCaseKey, int64, defaultViewColumns, controlTreeEntries, decodeFormUpdateLayout, decodeUatView, parseMcpBody, decodeUatMetadataReadV2, isNativeHost, prepareBasicList, prepareFields, encodeBasicList, validateFormWire, WORKFLOW_BUILDER_PHASES, normalizedScopes, scopeAllows, validateResourceContents, contentDigest, datePickerTimeZoneResource, PUBLIC_FORM_SECTION_SAMPLE, LIST_FORM_SECTION_SAMPLE, viewCreateFields, decodeUatLayoutMetadataRead, nativeLayoutResources, encodeUatViewLayoutUpdate, prepareListViewColumns, encodeUatViewColumns, checkViewCreateInput, finishViewCreate, buildViewCreate, compileViewFilterSchema, checkViewPrepareInput, buildViewFilter, encodeNativeViewFilterDateRights, withNativeFilterDateSource, validateViewFilter, finishViewFilter, prepareViewLayoutUpdate } from "./main-part0.js";
+import { requireValue, object, canonicalJson, registeredTool, objectPlanId, exact, deepFreeze, ProtocolError, text, sha256, isViewCreateInput, native_document_library_generated_default, native_form_generated_default, isAkAgentKind, DOCUMENT_MCP_CONTRACT_HASHES, JsonSchemaValidationError, encodeUatViewCreate, encodeUatView, assertJson, trimBuilderWhitespace, ordinalIgnoreCaseKey, int64, defaultViewColumns, controlTreeEntries, decodeFormUpdateLayout, decodeUatView, parseMcpBody, decodeUatMetadataReadV2, isNativeHost, prepareBasicList, prepareFields, encodeBasicList, validateFormWire, WORKFLOW_BUILDER_PHASES, normalizedScopes, scopeAllows, validateResourceContents, contentDigest, datePickerTimeZoneResource, PUBLIC_FORM_SECTION_SAMPLE, LIST_FORM_SECTION_SAMPLE, viewCreateFields, decodeUatLayoutMetadataRead, nativeLayoutResources, encodeUatViewLayoutUpdate, prepareListViewColumns, encodeUatViewColumns, checkViewCreateInput, finishViewCreate, buildViewCreate, compileViewFilterSchema, checkViewPrepareInput, buildViewFilter, encodeNativeViewFilterDateRights, withNativeFilterDateSource, validateViewFilter, finishViewFilter, prepareViewLayoutUpdate, hasCalculatedFieldFormula, DATA_LIST_FIELD_METADATA, validateListFieldCreateRules } from "./main-part0.js";
 import { restoreCatalogSnapshot, restoreResourceSnapshot, isProductionAtomicSnapshotBound, assertWorkflowExecutionAuthority, WORKFLOW_NATIVE_SAVE_BINDING, native_fields_generated_default, native_view_generated_default, isLocalWorkflowBinding, APP_EXECUTION_BINDING, LIST_WORKFLOW_EXECUTION_BINDING, isNativeWorkflowExecutionInput, validateWorkflowSaveResponse, validateWorkflowResult, validateWorkflowSimulationObservation, validateListWorkflowResult, validateListWorkflowSaveResponse, validateAppResult, isAtomicNativeConnection, nativeViewReadTools } from "./main-part3.js";
 import { permitsFormReportStatusRepairSnapshots, SCHEDULED_WORKFLOW_DRAFT_BINDING, SCHEDULED_WORKFLOW_EXECUTION_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, isFormReportNativeBinding, FORM_REPORT_EXECUTION_BINDING, REAL_SOURCE_FORM_REPORT_BINDING, DATA_REPORT_EXECUTION_BINDING, DASHBOARD_EXECUTION_BINDING, DATA_REPORT_PARENT_BINDING, basic_list_execution_generated_default, FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING, DATA_REPORT_DRAFT_BINDING, isNativeDataReportDraftInput, validateDataReportDraftParent, isNativeFormReportDraftInput, validateFormReportDraftParent, isNativeScheduledDraftInput, validateScheduledDraftParent, validateDashboardResult, validateDashboardSimulationResponse, validateDataReportDraftResponse, validateDataReportResult, validateDataReportSimulationResponse, validateFormReportDraftResponse, validateFormReportResult, validateFormReportSimulationResponse, validateScheduledDraftSaveResponse, native_basic_list_generated_default, openCurrentResourceAuthority } from "./main-part2.js";
 import { native_notification_generated_default, native_public_form_generated_default } from "./main-part5.js";
@@ -126,11 +126,11 @@ var LocalStepStore = class _LocalStepStore {
     return run;
   }
   /** Read-only recovery of an exact request and its retained original resource/profile bytes. */
-  async restoreFixedRequest(identity2, revision, stepKey, attempt, signal) {
+  async restoreFixedRequest(identity2, revision2, stepKey, attempt, signal) {
     signal?.throwIfAborted();
     const fixed = structuredClone(identity2), run = await this.loadRun(fixed.runId);
     signal?.throwIfAborted();
-    requireValue(same26(run.identity, fixed) && run.revision === revision, "FixedRequestRecoveryBindingMismatch", "run");
+    requireValue(same26(run.identity, fixed) && run.revision === revision2, "FixedRequestRecoveryBindingMismatch", "run");
     const step = this.step(run, stepKey, attempt), prepared2 = currentAttempt(step).prepared;
     requireValue(prepared2?.request, "MissingFixedRequest", "prepared");
     this.checkPrepared(run, step, prepared2);
@@ -148,11 +148,11 @@ var LocalStepStore = class _LocalStepStore {
         await this.restore(snapshot);
     return submission;
   }
-  async initializeWorkflowLifecycle(identity2, revision, stepKey, attempt, input2, signal) {
+  async initializeWorkflowLifecycle(identity2, revision2, stepKey, attempt, input2, signal) {
     signal?.throwIfAborted();
     const fixed = deepFreeze(structuredClone({ identity: identity2, input: input2 }));
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), source3 = confirmedSubmission(run, stepKey, attempt);
+      const run = await this.edit(fixed.identity, revision2), source3 = confirmedSubmission(run, stepKey, attempt);
       requireValue(source3 && !run.cancelled && !run.workflowLifecycle, "WorkflowLifecycleInitializationRejected", "run");
       const lifecycle = {
         formatVersion: "T20-MinimalLifecycle-1.0",
@@ -167,15 +167,15 @@ var LocalStepStore = class _LocalStepStore {
       for (const snapshot of currentAttempt(this.step(run, stepKey, attempt)).prepared.snapshots)
         await this.restore(snapshot);
       run.workflowLifecycle = lifecycle;
-      return this.save(run, revision, signal);
+      return this.save(run, revision2, signal);
     });
   }
   /** Commit one pending runtime call before the host can transmit it. A pending write is never re-exposed. */
-  async claimWorkflowLifecycle(identity2, revision, signal) {
+  async claimWorkflowLifecycle(identity2, revision2, signal) {
     signal?.throwIfAborted();
     const fixed = deepFreeze(structuredClone(identity2));
     return this.locked(async () => {
-      const run = await this.edit(fixed, revision), lifecycle = run.workflowLifecycle;
+      const run = await this.edit(fixed, revision2), lifecycle = run.workflowLifecycle;
       requireValue(lifecycle && !run.cancelled, "WorkflowLifecycleUnavailable", "run");
       const phase = nextWorkflowLifecyclePhase(lifecycle);
       requireValue(phase, "WorkflowLifecyclePaused", "phase");
@@ -183,7 +183,7 @@ var LocalStepStore = class _LocalStepStore {
         await this.restore(snapshot);
       const call = { actionRef: randomUUID3(), ...workflowLifecycleCallData(run, lifecycle, phase) };
       lifecycle.calls.push(call);
-      const saved = await this.save(run, revision, signal);
+      const saved = await this.save(run, revision2, signal);
       this.log({
         level: "INFO",
         event: "stage.finished",
@@ -196,10 +196,10 @@ var LocalStepStore = class _LocalStepStore {
       return { run: saved, call: deepFreeze(structuredClone(call)) };
     });
   }
-  async acceptWorkflowLifecycleResponse(identity2, revision, actionRef, response3) {
+  async acceptWorkflowLifecycleResponse(identity2, revision2, actionRef, response3) {
     const fixed = deepFreeze(structuredClone({ identity: identity2, actionRef, response: response3 }));
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), lifecycle = run.workflowLifecycle;
+      const run = await this.edit(fixed.identity, revision2), lifecycle = run.workflowLifecycle;
       requireValue(lifecycle, "WorkflowLifecycleUnavailable", "run");
       const index = lifecycle.calls.findIndex((c) => c.actionRef === fixed.actionRef), call = lifecycle.calls[index];
       requireValue(call, "WorkflowLifecycleActionMismatch", "actionRef");
@@ -213,7 +213,7 @@ var LocalStepStore = class _LocalStepStore {
       call.response = fixed.response;
       call.responseHash = responseHash;
       call.result = decodeWorkflowLifecycleResponse(run, prior, call.phase, fixed.response);
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       this.log({
         level: "INFO",
         event: "stage.finished",
@@ -340,11 +340,11 @@ var LocalStepStore = class _LocalStepStore {
       throw error2;
     }
   }
-  async edit(identity2, revision) {
+  async edit(identity2, revision2) {
     checkIdentity(identity2);
     const run = await this.loadRun(identity2.runId);
     requireValue(same26(run.identity, identity2), "RunBindingMismatch", "identity");
-    requireValue(run.revision === revision, "RevisionConflict", "revision");
+    requireValue(run.revision === revision2, "RevisionConflict", "revision");
     return structuredClone(run);
   }
   step(run, stepKey, attempt) {
@@ -489,18 +489,18 @@ var LocalStepStore = class _LocalStepStore {
       requireValue(same26(prepared2.request.candidate.input.target, step.definition.target) && prepared2.request.candidate.input.objectKind === step.definition.objectKind && prepared2.request.candidate.input.operation === step.definition.operation && same26(prepared2.request.binding, prepared2.binding) && prepared2.request.resourceSnapshotHash === contentHash(asJson3(prepared2.snapshots.map((snapshot) => snapshot.ref.snapshotHash))) && (prepared2.kind !== "PreparedView" || same26(prepared2.request.candidate, prepared2.view.candidate)), "FixedRequestBindingMismatch", "request");
     }
   }
-  async prepareView(identity2, revision, stepKey, attempt, value) {
+  async prepareView(identity2, revision2, stepKey, attempt, value) {
     requireValue(!isViewCreateInput(value.input), "ViewModeUnsupported", "prepareView");
-    return this.prepareStoredView(identity2, revision, stepKey, attempt, value);
+    return this.prepareStoredView(identity2, revision2, stepKey, attempt, value);
   }
-  async prepareCreate(identity2, revision, stepKey, attempt, value) {
+  async prepareCreate(identity2, revision2, stepKey, attempt, value) {
     requireValue(isViewCreateInput(value.input) && value.input.operation === "Create", "ViewModeUnsupported", "prepareCreate");
-    return this.prepareStoredView(identity2, revision, stepKey, attempt, value);
+    return this.prepareStoredView(identity2, revision2, stepKey, attempt, value);
   }
-  async prepareStoredView(identity2, revision, stepKey, attempt, value) {
+  async prepareStoredView(identity2, revision2, stepKey, attempt, value) {
     const { encode, ...data3 } = value, input2 = structuredClone(data3), fixedIdentity = structuredClone(identity2);
     return this.locked(async () => {
-      const run = await this.edit(fixedIdentity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixedIdentity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending", "StepNotPreparable", stepKey);
       await this.targetAvailable(run, step);
       const snapshots = [];
@@ -522,7 +522,7 @@ var LocalStepStore = class _LocalStepStore {
       this.checkPrepared(run, step, prepared2, true);
       current.prepared = prepared2;
       this.move(step, "Prepared");
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       this.validated.set(current.operationId, preparer);
       return saved;
     });
@@ -536,12 +536,12 @@ var LocalStepStore = class _LocalStepStore {
     return preparer.prepareView(input2, fixed);
   }
   /** T02 fixed transport artifact, already domain/codec validated by its producer; no new codec or domain builder here. */
-  async prepareRequest(identity2, revision, stepKey, attempt, request, sources, signal, workflowAuthority) {
+  async prepareRequest(identity2, revision2, stepKey, attempt, request, sources, signal, workflowAuthority) {
     signal?.throwIfAborted();
     const fixed = structuredClone({ identity: identity2, request, sources });
     assertWorkflowExecutionAuthority(fixed.request.candidate.input, workflowAuthority);
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending", "StepNotPreparable", stepKey);
       await this.targetAvailable(run, step, fixed.request);
       signal?.throwIfAborted();
@@ -557,7 +557,7 @@ var LocalStepStore = class _LocalStepStore {
       current.prepared = prepared2;
       this.move(step, "Prepared");
       const signalBound = fixed.request.binding.adapterBinding === COMPONENT_PERMISSION_BINDING || fixed.request.binding.adapterBinding === SCHEDULED_WORKFLOW_DRAFT_BINDING || fixed.request.binding.adapterBinding === native_document_library_generated_default.adapterBinding || fixed.request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING || fixed.request.binding.adapterBinding === SCHEDULED_WORKFLOW_EXECUTION_BINDING || fixed.request.binding.adapterBinding === SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING || isFormReportNativeBinding(fixed.request.binding.adapterBinding) || fixed.request.binding.adapterBinding === FORM_REPORT_EXECUTION_BINDING || fixed.request.binding.adapterBinding === REAL_SOURCE_FORM_REPORT_BINDING || fixed.request.binding.adapterBinding === DATA_REPORT_EXECUTION_BINDING || [DASHBOARD_EXECUTION_BINDING, DASHBOARD_SAVE_BINDING].includes(fixed.request.binding.adapterBinding) || isAkAgentSaveBinding(fixed.request.binding.adapterBinding) || isAkAgentBinding(fixed.request.binding.adapterBinding);
-      const saved = await this.save(run, revision, signalBound ? signal : void 0);
+      const saved = await this.save(run, revision2, signalBound ? signal : void 0);
       if (signal?.aborted && signalBound)
         signal.throwIfAborted();
       if (signal?.aborted) {
@@ -570,15 +570,15 @@ var LocalStepStore = class _LocalStepStore {
     });
   }
   /** Add newly resolved child targets without rewriting the approved identity or any prior attempt. */
-  async appendSteps(identity2, revision, steps) {
+  async appendSteps(identity2, revision2, steps) {
     const fixed = structuredClone({ identity: identity2, steps });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision);
+      const run = await this.edit(fixed.identity, revision2);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && fixed.steps.length > 0 && run.steps.every((step) => currentAttempt(step).state === "Succeeded"), "StepsNotAppendable", "steps");
       for (const definition of fixed.steps)
         run.steps.push({ definition, attempts: [{ attempt: 1, operationId: randomUUID3(), state: "Pending", evidenceLevel: "None" }] });
       checkedRun(run);
-      return this.save(run, revision);
+      return this.save(run, revision2);
     });
   }
   pause(run, source3) {
@@ -648,20 +648,20 @@ var LocalStepStore = class _LocalStepStore {
       delete attempt.uncertainty;
     }
   }
-  async cancelRun(identity2, revision) {
+  async cancelRun(identity2, revision2) {
     const fixed = structuredClone(identity2);
     return this.locked(async () => {
-      const run = await this.edit(fixed, revision);
+      const run = await this.edit(fixed, revision2);
       this.cancel(run);
-      return this.save(run, revision);
+      return this.save(run, revision2);
     });
   }
   /** Record a host-observed preparation error while no prepared request or submit action exists. */
-  async rejectPreparation(identity2, revision, stepKey, attempt, error2) {
+  async rejectPreparation(identity2, revision2, stepKey, attempt, error2) {
     asJson3(error2);
     const fixed = structuredClone({ identity: identity2, error: error2 });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.prepared && !current.fileAction, "PreparationAlreadyExposed", stepKey);
       const result = validateResult({ status: "Failed", partialReceipts: [], error: { ...fixed.error, source: "Protocol", disposition: "none" } });
       const noWrite = { source: "LocalPreDispatch", operationId: current.operationId, code: fixed.error.code };
@@ -670,32 +670,32 @@ var LocalStepStore = class _LocalStepStore {
       current.noWrite = noWrite;
       current.evidenceLevel = "KnownNoWrite";
       this.move(step, "Failed");
-      return this.save(run, revision);
+      return this.save(run, revision2);
     });
   }
-  async newAttempt(identity2, revision, stepKey, attempt) {
+  async newAttempt(identity2, revision2, stepKey, attempt) {
     const fixed = structuredClone(identity2);
     return this.locked(async () => {
-      const run = await this.edit(fixed, revision), step = this.step(run, stepKey, attempt), previous = currentAttempt(step);
+      const run = await this.edit(fixed, revision2), step = this.step(run, stepKey, attempt), previous = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && previous.state === "Failed" && previous.noWrite, "AttemptNotRetryable", stepKey);
       if (previous.noWrite.source === "VerifiedReadback")
         await this.targetAvailable(run, step);
       step.attempts.push({ attempt: attempt + 1, operationId: randomUUID3(), state: "Pending", evidenceLevel: "None" });
-      return this.save(run, revision);
+      return this.save(run, revision2);
     });
   }
   /** Explicit recovery is local-only; a missing final receipt can never cause a call. */
-  async resume(identity2, revision) {
+  async resume(identity2, revision2) {
     const fixed = structuredClone(identity2);
     return this.locked(async () => {
-      const run = await this.edit(fixed, revision);
+      const run = await this.edit(fixed, revision2);
       let changed = false;
       for (const step of run.steps)
         if (currentAttempt(step).state === "Submitting") {
           this.outcome(run, step, { result: interruptedSubmission("Transport", "SubmissionReceiptMissing") });
           changed = true;
         }
-      const saved = changed ? await this.save(run, revision) : checkedRun(run);
+      const saved = changed ? await this.save(run, revision2) : checkedRun(run);
       for (const step of saved.steps) {
         const attempt = currentAttempt(step);
         if (attempt.readAction)
@@ -747,25 +747,25 @@ var LocalStepStore = class _LocalStepStore {
     await this.targetAvailable(run, step);
   }
   /** Necessary pre-prepare read. T10 owns decoding returned wire data into a trusted typed baseline. */
-  async readHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources) {
-    return this.readViewHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources, false);
+  async readHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources) {
+    return this.readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, false);
   }
   /** Create reads owner/Fields only. The not-yet-created target is never queried as an existing View. */
-  async readCreateHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources) {
-    return this.readViewHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources, true);
+  async readCreateHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources) {
+    return this.readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, true);
   }
   /** Complete layout readers keep the original action barrier and bind Type16 defaults to their ListAgent snapshot. */
-  async readCompleteViewHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources) {
+  async readCompleteViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources) {
     requireValue(binding.operation === "create" || binding.operation === "read", "AdapterBindingMismatch", "binding.operation");
-    return this.readViewHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources, binding.operation === "create", true);
+    return this.readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, binding.operation === "create", true);
   }
   /** Record an observed Document read before storing the validated write. */
-  async bindDocumentReads(identity2, revision, stepKey, attempt, binding, sources, signalOrLegacyEvidence, legacySignal) {
+  async bindDocumentReads(identity2, revision2, stepKey, attempt, binding, sources, signalOrLegacyEvidence, legacySignal) {
     const signal = typeof signalOrLegacyEvidence === "string" ? legacySignal : signalOrLegacyEvidence;
     signal?.throwIfAborted();
     const fixed = structuredClone({ identity: identity2, binding, sources });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       signal?.throwIfAborted();
       requireValue(!run.cancelled && current.state === "Pending" && !current.readAction && step.definition.target.listType === 16 && fixed.binding.adapterBinding === "codex-native-document-library-v1", "ReadNotAvailable", stepKey);
       checkBinding(fixed.binding);
@@ -779,16 +779,16 @@ var LocalStepStore = class _LocalStepStore {
       }
       requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "DocmentLibraryPlanAgent", "SnapshotBindingMismatch", "snapshots");
       current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision, signal);
+      const saved = await this.save(run, revision2, signal);
       signal?.throwIfAborted();
       return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
     });
   }
   /** Record an observed Fields read for legacy callers. Preparation can consume refreshed responses. */
-  async bindFieldsReads(identity2, revision, stepKey, attempt, binding, sources, _legacyEvidence) {
+  async bindFieldsReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
     const fixed = structuredClone({ identity: identity2, binding, sources });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && current.state === "Pending" && !current.readAction && step.definition.objectKind === "Fields" && step.definition.operation === "Create" && step.definition.target.listType === 1 && fixed.binding.adapterBinding === native_fields_generated_default.adapterBinding, "ReadNotAvailable", stepKey);
       checkBinding(fixed.binding);
       await this.targetAvailable(run, step);
@@ -797,15 +797,15 @@ var LocalStepStore = class _LocalStepStore {
         snapshots.push(await this.retain(source3));
       requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "ListAgent", "SnapshotBindingMismatch", "snapshots");
       current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
     });
   }
   /** Bind only the finite Notification inputs. A baseline Read has its own durable action/step outside the two write steps. */
-  async bindNotificationReads(identity2, revision, stepKey, attempt, binding, sources, _legacyEvidence) {
+  async bindNotificationReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
     const fixed = structuredClone({ identity: identity2, binding, sources });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction && step.definition.objectKind === "Notification" && step.definition.target.listType === 1 && fixed.binding.adapterBinding === native_notification_generated_default.adapterBinding, "ReadNotAvailable", stepKey);
       checkBinding(fixed.binding);
       await this.targetAvailable(run, step);
@@ -814,15 +814,15 @@ var LocalStepStore = class _LocalStepStore {
         snapshots.push(await this.retain(source3));
       requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "ListAgent", "SnapshotBindingMismatch", "snapshots");
       current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
     });
   }
   /** Bind only the finite PublicForm inputs. A baseline Read has its own durable action/step outside the two write steps. */
-  async bindPublicFormReads(identity2, revision, stepKey, attempt, binding, sources, _legacyEvidence) {
+  async bindPublicFormReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
     const fixed = structuredClone({ identity: identity2, binding, sources });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction && step.definition.objectKind === "PublicForm" && step.definition.target.listType === 1 && fixed.binding.adapterBinding === native_public_form_generated_default.adapterBinding, "ReadNotAvailable", stepKey);
       checkBinding(fixed.binding);
       await this.targetAvailable(run, step);
@@ -831,21 +831,21 @@ var LocalStepStore = class _LocalStepStore {
         snapshots.push(await this.retain(source3));
       requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "PublicFormFormAgent", "SnapshotBindingMismatch", "snapshots");
       current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
     });
   }
   /** Bind the necessary host-observed Form/ListInfo reads without another MCP dispatch. */
-  async bindFormReads(identity2, revision, stepKey, attempt, binding, sources, _legacyEvidence) {
-    return this.bindLayoutReads(identity2, revision, stepKey, attempt, binding, sources, false);
+  async bindFormReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
+    return this.bindLayoutReads(identity2, revision2, stepKey, attempt, binding, sources, false);
   }
-  async bindDefaultViewReads(identity2, revision, stepKey, attempt, binding, sources, _legacyEvidence) {
-    return this.bindLayoutReads(identity2, revision, stepKey, attempt, binding, sources, true);
+  async bindDefaultViewReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
+    return this.bindLayoutReads(identity2, revision2, stepKey, attempt, binding, sources, true);
   }
-  async bindLayoutReads(identity2, revision, stepKey, attempt, binding, sources, defaultView) {
+  async bindLayoutReads(identity2, revision2, stepKey, attempt, binding, sources, defaultView) {
     const fixed = structuredClone({ identity: identity2, binding, sources });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       const defaultForm = step.definition.stepKey === "default-form" && step.definition.identitySource?.kind === "McpNecessaryIdentityRead";
       const standaloneForm = !step.definition.identitySource && run.identity.environment === fixed.binding.environment && fixed.binding.host === run.identity.host && fixed.binding.objectId === "list.form" && fixed.binding.operation === "update" && fixed.binding.toolName === "appbuilder_list_object_write" && fixed.binding.contractHash === native_form_generated_default.tools.appbuilder_list_object_write.declarationHash;
       const form = step.definition.objectKind === "Form" && (step.definition.operation === "Create" || step.definition.operation === "Update" && (defaultForm || standaloneForm));
@@ -859,14 +859,14 @@ var LocalStepStore = class _LocalStepStore {
         snapshots.push(await this.retain(source3));
       requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === (form ? "ListFormAgent" : "ListAgent"), "SnapshotBindingMismatch", "snapshots");
       current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
     });
   }
-  async readViewHandoff(identity2, revision, stepKey, attempt, binding, connection3, sources, create, complete = false) {
+  async readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, create, complete = false) {
     const fixed = structuredClone({ identity: identity2, binding, connection: connection3, sources });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction, "ReadNotAvailable", stepKey);
       requireValue(same26(connectionOf(run.identity), fixed.connection), "AdapterConnectionMismatch", "connection");
       checkBinding(fixed.binding);
@@ -893,36 +893,36 @@ var LocalStepStore = class _LocalStepStore {
         payloadHash: hash2,
         snapshots: snapshots.map((s) => s.ref)
       };
-      const saved = await this.save(run, revision);
+      const saved = await this.save(run, revision2);
       return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction, payload };
     });
   }
   /** Fix action association in the Submitting barrier, then expose it once. No host callback or network call. */
-  async claimNativeDispatch(identity2, revision, action, signal, workflowAuthority) {
-    return this.claimDispatch(identity2, revision, action, false, signal, workflowAuthority);
+  async claimNativeDispatch(identity2, revision2, action, signal, workflowAuthority) {
+    return this.claimDispatch(identity2, revision2, action, false, signal, workflowAuthority);
   }
   /** Explicit local simulation only. It grants no native transport authority. */
-  async claimWorkflowSimulation(identity2, revision, action, signal, workflowAuthority) {
-    return this.claimDispatch(identity2, revision, action, "Workflow", signal, workflowAuthority);
+  async claimWorkflowSimulation(identity2, revision2, action, signal, workflowAuthority) {
+    return this.claimDispatch(identity2, revision2, action, "Workflow", signal, workflowAuthority);
   }
-  async claimFormReportSimulation(identity2, revision, action, signal) {
-    return this.claimDispatch(identity2, revision, action, "FormReport", signal);
+  async claimFormReportSimulation(identity2, revision2, action, signal) {
+    return this.claimDispatch(identity2, revision2, action, "FormReport", signal);
   }
-  async claimDataReportSimulation(identity2, revision, action, signal) {
-    return this.claimDispatch(identity2, revision, action, "DataReport", signal);
+  async claimDataReportSimulation(identity2, revision2, action, signal) {
+    return this.claimDispatch(identity2, revision2, action, "DataReport", signal);
   }
-  async claimDashboardSimulation(identity2, revision, action, signal) {
-    return this.claimDispatch(identity2, revision, action, "Dashboard", signal);
+  async claimDashboardSimulation(identity2, revision2, action, signal) {
+    return this.claimDispatch(identity2, revision2, action, "Dashboard", signal);
   }
-  async claimAkAgentSimulation(identity2, revision, action, kind, signal) {
+  async claimAkAgentSimulation(identity2, revision2, action, kind, signal) {
     requireValue(isAkAgentKind(kind), "AkAgentKindInvalid", "kind");
-    return this.claimDispatch(identity2, revision, action, kind, signal);
+    return this.claimDispatch(identity2, revision2, action, kind, signal);
   }
-  async claimDispatch(identity2, revision, action, simulation, signal, workflowAuthority) {
+  async claimDispatch(identity2, revision2, action, simulation, signal, workflowAuthority) {
     signal?.throwIfAborted();
     const fixed = structuredClone({ identity: identity2, action });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, fixed.action.stepKey, fixed.action.attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, fixed.action.stepKey, fixed.action.attempt), current = currentAttempt(step);
       signal?.throwIfAborted();
       if (!simulation && this.options.requirePlanForNativeClaim)
         requireValue(current.prepared?.objectPlanHash, "ObjectPlanApprovalRequired", "prepared");
@@ -983,7 +983,7 @@ var LocalStepStore = class _LocalStepStore {
           result: validateResult({ status: "Failed", partialReceipts: [], error: { code: "NativeDispatchPersistenceFailed", paths: [], source: "Host", disposition: "none" } }),
           noWrite: { source: "Adapter", operationId: fixed.action.operationId, code: "NativeDispatchPersistenceFailed" }
         });
-        await this.save(run, revision);
+        await this.save(run, revision2);
         throw error2;
       }
       this.log({
@@ -1010,11 +1010,11 @@ var LocalStepStore = class _LocalStepStore {
     const context2 = object(JSON.parse(contexts[0].content), "context"), plan2 = object(context2.plan, "plan");
     requireValue(plan2.systemFieldMode === "ServerDefault" && !Object.hasOwn(plan2, "titleFieldId") && contentHash(asJson3(plan2)) === run.identity.planHash && !Object.hasOwn(request.candidate.input.definition, "Fields") && !Object.hasOwn(object(object(request.arguments, "arguments").input, "input"), "Fields"), "BasicListTitleFieldRequired", "Fields");
   }
-  async fileHandoff(identity2, revision, stepKey, attempt, kind, binding, connection3, signal, workflowAuthority) {
+  async fileHandoff(identity2, revision2, stepKey, attempt, kind, binding, connection3, signal, workflowAuthority) {
     signal?.throwIfAborted();
     const fixed = structuredClone({ identity: identity2, binding, connection: connection3 });
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step), prepared2 = current.prepared;
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step), prepared2 = current.prepared;
       signal?.throwIfAborted();
       if (kind === "Submit" && this.options.requirePlanForHandoff)
         requireValue(prepared2?.objectPlanHash, "ObjectPlanApprovalRequired", "prepared");
@@ -1041,7 +1041,7 @@ var LocalStepStore = class _LocalStepStore {
       };
       current.fileAction = action;
       this.move(step, "Submitting");
-      const saved = await this.save(run, revision, signal);
+      const saved = await this.save(run, revision2, signal);
       signal?.throwIfAborted();
       return {
         run: saved,
@@ -1051,11 +1051,11 @@ var LocalStepStore = class _LocalStepStore {
     });
   }
   /** Freeze the read-only verification of the already uncertain permission Submit action. */
-  async permissionReadbackHandoff(identity2, revision, stepKey, attempt, signal) {
+  async permissionReadbackHandoff(identity2, revision2, stepKey, attempt, signal) {
     signal?.throwIfAborted();
     const fixed = structuredClone(identity2);
     return this.locked(async () => {
-      const run = await this.edit(fixed, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step), request = current.prepared?.request;
+      const run = await this.edit(fixed, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step), request = current.prepared?.request;
       requireValue(!run.cancelled && current.state === "WaitingManual" && !current.pausedBy && current.fileAction && request && isComponentPermissionInput(request.candidate.input), "PermissionReadbackNotAvailable", "step");
       await this.restorePrepared(run, step);
       signal?.throwIfAborted();
@@ -1064,13 +1064,13 @@ var LocalStepStore = class _LocalStepStore {
         return { run, action: current.permissionReadbackAction, call };
       const action = { formatVersion: "1.0", actionRef: randomUUID3(), kind: "Read", identity: run.identity, stepKey, attempt, operationId: current.operationId, target: step.definition.target, binding, artifactHash: request.requestHash, payloadHash: contentHash(asJson3(call.arguments)), snapshots: [] };
       current.permissionReadbackAction = action;
-      const saved = await this.save(run, revision, signal);
+      const saved = await this.save(run, revision2, signal);
       signal?.throwIfAborted();
       return { run: saved, action, call };
     });
   }
   /** Receipt for the durable action and original artifact only. No Unknown manual unlock or replay. */
-  async acceptReceipt(identity2, revision, receipt) {
+  async acceptReceipt(identity2, revision2, receipt) {
     const fixed = structuredClone({ identity: identity2, receipt });
     return this.locked(async () => {
       checkIdentity(fixed.identity);
@@ -1226,7 +1226,7 @@ var LocalStepStore = class _LocalStepStore {
       const receiptHash = contentHash(asJson3(fixed.receipt));
       if (current.fileReceipts?.some((r) => r.receiptHash === receiptHash))
         return { run: loaded, duplicate: true };
-      requireValue(run.revision === revision, "RevisionConflict", "revision");
+      requireValue(run.revision === revision2, "RevisionConflict", "revision");
       requireValue(current.state === "Submitting" || current.state === "WaitingManual" && !current.pausedBy, "ReceiptConflict", "receipt");
       if (listWriteReadback)
         requireValue((!run.cancelled || fixed.receipt.outcome.listFieldsReadback) && current.state === "WaitingManual" && current.result?.status === "Unknown" && current.result.partialReceipts.length === 0, "ListCreateReadbackUnavailable", step.definition.stepKey);
@@ -1259,17 +1259,17 @@ var LocalStepStore = class _LocalStepStore {
         status: result.status,
         ...result.serverRequestId ? { serverRequestId: result.serverRequestId } : {}
       });
-      return { run: await this.save(run, revision), duplicate: false };
+      return { run: await this.save(run, revision2), duplicate: false };
     });
   }
   /** Host callback receives the exact frozen local artifact. It is not encoded transport authority. */
-  handoff(identity2, revision, stepKey, attempt, adapter, signal) {
-    return this.dispatch(identity2, revision, stepKey, attempt, adapter, false, signal);
+  handoff(identity2, revision2, stepKey, attempt, adapter, signal) {
+    return this.dispatch(identity2, revision2, stepKey, attempt, adapter, false, signal);
   }
-  async dispatch(identity2, revision, stepKey, attempt, adapter, requiresRequest, signal) {
+  async dispatch(identity2, revision2, stepKey, attempt, adapter, requiresRequest, signal) {
     const fixed = structuredClone({ identity: identity2, binding: adapter.binding, connection: adapter.connection }), call = adapter.dispatch.bind(adapter);
     return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
+      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
       requireValue(step.definition.objectKind !== "FormReport", "FormReportIdentityReceiptUnconfirmed", "transport");
       requireValue(!isAkAgentKind(step.definition.objectKind), "AkAgentIdentityReceiptUnconfirmed", "transport");
       requireValue(step.definition.objectKind !== "Dashboard", "DashboardIdentityReceiptUnconfirmed", "transport");
@@ -1285,15 +1285,15 @@ var LocalStepStore = class _LocalStepStore {
       try {
         if (signal?.aborted) {
           this.cancel(run);
-          return this.save(run, revision);
+          return this.save(run, revision2);
         }
         await this.restorePrepared(run, step);
         if (signal?.aborted) {
           this.cancel(run);
-          return this.save(run, revision);
+          return this.save(run, revision2);
         }
         this.move(step, "Submitting");
-        const submitting = await this.save(run, revision);
+        const submitting = await this.save(run, revision2);
         const mutable = structuredClone(submitting), submittedStep = this.step(mutable, stepKey, attempt);
         if (signal?.aborted) {
           this.outcome(mutable, submittedStep, {
@@ -1359,9 +1359,9 @@ var LocalStepStore = class _LocalStepStore {
       }
     });
   }
-  submit(identity2, revision, stepKey, attempt, adapter, signal) {
+  submit(identity2, revision2, stepKey, attempt, adapter, signal) {
     const binding = structuredClone(adapter.binding), connection3 = structuredClone(adapter.connection), submit2 = adapter.submit.bind(adapter);
-    return this.dispatch(identity2, revision, stepKey, attempt, { binding, connection: connection3, async dispatch(prepared2, _operationId, signal2) {
+    return this.dispatch(identity2, revision2, stepKey, attempt, { binding, connection: connection3, async dispatch(prepared2, _operationId, signal2) {
       return { result: await submit2(prepared2.request, signal2) };
     } }, true, signal);
   }
@@ -2000,7 +2000,7 @@ var ListCoordinator = class {
     return run;
   }
   /** Host supplied necessary identity read. It neither verifies a save nor attests host authentication. */
-  async attachDefaults(revision, metadata2, missingViewId, missingFormId) {
+  async attachDefaults(revision2, metadata2, missingViewId, missingFormId) {
     const newViewId = missingViewId === void 0 ? void 0 : int64(missingViewId, "missingViewId");
     const newFormId = missingFormId === void 0 ? void 0 : int64(missingFormId, "missingFormId");
     requireValue(newFormId === void 0 || newViewId === void 0, "DefaultRecoveryOutsideScope", "identities");
@@ -2038,10 +2038,10 @@ var ListCoordinator = class {
       ...this.plan.notificationId ? [this.plan.notificationId] : []
     ];
     requireValue(new Set(ids).size === ids.length, "DuplicateListIdentity", "defaults");
-    return this.appendChildren(run, revision, response3, formId, viewId, newFormId === void 0 ? "Update" : "Create", newViewId === void 0 ? "Update" : "Create");
+    return this.appendChildren(run, revision2, response3, formId, viewId, newFormId === void 0 ? "Update" : "Create", newViewId === void 0 ? "Update" : "Create");
   }
   /** Empty observed index permits planned child Create IDs; these IDs are not observed saved defaults. */
-  async initializeChildren(revision, metadata2, identities2) {
+  async initializeChildren(revision2, metadata2, identities2) {
     asJson3({ metadata: metadata2, identities: identities2 });
     const captured = structuredClone({ metadata: metadata2, identities: identities2 });
     const selected2 = object(captured.identities, "identities");
@@ -2064,9 +2064,9 @@ var ListCoordinator = class {
       ...this.plan.notificationId ? [this.plan.notificationId] : []
     ];
     requireValue(new Set(ids).size === ids.length, "DuplicateListIdentity", "identities");
-    return this.appendChildren(run, revision, response3, formId, viewId, "Create");
+    return this.appendChildren(run, revision2, response3, formId, viewId, "Create");
   }
-  appendChildren(run, revision, response3, formId, viewId, operation4, viewOperation = operation4) {
+  appendChildren(run, revision2, response3, formId, viewId, operation4, viewOperation = operation4) {
     const identitySource = { kind: "McpNecessaryIdentityRead", responseHash: contentHash(asJson3(response3)) };
     const definitions = [
       ...this.plan.fields.length ? [{ stepKey: "fields", target: target(this.plan), objectKind: "Fields", operation: "Create", dependencyStepKeys: [rootKey] }] : [],
@@ -2081,12 +2081,12 @@ var ListCoordinator = class {
         dependencyStepKeys: ["display"]
       }] : []
     ];
-    requireValue(run.revision === revision, "RevisionConflict", "revision");
+    requireValue(run.revision === revision2, "RevisionConflict", "revision");
     if (run.steps.length > 1) {
       requireValue(same26(run.steps.slice(1).map((s) => s.definition), definitions), "DefaultIdentityChanged", "steps");
       return run;
     }
-    return this.store.appendSteps(this.identity, revision, definitions);
+    return this.store.appendSteps(this.identity, revision2, definitions);
   }
   receipt(run) {
     const requiredStepKeys = requiredKeys(this.plan), missingStepKeys = requiredStepKeys.filter((k) => !run.steps.some((s) => s.definition.stepKey === k));
@@ -2119,9 +2119,9 @@ var ListCoordinator = class {
   async summary() {
     return this.receipt(await this.run());
   }
-  async resume(revision) {
+  async resume(revision2) {
     await this.run();
-    return this.receipt(await this.store.resume(this.identity, revision));
+    return this.receipt(await this.store.resume(this.identity, revision2));
   }
   /** At most one selected step; no automatic retry, polling, compensation or replacement storage pipeline. */
   async advance(handler) {
@@ -2140,10 +2140,10 @@ var ListCoordinator = class {
       this.advancing = false;
     }
   }
-  async repair(revision, stepKey, attempt) {
+  async repair(revision2, stepKey, attempt) {
     const run = await this.run(), receipt = this.receipt(run), step = run.steps.find((s) => s.definition.stepKey === stepKey);
     requireValue(receipt.status === "RepairRequired" && step && run.steps.find((s) => this.confirmed(s).length === 0) === step, "ListRepairOutsideScope", stepKey);
-    return this.receipt(await this.store.newAttempt(this.identity, revision, stepKey, attempt));
+    return this.receipt(await this.store.newAttempt(this.identity, revision2, stepKey, attempt));
   }
   /** Receipt-confirmed fields from this List's retained request; never reload metadata to supplement identity. */
   fieldContext(run) {
@@ -2184,9 +2184,9 @@ var ListCoordinator = class {
     return this.formContext(await this.run());
   }
   /** Preparation selects only the next unresolved child. Restoration may inspect its original fixed attempt. */
-  async childContext(revision, stepKey, attempt, purpose = "Prepare") {
+  async childContext(revision2, stepKey, attempt, purpose = "Prepare") {
     const run = await this.run(), step = run.steps.find((s) => s.definition.stepKey === stepKey);
-    requireValue(run.revision === revision, "RevisionConflict", "revision");
+    requireValue(run.revision === revision2, "RevisionConflict", "revision");
     requireValue(step && stepKey !== rootKey && currentAttempt(step).attempt === attempt && ["Prepare", "Restore"].includes(purpose), "ListChildOutsideScope", stepKey);
     if (purpose === "Prepare")
       requireValue(!run.cancelled && this.receipt(run).nextStepKey === stepKey, "ListStepPaused", stepKey);
@@ -2196,7 +2196,7 @@ var ListCoordinator = class {
     }), "ListPrefixNotReceiptConfirmed", stepKey);
     return deepFreeze({
       runId: run.identity.runId,
-      revision,
+      revision: revision2,
       stepKey,
       attempt,
       objectKind: step.definition.objectKind,
@@ -2468,19 +2468,19 @@ var NativeViewAdapter = class {
   toolHash(name) {
     return this.identity.environment === "production" ? productionViewToolHashes[name] : nativeViewTools[name].declarationHash;
   }
-  async readHandoff(store, revision, stepKey, attempt, sources, completeLayout = false) {
-    return this.viewReadHandoff(store, revision, stepKey, attempt, sources, completeLayout, completeLayout);
+  async readHandoff(store, revision2, stepKey, attempt, sources, completeLayout = false) {
+    return this.viewReadHandoff(store, revision2, stepKey, attempt, sources, completeLayout, completeLayout);
   }
   /** Complete Filter Update needs its original two snapshots and own body, without a neighboring layout read. */
-  async readFilterHandoff(store, revision, stepKey, attempt, sources) {
+  async readFilterHandoff(store, revision2, stepKey, attempt, sources) {
     requireValue(this.operation === "update", "ViewModeUnsupported", "readFilterHandoff");
-    return this.viewReadHandoff(store, revision, stepKey, attempt, sources, true, false);
+    return this.viewReadHandoff(store, revision2, stepKey, attempt, sources, true, false);
   }
-  async viewReadHandoff(store, revision, stepKey, attempt, sources, complete, layoutIndex) {
+  async viewReadHandoff(store, revision2, stepKey, attempt, sources, complete, layoutIndex) {
     const create = this.operation === "create", name = create ? "appbuilder_list_contract" : "appbuilder_list_object_get";
     const binding = { ...this.binding, operation: create ? "create" : "read", toolName: name, contractHash: sha256(this.toolHash(name)) };
     const read3 = complete ? store.readCompleteViewHandoff : create ? store.readCreateHandoff : store.readHandoff;
-    const handoff2 = await read3.call(store, this.identity, revision, stepKey, attempt, binding, connectionOf(this.identity), sources);
+    const handoff2 = await read3.call(store, this.identity, revision2, stepKey, attempt, binding, connectionOf(this.identity), sources);
     const calls = [
       this.route(handoff2.action, "appbuilder_list_contract", { target: "View", mode: create ? "Create" : "Update" }),
       this.route(handoff2.action, "appbuilder_list_metadata_get", { applicationId: requireListTarget(handoff2.action.target).applicationId, listId: requireListTarget(handoff2.action.target).listId })
@@ -2491,13 +2491,13 @@ var NativeViewAdapter = class {
       calls.push(this.route(handoff2.action, "appbuilder_list_objects_list", { applicationId: requireListTarget(handoff2.action.target).applicationId, listId: requireListTarget(handoff2.action.target).listId }));
     return { ...handoff2, calls, dispatch: "native-host-read-only" };
   }
-  async decodeReads(store, revision, reads) {
-    return (await this.decodeReadsForStep(store, revision, reads)).context;
+  async decodeReads(store, revision2, reads) {
+    return (await this.decodeReadsForStep(store, revision2, reads)).context;
   }
-  async decodeReadsForStep(store, revision, reads) {
+  async decodeReadsForStep(store, revision2, reads) {
     exact(reads, ["action", "contract", "metadata"], ["view", "objects", "views"], "nativeReads");
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === reads.action.stepKey);
-    requireValue(same26(run.identity, this.identity) && run.revision === revision && !run.cancelled && step && currentAttempt(step).state === "Pending" && same26(currentAttempt(step).readAction, reads.action) && reads.action.binding.adapterBinding === native_view_generated_default.adapterBinding && reads.action.binding.operation === (this.operation === "create" ? "create" : "read"), "ReadPreparationBindingMismatch", "reads.action");
+    requireValue(same26(run.identity, this.identity) && run.revision === revision2 && !run.cancelled && step && currentAttempt(step).state === "Pending" && same26(currentAttempt(step).readAction, reads.action) && reads.action.binding.adapterBinding === native_view_generated_default.adapterBinding && reads.action.binding.operation === (this.operation === "create" ? "create" : "read"), "ReadPreparationBindingMismatch", "reads.action");
     const contract3 = parseMcpBody(reads.contract);
     requireListOperation(contract3, "View", this.operation === "create" ? "Create" : "Update");
     const metadata2 = this.metadata(reads.metadata, requireListTarget(reads.action.target));
@@ -2560,9 +2560,9 @@ var NativeViewAdapter = class {
       requireValue(key2 === "Layout" || ["Notification", "WorkflowBundle", "PublicForm"].includes(key2) && data3[key2] === null, "UnexpectedObjectBody", key2);
     return decodeUatView(data3.Layout, target2);
   }
-  async prepareCreate(store, revision, stepKey, attempt, input2, reads, sources) {
+  async prepareCreate(store, revision2, stepKey, attempt, input2, reads, sources) {
     requireValue(this.operation === "create", "ViewModeUnsupported", "prepareCreate");
-    const { step, context: context2 } = await this.decodeReadsForStep(store, revision, reads);
+    const { step, context: context2 } = await this.decodeReadsForStep(store, revision2, reads);
     requireValue(!isDefaultListViewCreate(step), "DefaultListViewRequiresCompleteCreate", "viewInput");
     requireValue(reads.action.stepKey === stepKey && reads.action.attempt === attempt && same26(input2.target, requireListTarget(context2.action.target)) && same26(input2.owner, context2.owner) && same26(input2.fields, context2.fields) && same26(input2.metadataEvidence, context2.metadataEvidence) && same26(input2.layout?.context ?? null, context2.layoutContext ?? null) && input2.readActionHash === context2.readActionHash, "UntrustedCreateMetadata", "input");
     const { currentResources, snapshots } = await currentViewSources(sources);
@@ -2571,7 +2571,7 @@ var NativeViewAdapter = class {
       const current = currentResources.get(snapshot.ref.snapshotHash);
       return snapshot.ref.agentType === "FilterPlanningAgent" ? current.filterSchema() : current.get(layout.schema);
     }));
-    return store.prepareCreate(this.identity, revision, stepKey, attempt, {
+    return store.prepareCreate(this.identity, revision2, stepKey, attempt, {
       input: input2,
       binding: this.binding,
       snapshots: sources,
@@ -2579,12 +2579,12 @@ var NativeViewAdapter = class {
     });
   }
   /** Complete Create uses the original preparer and durable request chain with all observed neighbors retained. */
-  async prepareLayoutCreate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue, standardListPlan) {
+  async prepareLayoutCreate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue, standardListPlan) {
     asJson3({ inputValue: inputValue2, readsValue, sourcesValue, ...standardListPlan === void 0 ? {} : { standardListPlan } });
     const input2 = deepFreeze(structuredClone(inputValue2)), reads = deepFreeze(structuredClone(readsValue)), sources = deepFreeze(structuredClone(sourcesValue));
     standardListPlan = deepFreeze(structuredClone(standardListPlan));
     requireValue(this.operation === "create" && input2.layout && Array.isArray(reads.views), "IncompleteLayoutContext", "Create.reads");
-    const { step, context: context2 } = await this.decodeReadsForStep(store, revision, reads);
+    const { step, context: context2 } = await this.decodeReadsForStep(store, revision2, reads);
     if (isDefaultListViewCreate(step))
       this.checkDefaultListCreate(input2, context2.layoutContext);
     requireValue(reads.action.stepKey === stepKey && reads.action.attempt === attempt && same26(input2.target, requireListTarget(reads.action.target)) && same26(input2.owner, context2.owner) && same26(input2.fields, context2.fields) && same26(input2.metadataEvidence, context2.metadataEvidence) && same26(input2.layout.context, context2.layoutContext) && input2.readActionHash === context2.readActionHash && same26(reads.action.snapshots, sources.map((source3) => source3.ref)), "UntrustedCreateMetadata", "input");
@@ -2606,7 +2606,7 @@ var NativeViewAdapter = class {
       requireValue(object(definition.Ext1, "View.Ext1").Url === STANDARD_LIST_DEFAULT_VIEW_URL, "StandardListDefaultViewUrlUnavailable", "View.Ext1.Url");
     }
     const request = this.layoutCreateRequest(input2, reads, prepared2.prepared, standardListPlan);
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, sources);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, sources);
   }
   layoutCreateRequest(input2, reads, prepared2, standardListPlan) {
     const original = fixPreparedViewCreate(prepared2, input2, this.binding, reads.action.snapshots.map((source3) => source3.snapshotHash), VIEW_CREATE_REVISION_20261106_RULES_HASH);
@@ -2653,17 +2653,17 @@ var NativeViewAdapter = class {
       validation: { ...original.validation, candidateHash: contentHash(asJson3(candidate3)) }
     });
   }
-  async prepareUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
-    return this.prepareNativeUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue, this.trustedNativeDateHostService !== void 0);
+  async prepareUpdate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
+    return this.prepareNativeUpdate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue, this.trustedNativeDateHostService !== void 0);
   }
-  async prepareFilterUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
-    return this.prepareNativeUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue, true);
+  async prepareFilterUpdate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
+    return this.prepareNativeUpdate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue, true);
   }
-  async prepareNativeUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue, complete) {
+  async prepareNativeUpdate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue, complete) {
     asJson3({ inputValue: inputValue2, readsValue, sourcesValue });
     const input2 = deepFreeze(structuredClone(inputValue2)), reads = deepFreeze(structuredClone(readsValue)), sources = deepFreeze(structuredClone(sourcesValue));
     requireValue(this.operation === "update" && reads.view, "ViewModeUnsupported", "prepareUpdate");
-    const context2 = await this.decodeReads(store, revision, reads), decoded = this.decodeView(reads.view, requireListTarget(reads.action.target));
+    const context2 = await this.decodeReads(store, revision2, reads), decoded = this.decodeView(reads.view, requireListTarget(reads.action.target));
     requireValue(reads.action.stepKey === stepKey && reads.action.attempt === attempt && same26(input2.target, requireListTarget(reads.action.target)) && same26(input2.baseline, decoded.definition) && same26(input2.fields, { listId: input2.target.listId, values: context2.metadata.updateFields }) && same26(input2.baselineEvidence, { source: "McpRead", complete: true, contentHash: contentHash(asJson3(decoded.definition)) }) && same26(reads.action.snapshots, sources.map((source3) => source3.ref)), "UntrustedViewBaseline", "input");
     const { snapshots, currentResources } = await currentViewSources(sources);
     if (complete) {
@@ -2677,13 +2677,13 @@ var NativeViewAdapter = class {
         ...await this.captureDateOptions(),
         ...this.logger ? { logger: this.logger } : {}
       }).prepareFilterUpdate(input2, text(object(decoded.wire, "baseline").LayoutView, "LayoutView"));
-      return store.prepareRequest(this.identity, revision, stepKey, attempt, this.filterUpdateRequest(input2, reads, result.prepared), sources);
+      return store.prepareRequest(this.identity, revision2, stepKey, attempt, this.filterUpdateRequest(input2, reads, result.prepared), sources);
     }
     await Promise.all(snapshots.map((snapshot) => {
       const current = currentResources.get(snapshot.ref.snapshotHash);
       return snapshot.ref.agentType === "FilterPlanningAgent" ? current.filterSchema() : current.get(nativeLayoutResources(input2.baseline.Type).schema);
     }));
-    return store.prepareView(this.identity, revision, stepKey, attempt, {
+    return store.prepareView(this.identity, revision2, stepKey, attempt, {
       input: input2,
       binding: this.binding,
       snapshots: sources,
@@ -2691,8 +2691,8 @@ var NativeViewAdapter = class {
     });
   }
   /** Follow the observed same-list index once to collect necessary neighboring view definitions. */
-  async layoutNeighborReadHandoff(store, revision, reads) {
-    const fixed = deepFreeze(structuredClone(reads)), context2 = await this.decodeReads(store, revision, fixed);
+  async layoutNeighborReadHandoff(store, revision2, reads) {
+    const fixed = deepFreeze(structuredClone(reads)), context2 = await this.decodeReads(store, revision2, fixed);
     requireValue(context2.layoutContext, "IncompleteLayoutContext", "reads");
     if (this.operation === "update") {
       requireValue(fixed.view, "IncompleteLayoutContext", "view");
@@ -2740,10 +2740,10 @@ var NativeViewAdapter = class {
       IsSystem: field.IsSystem === true
     }));
   }
-  async prepareLayoutUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
+  async prepareLayoutUpdate(store, revision2, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
     asJson3({ inputValue: inputValue2, readsValue, sourcesValue });
     const supplied = structuredClone(inputValue2), reads = deepFreeze(structuredClone(readsValue)), sources = deepFreeze(structuredClone(sourcesValue));
-    const context2 = await this.decodeReads(store, revision, reads);
+    const context2 = await this.decodeReads(store, revision2, reads);
     const target2 = requireListTarget(reads.action.target);
     const full = context2.layoutUpdateBaseline && reads.view ? { decoded: this.decodeView(reads.view, target2), context: context2.layoutUpdateBaseline.context } : this.completeLayoutReads(reads, target2);
     let input2;
@@ -2789,7 +2789,7 @@ var NativeViewAdapter = class {
         checkedPaths: candidate3.input.changedPaths
       }
     });
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, sources);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, sources);
   }
   listReads(reads, target2) {
     exact(reads, ["contract", "metadata", "view"], [], "reads");
@@ -2800,21 +2800,21 @@ var NativeViewAdapter = class {
     requireValue(decoded.definition.IsDefault === true, "ListViewOutsideScope", "IsDefault");
     return decoded;
   }
-  async bindListReads(store, revision, stepKey, attempt, reads, sources, plan2) {
+  async bindListReads(store, revision2, stepKey, attempt, reads, sources, plan2) {
     asJson3({ reads, sources, plan: plan2 });
     const fixed = deepFreeze(structuredClone({ reads, sources, plan: plan2 }));
-    const child3 = await new ListCoordinator(store, this.identity, fixed.plan).childContext(revision, stepKey, attempt);
+    const child3 = await new ListCoordinator(store, this.identity, fixed.plan).childContext(revision2, stepKey, attempt);
     requireValue(this.operation === "update" && child3.objectKind === "View", "ListChildOutsideScope", stepKey);
     this.listReads(fixed.reads, child3.target);
-    return store.bindDefaultViewReads(this.identity, revision, stepKey, attempt, this.binding, fixed.sources);
+    return store.bindDefaultViewReads(this.identity, revision2, stepKey, attempt, this.binding, fixed.sources);
   }
-  async prepareListColumns(store, revision, stepKey, attempt, reads, sources, input2, plan2) {
+  async prepareListColumns(store, revision2, stepKey, attempt, reads, sources, input2, plan2) {
     asJson3({ reads, sources, input: input2, plan: plan2 });
     const fixed = deepFreeze(structuredClone({ reads, sources, input: input2, plan: plan2 }));
-    const child3 = await new ListCoordinator(store, this.identity, fixed.plan).childContext(revision, stepKey, attempt);
+    const child3 = await new ListCoordinator(store, this.identity, fixed.plan).childContext(revision2, stepKey, attempt);
     requireValue(this.operation === "update" && child3.objectKind === "View", "ListChildOutsideScope", stepKey);
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey), action = step && currentAttempt(step).readAction;
-    requireValue(run.revision === revision && action && same26(action.snapshots, fixed.sources.map((s) => s.ref)) && fixed.sources.length === 1, "ReadPreparationBindingMismatch", "reads");
+    requireValue(run.revision === revision2 && action && same26(action.snapshots, fixed.sources.map((s) => s.ref)) && fixed.sources.length === 1, "ReadPreparationBindingMismatch", "reads");
     const decoded = this.listReads(fixed.reads, child3.target), built = prepareListViewColumns(child3.target, decoded.definition, child3.fields, fixed.input, []);
     const context2 = JSON.stringify({ plan: fixed.plan, input: fixed.input, baselineWire: decoded.wire });
     const candidate3 = {
@@ -2842,11 +2842,11 @@ var NativeViewAdapter = class {
         checkedPaths: ["/LayoutView/layout"]
       }
     });
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, fixed.sources);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, fixed.sources);
   }
-  async fixed(store, revision, stepKey, attempt, checkRevision = true) {
+  async fixed(store, revision2, stepKey, attempt, checkRevision = true) {
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey), current = step && currentAttempt(step);
-    requireValue(same26(run.identity, this.identity) && (!checkRevision || run.revision === revision) && current?.attempt === attempt && current.prepared?.request, "MissingFixedRequest", "request");
+    requireValue(same26(run.identity, this.identity) && (!checkRevision || run.revision === revision2) && current?.attempt === attempt && current.prepared?.request, "MissingFixedRequest", "request");
     const request = current.prepared.request;
     const createContexts = request.candidate.input.resources.filter((resource) => resource.relativePath === layoutCreateContextPath);
     const layoutContexts = request.candidate.input.resources.filter((resource) => resource.relativePath === layoutUpdateContextPath);
@@ -2931,17 +2931,17 @@ var NativeViewAdapter = class {
       expected.ListID = target2.listId;
     requireValue(args.applicationId === target2.applicationId && args.listId === target2.listId && args.kind === "View" && input2.Mode === (this.operation === "create" ? "Create" : "Update") && input2.ObjectId === target2.objectId && same26(decoded.definition, expected), "CodecCandidateMismatch", "request");
   }
-  async submitHandoff(store, revision, stepKey, attempt) {
-    await this.fixed(store, revision, stepKey, attempt);
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", this.binding, connectionOf(this.identity));
+  async submitHandoff(store, revision2, stepKey, attempt) {
+    await this.fixed(store, revision2, stepKey, attempt);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", this.binding, connectionOf(this.identity));
   }
-  async restorePrepared(store, revision, stepKey, attempt) {
-    return deepFreeze(structuredClone((await this.fixed(store, revision, stepKey, attempt)).request));
+  async restorePrepared(store, revision2, stepKey, attempt) {
+    return deepFreeze(structuredClone((await this.fixed(store, revision2, stepKey, attempt)).request));
   }
-  async dispatchGate(store, revision, action) {
+  async dispatchGate(store, revision2, action) {
     requireValue(same26(action.identity, this.identity) && same26(action.binding, this.binding), "FileActionMismatch", "action");
-    await this.fixed(store, revision, action.stepKey, action.attempt);
-    const claim = await store.claimNativeDispatch(this.identity, revision, action);
+    await this.fixed(store, revision2, action.stepKey, action.attempt);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, action);
     return { ...claim, call: this.route(action, "appbuilder_list_object_write", claim.request.arguments), dispatch: "native-host-once", authorization: "required-at-host" };
   }
   receipt(response3, target2) {
@@ -2965,9 +2965,9 @@ var NativeViewAdapter = class {
     }
     return validateResult({ ...result, partialReceipts, ...response3.serverRequestId ? { serverRequestId: response3.serverRequestId } : {} });
   }
-  async acceptResponse(store, revision, action, response3) {
+  async acceptResponse(store, revision2, action, response3) {
     requireValue(same26(action.identity, this.identity) && same26(action.binding, this.binding) && action.kind === "Submit", "FileActionMismatch", "action");
-    const { step } = await this.fixed(store, revision, action.stepKey, action.attempt, false);
+    const { step } = await this.fixed(store, revision2, action.stepKey, action.attempt, false);
     requireValue(same26(currentAttempt(step).fileAction, action), "FileActionMismatch", "action");
     const result = this.receipt(response3, requireListTarget(action.target));
     this.logger?.log({
@@ -2995,7 +2995,85 @@ var NativeViewAdapter = class {
       },
       details: { invalidPaths: result.error?.paths ?? [], automaticReadback: false, automaticReplay: false }
     });
-    return store.acceptReceipt(this.identity, revision, { action, outcome: { result } });
+    return store.acceptReceipt(this.identity, revision2, { action, outcome: { result } });
   }
 };
-export { requireListOperation, listCurrentResources, readListFieldFormulaResources, basicListPlanHash, ListCoordinator, LocalStepStore, formValidationFields, resolveStandardListDefaultFields, planStandardListDefaults, assertStandardListDefaultForm, readUnboundListFormDisplay, readWorkflowFormulaResources, readCompleteWorkflowResources, readStandaloneApprovalWorkflowResources, listOperationMismatches, STANDARD_LIST_DEFAULT_VIEW_URL, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback, DOCUMENT_CREATE_CONFIRMATION_HASH, validateDocumentCreateSubmission, basicListRootStep, readCompleteWorkflowExpressionResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, schemaValidationDiagnostic };
+
+// dist/runtime/list-field-resources.js
+import { randomUUID as randomUUID5 } from "node:crypto";
+function fieldResourcePaths(type3) {
+  return [`samples/datalist/field/${type3}/default.json`, `schemas/datalist/field/${type3}/schema.json`];
+}
+function checkListFieldDesign(fields) {
+  const incomplete = [];
+  for (const [index, field] of fields.entries()) {
+    const path = `fields[${index}]`;
+    requireValue(field && typeof field.type === "string", "InvalidListFieldType", path + ".type");
+    if (field.type === "calculated-column" && !hasCalculatedFieldFormula(field))
+      incomplete.push({ id: "Fields/Create", ...field.displayName ? { fieldName: field.displayName } : {}, path: path + ".rules", compatible: false });
+    if (field.type !== "calculated-column" && !Object.hasOwn(DATA_LIST_FIELD_METADATA, field.type)) {
+      return { code: "InvalidListFieldType", operations: [{
+        id: "Fields/Create",
+        ...field.displayName ? { fieldName: field.displayName } : {},
+        path: `fields[${index}].type`,
+        type: field.type,
+        candidates: field.type === "date" ? ["datepicker"] : [],
+        compatible: false
+      }] };
+    }
+  }
+  if (incomplete.length)
+    return { code: "ListFieldFormulaDefinitionRequired", operations: incomplete };
+}
+async function checkListFieldResources(fields, current) {
+  const invalid2 = checkListFieldDesign(fields);
+  if (invalid2)
+    return invalid2;
+  const inventory = new Set(current.manifest.sourceInventory.resources.map((file) => file.path));
+  const paths = /* @__PURE__ */ new Set();
+  for (const [index, field] of fields.entries()) {
+    const required3 = fieldResourcePaths(field.type);
+    const missing = required3.filter((path) => !inventory.has(path));
+    if (missing.length)
+      return { code: "MissingRequiredResource", operations: [{
+        id: "Fields/Create",
+        ...field.displayName ? { fieldName: field.displayName } : {},
+        path: `fields[${index}].type`,
+        type: field.type,
+        missing,
+        compatible: false
+      }] };
+    for (const path of required3)
+      paths.add(path);
+  }
+  const resources = await Promise.all([...paths].map(async (path) => {
+    const { relativePath, contentHash: contentHash2, content, kind } = await current.get(path);
+    requireValue(kind === "Schema" || kind === "Sample", "UnsupportedResourceKind", path);
+    return { relativePath, contentHash: contentHash2, content, kind };
+  }));
+  for (const [index, field] of fields.entries()) {
+    try {
+      validateListFieldCreateRules(field, resources, randomUUID5);
+    } catch (error2) {
+      if (!(error2 instanceof ProtocolError))
+        throw error2;
+      return { code: error2.code, operations: [{
+        id: "Fields/Create",
+        ...field.displayName ? { fieldName: field.displayName } : {},
+        path: `fields[${index}]`,
+        reason: error2.path,
+        compatible: false
+      }] };
+    }
+  }
+}
+
+// dist/runtime/field-date-preparation.js
+function captureListFieldDatePreparation(fields, context2) {
+  if (!fields.some((field) => field.type === "datepicker" && field.rules?.date_type === "0"))
+    return {};
+  const timestamp = context2 && Object.hasOwn(context2, "currentTime") ? context2.currentTime : (/* @__PURE__ */ new Date()).toISOString();
+  requireValue(typeof timestamp === "string", "InvalidTenantDateContext", "currentTime");
+  return { currentTime: timestamp, ...context2?.timeZone === void 0 ? {} : { timeZone: structuredClone(asJson3(context2.timeZone)) } };
+}
+export { requireListOperation, listCurrentResources, fieldResourcePaths, readListFieldFormulaResources, captureListFieldDatePreparation, basicListPlanHash, ListCoordinator, LocalStepStore, formValidationFields, resolveStandardListDefaultFields, planStandardListDefaults, assertStandardListDefaultForm, readUnboundListFormDisplay, readWorkflowFormulaResources, readCompleteWorkflowResources, readStandaloneApprovalWorkflowResources, checkListFieldDesign, checkListFieldResources, listOperationMismatches, STANDARD_LIST_DEFAULT_VIEW_URL, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback, DOCUMENT_CREATE_CONFIRMATION_HASH, validateDocumentCreateSubmission, basicListRootStep, readCompleteWorkflowExpressionResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, schemaValidationDiagnostic };

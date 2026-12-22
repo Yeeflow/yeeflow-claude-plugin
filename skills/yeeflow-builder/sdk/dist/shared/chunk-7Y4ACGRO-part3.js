@@ -1,5 +1,5 @@
-import "./chunk-HMZI7FQZ-part2.js";
-import { nativeUnicodeRanges, NativeSchemaBuildError, nativeRecord, nativeNumber, nativeIsString, nativeProperty, nativeString, nativeEntries, nativeNumberText, nativeCounter, nativeValueText, NativeJsonValueError, nativeIsInteger, nativeHasOwn, nativeDuplicates, ProtocolError, import_fast_uri, cloneNativeValue, nativeKeys, nativeFirstProperty, nativeEquivalent, nativeNumberCompare, nativeDivides, nativePropertyCount, canonicalJson, assertJson, import__2, import__, import_ajv, json_schema_draft_06_default, import_ajv_formats, readNativeValue, requireValue, object, requireFixedResource } from "./chunk-HMZI7FQZ-part2.js";
+import "./chunk-7Y4ACGRO-part2.js";
+import { nativeUnicodeRanges, NativeSchemaBuildError, nativeRecord, nativeNumber, nativeIsString, nativeProperty, nativeString, nativeEntries, nativeNumberText, nativeCounter, nativeValueText, NativeJsonValueError, nativeIsInteger, nativeHasOwn, nativeDuplicates, ProtocolError, import_fast_uri, cloneNativeValue, nativeKeys, nativeFirstProperty, nativeEquivalent, nativeNumberCompare, nativeDivides, nativePropertyCount, canonicalJson, assertJson, import__2, import__, import_ajv, json_schema_draft_06_default, import_ajv_formats, readNativeValue, requireValue, object, requireFixedResource } from "./chunk-7Y4ACGRO-part2.js";
 
 
 // dist/core/native-regex-data.js

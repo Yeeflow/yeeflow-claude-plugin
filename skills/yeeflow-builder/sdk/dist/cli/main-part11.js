@@ -1,11 +1,12 @@
 import "./main-part10.js";
 import { checkIdentity, connectionOf, same26, fixRequest, asJson3, currentAttempt, workflowLifecycleSummary, dependsOn, nextWorkflowLifecyclePhase, workflowLifecycleCallData, LocalWriter, readPrivate, errorCode, atomicReplace, privateDirectory } from "./main-part6.js";
 import { deepFreeze, requireValue, candidate, normalizedScopes, scopeAllows, isScheduledWorkflowExecutionInput, registeredTool, scheduledDraftContractHash, assertJson, prepareScheduledWorkflow, parseMcpBody, validateCustomCode, exact, contentDigest, readControlSchemaBehavior, object, validateWorkflowPermissionSnapshot, text, sha256, normalizeApprovalComponentRead, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, int64, matchesMcpEndpoint, isNativeHost, decodeDashboardCarrier, requireDashboardCarrierSourceExtension, prepareDashboardPageUpdate, decodeFormReportCarrier, native_form_report_generated_default, workflowIdentifier, formReportViewSample, formReportListViewSample, canonicalJson, isBuilderWhitespace, trimBuilderWhitespace, PORTAL_SETTINGS_RESOURCE_PATHS } from "./main-part0.js";
-import { NativeWorkflowAdapter, listWorkflowBundleResources, NativeScheduledWorkflowAdapter, scheduledWorkflowScopes, scheduledWorkflowDraftResources, validateNativePortalGrantMutation, validatePortalInitialize, portalSectionRead, portalConnectionHash, portalRequestHash, preparePortalInitialize, portalDomainCheck, portalSummaryRead, observePortalSummary, portalInfoRead, preparePortalInfoUpdate, portalDashboardRead, portalGrantListRead, prepareNativePortalGrantMutation, portalResourceTarget, preparePortalSectionUpdate, observeUnknownPortalWrite, observePortalWrite, comparePortalWriteReadback, portalListOperationBits } from "./main-part9.js";
+import { NativeWorkflowAdapter } from "./main-part8.js";
 import { workflowSaveContractHash, workflowSaveToolHash, WORKFLOW_NATIVE_SAVE_BINDING, WORKFLOW_EXECUTION_BINDING, workflowExecutionArguments, issueWorkflowExecutionAuthority, createCatalogSnapshot, restoreCatalogSnapshot, workflowPrincipalFromReads, workflowNativeSaveResponse, workflowSimulationResponse, LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowExecutionArguments, listWorkflowSaveResponse, captureAppPluginPublication, withWorkflowDraftEditAuthority, workflowPrincipalFromCurrentUser, assertCliRelease, native_fields_generated_default } from "./main-part3.js";
 import { workflowNativeFactsHash, workflowNodeContextSnapshot, workflowNodeFinalizedContext, validateNativeApprovalDefinition, workflowNodeRunValidation, scheduledWorkflowSaveToolHash, SCHEDULED_WORKFLOW_DRAFT_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, SCHEDULED_WORKFLOW_EXECUTION_BINDING, scheduledNativeContractHash, scheduledWorkflowExecutionArguments, scheduledConstructionFactsHash, isNativeScheduledDraftInput, approvalWorkflowInitialViewport, prepareScheduledDraftCreate, prepareScheduledDraftRename, captureCatalogLock, validateScheduledDraftParent, scheduledDraftSaveResponse, DATA_REPORT_PARENT_BINDING, DATA_REPORT_DRAFT_BINDING, dataReportSaveToolHash, dataReportExecutionBinding, DATA_REPORT_EXECUTION_BINDING, dataReportDraftResources, prepareDataReportDraft, dataReportNativeFactsHash, validateDataReportDraftParent, dataReportExecutionArguments, isNativeDataReportDraftInput, dataReportDraftSaveResponse, dataReportScopes, dataReportSimulationResponse, dashboardSaveToolHash, dashboardExecutionBinding, DASHBOARD_EXECUTION_BINDING, dashboardNativeFactsHash2, dashboardExecutionArguments, dashboardSimulationResponse, openCurrentResourceAuthority, encodeExistingSchedule, encodeScheduledDraftSettingsEdit, native_workflow_generated_default, prepareNativeDashboardUpdate, prepareCurrentDataReportGraphSave, prepareScopedFormReportViewColumns, prepareScopedFormReportViews, prepareScopedFormReportUpdate } from "./main-part2.js";
 import { contentHash, DASHBOARD_SAVE_BINDING, prepareDashboardSave, validateDashboardSaveParent, isNativeDashboardSaveInput, dashboardSaveResponse, akAgentObjectId, AKAGENT_SAVE_BINDINGS, akAgentSaveToolHash, akAgentExecutionBinding, AKAGENT_EXECUTION_BINDINGS, prepareAkAgentSave, akAgentNativeFactsHash, validateAkAgentSaveParent, anyAkAgentExecutionArguments, isNativeAkAgentSaveInput, akAgentSaveResponse, prepareNativeAkAgentUpdate, akAgentExecutionArguments, akAgentSimulationResponse, canonicalReleaseJson, resourceDigest, native_data_report_generated_default, dashboard_native_schema_generated_default, inspectDataReportDraftBaseline, data_report_native_schema_generated_default, projectDataReportBaselineDefinition } from "./main-part1.js";
 import { readStandaloneApprovalWorkflowResources, readCompleteWorkflowResources } from "./main-part7.js";
+import { listWorkflowBundleResources, NativeScheduledWorkflowAdapter, scheduledWorkflowScopes, scheduledWorkflowDraftResources, validateNativePortalGrantMutation, validatePortalInitialize, portalSectionRead, portalConnectionHash, portalRequestHash, preparePortalInitialize, portalDomainCheck, portalSummaryRead, observePortalSummary, portalInfoRead, preparePortalInfoUpdate, portalDashboardRead, portalGrantListRead, prepareNativePortalGrantMutation, portalResourceTarget, preparePortalSectionUpdate, observeUnknownPortalWrite, observePortalWrite, comparePortalWriteReadback, portalListOperationBits } from "./main-part9.js";
 import { NativeDataReportAdapter, NativeDashboardAdapter, captureDashboardCatalogEntry, dashboardPageResources, dashboardScopes, NativeAgentAdapter, NativeCopilotAdapter, captureAkAgentCatalogEntry, akAgentResources, akAgentScopes, withWorkflowHostAction, recordWorkflowPublication, verifyWorkflowPublicationBaseline, ensureNoWorkflowPublicationClaim, projectDashboardTableSource, projectDataReportGraphSource, formReportResources, projectFormReportSource } from "./main-part10.js";
 
 
@@ -58,7 +59,7 @@ var NativeWorkflowStoreAdapter = class {
       adapterBinding: native ? WORKFLOW_NATIVE_SAVE_BINDING : WORKFLOW_EXECUTION_BINDING
     });
   }
-  async prepare(store, revision, stepKey, attempt, catalog, parentApp, preparation, definition, resources, scopes, signal, native = false, builderBindings, nodeContext) {
+  async prepare(store, revision2, stepKey, attempt, catalog, parentApp, preparation, definition, resources, scopes, signal, native = false, builderBindings, nodeContext) {
     signal?.throwIfAborted();
     const releaseDirectory = catalog.releaseDirectory;
     const operation4 = definition.operation === "Create" ? "Create" : "Update";
@@ -100,9 +101,9 @@ var NativeWorkflowStoreAdapter = class {
         checkedPaths: input2.changedPaths
       }
     });
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal, authority);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal, authority);
   }
-  async prepareCreate(store, revision, stepKey, attempt, catalog, parentApp, reads, input2, scopes, signal, mode = "Simulation") {
+  async prepareCreate(store, revision2, stepKey, attempt, catalog, parentApp, reads, input2, scopes, signal, mode = "Simulation") {
     requireValue(mode === "Simulation" || mode === "Native", "WorkflowPreparationModeInvalid", "mode");
     signal?.throwIfAborted();
     const fixed = deepFreeze(structuredClone({ parentApp, reads, input: input2, scopes }));
@@ -112,7 +113,7 @@ var NativeWorkflowStoreAdapter = class {
     const definitionJson = snapshot.candidate.createDefinition;
     requireValue(definitionJson, "WorkflowDefinitionRequired", "definitionJson");
     const nodeContext = this.workflow.nodeContextForPreparation(context2);
-    return this.prepare(store, revision, stepKey, attempt, catalog, fixed.parentApp, {
+    return this.prepare(store, revision2, stepKey, attempt, catalog, fixed.parentApp, {
       kind: "Create",
       input: {
         ...fixed.input.workflow,
@@ -124,13 +125,13 @@ var NativeWorkflowStoreAdapter = class {
       reads: asJson3(fixed.reads)
     }, context2.candidate, snapshot.candidate.resources, fixed.scopes, signal, mode === "Native", snapshot.builderBindings, nodeContext);
   }
-  async prepareRename(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal, mode = "Simulation") {
+  async prepareRename(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal, mode = "Simulation") {
     requireValue(mode === "Simulation" || mode === "Native", "WorkflowPreparationModeInvalid", "mode");
     signal?.throwIfAborted();
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes }));
     const context2 = await this.workflow.prepareNativeRenameContext(catalog, fixed.input, fixed.scopes, signal);
     requireValue(context2.source.operation === "Rename", "WorkflowPreparationMismatch", "source");
-    return this.prepare(store, revision, stepKey, attempt, catalog, fixed.parentApp, {
+    return this.prepare(store, revision2, stepKey, attempt, catalog, fixed.parentApp, {
       kind: "Rename",
       baseline: fixed.input.baseline,
       name: fixed.input.name,
@@ -138,10 +139,10 @@ var NativeWorkflowStoreAdapter = class {
     }, context2.candidate, context2.source.resources, fixed.scopes, signal, mode === "Native", context2.source.builderBindings);
   }
   /** Reloads the original attempt, complete source release and caller scopes. It cannot select today's definition. */
-  async restorePrepared(store, revision, stepKey, attempt, scopes, signal) {
+  async restorePrepared(store, revision2, stepKey, attempt, scopes, signal) {
     signal?.throwIfAborted();
     const fixedScopes = deepFreeze([...scopes]), run = await store.loadRun(this.identity.runId);
-    requireValue(run.revision === revision && same26(run.identity, this.identity), "WorkflowRunBindingMismatch", "run");
+    requireValue(run.revision === revision2 && same26(run.identity, this.identity), "WorkflowRunBindingMismatch", "run");
     const step = run.steps.find((s) => s.definition.stepKey === stepKey);
     requireValue(step, "UnknownStep", stepKey);
     const state2 = currentAttempt(step), request = state2.prepared?.request;
@@ -182,57 +183,57 @@ var NativeWorkflowStoreAdapter = class {
     signal?.throwIfAborted();
     return { run, step, state: state2, request, input: input2, authority };
   }
-  async simulationHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const fixed = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async simulationHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixed = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(fixed.request.binding.adapterBinding === WORKFLOW_EXECUTION_BINDING, "WorkflowSimulationBindingRequired", "request");
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity), signal, fixed.authority);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity), signal, fixed.authority);
     await this.abortBarrier(store, handoff2.run.revision, signal);
     return { ...handoff2, mode: "WorkflowSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async claimSimulation(store, revision, action, scopes, signal) {
+  async claimSimulation(store, revision2, action, scopes, signal) {
     const fixedAction = deepFreeze(structuredClone(action));
-    const fixed = await this.restorePrepared(store, revision, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
+    const fixed = await this.restorePrepared(store, revision2, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
     requireValue(same26(fixedAction, fixed.state.fileAction), "FileActionMismatch", "action");
-    const claim = await store.claimWorkflowSimulation(this.identity, revision, fixedAction, signal, fixed.authority);
+    const claim = await store.claimWorkflowSimulation(this.identity, revision2, fixedAction, signal, fixed.authority);
     await this.abortBarrier(store, claim.run.revision, signal);
     return { ...claim, mode: "WorkflowSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async abortBarrier(store, revision, signal) {
+  async abortBarrier(store, revision2, signal) {
     if (signal?.aborted) {
-      const cancelled = await store.cancelRun(this.identity, revision);
+      const cancelled = await store.cancelRun(this.identity, revision2);
       await store.resume(this.identity, cancelled.revision);
       signal.throwIfAborted();
     }
   }
-  async submitHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const fixed = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async submitHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixed = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(fixed.request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING, "WorkflowNativeSaveContractRequired", "request");
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity), signal, fixed.authority);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity), signal, fixed.authority);
     await this.abortBarrier(store, handoff2.run.revision, signal);
     return handoff2;
   }
   /** Durable native claim precedes exposure of the one exact registered call. Old simulations remain closed. */
-  async dispatchGate(store, revision, action, scopes, signal) {
+  async dispatchGate(store, revision2, action, scopes, signal) {
     const fixedAction = deepFreeze(structuredClone(action));
-    const fixed = await this.restorePrepared(store, revision, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
+    const fixed = await this.restorePrepared(store, revision2, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
     requireValue(fixed.request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING, "WorkflowIdentityReceiptUnconfirmed", "transport");
     requireValue(same26(fixedAction, fixed.state.fileAction), "FileActionMismatch", "action");
-    const claim = await store.claimNativeDispatch(this.identity, revision, fixedAction, signal, fixed.authority);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, fixedAction, signal, fixed.authority);
     await this.abortBarrier(store, claim.run.revision, signal);
     return { ...claim, call: { registeredToolName: registeredTool("appbuilder_component_save"), arguments: claim.request.arguments } };
   }
-  async acceptResponse(store, revision, action, response3, scopes) {
+  async acceptResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    const restored = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const restored = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(restored.request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING && same26(fixed.action, restored.state.fileAction), "WorkflowNativeSaveContractRequired", "action");
-    return store.acceptReceipt(this.identity, revision, {
+    return store.acceptReceipt(this.identity, revision2, {
       action: fixed.action,
       outcome: workflowNativeSaveResponse(restored.input, restored.request.requestHash, asJson3(fixed.response))
     });
   }
-  async submitOnce(store, revision, action, call, scopes, signal) {
+  async submitOnce(store, revision2, action, call, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ action, scopes })), callback = call;
-    const claim = await this.dispatchGate(store, revision, fixed.action, fixed.scopes, signal);
+    const claim = await this.dispatchGate(store, revision2, fixed.action, fixed.scopes, signal);
     let response3;
     try {
       signal?.throwIfAborted();
@@ -245,35 +246,35 @@ var NativeWorkflowStoreAdapter = class {
       run = await store.cancelRun(this.identity, run.revision);
     return this.acceptResponse(store, run.revision, fixed.action, response3, fixed.scopes);
   }
-  async confirmedSource(store, revision, stepKey, attempt, scopes, signal) {
-    const fixed = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async confirmedSource(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixed = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     if (fixed.request.binding.adapterBinding !== WORKFLOW_NATIVE_SAVE_BINDING)
       return null;
     return store.confirmedSubmission(this.identity.runId, stepKey, attempt);
   }
-  async initializeLifecycle(store, revision, stepKey, attempt, input2, scopes, signal) {
+  async initializeLifecycle(store, revision2, stepKey, attempt, input2, scopes, signal) {
     requireValue(this.lifecycleEnabled, "WorkflowLifecycleNotInRelease", "release");
     const fixed = deepFreeze(structuredClone({ input: input2, scopes }));
-    await this.restorePrepared(store, revision, stepKey, attempt, fixed.scopes, signal);
-    return store.initializeWorkflowLifecycle(this.identity, revision, stepKey, attempt, fixed.input, signal);
+    await this.restorePrepared(store, revision2, stepKey, attempt, fixed.scopes, signal);
+    return store.initializeWorkflowLifecycle(this.identity, revision2, stepKey, attempt, fixed.input, signal);
   }
-  async lifecycleNext(store, revision, scopes, signal) {
+  async lifecycleNext(store, revision2, scopes, signal) {
     requireValue(this.lifecycleEnabled, "WorkflowLifecycleNotInRelease", "release");
     const fixedScopes = deepFreeze([...scopes]), run = await store.loadRun(this.identity.runId), lifecycle = run.workflowLifecycle;
     requireValue(lifecycle, "WorkflowLifecycleUnavailable", "run");
-    await this.restorePrepared(store, revision, lifecycle.sourceStepKey, lifecycle.sourceAttempt, fixedScopes, signal);
+    await this.restorePrepared(store, revision2, lifecycle.sourceStepKey, lifecycle.sourceAttempt, fixedScopes, signal);
     const summary2 = workflowLifecycleSummary(run);
     if (summary2.status !== "Ready")
       return { run, summary: summary2, call: null };
-    const claim = await store.claimWorkflowLifecycle(this.identity, revision, signal);
+    const claim = await store.claimWorkflowLifecycle(this.identity, revision2, signal);
     return { ...claim, summary: workflowLifecycleSummary(claim.run) };
   }
-  async acceptLifecycleResponse(store, revision, actionRef, response3, scopes) {
+  async acceptLifecycleResponse(store, revision2, actionRef, response3, scopes) {
     requireValue(this.lifecycleEnabled, "WorkflowLifecycleNotInRelease", "release");
     const fixed = deepFreeze(structuredClone({ actionRef, response: response3, scopes })), run = await store.loadRun(this.identity.runId), lifecycle = run.workflowLifecycle;
     requireValue(lifecycle, "WorkflowLifecycleUnavailable", "run");
-    await this.restorePrepared(store, revision, lifecycle.sourceStepKey, lifecycle.sourceAttempt, fixed.scopes);
-    return store.acceptWorkflowLifecycleResponse(this.identity, revision, fixed.actionRef, asJson3(fixed.response));
+    await this.restorePrepared(store, revision2, lifecycle.sourceStepKey, lifecycle.sourceAttempt, fixed.scopes);
+    return store.acceptWorkflowLifecycleResponse(this.identity, revision2, fixed.actionRef, asJson3(fixed.response));
   }
   /** The host transports exact plugin-generated calls; the original Run owns progress and all raw outcomes. */
   async runLifecycle(store, call, scopes, signal) {
@@ -304,18 +305,18 @@ var NativeWorkflowStoreAdapter = class {
       }
     }
   }
-  async acceptSimulatedResponse(store, revision, action, response3, scopes) {
+  async acceptSimulatedResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    const state2 = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const state2 = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(same26(state2.state.fileAction, fixed.action), "FileActionMismatch", "action");
     const outcome = workflowSimulationResponse(asJson3(fixed.response));
-    const accepted = await store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome });
+    const accepted = await store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome });
     return { ...accepted, responseHash: contentHash(asJson3(fixed.response)), mode: "WorkflowSimulation", formalIdentity: null };
   }
   /** Test callback only. Once claimed, every outcome stays Unknown; no retries or identity promotion. */
-  async runSimulation(store, revision, action, simulate, scopes, signal) {
+  async runSimulation(store, revision2, action, simulate, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ action, scopes })), callback = simulate;
-    const claim = await this.claimSimulation(store, revision, fixed.action, fixed.scopes, signal);
+    const claim = await this.claimSimulation(store, revision2, fixed.action, fixed.scopes, signal);
     let response3;
     try {
       signal?.throwIfAborted();
@@ -383,15 +384,15 @@ var NativeListWorkflowStoreAdapter = class {
     const step = run.steps.find((s) => s.definition.stepKey === parent.stepKey), state2 = step && currentAttempt(step), request = state2?.prepared?.request;
     requireValue(submitted && step?.definition.objectKind === "ListWorkflowBundle" && same26(step.definition.target, target2) && run.identity.environment === this.identity.environment && run.identity.host === this.identity.host && run.identity.endpoint === this.identity.endpoint && run.identity.connectionIdentity === this.identity.connectionIdentity && parent.runId !== this.identity.runId && parent.requestHash === submitted.requestHash && parent.sourceSchemaHash === submitted.sourceSchemaHash && parent.actionRef === submitted.actionRef && parent.operationId === submitted.operationId && request?.candidate.input.objectKind === "ListWorkflowBundle" && same26(parent.request, request.arguments) && state2?.fileReceipts?.some((r) => r.outcome.result.status === "Succeeded" && same26(r.outcome.bundleResponse?.rawResponse, parent.response)), "BundleStoreParentMismatch", "originalStore");
   }
-  async prepareUpdate(store, revision, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal) {
+  async prepareUpdate(store, revision2, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal) {
     requireValue(preparation.kind === "DefinitionEdit" || preparation.kind === "LayoutRepair" || preparation.kind === "TriggerTitleUpdate", "BundleStorePreparationModeMismatch", "preparation");
-    return this.prepare(store, revision, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal);
+    return this.prepare(store, revision2, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal);
   }
-  async prepareCreate(store, revision, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal) {
+  async prepareCreate(store, revision2, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal) {
     requireValue(preparation.kind === "Create", "BundleStorePreparationModeMismatch", "preparation");
-    return this.prepare(store, revision, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal);
+    return this.prepare(store, revision2, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal);
   }
-  async prepare(store, revision, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal) {
+  async prepare(store, revision2, stepKey, attempt, catalog, parentApp, target2, preparation, scopes, signal) {
     signal?.throwIfAborted();
     const fixed = deepFreeze(structuredClone({ parentApp, target: target2, preparation, scopes })), releaseDirectory = catalog.releaseDirectory;
     const lock = catalog.lock, resourceRelease = deepFreeze(structuredClone(lock)), get = catalog.get, verify = catalog.verifyRelease;
@@ -448,12 +449,12 @@ var NativeListWorkflowStoreAdapter = class {
         checkedPaths: input2.changedPaths
       }
     });
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref, releaseDirectory }], signal);
   }
-  async restorePrepared(store, revision, stepKey, attempt, scopes, signal) {
+  async restorePrepared(store, revision2, stepKey, attempt, scopes, signal) {
     signal?.throwIfAborted();
     const fixedScopes = deepFreeze([...scopes]), run = await store.loadRun(this.identity.runId);
-    requireValue(run.revision === revision && same26(run.identity, this.identity), "BundleStoreRunMismatch", "run");
+    requireValue(run.revision === revision2 && same26(run.identity, this.identity), "BundleStoreRunMismatch", "run");
     const step = run.steps.find((s) => s.definition.stepKey === stepKey);
     requireValue(step, "UnknownStep", stepKey);
     const state2 = currentAttempt(step), request = state2.prepared?.request;
@@ -474,34 +475,34 @@ var NativeListWorkflowStoreAdapter = class {
     signal?.throwIfAborted();
     return { run, step, state: state2, request, input: input2 };
   }
-  async abortBarrier(store, revision, signal) {
+  async abortBarrier(store, revision2, signal) {
     if (signal?.aborted) {
-      const cancelled = await store.cancelRun(this.identity, revision);
+      const cancelled = await store.cancelRun(this.identity, revision2);
       await store.resume(this.identity, cancelled.revision);
       signal.throwIfAborted();
     }
   }
-  async submitHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const fixed = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity));
+  async submitHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixed = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", fixed.request.binding, connectionOf(this.identity));
     await this.abortBarrier(store, handoff2.run.revision, signal);
     return handoff2;
   }
-  async dispatchGate(store, revision, action, scopes, signal, _freshBundle) {
-    const fixedAction = deepFreeze(structuredClone(action)), fixed = await this.restorePrepared(store, revision, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
+  async dispatchGate(store, revision2, action, scopes, signal, _freshBundle) {
+    const fixedAction = deepFreeze(structuredClone(action)), fixed = await this.restorePrepared(store, revision2, fixedAction.stepKey, fixedAction.attempt, scopes, signal);
     requireValue(same26(fixedAction, fixed.state.fileAction), "FileActionMismatch", "action");
-    const claim = await store.claimNativeDispatch(this.identity, revision, fixedAction);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, fixedAction);
     await this.abortBarrier(store, claim.run.revision, signal);
     return { ...claim, call: { registeredToolName: registeredTool("appbuilder_list_object_write"), arguments: claim.request.arguments } };
   }
-  async acceptResponse(store, revision, action, response3, scopes) {
+  async acceptResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    const restored = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const restored = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(same26(fixed.action, restored.state.fileAction), "FileActionMismatch", "action");
-    return store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome: listWorkflowSaveResponse(restored.input, asJson3(fixed.response)) });
+    return store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome: listWorkflowSaveResponse(restored.input, asJson3(fixed.response)) });
   }
-  async confirmedSource(store, revision, stepKey, attempt, scopes, signal) {
-    const fixed = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async confirmedSource(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixed = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     const submitted = await store.confirmedSubmission(this.identity.runId, stepKey, attempt);
     const response3 = fixed.state.fileReceipts?.find((r) => r.outcome.result.status === "Succeeded")?.outcome.bundleResponse;
     if (!submitted || !response3)
@@ -519,9 +520,9 @@ var NativeListWorkflowStoreAdapter = class {
       response: response3.rawResponse
     });
   }
-  async submitOnce(store, revision, action, call, scopes, signal) {
+  async submitOnce(store, revision2, action, call, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ action, scopes }));
-    const claim = await this.dispatchGate(store, revision, fixed.action, fixed.scopes, signal);
+    const claim = await this.dispatchGate(store, revision2, fixed.action, fixed.scopes, signal);
     let response3;
     try {
       signal?.throwIfAborted();
@@ -580,7 +581,7 @@ var NativeScheduledWorkflowStoreAdapter = class {
       adapterBinding: nativeDraft ? SCHEDULED_WORKFLOW_DRAFT_BINDING : construction ? SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING : SCHEDULED_WORKFLOW_EXECUTION_BINDING
     });
   }
-  async prepareRename(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareRename(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), releaseDirectory = catalog.releaseDirectory;
@@ -618,25 +619,25 @@ var NativeScheduledWorkflowStoreAdapter = class {
       }
     });
     signal?.throwIfAborted();
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
   }
-  async prepareCreate(store, revision, stepKey, attempt, catalog, parentApp, input2, reads, scopes, signal) {
+  async prepareCreate(store, revision2, stepKey, attempt, catalog, parentApp, input2, reads, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, reads, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, reads, scopes })), releaseDirectory = catalog.releaseDirectory, get = catalog.get;
     const context2 = await this.workflow.prepareNativeCreateContext(catalog, fixed.input, fixed.reads, fixed.scopes, signal);
     requireValue(catalog.get === get, "ScheduledCatalogEntryChanged", "catalog.get");
-    return this.prepareConstruction(store, revision, stepKey, attempt, catalog, fixed.parentApp, context2, fixed.scopes, releaseDirectory, get, signal);
+    return this.prepareConstruction(store, revision2, stepKey, attempt, catalog, fixed.parentApp, context2, fixed.scopes, releaseDirectory, get, signal);
   }
-  async prepareCarrierRename(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareCarrierRename(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), releaseDirectory = catalog.releaseDirectory, get = catalog.get;
     const context2 = await this.workflow.prepareNativeCarrierRenameContext(catalog, fixed.input, fixed.scopes, signal);
     requireValue(catalog.get === get, "ScheduledCatalogEntryChanged", "catalog.get");
-    return this.prepareConstruction(store, revision, stepKey, attempt, catalog, fixed.parentApp, context2, fixed.scopes, releaseDirectory, get, signal);
+    return this.prepareConstruction(store, revision2, stepKey, attempt, catalog, fixed.parentApp, context2, fixed.scopes, releaseDirectory, get, signal);
   }
-  async prepareConstruction(store, revision, stepKey, attempt, catalog, parentApp, context2, scopes, releaseDirectory, get, signal) {
+  async prepareConstruction(store, revision2, stepKey, attempt, catalog, parentApp, context2, scopes, releaseDirectory, get, signal) {
     const target2 = { kind: "Workflow", workspaceId: parentApp.workspaceId, appId: parentApp.appId, ...context2.candidate.target };
     const created = context2.source.kind === "ScheduledCreate";
     const execution = {
@@ -671,12 +672,12 @@ var NativeScheduledWorkflowStoreAdapter = class {
       }
     });
     signal?.throwIfAborted();
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
   }
-  async restorePrepared(store, revision, stepKey, attempt, scopes, signal) {
+  async restorePrepared(store, revision2, stepKey, attempt, scopes, signal) {
     signal?.throwIfAborted();
     const fixedScopes = scheduledWorkflowScopes(scopes, signal);
-    const request = await store.restoreFixedRequest(this.identity, revision, stepKey, attempt, signal), input2 = request.candidate.input;
+    const request = await store.restoreFixedRequest(this.identity, revision2, stepKey, attempt, signal), input2 = request.candidate.input;
     requireValue(input2.objectKind === "Workflow" && input2.target.workflowType === 3, "ScheduledFixedRequestMismatch", "kind");
     requireValue(input2.preparation.kind !== "ScheduledDraftEdit", "WorkflowDraftEditDedicatedHostRequired", "preparation");
     requireValue(same26(request.binding, this.binding(input2.operation === "Create" ? "create" : "update", input2.preparation.kind !== "ScheduledRename", isNativeScheduledDraftInput(input2))) && same26(input2.publication, this.publication) && same26(input2.allowedScopes, fixedScopes) && same26(request.arguments, workflowExecutionArguments(input2)), "ScheduledFixedRequestMismatch", "request");
@@ -685,34 +686,34 @@ var NativeScheduledWorkflowStoreAdapter = class {
     signal?.throwIfAborted();
     return request;
   }
-  async simulationHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+  async simulationHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
     return { ...handoff2, mode: "WorkflowSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async claimSimulation(store, revision, action, scopes, signal) {
+  async claimSimulation(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
     signal?.throwIfAborted();
-    const claim = await store.claimWorkflowSimulation(this.identity, revision, fixed, signal);
+    const claim = await store.claimWorkflowSimulation(this.identity, revision2, fixed, signal);
     signal?.throwIfAborted();
     return { ...claim, mode: "WorkflowSimulation", nativeSubmit: false, formalIdentity: null };
   }
   /** Explicit local fixture observation. Late acknowledgements are retained even after caller cancellation. */
-  async acceptSimulatedResponse(store, revision, action, response3, scopes) {
+  async acceptSimulatedResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === fixed.action.stepKey);
     requireValue(step && same26(currentAttempt(step).fileAction, fixed.action), "FileActionMismatch", "action");
-    const result = await store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome: workflowSimulationResponse(asJson3(fixed.response)) });
+    const result = await store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome: workflowSimulationResponse(asJson3(fixed.response)) });
     return { ...result, mode: "WorkflowSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async dispatchGate(store, revision, action, scopes, signal) {
+  async dispatchGate(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
     requireValue(false, "ScheduledSaveContractUnconfirmed", "Type3Draft/rootMapping/formalIdentityReceipt");
   }
-  async prepareDraftCreate(store, revision, stepKey, attempt, catalog, parentApp, input2, reads, allocation, scopes, signal) {
+  async prepareDraftCreate(store, revision2, stepKey, attempt, catalog, parentApp, input2, reads, allocation, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, reads, allocation, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, reads, allocation, scopes })), releaseDirectory = catalog.releaseDirectory, get = catalog.get;
@@ -722,17 +723,17 @@ var NativeScheduledWorkflowStoreAdapter = class {
     const graph = prepared2.definition.definitionJson;
     const source3 = graph.graphposition === void 0 ? { ...fixed.input, input: { ...createInput, definitionJson: { ...graph, graphposition: approvalWorkflowInitialViewport(graph.childshapes) } } } : fixed.input;
     const definition = prepareScheduledDraftCreate(source3, fixed.allocation, this.publication, resources, signal);
-    return this.prepareDraft(store, revision, stepKey, attempt, catalog, fixed.parentApp, definition, { kind: "ScheduledCreate", source: source3, reads: asJson3(fixed.reads) }, { allocation: fixed.allocation }, resources, fixed.scopes, releaseDirectory, get, signal);
+    return this.prepareDraft(store, revision2, stepKey, attempt, catalog, fixed.parentApp, definition, { kind: "ScheduledCreate", source: source3, reads: asJson3(fixed.reads) }, { allocation: fixed.allocation }, resources, fixed.scopes, releaseDirectory, get, signal);
   }
-  async prepareDraftRename(store, revision, stepKey, attempt, catalog, parentApp, input2, confirmedCreate, baselineRead, scopes, signal) {
+  async prepareDraftRename(store, revision2, stepKey, attempt, catalog, parentApp, input2, confirmedCreate, baselineRead, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, confirmedCreate, baselineRead, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, confirmedCreate, baselineRead, scopes })), releaseDirectory = catalog.releaseDirectory, get = catalog.get;
     const resources = await scheduledWorkflowDraftResources(catalog, fixed.scopes, signal);
     const definition = prepareScheduledDraftRename(fixed.input, asJson3(fixed.baselineRead), this.publication, resources, signal);
-    return this.prepareDraft(store, revision, stepKey, attempt, catalog, fixed.parentApp, definition, { kind: "ScheduledCarrierRename", source: fixed.input }, { confirmedCreate: fixed.confirmedCreate, baselineRead: asJson3(fixed.baselineRead) }, resources, fixed.scopes, releaseDirectory, get, signal);
+    return this.prepareDraft(store, revision2, stepKey, attempt, catalog, fixed.parentApp, definition, { kind: "ScheduledCarrierRename", source: fixed.input }, { confirmedCreate: fixed.confirmedCreate, baselineRead: asJson3(fixed.baselineRead) }, resources, fixed.scopes, releaseDirectory, get, signal);
   }
-  async prepareDraft(store, revision, stepKey, attempt, catalog, parentApp, definition, preparation, identity2, resources, scopes, releaseDirectory, get, signal) {
+  async prepareDraft(store, revision2, stepKey, attempt, catalog, parentApp, definition, preparation, identity2, resources, scopes, releaseDirectory, get, signal) {
     const binding = captureCatalogLock(catalog, "ScheduledCatalogSourceChanged", signal);
     const created = definition.operation === "Create";
     const execution = {
@@ -772,7 +773,7 @@ var NativeScheduledWorkflowStoreAdapter = class {
       }
     });
     signal?.throwIfAborted();
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
   }
   async checkOwnCreate(store, input2) {
     if (input2.operation === "Create")
@@ -783,31 +784,31 @@ var NativeScheduledWorkflowStoreAdapter = class {
     requireValue(own && same26(own.identity, this.identity), "ScheduledOwnCreateRequired", "identity");
     validateScheduledDraftParent(input2, own);
   }
-  async draftHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async draftHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeScheduledDraftInput(request.candidate.input), "ScheduledDraftContractRequired", "input");
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
   }
-  async draftDispatchGate(store, revision, action, scopes, signal) {
+  async draftDispatchGate(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ action, scopes }));
-    const request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
+    const request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
     requireValue(isNativeScheduledDraftInput(request.candidate.input), "ScheduledDraftContractRequired", "input");
-    const claim = await store.claimNativeDispatch(this.identity, revision, fixed.action, signal);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, fixed.action, signal);
     signal?.throwIfAborted();
     return { ...claim, call: { registeredToolName: registeredTool("appbuilder_component_save"), arguments: claim.request.arguments } };
   }
-  async acceptDraftResponse(store, revision, action, response3, scopes) {
+  async acceptDraftResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    const request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(isNativeScheduledDraftInput(request.candidate.input), "ScheduledDraftContractRequired", "input");
-    return store.acceptReceipt(this.identity, revision, {
+    return store.acceptReceipt(this.identity, revision2, {
       action: fixed.action,
       outcome: scheduledDraftSaveResponse(request.candidate.input, request.requestHash, asJson3(fixed.response))
     });
   }
-  async submitDraftOnce(store, revision, action, call, scopes, signal) {
+  async submitDraftOnce(store, revision2, action, call, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ action, scopes })), callback = call;
-    const claim = await this.draftDispatchGate(store, revision, fixed.action, fixed.scopes, signal);
+    const claim = await this.draftDispatchGate(store, revision2, fixed.action, fixed.scopes, signal);
     let response3;
     try {
       signal?.throwIfAborted();
@@ -820,8 +821,8 @@ var NativeScheduledWorkflowStoreAdapter = class {
       run = await store.cancelRun(this.identity, run.revision);
     return this.acceptDraftResponse(store, run.revision, fixed.action, response3, fixed.scopes);
   }
-  async confirmedDraft(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async confirmedDraft(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     if (!isNativeScheduledDraftInput(request.candidate.input))
       return null;
     return store.confirmedSubmission(this.identity.runId, stepKey, attempt);
@@ -872,7 +873,7 @@ var NativeDataReportStoreAdapter = class {
       adapterBinding: input2 ? dataReportExecutionBinding(input2) : DATA_REPORT_EXECUTION_BINDING
     });
   }
-  async prepareDraft(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareDraft(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), releaseDirectory = catalog.releaseDirectory, get = catalog.get;
@@ -919,17 +920,17 @@ var NativeDataReportStoreAdapter = class {
       }
     });
     signal?.throwIfAborted();
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
   }
-  async draftHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async draftHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeDataReportDraftInput(request.candidate.input), "DataReportDraftContractRequired", "input");
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
   }
-  async draftDispatchGate(store, revision, action, scopes, signal) {
-    const fixed = deepFreeze(structuredClone({ action, scopes })), request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
+  async draftDispatchGate(store, revision2, action, scopes, signal) {
+    const fixed = deepFreeze(structuredClone({ action, scopes })), request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
     requireValue(isNativeDataReportDraftInput(request.candidate.input), "DataReportDraftContractRequired", "input");
-    const claim = await store.claimNativeDispatch(this.identity, revision, fixed.action, signal);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, fixed.action, signal);
     signal?.throwIfAborted();
     return {
       ...claim,
@@ -939,20 +940,20 @@ var NativeDataReportStoreAdapter = class {
       }
     };
   }
-  async acceptDraftResponse(store, revision, action, response3, scopes) {
-    const fixed = deepFreeze(structuredClone({ action, response: response3, scopes })), request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+  async acceptDraftResponse(store, revision2, action, response3, scopes) {
+    const fixed = deepFreeze(structuredClone({ action, response: response3, scopes })), request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(isNativeDataReportDraftInput(request.candidate.input), "DataReportDraftContractRequired", "input");
-    return store.acceptReceipt(this.identity, revision, {
+    return store.acceptReceipt(this.identity, revision2, {
       action: fixed.action,
       outcome: dataReportDraftSaveResponse(request.candidate.input, request.requestHash, asJson3(fixed.response))
     });
   }
-  async confirmedDraft(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async confirmedDraft(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeDataReportDraftInput(request.candidate.input), "DataReportDraftContractRequired", "input");
     return store.confirmedSubmission(this.identity.runId, stepKey, attempt);
   }
-  async prepareParent(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareParent(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), releaseDirectory = catalog.releaseDirectory, get = catalog.get, release = structuredClone(catalog.lock);
@@ -989,9 +990,9 @@ var NativeDataReportStoreAdapter = class {
       }
     });
     signal?.throwIfAborted();
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
   }
-  async prepareUpdate(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareUpdate(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), releaseDirectory = catalog.releaseDirectory;
@@ -1029,10 +1030,10 @@ var NativeDataReportStoreAdapter = class {
       }
     });
     signal?.throwIfAborted();
-    return store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    return store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
   }
-  async restorePrepared(store, revision, stepKey, attempt, scopes, signal) {
-    const fixedScopes = dataReportScopes(scopes, signal), request = await store.restoreFixedRequest(this.identity, revision, stepKey, attempt, signal), input2 = request.candidate.input;
+  async restorePrepared(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixedScopes = dataReportScopes(scopes, signal), request = await store.restoreFixedRequest(this.identity, revision2, stepKey, attempt, signal), input2 = request.candidate.input;
     requireValue(input2.objectKind === "DataReport" && same26(request.binding, this.binding(input2)) && same26(input2.publication, this.publication) && same26(input2.allowedScopes, fixedScopes) && same26(request.arguments, dataReportExecutionArguments(input2)), "DataReportStoreRequestMismatch", "request");
     if (isNativeDataReportDraftInput(input2) && input2.definition.construction.kind === "DataReportDraftRename") {
       const p = input2.definition.construction.confirmedCreate, own = await store.confirmedSubmission(this.identity.runId, p.stepKey, p.attempt);
@@ -1042,29 +1043,29 @@ var NativeDataReportStoreAdapter = class {
     signal?.throwIfAborted();
     return request;
   }
-  async simulationHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+  async simulationHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
     signal?.throwIfAborted();
     return { ...handoff2, mode: "DataReportSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async claimSimulation(store, revision, action, scopes, signal) {
+  async claimSimulation(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
-    const claimed = await store.claimDataReportSimulation(this.identity, revision, fixed, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
+    const claimed = await store.claimDataReportSimulation(this.identity, revision2, fixed, signal);
     signal?.throwIfAborted();
     return { ...claimed, mode: "DataReportSimulation", nativeSubmit: false, formalIdentity: null };
   }
   /** Explicit local fixture observation; a late response does not become native acceptance. */
-  async acceptSimulatedResponse(store, revision, action, response3, scopes) {
+  async acceptSimulatedResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
-    const result = await store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome: dataReportSimulationResponse(asJson3(parseMcpBody(fixed.response))) });
+    await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const result = await store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome: dataReportSimulationResponse(asJson3(parseMcpBody(fixed.response))) });
     return { ...result, mode: "DataReportSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async dispatchGate(store, revision, action, scopes, signal) {
+  async dispatchGate(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
     requireValue(false, "DataReportSaveUnconfirmed", "safeParentCarrier/formalDataReportReceipt");
   }
 };
@@ -1109,7 +1110,7 @@ var NativeDashboardStoreAdapter = class {
       adapterBinding: input2 ? dashboardExecutionBinding(input2) : DASHBOARD_EXECUTION_BINDING
     });
   }
-  async prepareSave(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareSave(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const captured = structuredClone({ parentApp, input: input2, scopes });
@@ -1166,20 +1167,20 @@ var NativeDashboardStoreAdapter = class {
     });
     signal?.throwIfAborted();
     entry.check();
-    const run = await store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    const run = await store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
     entry.check();
     return run;
   }
-  async saveHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async saveHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeDashboardSaveInput(request.candidate.input), "DashboardSaveContractRequired", "input");
     requireValue(request.candidate.input.definition.nativeSubmit, "DashboardStructuralSaveReceiptUnsupported", "native receipt");
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
   }
-  async saveDispatchGate(store, revision, action, scopes, signal) {
-    const fixed = deepFreeze(structuredClone({ action, scopes })), request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
+  async saveDispatchGate(store, revision2, action, scopes, signal) {
+    const fixed = deepFreeze(structuredClone({ action, scopes })), request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
     requireValue(isNativeDashboardSaveInput(request.candidate.input), "DashboardSaveContractRequired", "input");
-    const claim = await store.claimNativeDispatch(this.identity, revision, fixed.action, signal);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, fixed.action, signal);
     signal?.throwIfAborted();
     return {
       ...claim,
@@ -1189,20 +1190,20 @@ var NativeDashboardStoreAdapter = class {
       }
     };
   }
-  async acceptSaveResponse(store, revision, action, response3, scopes) {
-    const fixed = deepFreeze(structuredClone({ action, response: response3, scopes })), request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+  async acceptSaveResponse(store, revision2, action, response3, scopes) {
+    const fixed = deepFreeze(structuredClone({ action, response: response3, scopes })), request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(isNativeDashboardSaveInput(request.candidate.input), "DashboardSaveContractRequired", "input");
-    return store.acceptReceipt(this.identity, revision, {
+    return store.acceptReceipt(this.identity, revision2, {
       action: fixed.action,
       outcome: dashboardSaveResponse(request.candidate.input, request.requestHash, asJson3(fixed.response))
     });
   }
-  async confirmedSave(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async confirmedSave(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeDashboardSaveInput(request.candidate.input), "DashboardSaveContractRequired", "input");
     return store.confirmedSubmission(this.identity.runId, stepKey, attempt);
   }
-  async prepareUpdate(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareUpdate(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), entry = captureDashboardCatalogEntry(catalog, signal), releaseDirectory = catalog.releaseDirectory;
@@ -1242,12 +1243,12 @@ var NativeDashboardStoreAdapter = class {
       }
     });
     entry.check();
-    const run = await store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    const run = await store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
     entry.check();
     return run;
   }
-  async restorePrepared(store, revision, stepKey, attempt, scopes, signal) {
-    const fixedScopes = dashboardScopes(scopes, signal), request = await store.restoreFixedRequest(this.identity, revision, stepKey, attempt, signal), input2 = request.candidate.input;
+  async restorePrepared(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixedScopes = dashboardScopes(scopes, signal), request = await store.restoreFixedRequest(this.identity, revision2, stepKey, attempt, signal), input2 = request.candidate.input;
     requireValue(input2.objectKind === "Dashboard" && same26(request.binding, this.binding(input2)) && same26(input2.publication, this.publication) && same26(input2.allowedScopes, fixedScopes) && same26(request.arguments, dashboardExecutionArguments(input2)), "DashboardStoreRequestMismatch", "request");
     if (isNativeDashboardSaveInput(input2) && input2.definition.construction.kind === "DashboardSaveUpdate") {
       const p = input2.definition.construction.confirmedCreate, own = await store.confirmedSubmission(this.identity.runId, p.stepKey, p.attempt);
@@ -1259,29 +1260,29 @@ var NativeDashboardStoreAdapter = class {
     signal?.throwIfAborted();
     return request;
   }
-  async simulationHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+  async simulationHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
     signal?.throwIfAborted();
     return { ...handoff2, mode: "DashboardSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async claimSimulation(store, revision, action, scopes, signal) {
+  async claimSimulation(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
-    const claimed = await store.claimDashboardSimulation(this.identity, revision, fixed, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
+    const claimed = await store.claimDashboardSimulation(this.identity, revision2, fixed, signal);
     signal?.throwIfAborted();
     return { ...claimed, mode: "DashboardSimulation", nativeSubmit: false, formalIdentity: null };
   }
   /** Explicit local fixture observation; a late response does not become native acceptance. */
-  async acceptSimulatedResponse(store, revision, action, response3, scopes) {
+  async acceptSimulatedResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
-    const result = await store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome: dashboardSimulationResponse(asJson3(parseMcpBody(fixed.response))) });
+    await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const result = await store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome: dashboardSimulationResponse(asJson3(parseMcpBody(fixed.response))) });
     return { ...result, mode: "DashboardSimulation", nativeSubmit: false, formalIdentity: null };
   }
-  async dispatchGate(store, revision, action, scopes, signal) {
+  async dispatchGate(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
     requireValue(false, "DashboardSaveUnconfirmed", "safePageCarrier/formalDashboardReceipt");
   }
 };
@@ -1331,7 +1332,7 @@ var AkAgentStoreAdapter = class {
       adapterBinding: input2 ? akAgentExecutionBinding(input2) : AKAGENT_EXECUTION_BINDINGS[this.agentKind]
     });
   }
-  async prepareSave(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareSave(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), entry = captureAkAgentCatalogEntry(catalog, signal), releaseDirectory = catalog.releaseDirectory;
@@ -1378,35 +1379,35 @@ var AkAgentStoreAdapter = class {
     });
     signal?.throwIfAborted();
     entry.check();
-    const run = await store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    const run = await store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
     entry.check();
     return run;
   }
-  async saveHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async saveHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeAkAgentSaveInput(request.candidate.input), "AkAgentSaveContractRequired", "input");
-    return store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
   }
-  async saveDispatchGate(store, revision, action, scopes, signal) {
+  async saveDispatchGate(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ action, scopes }));
-    const request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
+    const request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes, signal);
     requireValue(isNativeAkAgentSaveInput(request.candidate.input), "AkAgentSaveContractRequired", "input");
-    const claim = await store.claimNativeDispatch(this.identity, revision, fixed.action, signal);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, fixed.action, signal);
     signal?.throwIfAborted();
     return { ...claim, call: { registeredToolName: registeredTool("appbuilder_component_save"), arguments: claim.request.arguments } };
   }
-  async acceptSaveResponse(store, revision, action, response3, scopes) {
+  async acceptSaveResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    const request = await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const request = await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
     requireValue(isNativeAkAgentSaveInput(request.candidate.input), "AkAgentSaveContractRequired", "input");
-    return store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome: akAgentSaveResponse(request.candidate.input, request.requestHash, asJson3(fixed.response)) });
+    return store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome: akAgentSaveResponse(request.candidate.input, request.requestHash, asJson3(fixed.response)) });
   }
-  async confirmedSave(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
+  async confirmedSave(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeAkAgentSaveInput(request.candidate.input), "AkAgentSaveContractRequired", "input");
     return store.confirmedSubmission(this.identity.runId, stepKey, attempt);
   }
-  async prepareUpdate(store, revision, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
+  async prepareUpdate(store, revision2, stepKey, attempt, catalog, parentApp, input2, scopes, signal) {
     signal?.throwIfAborted();
     assertJson({ parentApp, input: input2, scopes });
     const fixed = deepFreeze(structuredClone({ parentApp, input: input2, scopes })), entry = captureAkAgentCatalogEntry(catalog, signal), releaseDirectory = catalog.releaseDirectory;
@@ -1448,38 +1449,38 @@ var AkAgentStoreAdapter = class {
       }
     });
     entry.check();
-    const run = await store.prepareRequest(this.identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
+    const run = await store.prepareRequest(this.identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal);
     entry.check();
     return run;
   }
-  async restorePrepared(store, revision, stepKey, attempt, scopes, signal) {
-    const fixedScopes = akAgentScopes(scopes, signal), request = await store.restoreFixedRequest(this.identity, revision, stepKey, attempt, signal), input2 = request.candidate.input;
+  async restorePrepared(store, revision2, stepKey, attempt, scopes, signal) {
+    const fixedScopes = akAgentScopes(scopes, signal), request = await store.restoreFixedRequest(this.identity, revision2, stepKey, attempt, signal), input2 = request.candidate.input;
     requireValue((input2.objectKind === "AIAgent" || input2.objectKind === "Copilot") && input2.objectKind === this.agentKind && same26(request.binding, this.binding(input2)) && same26(input2.publication, this.publication) && same26(input2.allowedScopes, fixedScopes) && same26(request.arguments, anyAkAgentExecutionArguments(input2)), "AkAgentStoreRequestMismatch", "request");
     signal?.throwIfAborted();
     return request;
   }
-  async simulationHandoff(store, revision, stepKey, attempt, scopes, signal) {
-    const request = await this.restorePrepared(store, revision, stepKey, attempt, scopes, signal);
-    const handoff2 = await store.fileHandoff(this.identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
+  async simulationHandoff(store, revision2, stepKey, attempt, scopes, signal) {
+    const request = await this.restorePrepared(store, revision2, stepKey, attempt, scopes, signal);
+    const handoff2 = await store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.identity), signal);
     signal?.throwIfAborted();
     return { ...handoff2, mode: "AkAgentSimulation", agentKind: this.agentKind, nativeSubmit: false, formalIdentity: null };
   }
-  async claimSimulation(store, revision, action, scopes, signal) {
+  async claimSimulation(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
-    const claimed = await store.claimAkAgentSimulation(this.identity, revision, fixed, this.agentKind, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
+    const claimed = await store.claimAkAgentSimulation(this.identity, revision2, fixed, this.agentKind, signal);
     signal?.throwIfAborted();
     return { ...claimed, mode: "AkAgentSimulation", agentKind: this.agentKind, nativeSubmit: false, formalIdentity: null };
   }
-  async acceptSimulatedResponse(store, revision, action, response3, scopes) {
+  async acceptSimulatedResponse(store, revision2, action, response3, scopes) {
     const fixed = deepFreeze(structuredClone({ action, response: response3, scopes }));
-    await this.restorePrepared(store, revision, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
-    const result = await store.acceptReceipt(this.identity, revision, { action: fixed.action, outcome: akAgentSimulationResponse(asJson3(parseMcpBody(fixed.response)), this.agentKind) });
+    await this.restorePrepared(store, revision2, fixed.action.stepKey, fixed.action.attempt, fixed.scopes);
+    const result = await store.acceptReceipt(this.identity, revision2, { action: fixed.action, outcome: akAgentSimulationResponse(asJson3(parseMcpBody(fixed.response)), this.agentKind) });
     return { ...result, mode: "AkAgentSimulation", agentKind: this.agentKind, nativeSubmit: false, formalIdentity: null };
   }
-  async dispatchGate(store, revision, action, scopes, signal) {
+  async dispatchGate(store, revision2, action, scopes, signal) {
     const fixed = deepFreeze(structuredClone(action));
-    await this.restorePrepared(store, revision, fixed.stepKey, fixed.attempt, scopes, signal);
+    await this.restorePrepared(store, revision2, fixed.stepKey, fixed.attempt, scopes, signal);
     requireValue(false, "AkAgentSaveUnconfirmed", "safeDraftPayload/formalOwnIdentity");
   }
 };
@@ -1686,7 +1687,7 @@ var NativeWorkflowDraftEditStoreAdapter = class {
     requireValue(operation4, "WorkflowDraftAuthorizationNotGranted", "host");
     return operation4;
   }
-  async prepare(store, revision, stepKey, attempt, catalog, parentApp, edit, confirmedCreate, scopes, signal) {
+  async prepare(store, revision2, stepKey, attempt, catalog, parentApp, edit, confirmedCreate, scopes, signal) {
     const fixed = deepFreeze(structuredClone({ parentApp, edit, ...confirmedCreate ? { confirmedCreate } : {}, scopes }));
     asJson3(fixed);
     const { target: target2 } = fixed.edit;
@@ -1695,7 +1696,7 @@ var NativeWorkflowDraftEditStoreAdapter = class {
     exact(fixed.edit, scheduled2 ? ["kind", "target", existing ? "changes" : "settings"] : ["kind", "target"], scheduled2 ? [] : ["forms", "nodeContextRef", "nodes", "emailExpressions", "listFieldAdditions", "variables"], "edit");
     requireValue(fixed.edit.kind === "Approval" && target2.workflowType === 2 || scheduled2 && target2.workflowType === 3, "WorkflowDraftEditBindingRequired", "edit");
     const run = await store.loadRun(this.#identity.runId);
-    requireValue(run.revision === revision && same26(run.identity, this.#identity) && !run.cancelled, "WorkflowDraftRunMismatch", "run");
+    requireValue(run.revision === revision2 && same26(run.identity, this.#identity) && !run.cancelled, "WorkflowDraftRunMismatch", "run");
     const own = fixed.confirmedCreate ? ownCreate(run, target2, stepKey, fixed.confirmedCreate, await store.confirmedSubmission(run.identity.runId, fixed.confirmedCreate.stepKey, fixed.confirmedCreate.attempt)) : null;
     requireValue(existing ? !fixed.confirmedCreate : fixed.edit.kind === "Approval" || own, "WorkflowDraftOwnCreateRequired", "confirmedCreate");
     const catalogLock = captureCatalogLock(catalog, "WorkflowDraftCatalogChanged", signal), releaseDirectory = catalog.releaseDirectory;
@@ -1812,14 +1813,14 @@ var NativeWorkflowDraftEditStoreAdapter = class {
           checkedPaths: input2.changedPaths
         }
       });
-      return withWorkflowDraftEditAuthority(input2, (authority) => store.prepareRequest(this.#identity, revision, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal, authority));
+      return withWorkflowDraftEditAuthority(input2, (authority) => store.prepareRequest(this.#identity, revision2, stepKey, attempt, request, [{ ref: snapshot, releaseDirectory }], signal, authority));
     }, signal);
   }
-  async restore(store, revision, stepKey, attempt, scopes, signal) {
+  async restore(store, revision2, stepKey, attempt, scopes, signal) {
     const fixedScopes = [...scopes];
-    const request = await store.restoreFixedRequest(this.#identity, revision, stepKey, attempt, signal);
+    const request = await store.restoreFixedRequest(this.#identity, revision2, stepKey, attempt, signal);
     const run = await store.loadRun(this.#identity.runId);
-    requireValue(run.revision === revision && same26(run.identity, this.#identity), "WorkflowDraftRunMismatch", "run");
+    requireValue(run.revision === revision2 && same26(run.identity, this.#identity), "WorkflowDraftRunMismatch", "run");
     const step = run.steps.find((item) => item.definition.stepKey === stepKey);
     const state2 = currentAttempt(step), input2 = request.candidate.input;
     requireValue(input2.objectKind === "Workflow" && same26(input2.publication, this.#publication) && same26(input2.allowedScopes, fixedScopes), "WorkflowDraftFixedRequestMismatch", "request");
@@ -1839,8 +1840,8 @@ var NativeWorkflowDraftEditStoreAdapter = class {
     const node = await this.#approval.restoreNodeContext(input2.nodeContextSnapshot, principal, input2.definition.target, source3, signal, input2.definition.definition, input2.preparation.baseline);
     validateNativeApprovalDefinition(input2.definition.definition, input2.definition.target, principal, { resources: source3.resources, finalizedContext: workflowNodeFinalizedContext(node) }, input2.publication, signal, workflowNodeRunValidation(node, this.#validation));
   }
-  async claimMcpEdit(store, revision, stepKey, attempt, scopes, approvedRequestHash, reads, signal) {
-    const { request, run, state: state2, input: input2 } = await this.restore(store, revision, stepKey, attempt, scopes, signal);
+  async claimMcpEdit(store, revision2, stepKey, attempt, scopes, approvedRequestHash, reads, signal) {
+    const { request, run, state: state2, input: input2 } = await this.restore(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(!run.cancelled && state2.state === "Prepared" && !state2.fileAction, "WorkflowDraftEditNotSubmittable", "state");
     requireValue(isNativeScheduledDraftInput(input2) ? input2.preparation.kind === "ScheduledDraftEdit" && "changes" in input2.preparation : input2.preparation.kind === "ApprovalDraftEdit" && input2.nodeContextSnapshot?.kind === "StandaloneWorkflowNodeSnapshot" && !input2.preparation.confirmedCreate, "WorkflowDraftEditBindingRequired", "preparation");
     requireValue(sha256(approvedRequestHash) === request.requestHash, "WorkflowDraftApprovalMismatch", "approvedRequestHash");
@@ -1849,7 +1850,7 @@ var NativeWorkflowDraftEditStoreAdapter = class {
       await this.#validateApproval(store, state2, input2, workflowDraftMcpAccess(reads), signal);
     }
     return withWorkflowDraftEditAuthority(input2, async (authority) => {
-      const handoff2 = await store.fileHandoff(this.#identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.#identity), signal, authority);
+      const handoff2 = await store.fileHandoff(this.#identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.#identity), signal, authority);
       const claim = await store.claimNativeDispatch(this.#identity, handoff2.run.revision, handoff2.action, signal, authority);
       return {
         revision: claim.run.revision,
@@ -1859,24 +1860,24 @@ var NativeWorkflowDraftEditStoreAdapter = class {
       };
     });
   }
-  async acceptMcpEdit(store, revision, stepKey, attempt, scopes, actionRef, response3, _legacyReadback, signal) {
-    const { request, state: state2, input: input2 } = await this.restore(store, revision, stepKey, attempt, scopes, signal);
+  async acceptMcpEdit(store, revision2, stepKey, attempt, scopes, actionRef, response3, _legacyReadback, signal) {
+    const { request, state: state2, input: input2 } = await this.restore(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(isNativeScheduledDraftInput(input2) ? input2.preparation.kind === "ScheduledDraftEdit" && "changes" in input2.preparation : input2.preparation.kind === "ApprovalDraftEdit" && input2.nodeContextSnapshot?.kind === "StandaloneWorkflowNodeSnapshot" && !input2.preparation.confirmedCreate, "WorkflowDraftEditBindingRequired", "preparation");
     requireValue(state2.fileAction?.actionRef === actionRef, "WorkflowHostClaimMismatch", "actionRef");
     if (isNativeScheduledDraftInput(input2)) {
-      return store.acceptReceipt(this.#identity, revision, {
+      return store.acceptReceipt(this.#identity, revision2, {
         action: state2.fileAction,
         outcome: scheduledDraftSaveResponse(input2, request.requestHash, response3)
       });
     }
     const previous = state2.fileReceipts?.find((receipt) => receipt.outcome.workflowSaveResponse && same26(receipt.outcome.workflowSaveResponse.rawResponse, response3));
-    return store.acceptReceipt(this.#identity, revision, {
+    return store.acceptReceipt(this.#identity, revision2, {
       action: state2.fileAction,
       outcome: previous?.outcome ?? workflowNativeSaveResponse(input2, request.requestHash, response3)
     });
   }
-  async submitOnce(store, revision, stepKey, attempt, scopes, signal) {
-    const { request, run, state: state2, input: input2, baseline } = await this.restore(store, revision, stepKey, attempt, scopes, signal);
+  async submitOnce(store, revision2, stepKey, attempt, scopes, signal) {
+    const { request, run, state: state2, input: input2, baseline } = await this.restore(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(!run.cancelled && state2.state === "Prepared" && !state2.fileAction, "WorkflowDraftEditNotSubmittable", "state");
     const parent = isNativeScheduledDraftInput(input2) ? input2.confirmedCreate : input2.preparation.kind === "ApprovalDraftEdit" ? input2.preparation.confirmedCreate : void 0;
     const own = parent ? ownCreate(run, input2.target, stepKey, parent, await store.confirmedSubmission(run.identity.runId, parent.stepKey, parent.attempt)) : null;
@@ -1899,7 +1900,7 @@ var NativeWorkflowDraftEditStoreAdapter = class {
         await this.#validateApproval(store, state2, input2, access2, signal);
       }
       return withWorkflowDraftEditAuthority(input2, async (authority) => {
-        const handoff2 = await store.fileHandoff(this.#identity, revision, stepKey, attempt, "Submit", request.binding, connectionOf(this.#identity), signal, authority);
+        const handoff2 = await store.fileHandoff(this.#identity, revision2, stepKey, attempt, "Submit", request.binding, connectionOf(this.#identity), signal, authority);
         const claim = await store.claimNativeDispatch(this.#identity, handoff2.run.revision, handoff2.action, signal, authority);
         let response3;
         try {
@@ -1915,8 +1916,8 @@ var NativeWorkflowDraftEditStoreAdapter = class {
       });
     }, signal);
   }
-  async reconcileUnknown(store, revision, stepKey, attempt, scopes, signal) {
-    const { request, state: state2, input: input2, baseline } = await this.restore(store, revision, stepKey, attempt, scopes, signal);
+  async reconcileUnknown(store, revision2, stepKey, attempt, scopes, signal) {
+    const { request, state: state2, input: input2, baseline } = await this.restore(store, revision2, stepKey, attempt, scopes, signal);
     requireValue(state2.state === "WaitingManual" && state2.fileAction && !state2.pausedBy, "WorkflowDraftReconciliationUnavailable", "action");
     const { actionRef } = state2.fileAction;
     return this.#authorized({
@@ -1965,22 +1966,22 @@ var WorkflowHostExecutor = class {
   approval() {
     return this.#approval ??= new NativeWorkflowStoreAdapter(this.#identity, this.release, this.dependency);
   }
-  async submitDraft(store, revision, action, scopes, signal) {
+  async submitDraft(store, revision2, action, scopes, signal) {
     assertCliRelease(this.release, WORKFLOW_SAVE_HOST_COMMAND, { identity: this.#identity });
     const fixed = deepFreeze(structuredClone({ action, scopes }));
     const { stepKey, attempt, actionRef } = fixed.action;
-    const request = await store.restoreFixedRequest(this.#identity, revision, stepKey, attempt, signal);
+    const request = await store.restoreFixedRequest(this.#identity, revision2, stepKey, attempt, signal);
     const run = await store.loadRun(this.#identity.runId), step = run.steps.find((step2) => step2.definition.stepKey === stepKey);
     const retained3 = step && currentAttempt(step).fileAction;
-    requireValue(run.revision === revision && !run.cancelled && retained3 && same26(retained3, fixed.action), "WorkflowHostClaimMismatch", "action");
+    requireValue(run.revision === revision2 && !run.cancelled && retained3 && same26(retained3, fixed.action), "WorkflowHostClaimMismatch", "action");
     const input2 = request.candidate.input;
     const submit2 = (dispatch) => {
       if (input2.objectKind === "ListWorkflowBundle")
-        return new NativeListWorkflowStoreAdapter(this.#identity, this.release).submitOnce(store, revision, fixed.action, dispatch, fixed.scopes, signal);
+        return new NativeListWorkflowStoreAdapter(this.#identity, this.release).submitOnce(store, revision2, fixed.action, dispatch, fixed.scopes, signal);
       if (isNativeScheduledDraftInput(input2) && input2.preparation.kind !== "ScheduledDraftEdit")
-        return new NativeScheduledWorkflowStoreAdapter(this.#identity, this.release).submitDraftOnce(store, revision, fixed.action, dispatch, fixed.scopes, signal);
+        return new NativeScheduledWorkflowStoreAdapter(this.#identity, this.release).submitDraftOnce(store, revision2, fixed.action, dispatch, fixed.scopes, signal);
       requireValue(input2.objectKind === "Workflow" && input2.target.workflowType === 2 && input2.preparation.kind !== "ApprovalDraftEdit" && request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING, "WorkflowHostDraftSaveUnavailable", "request");
-      return this.approval().submitOnce(store, revision, fixed.action, dispatch, fixed.scopes, signal);
+      return this.approval().submitOnce(store, revision2, fixed.action, dispatch, fixed.scopes, signal);
     };
     requireValue(input2.objectKind === "ListWorkflowBundle" || input2.objectKind === "Workflow" && input2.preparation.kind !== "ScheduledDraftEdit" && input2.preparation.kind !== "ApprovalDraftEdit" && (isNativeScheduledDraftInput(input2) || request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING), "WorkflowHostDraftSaveUnavailable", "request");
     const expectedTool = input2.objectKind === "ListWorkflowBundle" ? "appbuilder_list_object_write" : "appbuilder_component_save";
@@ -2003,11 +2004,11 @@ var WorkflowHostExecutor = class {
       return dispatch(transportSignal);
     }), signal);
   }
-  async lifecycleNext(store, revision, scopes, signal) {
+  async lifecycleNext(store, revision2, scopes, signal) {
     assertCliRelease(this.release, WORKFLOW_LIFECYCLE_HOST_COMMAND, { identity: this.#identity });
     const fixedScopes = deepFreeze([...scopes]), run = await store.loadRun(this.#identity.runId);
     const lifecycle = run.workflowLifecycle;
-    requireValue(same26(run.identity, this.#identity) && run.revision === revision && lifecycle, "WorkflowHostLifecycleRunMismatch", "run");
+    requireValue(same26(run.identity, this.#identity) && run.revision === revision2 && lifecycle, "WorkflowHostLifecycleRunMismatch", "run");
     const summary2 = workflowLifecycleSummary(run), phase = nextWorkflowLifecyclePhase(lifecycle);
     if (summary2.status !== "Ready" || !phase)
       return { run, summary: summary2 };
@@ -2025,7 +2026,7 @@ var WorkflowHostExecutor = class {
         ...publication2 ? { baselineHash: publication2.baselineHash } : {}
       };
       return withWorkflowHostAction(this.host, this.release, action, async (dispatch) => {
-        const claimed = await adapter.lifecycleNext(store, revision, fixedScopes, signal), { call } = claimed;
+        const claimed = await adapter.lifecycleNext(store, revision2, fixedScopes, signal), { call } = claimed;
         requireValue(call?.requestHash === expected.requestHash, "WorkflowHostClaimMismatch", "lifecycle");
         let raw2;
         if (publication2) {
@@ -2050,7 +2051,7 @@ var WorkflowHostExecutor = class {
     };
     if (phase !== "Publish")
       return execute();
-    const restored = await adapter.restorePrepared(store, revision, lifecycle.sourceStepKey, lifecycle.sourceAttempt, fixedScopes, signal);
+    const restored = await adapter.restorePrepared(store, revision2, lifecycle.sourceStepKey, lifecycle.sourceAttempt, fixedScopes, signal);
     return verifyWorkflowPublicationBaseline(this.host, this.release, this.#identity, restored.request, async (baselineHash) => {
       await ensureNoWorkflowPublicationClaim(store, this.#identity, restored.input.target);
       return execute({ target: restored.input.target, baselineHash });
@@ -2060,7 +2061,7 @@ var WorkflowHostExecutor = class {
 
 // dist/runtime/data-report-publication-store.js
 import { join as join13 } from "node:path";
-import { randomUUID as randomUUID15 } from "node:crypto";
+import { randomUUID as randomUUID16 } from "node:crypto";
 var DATA_REPORT_PUBLICATION_TOOL = registeredTool("appbuilder_component_publish");
 var readPin = native_data_report_generated_default.tools.appbuilder_component_get;
 var DATA_REPORT_PUBLICATION_CONTRACTS = deepFreeze({
@@ -2157,10 +2158,10 @@ var DataReportPublicationStore = class {
   async put(identity2, target2, history) {
     await atomicReplace(this.path(identity2, target2), JSON.stringify({ history, historyHash: contentHash(asJson3(history)) }));
   }
-  async requireRun(identity2, target2, revision) {
+  async requireRun(identity2, target2, revision2) {
     const run = await this.store.loadRun(identity2.runId);
-    requireValue(same26(run.identity, identity2) && (revision === void 0 || run.revision === revision && !run.cancelled), "DataReportPublicationRunMismatch", "run");
-    if (revision !== void 0) {
+    requireValue(same26(run.identity, identity2) && (revision2 === void 0 || run.revision === revision2 && !run.cancelled), "DataReportPublicationRunMismatch", "run");
+    if (revision2 !== void 0) {
       const unfinished = run.steps.some(({ definition, attempts }) => definition.objectKind === "DataReport" && "kind" in definition.target && definition.target.kind === "DataReport" && definition.target.applicationId === target2.applicationId && definition.target.reportId === target2.reportId && attempts.at(-1)?.state !== "Succeeded");
       requireValue(!unfinished, "DataReportPublicationSaveUnconfirmed", "run");
     }
@@ -2184,32 +2185,32 @@ var DataReportPublicationStore = class {
       result: record3.observation ?? { status: "Unknown", reason: "ClaimedWithoutReceipt" }
     }) : null;
   }
-  async prepare(identity2, revision, target2, read3) {
+  async prepare(identity2, revision2, target2, read3) {
     checkIdentity(identity2);
     checkTarget(target2);
     requireValue(matchesMcpEndpoint(identity2) && isNativeHost(identity2.host), "DataReportPublicationHostMismatch", "host");
     const fixed = deepFreeze(structuredClone({ identity: identity2, target: target2, read: read3 }));
     exact(fixed.read, ["toolName", "contractHash", "arguments", "response"], [], "read");
     requireValue(fixed.read.toolName === "appbuilder_component_get" && same26(fixed.read.arguments, { applicationId: fixed.target.applicationId, componentType: "DataReport", componentId: fixed.target.reportId }), "DataReportPublicationReadMismatch", "read");
-    const run = await this.requireRun(fixed.identity, fixed.target, revision);
+    const run = await this.requireRun(fixed.identity, fixed.target, revision2);
     requireValue(run.steps.some((step) => "applicationId" in step.definition.target && step.definition.target.applicationId === fixed.target.applicationId), "DataReportPublicationRunMismatch", "applicationId");
     await this.available(fixed.identity, fixed.target);
     const baseline = publicationBaseline(fixed.read.response, fixed.target);
     return publicationCall(fixed.identity, fixed.target, contentHash(asJson3(baseline)));
   }
-  async claim(identity2, revision, target2, read3, approvedRequestHash, signal) {
-    const call = await this.prepare(identity2, revision, target2, read3);
+  async claim(identity2, revision2, target2, read3, approvedRequestHash, signal) {
+    const call = await this.prepare(identity2, revision2, target2, read3);
     requireValue(approvedRequestHash === call.requestHash, "DataReportPublicationApprovalRequired", "approval");
-    return this.claimCall(call, revision, signal);
+    return this.claimCall(call, revision2, signal);
   }
-  async claimCall(call, revision, signal, checkHost) {
+  async claimCall(call, revision2, signal, checkHost) {
     const target2 = { applicationId: call.arguments.applicationId, reportId: call.arguments.resourceId };
     return this.writer.withWriter(async () => {
-      await this.requireRun(call.identity, target2, revision);
+      await this.requireRun(call.identity, target2, revision2);
       const history = await this.available(call.identity, target2);
       checkHost?.();
       signal?.throwIfAborted();
-      const record3 = { actionRef: randomUUID15(), call };
+      const record3 = { actionRef: randomUUID16(), call };
       await this.put(call.identity, target2, [...history, record3]);
       return deepFreeze(record3);
     });
@@ -2228,7 +2229,7 @@ var DataReportPublicationStore = class {
       return deepFreeze({ ...record3, result: observation });
     });
   }
-  async publish(identity2, revision, target2, signal) {
+  async publish(identity2, revision2, target2, signal) {
     const host = this.host;
     requireValue(host, "DataReportPublicationHostMismatch", "host");
     checkIdentity(identity2);
@@ -2237,7 +2238,7 @@ var DataReportPublicationStore = class {
     const checkHost = () => requireValue(matchesMcpEndpoint(fixed.identity) && isNativeHost(fixed.identity.host) && same26(host.connection, connectionOf(fixed.identity)) && host.declarations.componentGet && host.declarations.componentPublish, "DataReportPublicationHostMismatch", "host");
     checkHost();
     signal?.throwIfAborted();
-    await this.requireRun(fixed.identity, fixed.target, revision);
+    await this.requireRun(fixed.identity, fixed.target, revision2);
     await this.available(fixed.identity, fixed.target);
     const response3 = await host.readComponent({ applicationId: fixed.target.applicationId, componentType: "DataReport", componentId: fixed.target.reportId }, signal);
     const baseline = publicationBaseline(response3, fixed.target);
@@ -2246,10 +2247,10 @@ var DataReportPublicationStore = class {
     signal?.throwIfAborted();
     const approval = await host.authorizePublish(call, baseline, signal);
     requireValue(approval?.requestHash === call.requestHash, "DataReportPublicationApprovalRequired", "approval");
-    const record3 = await this.claimCall(call, revision, signal, checkHost);
+    const record3 = await this.claimCall(call, revision2, signal, checkHost);
     let observation;
     try {
-      await this.requireRun(fixed.identity, fixed.target, revision);
+      await this.requireRun(fixed.identity, fixed.target, revision2);
       checkHost();
       signal?.throwIfAborted();
       observation = observe2(fixed.target, await host.publish(call, signal));
@@ -2326,14 +2327,14 @@ var ScopedReportPreparation = class {
     this.store = store;
     this.host = host;
   }
-  async start(identity2, revision, target2, kind, signal, operation4 = "Update") {
+  async start(identity2, revision2, target2, kind, signal, operation4 = "Update") {
     checkIdentity(identity2);
     const fixed = freezeCopy(identity2);
     const verify = async () => {
       signal?.throwIfAborted();
       requireValue(matchesMcpEndpoint(fixed) && isNativeHost(fixed.host) && same26(connectionOf(fixed), this.host.connection), "ScopedReportConnectionMismatch", "host");
       const run = await this.store.loadRun(fixed.runId);
-      requireValue(same26(run.identity, fixed) && run.revision === revision && !run.cancelled, "ScopedReportRunMismatch", "run");
+      requireValue(same26(run.identity, fixed) && run.revision === revision2 && !run.cancelled, "ScopedReportRunMismatch", "run");
       const planned = run.steps.flatMap((step2) => {
         const { definition } = step2, stepTarget = definition.target;
         return definition.objectKind === kind && definition.operation === operation4 && "kind" in stepTarget && stepTarget.kind === kind && Object.entries(target2).every(([key2, value]) => object(stepTarget, "step/target")[key2] === value) ? [{ step: step2, appId: stepTarget.appId, target: stepTarget }] : [];
@@ -2342,7 +2343,7 @@ var ScopedReportPreparation = class {
       const { step, appId: appId3, target: executionTarget } = planned[0], attempt = currentAttempt(step);
       requireValue(attempt.state === "Pending", "ScopedReportStepNotPending", step.definition.stepKey);
       signal?.throwIfAborted();
-      const binding2 = deepFreeze({ runId: fixed.runId, revision, stepKey: step.definition.stepKey, attempt: attempt.attempt });
+      const binding2 = deepFreeze({ runId: fixed.runId, revision: revision2, stepKey: step.definition.stepKey, attempt: attempt.attempt });
       return { binding: binding2, appId: appId3, target: structuredClone(executionTarget) };
     };
     const { appId: appId2, binding, target: runTarget } = await verify();
@@ -2364,7 +2365,7 @@ var ScopedReportPreparation = class {
     };
     return { appId: appId2, binding, target: runTarget, read: read3, component, list, verify };
   }
-  async dashboard(identity2, revision, catalog, input2, allowedScopes, signal) {
+  async dashboard(identity2, revision2, catalog, input2, allowedScopes, signal) {
     const fixed = freezeCopy(input2), { target: target2 } = fixed, scopes = freezeCopy([...allowedScopes]);
     exact(fixed, ["target", "sourceListId", "edits"], ["additionalSourceListIds"], "input");
     scope(target2, target2.pageId, "pageId");
@@ -2372,7 +2373,7 @@ var ScopedReportPreparation = class {
       int64(fixed.sourceListId);
       requireValue(fixed.sourceListId !== target2.pageId && fixed.sourceListId !== target2.applicationId, "ScopedReportListMismatch", "sourceListId");
     }
-    const session = await this.start(identity2, revision, target2, "Dashboard", signal);
+    const session = await this.start(identity2, revision2, target2, "Dashboard", signal);
     dashboardScopes(scopes, signal);
     const entry = captureDashboardCatalogEntry(catalog, signal);
     const carrier2 = decodeDashboardCarrier(await session.component(target2.applicationId, target2.pageId, "Dashboard"), dashboard_native_schema_generated_default.Schema);
@@ -2412,11 +2413,11 @@ var ScopedReportPreparation = class {
       ...notExecuted
     });
   }
-  async dataReport(identity2, revision, catalog, input2, allowedScopes, signal) {
+  async dataReport(identity2, revision2, catalog, input2, allowedScopes, signal) {
     const fixed = freezeCopy(input2), { target: target2, baselineDefinition, ...edit } = fixed, scopes = dataReportScopes(allowedScopes, signal);
     exact(fixed, ["target"], ["name", "description", "graph", "fieldIds", "baselineDefinition", "schedule", "merchantTimeZone", "views"], "input");
     scope(target2, target2.reportId, "reportId");
-    const session = await this.start(identity2, revision, target2, "DataReport", signal);
+    const session = await this.start(identity2, revision2, target2, "DataReport", signal);
     const observed = await session.component(target2.applicationId, target2.reportId, "DataReport");
     const baseline = observed;
     const carrier2 = inspectDataReportDraftBaseline(baseline, data_report_native_schema_generated_default.Schema);
@@ -2512,11 +2513,11 @@ var ScopedReportPreparation = class {
       ...notExecuted
     });
   }
-  async createDataReport(identity2, revision, catalog, input2, allowedScopes, signal) {
+  async createDataReport(identity2, revision2, catalog, input2, allowedScopes, signal) {
     const fixed = freezeCopy(input2), { target: target2 } = fixed, scopes = dataReportScopes(allowedScopes, signal);
     exact(fixed, ["target", "name", "description", "graph", "fieldIds", "viewId"], ["schedule", "merchantTimeZone", "views"], "input");
     scope(target2, target2.reportId, "reportId");
-    const session = await this.start(identity2, revision, target2, "DataReport", signal, "Create");
+    const session = await this.start(identity2, revision2, target2, "DataReport", signal, "Create");
     await this.assertDataReportTitleAvailable(session.read, target2, fixed.name);
     const sources = [];
     for (const listId of graphSourceIds(fixed.graph)) {
@@ -2566,7 +2567,7 @@ var ScopedReportPreparation = class {
       }
     }
   }
-  async formReport(identity2, revision, catalog, input2, allowedScopes, signal) {
+  async formReport(identity2, revision2, catalog, input2, allowedScopes, signal) {
     const fixed = freezeCopy(input2), { target: target2 } = fixed, scopes = freezeCopy([...allowedScopes]);
     exact(fixed, ["target", "workflowId"], ["baselineDefinition", "edits", "appendListView", "appendViews", "updateListView"], "input");
     const batch = "appendViews" in fixed ? fixed.appendViews : void 0;
@@ -2576,7 +2577,7 @@ var ScopedReportPreparation = class {
     requireValue(Number(fixed.appendListView !== void 0) + Number(batch !== void 0) + Number(updateListView !== void 0) + Number(baseline !== void 0 && Array.isArray(edits)) === 1 && (views === void 0 || Array.isArray(views) && views.length > 0) && (views === void 0 && updateListView === void 0 || baseline === void 0 && edits === void 0), "ScopedFormReportUpdateIntentInvalid", "input");
     scope(target2, target2.reportId, "reportId");
     int64(fixed.workflowId);
-    const session = await this.start(identity2, revision, target2, "FormReport", signal);
+    const session = await this.start(identity2, revision2, target2, "FormReport", signal);
     const resources = await formReportResources(catalog, scopes, signal);
     const observed = await session.component(target2.applicationId, target2.reportId, "FormNewReport");
     const carrier2 = decodeFormReportCarrier(observed, native_form_report_generated_default.contract.Schema);
@@ -2672,7 +2673,7 @@ var ScopedReportPreparation = class {
 };
 
 // dist/runtime/scoped-report-save.js
-import { randomUUID as randomUUID16 } from "node:crypto";
+import { randomUUID as randomUUID17 } from "node:crypto";
 import { join as join14 } from "node:path";
 var tool = registeredTool("appbuilder_component_save");
 var trustedSavePreparations = /* @__PURE__ */ new WeakSet();
@@ -2739,9 +2740,9 @@ function storeRequest(preparation) {
   trustedStoreRequests.add(request);
   return request;
 }
-function checkRunBinding(identity2, revision, binding) {
+function checkRunBinding(identity2, revision2, binding) {
   const run = object(identity2, "identity");
-  requireValue(run.runId === binding.runId && revision === binding.revision, "ScopedReportSaveRunMismatch", "identity/revision");
+  requireValue(run.runId === binding.runId && revision2 === binding.revision, "ScopedReportSaveRunMismatch", "identity/revision");
 }
 function preparationFromStoreRequest(request) {
   return {
@@ -2824,21 +2825,21 @@ var FileScopedReportSaveStore = class {
       throw error2;
     }
   }
-  async prepare(identity2, revision, request) {
-    checkRunBinding(identity2, revision, request.binding);
+  async prepare(identity2, revision2, request) {
+    checkRunBinding(identity2, revision2, request.binding);
     requireValue(trustedStoreRequests.has(request), "ScopedReportStoreRequestUntrusted", "request");
     const preparation = preparationFromStoreRequest(request), rebuilt = makeStoreRequest(preparation);
     requireValue(same29(rebuilt, request), "ScopedReportStoreRequestMismatch", "request");
     const directory = await privateDirectory(this.actionDirectory(request.binding));
     return new LocalWriter(directory).withWriter(async () => {
       requireValue(await this.readJson(join14(directory, "prepared.json")) === null, "ScopedReportSaveAlreadyPrepared", "action");
-      await atomicReplace(join14(directory, "prepared.json"), canonicalJson(json23({ identity: identity2, revision, request })));
+      await atomicReplace(join14(directory, "prepared.json"), canonicalJson(json23({ identity: identity2, revision: revision2, request })));
       return { requestHash: request.requestHash };
     });
   }
   /** Compare a newly rebuilt, Hard-Validated preparation with the exact record previously shown for approval. */
-  async assertPrepared(identity2, revision, request) {
-    checkRunBinding(identity2, revision, request.binding);
+  async assertPrepared(identity2, revision2, request) {
+    checkRunBinding(identity2, revision2, request.binding);
     requireValue(trustedStoreRequests.has(request), "ScopedReportStoreRequestUntrusted", "request");
     const rebuilt = makeStoreRequest(preparationFromStoreRequest(request));
     requireValue(same29(rebuilt, request), "ScopedReportStoreRequestMismatch", "request");
@@ -2847,18 +2848,18 @@ var FileScopedReportSaveStore = class {
       const prepared2 = await this.readJson(join14(directory, "prepared.json"));
       requireValue(prepared2, "ScopedReportSavePreparationMissing", "action");
       const record3 = object(prepared2, "prepared");
-      requireValue(same29(record3.identity, identity2) && record3.revision === revision && same29(record3.request, request), "ScopedReportSavePreparationChanged", "prepared");
+      requireValue(same29(record3.identity, identity2) && record3.revision === revision2 && same29(record3.request, request), "ScopedReportSavePreparationChanged", "prepared");
       return { requestHash: request.requestHash };
     });
   }
-  async claimOnce(identity2, revision, binding, requestHash) {
-    checkRunBinding(identity2, revision, binding);
+  async claimOnce(identity2, revision2, binding, requestHash) {
+    checkRunBinding(identity2, revision2, binding);
     const directory = await privateDirectory(this.actionDirectory(binding));
     return new LocalWriter(directory).withWriter(async () => {
       const prepared2 = await this.readJson(join14(directory, "prepared.json"));
       requireValue(prepared2, "ScopedReportSavePreparationMissing", "action");
       const record3 = object(prepared2, "prepared");
-      requireValue(same29(record3.identity, identity2) && record3.revision === revision, "ScopedReportSaveRunMismatch", "prepared");
+      requireValue(same29(record3.identity, identity2) && record3.revision === revision2, "ScopedReportSaveRunMismatch", "prepared");
       const request = object(record3.request, "prepared/request");
       const rebuilt = makeStoreRequest(preparationFromStoreRequest(request));
       requireValue(same29(binding, request.binding) && requestHash === request.requestHash && same29(rebuilt, request), "ScopedReportSaveRequestMismatch", "request");
@@ -2869,7 +2870,7 @@ var FileScopedReportSaveStore = class {
       requireValue(await this.readJson(join14(directory, "claim.json")) === null, "ScopedReportSaveAlreadyClaimed", "action");
       const action = {
         formatVersion: "1.0",
-        actionRef: randomUUID16(),
+        actionRef: randomUUID17(),
         kind: "Submit",
         identity: json23(identity2),
         stepKey: binding.stepKey,
@@ -2880,19 +2881,19 @@ var FileScopedReportSaveStore = class {
         argumentsHash: contentHash(request.request)
       };
       const claim = deepFreeze({ action, requestHash, call: { registeredToolName: tool, arguments: request.request } });
-      await atomicReplace(join14(directory, "claim.json"), canonicalJson(json23({ identity: identity2, revision, requestHash, claim })));
+      await atomicReplace(join14(directory, "claim.json"), canonicalJson(json23({ identity: identity2, revision: revision2, requestHash, claim })));
       return claim;
     });
   }
-  async accept(identity2, revision, binding, requestHash, action, outcome) {
-    checkRunBinding(identity2, revision, binding);
+  async accept(identity2, revision2, binding, requestHash, action, outcome) {
+    checkRunBinding(identity2, revision2, binding);
     const directory = await privateDirectory(this.actionDirectory(binding));
     return new LocalWriter(directory).withWriter(async () => {
       const claimRaw = await this.readJson(join14(directory, "claim.json"));
       requireValue(claimRaw, "ScopedReportSaveClaimMissing", "action");
       const claimRecord = object(claimRaw, "claim");
       const claim = object(claimRecord.claim, "claim/claim");
-      requireValue(same29(claimRecord.identity, identity2) && claimRecord.revision === revision && claimRecord.requestHash === requestHash && same29(claim.action, action) && claim.requestHash === requestHash, "ScopedReportSaveClaimMismatch", "action");
+      requireValue(same29(claimRecord.identity, identity2) && claimRecord.revision === revision2 && claimRecord.requestHash === requestHash && same29(claim.action, action) && claim.requestHash === requestHash, "ScopedReportSaveClaimMismatch", "action");
       const requestRaw = await this.readJson(join14(directory, "prepared.json"));
       requireValue(requestRaw, "ScopedReportSavePreparationMissing", "action");
       const request = object(object(requestRaw, "prepared").request, "prepared/request");
@@ -2923,12 +2924,12 @@ var FileScopedReportSaveStore = class {
     requireValue(record3.requestHash === requestHash, "ScopedReportSaveRequestMismatch", "requestHash");
     return { status: "Unknown", state: "ClaimedAwaitingOriginalResponse", action: object(record3.claim, "claim/claim").action };
   }
-  async verifyDataReport(identity2, revision, binding, requestHash, read3) {
-    checkRunBinding(identity2, revision, binding);
+  async verifyDataReport(identity2, revision2, binding, requestHash, read3) {
+    checkRunBinding(identity2, revision2, binding);
     const directory = await privateDirectory(this.actionDirectory(binding));
     const record3 = object(await this.readJson(join14(directory, "prepared.json")), "prepared");
     const request = object(record3.request, "prepared/request");
-    requireValue(same29(record3.identity, identity2) && record3.revision === revision && same29(request.binding, binding) && request.object === "DataReport" && request.requestHash === requestHash && same29(makeStoreRequest(preparationFromStoreRequest(request)), request), "ScopedReportSaveRequestMismatch", "request");
+    requireValue(same29(record3.identity, identity2) && record3.revision === revision2 && same29(request.binding, binding) && request.object === "DataReport" && request.requestHash === requestHash && same29(makeStoreRequest(preparationFromStoreRequest(request)), request), "ScopedReportSaveRequestMismatch", "request");
     const outcome = await this.status(binding, requestHash);
     requireValue(outcome?.status === "Succeeded" && outcome.acknowledgement, "ScopedReportSaveNotConfirmed", "action");
     const target2 = request.target;
@@ -2963,52 +2964,52 @@ var ScopedReportSaveCoordinator = class {
     this.scoped = scoped2;
     this.store = store;
   }
-  async savePreparation(identity2, revision, source3, objectKind, signal) {
+  async savePreparation(identity2, revision2, source3, objectKind, signal) {
     signal?.throwIfAborted();
     assertTrustedScopedReportPreparation(source3);
     const trusted = source3;
     requireValue(trusted.object === objectKind, "ScopedReportPreparationKindMismatch", "object");
-    checkRunBinding(identity2, revision, trusted.binding);
+    checkRunBinding(identity2, revision2, trusted.binding);
     trustedSavePreparations.add(trusted);
     const preparation = trusted;
-    const request = storeRequest(preparation), stored = await this.store.prepare(identity2, revision, request, signal);
+    const request = storeRequest(preparation), stored = await this.store.prepare(identity2, revision2, request, signal);
     requireValue(stored.requestHash === request.requestHash, "ScopedReportStoreRequestMismatch", "requestHash");
     return deepFreeze({ preparation, request, requestHash: request.requestHash });
   }
-  async prepareDashboard(identity2, revision, catalog, input2, allowedScopes, signal) {
-    const source3 = await this.scoped.dashboard(identity2, revision, catalog, input2, allowedScopes, signal);
-    return this.savePreparation(json23(identity2), revision, source3, "Dashboard", signal);
+  async prepareDashboard(identity2, revision2, catalog, input2, allowedScopes, signal) {
+    const source3 = await this.scoped.dashboard(identity2, revision2, catalog, input2, allowedScopes, signal);
+    return this.savePreparation(json23(identity2), revision2, source3, "Dashboard", signal);
   }
-  async prepareFormReport(identity2, revision, catalog, input2, allowedScopes, signal) {
-    const source3 = await this.scoped.formReport(identity2, revision, catalog, input2, allowedScopes, signal);
-    return this.savePreparation(json23(identity2), revision, source3, "FormReport", signal);
+  async prepareFormReport(identity2, revision2, catalog, input2, allowedScopes, signal) {
+    const source3 = await this.scoped.formReport(identity2, revision2, catalog, input2, allowedScopes, signal);
+    return this.savePreparation(json23(identity2), revision2, source3, "FormReport", signal);
   }
-  async prepareDataReport(identity2, revision, catalog, input2, allowedScopes, signal) {
-    const source3 = await this.scoped.dataReport(identity2, revision, catalog, input2, allowedScopes, signal);
-    return this.savePreparation(json23(identity2), revision, source3, "DataReport", signal);
+  async prepareDataReport(identity2, revision2, catalog, input2, allowedScopes, signal) {
+    const source3 = await this.scoped.dataReport(identity2, revision2, catalog, input2, allowedScopes, signal);
+    return this.savePreparation(json23(identity2), revision2, source3, "DataReport", signal);
   }
-  async prepareDataReportCreate(identity2, revision, catalog, input2, allowedScopes, signal) {
-    const source3 = await this.scoped.createDataReport(identity2, revision, catalog, input2, allowedScopes, signal);
-    return this.savePreparation(json23(identity2), revision, source3, "DataReport", signal);
+  async prepareDataReportCreate(identity2, revision2, catalog, input2, allowedScopes, signal) {
+    const source3 = await this.scoped.createDataReport(identity2, revision2, catalog, input2, allowedScopes, signal);
+    return this.savePreparation(json23(identity2), revision2, source3, "DataReport", signal);
   }
-  async claim(identity2, revision, prepared2, signal) {
+  async claim(identity2, revision2, prepared2, signal) {
     signal?.throwIfAborted();
-    checkRunBinding(identity2, revision, prepared2.preparation.binding);
+    checkRunBinding(identity2, revision2, prepared2.preparation.binding);
     requireValue(prepared2.requestHash === prepared2.request.requestHash && same29(prepared2.request, storeRequest(prepared2.preparation)), "ScopedReportStoreRequestMismatch", "prepared");
-    const claim = await this.store.claimOnce(identity2, revision, prepared2.preparation.binding, prepared2.requestHash, signal);
+    const claim = await this.store.claimOnce(identity2, revision2, prepared2.preparation.binding, prepared2.requestHash, signal);
     requireValue(claim.requestHash === prepared2.requestHash && claim.call.registeredToolName === tool && same29(claim.call.arguments, prepared2.request.request), "ScopedReportSaveClaimMismatch", "claim");
     return deepFreeze(claim);
   }
-  async accept(identity2, revision, prepared2, claim, rawResponse) {
-    checkRunBinding(identity2, revision, prepared2.preparation.binding);
+  async accept(identity2, revision2, prepared2, claim, rawResponse) {
+    checkRunBinding(identity2, revision2, prepared2.preparation.binding);
     requireValue(claim.requestHash === prepared2.requestHash && claim.call.registeredToolName === tool && same29(claim.call.arguments, prepared2.request.request), "ScopedReportSaveClaimMismatch", "requestHash");
     const outcome = responseOutcome(prepared2.preparation, prepared2.requestHash, claim.action, rawResponse);
-    return this.store.accept(identity2, revision, prepared2.preparation.binding, prepared2.requestHash, claim.action, outcome);
+    return this.store.accept(identity2, revision2, prepared2.preparation.binding, prepared2.requestHash, claim.action, outcome);
   }
-  async dispatchOnce(identity2, revision, prepared2, invoke, signal) {
-    const claim = await this.claim(identity2, revision, prepared2, signal);
+  async dispatchOnce(identity2, revision2, prepared2, invoke, signal) {
+    const claim = await this.claim(identity2, revision2, prepared2, signal);
     const rawResponse = await invoke(claim.call.registeredToolName, claim.call.arguments);
-    return this.accept(identity2, revision, prepared2, claim, rawResponse);
+    return this.accept(identity2, revision2, prepared2, claim, rawResponse);
   }
 };
 

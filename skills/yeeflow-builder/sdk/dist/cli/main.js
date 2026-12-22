@@ -7,11 +7,11 @@ import { currentCliResourceCatalog, cliReleaseRoot, createResourceSnapshot, isAt
 import { prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore } from "./main-part12.js";
 import { contentHash, LocalResourceCatalog, ClaudeCodeHostAdapter, ExecutionObservation } from "./main-part1.js";
 import { LocalStepStore, readCompleteWorkflowExpressionResources, readCompleteWorkflowResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, ListCoordinator, NativeViewAdapter, schemaValidationDiagnostic } from "./main-part7.js";
-import { portalRequestHash, portalConnectionHash, portalSummaryRead, portalInfoRead, portalSectionRead, previewPortalMenuAccess, ComponentPermissionStoreAdapter, initializeCurrentWorkflowDefinition, evaluateCurrentWorkflowFormula, NativeWorkflowAdapter, NativeScheduledWorkflowAdapter, NativeAppAdapter, NativeWorkflowBundleAdapter, listCreatePreflight, listCreateContinuation, verifyListCreate, prepareStandardListChild, NativeBasicListAdapter, reconcileListDefault, reconcileListFields, claimNextListWrite, acceptNextListWrite, listRunPreparationUpgrade, NativePublicFormAdapter, PublicFormBaselineReader } from "./main-part9.js";
-import { SCHEDULED_PUBLICATION_COMMANDS, WORKFLOW_PUBLISH_COMMAND, WORKFLOW_PUBLICATION_STATUS_COMMAND, ScheduledWorkflowPublicationStore, WorkflowPublicationStore, OBJECT_PLAN_COMMAND_INPUTS, executeObjectPlanCommand, editPublicForm, cliRunDirectory, NativeAgentAdapter, NativeCopilotAdapter, NativeDashboardAdapter, inspectDataReportGraphSource, NativeDataReportAdapter, NativeFormReportStoreAdapter, NativeFormReportAdapter, RealSourceFormReportAdapter, NativeDocumentLibraryAdapter, NativeAppStoreAdapter, AppCoordinator, currentDocumentSnapshotSource, DashboardResourceScopeDenied } from "./main-part10.js";
+import { portalRequestHash, portalConnectionHash, portalSummaryRead, portalInfoRead, portalSectionRead, previewPortalMenuAccess, ComponentPermissionStoreAdapter, NativeScheduledWorkflowAdapter, NativeAppAdapter, NativeWorkflowBundleAdapter, preflightListFields, publishedListCreatePreflight, AppCoordinator, listCreateContinuation, verifyListCreate, prepareStandardListChild, NativeBasicListAdapter, reconcileListDefault, reconcileListFields, claimNextListWrite, acceptNextListWrite, listRunPreparationUpgrade, NativePublicFormAdapter, PublicFormBaselineReader } from "./main-part9.js";
+import { SCHEDULED_PUBLICATION_COMMANDS, WORKFLOW_PUBLISH_COMMAND, WORKFLOW_PUBLICATION_STATUS_COMMAND, ScheduledWorkflowPublicationStore, WorkflowPublicationStore, OBJECT_PLAN_COMMAND_INPUTS, runCreationPlan, executeObjectPlanCommand, editPublicForm, creationExecution, cliRunDirectory, NativeAgentAdapter, NativeCopilotAdapter, NativeDashboardAdapter, inspectDataReportGraphSource, NativeDataReportAdapter, NativeFormReportStoreAdapter, NativeFormReportAdapter, RealSourceFormReportAdapter, NativeDocumentLibraryAdapter, NativeAppStoreAdapter, currentDocumentSnapshotSource, DashboardResourceScopeDenied } from "./main-part10.js";
 import { evaluateStandaloneWorkflowExpression, readWorkflowResource, prepareCurrentDataReportGraphSave, prepareCurrentDataReportGraph, FormReportParentStatusError } from "./main-part2.js";
-import { AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID22, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL } from "./main-part13.js";
-import { notificationAuthorityFromPublication, NativeFieldsAdapter, NativeFormAdapter, NativeNotificationAdapter, NotificationBaselineReader } from "./main-part8.js";
+import { AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL } from "./main-part13.js";
+import { notificationAuthorityFromPublication, initializeCurrentWorkflowDefinition, evaluateCurrentWorkflowFormula, NativeWorkflowAdapter, NativeFieldsAdapter, NativeFormAdapter, NativeNotificationAdapter, NotificationBaselineReader } from "./main-part8.js";
 
 
 // dist/cli/scoped-report-lifecycle.js
@@ -46,22 +46,22 @@ async function executeScopedReportLifecycle(command, raw2, openStore, release, s
       optional.push("reportInput", "reportReads");
   }
   const input2 = deepFreeze(structuredClone(exact(raw2, keys2.filter((key2) => !optional.includes(key2)), ["directory", ...keys2.filter((key2) => optional.includes(key2))], "input")));
-  const identity2 = input2.identity, revision = input2.revision;
+  const identity2 = input2.identity, revision2 = input2.revision;
   checkIdentity(identity2);
-  requireValue(Number.isSafeInteger(revision) && revision > 0, "ScopedReportRunMismatch", "revision");
+  requireValue(Number.isSafeInteger(revision2) && revision2 > 0, "ScopedReportRunMismatch", "revision");
   const runStore = await openStore(input2.directory), run = await runStore.loadRun(identity2.runId);
   requireValue(same26(run.identity, identity2), "ScopedReportRunMismatch", "identity");
   const store = new FileScopedReportSaveStore(join18(runStore.directory, "scoped-report-saves"));
   if (command === commands.verifyDataReport)
-    return store.verifyDataReport(asJson3(identity2), revision, input2.binding, sha256(input2.requestHash), input2.reportRead);
+    return store.verifyDataReport(asJson3(identity2), revision2, input2.binding, sha256(input2.requestHash), input2.reportRead);
   if (command === commands.accept) {
     const request = object(input2.reportRequest, "reportRequest");
     const action = asJson3(input2.action), response3 = object(input2.response, "response");
     const outcome = observeScopedReportSaveResponse(request, action, response3);
-    return { ...await store.accept(asJson3(identity2), revision, request.binding, request.requestHash, action, outcome) };
+    return { ...await store.accept(asJson3(identity2), revision2, request.binding, request.requestHash, action, outcome) };
   }
   signal?.throwIfAborted();
-  requireValue(!run.cancelled && run.revision === revision, "ScopedReportRunMismatch", "revision");
+  requireValue(!run.cancelled && run.revision === revision2, "ScopedReportRunMismatch", "revision");
   if (command === commands.claim && input2.binding !== void 0) {
     const binding = exact(input2.binding, ["runId", "revision", "stepKey", "attempt"], [], "binding");
     const step = run.steps.find((item) => item.definition.stepKey === binding.stepKey);
@@ -70,7 +70,7 @@ async function executeScopedReportLifecycle(command, raw2, openStore, release, s
     requireValue(attempt.state === "Pending" && attempt.attempt === binding.attempt, "ScopedReportStepNotPending", binding.stepKey);
     if (step.definition.operation === "Create")
       requireValue(input2.objectKind === "DataReport" && release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
-    const claim2 = await store.claimOnce(asJson3(identity2), revision, binding, sha256(input2.requestHash));
+    const claim2 = await store.claimOnce(asJson3(identity2), revision2, binding, sha256(input2.requestHash));
     return { status: "Ready", ...claim2, nativeInvocation: claim2.call };
   }
   requireValue(Array.isArray(input2.reportReads), "ScopedReportOriginalReadsRequired", "reportReads");
@@ -111,10 +111,10 @@ async function executeScopedReportLifecycle(command, raw2, openStore, release, s
     requireValue(release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
   const catalog = currentCliResourceCatalog(release);
   const { allowedScopes } = await catalog.resolveInstruction(profiles2[kind], signal);
-  const prepared2 = kind === "Dashboard" ? await coordinator.prepareDashboard(identity2, revision, catalog, input2.reportInput, allowedScopes, signal) : kind === "FormReport" ? await coordinator.prepareFormReport(identity2, revision, catalog, input2.reportInput, allowedScopes, signal) : operation4 === "Create" ? await coordinator.prepareDataReportCreate(identity2, revision, catalog, input2.reportInput, allowedScopes, signal) : await coordinator.prepareDataReport(identity2, revision, catalog, input2.reportInput, allowedScopes, signal);
+  const prepared2 = kind === "Dashboard" ? await coordinator.prepareDashboard(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : kind === "FormReport" ? await coordinator.prepareFormReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : operation4 === "Create" ? await coordinator.prepareDataReportCreate(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : await coordinator.prepareDataReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal);
   if (!approvedHash)
     return { status: "Prepared", request: prepared2.request, requestHash: prepared2.requestHash };
-  const claim = await coordinator.claim(asJson3(identity2), revision, prepared2, signal);
+  const claim = await coordinator.claim(asJson3(identity2), revision2, prepared2, signal);
   return { status: "Ready", ...claim, nativeInvocation: claim.call };
 }
 
@@ -174,16 +174,16 @@ async function prepareArtifact(preparation, source3, services, signal) {
   requireValue(source3, "ListWriteSnapshotUnavailable", "source");
   return prepareExistingListChildDraft(preparation.input, preparation.reads, source3, signal);
 }
-function operationBinding(step, revision, artifact) {
+function operationBinding(step, revision2, artifact) {
   checkIdentity(step.identity);
   requireValue(isNativeHost(step.identity.host) && isAtomicNativeConnection(step.identity), "NativeListWriteHostUnsupported", "identity");
-  requireValue(Number.isSafeInteger(step.attempt) && step.attempt > 0 && Number.isSafeInteger(revision) && revision > 0, "InvalidListWriteStep", "attempt/revision");
+  requireValue(Number.isSafeInteger(step.attempt) && step.attempt > 0 && Number.isSafeInteger(revision2) && revision2 > 0, "InvalidListWriteStep", "attempt/revision");
   const { requestHash, ...prepared2 } = artifact;
   requireValue(sha256(requestHash) === contentHash(asJson3(prepared2)), "ListWriteArtifactMismatch", "requestHash");
   const actions3 = { List: "UpdateList", Fields: "UpdateFields", Notification: "UpdateDisabledNotification", PublicForm: "UpdateUnpublishedPublicForm" };
   const action = artifact.kind === "NotificationDelete" ? "DeleteNotification" : artifact.kind === "ListSampleRecords" ? "CreateSampleRecords" : artifact.kind === "ListChildDraft" && artifact.notificationStatus !== void 0 ? "SetNotificationStatus" : artifact.kind === "ListChildDraft" && (artifact.preserveStatus || artifact.publicFormStatus !== void 0) ? artifact.expectedReceipt.Kind === "PublicForm" ? "UpdateExistingPublicForm" : "UpdateExistingNotification" : actions3[artifact.expectedReceipt.Kind];
   requireValue(action, "ListWriteActionUnsupported", "artifact");
-  const approvalHash = contentHash(asJson3({ requestHash, revision, identity: step.identity, stepKey: step.stepKey, attempt: step.attempt, target: artifact.target }));
+  const approvalHash = contentHash(asJson3({ requestHash, revision: revision2, identity: step.identity, stepKey: step.stepKey, attempt: step.attempt, target: artifact.target }));
   return deepFreeze({
     identity: step.identity,
     stepKey: text(step.stepKey, "stepKey"),
@@ -208,8 +208,8 @@ function expectedRunStep(artifact) {
   }
   return { objectKind: artifact.expectedReceipt.Kind, operations: ["Update"] };
 }
-function bindRunStep(run, stepKey, attempt, target2, artifact, revision, phase) {
-  requireValue(matchesMcpEndpoint(run.identity) && (phase === "Accept" ? run.revision >= revision : run.revision === revision), "ListWriteRunUnavailable", "run");
+function bindRunStep(run, stepKey, attempt, target2, artifact, revision2, phase) {
+  requireValue(matchesMcpEndpoint(run.identity) && (phase === "Accept" ? run.revision >= revision2 : run.revision === revision2), "ListWriteRunUnavailable", "run");
   const step = run.steps.find((value) => value.definition.stepKey === stepKey);
   requireValue(step, "ListWriteRunStepMissing", "stepKey");
   const expected = expectedRunStep(artifact);
@@ -226,21 +226,21 @@ function requirePublishedNotificationAction(release, artifact) {
     requireValue(release.hostActions?.some((action) => action.id === id2 && action.toolName === artifact.contract.tool), id2 === "Notification/Delete" ? "NotificationDeleteActionUnavailable" : "NotificationStatusActionUnavailable", "release");
   }
 }
-function explicitApproval(value, binding, revision) {
+function explicitApproval(value, binding, revision2) {
   requireValue(value !== null && typeof value === "object" && !Array.isArray(value), "ListWriteExplicitApprovalRequired", "approval");
   const approved = exact(value, ["decision", "actionRef", "requestHash", "identity", "revision", "stepKey", "attempt", "target"], [], "approval");
-  requireValue(approved.decision === "Approved" && typeof approved.actionRef === "string" && approved.actionRef.trim().length > 0 && approved.requestHash === binding.requestHash && same26(approved.identity, binding.identity) && approved.revision === revision && approved.stepKey === binding.stepKey && approved.attempt === binding.attempt && same26(approved.target, binding.target), "ListWriteExplicitApprovalMismatch", "approval");
+  requireValue(approved.decision === "Approved" && typeof approved.actionRef === "string" && approved.actionRef.trim().length > 0 && approved.requestHash === binding.requestHash && same26(approved.identity, binding.identity) && approved.revision === revision2 && approved.stepKey === binding.stepKey && approved.attempt === binding.attempt && same26(approved.target, binding.target), "ListWriteExplicitApprovalMismatch", "approval");
   return approved;
 }
 async function openContext(input2, projectRoot, logger, release, signal) {
   signal?.throwIfAborted();
-  const identity2 = input2.identity, revision = input2.revision, stepKey = text(input2.stepKey, "stepKey"), attempt = input2.attempt;
-  requireValue(Number.isSafeInteger(revision) && revision > 0 && Number.isSafeInteger(attempt) && attempt > 0, "InvalidListWriteStep", "revision/attempt");
+  const identity2 = input2.identity, revision2 = input2.revision, stepKey = text(input2.stepKey, "stepKey"), attempt = input2.attempt;
+  requireValue(Number.isSafeInteger(revision2) && revision2 > 0 && Number.isSafeInteger(attempt) && attempt > 0, "InvalidListWriteStep", "revision/attempt");
   const directory = input2.directory === void 0 ? join19(projectRoot, ".ai-builder", "shared-builder", "local") : resolve8(text(input2.directory, "directory"));
   const store = await LocalStepStore.open({ directory, logger, publication: release });
   const run = await store.loadRun(identity2.runId);
   requireValue(same26(run.identity, identity2), "RunIdentityMismatch", "identity");
-  return { store, run, identity: identity2, revision, stepKey, attempt };
+  return { store, run, identity: identity2, revision: revision2, stepKey, attempt };
 }
 function acceptedResult(artifact, response3) {
   if (artifact.kind === "NotificationDelete")
@@ -325,7 +325,7 @@ async function executeListWriteCliCommand(command, rawInput, projectRoot, logger
 }
 
 // dist/cli/service-portal-lifecycle.js
-import { randomUUID as randomUUID20 } from "node:crypto";
+import { randomUUID as randomUUID21 } from "node:crypto";
 import { join as join20 } from "node:path";
 var portalDeclarationDigests = Object.freeze({
   appbuilder_component_get: "sha256:cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6",
@@ -389,7 +389,7 @@ async function executeServicePortalLifecycle(command, raw2, openStore, release, 
     async claimAuthorizedWrite(scope2, preparation) {
       requireValue(command === commands2.claim && preparation.requestHash === sha256(input2.approvedRequestHash, "approvedRequestHash"), "PortalExplicitApprovalMismatch", "approvedRequestHash");
       return {
-        actionRef: randomUUID20(),
+        actionRef: randomUUID21(),
         requestHash: preparation.requestHash,
         connectionHash: preparation.connectionHash,
         scopeHash: portalExecutionScopeHash(scope2)
@@ -547,8 +547,8 @@ async function executeWorkflowHostCommand(command, raw2, openStore, release, hos
     };
   }
   signal?.throwIfAborted();
-  const { identity: identity2, revision, workflowAllowedScopes } = input2;
-  requireValue(Number.isSafeInteger(revision) && revision > 0, "InvalidInput", "revision");
+  const { identity: identity2, revision: revision2, workflowAllowedScopes } = input2;
+  requireValue(Number.isSafeInteger(revision2) && revision2 > 0, "InvalidInput", "revision");
   const actions3 = hosts.workflowActions;
   if (command === WORKFLOW_SAVE_HOST_COMMAND || command === WORKFLOW_LIFECYCLE_HOST_COMMAND) {
     requireValue(actions3, "WorkflowActionHostRequired", "host");
@@ -557,10 +557,10 @@ async function executeWorkflowHostCommand(command, raw2, openStore, release, hos
     const store2 = await openStore(input2.directory);
     if (command === WORKFLOW_SAVE_HOST_COMMAND) {
       const action = need3(input2.action, "action");
-      const result3 = await executor.submitDraft(store2, revision, action, scopes2, signal);
+      const result3 = await executor.submitDraft(store2, revision2, action, scopes2, signal);
       return observedSave(result3.run, action.stepKey);
     }
-    const result2 = await executor.lifecycleNext(store2, revision, scopes2, signal);
+    const result2 = await executor.lifecycleNext(store2, revision2, scopes2, signal);
     const summary2 = "calls" in result2.summary ? { ...result2.summary, calls: result2.summary.calls.map(({ phase, result: result3 }) => ({ phase, status: result3?.status ?? "Unknown" })) } : result2.summary;
     return { ...summary2, revision: result2.run.revision };
   }
@@ -570,7 +570,7 @@ async function executeWorkflowHostCommand(command, raw2, openStore, release, hos
     const host = actions3 && ("withCurrentWorkflowDraft" in actions3 || "readWorkflowDraft" in actions3) ? actions3 : void 0;
     requireValue(command !== WORKFLOW_PUBLISH_COMMAND || host, "WorkflowPublicationHostRequired", "host");
     const adapter2 = new WorkflowPublicationStore(identity2, release, host), store2 = await openStore(input2.directory);
-    const record3 = command === WORKFLOW_PUBLISH_COMMAND ? await adapter2.publish(store2, revision, stepKey, attempt, signal) : await adapter2.status(store2, revision, stepKey, attempt, signal);
+    const record3 = command === WORKFLOW_PUBLISH_COMMAND ? await adapter2.publish(store2, revision2, stepKey, attempt, signal) : await adapter2.status(store2, revision2, stepKey, attempt, signal);
     return record3 ? {
       status: record3.observation.status,
       actionRef: record3.action.actionRef,
@@ -592,30 +592,30 @@ async function executeWorkflowHostCommand(command, raw2, openStore, release, hos
           return use(access2);
         }
       });
-      const run = await adapter3.prepare(store2, revision, stepKey, attempt, currentCliResourceCatalog(release), need3(input2.workflowParentApp, "workflowParentApp"), edit, void 0, scopes2, signal);
+      const run = await adapter3.prepare(store2, revision2, stepKey, attempt, currentCliResourceCatalog(release), need3(input2.workflowParentApp, "workflowParentApp"), edit, void 0, scopes2, signal);
       const request = await store2.restoreFixedRequest(identity2, run.revision, stepKey, attempt, signal);
       return { status: "Prepared", revision: run.revision, requestHash: request.requestHash };
     }
     const adapter2 = new NativeWorkflowDraftEditStoreAdapter(identity2, release);
     if (command === mcpClaim)
-      return { status: "Ready", ...await adapter2.claimMcpEdit(store2, revision, stepKey, attempt, scopes2, need3(input2.approvedRequestHash, "approvedRequestHash"), input2.workflowDraftReads, signal) };
-    const result2 = await adapter2.acceptMcpEdit(store2, revision, stepKey, attempt, scopes2, need3(input2.actionRef, "actionRef"), need3(input2.response, "response"), void 0, signal);
+      return { status: "Ready", ...await adapter2.claimMcpEdit(store2, revision2, stepKey, attempt, scopes2, need3(input2.approvedRequestHash, "approvedRequestHash"), input2.workflowDraftReads, signal) };
+    const result2 = await adapter2.acceptMcpEdit(store2, revision2, stepKey, attempt, scopes2, need3(input2.actionRef, "actionRef"), need3(input2.response, "response"), void 0, signal);
     return observedSave(result2.run, stepKey);
   }
   requireValue(hosts.workflowDraftEdits, "WorkflowDraftEditHostRequired", "host");
   const adapter = new NativeWorkflowDraftEditStoreAdapter(identity2, release, hosts.workflowDraftEdits, hosts.workflow);
   const scopes = need3(workflowAllowedScopes, "workflowAllowedScopes"), store = await openStore(input2.directory);
   if (command === prepare) {
-    const run = await adapter.prepare(store, revision, stepKey, attempt, currentCliResourceCatalog(release), need3(input2.workflowParentApp, "workflowParentApp"), need3(input2.workflowDraftEdit, "workflowDraftEdit"), input2.workflowDraftConfirmedCreate, scopes, signal);
+    const run = await adapter.prepare(store, revision2, stepKey, attempt, currentCliResourceCatalog(release), need3(input2.workflowParentApp, "workflowParentApp"), need3(input2.workflowDraftEdit, "workflowDraftEdit"), input2.workflowDraftConfirmedCreate, scopes, signal);
     return { status: "Prepared", revision: run.revision };
   }
   if (command === restore) {
-    const restored = await adapter.restore(store, revision, stepKey, attempt, scopes, signal);
+    const restored = await adapter.restore(store, revision2, stepKey, attempt, scopes, signal);
     return { status: restored.state.state, requestHash: restored.request.requestHash, revision: restored.run.revision };
   }
   if (command === reconcile)
-    return adapter.reconcileUnknown(store, revision, stepKey, attempt, scopes, signal);
-  const result = await adapter.submitOnce(store, revision, stepKey, attempt, scopes, signal);
+    return adapter.reconcileUnknown(store, revision2, stepKey, attempt, scopes, signal);
+  const result = await adapter.submitOnce(store, revision2, stepKey, attempt, scopes, signal);
   return observedSave(result.run, stepKey);
 }
 
@@ -668,11 +668,11 @@ async function executeStandaloneWorkflowExpression(raw2, release, signal) {
 }
 
 // dist/runtime/workbuddy-local/workflow.js
-import { randomUUID as randomUUID21 } from "node:crypto";
+import { randomUUID as randomUUID22 } from "node:crypto";
 async function preparePublishedApprovalWorkflow(resourceCatalog, input2, signal) {
   const { resources } = await readCompleteWorkflowResources(resourceCatalog, ["workflow", "control"], signal);
   try {
-    return await prepareLocalApprovalWorkflow(input2, resources, randomUUID21, async (source3) => {
+    return await prepareLocalApprovalWorkflow(input2, resources, randomUUID22, async (source3) => {
       const result = await validatePublishedCustomCode(resourceCatalog, "component", source3, signal);
       requireValue(result.valid && result.compiledCode, "WorkflowComponentCompilationFailed", result.diagnostics.map((item) => item.code + ": " + item.message).join(", "));
       return result.compiledCode;
@@ -936,7 +936,7 @@ var keys = {
   "app summary": ["appConnection", "appPlan"],
   "app component-result": ["appConnection", "appPlan", "stepKey", "runId", "childStepKey", "attempt"],
   "list init": ["identity", "listPlan"],
-  "list create-preflight": ["listPlan", "listDefaultOperations", "listPreflightContracts"],
+  "list create-preflight": ["listPlan", "listDefaultOperations", "listPreflightContracts", "additions"],
   "list continuation": ["identity", "listPlan"],
   "list claim-next": ["identity", "listPlan", "revision"],
   "list accept-next": ["identity", "listPlan", "revision", "action", "response", "hostDurationMs"],
@@ -1079,6 +1079,16 @@ var publicationSourceInputs = [
   "workflowSource"
 ];
 var cliCommandNames = Object.freeze(Object.keys(keys).sort());
+async function executeCreationPlans(plans, projectRoot, logger, release, host, signal) {
+  const completed = [];
+  for await (const planId of plans) {
+    const result = await runCreationPlan(planId, release, host, (command, input2) => executeCli(command, input2, projectRoot, logger, release, signal), signal);
+    if (result.status !== "ReceiptsConfirmed")
+      return { ...result, planId, completed };
+    completed.push({ ...result, planId });
+  }
+  return { status: completed.length ? "ReceiptsConfirmed" : "Empty", completed };
+}
 async function executeCli(command, input2, projectRoot, logger, release, signal, hostServices = {}) {
   return executeCommand(command, input2, projectRoot, logger, release, signal, hostServices);
 }
@@ -1089,7 +1099,10 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
   if (release)
     assertCliRelease(release, command, input2);
   if (Object.hasOwn(OBJECT_PLAN_COMMAND_INPUTS, command))
-    return executeObjectPlanCommand(command, input2, projectRoot, release, keys, (prepareCommand, prepareInput, plan2) => executeCommand(prepareCommand, prepareInput, projectRoot, logger, release, signal, hostServices, plan2), signal);
+    return executeObjectPlanCommand(command, input2, projectRoot, release, keys, (prepareCommand, prepareInput, plan2) => executeCommand(prepareCommand, prepareInput, projectRoot, logger, release, signal, hostServices, plan2), signal, {
+      ...hostServices.creationHost ? { host: hostServices.creationHost } : {},
+      execute: (next, args) => executeCommand(next, args, projectRoot, logger, release, signal, hostServices)
+    });
   if (command === "public-form edit") {
     return editPublicForm(input2, (next, args) => executeCommand(next, args, projectRoot, logger, release, signal, hostServices));
   }
@@ -1118,7 +1131,10 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
   }
   if (command === "release status") {
     exact(input2, [], ["availableHostTools"], "input");
-    return cliReleaseStatus(release, hostServices.builderDesignPlan, input2.availableHostTools);
+    return {
+      ...cliReleaseStatus(release, hostServices.builderDesignPlan, input2.availableHostTools),
+      ...release?.commands.includes("plan execute") ? { creationExecution: creationExecution(release, hostServices.creationHost) } : {}
+    };
   }
   if (release && isNewResourcePreparation(command)) {
     const sources = publicationSourceInputs.filter((key2) => keys[command].includes(key2) && input2[key2] === void 0);
@@ -1265,13 +1281,13 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     if (command === "permissions store-capabilities")
       return { status: "Ready", ...adapter2.capabilities() };
     const store2 = await openStore(input2.directory);
-    const revision2 = required2(input2.revision, "revision");
+    const revision3 = required2(input2.revision, "revision");
     if (command === "permissions store-dispatch-gate")
-      return { status: "Ready", ...await adapter2.dispatchGate(store2, revision2, required2(input2.action, "action"), signal) };
+      return { status: "Ready", ...await adapter2.dispatchGate(store2, revision3, required2(input2.action, "action"), signal) };
     if (command === "permissions store-accept-response")
-      return { status: "Observed", ...await adapter2.acceptResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response")) };
+      return { status: "Observed", ...await adapter2.acceptResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response")) };
     if (command === "permissions store-accept-readback")
-      return { status: "Observed", ...await adapter2.acceptReadback(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response")) };
+      return { status: "Observed", ...await adapter2.acceptReadback(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response")) };
     const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
     if (command === "permissions store-prepare") {
       const intent = required2(input2.permissionInput, "permissionInput");
@@ -1280,18 +1296,18 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
         requireValue(!Object.hasOwn(intent, "context"), "PermissionPlanContextMustBeOmitted", "permissionInput/context");
       else
         requireValue(!Object.hasOwn(context2, "source"), "PermissionObjectPlanBindingRequired", "permissionInput/context");
-      return { status: "Prepared", run: await adapter2.prepare(store2, revision2, stepKey2, attempt2, { ...intent, context: context2 }, required2(input2.permissionTools, "permissionTools"), signal) };
+      return { status: "Prepared", run: await adapter2.prepare(store2, revision3, stepKey2, attempt2, { ...intent, context: context2 }, required2(input2.permissionTools, "permissionTools"), signal) };
     }
     if (command === "permissions store-verify")
-      return adapter2.verifyApplied(store2, revision2, stepKey2, attempt2, input2.response, signal);
+      return adapter2.verifyApplied(store2, revision3, stepKey2, attempt2, input2.response, signal);
     if (command === "permissions store-restore")
-      return { status: "Ready", request: await adapter2.restore(store2, revision2, stepKey2, attempt2, signal) };
+      return { status: "Ready", request: await adapter2.restore(store2, revision3, stepKey2, attempt2, signal) };
     if (command === "permissions store-handoff")
-      return { status: "Accepted", ...await adapter2.handoff(store2, revision2, stepKey2, attempt2, signal) };
+      return { status: "Accepted", ...await adapter2.handoff(store2, revision3, stepKey2, attempt2, signal) };
     if (command === "permissions store-readback")
-      return { status: "Ready", ...await adapter2.readback(store2, revision2, stepKey2, attempt2, signal) };
+      return { status: "Ready", ...await adapter2.readback(store2, revision3, stepKey2, attempt2, signal) };
     if (command === "permissions store-new-attempt")
-      return { status: "Pending", run: await adapter2.newAttempt(store2, revision2, stepKey2, attempt2) };
+      return { status: "Pending", run: await adapter2.newAttempt(store2, revision3, stepKey2, attempt2) };
   }
   if (command === "scheduled decode") {
     const { encoding, text: text6 } = readWorkflowResource(required2(input2.scheduledResource, "scheduledResource"), signal);
@@ -1309,12 +1325,12 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     if (command === "bundle store-capabilities")
       return { status: "Ready", ...adapter2.capabilities() };
     const store2 = await openStore(fixed.directory);
-    const revision2 = required2(fixed.revision, "revision"), scopes = required2(fixed.bundleStoreScopes, "bundleStoreScopes");
+    const revision3 = required2(fixed.revision, "revision"), scopes = required2(fixed.bundleStoreScopes, "bundleStoreScopes");
     if (command === "bundle store-dispatch-gate")
-      return { status: "Ready", ...await adapter2.dispatchGate(store2, revision2, required2(fixed.action, "action"), scopes, signal, fixed.freshBundle) };
+      return { status: "Ready", ...await adapter2.dispatchGate(store2, revision3, required2(fixed.action, "action"), scopes, signal, fixed.freshBundle) };
     if (command === "bundle store-accept-response") {
       const action = required2(fixed.action, "action");
-      const { run } = await adapter2.acceptResponse(store2, revision2, action, required2(fixed.response, "response"), scopes);
+      const { run } = await adapter2.acceptResponse(store2, revision3, action, required2(fixed.response, "response"), scopes);
       const step = run.steps.find((item) => item.definition.stepKey === action.stepKey);
       const attempt3 = step && currentAttempt(step);
       const planId = attempt3?.prepared?.objectPlanHash;
@@ -1325,20 +1341,20 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     }
     const stepKey2 = required2(fixed.stepKey, "stepKey"), attempt2 = required2(fixed.attempt, "attempt");
     if (command === "bundle store-submit-handoff")
-      return { status: "Accepted", ...await adapter2.submitHandoff(store2, revision2, stepKey2, attempt2, scopes, signal) };
+      return { status: "Accepted", ...await adapter2.submitHandoff(store2, revision3, stepKey2, attempt2, scopes, signal) };
     if (command === "bundle store-restore")
-      return { status: "Ready", request: (await adapter2.restorePrepared(store2, revision2, stepKey2, attempt2, scopes, signal)).request };
+      return { status: "Ready", request: (await adapter2.restorePrepared(store2, revision3, stepKey2, attempt2, scopes, signal)).request };
     if (command === "bundle store-confirmed-source")
-      return { status: "Ready", parent: await adapter2.confirmedSource(store2, revision2, stepKey2, attempt2, scopes, signal) };
+      return { status: "Ready", parent: await adapter2.confirmedSource(store2, revision3, stepKey2, attempt2, scopes, signal) };
     const source3 = required2(fixed.bundleStoreSource, "bundleStoreSource");
     exact(source3, ["releaseDirectory", "lock"], [], "bundleStoreSource");
     const preparation = required2(fixed.bundleStorePreparation, "bundleStorePreparation");
     if (command === "bundle store-prepare-create") {
       requireValue(preparation.kind === "Create", "BundleStorePreparationModeMismatch", "preparation");
-      return summary(await adapter2.prepareCreate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source3), required2(fixed.bundleStoreParentApp, "bundleStoreParentApp"), required2(fixed.bundleStoreTarget, "bundleStoreTarget"), preparation, scopes, signal));
+      return summary(await adapter2.prepareCreate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source3), required2(fixed.bundleStoreParentApp, "bundleStoreParentApp"), required2(fixed.bundleStoreTarget, "bundleStoreTarget"), preparation, scopes, signal));
     }
     requireValue(command === "bundle store-prepare-update" && preparation.kind !== "Create", "BundleStorePreparationModeMismatch", "preparation");
-    return summary(await adapter2.prepareUpdate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source3), required2(fixed.bundleStoreParentApp, "bundleStoreParentApp"), required2(fixed.bundleStoreTarget, "bundleStoreTarget"), preparation, scopes, signal));
+    return summary(await adapter2.prepareUpdate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source3), required2(fixed.bundleStoreParentApp, "bundleStoreParentApp"), required2(fixed.bundleStoreTarget, "bundleStoreTarget"), preparation, scopes, signal));
   }
   if (command.startsWith("workflow store-")) {
     const fixed = deepFreeze(structuredClone(input2));
@@ -1371,42 +1387,42 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     if (command === "workflow store-capabilities")
       return { status: "Ready", ...workflow.capabilities(), storeRoutes: approvalStoreRoutes(release) };
     const store2 = await openStore(fixed.directory);
-    const revision2 = required2(fixed.revision, "revision"), scopes = required2(fixed.workflowAllowedScopes, "workflowAllowedScopes");
+    const revision3 = required2(fixed.revision, "revision"), scopes = required2(fixed.workflowAllowedScopes, "workflowAllowedScopes");
     if (command === "workflow store-lifecycle-next") {
-      const next = await workflow.lifecycleNext(store2, revision2, scopes, signal);
+      const next = await workflow.lifecycleNext(store2, revision3, scopes, signal);
       return { status: next.call ? "Accepted" : next.summary.status, ...next };
     }
     if (command === "workflow store-lifecycle-accept") {
-      const result = await workflow.acceptLifecycleResponse(store2, revision2, required2(fixed.lifecycleActionRef, "lifecycleActionRef"), required2(fixed.response, "response"), scopes);
+      const result = await workflow.acceptLifecycleResponse(store2, revision3, required2(fixed.lifecycleActionRef, "lifecycleActionRef"), required2(fixed.response, "response"), scopes);
       const lifecycle = workflowLifecycleSummary(result.run);
       return { status: lifecycle.status, run: result.run, summary: lifecycle, duplicate: result.duplicate };
     }
     if (command === "workflow store-dispatch-gate")
-      return workflow.dispatchGate(store2, revision2, required2(fixed.action, "action"), scopes, signal);
+      return workflow.dispatchGate(store2, revision3, required2(fixed.action, "action"), scopes, signal);
     if (command === "workflow store-claim-simulation")
-      return { status: "Ready", ...await workflow.claimSimulation(store2, revision2, required2(fixed.action, "action"), scopes, signal) };
+      return { status: "Ready", ...await workflow.claimSimulation(store2, revision3, required2(fixed.action, "action"), scopes, signal) };
     if (command === "workflow store-accept-response") {
-      const result = await workflow.acceptResponse(store2, revision2, required2(fixed.action, "action"), required2(fixed.response, "response"), scopes);
+      const result = await workflow.acceptResponse(store2, revision3, required2(fixed.action, "action"), required2(fixed.response, "response"), scopes);
       return { ...summary(result.run), duplicate: result.duplicate, identitySource: "CompletedSaveAndPreservedRequest" };
     }
     if (command === "workflow store-accept-simulated-response") {
-      const result = await workflow.acceptSimulatedResponse(store2, revision2, required2(fixed.action, "action"), required2(fixed.response, "response"), scopes);
+      const result = await workflow.acceptSimulatedResponse(store2, revision3, required2(fixed.action, "action"), required2(fixed.response, "response"), scopes);
       return { ...summary(result.run), nativeSubmit: false, formalIdentity: null, mode: result.mode, responseHash: result.responseHash };
     }
     const stepKey2 = required2(fixed.stepKey, "stepKey"), attempt2 = required2(fixed.attempt, "attempt");
     if (command === "workflow store-lifecycle-initialize") {
-      const run2 = await workflow.initializeLifecycle(store2, revision2, stepKey2, attempt2, required2(fixed.workflowLifecycleInput, "workflowLifecycleInput"), scopes, signal);
+      const run2 = await workflow.initializeLifecycle(store2, revision3, stepKey2, attempt2, required2(fixed.workflowLifecycleInput, "workflowLifecycleInput"), scopes, signal);
       const lifecycle = workflowLifecycleSummary(run2);
       return { status: lifecycle.status, run: run2, summary: lifecycle };
     }
     if (command === "workflow store-submit-handoff")
-      return { status: "Accepted", ...await workflow.submitHandoff(store2, revision2, stepKey2, attempt2, scopes, signal) };
+      return { status: "Accepted", ...await workflow.submitHandoff(store2, revision3, stepKey2, attempt2, scopes, signal) };
     if (command === "workflow store-confirmed-source")
-      return { status: "Ready", source: await workflow.confirmedSource(store2, revision2, stepKey2, attempt2, scopes, signal) };
+      return { status: "Ready", source: await workflow.confirmedSource(store2, revision3, stepKey2, attempt2, scopes, signal) };
     if (command === "workflow store-simulation-handoff")
-      return { status: "Accepted", ...await workflow.simulationHandoff(store2, revision2, stepKey2, attempt2, scopes, signal) };
+      return { status: "Accepted", ...await workflow.simulationHandoff(store2, revision3, stepKey2, attempt2, scopes, signal) };
     if (command === "workflow store-restore") {
-      const restored = await workflow.restorePrepared(store2, revision2, stepKey2, attempt2, scopes, signal);
+      const restored = await workflow.restorePrepared(store2, revision3, stepKey2, attempt2, scopes, signal);
       return { ...summary(restored.run), request: restored.request, nativeSubmit: restored.input.nativeSaveContractHash !== void 0, formalIdentity: null };
     }
     const source3 = required2(fixed.workflowSource, "workflowSource");
@@ -1414,7 +1430,7 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     const catalog = new LocalResourceCatalog(source3), parent = required2(fixed.workflowParentApp, "workflowParentApp");
     const native = command === "workflow store-prepare-native-create" || command === "workflow store-prepare-native-rename";
     const mode = native ? "Native" : "Simulation";
-    const run = command.endsWith("create") ? await workflow.prepareCreate(store2, revision2, stepKey2, attempt2, catalog, parent, required2(fixed.workflowReads, "workflowReads"), required2(fixed.workflowCreateInput, "workflowCreateInput"), scopes, signal, mode) : await workflow.prepareRename(store2, revision2, stepKey2, attempt2, catalog, parent, required2(fixed.workflowRenameInput, "workflowRenameInput"), scopes, signal, mode);
+    const run = command.endsWith("create") ? await workflow.prepareCreate(store2, revision3, stepKey2, attempt2, catalog, parent, required2(fixed.workflowReads, "workflowReads"), required2(fixed.workflowCreateInput, "workflowCreateInput"), scopes, signal, mode) : await workflow.prepareRename(store2, revision3, stepKey2, attempt2, catalog, parent, required2(fixed.workflowRenameInput, "workflowRenameInput"), scopes, signal, mode);
     return { ...summary(run), nativeSubmit: native, formalIdentity: null };
   }
   if (command.startsWith("workflow ")) {
@@ -1471,35 +1487,35 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       if (command.endsWith("store-capabilities"))
         return { status: "Ready", ...agent.capabilities() };
       const store2 = await openStore(input2.directory);
-      const revision2 = required2(input2.revision, "revision"), scopes2 = required2(input2.akAgentAllowedScopes, "akAgentAllowedScopes");
+      const revision3 = required2(input2.revision, "revision"), scopes2 = required2(input2.akAgentAllowedScopes, "akAgentAllowedScopes");
       if (command.endsWith("store-save-dispatch-gate"))
-        return { status: "Ready", ...await agent.saveDispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await agent.saveDispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command.endsWith("store-accept-save-response"))
-        return { status: "Observed", ...await agent.acceptSaveResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await agent.acceptSaveResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       if (command.endsWith("store-claim-simulation"))
-        return { status: "Ready", ...await agent.claimSimulation(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await agent.claimSimulation(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command.endsWith("store-dispatch-gate"))
-        return agent.dispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal);
+        return agent.dispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal);
       if (command.endsWith("store-accept-simulated-response"))
-        return { status: "Observed", ...await agent.acceptSimulatedResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await agent.acceptSimulatedResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
       if (command.endsWith("store-save-handoff"))
-        return { status: "Accepted", ...await agent.saveHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await agent.saveHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command.endsWith("store-confirmed-save"))
-        return { status: "Ready", submission: await agent.confirmedSave(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", submission: await agent.confirmedSave(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command.endsWith("store-simulation-handoff"))
-        return { status: "Accepted", ...await agent.simulationHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await agent.simulationHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command.endsWith("store-restore"))
-        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await agent.restorePrepared(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await agent.restorePrepared(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       const source4 = required2(input2.akAgentSource, "akAgentSource");
       exact(source4, ["releaseDirectory", "lock"], [], "akAgentSource");
       const resourceCatalog2 = new LocalResourceCatalog(source4), parent = required2(input2.akAgentParentApp, "akAgentParentApp");
       if (command.endsWith("store-prepare-save-create") || command.endsWith("store-prepare-save-update")) {
         const p = required2(input2.akAgentSaveInput, "akAgentSaveInput");
         requireValue(p.kind === (command.endsWith("-create") ? "AkAgentSaveCreate" : "AkAgentSaveUpdate"), "AkAgentSaveCommandMismatch", "kind");
-        return { status: "Prepared", nativeSubmit: true, run: await agent.prepareSave(store2, revision2, stepKey2, attempt2, resourceCatalog2, parent, p, scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: true, run: await agent.prepareSave(store2, revision3, stepKey2, attempt2, resourceCatalog2, parent, p, scopes2, signal) };
       }
-      const run = agent instanceof NativeAgentStoreAdapter ? await agent.prepareUpdate(store2, revision2, stepKey2, attempt2, resourceCatalog2, parent, required2(input2.agentUpdateInput, "agentUpdateInput"), scopes2, signal) : await agent.prepareUpdate(store2, revision2, stepKey2, attempt2, resourceCatalog2, parent, required2(input2.copilotUpdateInput, "copilotUpdateInput"), scopes2, signal);
+      const run = agent instanceof NativeAgentStoreAdapter ? await agent.prepareUpdate(store2, revision3, stepKey2, attempt2, resourceCatalog2, parent, required2(input2.agentUpdateInput, "agentUpdateInput"), scopes2, signal) : await agent.prepareUpdate(store2, revision3, stepKey2, attempt2, resourceCatalog2, parent, required2(input2.copilotUpdateInput, "copilotUpdateInput"), scopes2, signal);
       signal?.throwIfAborted();
       return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run };
     }
@@ -1536,34 +1552,34 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       if (command === "dashboard store-capabilities")
         return { status: "Ready", ...report2.capabilities() };
       const store2 = await openStore(input2.directory);
-      const revision2 = required2(input2.revision, "revision"), scopes2 = required2(input2.dashboardAllowedScopes, "dashboardAllowedScopes");
+      const revision3 = required2(input2.revision, "revision"), scopes2 = required2(input2.dashboardAllowedScopes, "dashboardAllowedScopes");
       if (command === "dashboard store-save-dispatch-gate")
-        return { status: "Ready", ...await report2.saveDispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await report2.saveDispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "dashboard store-accept-save-response")
-        return { status: "Observed", ...await report2.acceptSaveResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await report2.acceptSaveResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       if (command === "dashboard store-claim-simulation")
-        return { status: "Ready", ...await report2.claimSimulation(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await report2.claimSimulation(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "dashboard store-dispatch-gate")
-        return report2.dispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal);
+        return report2.dispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal);
       if (command === "dashboard store-accept-simulated-response")
-        return { status: "Observed", ...await report2.acceptSimulatedResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await report2.acceptSimulatedResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
       if (command === "dashboard store-save-handoff")
-        return { status: "Accepted", ...await report2.saveHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await report2.saveHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "dashboard store-confirmed-save")
-        return { status: "Ready", confirmed: await report2.confirmedSave(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", confirmed: await report2.confirmedSave(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "dashboard store-simulation-handoff")
-        return { status: "Accepted", ...await report2.simulationHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await report2.simulationHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "dashboard store-restore")
-        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await report2.restorePrepared(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await report2.restorePrepared(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       const source4 = required2(input2.dashboardSource, "dashboardSource");
       exact(source4, ["releaseDirectory", "lock"], [], "dashboardSource");
       if (command === "dashboard store-prepare-save-create" || command === "dashboard store-prepare-save-update") {
         const p = required2(input2.dashboardSaveInput, "dashboardSaveInput");
         requireValue(p.kind === (command.endsWith("-create") ? "DashboardSaveCreate" : "DashboardSaveUpdate"), "DashboardSaveCommandMismatch", "kind");
-        return { status: "Prepared", nativeSubmit: true, run: await report2.prepareSave(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dashboardParentApp, "dashboardParentApp"), p, scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: true, run: await report2.prepareSave(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dashboardParentApp, "dashboardParentApp"), p, scopes2, signal) };
       }
-      return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareUpdate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dashboardParentApp, "dashboardParentApp"), required2(input2.dashboardNativeInput, "dashboardNativeInput"), scopes2, signal) };
+      return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareUpdate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dashboardParentApp, "dashboardParentApp"), required2(input2.dashboardNativeInput, "dashboardNativeInput"), scopes2, signal) };
     }
     const report = new NativeDashboardAdapter(required2(input2.dashboardConnection, "dashboardConnection"), logger);
     if (command === "dashboard capabilities")
@@ -1618,10 +1634,10 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
         const record4 = await publication2.accept(identity3, target2, required2(input2.dataReportPublicationActionRef, "dataReportPublicationActionRef"), required2(input2.dataReportPublicationRequestHash, "dataReportPublicationRequestHash"), required2(input2.response, "response"));
         return { ...record4, status: record4.result.status };
       }
-      const revision2 = required2(input2.revision, "revision"), read3 = required2(input2.dataReportPublicationRead, "dataReportPublicationRead");
+      const revision3 = required2(input2.revision, "revision"), read3 = required2(input2.dataReportPublicationRead, "dataReportPublicationRead");
       if (command === "data-report publication-prepare")
-        return { status: "Prepared", preparation: await publication2.prepare(identity3, revision2, target2, read3) };
-      const record3 = await publication2.claim(identity3, revision2, target2, read3, required2(input2.dataReportPublicationRequestHash, "dataReportPublicationRequestHash"), signal);
+        return { status: "Prepared", preparation: await publication2.prepare(identity3, revision3, target2, read3) };
+      const record3 = await publication2.claim(identity3, revision3, target2, read3, required2(input2.dataReportPublicationRequestHash, "dataReportPublicationRequestHash"), signal);
       return { status: "Ready", ...record3, nativeInvocation: { toolName: "appbuilder_component_publish", arguments: record3.call.arguments } };
     }
     if (command === "data-report prepare-graph-save") {
@@ -1641,39 +1657,39 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       if (command === "data-report store-capabilities")
         return { status: "Ready", ...report2.capabilities() };
       const store2 = await openStore(input2.directory);
-      const revision2 = required2(input2.revision, "revision"), scopes2 = required2(input2.dataReportAllowedScopes, "dataReportAllowedScopes");
+      const revision3 = required2(input2.revision, "revision"), scopes2 = required2(input2.dataReportAllowedScopes, "dataReportAllowedScopes");
       if (command === "data-report store-draft-dispatch-gate")
-        return { status: "Ready", ...await report2.draftDispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await report2.draftDispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "data-report store-accept-draft-response")
-        return { status: "Observed", ...await report2.acceptDraftResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await report2.acceptDraftResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       if (command === "data-report store-claim-simulation")
-        return { status: "Ready", ...await report2.claimSimulation(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await report2.claimSimulation(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "data-report store-dispatch-gate")
-        return report2.dispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal);
+        return report2.dispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal);
       if (command === "data-report store-accept-simulated-response")
-        return { status: "Observed", ...await report2.acceptSimulatedResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await report2.acceptSimulatedResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
       if (command === "data-report store-draft-handoff")
-        return { status: "Accepted", ...await report2.draftHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await report2.draftHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "data-report store-confirmed-draft")
-        return { status: "Ready", confirmed: await report2.confirmedDraft(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", confirmed: await report2.confirmedDraft(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "data-report store-simulation-handoff")
-        return { status: "Accepted", ...await report2.simulationHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await report2.simulationHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "data-report store-restore")
-        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await report2.restorePrepared(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await report2.restorePrepared(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       const source4 = required2(input2.dataReportSource, "dataReportSource");
       exact(source4, ["releaseDirectory", "lock"], [], "dataReportSource");
       if (command === "data-report store-prepare-draft-create" || command === "data-report store-prepare-draft-rename") {
         const p = required2(input2.dataReportDraftInput, "dataReportDraftInput");
         requireValue(p.kind === (command.endsWith("-create") ? "DataReportDraftCreate" : "DataReportDraftRename"), "DataReportDraftCommandMismatch", "kind");
-        return { status: "Prepared", nativeSubmit: true, run: await report2.prepareDraft(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dataReportParentApp, "dataReportParentApp"), p, scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: true, run: await report2.prepareDraft(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dataReportParentApp, "dataReportParentApp"), p, scopes2, signal) };
       }
       if (command === "data-report store-prepare-parent-create" || command === "data-report store-prepare-parent-rename") {
         const preparation = required2(input2.dataReportParentInput, "dataReportParentInput");
         requireValue(preparation.kind === (command.endsWith("-create") ? "DataReportParentCreate" : "DataReportParentRename"), "DataReportParentCommandMismatch", "kind");
-        return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareParent(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dataReportParentApp, "dataReportParentApp"), preparation, scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareParent(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dataReportParentApp, "dataReportParentApp"), preparation, scopes2, signal) };
       }
-      return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareUpdate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dataReportParentApp, "dataReportParentApp"), required2(input2.dataReportNativeInput, "dataReportNativeInput"), scopes2, signal) };
+      return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareUpdate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.dataReportParentApp, "dataReportParentApp"), required2(input2.dataReportNativeInput, "dataReportNativeInput"), scopes2, signal) };
     }
     const report = new NativeDataReportAdapter(required2(input2.dataReportConnection, "dataReportConnection"), logger);
     if (command === "data-report capabilities")
@@ -1729,43 +1745,43 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       if (command === "form-report store-capabilities")
         return { status: "Ready", ...report2.capabilities() };
       const store2 = await openStore(input2.directory);
-      const revision2 = required2(input2.revision, "revision"), scopes2 = required2(input2.formReportAllowedScopes, "formReportAllowedScopes");
+      const revision3 = required2(input2.revision, "revision"), scopes2 = required2(input2.formReportAllowedScopes, "formReportAllowedScopes");
       if (command === "form-report store-draft-dispatch-gate")
-        return report2.draftDispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal);
+        return report2.draftDispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal);
       if (command === "form-report store-accept-draft-response")
-        return { status: "Observed", ...await report2.acceptDraftResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await report2.acceptDraftResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       if (command === "form-report store-claim-simulation")
-        return { status: "Ready", ...await report2.claimSimulation(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await report2.claimSimulation(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "form-report store-dispatch-gate")
-        return report2.dispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal);
+        return report2.dispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal);
       if (command === "form-report store-accept-simulated-response")
-        return { status: "Observed", ...await report2.acceptSimulatedResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Observed", ...await report2.acceptSimulatedResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
       if (command === "form-report store-draft-handoff")
-        return { status: "Accepted", ...await report2.draftHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await report2.draftHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "form-report store-confirmed-draft")
-        return { status: "Ready", source: await report2.confirmedDraft(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", source: await report2.confirmedDraft(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "form-report store-simulation-handoff")
-        return { status: "Accepted", ...await report2.simulationHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await report2.simulationHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "form-report store-restore")
-        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await report2.restorePrepared(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await report2.restorePrepared(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       const source4 = required2(input2.formReportSource, "formReportSource");
       exact(source4, ["releaseDirectory", "lock"], [], "formReportSource");
       if (command === "form-report store-prepare-status-repair")
-        return { status: "Prepared", nativeSubmit: true, run: await report2.prepareStatusRepair(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), required2(input2.formReportStatusRepairInput, "formReportStatusRepairInput"), scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: true, run: await report2.prepareStatusRepair(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), required2(input2.formReportStatusRepairInput, "formReportStatusRepairInput"), scopes2, signal) };
       if (command === "form-report store-prepare-draft-create")
-        return { status: "Prepared", nativeSubmit: true, formalIdentity: null, run: await report2.prepareDraftCreate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), required2(input2.formReportDraftCreateInput, "formReportDraftCreateInput"), required2(input2.formReportDraftComponents, "formReportDraftComponents"), required2(input2.formReportDraftAllocation, "formReportDraftAllocation"), scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: true, formalIdentity: null, run: await report2.prepareDraftCreate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), required2(input2.formReportDraftCreateInput, "formReportDraftCreateInput"), required2(input2.formReportDraftComponents, "formReportDraftComponents"), required2(input2.formReportDraftAllocation, "formReportDraftAllocation"), scopes2, signal) };
       if (command === "form-report store-prepare-draft-rename") {
         const rename2 = required2(input2.formReportDraftRenameInput, "formReportDraftRenameInput");
-        return { status: "Prepared", nativeSubmit: true, formalIdentity: null, run: await report2.prepareDraftRename(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), rename2.target, rename2.baseline, rename2.name, rename2.confirmedCreate, rename2.baselineRead, scopes2, signal) };
+        return { status: "Prepared", nativeSubmit: true, formalIdentity: null, run: await report2.prepareDraftRename(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), rename2.target, rename2.baseline, rename2.name, rename2.confirmedCreate, rename2.baselineRead, scopes2, signal) };
       }
       if (command === "form-report store-prepare-real-create" || command === "form-report store-prepare-real-update") {
         const catalog = new LocalResourceCatalog(source4), parent = required2(input2.formReportParentApp, "formReportParentApp");
-        const run = command === "form-report store-prepare-real-create" ? await report2.prepareRealCreate(store2, revision2, stepKey2, attempt2, catalog, parent, required2(input2.formReportRealCreateInput, "formReportRealCreateInput"), scopes2, signal) : await report2.prepareRealUpdate(store2, revision2, stepKey2, attempt2, catalog, parent, required2(input2.formReportRealUpdateInput, "formReportRealUpdateInput"), scopes2, signal);
+        const run = command === "form-report store-prepare-real-create" ? await report2.prepareRealCreate(store2, revision3, stepKey2, attempt2, catalog, parent, required2(input2.formReportRealCreateInput, "formReportRealCreateInput"), scopes2, signal) : await report2.prepareRealUpdate(store2, revision3, stepKey2, attempt2, catalog, parent, required2(input2.formReportRealUpdateInput, "formReportRealUpdateInput"), scopes2, signal);
         signal?.throwIfAborted();
         return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run };
       }
-      return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareUpdate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), required2(input2.formReportNativeInput, "formReportNativeInput"), scopes2, signal) };
+      return { status: "Prepared", nativeSubmit: false, formalIdentity: null, run: await report2.prepareUpdate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.formReportParentApp, "formReportParentApp"), required2(input2.formReportNativeInput, "formReportNativeInput"), scopes2, signal) };
     }
     const report = new NativeFormReportAdapter(required2(input2.formReportConnection, "formReportConnection"), logger);
     if (command === "form-report capabilities")
@@ -1816,26 +1832,26 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       if (command === "scheduled store-capabilities")
         return { status: "Ready", ...scheduled3.capabilities() };
       const store2 = await openStore(input2.directory);
-      const revision2 = required2(input2.revision, "revision"), scopes2 = required2(input2.scheduledAllowedScopes, "scheduledAllowedScopes");
+      const revision3 = required2(input2.revision, "revision"), scopes2 = required2(input2.scheduledAllowedScopes, "scheduledAllowedScopes");
       if (command === "scheduled store-draft-dispatch-gate")
-        return { status: "Ready", ...await scheduled3.draftDispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await scheduled3.draftDispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "scheduled store-accept-draft-response")
-        return { status: "Ready", ...await scheduled3.acceptDraftResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Ready", ...await scheduled3.acceptDraftResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       if (command === "scheduled store-dispatch-gate")
-        return scheduled3.dispatchGate(store2, revision2, required2(input2.action, "action"), scopes2, signal);
+        return scheduled3.dispatchGate(store2, revision3, required2(input2.action, "action"), scopes2, signal);
       if (command === "scheduled store-claim-simulation")
-        return { status: "Ready", ...await scheduled3.claimSimulation(store2, revision2, required2(input2.action, "action"), scopes2, signal) };
+        return { status: "Ready", ...await scheduled3.claimSimulation(store2, revision3, required2(input2.action, "action"), scopes2, signal) };
       if (command === "scheduled store-accept-simulated-response")
-        return { status: "Ready", ...await scheduled3.acceptSimulatedResponse(store2, revision2, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
+        return { status: "Ready", ...await scheduled3.acceptSimulatedResponse(store2, revision3, required2(input2.action, "action"), required2(input2.response, "response"), scopes2) };
       const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
       if (command === "scheduled store-draft-handoff")
-        return { status: "Accepted", ...await scheduled3.draftHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await scheduled3.draftHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "scheduled store-confirmed-draft")
-        return { status: "Ready", source: await scheduled3.confirmedDraft(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", source: await scheduled3.confirmedDraft(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "scheduled store-simulation-handoff")
-        return { status: "Accepted", ...await scheduled3.simulationHandoff(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Accepted", ...await scheduled3.simulationHandoff(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       if (command === "scheduled store-restore")
-        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await scheduled3.restorePrepared(store2, revision2, stepKey2, attempt2, scopes2, signal) };
+        return { status: "Ready", nativeSubmit: false, formalIdentity: null, request: await scheduled3.restorePrepared(store2, revision3, stepKey2, attempt2, scopes2, signal) };
       const source4 = required2(input2.scheduledSource, "scheduledSource");
       exact(source4, ["releaseDirectory", "lock"], [], "scheduledSource");
       if (command === "scheduled store-prepare-draft-create")
@@ -1843,30 +1859,30 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
           status: "Ready",
           nativeSubmit: true,
           formalIdentity: null,
-          run: await scheduled3.prepareDraftCreate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledCreateCarrierInput, "scheduledCreateCarrierInput"), required2(input2.scheduledReads, "scheduledReads"), required2(input2.scheduledAllocation, "scheduledAllocation"), scopes2, signal)
+          run: await scheduled3.prepareDraftCreate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledCreateCarrierInput, "scheduledCreateCarrierInput"), required2(input2.scheduledReads, "scheduledReads"), required2(input2.scheduledAllocation, "scheduledAllocation"), scopes2, signal)
         };
       if (command === "scheduled store-prepare-draft-rename")
         return {
           status: "Ready",
           nativeSubmit: true,
           formalIdentity: null,
-          run: await scheduled3.prepareDraftRename(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledRenameInput, "scheduledRenameInput"), required2(input2.scheduledConfirmedCreate, "scheduledConfirmedCreate"), required2(input2.scheduledBaselineRead, "scheduledBaselineRead"), scopes2, signal)
+          run: await scheduled3.prepareDraftRename(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledRenameInput, "scheduledRenameInput"), required2(input2.scheduledConfirmedCreate, "scheduledConfirmedCreate"), required2(input2.scheduledBaselineRead, "scheduledBaselineRead"), scopes2, signal)
         };
       if (command === "scheduled store-prepare-create")
         return {
           status: "Ready",
           nativeSubmit: false,
           formalIdentity: null,
-          run: await scheduled3.prepareCreate(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledCreateCarrierInput, "scheduledCreateCarrierInput"), required2(input2.scheduledReads, "scheduledReads"), scopes2, signal)
+          run: await scheduled3.prepareCreate(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledCreateCarrierInput, "scheduledCreateCarrierInput"), required2(input2.scheduledReads, "scheduledReads"), scopes2, signal)
         };
       if (command === "scheduled store-prepare-carrier-rename")
         return {
           status: "Ready",
           nativeSubmit: false,
           formalIdentity: null,
-          run: await scheduled3.prepareCarrierRename(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledRenameInput, "scheduledRenameInput"), scopes2, signal)
+          run: await scheduled3.prepareCarrierRename(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledRenameInput, "scheduledRenameInput"), scopes2, signal)
         };
-      return { status: "Ready", nativeSubmit: false, formalIdentity: null, run: await scheduled3.prepareRename(store2, revision2, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledRenameInput, "scheduledRenameInput"), scopes2, signal) };
+      return { status: "Ready", nativeSubmit: false, formalIdentity: null, run: await scheduled3.prepareRename(store2, revision3, stepKey2, attempt2, new LocalResourceCatalog(source4), required2(input2.scheduledParentApp, "scheduledParentApp"), required2(input2.scheduledRenameInput, "scheduledRenameInput"), scopes2, signal) };
     }
     if (["scheduled prepare-native-create", "scheduled prepare-native-carrier-rename", "scheduled restore-construction"].includes(command)) {
       requireValue(release, "ScheduledPublicationRequired", "verifiedPluginRelease");
@@ -1937,25 +1953,25 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       };
     if (command === "app store-confirmed-identity")
       return { status: "Ready", formalIdentity: await app.confirmedApp(store2, required2(fixed.stepKey, "stepKey")) };
-    const revision2 = required2(fixed.revision, "revision"), scopes = required2(fixed.appAllowedScopes, "appAllowedScopes");
+    const revision3 = required2(fixed.revision, "revision"), scopes = required2(fixed.appAllowedScopes, "appAllowedScopes");
     if (command === "app store-submit-handoff") {
-      const handoff3 = await app.submitHandoff(store2, revision2, required2(fixed.stepKey, "stepKey"), required2(fixed.attempt, "attempt"), scopes, signal, fixed.response);
+      const handoff3 = await app.submitHandoff(store2, revision3, required2(fixed.stepKey, "stepKey"), required2(fixed.attempt, "attempt"), scopes, signal, fixed.response);
       return fixed.compactAppResult === true ? { status: "Accepted", revision: handoff3.run.revision, action: handoff3.action } : { status: "Accepted", ...handoff3 };
     }
     if (command === "app store-dispatch-gate") {
-      const claim = await app.dispatchGate(store2, revision2, required2(fixed.action, "action"), scopes, signal, fixed.availableHostTools);
+      const claim = await app.dispatchGate(store2, revision3, required2(fixed.action, "action"), scopes, signal, fixed.availableHostTools);
       return fixed.compactAppResult === true ? { status: "Ready", revision: claim.run.revision, action: claim.action, call: claim.call } : { status: "Ready", ...claim };
     }
     if (command === "app store-accept-response")
-      return { ...summary((await app.acceptResponse(store2, revision2, required2(fixed.action, "action"), required2(fixed.response, "response"), scopes)).run) };
+      return { ...summary((await app.acceptResponse(store2, revision3, required2(fixed.action, "action"), required2(fixed.response, "response"), scopes)).run) };
     const source3 = required2(fixed.appSource, "appSource"), catalog = new LocalResourceCatalog(source3), stepKey2 = required2(fixed.stepKey, "stepKey");
     let settings = fixed.appSettingsInput;
     if (command === "app store-prepare-settings" && fixed.response !== void 0) {
       requireValue(settings && !Object.hasOwn(settings, "baseline"), "AppBaselineAmbiguous", "appSettingsInput.baseline");
-      const { baseline } = await app.resolveIdentity(store2, revision2, stepKey2, fixed.response);
+      const { baseline } = await app.resolveIdentity(store2, revision3, stepKey2, fixed.response);
       settings = { ...settings, baseline };
     }
-    const run = command === "app store-prepare-create" ? await app.prepareCreate(store2, revision2, stepKey2, catalog, required2(fixed.appReads, "appReads"), required2(fixed.appCreateInput, "appCreateInput"), scopes, signal) : command === "app store-prepare-settings" ? await app.prepareSettings(store2, revision2, stepKey2, catalog, required2(settings, "appSettingsInput"), scopes, signal) : await app.prepareResources(store2, revision2, stepKey2, catalog, required2(fixed.appResourceInput, "appResourceInput"), required2(fixed.appResourceBaseline, "appResourceBaseline"), scopes, signal);
+    const run = command === "app store-prepare-create" ? await app.prepareCreate(store2, revision3, stepKey2, catalog, required2(fixed.appReads, "appReads"), required2(fixed.appCreateInput, "appCreateInput"), scopes, signal) : command === "app store-prepare-settings" ? await app.prepareSettings(store2, revision3, stepKey2, catalog, required2(settings, "appSettingsInput"), scopes, signal) : await app.prepareResources(store2, revision3, stepKey2, catalog, required2(fixed.appResourceInput, "appResourceInput"), required2(fixed.appResourceBaseline, "appResourceBaseline"), scopes, signal);
     return summary(run);
   }
   if (command.startsWith("app ") && !["app summary", "app component-result"].includes(command)) {
@@ -2076,7 +2092,13 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
   }
   const environment = release?.environment ?? input2.environment ?? input2.identity?.environment ?? input2.host?.connection.environment ?? "uat";
   if (command === "list create-preflight") {
-    return listCreatePreflight(required2(input2.listPlan, "listPlan"), required2(input2.listDefaultOperations, "listDefaultOperations"), input2.listPreflightContracts);
+    if (input2.additions !== void 0) {
+      exact(input2, ["additions"], [], "input");
+      requireValue(release && Array.isArray(input2.additions), "ListFieldDesignRequired", "additions");
+      const error2 = await preflightListFields(release, input2.additions, signal);
+      return error2 ? { status: "Failed", error: error2, remoteWrite: false } : { status: "FieldsChecked", remoteWrite: false };
+    }
+    return publishedListCreatePreflight(release, required2(input2.listPlan, "listPlan"), required2(input2.listDefaultOperations, "listDefaultOperations"), input2.listPreflightContracts, signal);
   }
   if (command === "diagnostics logs") {
     await logger.flush();
@@ -2209,34 +2231,34 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
   }
   if (command === "run init")
     return summary(await store.createRun(identity2, required2(input2.steps, "steps")));
-  const revision = required2(input2.revision, "revision");
-  requireValue(Number.isSafeInteger(revision) && revision > 0, "InvalidRevision", "revision");
+  const revision2 = required2(input2.revision, "revision");
+  requireValue(Number.isSafeInteger(revision2) && revision2 > 0, "InvalidRevision", "revision");
   if (command.startsWith("document ")) {
     const document = new NativeDocumentLibraryAdapter(identity2, logger, void 0, release);
     if (command !== "document accept-response")
       signal?.throwIfAborted();
     if (command === "document dispatch-gate")
-      return { status: "Accepted", ...await document.dispatchGate(store, revision, required2(input2.action, "action"), signal) };
+      return { status: "Accepted", ...await document.dispatchGate(store, revision2, required2(input2.action, "action"), signal) };
     if (command === "document accept-response") {
-      const accepted = await document.acceptResponse(store, revision, required2(input2.action, "action"), required2(input2.response, "response"));
+      const accepted = await document.acceptResponse(store, revision2, required2(input2.action, "action"), required2(input2.response, "response"));
       return { ...summary(accepted.run), ...accepted };
     }
     const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
     if (command === "document verify-create")
-      return document.verifyCreate(store, revision, stepKey2, attempt2, input2.documentReadback, signal);
+      return document.verifyCreate(store, revision2, stepKey2, attempt2, input2.documentReadback, signal);
     if (command === "document restore-prepared")
-      return { status: "Ready", fixedRequest: await document.restorePrepared(store, revision, stepKey2, attempt2, signal), remoteWrite: false };
+      return { status: "Ready", fixedRequest: await document.restorePrepared(store, revision2, stepKey2, attempt2, signal), remoteWrite: false };
     if (command === "document submit-handoff")
-      return { status: "Accepted", ...await document.submitHandoff(store, revision, stepKey2, attempt2, signal) };
+      return { status: "Accepted", ...await document.submitHandoff(store, revision2, stepKey2, attempt2, signal) };
     const snapshots = input2.snapshots ?? (release ? [await currentDocumentSnapshotSource(release, signal)] : void 0);
-    const prepared2 = await document.prepare(store, revision, stepKey2, attempt2, required2(input2.documentInput, "documentInput"), required2(input2.documentReads, "documentReads"), required2(snapshots, "snapshots"), signal);
+    const prepared2 = await document.prepare(store, revision2, stepKey2, attempt2, required2(input2.documentInput, "documentInput"), required2(input2.documentReads, "documentReads"), required2(snapshots, "snapshots"), signal);
     return { status: "Ready", ...prepared2, proof: "HardValidatedFixedRequest", remoteWrite: false };
   }
   if (command.startsWith("notification ")) {
     if (command.startsWith("notification baseline-")) {
       const create = new NativeNotificationAdapter(identity2, "create", void 0, notificationAuthority()), key2 = required2(input2.createStepKey, "createStepKey"), attempt3 = required2(input2.createAttempt, "createAttempt");
       const confirmed2 = await create.confirmedNotification(store, key2, attempt3), run = await store.loadRun(identity2.runId);
-      requireValue(run.revision === revision, "RevisionConflict", "revision");
+      requireValue(run.revision === revision2, "RevisionConflict", "revision");
       requireValue(!run.cancelled || command === "notification baseline-accept", "RunCancelled", "identity");
       const target2 = requireListTarget(run.steps.find((s) => s.definition.stepKey === key2).definition.target);
       const reader = new NotificationBaselineReader(required2(input2.baselineDirectory, "baselineDirectory"), identity2, store);
@@ -2260,15 +2282,15 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     }
     const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
     if (command === "notification submit-handoff") {
-      const result2 = await notification.submitHandoff(store, revision, stepKey2, attempt2);
+      const result2 = await notification.submitHandoff(store, revision2, stepKey2, attempt2);
       return { ...summary(result2.run), action: result2.action, payload: result2.payload };
     }
     const reads = required2(input2.notificationReads, "notificationReads"), sources = required2(input2.snapshots, "snapshots");
     if (command === "notification bind-reads") {
-      const result2 = await notification.bindReads(store, revision, stepKey2, attempt2, reads, sources);
+      const result2 = await notification.bindReads(store, revision2, stepKey2, attempt2, reads, sources);
       return { ...summary(result2.run), action: result2.action };
     }
-    const result = command === "notification prepare" ? await notification.prepare(store, revision, stepKey2, attempt2, reads, sources, required2(input2.notificationInput, "notificationInput")) : await notification.prepareUpdate(store, revision, stepKey2, attempt2, reads, sources, required2(input2.createStepKey, "createStepKey"), required2(input2.createAttempt, "createAttempt"), required2(input2.baselineDirectory, "baselineDirectory"));
+    const result = command === "notification prepare" ? await notification.prepare(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.notificationInput, "notificationInput")) : await notification.prepareUpdate(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.createStepKey, "createStepKey"), required2(input2.createAttempt, "createAttempt"), required2(input2.baselineDirectory, "baselineDirectory"));
     return { ...summary(result.run), preparedNotification: result.prepared, fixedRequest: result.fixedRequest, proof: result.proof };
   }
   if (command.startsWith("public-form ")) {
@@ -2323,87 +2345,87 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
       assertCliRelease(release, command, input2);
     const form = new NativeFormAdapter(identity2, required2(input2.formOperation, "formOperation"), logger, input2.listPlan);
     if (command === "form accept-response") {
-      const result2 = await form.acceptResponse(store, revision, required2(input2.action, "action"), required2(input2.response, "response"));
+      const result2 = await form.acceptResponse(store, revision2, required2(input2.action, "action"), required2(input2.response, "response"));
       return { ...summary(result2.run), duplicate: result2.duplicate, receiptSource: "host-reported" };
     }
     if (command === "form dispatch-gate") {
-      const result2 = await form.dispatchGate(store, revision, required2(input2.action, "action"));
+      const result2 = await form.dispatchGate(store, revision2, required2(input2.action, "action"));
       return { ...summary(result2.run), action: result2.action, call: result2.call, dispatch: result2.dispatch, authorization: result2.authorization };
     }
     const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
     if (command === "form verify-readback")
-      return form.verifyReadback(store, revision, stepKey2, attempt2, input2.response);
+      return form.verifyReadback(store, revision2, stepKey2, attempt2, input2.response);
     if (command === "form restore-prepared")
-      return { status: "Ready", fixedRequest: await form.restorePrepared(store, revision, stepKey2, attempt2), remoteWrite: false };
+      return { status: "Ready", fixedRequest: await form.restorePrepared(store, revision2, stepKey2, attempt2), remoteWrite: false };
     if (command === "form submit-handoff") {
-      const result2 = await form.submitHandoff(store, revision, stepKey2, attempt2);
+      const result2 = await form.submitHandoff(store, revision2, stepKey2, attempt2);
       return { ...summary(result2.run), action: result2.action, payload: result2.payload, dispatch: "requires-one-time-native-gate" };
     }
     const reads = required2(input2.formReads, "formReads"), sources = required2(input2.snapshots, "snapshots");
     if (command === "form bind-reads") {
-      const result2 = await form.bindReads(store, revision, stepKey2, attempt2, reads, sources);
+      const result2 = await form.bindReads(store, revision2, stepKey2, attempt2, reads, sources);
       return { ...summary(result2.run), action: result2.action, dispatch: "none-already-host-observed" };
     }
     if (command === "form prepare-existing-fields") {
-      const result2 = await form.prepareExistingFields(store, revision, stepKey2, attempt2, reads, sources, required2(input2.existingFieldsFormInput, "existingFieldsFormInput"));
+      const result2 = await form.prepareExistingFields(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.existingFieldsFormInput, "existingFieldsFormInput"));
       return { ...summary(result2.run), preparedForm: result2.prepared, fixedRequest: result2.fixedRequest };
     }
-    const result = command === "form prepare-update" ? await form.prepareUpdate(store, revision, stepKey2, attempt2, reads, sources, required2(input2.formUpdateInput, "formUpdateInput")) : command === "form prepare" ? await form.prepare(store, revision, stepKey2, attempt2, reads, sources, required2(input2.formInput, "formInput")) : await form.prepareDisplay(store, revision, stepKey2, attempt2, reads, sources, required2(input2.formStepKey, "formStepKey"), required2(input2.formAttempt, "formAttempt"));
+    const result = command === "form prepare-update" ? await form.prepareUpdate(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.formUpdateInput, "formUpdateInput")) : command === "form prepare" ? await form.prepare(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.formInput, "formInput")) : await form.prepareDisplay(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.formStepKey, "formStepKey"), required2(input2.formAttempt, "formAttempt"));
     return { ...summary(result.run), preparedForm: result.prepared, fixedRequest: result.fixedRequest };
   }
   if (command.startsWith("fields ")) {
     const fields = new NativeFieldsAdapter(identity2, logger);
     if (command === "fields accept-response") {
-      const result2 = await fields.acceptResponse(store, revision, required2(input2.action, "action"), required2(input2.response, "response"));
+      const result2 = await fields.acceptResponse(store, revision2, required2(input2.action, "action"), required2(input2.response, "response"));
       return { ...summary(result2.run), duplicate: result2.duplicate, confirmedFields: result2.confirmedFields, receiptSource: "host-reported" };
     }
     if (command === "fields dispatch-gate") {
-      const result2 = await fields.dispatchGate(store, revision, required2(input2.action, "action"));
+      const result2 = await fields.dispatchGate(store, revision2, required2(input2.action, "action"));
       return { ...summary(result2.run), action: result2.action, call: result2.call, dispatch: result2.dispatch, authorization: result2.authorization };
     }
     const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
     if (command === "fields reconcile") {
-      const recovered = await fields.reconcileUnknown(store, revision, stepKey2, attempt2, input2.listFieldsReadback);
+      const recovered = await fields.reconcileUnknown(store, revision2, stepKey2, attempt2, input2.listFieldsReadback);
       return "calls" in recovered ? recovered : { ...summary(recovered.run), duplicate: recovered.duplicate };
     }
     if (command === "fields submit-handoff") {
-      const result2 = await fields.submitHandoff(store, revision, stepKey2, attempt2);
+      const result2 = await fields.submitHandoff(store, revision2, stepKey2, attempt2);
       return { ...summary(result2.run), action: result2.action, payload: result2.payload, dispatch: "requires-one-time-native-gate" };
     }
     const reads = required2(input2.fieldsReads, "fieldsReads"), sources = required2(input2.snapshots, "snapshots");
     if (command === "fields bind-reads") {
-      const result2 = await fields.bindReads(store, revision, stepKey2, attempt2, reads, sources);
+      const result2 = await fields.bindReads(store, revision2, stepKey2, attempt2, reads, sources);
       return { ...summary(result2.run), action: result2.action, dispatch: "none-already-host-observed" };
     }
-    const result = await fields.prepare(store, revision, stepKey2, attempt2, reads, sources, required2(input2.additions, "additions"), required2(input2.approved, "approved"));
+    const result = await fields.prepare(store, revision2, stepKey2, attempt2, reads, sources, required2(input2.additions, "additions"), required2(input2.approved, "approved"));
     return { ...summary(result.run), preparedFields: result.preparedFields, fixedRequest: result.fixedRequest, skippedFields: result.skippedFields };
   }
   if (command.startsWith("native ")) {
     const operation4 = ["native prepare-create", "native prepare-layout-create"].includes(command) ? "create" : ["native prepare-update", "native prepare-layout-update"].includes(command) ? "update" : command === "native layout-neighbor-read-handoff" ? required2(input2.reads, "reads").action.binding.operation === "create" ? "create" : "update" : required2(input2.nativeOperation, "nativeOperation");
     const native = new NativeViewAdapter(identity2, operation4, logger);
     if (command === "native layout-neighbor-read-handoff")
-      return { status: "Ready", ...await native.layoutNeighborReadHandoff(store, revision, required2(input2.reads, "reads")) };
+      return { status: "Ready", ...await native.layoutNeighborReadHandoff(store, revision2, required2(input2.reads, "reads")) };
     if (command === "native decode-read")
-      return { status: "Ready", context: await native.decodeReads(store, revision, required2(input2.reads, "reads")), source: "host-reported-response", authorization: "none-from-file" };
+      return { status: "Ready", context: await native.decodeReads(store, revision2, required2(input2.reads, "reads")), source: "host-reported-response", authorization: "none-from-file" };
     if (command === "native accept-response") {
-      const result = await native.acceptResponse(store, revision, required2(input2.action, "action"), required2(input2.response, "response"));
+      const result = await native.acceptResponse(store, revision2, required2(input2.action, "action"), required2(input2.response, "response"));
       return { ...summary(result.run), duplicate: result.duplicate, receiptSource: "host-reported", execution: "native-host-handoff" };
     }
     if (command === "native dispatch-gate") {
-      const result = await native.dispatchGate(store, revision, required2(input2.action, "action"));
+      const result = await native.dispatchGate(store, revision2, required2(input2.action, "action"));
       return { ...summary(result.run), action: result.action, call: result.call, dispatch: result.dispatch, authorization: result.authorization };
     }
     const stepKey2 = required2(input2.stepKey, "stepKey"), attempt2 = required2(input2.attempt, "attempt");
     if (command === "native read-handoff" || command === "native read-layout-handoff") {
-      const result = await native.readHandoff(store, revision, stepKey2, attempt2, required2(input2.snapshots, "snapshots"), command === "native read-layout-handoff");
+      const result = await native.readHandoff(store, revision2, stepKey2, attempt2, required2(input2.snapshots, "snapshots"), command === "native read-layout-handoff");
       return { ...summary(result.run), action: result.action, calls: result.calls, dispatch: result.dispatch };
     }
     if (command === "native submit-handoff") {
-      const result = await native.submitHandoff(store, revision, stepKey2, attempt2);
+      const result = await native.submitHandoff(store, revision2, stepKey2, attempt2);
       return { ...summary(result.run), action: result.action, payload: result.payload, dispatch: "requires-one-time-native-gate" };
     }
     const reads = required2(input2.reads, "reads"), sources = required2(input2.snapshots, "snapshots");
-    const run = command === "native prepare-create" ? await native.prepareCreate(store, revision, stepKey2, attempt2, required2(input2.viewInput, "viewInput"), reads, sources) : command === "native prepare-layout-create" ? await native.prepareLayoutCreate(store, revision, stepKey2, attempt2, required2(input2.viewInput, "viewInput"), reads, sources) : command === "native prepare-layout-update" ? await native.prepareLayoutUpdate(store, revision, stepKey2, attempt2, required2(input2.viewLayoutUpdateInput, "viewLayoutUpdateInput"), reads, sources) : await native.prepareUpdate(store, revision, stepKey2, attempt2, required2(input2.viewInput, "viewInput"), reads, sources);
+    const run = command === "native prepare-create" ? await native.prepareCreate(store, revision2, stepKey2, attempt2, required2(input2.viewInput, "viewInput"), reads, sources) : command === "native prepare-layout-create" ? await native.prepareLayoutCreate(store, revision2, stepKey2, attempt2, required2(input2.viewInput, "viewInput"), reads, sources) : command === "native prepare-layout-update" ? await native.prepareLayoutUpdate(store, revision2, stepKey2, attempt2, required2(input2.viewLayoutUpdateInput, "viewLayoutUpdateInput"), reads, sources) : await native.prepareUpdate(store, revision2, stepKey2, attempt2, required2(input2.viewInput, "viewInput"), reads, sources);
     const prepared2 = currentAttempt(run.steps.find((s) => s.definition.stepKey === stepKey2)).prepared;
     return { ...summary(run), preparedView: prepared2.kind === "PreparedView" ? prepared2.view : null, fixedRequest: prepared2.request };
   }
@@ -2413,23 +2435,23 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     const ownerId = writerOwnerId ?? legacyOwnerId;
     if (ownerId !== void 0)
       await store.recoverWriter(text(ownerId, "writerOwnerId"));
-    return summary(await store.resume(identity2, revision));
+    return summary(await store.resume(identity2, revision2));
   }
   if (command === "run cancel")
-    return summary(await store.cancelRun(identity2, revision));
+    return summary(await store.cancelRun(identity2, revision2));
   if (command === "accept-receipt") {
-    const result = await store.acceptReceipt(identity2, revision, required2(input2.receipt, "receipt"));
+    const result = await store.acceptReceipt(identity2, revision2, required2(input2.receipt, "receipt"));
     return { ...summary(result.run), duplicate: result.duplicate, receiptSource: "host-reported", validation: "local-correlation-only", liveAdapter: "unsupported", businessRuntime: "unproven" };
   }
   const stepKey = required2(input2.stepKey, "stepKey"), attempt = required2(input2.attempt, "attempt");
   if (command === "run new-attempt")
-    return summary(await store.newAttempt(identity2, revision, stepKey, attempt));
+    return summary(await store.newAttempt(identity2, revision2, stepKey, attempt));
   if (command === "view prepare") {
     const value = required2(input2.value, "value");
     exact(value, ["input", "snapshots", "binding"], ["fixed"], "value");
     if (input2.fixedRequest)
       adapter.requireHandoff(true);
-    const run = await store.prepareView(identity2, revision, stepKey, attempt, { ...value, ...input2.fixedRequest ? { encode: () => input2.fixedRequest } : {} });
+    const run = await store.prepareView(identity2, revision2, stepKey, attempt, { ...value, ...input2.fixedRequest ? { encode: () => input2.fixedRequest } : {} });
     const prepared2 = currentAttempt(run.steps.find((s) => s.definition.stepKey === stepKey)).prepared;
     return {
       ...summary(run),
@@ -2438,7 +2460,7 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     };
   }
   const host = adapter.requireHandoff(command !== "read handoff");
-  const handoff2 = command === "read handoff" ? await store.readHandoff(identity2, revision, stepKey, attempt, host.binding, host.connection, required2(input2.snapshots, "snapshots")) : await store.fileHandoff(identity2, revision, stepKey, attempt, command === "submit handoff" ? "Submit" : "PreparedView", host.binding, host.connection);
+  const handoff2 = command === "read handoff" ? await store.readHandoff(identity2, revision2, stepKey, attempt, host.binding, host.connection, required2(input2.snapshots, "snapshots")) : await store.fileHandoff(identity2, revision2, stepKey, attempt, command === "submit handoff" ? "Submit" : "PreparedView", host.binding, host.connection);
   return {
     ...summary(handoff2.run),
     action: handoff2.action,
@@ -2475,7 +2497,7 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
   let logger, command = "unavailable";
   const observation = new ExecutionObservation();
   let finish3 = observation.stage("startup"), phase = "startup";
-  let context2 = { requestId: "cli-" + randomUUID22(), traceId: "cli" };
+  let context2 = { requestId: "cli-" + randomUUID23(), traceId: "cli" };
   try {
     const words = [], options = {};
     for (let i = 0; i < argv.length; i++) {
@@ -2510,7 +2532,7 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
           host: release?.host ?? "codex",
           pluginVersion: release?.pluginVersion ?? "0.1.0",
           sdkVersion: "0.1.0",
-          processInstanceId: "cli-" + randomUUID22()
+          processInstanceId: "cli-" + randomUUID23()
         });
         throw new InvalidCommandInputJson(error2);
       }
@@ -2527,7 +2549,7 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
       ...input2.stepKey ? { stepKey: input2.stepKey, attempt: input2.attempt } : {},
       ...input2.receipt?.action ? { actionRef: input2.receipt.action.actionRef } : {}
     };
-    logger = await createRuntimeLogger({ ...loggingOptions, projectRoot, environment: release?.environment ?? input2.environment ?? input2.identity?.environment ?? input2.host?.connection.environment ?? "uat", host: release?.host ?? input2.identity?.host ?? input2.host?.connection.host ?? "codex", pluginVersion: release?.pluginVersion ?? "0.1.0", sdkVersion: "0.1.0", processInstanceId: "cli-" + randomUUID22() });
+    logger = await createRuntimeLogger({ ...loggingOptions, projectRoot, environment: release?.environment ?? input2.environment ?? input2.identity?.environment ?? input2.host?.connection.environment ?? "uat", host: release?.host ?? input2.identity?.host ?? input2.host?.connection.host ?? "codex", pluginVersion: release?.pluginVersion ?? "0.1.0", sdkVersion: "0.1.0", processInstanceId: "cli-" + randomUUID23() });
     finish3("Succeeded");
     finish3 = void 0;
     logger.log({ level: "INFO", event: "runtime.started", component: "CLI", context: context2 });
@@ -2595,6 +2617,7 @@ export {
   cliCommandNames,
   dashboardFieldDiagnostic,
   executeCli,
+  executeCreationPlans,
   main
 };
 

@@ -1,9 +1,9 @@
-import "./chunk-HMZI7FQZ-part6.js";
-import { deepFreeze, int64, requireValue, text, isFieldWriteAcknowledgement, ProtocolError, ordinalIgnoreCaseKey, parseNativeJson, NativeJsonParseError, exact, serializeNativeJsonString, object, assertJson, trimBuilderWhitespace, isBuilderWhitespace, canonicalJson, contentDigest, requireFixedResources, parseNativeGuidExact, listWorkflowCaseLabel, assertResourceReleaseIdentity, checkedComponentPermissionExecutionInput, DOCUMENT_SAMPLE_PATH, validateResourceContents, requireFixedResource, NativeJsonElement, parseNativeGuid, NativeJsonDocument, NATIVE_LAYOUT_SOURCES, nativeLayoutTypes, nativeLayoutResources, sha256, isNativeGuid, nativeRecord } from "./chunk-HMZI7FQZ-part2.js";
-import { validateWorkflowVariables, evaluateWorkflowNodeFinalStages, workflowIdentifier, checkedDashboardExecutionInput, checkedDataReportExecutionInput } from "./chunk-HMZI7FQZ-part5.js";
-import { validateWorkflowForms, WorkflowGraphValidationError, checkedFormReportExecutionInput, checkedWorkflowExecutionInput, deserializeNativeJson, serializeNativeJson, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomNode, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-HMZI7FQZ-part6.js";
-import { checkAppExecutionTarget, checkedAkAgentNativeSaveInput, checkedAkAgentExecutionInput, checkedAppExecutionInput, FilterSourceError, nativeJsonNodeDeepEquals, nativeNodeObject, cloneNativeJsonNode, writeNativeJsonNode, filterKey, mutateFilter, resolveFilterMetadata, validateFilterDomain, diffViewPaths } from "./chunk-HMZI7FQZ-part4.js";
-import { nextFieldIndex } from "./chunk-HMZI7FQZ-part3.js";
+import "./chunk-7Y4ACGRO-part6.js";
+import { deepFreeze, int64, requireValue, text, isFieldWriteAcknowledgement, ProtocolError, ordinalIgnoreCaseKey, parseNativeJson, NativeJsonParseError, exact, serializeNativeJsonString, object, assertJson, trimBuilderWhitespace, isBuilderWhitespace, canonicalJson, contentDigest, requireFixedResources, parseNativeGuidExact, listWorkflowCaseLabel, assertResourceReleaseIdentity, checkedComponentPermissionExecutionInput, DOCUMENT_SAMPLE_PATH, validateResourceContents, requireFixedResource, NativeJsonElement, parseNativeGuid, NativeJsonDocument, NATIVE_LAYOUT_SOURCES, nativeLayoutTypes, nativeLayoutResources, sha256, isNativeGuid, nativeRecord } from "./chunk-7Y4ACGRO-part2.js";
+import { validateWorkflowVariables, evaluateWorkflowNodeFinalStages, workflowIdentifier, checkedDashboardExecutionInput, checkedDataReportExecutionInput } from "./chunk-7Y4ACGRO-part5.js";
+import { validateWorkflowForms, WorkflowGraphValidationError, checkedFormReportExecutionInput, checkedWorkflowExecutionInput, deserializeNativeJson, serializeNativeJson, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomNode, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-7Y4ACGRO-part6.js";
+import { checkAppExecutionTarget, checkedAkAgentNativeSaveInput, checkedAkAgentExecutionInput, checkedAppExecutionInput, FilterSourceError, nativeJsonNodeDeepEquals, nativeNodeObject, cloneNativeJsonNode, writeNativeJsonNode, filterKey, mutateFilter, resolveFilterMetadata, validateFilterDomain, diffViewPaths } from "./chunk-7Y4ACGRO-part4.js";
+import { nextFieldIndex } from "./chunk-7Y4ACGRO-part3.js";
 
 
 // dist/contracts/list-workflow-layout.js
@@ -2468,6 +2468,14 @@ function buildViewCreate(input2, resources3 = []) {
     const ext = settings3.Ext1 === void 0 ? {} : object(settings3.Ext1, "settings.Ext1");
     requireValue(ext.Url === void 0 || ext.Url === input2.url, "AmbiguousLayoutSettings", "url");
     settings3.Ext1 = { ...ext, Url: input2.url };
+    const { fields: fields3, viewIndex } = input2.layout.context;
+    if (input2.target.listType === 1 && input2.layout.type === 0 && (input2.isDefault ?? viewIndex.length === 0) && !Object.hasOwn(settings3, "layout")) {
+      const selected = selectDefaultViewFields(1, fields3);
+      const title = fields3.find((field3) => field3.InternalName === "Title");
+      if (title && !selected.includes(title))
+        selected.unshift(title);
+      settings3.layout = defaultViewColumns(selected);
+    }
     const configured = configureLayout({
       operation: "create",
       type: input2.layout.type,
@@ -3136,6 +3144,15 @@ function normalizeRequested(type2, rules2, create, uuid2) {
     });
   return result2;
 }
+function validateListFieldCreateRules(change, resources3, uuid2) {
+  const { type: type2, rules: rules2 } = change;
+  if (change.defaultValue !== void 0)
+    normalizeDataListFieldDefault(type2, change.defaultValue);
+  if (rules2 === void 0)
+    return;
+  const normalized2 = normalizeRequested(type2, rules2, true, uuid2);
+  validateDataListFieldRules(type2, normalized2, resources3, { allowFormulaValues: type2 === "calculated-column" });
+}
 function normalizeRules(field3, create) {
   const rules2 = object(field3.Rules, "Rules"), type2 = field3.Type;
   if (["input_number", "currency", "percent"].includes(type2)) {
@@ -3656,4 +3673,4 @@ function isFormulaReferenceValid(frames, catalog, reference, scope = resolveForm
     return !Object.hasOwn(reference, "key") && !Object.hasOwn(reference, "prop") && buildFormulaContextReferences(frames, scope, contextKind).filter((item3) => item3.source === "sublistField").some((item3) => Object.values(item3.token).every((value) => typeof value === "string" && !isBuilderWhitespace(value)) && exactStrings(reference, item3.token)) && matchesCatalog();
   return matchesCatalog();
 }
-export { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, validateConfirmedFields, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts, validateDataListFieldRules, FieldRulesError, workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions, nativeFilterPlanJsonType, createListDefaultInfo, createListDefaultFields, listWorkflowInitialLayout, LIST_WORKFLOW_NAME, LIST_WORKFLOW_RESOURCE_PATHS, prepareListWorkflowTrigger, replaceListWorkflowConditions, editListWorkflowTrigger, validateListWorkflowBundle, prepareListWorkflowBundle, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowLogicalTarget, checkListWorkflowExecutionTarget, checkedListWorkflowExecutionInput, prepareBasicList, nativeFilterInputJsonType, withNativeFilterDateSource, encodeNativeViewFilterDateRights, readJsonPointer, resolveJsonProperty, checkViewCreateInput, buildViewCreate, finishViewCreate, dataListLookupSourceIssue, datePickerMode, datePickerTimeZoneResource, validateSpecifiedDatePickerDefault, collectFieldLookupBindings, normalizeDataListFieldDefault };
+export { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, validateConfirmedFields, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts, validateDataListFieldRules, FieldRulesError, workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions, nativeFilterPlanJsonType, createListDefaultInfo, createListDefaultFields, listWorkflowInitialLayout, LIST_WORKFLOW_NAME, LIST_WORKFLOW_RESOURCE_PATHS, prepareListWorkflowTrigger, replaceListWorkflowConditions, editListWorkflowTrigger, validateListWorkflowBundle, prepareListWorkflowBundle, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowLogicalTarget, checkListWorkflowExecutionTarget, checkedListWorkflowExecutionInput, prepareBasicList, nativeFilterInputJsonType, withNativeFilterDateSource, encodeNativeViewFilterDateRights, readJsonPointer, resolveJsonProperty, checkViewCreateInput, buildViewCreate, finishViewCreate, dataListLookupSourceIssue, datePickerMode, datePickerTimeZoneResource, validateSpecifiedDatePickerDefault, collectFieldLookupBindings, normalizeDataListFieldDefault, validateListFieldCreateRules };

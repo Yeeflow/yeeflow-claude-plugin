@@ -1,6 +1,6 @@
-import "./chunk-HMZI7FQZ-part1.js";
-import { __commonJS, require_codegen, require_util, require_names, __toESM } from "./chunk-HMZI7FQZ-part0.js";
-import { require_dependentRequired, require_dependentSchemas, require_limitContains, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri } from "./chunk-HMZI7FQZ-part1.js";
+import "./chunk-7Y4ACGRO-part1.js";
+import { __commonJS, require_codegen, require_util, require_names, __toESM } from "./chunk-7Y4ACGRO-part0.js";
+import { require_dependentRequired, require_dependentSchemas, require_limitContains, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri } from "./chunk-7Y4ACGRO-part1.js";
 
 
 // node_modules/ajv/dist/vocabularies/next.js
@@ -1538,8 +1538,13 @@ var WORKFLOW_BUILDER_PHASES = [
   { agentType: "WorkflowFormAgent", sourcePath: "agents/workflow-agent/form-agent/definition.json", paths: ["schemas/workflow/form", "samples/workflow/form", "schemas/control", "samples/control"] }
 ];
 
+// dist/contracts/tool-transport.js
+var codexApp = false;
+
 // dist/contracts/tool-names.js
-var toolPrefix = `mcp__${product.connector}__`;
+var registeredAppPrefix = `mcp__codex_apps__${product.id}_`;
+var directPrefix = `mcp__${product.connector}__`;
+var toolPrefix = codexApp ? registeredAppPrefix : directPrefix;
 function registeredTool(name) {
   return `${toolPrefix}${name}`;
 }
@@ -1547,10 +1552,9 @@ function logicalTool(name) {
   const appPrefix = `mcp__codex_apps__${product.connector}_`;
   if (name.startsWith(appPrefix))
     return name.slice(appPrefix.length);
-  const registeredAppPrefix = `mcp__codex_apps__${product.id}_`;
   if (name.startsWith(registeredAppPrefix))
     return name.slice(registeredAppPrefix.length);
-  return name.startsWith(toolPrefix) ? name.slice(toolPrefix.length) : name;
+  return name.startsWith(directPrefix) ? name.slice(directPrefix.length) : name;
 }
 function pinnedTool(name) {
   return `mcp__yeeflow_mcp__${name}`;
