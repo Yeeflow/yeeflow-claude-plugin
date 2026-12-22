@@ -81,6 +81,8 @@ The Fields/Create Upserts array can contain multiple fields. To append another b
 
 Use these procedures when the current release exposes the specified route and commands.
 
+For a view title change alone, use View/Update with the complete original layout reads (including views, an empty array if there are no neighbors). Pass only `{"title":"New title"}` as viewLayoutUpdateInput to native prepare-layout-update. Forward the SDK's exact native invocation without manually rebuilding or retyping the layout. Keep the original JSON strings intact.
+
 For a Gallery (Type 999) on a Data List, use List view / View/Create or View/Update. Start with native read-layout-handoff and use native layout-neighbor-read-handoff for the required same-list View bodies. Prepare with native prepare-layout-create or native prepare-layout-update. Supply TitleField and CoverField as field references in viewInput.layout.settings.Ext1 for Create or viewLayoutUpdateInput.change.settings.Ext1 for Update. The SDK resolves these references to objects with DisplayName, FieldName and string FieldID. Submit the fixed appbuilder_list_object_write request and confirm the result from the save receipt. Include the approved IsDefault value in the request.
 
 For List notification Update with Notification/SetStatus, use a Notification Update Run step and list write prepare with preparation.kind="ChildDraft", input.kind="Notification", the exact target, and patch containing only Status (1 enables, 0 disables). Supply the original Notification Update contract, List metadata and Notification object read as preparation.reads.contract, metadata and child. The MCP Update applies the state change.

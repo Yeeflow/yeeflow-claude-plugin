@@ -2730,21 +2730,29 @@ var NativeViewAdapter = class {
     return { decoded, context: this.observedLayoutContext(reads, target2, [decoded, ...this.neighborViews(reads, target2)]) };
   }
   layoutFields(metadata2) {
-    return metadata2.definitions.map(({ Definition: field }) => ({
+    return metadata2.definitions.map(({ Definition: field }, index) => ({
       FieldID: field.FieldID,
       FieldName: text(field.FieldName, "FieldName"),
       InternalName: text(field.InternalName, "InternalName"),
       DisplayName: text(field.DisplayName, "DisplayName"),
       Type: text(field.Type, "Type"),
-      Rules: asJson3(typeof field.Rules === "string" ? JSON.parse(field.Rules) : field.Rules ?? null),
+      Rules: metadata2.updateFields[index].rules,
       IsSystem: field.IsSystem === true
     }));
   }
   async prepareLayoutUpdate(store, revision, stepKey, attempt, inputValue2, readsValue, sourcesValue) {
     asJson3({ inputValue: inputValue2, readsValue, sourcesValue });
-    const input2 = deepFreeze(structuredClone(inputValue2)), reads = deepFreeze(structuredClone(readsValue)), sources = deepFreeze(structuredClone(sourcesValue));
-    await this.decodeReads(store, revision, reads);
-    const full = this.completeLayoutReads(reads, requireListTarget(reads.action.target));
+    const supplied = structuredClone(inputValue2), reads = deepFreeze(structuredClone(readsValue)), sources = deepFreeze(structuredClone(sourcesValue));
+    const context2 = await this.decodeReads(store, revision, reads);
+    const target2 = requireListTarget(reads.action.target);
+    const full = context2.layoutUpdateBaseline && reads.view ? { decoded: this.decodeView(reads.view, target2), context: context2.layoutUpdateBaseline.context } : this.completeLayoutReads(reads, target2);
+    let input2;
+    if ("title" in supplied) {
+      exact(supplied, ["title"], [], "viewLayoutUpdateInput");
+      requireValue(context2.layoutUpdateBaseline, "IncompleteLayoutContext", "views");
+      input2 = { ...context2.layoutUpdateBaseline, change: { kind: "Settings", settings: {}, title: text(supplied.title, "title") } };
+    } else
+      input2 = deepFreeze(supplied);
     requireValue(reads.action.stepKey === stepKey && reads.action.attempt === attempt && same26(input2.target, requireListTarget(reads.action.target)) && same26(input2.baseline, full.decoded.definition) && same26(input2.context, full.context) && same26(input2.baselineEvidence, { source: "McpRead", complete: true, contentHash: contentHash(asJson3(full.decoded.definition)) }) && same26(reads.action.snapshots, sources.map((source3) => source3.ref)), "UntrustedViewBaseline", "input");
     const selected2 = sources.filter((source3) => source3.ref.agentType === "ListLayoutAgent");
     requireValue(selected2.length === 1, "SnapshotBindingMismatch", "sources");
@@ -2765,6 +2773,8 @@ var NativeViewAdapter = class {
       ObjectId: input2.target.objectId,
       Definition: { Layout: encodeUatViewLayoutUpdate(full.decoded, candidate3.input.definition) }
     } };
+    if ("title" in supplied)
+      requireValue(same26(args.input.Definition.Layout, { ...object(full.decoded.wire, "Layout"), Title: supplied.title }), "UnexpectedViewRenameChange", "Layout");
     validateFormWire(args, native_form_generated_default.formOperation.InputSchema);
     const request = fixRequest({
       candidate: candidate3,

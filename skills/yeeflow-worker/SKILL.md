@@ -9,6 +9,8 @@ Use Worker for actions users perform in Yeeflow to query or change business data
 
 For creation or modification of an object definition or a declared Builder design lifecycle step, use `yeeflow-builder`. Classify by operation and use the installed `sdk/object-routes.json` when the boundary is unclear. Missing SDK access, a missing host action or a failed Builder step does not transfer an in-scope operation to Worker. For mixed requests, wait for the Builder step’s confirmed identity before performing a dependent operation.
 
+Record permissions and definition permissions are separate. If record access is denied, stop the affected record operations and their dependents. Continue independent, authorized configuration work through Builder. A successful configuration change grants no access to business records.
+
 For Copilot sharing in Work with AI and MCP, including who can use a Copilot, follow [Copilot sharing](references/operations.md#copilot-sharing). For create-and-share requests, coordinate the initial review with `yeeflow-builder` and continue automatically with the confirmed source ID and approved audience on the same connection.
 
 For whole-component deletion outside declared Builder operations, check `appbuilder_component_delete` and its live component types, including for capability questions. Follow [Component deletion](references/operations.md#component-deletion).
