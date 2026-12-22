@@ -1,4 +1,4 @@
-# Yeeflow Claude Chat plugin and Skills 2.0.0-rc.64 (production)
+# Yeeflow Claude Chat plugin and Skills 2.0.0-rc.65 (production)
 
 In Customize > Plugins > Upload plugin, upload the *-plugin.zip directly.
 It has .claude-plugin/plugin.json and skills/ at the archive root, with both
