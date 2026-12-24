@@ -1,5 +1,5 @@
-import "./chunk-5XZBM7YQ-part0.js";
-import { __commonJS, require_codegen, require_util, __template, require_boolSchema, require_dataType, require_applicability, require_defaults, require_keyword, require_names, require_errors, require_rules, require_code2 } from "./chunk-5XZBM7YQ-part0.js";
+import "./chunk-DRNITYI6-part0.js";
+import { __commonJS, require_codegen, require_util, __template, require_boolSchema, require_dataType, require_applicability, require_defaults, require_keyword, require_names, require_errors, require_rules, require_code2 } from "./chunk-DRNITYI6-part0.js";
 
 
 // node_modules/ajv/dist/compile/validate/subschema.js
@@ -2623,8 +2623,8 @@ var require_core = __commonJS({
         }
         return valid;
       }
-      // Get compiled schema by `key` or `ref`.
-      // (`key` that was passed to `addSchema` or full schema reference - `schema.$id` or resolved id)
+      // Get compiled schema by key or ref.
+      // (key that was passed to addSchema or full schema reference - schema.$id or resolved id)
       getSchema(keyRef) {
         let sch;
         while (typeof (sch = getSchEnv.call(this, keyRef)) == "string")

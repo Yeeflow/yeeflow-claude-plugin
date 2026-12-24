@@ -3384,7 +3384,7 @@ var LocalResourceCatalog = class {
         ...signal ? { signal } : {}
       });
       const readFile4 = (relativePath) => this.fileCache.read({ root, namespace, relativePath, authorize, ...signal ? { signal } : {} });
-      const read3 = async (name, hash2) => {
+      const readReleaseFile = async (name, hash2) => {
         const file = await readFile4(name);
         if (file.contentHash === hash2)
           return file;
@@ -3406,8 +3406,8 @@ var LocalResourceCatalog = class {
         this.verifiedParts.set(name, { indexHash: file.contentHash, parts });
         return { content, length: Buffer.byteLength(content) };
       };
-      const manifest = await read3("manifest.json", this.lock.manifestSha256);
-      const pkg = await read3("package.json", this.lock.packageSha256);
+      const manifest = await readReleaseFile("manifest.json", this.lock.manifestSha256);
+      const pkg = await readReleaseFile("package.json", this.lock.packageSha256);
       if (!this.release) {
         const start = performance4.now(), finish3 = this.fileCache.telemetry.stage("build");
         try {

@@ -1,5 +1,5 @@
-import "./chunk-5XZBM7YQ-part2.js";
-import { nativeUnicodeRanges, NativeSchemaBuildError, nativeRecord, nativeNumber, nativeIsString, nativeProperty, nativeString, nativeEntries, nativeNumberText, nativeCounter, nativeValueText, NativeJsonValueError, nativeIsInteger, nativeHasOwn, nativeDuplicates, ProtocolError, import_fast_uri, cloneNativeValue, nativeKeys, nativeFirstProperty, nativeEquivalent, nativeNumberCompare, nativeDivides, nativePropertyCount, canonicalJson, assertJson, import__2, import__, import_ajv, json_schema_draft_06_default, import_ajv_formats, readNativeValue, requireValue, object, requireFixedResource } from "./chunk-5XZBM7YQ-part2.js";
+import "./chunk-DRNITYI6-part2.js";
+import { nativeUnicodeRanges, NativeSchemaBuildError, nativeRecord, nativeNumber, nativeIsString, nativeProperty, nativeString, nativeEntries, nativeNumberText, nativeCounter, nativeValueText, NativeJsonValueError, nativeIsInteger, nativeHasOwn, nativeDuplicates, ProtocolError, import_fast_uri, cloneNativeValue, nativeKeys, nativeFirstProperty, nativeEquivalent, nativeNumberCompare, nativeDivides, nativePropertyCount, canonicalJson, assertJson, import__2, import__, import_ajv, json_schema_draft_06_default, import_ajv_formats, readNativeValue, requireValue, object, requireFixedResource } from "./chunk-DRNITYI6-part2.js";
 
 
 // dist/core/native-regex-data.js
@@ -2784,10 +2784,15 @@ var files = {
   output: "data-output",
   SequenceFlow: "sequence-flow"
 };
+function componentSchemaPath(file2) {
+  return "datareport/components/".concat(file2, ".schema.json");
+}
 var DATA_REPORT_GRAPH_REQUIREMENTS = [
   "schemas/datareport/resource.schema.json",
   "schemas/data-filter/schema.json",
-  ...Object.values(files).map((file2) => "schemas/datareport/components/".concat(file2, ".schema.json"))
+  ...Object.values(files).map((file2) => {
+    return "schemas/" + componentSchemaPath(file2);
+  })
 ];
 var object2 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 var json = (value) => value;
@@ -2870,7 +2875,7 @@ function graphSchemas(resources3) {
     const prefix4 = "/childshapes/".concat(index2), file2 = files[value.stencil?.id];
     if (!file2)
       return ["".concat(prefix4, "/stencil/id: unknown component type '").concat(value.stencil?.id ?? "", "'.")];
-    return describe(evaluate("datareport/components/".concat(file2, ".schema.json"), value), value, prefix4);
+    return describe(evaluate(componentSchemaPath(file2), value), value, prefix4);
   }
   const reject2 = (issues) => fail("Data Report Resource does not match its Schema: " + [...new Set(issues)].slice(0, 20).join("; "));
   return { resource: (value) => {

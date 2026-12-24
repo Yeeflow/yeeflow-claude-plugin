@@ -2414,11 +2414,11 @@ function toDictionary(source3, key2, value, descriptor) {
 function groupBy(source3, key2) {
   const groups = /* @__PURE__ */ new Map();
   for (const value of nativeListEnumerable(source3)) {
-    const Key = key2(value), group = groups.get(Key);
+    const groupId = key2(value), group = groups.get(groupId);
     if (group)
       group.push(value);
     else
-      groups.set(Key, Object.assign([value], { Key }));
+      groups.set(groupId, Object.assign([value], { Key: groupId }));
   }
   return [...groups.values()];
 }

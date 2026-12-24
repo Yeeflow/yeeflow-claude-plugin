@@ -1,12 +1,12 @@
-import "./chunk-5XZBM7YQ-part11.js";
-import { nativeRegexCaseEquivalences, NativeFormJsonPointer, nativeBuilderImageMaxSizeBytes, validateNativeServicePortalGroupRemoval, validateAllNativeDataListForms, NativeComponentPermissionRules, nativeApplicationScopeJsonType } from "./chunk-5XZBM7YQ-part11.js";
-import { ProtocolError, NativeChildRuntimeError, isBuilderWhitespace, NativeJsonElement, trimBuilderWhitespace, NativeJsonParseError, parseNativeGuidExact, int64, assertAkAgentSecretFree, exact, requireValue, object, assertJson, deepFreeze, parseNativeGuid, nativePlanRefJsonType } from "./chunk-5XZBM7YQ-part2.js";
-import { NativeRegexOptions, parseNativeSchemaRegex, nativeRegexWord, compileNativeJsonSchemaRaw, getNativeSchemaListDetails, compileJsonSchema } from "./chunk-5XZBM7YQ-part3.js";
-import { NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomObject, NativeJsonDomArray, NativeJsonDomNode, serializeNativeJson, NativeJsonDictionary, resolveNativeJsonSerializerPolicy } from "./chunk-5XZBM7YQ-part6.js";
-import { akAgentListFieldValueType } from "./chunk-5XZBM7YQ-part4.js";
-import { nativeListObject, filterSequence, nativeListEnumerable, anyNativeListSequence } from "./chunk-5XZBM7YQ-part9.js";
-import { nativePermissionJsonTypes, validateNativeFilterOutputRawSchema } from "./chunk-5XZBM7YQ-part10.js";
-import { taskOutcomeConstant, taskOutcomeSourceId } from "./chunk-5XZBM7YQ-part5.js";
+import "./chunk-DRNITYI6-part11.js";
+import { nativeRegexCaseEquivalences, NativeFormJsonPointer, nativeBuilderImageMaxSizeBytes, validateNativeServicePortalGroupRemoval, validateAllNativeDataListForms, NativeComponentPermissionRules, nativeApplicationScopeJsonType } from "./chunk-DRNITYI6-part11.js";
+import { ProtocolError, NativeChildRuntimeError, isBuilderWhitespace, NativeJsonElement, trimBuilderWhitespace, NativeJsonParseError, parseNativeGuidExact, int64, assertAkAgentSecretFree, exact, requireValue, object, assertJson, deepFreeze, parseNativeGuid, nativePlanRefJsonType } from "./chunk-DRNITYI6-part2.js";
+import { NativeRegexOptions, parseNativeSchemaRegex, nativeRegexWord, compileNativeJsonSchemaRaw, getNativeSchemaListDetails, compileJsonSchema } from "./chunk-DRNITYI6-part3.js";
+import { NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomObject, NativeJsonDomArray, NativeJsonDomNode, serializeNativeJson, NativeJsonDictionary, resolveNativeJsonSerializerPolicy } from "./chunk-DRNITYI6-part6.js";
+import { akAgentListFieldValueType } from "./chunk-DRNITYI6-part4.js";
+import { nativeListObject, filterSequence, nativeListEnumerable, anyNativeListSequence } from "./chunk-DRNITYI6-part9.js";
+import { nativePermissionJsonTypes, validateNativeFilterOutputRawSchema } from "./chunk-DRNITYI6-part10.js";
+import { taskOutcomeConstant, taskOutcomeSourceId } from "./chunk-DRNITYI6-part5.js";
 
 
 // dist/core/native-regex-casing.js
