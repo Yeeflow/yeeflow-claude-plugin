@@ -1,2 +1,2 @@
-<!-- builder-catalog-profile-v1 AkAgentPlanAgent production-d522815fd160b12636c5c2c2310e9f9841378e9db365c15499a3a53ce598be32 0fa5e928d3bb25a40752b28d370a5308390d89432dcdd7b51e216293d2b5bf92 76858 -->
+<!-- builder-catalog-profile-v1 AkAgentPlanAgent production-f4d5184c638c84a85abf7a4678e03894f26fd5736fd06572ce961b192a89c8f3 50f42714e27d09b58d155ac577b08b806fd13c12feefe12aa131bc7badcccdaa 77396 -->
 Read this profile via `builder profile` with builderAgentType `AkAgentPlanAgent`.

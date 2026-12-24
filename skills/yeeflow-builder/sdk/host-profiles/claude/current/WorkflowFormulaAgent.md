@@ -1,2 +1,2 @@
-<!-- builder-catalog-profile-v1 WorkflowFormulaAgent production-d522815fd160b12636c5c2c2310e9f9841378e9db365c15499a3a53ce598be32 08cf4ac598faf943095db56f79ab7e914acbb225bbc06d00b44b2eb2bf54f03c 44874 -->
+<!-- builder-catalog-profile-v1 WorkflowFormulaAgent production-f4d5184c638c84a85abf7a4678e03894f26fd5736fd06572ce961b192a89c8f3 895f85c0c1a2a799b7c84af549889adff307731e09ca191548b03e356ce456a5 45795 -->
 Read this profile via `builder profile` with builderAgentType `WorkflowFormulaAgent`.

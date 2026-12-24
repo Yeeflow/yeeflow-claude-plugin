@@ -1,12 +1,12 @@
 import "./main-part12.js";
-import { NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomArray, nativeContextScopeChainJsonType, isBuilderWhitespace, nativeControlFormulaArtifactJsonType, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, emptyNativeContextScope, nativeControlExpressionArtifactJsonType, nativeListObject, nativeListAgentFrameFromDefinition, frame, NativeChildRuntimeError, readNativeFormDefinition, NativeJsonDomNode, validateNativeFormControlTypeName, canonicalFormControlType, nativeFormSchemaTypesContain, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeFormControlRunContextDefaults, publishNativeFormControlNode, nativeFormTraverse, nativeFormDomView, nativeFormDomNode, NativeFormTreeVisitAction, nativeControlSortingProducerContextJsonType, isNativeFormAnalyticsControlType, prepareNativeFormControlReplacement, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, projectNativeFormControlDetails, nativeChildAgentRequest, parseNativeFormControlBuildContract, buildNativeFormCodeInitialDefinition, NativeJsonElement, buildNativeFormFormulaInitialDefinition, parseNativeFormControlRequest, resolveNativeFormControlAgentType, isNativeFormAgentProperty, setNativeFormControlOneRow, applyNativeFormControlOverrides, applyNativeFormControlPresentationDefaults, readNativeFormRequiredString, NativeFormJsonPointer, NativeDirectFormulaBuildError, nativeDataListInfoDefinitionJsonType, nativeDataListFieldDefinitionJsonType, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, nativeDataListLayoutDefinitionJsonType, nativeListReminderMetadataJsonType, nativeListTriggerBindingJsonType, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, resolveNativeJsonSerializerPolicy, NativeFormPropertySchemaCore, trimBuilderWhitespace, validateNativeWorkflowFormPropertyIssues, prepareNativeLegacyFormControlForEdit, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, NativeLookupControlFieldError, applyNativeControlToolOverrides, resolveNativeFormRoot, evaluateEmbeddedSchema, exact, object, text, requireValue, formPointerSet, NativeDesignPlanBaselineContextCore, mapNativeListSequence, NativeAkAgentBaselineComponent, NativeAkAgentBaselineDirectory, NativeDesignPlanBaselineFrame, nativeDesignPlanJsonPolicy, nativeFormulaWorkflowFrameValue, readNativeFormulaWorkflowFrame, NativeToolExecutionStatus, nativeDataListMetadataJsonTypes, NativeDesignerClientToolBridgeCore, nativeDesignerClientToolBridgeMaxResultBytes, NativeDesignerClientToolOptions, NativeDesignerClientToolCall, nativeDesignerJsonPayloadWireOptions, NativeDesignerClientToolStatus, NativeTaskStatus, NativeSuspendReason, NativeJsonDocument, NativeControlOperationKind, NativeCollectionSceneToolSupport, controlTreeEntries, initializeCompleteDashboardForm, regenerateInsertedControlIds, validateControlIds, ProtocolError, WorkflowGraphValidationError, logicalTool, deepFreeze, int64, parseMcpBody, sha256, assertJson, validateHostModelOptions, assertAkAgentSecretFree, matchesMcpEndpoint, isNativeHost } from "./main-part0.js";
+import { NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomArray, nativeContextScopeChainJsonType, isBuilderWhitespace, nativeControlFormulaArtifactJsonType, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, emptyNativeContextScope, nativeControlExpressionArtifactJsonType, nativeListObject, nativeListAgentFrameFromDefinition, frame, NativeChildRuntimeError, readNativeFormDefinition, NativeJsonDomNode, validateNativeFormControlTypeName, canonicalFormControlType, nativeFormSchemaTypesContain, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeFormControlRunContextDefaults, publishNativeFormControlNode, nativeFormTraverse, nativeFormDomView, nativeFormDomNode, NativeFormTreeVisitAction, nativeControlSortingProducerContextJsonType, isNativeFormAnalyticsControlType, prepareNativeFormControlReplacement, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, projectNativeFormControlDetails, nativeChildAgentRequest, parseNativeFormControlBuildContract, buildNativeFormCodeInitialDefinition, NativeJsonElement, buildNativeFormFormulaInitialDefinition, parseNativeFormControlRequest, resolveNativeFormControlAgentType, isNativeFormAgentProperty, setNativeFormControlOneRow, applyNativeFormControlOverrides, applyNativeFormControlPresentationDefaults, readNativeFormRequiredString, NativeFormJsonPointer, NativeDirectFormulaBuildError, nativeDataListInfoDefinitionJsonType, nativeDataListFieldDefinitionJsonType, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, nativeDataListLayoutDefinitionJsonType, nativeListReminderMetadataJsonType, nativeListTriggerBindingJsonType, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, resolveNativeJsonSerializerPolicy, NativeFormPropertySchemaCore, trimBuilderWhitespace, validateNativeWorkflowFormPropertyIssues, prepareNativeLegacyFormControlForEdit, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, NativeLookupControlFieldError, applyNativeControlToolOverrides, resolveNativeFormRoot, evaluateEmbeddedSchema, exact, object, text, requireValue, formPointerSet, NativeDesignPlanBaselineContextCore, mapNativeListSequence, NativeAkAgentBaselineComponent, NativeAkAgentBaselineDirectory, NativeDesignPlanBaselineFrame, nativeDesignPlanJsonPolicy, nativeFormulaWorkflowFrameValue, readNativeFormulaWorkflowFrame, NativeToolExecutionStatus, nativeDataListMetadataJsonTypes, NativeDesignerClientToolBridgeCore, nativeDesignerClientToolBridgeMaxResultBytes, NativeDesignerClientToolOptions, NativeDesignerClientToolCall, nativeDesignerJsonPayloadWireOptions, NativeDesignerClientToolStatus, NativeTaskStatus, NativeSuspendReason, NativeJsonDocument, NativeControlOperationKind, NativeCollectionSceneToolSupport, controlTreeEntries, initializeCompleteDashboardForm, regenerateInsertedControlIds, validateControlIds, ProtocolError, WorkflowGraphValidationError, logicalTool, deepFreeze, int64, parseMcpBody, sha256, assertJson, validateHostModelOptions, assertAkAgentSecretFree, matchesMcpEndpoint, isNativeHost, registeredTool } from "./main-part0.js";
 import { nativeChildArgument, createNativeContextFrame, NativeToolExecutionResult, appendNativeContextFrame, withNativeWorkflowConnectionEndpoints, NativeDesignerClientToolInvocation, designerReceiptHash, NativeTaskRuntimeStateAccessor, NativeAIBuilderTool } from "./main-part8.js";
 import { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction } from "./main-part12.js";
 import { contentHash, decodeBusinessIdAllocation, prepareNativeComponentPermissions, readBusinessComponentDetail, compareNativeComponentPermissionReadback, readBusinessComponentContract, native_agent_copilot_generated_default, akAgentDefinitionFromCarrier, decodeAkAgentCarrier } from "./main-part1.js";
-import { same26, checkPlannedUpdate, asJson3 } from "./main-part6.js";
+import { same26, checkPlannedUpdate, asJson3, checkIdentity, currentAttempt, connectionOf } from "./main-part6.js";
 import { openCurrentResourceAuthority } from "./main-part2.js";
-import { createSnapshotCustomCodeCompiler } from "./main-part11.js";
-import { cliReleaseRoot } from "./main-part3.js";
+import { createSnapshotCustomCodeCompiler, FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator } from "./main-part11.js";
+import { cliReleaseRoot, currentCliResourceCatalog } from "./main-part3.js";
 
 
 // dist/runtime/native-sample-json-id-regenerator.js
@@ -942,6 +942,13 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
         argument3(`Duplicate form property path '${change.Path ?? ""}'.`);
       paths.add(change.Path);
       const property = NativeFormPropertySchema.GetPropertyDefinition(schema, change.Path), padding = change.Value;
+      if (this.Bindings.AgentType === "ListFormAgent" && ["/formAction/onLoad", "/formAction/onSubmit", "/formAction/onReject"].includes(change.Path ?? "") && padding != null) {
+        if (padding.valueKind !== "String")
+          return NativeToolExecutionResult.Reject("form_property_invalid", "Use a Form Action ID or an empty string to unbind.");
+        const id2 = padding.getString(), actions3 = definition.get("actions");
+        if (id2 && !(actions3 instanceof NativeJsonDomArray && [...actions3].some((action) => action instanceof NativeJsonDomObject && action.get("id")?.getValue(nativeJsonDomTypes.string) === id2)))
+          return NativeToolExecutionResult.Reject("form_property_invalid", "Bind a saved Form-level Action ID from this Form.");
+      }
       if (change.Path === "/formdef/attrs/container/padding" && padding?.valueKind === "Array") {
         let invalid2 = padding.getArrayLength() < 2 || padding.enumerateArray().next().value.valueKind !== "Null";
         if (!invalid2) {
@@ -3378,4 +3385,108 @@ function agentRunMcpCall(call) {
     arguments: { agentID: call.agentID, request: structuredClone(call.request) }
   });
 }
-export { AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL };
+
+// dist/cli/scoped-report-lifecycle.js
+import { join as join18 } from "node:path";
+var commands = {
+  dashboard: "report-designer prepare-dashboard",
+  formReport: "report-designer prepare-form-report",
+  dataReport: "report-designer prepare-data-report",
+  dataReportCreate: "report-designer prepare-data-report-create",
+  claim: "report-designer claim",
+  accept: "report-designer accept",
+  verifyDataReport: "report-designer verify-data-report"
+};
+var preparationKeys = ["identity", "revision", "reportInput", "reportReads"];
+var SCOPED_REPORT_LIFECYCLE_INPUTS = {
+  [commands.dashboard]: [...preparationKeys, "stepKey"],
+  [commands.formReport]: [...preparationKeys, "stepKey"],
+  [commands.dataReport]: [...preparationKeys, "stepKey"],
+  [commands.dataReportCreate]: [...preparationKeys, "stepKey"],
+  [commands.claim]: [...preparationKeys, "binding", "objectKind", "requestHash", "stepKey", "operation"],
+  [commands.accept]: ["identity", "revision", "reportRequest", "action", "response"],
+  [commands.verifyDataReport]: ["identity", "revision", "binding", "requestHash", "reportRead"]
+};
+async function executeScopedReportLifecycle(command, raw2, openStore, release, signal, plan2) {
+  requireValue(Object.hasOwn(SCOPED_REPORT_LIFECYCLE_INPUTS, command) && release && matchesMcpEndpoint(release), "ScopedReportPublicationRequired", "release");
+  assertJson(raw2);
+  const keys2 = SCOPED_REPORT_LIFECYCLE_INPUTS[command];
+  const optional = ["stepKey", "operation"];
+  if (command === commands.claim) {
+    optional.push("binding");
+    if (Object.hasOwn(object(raw2, "input"), "binding"))
+      optional.push("reportInput", "reportReads");
+  }
+  const input2 = deepFreeze(structuredClone(exact(raw2, keys2.filter((key2) => !optional.includes(key2)), ["directory", ...keys2.filter((key2) => optional.includes(key2))], "input")));
+  const identity2 = input2.identity, revision2 = input2.revision;
+  checkIdentity(identity2);
+  requireValue(Number.isSafeInteger(revision2) && revision2 > 0, "ScopedReportRunMismatch", "revision");
+  const runStore = await openStore(input2.directory), run = await runStore.loadRun(identity2.runId);
+  requireValue(same26(run.identity, identity2), "ScopedReportRunMismatch", "identity");
+  const store = new FileScopedReportSaveStore(join18(runStore.directory, "scoped-report-saves"));
+  if (command === commands.verifyDataReport)
+    return store.verifyDataReport(asJson3(identity2), revision2, input2.binding, sha256(input2.requestHash), input2.reportRead);
+  if (command === commands.accept) {
+    const request = object(input2.reportRequest, "reportRequest");
+    const action = asJson3(input2.action), response3 = object(input2.response, "response");
+    const outcome = observeScopedReportSaveResponse(request, action, response3);
+    return { ...await store.accept(asJson3(identity2), revision2, request.binding, request.requestHash, action, outcome) };
+  }
+  signal?.throwIfAborted();
+  requireValue(!run.cancelled && run.revision === revision2, "ScopedReportRunMismatch", "revision");
+  if (command === commands.claim && input2.binding !== void 0) {
+    const binding = exact(input2.binding, ["runId", "revision", "stepKey", "attempt"], [], "binding");
+    const step = run.steps.find((item) => item.definition.stepKey === binding.stepKey);
+    requireValue(step && step.definition.objectKind === input2.objectKind && step.definition.operation === (input2.operation ?? "Update") && (input2.stepKey === void 0 || binding.stepKey === input2.stepKey), "ScopedReportRunTargetMismatch", "stepKey");
+    const attempt = currentAttempt(step);
+    requireValue(attempt.state === "Pending" && attempt.attempt === binding.attempt, "ScopedReportStepNotPending", binding.stepKey);
+    if (step.definition.operation === "Create")
+      requireValue(input2.objectKind === "DataReport" && release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
+    const claim2 = await store.claimOnce(asJson3(identity2), revision2, binding, sha256(input2.requestHash));
+    return { status: "Ready", ...claim2, nativeInvocation: claim2.call };
+  }
+  requireValue(Array.isArray(input2.reportReads), "ScopedReportOriginalReadsRequired", "reportReads");
+  const evidence = input2.reportReads.map((entry, index) => exact(entry, ["call", "response"], [], "reportReads/" + index));
+  const scoped2 = new ScopedReportPreparation(runStore, {
+    connection: connectionOf(identity2),
+    declarations: SCOPED_REPORT_READ_CONTRACTS,
+    async read(call) {
+      const results = evidence.filter((entry) => same26(entry.call, call));
+      requireValue(results.length === 1, "ScopedReportOriginalReadMissingOrAmbiguous", call.tool);
+      return object(results[0].response, "response");
+    }
+  });
+  const approvedHash = command === commands.claim ? sha256(input2.requestHash, "requestHash") : void 0;
+  const coordinator = new ScopedReportSaveCoordinator(scoped2, {
+    async prepare(identityValue, preparedRevision, request) {
+      requireValue(input2.stepKey === void 0 || request.binding.stepKey === input2.stepKey, "ScopedReportRunTargetMismatch", "stepKey");
+      if (plan2) {
+        checkPlannedUpdate(plan2, asJson3(object(request.request, "request").detail));
+        const operation5 = request.actionId === "DataReport/CreateGraph" ? "Create" : "Update";
+        requireValue(same26(plan2.identity, identity2) && plan2.step.stepKey === request.binding.stepKey && plan2.step.objectKind === request.object && plan2.step.operation === operation5 && same26(plan2.step.target, request.target) && request.registeredToolName === registeredTool(plan2.toolName), "ObjectPlanPreparationMismatch", "step");
+      }
+      if (approvedHash) {
+        requireValue(request.requestHash === approvedHash, "ScopedReportApprovedRequestChanged", "requestHash");
+        return store.assertPrepared(identityValue, preparedRevision, request);
+      }
+      return store.prepare(identityValue, preparedRevision, request);
+    },
+    claimOnce: store.claimOnce.bind(store),
+    accept: store.accept.bind(store)
+  });
+  const kind = command === commands.claim ? input2.objectKind : command === commands.dashboard ? "Dashboard" : command === commands.formReport ? "FormReport" : "DataReport";
+  const profiles2 = { Dashboard: "DashboardDesignerChatAgent", FormReport: "FormReportAgent", DataReport: "DataReportDesignerChatAgent" };
+  requireValue(typeof kind === "string" && Object.hasOwn(profiles2, kind), "ScopedReportPreparationKindMismatch", "objectKind");
+  const operation4 = command === commands.dataReportCreate ? "Create" : input2.operation ?? "Update";
+  requireValue(operation4 === "Update" || operation4 === "Create" && kind === "DataReport", "ScopedReportPreparationKindMismatch", "operation");
+  if (operation4 === "Create")
+    requireValue(release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
+  const catalog = currentCliResourceCatalog(release);
+  const { allowedScopes } = await catalog.resolveInstruction(profiles2[kind], signal);
+  const prepared2 = kind === "Dashboard" ? await coordinator.prepareDashboard(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : kind === "FormReport" ? await coordinator.prepareFormReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : operation4 === "Create" ? await coordinator.prepareDataReportCreate(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : await coordinator.prepareDataReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal);
+  if (!approvedHash)
+    return { status: "Prepared", request: prepared2.request, requestHash: prepared2.requestHash };
+  const claim = await coordinator.claim(asJson3(identity2), revision2, prepared2, signal);
+  return { status: "Ready", ...claim, nativeInvocation: claim.call };
+}
+export { SCOPED_REPORT_LIFECYCLE_INPUTS, AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, executeScopedReportLifecycle, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL };

@@ -2864,7 +2864,20 @@ async function executeObjectPlanCommand(command, raw2, projectRoot, release, com
       requireValue(execution2 && execution2.identity.connectionIdentity === input2.connectionIdentity, "ReleaseConnectionMismatch", "connectionIdentity");
       assertCliRelease(release, command, { identity: execution2.identity });
     }
-    const checks2 = execution2 ? planDefinitionEvidence(plan2.requirements, execution2.step.stepKey, (key2) => key2 === execution2.step.stepKey ? completeFormDraft(execution2)?.definition : void 0) : {};
+    const checks2 = execution2 ? planDefinitionEvidence(plan2.requirements, execution2.step.stepKey, (key2) => {
+      if (key2 !== execution2.step.stepKey)
+        return;
+      if (execution2.actionId === "ApprovalWorkflow/Create") {
+        const definition = readJsonPointer(execution2.input, "/workflowCreateInput/workflow/definitionJson");
+        return definition === void 0 ? void 0 : { definition };
+      }
+      if (execution2.actionId === "ApprovalWorkflow/SaveGraph") {
+        const pageurls = readJsonPointer(execution2.input, "/workflowDraftEdit/forms");
+        if (Array.isArray(pageurls))
+          return { definition: { pageurls } };
+      }
+      return completeFormDraft(execution2)?.definition;
+    }) : {};
     return { ...checks2, status: approval2 ? "Approved" : "Draft", planId: planHash, planHash, planFile: relative2(projectRoot, path), markdownFile: relative2(projectRoot, markdownPath), approval: approval2 ?? null, plan: {
       ...design,
       execution: execution2 ? {
@@ -3111,7 +3124,7 @@ async function executeObjectPlanCommand(command, raw2, projectRoot, release, com
     identity: execution.identity,
     step: execution.step,
     toolName: execution.toolName,
-    ...execution.step.objectKind === "ListWorkflowBundle" || plan2.operation === "update" ? { workflowRequirements: plan2.requirements } : {}
+    ...execution.step.objectKind === "ListWorkflowBundle" || execution.actionId === "ApprovalWorkflow/Create" || plan2.operation === "update" ? { workflowRequirements: plan2.requirements } : {}
   });
   return { ...result, objectPlanHash: planHash };
 }

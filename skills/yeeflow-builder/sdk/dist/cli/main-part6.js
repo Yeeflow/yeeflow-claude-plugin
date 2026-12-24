@@ -1520,22 +1520,24 @@ function readDefinitionChecks(raw2) {
   return raw2.map((item) => {
     if (!isRecord(item) || !Object.hasOwn(item, "expected"))
       return { issue: "Missing expected value." };
-    const { path, expected, stepKey, binding } = item;
+    const { path, expected, stepKey, binding, pageId } = item;
     if (typeof path !== "string" || !path.startsWith("/") || /~(?![01])/.test(path))
       return { issue: "Invalid definition path." };
     if (stepKey !== void 0 && (typeof stepKey !== "string" || !stepKey.trim()))
       return { issue: "Invalid step key." };
     if (binding !== void 0 && (typeof binding !== "string" || !binding.trim()))
       return { issue: "Invalid field binding." };
-    if (Object.keys(item).some((key2) => !["path", "expected", "stepKey", "binding"].includes(key2)))
+    if (pageId !== void 0 && (!binding || typeof pageId !== "string" || !pageId.trim()))
+      return { issue: "Expected a page ID and field binding." };
+    if (Object.keys(item).some((key2) => !["path", "expected", "stepKey", "binding", "pageId"].includes(key2)))
       return { issue: "Unknown definition check property." };
-    return { path, expected, ...binding === void 0 ? {} : { binding }, ...stepKey === void 0 ? {} : { stepKey } };
+    return { path, expected, ...pageId === void 0 ? {} : { pageId }, ...binding === void 0 ? {} : { binding }, ...stepKey === void 0 ? {} : { stepKey } };
   });
 }
 function isRecord(value) {
   return value != null && typeof value === "object" && !Array.isArray(value);
 }
-function boundControl(definition, binding) {
+function boundControl(definition, binding, pageId) {
   const matches = [];
   function visit2(node) {
     if (!isRecord(node))
@@ -1545,7 +1547,17 @@ function boundControl(definition, binding) {
     if (Array.isArray(node.children))
       node.children.forEach(visit2);
   }
-  if (isRecord(definition) && definition.LayoutView !== void 0)
+  if (!isRecord(definition))
+    return;
+  const graph = isRecord(definition.definition) ? definition.definition : definition;
+  if (isRecord(graph) && Array.isArray(graph.pageurls)) {
+    for (const page of graph.pageurls) {
+      if (isRecord(page) && (pageId === void 0 || page.id === pageId) && page.formdef)
+        visit2(page.formdef);
+    }
+    if (matches.length > 1)
+      return null;
+  } else if (pageId === void 0 && definition.LayoutView !== void 0)
     visit2(definition.LayoutView);
   return matches.length === 1 ? matches[0] : void 0;
 }
@@ -1553,7 +1565,7 @@ function completeNewFormRequiredFlags(definition, requirements2, stepKey) {
   let result = definition;
   for (const requirement of requirements2) {
     for (const check2 of requirement.definitionChecks ?? []) {
-      if ("issue" in check2 || !check2.binding || check2.path !== "/attrs/required" || check2.expected !== true || (check2.stepKey ?? stepKey) !== stepKey)
+      if ("issue" in check2 || check2.pageId || !check2.binding || check2.path !== "/attrs/required" || check2.expected !== true || (check2.stepKey ?? stepKey) !== stepKey)
         continue;
       const control = boundControl(result, check2.binding);
       if (!control || !["input", "textarea", "lookup", "datepicker"].includes(String(control.type)) || control.readonly === true || !isRecord(control.attrs) || control.attrs.readonly === true || Object.hasOwn(control.attrs, "required"))
@@ -1572,12 +1584,26 @@ function planDefinitionEvidence(requirements2, rootStep, definitionFor) {
       return { sourceText, design, stepKey: rootStep, status: "CannotCheck", detail: check2.issue };
     const stepKey = check2.stepKey ?? rootStep;
     const definition = definitionFor(stepKey);
-    const root = definition !== void 0 && check2.binding ? boundControl(definition, check2.binding) : definition;
+    const root = definition !== void 0 && check2.binding ? boundControl(definition, check2.binding, check2.pageId) : definition;
+    const scope2 = {
+      sourceText,
+      design,
+      stepKey,
+      ...check2.binding ? { binding: check2.binding } : {},
+      ...check2.pageId ? { pageId: check2.pageId } : {},
+      path: check2.path
+    };
+    if (check2.binding && root === null)
+      return {
+        ...scope2,
+        status: "CannotCheck",
+        detail: check2.pageId ? "Multiple controls share this binding on the page." : "Multiple controls share this binding. Specify pageId."
+      };
     const actual = root === void 0 ? void 0 : readJsonPointer(root, check2.path);
     let status = "AwaitingDefinition";
     if (definition !== void 0)
       status = actual !== void 0 && same26(actual, check2.expected) ? "Matched" : "MissingOrDifferent";
-    return { sourceText, design, stepKey, ...check2.binding ? { binding: check2.binding } : {}, path: check2.path, status };
+    return { ...scope2, status };
   }));
   return evidence.length ? { definitionEvidence: evidence } : {};
 }

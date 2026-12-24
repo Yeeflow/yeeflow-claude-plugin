@@ -1,122 +1,18 @@
 #!/usr/bin/env node
 import "./main-part13.js";
-import { requireValue, matchesMcpEndpoint, assertJson, object, deepFreeze, exact, sha256, registeredTool, isNativeHost, text, int64, canonicalJson, prepareLocalApprovalWorkflow, FormMutationError, ProtocolError, NativeFileHostAdapter, CodexHostAdapter, product, ListFieldFormulaError } from "./main-part0.js";
-import { checkIdentity, same26, asJson3, currentAttempt, connectionOf, checkPlannedUpdate, managedUpdateInputs, managedUpdate, workflowLifecycleSummary, requireListTarget, isDashboardFieldPath, canonicalLocalPath, createRuntimeLogger } from "./main-part6.js";
-import { FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator, portalExecutionScopeHash, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, fixedAppEngineScope, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior } from "./main-part11.js";
-import { currentCliResourceCatalog, cliReleaseRoot, createResourceSnapshot, isAtomicNativeConnection, assertCliRelease, captureAppPluginPublication, cliObjectPlanPublication, cliReleaseStatus, isNewResourcePreparation, currentCliResourceSource, verifyCliPreparationResources, decodeListWorkflowDefinition, composeForm, currentCliResourceSnapshot, loadCliRelease } from "./main-part3.js";
+import { requireValue, deepFreeze, assertJson, exact, isNativeHost, sha256, text, matchesMcpEndpoint, registeredTool, object, int64, canonicalJson, prepareLocalApprovalWorkflow, FormMutationError, ProtocolError, NativeFileHostAdapter, CodexHostAdapter, product, ListFieldFormulaError } from "./main-part0.js";
+import { cliReleaseRoot, currentCliResourceCatalog, createResourceSnapshot, isAtomicNativeConnection, assertCliRelease, captureAppPluginPublication, cliObjectPlanPublication, cliReleaseStatus, isNewResourcePreparation, currentCliResourceSource, verifyCliPreparationResources, decodeListWorkflowDefinition, composeForm, currentCliResourceSnapshot, loadCliRelease } from "./main-part3.js";
+import { same26, checkIdentity, asJson3, currentAttempt, connectionOf, managedUpdateInputs, managedUpdate, checkPlannedUpdate, workflowLifecycleSummary, requireListTarget, isDashboardFieldPath, canonicalLocalPath, createRuntimeLogger } from "./main-part6.js";
 import { prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore } from "./main-part12.js";
 import { contentHash, LocalResourceCatalog, ClaudeCodeHostAdapter, ExecutionObservation } from "./main-part1.js";
 import { LocalStepStore, readCompleteWorkflowExpressionResources, readCompleteWorkflowResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, ListCoordinator, NativeViewAdapter, schemaValidationDiagnostic } from "./main-part7.js";
 import { portalRequestHash, portalConnectionHash, portalSummaryRead, portalInfoRead, portalSectionRead, previewPortalMenuAccess, ComponentPermissionStoreAdapter, NativeScheduledWorkflowAdapter, NativeAppAdapter, NativeWorkflowBundleAdapter, preflightListFields, publishedListCreatePreflight, AppCoordinator, listCreateContinuation, verifyListCreate, prepareStandardListChild, NativeBasicListAdapter, reconcileListDefault, reconcileListFields, claimNextListWrite, acceptNextListWrite, listRunPreparationUpgrade, NativePublicFormAdapter, PublicFormBaselineReader } from "./main-part9.js";
+import { portalExecutionScopeHash, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, fixedAppEngineScope, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior } from "./main-part11.js";
 import { SCHEDULED_PUBLICATION_COMMANDS, WORKFLOW_PUBLISH_COMMAND, WORKFLOW_PUBLICATION_STATUS_COMMAND, ScheduledWorkflowPublicationStore, WorkflowPublicationStore, OBJECT_PLAN_COMMAND_INPUTS, runCreationPlan, executeObjectPlanCommand, editPublicForm, creationExecution, cliRunDirectory, NativeAgentAdapter, NativeCopilotAdapter, NativeDashboardAdapter, inspectDataReportGraphSource, NativeDataReportAdapter, NativeFormReportStoreAdapter, NativeFormReportAdapter, RealSourceFormReportAdapter, NativeDocumentLibraryAdapter, NativeAppStoreAdapter, currentDocumentSnapshotSource, DashboardResourceScopeDenied } from "./main-part10.js";
 import { evaluateStandaloneWorkflowExpression, readWorkflowResource, prepareCurrentDataReportGraphSave, prepareCurrentDataReportGraph, FormReportParentStatusError } from "./main-part2.js";
-import { AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL } from "./main-part13.js";
+import { SCOPED_REPORT_LIFECYCLE_INPUTS, AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, executeScopedReportLifecycle, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL } from "./main-part13.js";
 import { notificationAuthorityFromPublication, initializeCurrentWorkflowDefinition, evaluateCurrentWorkflowFormula, NativeWorkflowAdapter, NativeFieldsAdapter, NativeFormAdapter, NativeNotificationAdapter, NotificationBaselineReader } from "./main-part8.js";
 
-
-// dist/cli/scoped-report-lifecycle.js
-import { join as join18 } from "node:path";
-var commands = {
-  dashboard: "report-designer prepare-dashboard",
-  formReport: "report-designer prepare-form-report",
-  dataReport: "report-designer prepare-data-report",
-  dataReportCreate: "report-designer prepare-data-report-create",
-  claim: "report-designer claim",
-  accept: "report-designer accept",
-  verifyDataReport: "report-designer verify-data-report"
-};
-var preparationKeys = ["identity", "revision", "reportInput", "reportReads"];
-var SCOPED_REPORT_LIFECYCLE_INPUTS = {
-  [commands.dashboard]: [...preparationKeys, "stepKey"],
-  [commands.formReport]: [...preparationKeys, "stepKey"],
-  [commands.dataReport]: [...preparationKeys, "stepKey"],
-  [commands.dataReportCreate]: [...preparationKeys, "stepKey"],
-  [commands.claim]: [...preparationKeys, "binding", "objectKind", "requestHash", "stepKey", "operation"],
-  [commands.accept]: ["identity", "revision", "reportRequest", "action", "response"],
-  [commands.verifyDataReport]: ["identity", "revision", "binding", "requestHash", "reportRead"]
-};
-async function executeScopedReportLifecycle(command, raw2, openStore, release, signal, plan2) {
-  requireValue(Object.hasOwn(SCOPED_REPORT_LIFECYCLE_INPUTS, command) && release && matchesMcpEndpoint(release), "ScopedReportPublicationRequired", "release");
-  assertJson(raw2);
-  const keys2 = SCOPED_REPORT_LIFECYCLE_INPUTS[command];
-  const optional = ["stepKey", "operation"];
-  if (command === commands.claim) {
-    optional.push("binding");
-    if (Object.hasOwn(object(raw2, "input"), "binding"))
-      optional.push("reportInput", "reportReads");
-  }
-  const input2 = deepFreeze(structuredClone(exact(raw2, keys2.filter((key2) => !optional.includes(key2)), ["directory", ...keys2.filter((key2) => optional.includes(key2))], "input")));
-  const identity2 = input2.identity, revision2 = input2.revision;
-  checkIdentity(identity2);
-  requireValue(Number.isSafeInteger(revision2) && revision2 > 0, "ScopedReportRunMismatch", "revision");
-  const runStore = await openStore(input2.directory), run = await runStore.loadRun(identity2.runId);
-  requireValue(same26(run.identity, identity2), "ScopedReportRunMismatch", "identity");
-  const store = new FileScopedReportSaveStore(join18(runStore.directory, "scoped-report-saves"));
-  if (command === commands.verifyDataReport)
-    return store.verifyDataReport(asJson3(identity2), revision2, input2.binding, sha256(input2.requestHash), input2.reportRead);
-  if (command === commands.accept) {
-    const request = object(input2.reportRequest, "reportRequest");
-    const action = asJson3(input2.action), response3 = object(input2.response, "response");
-    const outcome = observeScopedReportSaveResponse(request, action, response3);
-    return { ...await store.accept(asJson3(identity2), revision2, request.binding, request.requestHash, action, outcome) };
-  }
-  signal?.throwIfAborted();
-  requireValue(!run.cancelled && run.revision === revision2, "ScopedReportRunMismatch", "revision");
-  if (command === commands.claim && input2.binding !== void 0) {
-    const binding = exact(input2.binding, ["runId", "revision", "stepKey", "attempt"], [], "binding");
-    const step = run.steps.find((item) => item.definition.stepKey === binding.stepKey);
-    requireValue(step && step.definition.objectKind === input2.objectKind && step.definition.operation === (input2.operation ?? "Update") && (input2.stepKey === void 0 || binding.stepKey === input2.stepKey), "ScopedReportRunTargetMismatch", "stepKey");
-    const attempt = currentAttempt(step);
-    requireValue(attempt.state === "Pending" && attempt.attempt === binding.attempt, "ScopedReportStepNotPending", binding.stepKey);
-    if (step.definition.operation === "Create")
-      requireValue(input2.objectKind === "DataReport" && release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
-    const claim2 = await store.claimOnce(asJson3(identity2), revision2, binding, sha256(input2.requestHash));
-    return { status: "Ready", ...claim2, nativeInvocation: claim2.call };
-  }
-  requireValue(Array.isArray(input2.reportReads), "ScopedReportOriginalReadsRequired", "reportReads");
-  const evidence = input2.reportReads.map((entry, index) => exact(entry, ["call", "response"], [], "reportReads/" + index));
-  const scoped2 = new ScopedReportPreparation(runStore, {
-    connection: connectionOf(identity2),
-    declarations: SCOPED_REPORT_READ_CONTRACTS,
-    async read(call) {
-      const results = evidence.filter((entry) => same26(entry.call, call));
-      requireValue(results.length === 1, "ScopedReportOriginalReadMissingOrAmbiguous", call.tool);
-      return object(results[0].response, "response");
-    }
-  });
-  const approvedHash = command === commands.claim ? sha256(input2.requestHash, "requestHash") : void 0;
-  const coordinator = new ScopedReportSaveCoordinator(scoped2, {
-    async prepare(identityValue, preparedRevision, request) {
-      requireValue(input2.stepKey === void 0 || request.binding.stepKey === input2.stepKey, "ScopedReportRunTargetMismatch", "stepKey");
-      if (plan2) {
-        checkPlannedUpdate(plan2, asJson3(object(request.request, "request").detail));
-        const operation5 = request.actionId === "DataReport/CreateGraph" ? "Create" : "Update";
-        requireValue(same26(plan2.identity, identity2) && plan2.step.stepKey === request.binding.stepKey && plan2.step.objectKind === request.object && plan2.step.operation === operation5 && same26(plan2.step.target, request.target) && request.registeredToolName === registeredTool(plan2.toolName), "ObjectPlanPreparationMismatch", "step");
-      }
-      if (approvedHash) {
-        requireValue(request.requestHash === approvedHash, "ScopedReportApprovedRequestChanged", "requestHash");
-        return store.assertPrepared(identityValue, preparedRevision, request);
-      }
-      return store.prepare(identityValue, preparedRevision, request);
-    },
-    claimOnce: store.claimOnce.bind(store),
-    accept: store.accept.bind(store)
-  });
-  const kind = command === commands.claim ? input2.objectKind : command === commands.dashboard ? "Dashboard" : command === commands.formReport ? "FormReport" : "DataReport";
-  const profiles2 = { Dashboard: "DashboardDesignerChatAgent", FormReport: "FormReportAgent", DataReport: "DataReportDesignerChatAgent" };
-  requireValue(typeof kind === "string" && Object.hasOwn(profiles2, kind), "ScopedReportPreparationKindMismatch", "objectKind");
-  const operation4 = command === commands.dataReportCreate ? "Create" : input2.operation ?? "Update";
-  requireValue(operation4 === "Update" || operation4 === "Create" && kind === "DataReport", "ScopedReportPreparationKindMismatch", "operation");
-  if (operation4 === "Create")
-    requireValue(release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
-  const catalog = currentCliResourceCatalog(release);
-  const { allowedScopes } = await catalog.resolveInstruction(profiles2[kind], signal);
-  const prepared2 = kind === "Dashboard" ? await coordinator.prepareDashboard(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : kind === "FormReport" ? await coordinator.prepareFormReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : operation4 === "Create" ? await coordinator.prepareDataReportCreate(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : await coordinator.prepareDataReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal);
-  if (!approvedHash)
-    return { status: "Prepared", request: prepared2.request, requestHash: prepared2.requestHash };
-  const claim = await coordinator.claim(asJson3(identity2), revision2, prepared2, signal);
-  return { status: "Ready", ...claim, nativeInvocation: claim.call };
-}
 
 // dist/cli/list-write-lifecycle.js
 import { join as join19, resolve as resolve8 } from "node:path";
@@ -2480,6 +2376,28 @@ function dashboardFieldDiagnostic(error2) {
     return void 0;
   return { field: path, invalidPaths: [path] };
 }
+var formReportStringPaths = /* @__PURE__ */ new Set([
+  "DefKey",
+  "Name",
+  "Model/Attr",
+  "Model/Settings",
+  "List/LayoutView",
+  "Layouts/LayoutView",
+  "Layouts/Title",
+  "Layouts/Ext1",
+  "Fields/FieldName",
+  "Fields/InternalName",
+  "Fields/DisplayName",
+  "Fields/Type",
+  "Fields/Rules",
+  "source/form/name",
+  "title",
+  "Label"
+]);
+function formReportFieldDiagnostic(command, error2) {
+  if (command === "report-designer prepare-form-report" && error2 instanceof ProtocolError && error2.code === "InvalidString" && formReportStringPaths.has(error2.path))
+    return { field: error2.path };
+}
 function localSystemDiagnostic(error2) {
   const { code, syscall } = error2 ?? {};
   return typeof code === "string" && localSystemErrorCodes.has(code) ? { systemErrorCode: code, ...typeof syscall === "string" && localSystemOperations.has(syscall) ? { systemOperation: syscall } : {} } : void 0;
@@ -2582,7 +2500,7 @@ async function main(argv = process.argv.slice(2), hostServices = {}) {
   } catch (error2) {
     const code = error2 instanceof ProtocolError ? error2.code : error2 instanceof Error && error2.message === "LocalWriterConflict" ? "LocalWriterConflict" : "CliOperationFailed";
     const status = ["TrustedHostUnavailable", "RequiredHostCapabilityUnavailable", "UntrustedHostEvidence"].includes(code) ? "Unsupported" : "Failed";
-    const details = error2 instanceof InvalidCommandInputJson ? { inputStage: "CommandInput", ...error2.location } : error2 instanceof FormReportParentStatusError ? { field: error2.path, expectedStatus: error2.expectedStatus, actualStatus: error2.actualStatus } : error2 instanceof ListFieldFormulaError ? { field: error2.field, reason: error2.reason, formulaPath: error2.formulaPath } : code === "SampleFieldNotWritableUseFieldName" && error2 instanceof ProtocolError ? { field: error2.path, expectedKey: "FieldName", fieldSource: "data_fields_get" } : (code === "ReportDraftParentMismatch" || code === "ReportSettingsInvalid") && error2 instanceof ProtocolError ? { field: error2.path } : error2 instanceof DashboardResourceScopeDenied ? { resourcePath: error2.path, requiredScope: error2.requiredScope } : code === "AppMetadataParentRequired" || code === "AppMetadataParentMissing" ? { field: "Metadatas[].ParentID", root: "CategoryID", child: "Parent metadata ID in the same category" } : code === "DataReportResourceDraftRequired" ? { field: "detail.Model.ResourceDraft", expected: "Serialized report graph object" } : code === "RequiredFormIdMissing" ? { field: "Model.Settings.Fields", requiredSystemKey: "FormID", count: 1 } : code === "AppSchemaConst" ? schemaValidationDiagnostic(error2) : code === "InvalidMcpEvidenceJson" ? { inputStage: "McpEvidence" } : workflowFormDiagnostic(command, error2) ?? dashboardFieldDiagnostic(error2) ?? (code === "ObjectPlanPublicationMismatch" || code === "RunSnapshotBindingMismatch" ? { recoveryDiscovery: "OriginalPublicationOrCompatibleMigrationRequired" } : code === "CliOperationFailed" ? localSystemDiagnostic(error2) : void 0);
+    const details = error2 instanceof InvalidCommandInputJson ? { inputStage: "CommandInput", ...error2.location } : error2 instanceof FormReportParentStatusError ? { field: error2.path, expectedStatus: error2.expectedStatus, actualStatus: error2.actualStatus } : error2 instanceof ListFieldFormulaError ? { field: error2.field, reason: error2.reason, formulaPath: error2.formulaPath } : code === "SampleFieldNotWritableUseFieldName" && error2 instanceof ProtocolError ? { field: error2.path, expectedKey: "FieldName", fieldSource: "data_fields_get" } : (code === "ReportDraftParentMismatch" || code === "ReportSettingsInvalid") && error2 instanceof ProtocolError ? { field: error2.path } : error2 instanceof DashboardResourceScopeDenied ? { resourcePath: error2.path, requiredScope: error2.requiredScope } : code === "AppMetadataParentRequired" || code === "AppMetadataParentMissing" ? { field: "Metadatas[].ParentID", root: "CategoryID", child: "Parent metadata ID in the same category" } : code === "DataReportResourceDraftRequired" ? { field: "detail.Model.ResourceDraft", expected: "Serialized report graph object" } : code === "RequiredFormIdMissing" ? { field: "Model.Settings.Fields", requiredSystemKey: "FormID", count: 1 } : code === "AppSchemaConst" ? schemaValidationDiagnostic(error2) : code === "InvalidMcpEvidenceJson" ? { inputStage: "McpEvidence" } : workflowFormDiagnostic(command, error2) ?? formReportFieldDiagnostic(command, error2) ?? dashboardFieldDiagnostic(error2) ?? (code === "ObjectPlanPublicationMismatch" || code === "RunSnapshotBindingMismatch" ? { recoveryDiscovery: "OriginalPublicationOrCompatibleMigrationRequired" } : code === "CliOperationFailed" ? localSystemDiagnostic(error2) : void 0);
     const diagnostic = {
       level: "ERROR",
       event: "runtime.error",
@@ -2618,6 +2536,7 @@ export {
   dashboardFieldDiagnostic,
   executeCli,
   executeCreationPlans,
+  formReportFieldDiagnostic,
   main
 };
 

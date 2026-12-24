@@ -3079,8 +3079,11 @@ var nativeControlRuleToolContracts = {
     event: "Apply Custom Control Validation",
     keys: ["controlId"],
     owners: ["FormControlAgent", "WorkflowSublistControlAgent"],
-    description: "Append custom validation to a bound control. True means failure; consume distinct Boolean condition and string message Formula artifacts.",
-    schema: validationSchema("controlId")
+    description: "Append a failure condition and message using distinct Boolean and string Formula artifacts, or supply validationId and only the string artifact to replace an existing message.",
+    schema: {
+      ...schemaObject({ controlId: text3, validationId: text3, ...validationProperties }, ["controlId", "errorFormulaArtifactRunId"]),
+      oneOf: [{ required: ["failureFormulaArtifactRunId"] }, { required: ["validationId"] }]
+    }
   },
   sublist_apply_field_validation: {
     event: "Apply Sublist Field Validation",

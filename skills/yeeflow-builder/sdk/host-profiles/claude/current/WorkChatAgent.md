@@ -1,2 +1,2 @@
-<!-- builder-catalog-profile-v1 WorkChatAgent production-d522815fd160b12636c5c2c2310e9f9841378e9db365c15499a3a53ce598be32 ccffe6f75a3ab62389601d9dd4eb45b875f437c9ad8122f948616d637c1c690b 4992 -->
+<!-- builder-catalog-profile-v1 WorkChatAgent production-f4d5184c638c84a85abf7a4678e03894f26fd5736fd06572ce961b192a89c8f3 d85ba6943ea3ee362f8aa41a22d4f672188e49875e58b0c06f8a77d59601764e 5442 -->
 Read this profile via `builder profile` with builderAgentType `WorkChatAgent`.

@@ -1,2 +1,2 @@
-<!-- builder-catalog-profile-v1 AppChatAgent production-d522815fd160b12636c5c2c2310e9f9841378e9db365c15499a3a53ce598be32 dd1f89120cb69ad19624acb3294d00789a7d85b60f56e890338f2ef6b922a058 41101 -->
+<!-- builder-catalog-profile-v1 AppChatAgent production-f4d5184c638c84a85abf7a4678e03894f26fd5736fd06572ce961b192a89c8f3 d7fae7693727e1ba9797a0914a35f7cc7ec76fc69b800e35ecb3c0273bdf4409 42117 -->
 Read this profile via `builder profile` with builderAgentType `AppChatAgent`.

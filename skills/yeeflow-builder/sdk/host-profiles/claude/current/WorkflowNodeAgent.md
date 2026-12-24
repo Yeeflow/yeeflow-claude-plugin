@@ -1,2 +1,2 @@
-<!-- builder-catalog-profile-v1 WorkflowNodeAgent production-d522815fd160b12636c5c2c2310e9f9841378e9db365c15499a3a53ce598be32 54f6d9deff5e6aa4791b1e19a66a80757c8fa77d690564bb4a5f4fa285574496 78336 -->
+<!-- builder-catalog-profile-v1 WorkflowNodeAgent production-f4d5184c638c84a85abf7a4678e03894f26fd5736fd06572ce961b192a89c8f3 3803794e080eee0eb9d3509eab85ef4cc2808522108206f39a718c701f39ac70 78902 -->
 Read this profile via `builder profile` with builderAgentType `WorkflowNodeAgent`.

@@ -86,4 +86,6 @@ Skip an already selected resource. Verify the saved selection with fresh Resourc
 
 For a login welcome text edit, use the plugin's `ServicePortal/Resources/Update` action. Read the Portal summary and Resources section. If the stored `WelcomeText` already matches the request, skip the write and verify the login page when accessible. Otherwise, prepare a `Section` intent with `patch: { "section": "Resources", "category": "custompage", "type": "Config", "changes": { "WelcomeText": "<requested text>" } }`. The SDK merges the text into the latest Config or initializes it when absent.
 
-For an Initialize intent, set `input.type` to the requested portal type as a string: `"1"` (Public), `"2"` (Private), or `"3"` (Restricted). Use the successful initialization receipt for the portal and PortalUser list identity.
+For an Initialize intent, set `input.type` to the requested portal type as a string. Use `"1"` for Public, `"2"` for Private or `"3"` for Restricted. Before claiming creation, verify that the connected create tool declares a required string `type`. If it is missing or optional, stop and report the connector mismatch. Never drop the field or rely on a default.
+
+For private access, read the summary and the Info and LoginAuths sections after creation. Verify the portal identity and numeric `Type` 2, and report login methods without secrets. If the type differs, report the discrepancy and do not retry creation. Only confirm anonymous access is blocked after verifying that a signed-out visitor cannot reach protected content.

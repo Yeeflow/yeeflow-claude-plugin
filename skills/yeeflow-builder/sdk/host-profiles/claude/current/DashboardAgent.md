@@ -1,2 +1,2 @@
-<!-- builder-catalog-profile-v1 DashboardAgent production-d522815fd160b12636c5c2c2310e9f9841378e9db365c15499a3a53ce598be32 6085637ed42bc7ea7f538ee923854f1c63015b1c8c25d8948eff54c486cc32f3 52626 -->
+<!-- builder-catalog-profile-v1 DashboardAgent production-f4d5184c638c84a85abf7a4678e03894f26fd5736fd06572ce961b192a89c8f3 cc9c4a5b634e1cc686172b53ea4d8a4ec8bfcdaa2d4f5bca60790c475360b2bf 58377 -->
 Read this profile via `builder profile` with builderAgentType `DashboardAgent`.

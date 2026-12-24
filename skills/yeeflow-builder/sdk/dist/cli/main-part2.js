@@ -562,7 +562,7 @@ function prepareScopedFormReportViewColumns(target2, baseline, input2, resources
   requireValue(index >= 0 && baseline.Layouts.filter((view2) => view2.LayoutID === input2.viewId).length === 1, "ReportViewMissing", "viewId");
   const view = baseline.Layouts[index];
   requireValue(Number(view.Type) === 0, "ReportViewTypeInvalid", "viewId");
-  const original = object(JSON.parse(text(view.LayoutView, "Layouts/LayoutView")), "Layouts/LayoutView");
+  const original = view.LayoutView == null || view.LayoutView === "" ? {} : object(JSON.parse(text(view.LayoutView, "Layouts/LayoutView")), "Layouts/LayoutView");
   const report = structuredClone(baseline);
   const changedPaths = ["/Layouts/" + index + "/LayoutView/layout"];
   const columnFieldIds = [...input2.columnFieldIds];
@@ -581,7 +581,7 @@ function prepareScopedFormReportViewColumns(target2, baseline, input2, resources
     original.layout = layout.layout.map((column, i) => {
       const fresh = object(column, "column");
       const prior = existing.find((c) => c.FieldID === fresh.FieldID);
-      return prior ? { ...prior, Order: i + 1 } : fresh;
+      return prior ? { ...prior, Order: i + 1, Show: true } : fresh;
     });
   }
   const layouts = report.Layouts;
@@ -793,7 +793,7 @@ function validateParent(detail, target2, source3, resources, status = 0) {
   }
   for (const m of mappings) {
     const matches = detail.Fields.filter((f) => f.InternalName === m.Key);
-    requireValue(matches.length === 1 && matches[0].DisplayName === m.Label && matches[0].Type === m.L_Type && matches[0].FieldType === { input: "Text", input_number: "Decimal", switch: "Bit", datepicker: "Datetime", "identity-picker": "Text", "file-upload": "Text" }[String(m.L_Type)], "ReportDraftBackingMismatch", "Fields");
+    requireValue(matches.length === 1 && matches[0].DisplayName === m.Label && matches[0].Type === m.L_Type && matches[0].FieldType === reportStorageType(String(m.L_Type), false), "ReportDraftBackingMismatch", "Fields");
   }
   const title = detail.Fields.filter((f) => f.InternalName === "RequestTitle");
   requireValue(title.length === 1 && title[0].FieldName === "Title" && title[0].Type === "input" && title[0].FieldType === "Text" && title[0].IsSystem === true, "ReportDraftBackingMismatch", "Title");
@@ -1431,12 +1431,14 @@ function validateScheduledDraftAllocation(allocation, workflowId, definitionId) 
   exact(allocation, ["registeredToolName", "rawResponse", "responseHash"], [], "allocation");
   requireValue(allocation.registeredToolName === registeredTool("utils_generate_ids") && allocation.responseHash === contentHash(allocation.rawResponse), "ScheduledAllocationMismatch", "allocation");
   const raw2 = allocation.rawResponse;
-  const structured = object(raw2.structuredContent, "allocation.structuredContent");
-  const ids = structured.result;
+  const structured = raw2.structuredContent;
+  const ids = Array.isArray(structured) ? structured : object(structured, "allocation.structuredContent").result;
   requireValue(raw2.isError !== true && Array.isArray(ids) && ids.length === 2 && ids[0] === workflowId && ids[1] === definitionId && workflowId !== definitionId && workflowId !== "900000000021", "ScheduledAllocationMismatch", "ids");
   int64(workflowId, "workflowId");
   int64(definitionId, "definitionId");
-  requireValue(same17(parseMcpBody({ content: raw2.content ?? [] }), ids), "ScheduledAllocationResponseMismatch", "content");
+  if (raw2.content !== void 0 && raw2.content.length !== 0) {
+    requireValue(same17(parseMcpBody({ content: raw2.content }), ids), "ScheduledAllocationResponseMismatch", "content");
+  }
 }
 function finish2(base3) {
   return deepFreeze({
