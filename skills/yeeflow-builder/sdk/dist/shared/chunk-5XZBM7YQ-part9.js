@@ -1,11 +1,11 @@
-import "./chunk-EQ6RBMBE-part8.js";
-import { assertJson, canonicalJson, deepFreeze, object, requireValue, sha256, contentDigest, exact, requireFixedResource, NativeJsonValueError, NativeJsonElement, NativeJsonDateTimeOffsetValue, NativeJsonDecimalValue, NativeChildRuntimeError, ordinalIgnoreCaseKey, text, int64, requireFixedResources, ProtocolError, isBuilderWhitespace, NativeDirectFormulaBuildError } from "./chunk-EQ6RBMBE-part2.js";
-import { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReport, prepareLocalFormReportUpdate, configureReportViews, regenerateFormSampleIds } from "./chunk-EQ6RBMBE-part8.js";
-import { DataReportValidationError, compileJsonSchema, dataReportControlType, prepareCompleteDataReportGraph, validateDataReportSourceSuccessors, validateCompleteDataReportGraph, compileNativeJsonSchema, getNativeSchemaLeafIssues } from "./chunk-EQ6RBMBE-part3.js";
-import { deserializeNativeJson, nativeFormObject, nativeFormArrayProperty, isNativeFormNull, nativeFormNodeGetString, cloneNativeFormNode, nativeFormParse, nativeFormLiteral, nativeFormArray, nativeFormDomNode, nativeFormObjectProperty, nativeFormTryString, nativeFormDomView, nativeFormImportDom, serializeNativeFormDefinition, readFormPropertyResource, prepareFormControlReplacement, resolveDataListFormField, dataListWorkflowFieldControl, validateWorkflowFormDefinition, WorkflowFormValidationError, WorkflowGraphValidationError, withSequentialApprovalLayoutIfMissing, validateWorkflowForms, validateFinalizedApprovalDefinitionStages, createWorkflowDefinitionValidationContext } from "./chunk-EQ6RBMBE-part6.js";
-import { DATA_REPORT_RESOURCE_REQUIREMENTS, dataReportCalculatedSourceType, validateDataReportGraphSource, createCompleteDataReportFields, validateCompleteDataReportBackingFields, createReportListInfo, filterKey } from "./chunk-EQ6RBMBE-part4.js";
-import { validateDataListFieldRules, FieldRulesError, validateAllLayouts } from "./chunk-EQ6RBMBE-part7.js";
-import { dataReportOutputLayout, WORKFLOW_VARIABLE_SCHEMA, validateWorkflowVariableRegistryIdentities, FormMutationError, hasNativeFormText, trimNativeFormText, requireFormMutation, canonicalFormControlType, formPointerSet, formPointerGet, formPointerSetNode, validateCompactControlSubtree, normalizeWorkflowAgentInputs } from "./chunk-EQ6RBMBE-part5.js";
+import "./chunk-5XZBM7YQ-part8.js";
+import { assertJson, canonicalJson, deepFreeze, object, requireValue, sha256, contentDigest, exact, requireFixedResource, NativeJsonValueError, NativeJsonElement, NativeJsonDateTimeOffsetValue, NativeJsonDecimalValue, NativeChildRuntimeError, ordinalIgnoreCaseKey, text, int64, requireFixedResources, ProtocolError, isBuilderWhitespace, NativeDirectFormulaBuildError } from "./chunk-5XZBM7YQ-part2.js";
+import { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReport, prepareLocalFormReportUpdate, configureReportViews, regenerateFormSampleIds } from "./chunk-5XZBM7YQ-part8.js";
+import { DataReportValidationError, compileJsonSchema, dataReportControlType, prepareCompleteDataReportGraph, validateDataReportSourceSuccessors, validateCompleteDataReportGraph, compileNativeJsonSchema, getNativeSchemaLeafIssues } from "./chunk-5XZBM7YQ-part3.js";
+import { deserializeNativeJson, nativeFormObject, nativeFormArrayProperty, isNativeFormNull, nativeFormNodeGetString, cloneNativeFormNode, nativeFormParse, nativeFormLiteral, nativeFormArray, nativeFormDomNode, nativeFormObjectProperty, nativeFormTryString, nativeFormDomView, nativeFormImportDom, serializeNativeFormDefinition, readFormPropertyResource, prepareFormControlReplacement, resolveDataListFormField, dataListWorkflowFieldControl, validateWorkflowFormDefinition, WorkflowFormValidationError, WorkflowGraphValidationError, withSequentialApprovalLayoutIfMissing, validateWorkflowForms, validateFinalizedApprovalDefinitionStages, createWorkflowDefinitionValidationContext, NativeJsonDictionary, serializeNativeJson } from "./chunk-5XZBM7YQ-part6.js";
+import { DATA_REPORT_RESOURCE_REQUIREMENTS, dataReportCalculatedSourceType, validateDataReportGraphSource, createCompleteDataReportFields, validateCompleteDataReportBackingFields, createReportListInfo, filterKey } from "./chunk-5XZBM7YQ-part4.js";
+import { validateDataListFieldRules, FieldRulesError, validateAllLayouts } from "./chunk-5XZBM7YQ-part7.js";
+import { dataReportOutputLayout, WORKFLOW_VARIABLE_SCHEMA, validateWorkflowVariableRegistryIdentities, FormMutationError, hasNativeFormText, trimNativeFormText, requireFormMutation, canonicalFormControlType, formPointerSet, formPointerGet, formPointerSetNode, validateCompactControlSubtree, normalizeWorkflowAgentInputs } from "./chunk-5XZBM7YQ-part5.js";
 
 
 // dist/contracts/native-form-report.generated.js
@@ -675,7 +675,7 @@ function routeCompleteDataReportGraph(resource8, existingResource) {
       selected = { vertices, segments };
     }
     if (!selected)
-      throw new DataReportValidationError(`Sequence Flow '${flow.id}' cannot be routed without crossing a component. Check component positions.`);
+      throw new DataReportValidationError("Sequence Flow '".concat(flow.id, "' cannot be routed without crossing a component. Check component positions."));
     flow.vertices = selected.vertices;
     occupied.push(...selected.segments);
   }
@@ -689,7 +689,7 @@ var object10 = (value) => value !== null && typeof value === "object" && !Array.
 var ordinal2 = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 function text8(value, property2, owner) {
   if (!object10(value) || typeof value[property2] !== "string" || !value[property2].trim())
-    return fail5(`Data Report ${owner} must contain non-empty ${property2}.`);
+    return fail5("Data Report ".concat(owner, " must contain non-empty ").concat(property2, "."));
   return value[property2];
 }
 function read(root) {
@@ -698,19 +698,19 @@ function read(root) {
   const nodes2 = [], flows = [], ids = /* @__PURE__ */ new Set();
   for (const [index2, shape2] of root.childshapes.entries()) {
     if (!object10(shape2))
-      fail5(`Data Report childshape at index ${index2} must be an object.`);
-    const id10 = text8(shape2, "id", `childshape at index ${index2}`);
+      fail5("Data Report childshape at index ".concat(index2, " must be an object."));
+    const id10 = text8(shape2, "id", "childshape at index ".concat(index2));
     if (ids.has(id10))
-      fail5(`Data Report shape ID '${id10}' is duplicated.`);
+      fail5("Data Report shape ID '".concat(id10, "' is duplicated."));
     ids.add(id10);
     if (!object10(shape2.stencil))
-      fail5(`Data Report shape '${id10}' must contain stencil.`);
-    const type2 = text8(shape2.stencil, "id", `shape '${id10}' stencil`);
+      fail5("Data Report shape '".concat(id10, "' must contain stencil."));
+    const type2 = text8(shape2.stencil, "id", "shape '".concat(id10, "' stencil"));
     if (type2 === "SequenceFlow") {
       for (const property2 of ["source", "target"])
         if (!object10(shape2[property2]))
-          fail5(`Sequence Flow '${id10}' must contain ${property2}.`);
-      flows.push({ id: id10, source: text8(shape2.source, "id", `Sequence Flow '${id10}' source`), target: text8(shape2.target, "id", `Sequence Flow '${id10}' target`) });
+          fail5("Sequence Flow '".concat(id10, "' must contain ").concat(property2, "."));
+      flows.push({ id: id10, source: text8(shape2.source, "id", "Sequence Flow '".concat(id10, "' source")), target: text8(shape2.target, "id", "Sequence Flow '".concat(id10, "' target")) });
     } else
       nodes2.push({ id: id10, type: type2, index: index2, shape: shape2 });
   }
@@ -719,11 +719,11 @@ function read(root) {
   const byId = new Map(nodes2.map((n) => [n.id, n]));
   for (const flow of flows) {
     if (!byId.has(flow.source))
-      fail5(`Sequence Flow '${flow.id}' source '${flow.source}' is not a node.`);
+      fail5("Sequence Flow '".concat(flow.id, "' source '").concat(flow.source, "' is not a node."));
     if (!byId.has(flow.target))
-      fail5(`Sequence Flow '${flow.id}' target '${flow.target}' is not a node.`);
+      fail5("Sequence Flow '".concat(flow.id, "' target '").concat(flow.target, "' is not a node."));
     if (flow.source === flow.target)
-      fail5(`Sequence Flow '${flow.id}' cannot connect a node to itself.`);
+      fail5("Sequence Flow '".concat(flow.id, "' cannot connect a node to itself."));
   }
   const outputs = nodes2.filter((n) => n.type === "output");
   if (outputs.length !== 1)
@@ -1211,7 +1211,7 @@ function timeZoneQuery(configured) {
 function scheduleInput(input2, runContext, inputSchema, preservedTimeZone) {
   const validation2 = compileJsonSchema(inputSchema).evaluate(input2);
   if (!validation2.valid)
-    return { valid: false, error: "Invalid schedule: times, frequency and notify must be inside schedule; notify must contain admin (Boolean) and others (user ID array), not be a top-level argument. " + [...new Set(validation2.issues.map((issue3) => `schedule${issue3.path}: ${issue3.message}`))].slice(0, 10).join("; ") };
+    return { valid: false, error: "Invalid schedule: times, frequency and notify must be inside schedule; notify must contain admin (Boolean) and others (user ID array), not be a top-level argument. " + [...new Set(validation2.issues.map((issue3) => "schedule".concat(issue3.path, ": ").concat(issue3.message)))].slice(0, 10).join("; ") };
   const schedule = input2;
   const configured = schedule.timeZone ?? preservedTimeZone ?? runContext.timeZone;
   if (configured === void 0)
@@ -1227,7 +1227,7 @@ function convertSchedule(schedule, zone) {
   const normalizedTimes = schedule.times.map((value) => {
     const match = /^(0?[1-9]|1[0-2]):([0-5][0-9])(AM|PM)$/.exec(value);
     if (!match)
-      throw new Error(`Refresh time '${value}' must use h:mmAM/PM format.`);
+      throw new Error("Refresh time '".concat(value, "' must use h:mmAM/PM format."));
     return Number(match[1]) + ":" + match[2] + match[3];
   });
   const scheduleTimes = normalizedTimes.map((value) => {
@@ -1274,7 +1274,7 @@ function inactiveReportSchedule() {
     Notify: { Admin: false, EnableOther: false, Others: [] }
   }, ScheduleTimes: ["00:00:00"] };
 }
-var fieldRulesPath = (type2) => `schemas/datalist/field/${type2}/schema.json`;
+var fieldRulesPath = (type2) => "schemas/datalist/field/".concat(type2, "/schema.json");
 function dataReportGraphSaveRequirements(input2) {
   assertJson(input2);
   const shared = ["target", "name", "description", "graph", "sources", "fieldIds"];
@@ -1416,7 +1416,7 @@ function prepareDataReportGraphSaveDefinition(input2, resources3) {
     } catch (error2) {
       if (!(error2 instanceof NativeJsonValueError))
         throw error2;
-      throw new DataReportValidationError(`Data Filter '${id10}': ${error2.message}`);
+      throw new DataReportValidationError("Data Filter '".concat(id10, "': ").concat(error2.message));
     }
   }
   let next = 0;
@@ -1449,7 +1449,7 @@ function prepareDataReportGraphSaveDefinition(input2, resources3) {
     } catch (error2) {
       if (!(error2 instanceof FieldRulesError))
         throw error2;
-      throw new DataReportValidationError(`Backing field '${field3.InternalName}': ${error2.message}`);
+      throw new DataReportValidationError("Backing field '".concat(field3.InternalName, "': ").concat(error2.message));
     }
   }
   const views2 = prior?.views ?? [{
@@ -1662,21 +1662,21 @@ function configureRowColors(layout2, colors, fields2, listType, layouts, generat
         fail7("rowColors[].conditions[].fieldName is required. (Parameter 'rowColors[].conditions[].fieldName')");
       const found = fields2.filter((f2) => f2.FieldName === name);
       if (found.length !== 1)
-        fail7(`Row-color condition references unknown FieldName '${name}'.`);
+        fail7("Row-color condition references unknown FieldName '".concat(name, "'."));
       const f = found[0];
       const compare = r.compare;
       if (!Number.isInteger(compare) || Number(compare) < -2147483648 || Number(compare) > 2147483647)
         fail7("rowColors[].conditions[].compare must be an integer.");
       const permitted = allowed(f);
       if (!permitted.includes(compare))
-        fail7(`Compare ${compare} is not supported for field '${f.FieldName}' of Type '${f.Type}'. Allowed comparisons: ${permitted.sort((a, b) => a - b).join(", ")}.`);
+        fail7("Compare ".concat(compare, " is not supported for field '").concat(f.FieldName, "' of Type '").concat(f.Type, "'. Allowed comparisons: ").concat(permitted.sort((a, b) => a - b).join(", "), "."));
       const omit = [6, 7, 11, 12].includes(compare), has = r.value != null;
       if (omit && has)
-        fail7(`Compare ${compare} for field '${f.FieldName}' must omit value.`);
+        fail7("Compare ".concat(compare, " for field '").concat(f.FieldName, "' must omit value."));
       if (!omit && !has)
-        fail7(`Compare ${compare} for field '${f.FieldName}' requires value.`);
+        fail7("Compare ".concat(compare, " for field '").concat(f.FieldName, "' requires value."));
       if (compare === 16 && (r.value === null || typeof r.value !== "object" || Array.isArray(r.value)))
-        fail7(`Compare 16 (Between) for field '${f.FieldName}' requires an object value.`);
+        fail7("Compare 16 (Between) for field '".concat(f.FieldName, "' requires an object value."));
       return { FieldName: f.FieldName, Compare: compare, ...has ? { Value: compare === 16 ? structuredClone(r.value) : typeof r.value === "string" ? r.value : JSON.stringify(r.value) } : {} };
     });
     return { c: color2, r: rules2, id: normalized2 };
@@ -1734,7 +1734,7 @@ function checkCustomCode(codeType, code) {
     if (!serviceMain.test(code))
       entry = ["SERVICE_MAIN", "Service code must export async main({ connections, params, modules })."];
   } else
-    entry = ["CODE_TYPE", `Unsupported custom code type '${codeType}'.`];
+    entry = ["CODE_TYPE", "Unsupported custom code type '".concat(codeType, "'.")];
   if (entry)
     diagnostics.push(diagnostic(entry[0], entry[1], code, 0));
   if (codeType === "service")
@@ -1792,7 +1792,7 @@ function nativeFormNodeString(value) {
   if (typeof value === "object")
     throw new FormMutationError("The node must be of type 'JsonValue'.");
   const kind3 = typeof value === "number" ? "Number" : value ? "True" : "False";
-  throw new FormMutationError(`An element of type '${kind3}' cannot be converted to a 'System.String'.`);
+  throw new FormMutationError("An element of type '".concat(kind3, "' cannot be converted to a 'System.String'."));
 }
 
 // dist/core/domains/form/control-state.js
@@ -1814,7 +1814,7 @@ function object14(node2) {
   return value;
 }
 function defaultSample(type2, resources3, context3) {
-  requireNative(hasNativeFormText(type2) && !/[\\/]/.test(type2) && type2 !== "." && type2 !== "..", "ArgumentException", `'${type2 ?? ""}' is not a valid control type.`);
+  requireNative(hasNativeFormText(type2) && !/[\\/]/.test(type2) && type2 !== "." && type2 !== "..", "ArgumentException", "'".concat(type2 ?? "", "' is not a valid control type."));
   if (type2 === "toggle-panel") {
     const toggle = defaultSample("toggle", resources3, context3), children3 = nativeFormArrayProperty(toggle, "children");
     requireNative(children3 || isNativeFormNull(toggle.get("children")), "InvalidOperationException", "The node must be of type 'JsonArray'.");
@@ -1825,13 +1825,13 @@ function defaultSample(type2, resources3, context3) {
     }
     requireData(false, "Toggle default sample must contain a toggle-panel template.");
   }
-  const path = `samples/control/${type2}/default.json`;
-  requireNative(resources3.some((resource8) => resource8.relativePath === path), "InvalidOperationException", `Required control resource '${path}' was not found.`);
+  const path = "samples/control/".concat(type2, "/default.json");
+  requireNative(resources3.some((resource8) => resource8.relativePath === path), "InvalidOperationException", "Required control resource '".concat(path, "' was not found."));
   const json6 = requireFixedResource(resources3, path, "Sample").content;
   const raw3 = context3 === void 0 ? new NativeJsonElement(json6) : nativeFormParse(json6, context3);
-  requireData(!isNativeFormNull(raw3), `Default sample '${path}' must be a JSON object.`);
+  requireData(!isNativeFormNull(raw3), "Default sample '".concat(path, "' must be a JSON object."));
   const sample2 = object14(raw3);
-  requireData(nativeFormNodeGetString(sample2.get("type")) === type2, `Default sample '${path}' does not match control type '${type2}'.`);
+  requireData(nativeFormNodeGetString(sample2.get("type")) === type2, "Default sample '".concat(path, "' does not match control type '").concat(type2, "'."));
   return sample2;
 }
 function regenerate(node2, nextId) {
@@ -1963,14 +1963,14 @@ var nativeControlExpressionArtifactJsonType = {
 var record26 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 function requiredString2(control, property2) {
   const value = control[property2];
-  requireFormMutation(hasNativeFormText(value), `Form object must contain a non-empty ${property2}.`);
+  requireFormMutation(hasNativeFormText(value), "Form object must contain a non-empty ".concat(property2, "."));
   return value;
 }
 function children2(control) {
   if (!Array.isArray(control.children))
     return [];
   return control.children.map((child2) => {
-    requireFormMutation(record26(child2), `Control '${requiredString2(control, "id")}' contains a non-object child.`);
+    requireFormMutation(record26(child2), "Control '".concat(requiredString2(control, "id"), "' contains a non-object child."));
     return child2;
   });
 }
@@ -2001,9 +2001,9 @@ function objectNode(value) {
   return value;
 }
 function schema2(type2, resources3) {
-  requireFormMutation(hasNativeFormText(type2) && !/[\\/]/.test(type2) && type2 !== "." && type2 !== "..", `'${type2}' is not a valid control type.`);
+  requireFormMutation(hasNativeFormText(type2) && !/[\\/]/.test(type2) && type2 !== "." && type2 !== "..", "'".concat(type2, "' is not a valid control type."));
   const path = "schemas/control/" + (type2 === "toggle-panel" ? "toggle" : type2) + "/schema.json";
-  requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), `Required control Schema for '${type2}' was not found.`);
+  requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), "Required control Schema for '".concat(type2, "' was not found."));
   let document = objectNode(JSON.parse(requireFixedResource(resources3, path, "Schema").content));
   if (type2 === "toggle-panel") {
     const configurations = objectNode(document.configurations), declaration = objectNode(configurations.children);
@@ -2012,7 +2012,7 @@ function schema2(type2, resources3) {
     requireFormMutation(record27(properties2), "Toggle Schema must declare inline panel properties.");
     document = { control_types: ["toggle-panel"], configurations: structuredClone(properties2) };
   }
-  requireFormMutation(Array.isArray(document.control_types) && document.control_types.includes(type2), `Control Schema does not declare control type '${type2}'.`);
+  requireFormMutation(Array.isArray(document.control_types) && document.control_types.includes(type2), "Control Schema does not declare control type '".concat(type2, "'."));
   return document;
 }
 var nodeText2 = (value) => value == null ? null : typeof value === "string" ? value : JSON.stringify(value);
@@ -2051,7 +2051,7 @@ function prepareFormControlChildRequest(type2, intent3, initial, definition, res
   return {
     agentType: analytics(type2) ? "DashboardAnalyticsControlAgent" : "FormControlAgent",
     userMessage: intent3,
-    displayTitle: `${controlId === null ? "Create" : "Update"} ${type2} control`,
+    displayTitle: "".concat(controlId === null ? "Create" : "Update", " ").concat(type2, " control"),
     targetObjectKey: controlId,
     initialDefinition: initial,
     additionalContextFrames: frames
@@ -2068,7 +2068,7 @@ var object15 = (value) => {
 };
 var optional2 = (value) => hasNativeFormText(value) ? trimNativeFormText(value) : null;
 function validType(type2) {
-  requireFormMutation(hasNativeFormText(type2) && !/[\\/]/.test(type2) && ![".", ".."].includes(type2), `'${type2}' is not a valid control type.`);
+  requireFormMutation(hasNativeFormText(type2) && !/[\\/]/.test(type2) && ![".", ".."].includes(type2), "'".concat(type2, "' is not a valid control type."));
 }
 function parse(value) {
   requireFormMutation(record28(value) && hasNativeFormText(value.type), "Each control must specify a non-empty type.");
@@ -2093,21 +2093,21 @@ function parse(value) {
   };
 }
 function contract2(type2, resources3) {
-  const path = `schemas/control/${type2}/schema.json`;
+  const path = "schemas/control/".concat(type2, "/schema.json");
   const resource8 = resources3.find((resource9) => resource9.relativePath === path);
   if (!resource8)
     return null;
   const schema3 = object15(readFormPropertyResource(resource8.content).value);
   requireFormMutation(Array.isArray(schema3.control_types), "The node must be of type 'JsonArray'.");
-  requireFormMutation(schema3.control_types.some((value) => nativeFormNodeString(value) === type2), `Control Schema '${path}' does not declare control type '${type2}'.`);
-  requireFormMutation(schema3.configurations != null, `Control Schema '${path}' must contain a configurations object.`);
+  requireFormMutation(schema3.control_types.some((value) => nativeFormNodeString(value) === type2), "Control Schema '".concat(path, "' does not declare control type '").concat(type2, "'."));
+  requireFormMutation(schema3.configurations != null, "Control Schema '".concat(path, "' must contain a configurations object."));
   const configurations = object15(schema3.configurations), rules2 = /* @__PURE__ */ new Map();
   const encode3 = (name) => name.replace(/~/g, "~0").replace(/\//g, "~1");
   function add(path2, value) {
     if (!record28(value))
       return;
     if (value.valueType != null || value.isKeyAttribute === true || value.requiredForBuild === true || value.isFormula === true || value.isCode === true) {
-      requireFormMutation(!rules2.has(path2), `An item with the same key has already been added. Key: ${path2}`);
+      requireFormMutation(!rules2.has(path2), "An item with the same key has already been added. Key: ".concat(path2));
       requireFormMutation(value.acceptedValueTypes == null || Array.isArray(value.acceptedValueTypes), "The node must be of type 'JsonArray'.");
       rules2.set(path2, {
         valueType: typeof value.valueType === "string" ? value.valueType : null,
@@ -2144,22 +2144,22 @@ function overrides(control, request, rules2, required3 = true) {
     const path = property2.path;
     requireFormMutation(!["/id", "/type", "/children"].includes(path) && !path.startsWith("/children/"), "Control identity and children must be changed with the dedicated structural Tools.");
     const rule = rules2.get(path) ?? { valueType: null, required: false, allowDevice: false, isFormula: false, isCode: false, acceptedValueTypes: null };
-    requireFormMutation(!(rule.isCode || rule.isFormula) || property2.requirement !== null || property2.formulaDirectSource !== null, `Control property '${path}' must use requirement or a supported direct Formula source so its specialist value can be generated.`);
-    requireFormMutation(!paths2.has(path), `Control type '${request.type}' has duplicate property path '${path}'.`);
+    requireFormMutation(!(rule.isCode || rule.isFormula) || property2.requirement !== null || property2.formulaDirectSource !== null, "Control property '".concat(path, "' must use requirement or a supported direct Formula source so its specialist value can be generated."));
+    requireFormMutation(!paths2.has(path), "Control type '".concat(request.type, "' has duplicate property path '").concat(path, "'."));
     paths2.add(path);
     if (property2.requirement !== null || property2.formulaDirectSource !== null)
       continue;
     const value = property2.value;
     if (rule.allowDevice) {
-      requireFormMutation(Array.isArray(value), `Control type '${request.type}' property '${path}' must be a device-specific array value.`);
-      requireFormMutation(value.every((slot) => slot === null || matches3(slot, rule.valueType)), `Control type '${request.type}' property '${path}' contains a device value that must be a ${rule.valueType ?? ""} value.`);
+      requireFormMutation(Array.isArray(value), "Control type '".concat(request.type, "' property '").concat(path, "' must be a device-specific array value."));
+      requireFormMutation(value.every((slot) => slot === null || matches3(slot, rule.valueType)), "Control type '".concat(request.type, "' property '").concat(path, "' contains a device value that must be a ").concat(rule.valueType ?? "", " value."));
     } else
-      requireFormMutation(matches3(value, rule.valueType) || rule.acceptedValueTypes?.some((type2) => matches3(value, type2)), `Control type '${request.type}' property '${path}' must be a ${rule.valueType ?? ""} value.`);
+      requireFormMutation(matches3(value, rule.valueType) || rule.acceptedValueTypes?.some((type2) => matches3(value, type2)), "Control type '".concat(request.type, "' property '").concat(path, "' must be a ").concat(rule.valueType ?? "", " value."));
     formPointerSet(control, path, value);
   }
   if (required3) {
     const missing2 = [...rules2].filter(([path, rule]) => rule.required && !paths2.has(path)).map(([path]) => path);
-    requireFormMutation(!missing2.length, `Control type '${request.type}' requires properties: ${missing2.join(", ")}.`);
+    requireFormMutation(!missing2.length, "Control type '".concat(request.type, "' requires properties: ").concat(missing2.join(", "), "."));
   }
 }
 function applyFormControlPresentation(control, placeholder = null, nvLabel = null) {
@@ -2229,8 +2229,8 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
   }
   const agentType = request.type === "list" ? "WorkflowSublistControlAgent" : request.type === "gantt" ? "WorkflowGanttControlAgent" : "FormControlAgent";
   if (agentType === "FormControlAgent" && request.requirement === null && rules2 && request.properties !== null && request.properties.every((property2) => rules2.has(property2.path)) && request.properties.every((property2) => property2.requirement === null && property2.formulaDirectSource === null || rules2.get(property2.path).isCode || rules2.get(property2.path).isFormula)) {
-    const path = `samples/control/${request.type}/default.json`;
-    requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), `Required control resource '${path}' was not found.`);
+    const path = "samples/control/".concat(request.type, "/default.json");
+    requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), "Required control resource '".concat(path, "' was not found."));
     const control = structuredClone(object15(readFormPropertyResource(requireFixedResource(resources3, path, "Sample").content).value));
     regenerateFormSampleIds(control, nextId);
     if (nativeFormNodeString(control.binding)?.startsWith("__filter_"))
@@ -2247,31 +2247,31 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
     overrides(control, request, rules2);
     applyFormControlPresentation(control, request.placeholder, request.nvLabel);
     defaults(control, context3);
-    requireFormMutation(hasNativeFormText(control.id), `Default sample for control type '${request.type}' must contain a non-empty id.`);
+    requireFormMutation(hasNativeFormText(control.id), "Default sample for control type '".concat(request.type, "' must contain a non-empty id."));
     const requests = [];
     for (const property2 of request.properties.filter((property3) => property3.requirement !== null || property3.formulaDirectSource !== null)) {
       const rule = rules2.get(property2.path);
       if (property2.formulaDirectSource) {
-        requireFormMutation(rule.isFormula && !rule.isCode, `Control property '${property2.path}' is not a Formula-only property.`);
+        requireFormMutation(rule.isFormula && !rule.isCode, "Control property '".concat(property2.path, "' is not a Formula-only property."));
         requireFormMutation(context3.resolveDirectFormula, "A trusted Formula direct-source resolver is required.");
         try {
           formPointerSet(control, property2.path, await context3.resolveDirectFormula(property2.formulaDirectSource));
         } catch (error2) {
           if (!(error2 instanceof NativeDirectFormulaBuildError))
             throw error2;
-          const converted = new NativeJsonValueError("ArgumentException", `${error2.message} (Parameter '${property2.path}')`, void 0, property2.path);
+          const converted = new NativeJsonValueError("ArgumentException", "".concat(error2.message, " (Parameter '").concat(property2.path, "')"), void 0, property2.path);
           Object.defineProperty(converted, "innerException", { value: error2, enumerable: false });
           throw converted;
         }
         continue;
       }
-      requireFormMutation(!(rule.isCode && rule.isFormula), `Control property '${property2.path}' cannot be marked both isCode and isFormula.`);
+      requireFormMutation(!(rule.isCode && rule.isFormula), "Control property '".concat(property2.path, "' cannot be marked both isCode and isFormula."));
       const code = rule.isCode, agent = code ? "FrontendCustomCodeAgent" : "WorkflowFormulaAgent", existing = formPointerGet(control, property2.path);
       const initialDefinition = code ? { codeType: "component", language: "typescriptreact", code: typeof existing === "string" ? existing : "", documentVersion: 0 } : Array.isArray(existing) && existing.length ? structuredClone(existing) : null;
       requests.push({
         agentType: agent,
         userMessage: code ? { codeType: "component", requirement: property2.requirement, controlId: control.id, propertyPath: property2.path } : { scope: "form", expectedValueType: "array", insertionContext: { targetType: "workflowControlProperty", controlId: control.id, targetPath: property2.path, instruction: property2.requirement }, references: [] },
-        displayTitle: code ? `Build ${request.type} custom code` : `Configure ${request.type} calculated formula`,
+        displayTitle: code ? "Build ".concat(request.type, " custom code") : "Configure ".concat(request.type, " calculated formula"),
         targetObjectKey: control.id,
         initialDefinition,
         additionalContextFrames: [{ kind: "form.control", objectKey: control.id, data: null }, { kind: code ? "custom-code" : "formula", objectKey: property2.path, data: null }],
@@ -2280,7 +2280,7 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
     }
     return { directControl: control, directControlId: control.id, requests };
   }
-  requireFormMutation(hasNativeFormText(request.requirement), `Control type '${request.type}' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema.`);
+  requireFormMutation(hasNativeFormText(request.requirement), "Control type '".concat(request.type, "' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema."));
   const intent3 = { operation: "create", controlType: request.type, requirement: request.requirement, parentControlId: parentId };
   if (["kanban", "gantt"].includes(request.type)) {
     for (const key2 of ["dataSource", "fields"])
@@ -2291,18 +2291,18 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
   if (oneRow)
     setFormControlOneRow(initial);
   if (request.properties?.length) {
-    requireFormMutation(rules2, `Control type '${request.type}' requires a Schema before applying properties.`);
+    requireFormMutation(rules2, "Control type '".concat(request.type, "' requires a Schema before applying properties."));
     overrides(initial, request, rules2, false);
   }
   let child2;
   if (agentType === "FormControlAgent")
     child2 = prepareFormControlChildRequest(request.type, intent3, initial, context3.definition, resources3, context3.workflowContext, null, parentType);
   else {
-    const path = `schemas/control/${request.type}/schema.json`;
+    const path = "schemas/control/".concat(request.type, "/schema.json");
     const schema3 = object15(readFormPropertyResource(requireFixedResource(resources3, path, "Schema").content).value);
-    requireFormMutation(Array.isArray(schema3.control_types) && schema3.control_types.some((value2) => nativeFormNodeString(value2) === request.type), `Control Schema '${path}' does not declare control type '${request.type}'.`);
+    requireFormMutation(Array.isArray(schema3.control_types) && schema3.control_types.some((value2) => nativeFormNodeString(value2) === request.type), "Control Schema '".concat(path, "' does not declare control type '").concat(request.type, "'."));
     intent3.controlSchema = schema3;
-    child2 = { agentType, userMessage: intent3, displayTitle: `Create ${request.type} control`, targetObjectKey: null, initialDefinition: initial, additionalContextFrames: [] };
+    child2 = { agentType, userMessage: intent3, displayTitle: "Create ".concat(request.type, " control"), targetObjectKey: null, initialDefinition: initial, additionalContextFrames: [] };
   }
   return { directControl: null, directControlId: null, requests: [{ ...child2, resumeData: placement(request, displayIndex, target6, parentId, agentType, "control", parentId, null, oneRow) }] };
 }
@@ -2359,7 +2359,7 @@ function walk2(root, visit, siblings, index2) {
 }
 var find = (root, key2, value) => root === void 0 ? void 0 : walk2(root, (control) => control[key2] === value);
 function id2(control, source2) {
-  requireFormMutation(hasNativeFormText(control.id), `${source2} must contain a non-empty id.`);
+  requireFormMutation(hasNativeFormText(control.id), "".concat(source2, " must contain a non-empty id."));
   return control.id;
 }
 function resource7(resources3, path, message) {
@@ -2370,15 +2370,15 @@ function sectionTemplate(name, resources3, nextId) {
   const path = "samples/workflow/form/section-template.json", raw3 = resource7(resources3, path, "Workflow form section template was not found.");
   requireFormMutation(raw3 !== null, "Workflow form section template must contain a JSON array.");
   const template = single2(array4(raw3).filter(record29).filter((template2) => template2.id === name));
-  requireFormMutation(template?.content != null, `Workflow form section template '${name}' was not found. (Parameter 'id')`);
+  requireFormMutation(template?.content != null, "Workflow form section template '".concat(name, "' was not found. (Parameter 'id')"));
   const section = structuredClone(object16(template.content));
   regenerateFormSampleIds(section, nextId);
   return section;
 }
 function gridTemplate(columns, resources3, nextId) {
-  const name = columns === 3 ? "3-columns" : "2-columns", path = `samples/control/flex_grid/${columns}-column.json`;
+  const name = columns === 3 ? "3-columns" : "2-columns", path = "samples/control/flex_grid/".concat(columns, "-column.json");
   const raw3 = resource7(resources3, path, "Workflow form grid template was not found.");
-  requireFormMutation(raw3 != null && object16(raw3).content != null, `Workflow form grid template '${name}' was not found. (Parameter 'id')`);
+  requireFormMutation(raw3 != null && object16(raw3).content != null, "Workflow form grid template '".concat(name, "' was not found. (Parameter 'id')"));
   const grid = structuredClone(object16(object16(raw3).content));
   regenerateFormSampleIds(grid, nextId);
   return grid;
@@ -2417,7 +2417,7 @@ function fieldControl2(value, fields2, nextId, oneRow) {
     for (const rawProperty of value.properties) {
       const property2 = elementObject(rawProperty);
       requireFormMutation(typeof property2.path === "string" && Object.hasOwn(property2, "value") && !Object.hasOwn(property2, "requirement"), "List field properties must specify path and value; delegated requirements are not supported.");
-      requireFormMutation(!["/id", "/type", "/isListControl", "/identifier", "/InternalName", "/fieldID", "/binding"].includes(property2.path), `List field property '${property2.path}' cannot override field identity metadata.`);
+      requireFormMutation(!["/id", "/type", "/isListControl", "/identifier", "/InternalName", "/fieldID", "/binding"].includes(property2.path), "List field property '".concat(property2.path, "' cannot override field identity metadata."));
       formPointerSetNode(control, property2.path, property2.value);
     }
   }
@@ -2447,14 +2447,14 @@ async function prepareFormSectionWithIdAllocator(value, templateId, contents, se
       columns.push(control);
     return false;
   });
-  requireFormMutation(requested.length === columns.length, `contents must contain exactly ${columns.length} item(s) for the selected section template. (Parameter 'contents')`);
+  requireFormMutation(requested.length === columns.length, "contents must contain exactly ".concat(columns.length, " item(s) for the selected section template. (Parameter 'contents')"));
   if (requested.some((content2) => content2 !== null && content2.controls.length > 0)) {
-    const path = "schemas/control/key-controls.json", keys = resource7(resources3, path, `Required control resource '${path}' was not found.`);
-    requireFormMutation(keys !== null, `Key control list '${path}' must contain a JSON array.`);
+    const path = "schemas/control/key-controls.json", keys = resource7(resources3, path, "Required control resource '".concat(path, "' was not found."));
+    requireFormMutation(keys !== null, "Key control list '".concat(path, "' must contain a JSON array."));
     for (const rawKey of array4(keys)) {
       const key2 = nativeFormNodeString(rawKey);
-      requireFormMutation(key2 !== null, `Key control list '${path}' contains an invalid type.`);
-      requireFormMutation(hasNativeFormText(key2) && !/[\\/]/.test(key2) && ![".", ".."].includes(key2), `'${key2}' is not a valid control type.`);
+      requireFormMutation(key2 !== null, "Key control list '".concat(path, "' contains an invalid type."));
+      requireFormMutation(hasNativeFormText(key2) && !/[\\/]/.test(key2) && ![".", ".."].includes(key2), "'".concat(key2, "' is not a valid control type."));
     }
   }
   const contentAreaIds = [], direct2 = [], controlIds = [], requests = [];
@@ -2564,8 +2564,8 @@ function initializeWorkflowFormWithIdAllocator(input2, nextId) {
   }
   const file2 = input2.sampleFile?.trim() || "default.json";
   requireFormMutation(!/[\\/]/.test(file2) && file2 !== "." && file2 !== "..", "sampleFile must be a file name in samples/workflow/form.");
-  const path = `samples/workflow/form/${file2}`, definition = structuredClone(object(JSON.parse(requireFixedResource(input2.resources, path, "Sample").content), path));
-  requireFormMutation(record30(definition.formdef), `Workflow form sample '${file2}' must contain a formdef object.`);
+  const path = "samples/workflow/form/".concat(file2), definition = structuredClone(object(JSON.parse(requireFixedResource(input2.resources, path, "Sample").content), path));
+  requireFormMutation(record30(definition.formdef), "Workflow form sample '".concat(file2, "' must contain a formdef object."));
   if (input2.reservedId == null)
     regenerateFormSampleIds(definition, nextId);
   else {
@@ -2682,7 +2682,7 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
     if (pageTypesById && ["StartNoneEvent", "MultiAssignmentTask", "CandidateTask"].includes(nodeType ?? "") && nonempty7(props.taskurl)) {
       const pageType = nodeType === "StartNoneEvent" ? 1 : 2;
       if (pageTypesById.get(props.taskurl.trim().toLowerCase()) !== pageType)
-        report2(propertyPath2 + "/taskurl", `ID of a prepared form of type ${pageType}`, props.taskurl, "Set the matching form ID explicitly or update the node binding.");
+        report2(propertyPath2 + "/taskurl", "ID of a prepared form of type ".concat(pageType), props.taskurl, "Set the matching form ID explicitly or update the node binding.");
     }
     if (nodeType === "Loop") {
       const ref = node2.bodyRef;
@@ -2716,7 +2716,7 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
         const fields2 = new Set(fieldValue);
         rows3(props.listdatas).forEach((entry, i) => {
           if (record31(entry) && (!nonempty7(entry.Columns) || !fields2.has(entry.Columns)))
-            report2(`${propertyPath2}/listdatas/${i}/Columns`, "FieldName from the target list", entry.Columns, "Use a FieldName from the target list metadata, including its original casing.");
+            report2("".concat(propertyPath2, "/listdatas/").concat(i, "/Columns"), "FieldName from the target list", entry.Columns, "Use a FieldName from the target list metadata, including its original casing.");
         });
       }
     }
@@ -2737,7 +2737,7 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
       }
     }
     inspect(props, propertyPath2);
-    rows3(node2.children).forEach((child2, i) => check(child2, nodeIndex, `${path}/children/${i}`));
+    rows3(node2.children).forEach((child2, i) => check(child2, nodeIndex, "".concat(path, "/children/").concat(i)));
   }
   graph.forEach((node2, i) => check(node2, i, "/childshapes/" + i));
   return {
@@ -2816,7 +2816,7 @@ function buildStandardWorkflowSublist(configuration2, variables6, resources3, ne
       list_control_id: id10
     });
     const result2 = validateCompactControlSubtree(editor, { resources: resources3 });
-    requireValue(result2.valid, "WorkflowSublistEditorInvalid", `${field3.id}: ${result2.issues.map((issue3) => issue3.message).join(", ")}`);
+    requireValue(result2.valid, "WorkflowSublistEditorInvalid", "".concat(field3.id, ": ").concat(result2.issues.map((issue3) => issue3.message).join(", ")));
     return { idx: nextId(), id: field3.id, name: field3.name, type: field3.type, editable: !readonly, control: editor };
   });
   Object.assign(attrs, {
@@ -2917,8 +2917,8 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
       for (const request of prepared.requests) {
         const placement3 = request.resumeData;
         const controlType2 = placement3.Type ?? "unknown";
-        const omissionKey = placement3.Kind === "property" ? placement3.ControlId ?? placement3.NvLabel ?? `${placement3.ParentControlId}:${placement3.DisplayIndex}` : `${placement3.ParentControlId}:${placement3.DisplayIndex}:${placement3.NvLabel ?? ""}`;
-        const uniqueOmissionKey = `${form3.formId}:${omissionKey}:${controlType2}`;
+        const omissionKey = placement3.Kind === "property" ? placement3.ControlId ?? placement3.NvLabel ?? "".concat(placement3.ParentControlId, ":").concat(placement3.DisplayIndex) : "".concat(placement3.ParentControlId, ":").concat(placement3.DisplayIndex, ":").concat(placement3.NvLabel ?? "");
+        const uniqueOmissionKey = "".concat(form3.formId, ":").concat(omissionKey, ":").concat(controlType2);
         if (omissionKeys.has(uniqueOmissionKey))
           continue;
         omissionKeys.add(uniqueOmissionKey);
@@ -2927,7 +2927,7 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
           controlType: controlType2,
           controlKey: placement3.NvLabel,
           requiredAgent: request.agentType,
-          reason: `This local create path has no ${request.agentType} artifact handoff.`
+          reason: "This local create path has no ".concat(request.agentType, " artifact handoff.")
         });
         if (placement3.Kind === "property" && placement3.ControlId !== null)
           removeControlById(definition, placement3.ControlId);
@@ -2941,7 +2941,7 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
   let graph = childshapes;
   if (approvalSteps !== void 0) {
     requireValue(Array.isArray(approvalSteps) && approvalSteps.length > 0 && approvalSteps.length <= 64, "InvalidApprovalSteps", "workflowInput.approvalSteps");
-    const template = (type2) => JSON.parse(requireFixedResource(resources3, `samples/workflow/node/${type2}/default.json`, "Sample").content);
+    const template = (type2) => JSON.parse(requireFixedResource(resources3, "samples/workflow/node/".concat(type2, "/default.json"), "Sample").content);
     const make = (type2) => {
       const node2 = template(type2), id10 = nextId();
       node2.id = id10;
@@ -2955,10 +2955,10 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
     const start = make("StartNoneEvent"), end = make("EndNoneEvent");
     start.properties.taskurl = pages.find((page2) => page2.type === 1).id;
     const tasks = approvalSteps.map((raw3, index2) => {
-      const step = exact(raw3, ["name", "taskFormId", "assignments"], [], `approvalSteps[${index2}]`);
+      const step = exact(raw3, ["name", "taskFormId", "assignments"], [], "approvalSteps[".concat(index2, "]"));
       const taskFormId = text(step.taskFormId, "taskFormId");
       requireValue(pages.some((page2) => page2.type === 2 && page2.id === taskFormId), "WorkflowTaskFormRequired", taskFormId);
-      requireValue(Array.isArray(step.assignments) && step.assignments.length > 0, "WorkflowAssignmentRequired", `approvalSteps[${index2}]`);
+      requireValue(Array.isArray(step.assignments) && step.assignments.length > 0, "WorkflowAssignmentRequired", "approvalSteps[".concat(index2, "]"));
       const task2 = make("MultiAssignmentTask");
       task2.properties.name = text(step.name, "name");
       task2.properties.taskurl = taskFormId;
@@ -3049,7 +3049,7 @@ function checkSectionInput(contents, path, variables6) {
         }
       }
       if (type2 === "lookup" || type2 === "lookup-list")
-        validateLookupControl(control, type2, path + `.contents[${columnIndex}]`, variables6);
+        validateLookupControl(control, type2, path + ".contents[".concat(columnIndex, "]"), variables6);
       if (control.title !== void 0) {
         requireValue(type2 === "heading" && typeof control.title === "string" && control.requirement === void 0 && control.componentSource === void 0 && properties2 === void 0, "InvalidWorkflowHeading", path + ".control.title");
         supported.push({
@@ -3193,7 +3193,7 @@ function renderControlBehaviorSummary(schemas2, newline, current) {
   let summary = "## Control capabilities derived from Schema markers\n\n" + (current ? "This snapshot lists the exact actions allowed by the control Schemas and rule tool. Custom validation still requires a nonempty binding.\n\n| Control types | Allowed dynamic display actions | Custom validation |\n| --- | --- | --- |\n" : "This snapshot summary is generated from the control Schemas, not maintained separately. Use it to resolve each target's displayRuleType and custom validation support during planning; the display type table above defines the exact allowed actions. Validation still requires a nonempty binding.\n\n| displayRuleType | Custom validation | Control types |\n| --- | --- | --- |\n");
   for (const { capability, types: types2 } of [...groups.values()].sort((a, b) => ordinal3(a.capability.profile, b.capability.profile) || Number(a.capability.validation) - Number(b.capability.validation))) {
     const labels = types2.map((type2) => "`" + type2 + "`").join(", "), validation2 = capability.validation ? "yes" : "no";
-    summary += `| ${(current ? [labels, capability.profile, validation2] : [capability.profile, validation2, labels]).join(" | ")} |${newline}`;
+    summary += "| ".concat((current ? [labels, capability.profile, validation2] : [capability.profile, validation2, labels]).join(" | "), " |").concat(newline);
   }
   return summary;
 }
@@ -3244,4 +3244,39 @@ function buildBuilderInstructions(binding3, documents, outputSchemaJson) {
   const normal = render(outputContract, outputProtocol);
   return { instructions: normal, stateBackedInstructions: outputSchemaJson === null ? normal : render(get2("prompts/common/output-contract.md").replaceAll("{{OUTPUT_SCHEMA}}", () => outputSchemaJson), stateProtocol) };
 }
-export { configureRowColors, anyNativeListSequence, filterSequence, nativeDataListMetadataJsonTypes, normalizeNativeDataListFieldRules, nativeListObject, nativeDataListFieldDefinitionJsonType, nativeListEnumerable, mapNativeListSequence, concatNativeListSequence, nativeDataListInfoDefinitionJsonType, allNativeListSequence, checkCustomCode, initializeWorkflowDefinition, copyWorkflowForm, prepareDataReportGraphSaveDefinition, generateControlBehaviorSummary, buildBuilderInstructions, native_form_report_generated_default, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, projectReportVariables, validateRealSourceFormReportResources, formReportSourceAppId, fixedFormReportSource, realSourceFormReportSchema, prepareRealSourceFormReport, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, frame, nativeListAgentFrameFromDefinition, inactiveReportSchedule, dataReportGraphSaveRequirements, validateCustomCode, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, nativeControlFormulaArtifactJsonType, nativeControlExpressionArtifactJsonType, NativeControlOperationKind, prepareLocalApprovalWorkflow, readControlSchemaBehavior };
+
+// dist/core/domains/agent-copilot/access-resources-json.js
+var prefix2 = "Akmii.AIBuilder.Engine.Tools.BuiltIn.AkAgent.AkAgentAccessAppResourcesSettings+";
+var extension = { extensionData: "AdditionalProperties", extensionDataDefault: new NativeJsonDictionary({ kind: "json-element" }) };
+var application2 = { kind: "object", name: prefix2 + "AccessApplication", members: [
+  { name: "WorkspaceID", type: { kind: "string" }, required: true },
+  { name: "AppID", type: { kind: "int32" }, required: true, numberHandling: 1 },
+  { name: "ListSetID", type: { kind: "string" }, required: true },
+  { name: "Value", type: { kind: "string" } }
+] };
+var permissions = { kind: "object", name: prefix2 + "AccessResourcePermissions", ...extension, members: [
+  { name: "Permissions", jsonName: "permissions", type: { kind: "int32" }, required: true }
+] };
+var item = { kind: "object", name: prefix2 + "AccessResourceItem", ...extension, members: [
+  { name: "Id", jsonName: "id", type: { kind: "string" }, required: true },
+  { name: "Permissions", jsonName: "permissions", type: { kind: "int32" }, required: true }
+] };
+var config = { kind: "object", name: prefix2 + "AccessResourceConfig", ...extension, members: [
+  { name: "All", jsonName: "all", type: permissions, ignore: "null" },
+  { name: "Items", jsonName: "items", type: { kind: "array", element: item }, ignore: "null" }
+] };
+var resources = { kind: "dictionary", value: config };
+var nativeAccessResourcesJsonTypes = {
+  AccessApplication: application2,
+  AccessResourceConfig: config,
+  AccessResourcePermissions: permissions,
+  AccessResourceItem: item,
+  Resources: resources
+};
+function deserializeNativeAccessResourcesJson(text36, type2, options = "default") {
+  return deserializeNativeJson(text36, nativeAccessResourcesJsonTypes[type2], options);
+}
+function serializeNativeAccessResourcesJson(value, type2, options = "default") {
+  return serializeNativeJson(value, nativeAccessResourcesJsonTypes[type2], options);
+}
+export { deserializeNativeAccessResourcesJson, nativeAccessResourcesJsonTypes, serializeNativeAccessResourcesJson, configureRowColors, anyNativeListSequence, filterSequence, nativeDataListMetadataJsonTypes, normalizeNativeDataListFieldRules, nativeListObject, nativeDataListFieldDefinitionJsonType, nativeListEnumerable, mapNativeListSequence, concatNativeListSequence, nativeDataListInfoDefinitionJsonType, allNativeListSequence, checkCustomCode, initializeWorkflowDefinition, copyWorkflowForm, prepareDataReportGraphSaveDefinition, generateControlBehaviorSummary, buildBuilderInstructions, native_form_report_generated_default, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, projectReportVariables, validateRealSourceFormReportResources, formReportSourceAppId, fixedFormReportSource, realSourceFormReportSchema, prepareRealSourceFormReport, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, frame, nativeListAgentFrameFromDefinition, inactiveReportSchedule, dataReportGraphSaveRequirements, validateCustomCode, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, nativeControlFormulaArtifactJsonType, nativeControlExpressionArtifactJsonType, NativeControlOperationKind, prepareLocalApprovalWorkflow, readControlSchemaBehavior };

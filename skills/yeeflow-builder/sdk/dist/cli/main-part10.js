@@ -1,10 +1,11 @@
 import "./main-part9.js";
 import { deepFreeze, sha256, DOCUMENT_MCP_CONTRACT_HASHES, native_document_library_generated_default, requireValue, isNativeHost, matchesMcpEndpoint, DOCUMENT_SAMPLE_PATH, datePickerTimeZoneResource, notificationSamplePath, LIST_FORM_SECTION_SAMPLE, object, documentReadBody, nativeLayoutResources, exact, parseMcpBody, validateDocumentMetadata, DocumentLibraryFacade, int64, decodeDocumentList, decodeFieldLookupSources, decodeDocumentLayout, canonicalJson, DOCUMENT_LAYOUT_CARRIER_PATH, decodeUatView, decodeUatLayoutMetadataRead, contentDigest, prepareViewLayoutUpdate, decodeFormUpdateLayout, encodeDocument, ProtocolError, validateResourceContents, registeredTool, native_form_report_generated_default, normalizedScopes, FORM_REPORT_RESOURCE_REQUIREMENTS, scopeAllows, validateFormReportResources, assertJson, projectReportVariables, validateFormReportSource, prepareFormReport, prepareFormReportUpdate, text, validateOfflineFormReportCandidate, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, validateRealSourceFormReportResources, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, candidate, isDashboardSystemField, isActiveDataReportSourceField, dashboardStorageType, validateDashboardTableSource, validateDataReportGraphSource, dataReportGraphStorageType, dataReportCalculatedSourceType, prepareDataReport, prepareDataReportUpdate, validateOfflineDataReportCandidate, DASHBOARD_RESOURCE_REQUIREMENTS, validateDashboardResources, controlTreeEntries, dashboardResourceRequirements, dashboardControlTypes, dashboardStepTypes, dashboardCollectionStepTypes, prepareDashboardPage, prepareDashboardPageUpdate, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, dashboardActionSteps, dashboardOptionalControls, validateOfflineDashboardCandidate, AKAGENT_RESOURCE_REQUIREMENTS, prepareAkAgentCreate, prepareAkAgentUpdate, logicalTool, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, readJsonPointer, objectPlanId, decodeAppBaseline, validateAppBaseline, checkedAppExecutionInput, isMcpPermissionDenied, submittedAppIds } from "./main-part0.js";
-import { document_library_create_generated_default, same26, checkIdentity, asJson3, requireListTarget, currentAttempt, fixRequest, connectionOf, interruptedSubmission, checkConnection, readPrivate, errorCode, LocalWriter, atomicReplace, checkDefinition, readDefinitionChecks, completeNewFormRequiredFlags, createPrivateFile, privateDirectory, planDefinitionEvidence, plannedDefinition, confirmedSubmission } from "./main-part6.js";
+import { document_library_create_generated_default, DOCUMENT_CREATE_CONFIRMATION_HASH, validateDocumentCreateSubmission, LocalStepStore, readPrivate, errorCode, LocalWriter, atomicReplace, readDefinitionChecks, completeNewFormRequiredFlags, createPrivateFile, privateDirectory, planDefinitionEvidence, plannedDefinition } from "./main-part6.js";
 import { cliReleaseRoot, currentCliResourceCatalog, createResourceSnapshot, restoreResourceSnapshot, captureAppPluginPublication, createCatalogSnapshot, native_bundle_generated_default, decodeListWorkflowDefinition, assertCliRelease, cliObjectPlanPublication, verifyCliPreparationResources, APP_EXECUTION_BINDING, appToolHash, appExecutionArguments, restoreCatalogSnapshot } from "./main-part3.js";
+import { same26, checkIdentity, asJson3, requireListTarget, currentAttempt, fixRequest, connectionOf, interruptedSubmission, checkConnection, checkDefinition, confirmedSubmission } from "./main-part5.js";
 import { LocalResourceCatalog, contentHash, bytesHash, decodeUatLayoutContext, decodeNumericReceipt, decodeStatusReceipt, validateReceipt, validateResult, native_data_report_generated_default, native_dashboard_generated_default, native_agent_copilot_generated_default, validateFixedAkAgentResources, validateFixedAkAgentInput, encodeValidatedAkAgentCandidate, decodeBusinessIdAllocation } from "./main-part1.js";
 import { openCurrentResourceAuthority, captureCatalogLock, prepareNativeFormReportUpdate, prepareNativeRealSourceFormReport, FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING, formReportStatusRepairContractHash, formReportSaveToolHash, REAL_SOURCE_FORM_REPORT_BINDING, FORM_REPORT_EXECUTION_BINDING, formReportNativeFactsHash, formReportExecutionArguments, realSourceFormReportFactsHash, anyFormReportExecutionArguments, isNativeFormReportDraftInput, formReportDraftExecutionArguments, prepareFormReportDraft, formReportDraftContractHash, validateFormReportDraftParent, formReportDraftSaveResponse, formReportSimulationResponse, dataReportScopes, dataReportResources, prepareDataReportParent, validateDataReportParent, prepareNativeDataReportUpdate, prepareNativeDashboardUpdate, native_workflow_generated_default, readNativeApprovalBaseline, readWorkflowResource } from "./main-part2.js";
-import { captureListFieldDatePreparation, DOCUMENT_CREATE_CONFIRMATION_HASH, validateDocumentCreateSubmission, LocalStepStore, basicListPlanHash, basicListRootStep, ListCoordinator } from "./main-part7.js";
+import { captureListFieldDatePreparation, basicListPlanHash, basicListRootStep, ListCoordinator } from "./main-part7.js";
 import { publishedListCreatePreflight, listFieldLookupReads, listCreateContinuation, standardListRootSnapshots, NativeAppAdapter, appWorkspace } from "./main-part9.js";
 
 
@@ -58,7 +59,7 @@ var NativeDocumentLibraryAdapter = class {
     if (operation4 !== "Create" && operation4 !== "Update" || kind !== "DocumentLibrary" && childOperations[kind] !== operation4)
       return false;
     const binding = bindingFor(kind, operation4, this.identity, true);
-    const actionId = kind === "DocumentLibrary" ? `DocumentLibrary/${operation4}` : `DocumentLibrary/${kind}/${operation4}`;
+    const actionId = kind === "DocumentLibrary" ? "DocumentLibrary/".concat(operation4) : "DocumentLibrary/".concat(kind, "/").concat(operation4);
     return this.publication?.environment === this.identity.environment && this.publication.host === this.identity.host && this.publication.endpoint === this.identity.endpoint && this.publication.contractHashes.includes(binding.contractHash) && this.publication.hostActions?.some((action) => action.id === actionId && action.toolName === binding.toolName) === true;
   }
   capabilities() {
@@ -2184,12 +2185,12 @@ async function verifyWorkflowPublicationBaseline(host, release, identity2, reque
   return operation4;
 }
 function claimPath(store, identity2, target2, prefix2 = "workflow-publication") {
-  return join10(store.directory, `${prefix2}-${contentHash(asJson3({
+  return join10(store.directory, "".concat(prefix2, "-").concat(contentHash(asJson3({
     environment: identity2.environment,
     endpoint: identity2.endpoint,
     applicationId: target2.applicationId,
     workflowId: target2.workflowId
-  }))}.json`);
+  })), ".json"));
 }
 async function loadClaim(path) {
   try {
@@ -2621,7 +2622,7 @@ async function preparationFor(design, operation4, actions3, release, commandInpu
   }
   if (command === "document prepare") {
     const kind = step.objectKind === "DocumentLibrary" ? "" : "/" + step.objectKind;
-    requireValue(action.id === `DocumentLibrary${kind}/${step.operation}`, "ObjectPlanOperationMismatch", "execution.actionId");
+    requireValue(action.id === "DocumentLibrary".concat(kind, "/").concat(step.operation), "ObjectPlanOperationMismatch", "execution.actionId");
   }
   if (command === "list prepare-child") {
     const kind = {
@@ -2742,7 +2743,7 @@ async function buildPlan(raw2, release, commandInputs, projectRoot) {
   const sections = [nonblank3(design.markdown, "markdown")];
   if (execution?.command === "list prepare-create") {
     const view = execution.standardList?.view;
-    sections.push("## Required list components", "Completion requires the list, planned fields, default form, default view and form display bindings.", view ? `Default view: ${view.title} (${view.columns.join(", ")})` : "Plan the child actions separately and confirm the default view before reporting completion.");
+    sections.push("## Required list components", "Completion requires the list, planned fields, default form, default view and form display bindings.", view ? "Default view: ".concat(view.title, " (").concat(view.columns.join(", "), ")") : "Plan the child actions separately and confirm the default view before reporting completion.");
   }
   const listCreate = objectName === "List Workflow" && operation4 === "create";
   const listEdit = objectName === "List Workflow" && operation4 === "update" && execution?.input.bundleStorePreparation?.kind === "DefinitionEdit";

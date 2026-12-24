@@ -1,10 +1,10 @@
-import "./chunk-EQ6RBMBE-part7.js";
-import { deserializeNativeJson, NativeJsonSerializerError, resolveDataListFormField, dataListWorkflowFieldControl, dataListFieldControl } from "./chunk-EQ6RBMBE-part6.js";
-import { ProtocolError, NativeJsonElement, readNativeValue, isBuilderWhitespace, parseNativeJson, NativeJsonParseError, materializeProviderJson, ordinalIgnoreCaseKey, serializeProviderJsonNode, assertJson, nativeRecord, validateResourceContents, requireValue, deepFreeze, object, requireFixedResource, ListFieldFormulaError, exact, DOCUMENT_SAMPLE_PATH, requireFixedResources, DOCUMENT_BUILTIN_NAMES, text, int64, canonicalJson, isFieldWriteAcknowledgement, sha256, APP_SCHEMA_PATHS, contentDigest, trimBuilderWhitespace, nativeLayoutTypes } from "./chunk-EQ6RBMBE-part2.js";
-import { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, validateConfirmedFields, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts } from "./chunk-EQ6RBMBE-part7.js";
-import { compileNativeJsonSchema, compileNativeJsonSchemaRaw, compileJsonSchema } from "./chunk-EQ6RBMBE-part3.js";
-import { normalizeNewFormDefinition, validateFormControlStructure, requireFormMutation, hasNativeFormText, trimNativeFormText, formRoot, findFormControl, FormMutationError, workflowIdentifier, validateWorkflowVariables } from "./chunk-EQ6RBMBE-part5.js";
-import { controlTreeNodes, diffViewPaths, compileViewFilterSchema, mutateFilter, resolveFilterMetadata, validateFilterDomain, normalizeFormReportFilterKeys, reportStorageType, formReportBackingRules, createCompleteFormReportFields } from "./chunk-EQ6RBMBE-part4.js";
+import "./chunk-5XZBM7YQ-part7.js";
+import { deserializeNativeJson, NativeJsonSerializerError, resolveDataListFormField, dataListWorkflowFieldControl, dataListFieldControl, validateConfirmedFields } from "./chunk-5XZBM7YQ-part6.js";
+import { ProtocolError, NativeJsonElement, readNativeValue, isBuilderWhitespace, parseNativeJson, NativeJsonParseError, materializeProviderJson, ordinalIgnoreCaseKey, serializeProviderJsonNode, assertJson, nativeRecord, validateResourceContents, requireValue, deepFreeze, object, requireFixedResource, ListFieldFormulaError, exact, DOCUMENT_SAMPLE_PATH, requireFixedResources, DOCUMENT_BUILTIN_NAMES, text, int64, canonicalJson, isFieldWriteAcknowledgement, sha256, APP_SCHEMA_PATHS, contentDigest, trimBuilderWhitespace, nativeLayoutTypes } from "./chunk-5XZBM7YQ-part2.js";
+import { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts } from "./chunk-5XZBM7YQ-part7.js";
+import { compileNativeJsonSchema, compileNativeJsonSchemaRaw, compileJsonSchema } from "./chunk-5XZBM7YQ-part3.js";
+import { normalizeNewFormDefinition, validateFormControlStructure, requireFormMutation, hasNativeFormText, trimNativeFormText, formRoot, findFormControl, FormMutationError, workflowIdentifier, validateWorkflowVariables } from "./chunk-5XZBM7YQ-part5.js";
+import { controlTreeNodes, diffViewPaths, compileViewFilterSchema, mutateFilter, resolveFilterMetadata, validateFilterDomain, normalizeFormReportFilterKeys, reportStorageType, formReportBackingRules, createCompleteFormReportFields } from "./chunk-5XZBM7YQ-part4.js";
 
 
 // dist/core/domains/workflow/formula-native-context.js
@@ -285,12 +285,12 @@ function nativeWorkflowVariableIssue(frames, id10) {
   const variable5 = sequence(vars.basic).find((variable6) => member(variable6, "id") === id10);
   const display = (value) => value === null ? "" : String(value);
   if (variable5) {
-    return `Workflow variable '${id10}' exists. Reference it exactly as type=expr, exprType=variable, valueType=${display(variable5.type)}, id=${display(variable5.id)}, name=${nativeFormulaWorkflowName(variable5.name)}; do not use the ID as its display name.`;
+    return "Workflow variable '".concat(id10, "' exists. Reference it exactly as type=expr, exprType=variable, valueType=").concat(display(variable5.type), ", id=").concat(display(variable5.id), ", name=").concat(nativeFormulaWorkflowName(variable5.name), "; do not use the ID as its display name.");
   }
   const binding3 = sequence(vars.basic).find((variable6) => member(variable6, "type") === "list" && typeof member(variable6, "value") === "string" && member(variable6, "value") === id10);
   if (!binding3)
     return void 0;
-  return `Listref '${id10}' is bound to Workflow list variable '${display(binding3.id)}'. Reference the list value exactly as type=expr, exprType=variable, valueType=list, id=${display(binding3.id)}, name=${nativeFormulaWorkflowName(binding3.name)}; use the listref only to resolve its field IDs and types.`;
+  return "Listref '".concat(id10, "' is bound to Workflow list variable '").concat(display(binding3.id), "'. Reference the list value exactly as type=expr, exprType=variable, valueType=list, id=").concat(display(binding3.id), ", name=").concat(nativeFormulaWorkflowName(binding3.name), "; use the listref only to resolve its field IDs and types.");
 }
 function nativeDataReportFieldReference(frames, reference) {
   const value = [...frames].reverse().find((frame2) => frame2.kind === "datareport.component-output")?.data;
@@ -708,9 +708,9 @@ function variableIssue(frames, scope, id10, native2 = false) {
     return nativeWorkflowVariableIssue(frames, id10);
   const vars = requiredFormulaWorkflowVariables(frames), basic = rows2(typed2(vars, "basic")), variable5 = basic.find((variable6) => typed2(variable6, "id") === id10);
   if (variable5)
-    return `Workflow variable '${id10}' exists. Reference it exactly as type=expr, exprType=variable, valueType=${typed2(variable5, "type")}, id=${typed2(variable5, "id")}, name=${variableName2(String(typed2(variable5, "name")))}; do not use the ID as its display name.`;
+    return "Workflow variable '".concat(id10, "' exists. Reference it exactly as type=expr, exprType=variable, valueType=").concat(typed2(variable5, "type"), ", id=").concat(typed2(variable5, "id"), ", name=").concat(variableName2(String(typed2(variable5, "name"))), "; do not use the ID as its display name.");
   const binding3 = basic.find((variable6) => typed2(variable6, "type") === "list" && typed2(variable6, "value") === id10);
-  return binding3 ? `Listref '${id10}' is bound to Workflow list variable '${typed2(binding3, "id")}'. Reference the list value exactly as type=expr, exprType=variable, valueType=list, id=${typed2(binding3, "id")}, name=${variableName2(String(typed2(binding3, "name")))}; use the listref only to resolve its field IDs and types.` : void 0;
+  return binding3 ? "Listref '".concat(id10, "' is bound to Workflow list variable '").concat(typed2(binding3, "id"), "'. Reference the list value exactly as type=expr, exprType=variable, valueType=list, id=").concat(typed2(binding3, "id"), ", name=").concat(variableName2(String(typed2(binding3, "name"))), "; use the listref only to resolve its field IDs and types.") : void 0;
 }
 function listFieldIssue(frames, scope, token) {
   if (!["list.field", "list.form", "list.workflow", "list.workflow.form"].includes(scope))
@@ -724,7 +724,7 @@ function listFieldIssue(frames, scope, token) {
   if (matches6.length !== 1)
     return void 0;
   const field3 = matches6[0];
-  return `List field '${field3.DisplayName}' exists (FieldID=${text7(field3.FieldID) ?? ""}). Reference it exactly as type=expr, exprType=list_field, valueType=${field3.Type}, prop=${field3.FieldName}, id=${field3.InternalName}, name=List Fields:${field3.DisplayName}; use FieldName as prop and InternalName as id, and never use FieldID as the Formula id.`;
+  return "List field '".concat(field3.DisplayName, "' exists (FieldID=").concat(text7(field3.FieldID) ?? "", "). Reference it exactly as type=expr, exprType=list_field, valueType=").concat(field3.Type, ", prop=").concat(field3.FieldName, ", id=").concat(field3.InternalName, ", name=List Fields:").concat(field3.DisplayName, "; use FieldName as prop and InternalName as id, and never use FieldID as the Formula id.");
 }
 function validateWorkflowFormulaFunctionSemantics(expression, path = "$") {
   if (!Array.isArray(expression))
@@ -735,9 +735,9 @@ function validateWorkflowFormulaFunctionSemantics(expression, path = "$") {
       continue;
     const source2 = token.params[0], reference = Array.isArray(source2) && source2.length === 1 ? source2[0] : void 0;
     if (token.func === "getAttr" && record22(reference) && reference.type === "expr" && reference.exprType === "variable" && reference.valueType === "lookup")
-      return [{ code: "LOOKUP_FIELD_REQUIRES_LIST_LOOKUP", path: `${path}[${i}].params[0]`, message: "A Workflow lookup variable identifies a selected Data List record; it is not a generic object. Use listLookup with the trusted lookup list identity, selected-record filter, exact source field metadata, and required default value. Do not use getAttr to read a field from a lookup variable." }];
+      return [{ code: "LOOKUP_FIELD_REQUIRES_LIST_LOOKUP", path: "".concat(path, "[").concat(i, "].params[0]"), message: "A Workflow lookup variable identifies a selected Data List record; it is not a generic object. Use listLookup with the trusted lookup list identity, selected-record filter, exact source field metadata, and required default value. Do not use getAttr to read a field from a lookup variable." }];
     for (let j = 0; j < token.params.length; j++) {
-      const issues = validateWorkflowFormulaFunctionSemantics(token.params[j], `${path}[${i}].params[${j}]`);
+      const issues = validateWorkflowFormulaFunctionSemantics(token.params[j], "".concat(path, "[").concat(i, "].params[").concat(j, "]"));
       if (issues.length)
         return issues;
     }
@@ -834,25 +834,25 @@ var WorkflowFormulaValidator = class {
     walk(expression, (token) => {
       const id10 = text7(token.id), exprType = text7(token.exprType), variable5 = basic.get(id10);
       if (token.type === "expr" && exprType !== "variable" && variable5)
-        add("WORKFLOW_VARIABLE_KIND_MISMATCH", `Workflow variable '${id10}' exists and must be referenced as type=expr, exprType=variable, valueType=${display(typed2(variable5, "type"))}, id=${display(typed2(variable5, "id"))}, name=${native2 ? nativeFormulaWorkflowName(variable5.name) : variableName2(String(typed2(variable5, "name")))}; do not reinterpret its valueType '${display(typed2(variable5, "type"))}' as exprType '${exprType ?? ""}'.`);
+        add("WORKFLOW_VARIABLE_KIND_MISMATCH", "Workflow variable '".concat(id10, "' exists and must be referenced as type=expr, exprType=variable, valueType=").concat(display(typed2(variable5, "type")), ", id=").concat(display(typed2(variable5, "id")), ", name=").concat(native2 ? nativeFormulaWorkflowName(variable5.name) : variableName2(String(typed2(variable5, "name"))), "; do not reinterpret its valueType '").concat(display(typed2(variable5, "type")), "' as exprType '").concat(exprType ?? "", "'."));
       else if (collectionField(token) && !collectionAuthorized(token, state))
-        add("COLLECTION_ITEM_FIELD_NOT_AUTHORIZED", `Collection item field references must be backed by exact field metadata from the current Formula intent or preserved unchanged from ExistingFormula. No matching evidence was found for id='${id10 ?? ""}', name='${text7(token.name) ?? ""}', valueType='${text7(token.valueType) ?? ""}'. The caller must provide the exact id, name, and valueType; do not invent field identifiers or infer missing metadata.`);
+        add("COLLECTION_ITEM_FIELD_NOT_AUTHORIZED", "Collection item field references must be backed by exact field metadata from the current Formula intent or preserved unchanged from ExistingFormula. No matching evidence was found for id='".concat(id10 ?? "", "', name='").concat(text7(token.name) ?? "", "', valueType='").concat(text7(token.valueType) ?? "", "'. The caller must provide the exact id, name, and valueType; do not invent field identifiers or infer missing metadata."));
       else if (token.type === "expr" && !this.referenceValid(frames, token, scope, contextKind, native2)) {
         const variableMessage = exprType === "variable" ? variableIssue(frames, scope, id10, native2) : void 0;
         const fieldMessage = exprType === "list_field" ? listFieldIssue(frames, scope, token) : void 0;
-        add(variableMessage ? "VARIABLE_NOT_AVAILABLE" : fieldMessage ? "LIST_FIELD_REFERENCE_MISMATCH" : exprType === "variable" ? "VARIABLE_NOT_AVAILABLE" : "REFERENCE_SCHEMA_NOT_MATCHED", variableMessage ?? fieldMessage ?? (exprType === "variable" ? `Workflow variable '${id10 ?? ""}' is not available in the inherited Workflow Context.` : `Reference '${id10 ?? ""}' does not match an element template available for Formula scope '${scope}' and context '${contextKind}'.`));
+        add(variableMessage ? "VARIABLE_NOT_AVAILABLE" : fieldMessage ? "LIST_FIELD_REFERENCE_MISMATCH" : exprType === "variable" ? "VARIABLE_NOT_AVAILABLE" : "REFERENCE_SCHEMA_NOT_MATCHED", variableMessage ?? fieldMessage ?? (exprType === "variable" ? "Workflow variable '".concat(id10 ?? "", "' is not available in the inherited Workflow Context.") : "Reference '".concat(id10 ?? "", "' does not match an element template available for Formula scope '").concat(scope, "' and context '").concat(contextKind, "'.")));
       } else if (token.type === "op" && !this.operators.has(String(token.op)))
-        add("OPERATOR_NOT_AVAILABLE", `Operator '${token.op}' is not available in the Formula Catalog.`);
+        add("OPERATOR_NOT_AVAILABLE", "Operator '".concat(token.op, "' is not available in the Formula Catalog."));
       else if (token.type === "func") {
         const name = String(token.func), functionDefinition = this.functions.get(name);
         if (!functionDefinition)
-          add("FUNCTION_NOT_INDEXED", `Function '${name}' is not present in the authoritative index.`);
+          add("FUNCTION_NOT_INDEXED", "Function '".concat(name, "' is not present in the authoritative index."));
         else if (!Array.isArray(functionDefinition.scope) || !functionDefinition.scope.includes(scope))
-          add("FUNCTION_SCOPE_NOT_SUPPORTED", `Function '${name}' does not support scope '${scope}'.`);
+          add("FUNCTION_SCOPE_NOT_SUPPORTED", "Function '".concat(name, "' does not support scope '").concat(scope, "'."));
         if (state.loadedFunctions === null)
           formulaNullReference();
         if (!state.loadedFunctions.includes(name))
-          add("FUNCTION_RESOURCE_NOT_LOADED", `Call formula_get_resources for function '${name}' before submitting it.`);
+          add("FUNCTION_RESOURCE_NOT_LOADED", "Call formula_get_resources for function '".concat(name, "' before submitting it."));
       }
     });
     if (issues.length)
@@ -924,8 +924,8 @@ function prepareFields(input2, lookupSources = []) {
   exact(input2.baseline, ["definitions", "contentHash"], [], "baseline");
   requireValue(Array.isArray(input2.baseline.definitions) && input2.additions.length > 0, "EmptyFieldsBatch", "additions");
   const required3 = [...new Set(input2.additions.map((a) => a.type))].flatMap((type2) => [
-    [`samples/datalist/field/${type2}/default.json`, "Sample"],
-    [`schemas/datalist/field/${type2}/schema.json`, "Schema"]
+    ["samples/datalist/field/".concat(type2, "/default.json"), "Sample"],
+    ["schemas/datalist/field/".concat(type2, "/schema.json"), "Schema"]
   ]);
   if (input2.target.listType === 16)
     required3.push([DOCUMENT_SAMPLE_PATH, "Sample"]);
@@ -990,7 +990,7 @@ function prepareFields(input2, lookupSources = []) {
     baseline: structuredClone(input2.baseline),
     existing,
     added,
-    diff: added.map((f, i) => ({ path: `/Upserts/${i}`, fieldId: f.FieldID, fieldName: f.FieldName }))
+    diff: added.map((f, i) => ({ path: "/Upserts/".concat(i), fieldId: f.FieldID, fieldName: f.FieldName }))
   });
 }
 
@@ -1030,15 +1030,15 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
     controls3.forEach((control, index2) => {
       if (!record23(control))
         return;
-      const location = `${path}[${index2}]`, binding3 = string4(control.binding), fieldId = string4(control.fieldID);
+      const location = "".concat(path, "[").concat(index2, "]"), binding3 = string4(control.binding), fieldId = string4(control.fieldID);
       if (binding3 !== void 0 && !fieldsByName2.has(binding3) && !current?.has(binding3) && !(binding3.startsWith("__temp_") ? temporary.has(binding3.slice(7)) : binding3.startsWith("__filter_") && filters.has(binding3.slice(9))))
-        errors.push(`${location} binding '${binding3}' is not a trusted Data List FieldName.`);
+        errors.push("".concat(location, " binding '").concat(binding3, "' is not a trusted Data List FieldName."));
       if (fieldId !== void 0 && !fieldIds.has(fieldId))
-        errors.push(`${location} fieldID '${fieldId}' is not a trusted Data List FieldID.`);
+        errors.push("".concat(location, " fieldID '").concat(fieldId, "' is not a trusted Data List FieldID."));
       if (isNew && !publicForm3 && binding3 !== void 0 && !current?.has(binding3) && fieldsByName2.has(binding3) && fieldId !== fieldsByName2.get(binding3))
-        errors.push(`${location} fieldID must match the Data List field bound to '${binding3}'.`);
+        errors.push("".concat(location, " fieldID must match the Data List field bound to '").concat(binding3, "'."));
       if (Array.isArray(control.children))
-        bindings(control.children, `${location}['children']`, control.type === "list" ? binding3 !== void 0 ? sublists.get(binding3) : void 0 : current);
+        bindings(control.children, "".concat(location, "['children']"), control.type === "list" ? binding3 !== void 0 ? sublists.get(binding3) : void 0 : current);
     });
   }
   bindings(definition.children, "$['children']");
@@ -1047,14 +1047,14 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
     if (values3 == null)
       return;
     if (!Array.isArray(values3)) {
-      errors.push(`$['${property2}'] must be an array or null.`);
+      errors.push("$['".concat(property2, "'] must be an array or null."));
       return;
     }
     const seen = /* @__PURE__ */ new Set();
     for (const value2 of values3) {
       const id10 = record23(value2) ? string4(value2.id) : void 0;
       if (!nonblank5(id10) || seen.has(id10))
-        errors.push(`$['${property2}'] contains a missing or duplicate id.`);
+        errors.push("$['".concat(property2, "'] contains a missing or duplicate id."));
       else
         seen.add(id10);
     }
@@ -1088,11 +1088,11 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
       controls3.forEach((control, index2) => {
         if (!record23(control))
           return;
-        const location = `${path}[${index2}]`, action2 = record23(control.attrs) ? string4(control.attrs.control_action) : void 0;
+        const location = "".concat(path, "[").concat(index2, "]"), action2 = record23(control.attrs) ? string4(control.attrs.control_action) : void 0;
         if (nonblank5(action2) && !ids.has(action2))
-          errors.push(`${location}.attrs.control_action must reference an Action in actions.`);
+          errors.push("".concat(location, ".attrs.control_action must reference an Action in actions."));
         if (Array.isArray(control.children))
-          references2(control.children, `${location}['children']`);
+          references2(control.children, "".concat(location, "['children']"));
       });
     };
     const actions2 = Array.isArray(supplied) ? supplied : void 0;
@@ -1111,7 +1111,7 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
       for (const trigger of ["onLoad", "onSubmit", "onReject"]) {
         const id10 = string4(formAction[trigger]);
         if (nonblank5(id10) && !actions2?.some((action2) => record23(action2) && action2.id === id10))
-          errors.push(`formAction.${trigger} must reference an Action in actions.`);
+          errors.push("formAction.".concat(trigger, " must reference an Action in actions."));
       }
     }
   }
@@ -1177,7 +1177,7 @@ var record24 = (value) => value !== null && typeof value === "object" && !Array.
 function formIdAllocator(ids) {
   let index2 = 0;
   return () => {
-    requireValue(index2 < ids.length, "FormIdAllocationRequired", `ids[${index2}]`);
+    requireValue(index2 < ids.length, "FormIdAllocationRequired", "ids[".concat(index2, "]"));
     return text(ids[index2++], "allocatedFormId");
   };
 }
@@ -1255,7 +1255,7 @@ function listFormPlacementHint(parentMissing, ownerId) {
   if (parentMissing)
     return "Read form_get_controls and copy the exact parentControlId from the intended container. Do not retry the missing ID or fall back to the root.";
   if (typeof ownerId === "string" && ownerId.length > 0 && ownerId.length <= 128)
-    return `Verify the anchor's direct parent with form_get_controls. If intended, retry with parentControlId '${ownerId}'.`;
+    return "Verify the anchor's direct parent with form_get_controls. If intended, retry with parentControlId '".concat(ownerId, "'.");
   return "Read form_get_controls and use an exact direct-child anchor of the intended parent. Omit parentControlId for a root sibling.";
 }
 function insertDataListFormControls(value, controls3, ids, insertion2 = {}) {
@@ -1266,7 +1266,7 @@ function insertDataListFormControls(value, controls3, ids, insertion2 = {}) {
   if (hasNativeFormText(insertion2.parentControlId)) {
     const parent = findFormControl(children3, trimNativeFormText(insertion2.parentControlId), root)?.control;
     if (!parent)
-      throw new FormMutationError(`Data List Form parent control '${insertion2.parentControlId}' was not found.`, "tool_operation_invalid", { retryable: true, hint: listFormPlacementHint(true) });
+      throw new FormMutationError("Data List Form parent control '".concat(insertion2.parentControlId, "' was not found."), "tool_operation_invalid", { retryable: true, hint: listFormPlacementHint(true) });
     if (!Array.isArray(parent.children))
       parent.children = [];
     target6 = parent.children;
@@ -1277,7 +1277,7 @@ function insertDataListFormControls(value, controls3, ids, insertion2 = {}) {
     index2 = target6.findIndex((child2) => record25(child2) && child2.id === trimNativeFormText(anchor2));
     if (index2 < 0) {
       const owner = findFormControl(children3, trimNativeFormText(anchor2), root)?.parent;
-      throw new FormMutationError(`Data List Form insertion anchor '${anchor2}' was not found under the target parent.`, "tool_operation_invalid", { retryable: true, hint: listFormPlacementHint(false, owner !== root ? owner?.id : void 0) });
+      throw new FormMutationError("Data List Form insertion anchor '".concat(anchor2, "' was not found under the target parent."), "tool_operation_invalid", { retryable: true, hint: listFormPlacementHint(false, owner !== root ? owner?.id : void 0) });
     }
     if (insertion2.beforeControlId == null)
       index2++;
@@ -1330,7 +1330,7 @@ function insertDataListFormFields(value, fields2, references2, allocations, inse
     const field3 = resolveDataListFormField(fields2, reference), allocation = allocations[index2];
     const control = workflowForm ? dataListWorkflowFieldControl(field3, allocation.controlId) : dataListFieldControl(field3, allocation.controlId, formIdAllocator(allocation.uuids ?? []));
     if (workflowForm) {
-      control.nv_label = `field_${field3.FieldName}`;
+      control.nv_label = "field_".concat(field3.FieldName);
       if (["textarea", "richtext", "list", "collection", "comments", "kanban", "gantt", "table-v2"].includes(field3.Type)) {
         const attrs = control.attrs;
         if (!record25(attrs.common ?? null))
@@ -2385,7 +2385,7 @@ function validateResources(category4, items, baseline, resources3, identity2) {
       requireValue(!ids.has(id10), "DuplicateAppResourceIdentity", "ID");
       ids.add(id10);
       text(record46.Name, "Name");
-      requireValue(record46.Type === 0 ? id10 === `${identity2.appId}_${identity2.applicationId}` : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id10), "AppThemeIdentity", "ID");
+      requireValue(record46.Type === 0 ? id10 === "".concat(identity2.appId, "_").concat(identity2.applicationId) : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id10), "AppThemeIdentity", "ID");
       if (record46.Type === 0) {
         const config3 = object(record46.Config, "Config"), ext = record46.Ext == null ? {} : object(record46.Ext, "Ext");
         const prior = baseline.find((v) => v.ID === id10), priorRecord = prior ? object(prior, "prior") : void 0;
@@ -2527,7 +2527,7 @@ function validateListInfo(value, baseline) {
     return fail4("listInfo.LayoutView must be a JSON object.");
   for (const action2 of actions) {
     if (Object.hasOwn(layout2, action2) && (typeof layout2[action2] !== "string" || isBuilderWhitespace(layout2[action2])))
-      fail4(`listInfo.LayoutView.${action2} must be a non-empty string.`);
+      fail4("listInfo.LayoutView.".concat(action2, " must be a non-empty string."));
   }
 }
 function merge3(target6, patch) {
@@ -2572,7 +2572,7 @@ function updateListMetadata(current, patch, formIds = []) {
     for (const action2 of actions) {
       const id10 = binding3(updated, action2);
       if (id10 !== void 0 && id10 !== "default" && !formIds.includes(id10))
-        fail4(`listInfo.LayoutView.${action2} must reference an existing form LayoutID.`);
+        fail4("listInfo.LayoutView.".concat(action2, " must reference an existing form LayoutID."));
     }
   }
   return updated;

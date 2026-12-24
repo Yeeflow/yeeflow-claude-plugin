@@ -1,1371 +1,11 @@
 import "./main-part6.js";
-import { contentHash, COMPONENT_PERMISSION_BINDING, ExecutionObservation, readReleaseText, DASHBOARD_SAVE_BINDING, isAkAgentSaveBinding, isAkAgentBinding, validateResult, AKAGENT_EXECUTION_BINDINGS, AKAGENT_SAVE_BINDINGS, isNativeAkAgentSaveInput, validateAkAgentSaveParent, isNativeDashboardSaveInput, validateDashboardSaveDispatch, validateDashboardSaveParent, isComponentPermissionInput, componentPermissionReadbackCall, componentPermissionToolHash, validatePermissionReadbackAction, validateComponentPermissionResponse, validateAkAgentSaveResponse, validateAkAgentResult, validateAkAgentSimulationResponse, validateDashboardSaveResponse, validateReceipt, LocalResourceCatalog, catalogKind, productionListObjectWriteHash, productionViewToolHashes, resourceDigest, decodeUatLayoutContext, decodeNumericReceipt } from "./main-part1.js";
-import { asJson3, document_library_create_generated_default, currentAttempt, randomUUID3, LocalWriter, privateDirectory, join6, targetKey, same26, checkPlannedUpdate, plannedDefinition, readPrivate, checkedRun, confirmedSubmission, checkedWorkflowLifecycleInput, workflowLifecycleSource, nextWorkflowLifecyclePhase, workflowLifecycleCallData, decodeWorkflowLifecycleResponse, runFiles, errorCode, atomicReplace, checkIdentity, transitionStep, workflowLifecycleSummary, dependsOn, retainFile, resolve5, requireInstructionSource, createPreparationRevision, ViewCreatePreparer, ViewPreparer, checkBinding, validateWorkflowPreparedBinding, parseEnvelope, interruptedSubmission, validateNoWrite, businessReceipt, connectionOf, validateListWriteReadback, listDefaultStep, fixRequest, viewRawFilterOutputPath, requireListTarget, viewCreateMetadataHash, VIEW_CREATE_REVISION_20261106_RULES_HASH, UAT_VIEW_REVISION_20261106, captureNativeDateContext, restoreViewNativeDateContext, viewRawFilterBaselinePath } from "./main-part6.js";
-import { requireValue, object, canonicalJson, registeredTool, objectPlanId, exact, deepFreeze, ProtocolError, text, sha256, isViewCreateInput, native_document_library_generated_default, native_form_generated_default, isAkAgentKind, DOCUMENT_MCP_CONTRACT_HASHES, JsonSchemaValidationError, encodeUatViewCreate, encodeUatView, assertJson, trimBuilderWhitespace, ordinalIgnoreCaseKey, int64, defaultViewColumns, controlTreeEntries, decodeFormUpdateLayout, decodeUatView, parseMcpBody, decodeUatMetadataReadV2, isNativeHost, prepareBasicList, prepareFields, encodeBasicList, validateFormWire, WORKFLOW_BUILDER_PHASES, normalizedScopes, scopeAllows, validateResourceContents, contentDigest, datePickerTimeZoneResource, PUBLIC_FORM_SECTION_SAMPLE, LIST_FORM_SECTION_SAMPLE, viewCreateFields, decodeUatLayoutMetadataRead, nativeLayoutResources, encodeUatViewLayoutUpdate, prepareListViewColumns, encodeUatViewColumns, checkViewCreateInput, finishViewCreate, buildViewCreate, compileViewFilterSchema, checkViewPrepareInput, buildViewFilter, encodeNativeViewFilterDateRights, withNativeFilterDateSource, validateViewFilter, finishViewFilter, prepareViewLayoutUpdate, hasCalculatedFieldFormula, DATA_LIST_FIELD_METADATA, validateListFieldCreateRules } from "./main-part0.js";
-import { restoreCatalogSnapshot, restoreResourceSnapshot, isProductionAtomicSnapshotBound, assertWorkflowExecutionAuthority, WORKFLOW_NATIVE_SAVE_BINDING, native_fields_generated_default, native_view_generated_default, isLocalWorkflowBinding, APP_EXECUTION_BINDING, LIST_WORKFLOW_EXECUTION_BINDING, isNativeWorkflowExecutionInput, validateWorkflowSaveResponse, validateWorkflowResult, validateWorkflowSimulationObservation, validateListWorkflowResult, validateListWorkflowSaveResponse, validateAppResult, isAtomicNativeConnection, nativeViewReadTools } from "./main-part3.js";
-import { permitsFormReportStatusRepairSnapshots, SCHEDULED_WORKFLOW_DRAFT_BINDING, SCHEDULED_WORKFLOW_EXECUTION_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, isFormReportNativeBinding, FORM_REPORT_EXECUTION_BINDING, REAL_SOURCE_FORM_REPORT_BINDING, DATA_REPORT_EXECUTION_BINDING, DASHBOARD_EXECUTION_BINDING, DATA_REPORT_PARENT_BINDING, basic_list_execution_generated_default, FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING, DATA_REPORT_DRAFT_BINDING, isNativeDataReportDraftInput, validateDataReportDraftParent, isNativeFormReportDraftInput, validateFormReportDraftParent, isNativeScheduledDraftInput, validateScheduledDraftParent, validateDashboardResult, validateDashboardSimulationResponse, validateDataReportDraftResponse, validateDataReportResult, validateDataReportSimulationResponse, validateFormReportDraftResponse, validateFormReportResult, validateFormReportSimulationResponse, validateScheduledDraftSaveResponse, native_basic_list_generated_default, openCurrentResourceAuthority } from "./main-part2.js";
-import { native_notification_generated_default, native_public_form_generated_default } from "./main-part5.js";
+import { JsonSchemaValidationError, requireValue, exact, encodeUatViewCreate, encodeUatView, object, deepFreeze, assertJson, trimBuilderWhitespace, text, ordinalIgnoreCaseKey, int64, defaultViewColumns, controlTreeEntries, decodeFormUpdateLayout, decodeUatView, parseMcpBody, decodeUatMetadataReadV2, canonicalJson, isNativeHost, prepareBasicList, prepareFields, encodeBasicList, validateFormWire, WORKFLOW_BUILDER_PHASES, normalizedScopes, scopeAllows, sha256, validateResourceContents, contentDigest, datePickerTimeZoneResource, PUBLIC_FORM_SECTION_SAMPLE, LIST_FORM_SECTION_SAMPLE, registeredTool, viewCreateFields, decodeUatLayoutMetadataRead, nativeLayoutResources, native_form_generated_default, encodeUatViewLayoutUpdate, prepareListViewColumns, encodeUatViewColumns, checkViewCreateInput, finishViewCreate, buildViewCreate, compileViewFilterSchema, checkViewPrepareInput, buildViewFilter, encodeNativeViewFilterDateRights, withNativeFilterDateSource, validateViewFilter, finishViewFilter, prepareViewLayoutUpdate, hasCalculatedFieldFormula, DATA_LIST_FIELD_METADATA, validateListFieldCreateRules, ProtocolError, decodeFieldsReads, decodeFieldLookupSources, selectFieldAdditions, DOCUMENT_SAMPLE_PATH, encodeFields } from "./main-part0.js";
+import { currentAttempt, asJson3, same26, fixRequest, requireListTarget, checkIdentity, checkedRun, connectionOf, VIEW_CREATE_REVISION_20261106_RULES_HASH, UAT_VIEW_REVISION_20261106, parseEnvelope, interruptedSubmission, listFieldsReadbackCalls, listFieldsReadbackResult, LIST_FIELDS_ABSENT } from "./main-part5.js";
+import { errorCode, privateDirectory, atomicReplace, viewRawFilterOutputPath, viewCreateMetadataHash, ViewCreatePreparer, captureNativeDateContext, ViewPreparer, restoreViewNativeDateContext, viewRawFilterBaselinePath } from "./main-part6.js";
+import { contentHash, LocalResourceCatalog, catalogKind, productionListObjectWriteHash, productionViewToolHashes, resourceDigest, decodeUatLayoutContext, decodeNumericReceipt, validateResult, validateReceipt } from "./main-part1.js";
+import { isAtomicNativeConnection, native_view_generated_default, nativeViewReadTools, restoreResourceSnapshot, native_fields_generated_default } from "./main-part3.js";
+import { native_basic_list_generated_default, basic_list_execution_generated_default, openCurrentResourceAuthority } from "./main-part2.js";
 
-
-// dist/runtime/document-create-execution.js
-var DOCUMENT_CREATE_CONFIRMATION_HASH = contentHash(asJson3(document_library_create_generated_default));
-function validateDocumentCreateSubmission(request) {
-  const contexts = request?.candidate.input.resources.filter((r) => r.relativePath === "defaults/datalist/document/fixed-read.json") ?? [];
-  requireValue(request && contexts.length === 1, "DocumentSafeCreateUnconfirmed", "AUTO-010");
-  const context2 = object(JSON.parse(contexts[0].content), "context"), input2 = object(context2.input, "input");
-  const target2 = request.candidate.input.target;
-  requireValue(input2.initializeSystemFields === true && context2.createConfirmationHash === DOCUMENT_CREATE_CONFIRMATION_HASH && request.candidate.input.objectKind === "DocumentLibrary" && request.candidate.input.operation === "Create" && target2.listType === 16 && target2.listId === target2.objectId && request.binding.adapterBinding === document_library_create_generated_default.adapterBinding && request.binding.objectId === "document.info" && request.binding.operation === "create" && request.binding.toolName === "appbuilder_list_write" && request.validation.schemaHash === contentHash(asJson3(document_library_create_generated_default.createOperation.InputSchema)) && canonicalJson(request.arguments) === canonicalJson(asJson3({
-    applicationId: target2.applicationId,
-    listId: target2.listId,
-    input: { Mode: "Create", Metadata: { Type: 16, Title: input2.title, Description: input2.description } }
-  })), "DocumentSafeCreateUnconfirmed", "AUTO-010");
-}
-
-// dist/runtime/local-step-store.js
-function observedReadAction(run, step, binding, snapshots) {
-  const current = currentAttempt(step);
-  const observation = { operationId: current.operationId, target: step.definition.target, binding };
-  const hash2 = contentHash(asJson3(observation));
-  return {
-    formatVersion: "1.0",
-    actionRef: randomUUID3(),
-    kind: "Read",
-    identity: run.identity,
-    stepKey: step.definition.stepKey,
-    attempt: current.attempt,
-    ...observation,
-    artifactHash: hash2,
-    payloadHash: hash2,
-    snapshots: snapshots.map((snapshot) => snapshot.ref)
-  };
-}
-var LocalStepStore = class _LocalStepStore {
-  options;
-  directory;
-  writer;
-  // checkedRun returns a deeply frozen record. Always reread the private file, even on a hit.
-  #lastRun;
-  validated = /* @__PURE__ */ new Map();
-  cancelledRuns = /* @__PURE__ */ new Set();
-  constructor(options, directory) {
-    this.options = options;
-    this.directory = directory;
-    this.writer = new LocalWriter(directory);
-  }
-  static async open(options) {
-    const directory = await privateDirectory(options.directory);
-    await privateDirectory(join6(directory, "runs"));
-    await privateDirectory(join6(directory, "snapshots"));
-    return new _LocalStepStore(options, directory);
-  }
-  writerOwner() {
-    return this.writer.owner();
-  }
-  async recoverWriter(expectedToken) {
-    await this.writer.recover(expectedToken);
-    this.log({ level: "INFO", event: "stage.finished", component: "Store", phase: "recovery", status: "WriterRecovered" });
-  }
-  log(record3) {
-    try {
-      this.options.logger?.log(record3);
-    } catch {
-    }
-  }
-  path(runId2) {
-    return join6(this.directory, "runs", contentHash(runId2) + ".json");
-  }
-  context(run, step) {
-    const attempt = step && currentAttempt(step), prepared2 = attempt?.prepared, action = attempt?.fileAction ?? attempt?.readAction;
-    return {
-      requestId: attempt?.operationId ?? run.identity.runId,
-      traceId: run.identity.runId,
-      runId: run.identity.runId,
-      planRef: run.identity.planRef,
-      ...step ? {
-        stepKey: step.definition.stepKey,
-        attempt: attempt.attempt,
-        objectKind: step.definition.objectKind,
-        operation: step.definition.operation,
-        targetRef: targetKey(run, step),
-        ...action ? { actionRef: action.actionRef } : {}
-      } : {},
-      ...prepared2 ? {
-        adapterBinding: prepared2.binding.adapterBinding,
-        toolName: prepared2.binding.toolName,
-        contractHash: prepared2.binding.contractHash,
-        ...prepared2.kind === "PreparedView" ? { artifactHash: prepared2.view.artifactHash } : {},
-        requestHash: prepared2.payloadHash
-      } : action ? { adapterBinding: action.binding.adapterBinding, toolName: action.binding.toolName, contractHash: action.binding.contractHash, artifactHash: action.artifactHash, requestHash: action.payloadHash } : {}
-    };
-  }
-  bindObjectPlan(run, step, prepared2) {
-    const plan2 = this.options.objectPlan;
-    if (!plan2)
-      return;
-    const toolMatches = plan2.toolName === prepared2.binding.toolName || prepared2.binding.adapterBinding === COMPONENT_PERMISSION_BINDING && prepared2.binding.toolName === registeredTool(plan2.toolName);
-    requireValue(same26(plan2.identity, run.identity) && same26(plan2.step, step.definition) && prepared2.request && toolMatches, "ObjectPlanPreparationMismatch", "step");
-    const candidate3 = prepared2.request.candidate.input;
-    if (plan2.workflowRequirements?.some((r) => r.definitionChecks?.length)) {
-      checkPlannedUpdate(plan2, plannedDefinition(candidate3), candidate3.objectKind === "ListWorkflowBundle" ? "ListWorkflowPlanMismatch" : "ObjectDefinitionPlanMismatch");
-    }
-    prepared2.objectPlanHash = objectPlanId(plan2.planHash);
-  }
-  async readRun(path) {
-    const text6 = await readPrivate(path);
-    if (this.#lastRun?.path === path && this.#lastRun.text === text6)
-      return this.#lastRun.record;
-    const envelope = exact(JSON.parse(text6), ["record", "recordHash"], [], "store");
-    requireValue(envelope.recordHash === contentHash(asJson3(envelope.record)), "StoreIntegrityMismatch", "recordHash");
-    const record3 = checkedRun(envelope.record);
-    this.#lastRun = { path, text: text6, record: record3 };
-    return record3;
-  }
-  async loadRun(runId2) {
-    const run = await this.readRun(this.path(runId2));
-    requireValue(run.identity.runId === runId2, "RunIdentityMismatch", "runId");
-    return run;
-  }
-  /** Read-only recovery of an exact request and its retained original resource/profile bytes. */
-  async restoreFixedRequest(identity2, revision2, stepKey, attempt, signal) {
-    signal?.throwIfAborted();
-    const fixed = structuredClone(identity2), run = await this.loadRun(fixed.runId);
-    signal?.throwIfAborted();
-    requireValue(same26(run.identity, fixed) && run.revision === revision2, "FixedRequestRecoveryBindingMismatch", "run");
-    const step = this.step(run, stepKey, attempt), prepared2 = currentAttempt(step).prepared;
-    requireValue(prepared2?.request, "MissingFixedRequest", "prepared");
-    this.checkPrepared(run, step, prepared2);
-    for (const snapshot of prepared2.snapshots) {
-      signal?.throwIfAborted();
-      await this.restore(snapshot);
-      signal?.throwIfAborted();
-    }
-    return deepFreeze(structuredClone(prepared2.request));
-  }
-  async confirmedSubmission(runId2, stepKey, attempt) {
-    const run = await this.loadRun(runId2), submission = confirmedSubmission(run, stepKey, attempt);
-    if (submission)
-      for (const snapshot of currentAttempt(run.steps.find((s) => s.definition.stepKey === stepKey)).prepared.snapshots)
-        await this.restore(snapshot);
-    return submission;
-  }
-  async initializeWorkflowLifecycle(identity2, revision2, stepKey, attempt, input2, signal) {
-    signal?.throwIfAborted();
-    const fixed = deepFreeze(structuredClone({ identity: identity2, input: input2 }));
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), source3 = confirmedSubmission(run, stepKey, attempt);
-      requireValue(source3 && !run.cancelled && !run.workflowLifecycle, "WorkflowLifecycleInitializationRejected", "run");
-      const lifecycle = {
-        formatVersion: "T20-MinimalLifecycle-1.0",
-        sourceStepKey: stepKey,
-        sourceAttempt: attempt,
-        sourceRequestHash: source3.requestHash,
-        input: fixed.input,
-        inputHash: contentHash(asJson3(fixed.input)),
-        calls: []
-      };
-      checkedWorkflowLifecycleInput(fixed.input, workflowLifecycleSource(run, lifecycle));
-      for (const snapshot of currentAttempt(this.step(run, stepKey, attempt)).prepared.snapshots)
-        await this.restore(snapshot);
-      run.workflowLifecycle = lifecycle;
-      return this.save(run, revision2, signal);
-    });
-  }
-  /** Commit one pending runtime call before the host can transmit it. A pending write is never re-exposed. */
-  async claimWorkflowLifecycle(identity2, revision2, signal) {
-    signal?.throwIfAborted();
-    const fixed = deepFreeze(structuredClone(identity2));
-    return this.locked(async () => {
-      const run = await this.edit(fixed, revision2), lifecycle = run.workflowLifecycle;
-      requireValue(lifecycle && !run.cancelled, "WorkflowLifecycleUnavailable", "run");
-      const phase = nextWorkflowLifecyclePhase(lifecycle);
-      requireValue(phase, "WorkflowLifecyclePaused", "phase");
-      for (const snapshot of currentAttempt(this.step(run, lifecycle.sourceStepKey, lifecycle.sourceAttempt)).prepared.snapshots)
-        await this.restore(snapshot);
-      const call = { actionRef: randomUUID3(), ...workflowLifecycleCallData(run, lifecycle, phase) };
-      lifecycle.calls.push(call);
-      const saved = await this.save(run, revision2, signal);
-      this.log({
-        level: "INFO",
-        event: "stage.finished",
-        component: "Store",
-        context: { ...this.context(saved), requestId: call.actionRef, requestHash: call.requestHash, toolName: call.registeredToolName },
-        phase: "handoff",
-        status: "WorkflowLifecycleClaimed",
-        details: { phase: call.phase, automaticReplay: false }
-      });
-      return { run: saved, call: deepFreeze(structuredClone(call)) };
-    });
-  }
-  async acceptWorkflowLifecycleResponse(identity2, revision2, actionRef, response3) {
-    const fixed = deepFreeze(structuredClone({ identity: identity2, actionRef, response: response3 }));
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), lifecycle = run.workflowLifecycle;
-      requireValue(lifecycle, "WorkflowLifecycleUnavailable", "run");
-      const index = lifecycle.calls.findIndex((c) => c.actionRef === fixed.actionRef), call = lifecycle.calls[index];
-      requireValue(call, "WorkflowLifecycleActionMismatch", "actionRef");
-      const responseHash = contentHash(fixed.response);
-      if (call.response !== void 0) {
-        requireValue(call.responseHash === responseHash && same26(call.response, fixed.response), "WorkflowLifecycleDuplicateResponseConflict", "response");
-        return { run: checkedRun(run), duplicate: true };
-      }
-      requireValue(index === lifecycle.calls.length - 1, "WorkflowLifecycleActionMismatch", "actionRef");
-      const prior = { ...lifecycle, calls: lifecycle.calls.slice(0, index) };
-      call.response = fixed.response;
-      call.responseHash = responseHash;
-      call.result = decodeWorkflowLifecycleResponse(run, prior, call.phase, fixed.response);
-      const saved = await this.save(run, revision2);
-      this.log({
-        level: "INFO",
-        event: "stage.finished",
-        component: "Store",
-        context: { ...this.context(saved), requestId: call.actionRef, requestHash: call.requestHash, toolName: call.registeredToolName },
-        phase: "handoff",
-        status: "WorkflowLifecycle" + call.result.status,
-        details: { phase: call.phase, responseHash, automaticReplay: false }
-      });
-      return { run: saved, duplicate: false };
-    });
-  }
-  /** Read-only fixed-resource check; no latest release selection and no product reads. */
-  async loadRetainedRun(runId2) {
-    const run = await this.loadRun(runId2);
-    for (const step of run.steps) {
-      const attempt = currentAttempt(step);
-      if (attempt.prepared)
-        for (const snapshot of attempt.prepared.snapshots)
-          await this.restore(snapshot);
-      else if (attempt.readAction)
-        for (const ref of attempt.readAction.snapshots)
-          await this.restore({ ref, directory: "snapshots/" + ref.snapshotHash });
-    }
-    return run;
-  }
-  async allRuns() {
-    const result = [];
-    for (const file of await runFiles(join6(this.directory, "runs"))) {
-      const run = await this.readRun(join6(this.directory, "runs", file));
-      requireValue(file === contentHash(run.identity.runId) + ".json", "RunIdentityMismatch", "file");
-      result.push(run);
-    }
-    return result;
-  }
-  async save(run, expected, signal) {
-    signal?.throwIfAborted();
-    let previous;
-    if (expected === 0) {
-      try {
-        await readPrivate(this.path(run.identity.runId));
-        throw new ProtocolError("RunAlreadyExists", "runId");
-      } catch (error2) {
-        if (errorCode(error2) !== "ENOENT")
-          throw error2;
-      }
-    } else {
-      previous = await this.loadRun(run.identity.runId);
-      requireValue(previous.revision === expected, "RevisionConflict", "revision");
-    }
-    signal?.throwIfAborted();
-    const record3 = checkedRun({ ...run, revision: expected + 1 });
-    const changed = record3.steps.filter((step) => {
-      const before = previous?.steps.find((other) => other.definition.stepKey === step.definition.stepKey);
-      return !before || !same26(currentAttempt(before), currentAttempt(step));
-    });
-    const context2 = this.context(record3, changed[0]);
-    const observation = new ExecutionObservation(), finish3 = observation.stage("save");
-    try {
-      const path = this.path(run.identity.runId), text6 = JSON.stringify({ record: record3, recordHash: contentHash(asJson3(record3)) });
-      await atomicReplace(path, text6, this.abortableWriteFault(signal), record3.revision);
-      this.#lastRun = { path, text: text6, record: record3 };
-      finish3("Succeeded", { fileWrites: 1 });
-      for (const step of changed)
-        this.log({
-          level: "INFO",
-          event: "step.transitioned",
-          component: "Store",
-          context: this.context(record3, step),
-          status: currentAttempt(step).state,
-          details: { revision: record3.revision, expectedRevision: expected, evidenceLevel: currentAttempt(step).evidenceLevel, pausedBy: currentAttempt(step).pausedBy ?? "none" }
-        });
-      const statistics = observation.summary("Succeeded");
-      this.log({
-        level: "INFO",
-        event: "stage.finished",
-        component: "Store",
-        context: context2,
-        phase: "save",
-        status: "AtomicWrite",
-        durationMs: statistics.durationMs,
-        counters: { fileWrites: 1 },
-        details: { revision: record3.revision, expectedRevision: expected, bytes: Buffer.byteLength(JSON.stringify(record3)) }
-      });
-      this.log({ level: "INFO", event: "run.statistics", component: "Store", context: context2, ...statistics });
-      return record3;
-    } catch (error2) {
-      if (signal?.aborted) {
-        finish3("Cancelled");
-        this.log({
-          level: "INFO",
-          event: "stage.finished",
-          component: "Store",
-          context: context2,
-          phase: "save",
-          status: "Cancelled",
-          details: { revision: record3.revision, expectedRevision: expected }
-        });
-        throw error2;
-      }
-      finish3("Failed");
-      this.log({ level: "ERROR", event: "runtime.error", component: "Store", context: context2, phase: "save", status: "Failed", errorCode: "StorePersistenceFailed", retryDisposition: "none", details: { revision: record3.revision, expectedRevision: expected } });
-      throw error2;
-    }
-  }
-  /** Abort before rename; retain any already committed local record or native claim. */
-  abortableWriteFault(signal) {
-    if (!signal)
-      return this.options.writeFault;
-    return async (context2) => {
-      const committed = context2.point === "afterRename" || context2.point === "afterDirectorySync";
-      if (!committed)
-        signal.throwIfAborted();
-      await this.options.writeFault?.(context2);
-      if (!committed)
-        signal.throwIfAborted();
-    };
-  }
-  async locked(action) {
-    try {
-      return await this.writer.withWriter(action);
-    } catch (error2) {
-      this.log({ level: "ERROR", event: "runtime.error", component: "Store", status: "Failed", errorCode: error2 instanceof ProtocolError ? error2.code : error2 instanceof Error && error2.message === "LocalWriterConflict" ? "LocalWriterConflict" : "StoreOperationFailed", retryDisposition: "none" });
-      throw error2;
-    }
-  }
-  async edit(identity2, revision2) {
-    checkIdentity(identity2);
-    const run = await this.loadRun(identity2.runId);
-    requireValue(same26(run.identity, identity2), "RunBindingMismatch", "identity");
-    requireValue(run.revision === revision2, "RevisionConflict", "revision");
-    return structuredClone(run);
-  }
-  step(run, stepKey, attempt) {
-    const step = run.steps.find((step2) => step2.definition.stepKey === stepKey);
-    requireValue(step, "UnknownStep", stepKey);
-    requireValue(currentAttempt(step).attempt === attempt, "AttemptConflict", stepKey);
-    return step;
-  }
-  move(step, to) {
-    const attempt = currentAttempt(step);
-    attempt.state = transitionStep(attempt.state, to);
-  }
-  dependencyPaused(attempt, source3 = attempt.pausedBy) {
-    return Boolean(source3 && attempt.pausedBy === source3 && attempt.state === "WaitingManual" && !attempt.result && !attempt.fileAction && attempt.uncertainty?.error?.code === "DependencyPaused");
-  }
-  async targetAvailable(run, step, request = currentAttempt(step).prepared?.request) {
-    const key2 = targetKey(run, step);
-    for (const existing of await this.allRuns())
-      for (const other of existing.steps) {
-        if (existing.identity.runId === run.identity.runId && other.definition.stepKey === step.definition.stepKey)
-          continue;
-        if (targetKey(existing, other) !== key2)
-          continue;
-        if (existing.identity.runId !== run.identity.runId && existing.workflowLifecycle?.sourceStepKey === other.definition.stepKey) {
-          const status = workflowLifecycleSummary(existing).status, last = existing.workflowLifecycle.calls.at(-1);
-          requireValue(!["Ready", "Unknown"].includes(status) && !(status === "Cancelled" && last && (!last.result || last.result.status === "Unknown")), "WorkflowLifecycleTargetOwned", "target");
-        }
-        const previous = currentAttempt(other);
-        if (existing.cancelled && this.dependencyPaused(previous))
-          continue;
-        if (existing.identity.runId === run.identity.runId) {
-          if (dependsOn(run, step, other.definition.stepKey) && previous.state === "Succeeded" && step.definition.objectKind !== "Fields")
-            continue;
-          if (dependsOn(run, other, step.definition.stepKey) && ["Pending", "Prepared"].includes(previous.state))
-            continue;
-        }
-        if (previous.state === "Succeeded" && step.definition.objectKind === "Fields" && step.definition.operation === "Create") {
-          const input2 = request?.candidate.input;
-          if (input2?.objectKind === "Fields") {
-            const prior = previous.prepared?.request?.candidate.input;
-            requireValue(prior?.objectKind === "Fields", "AlreadySucceededTarget", step.definition.stepKey);
-            const created = new Set(prior.definition.Upserts.map((field) => field.FieldID));
-            requireValue(input2.definition.Upserts.every((field) => !created.has(field.FieldID)), "AlreadySucceededTarget", step.definition.stepKey);
-          }
-          continue;
-        }
-        requireValue(previous.state === "Succeeded" ? step.definition.operation !== "Create" : previous.state === "Failed" && previous.noWrite, previous.state === "Succeeded" ? "AlreadySucceededTarget" : "SharedTargetPausedOrOwned", step.definition.stepKey);
-      }
-  }
-  async createRun(identity2, steps) {
-    const input2 = structuredClone({ identity: identity2, steps });
-    return this.locked(async () => {
-      const run = {
-        formatVersion: "1.0",
-        sdkVersion: "0.1.0",
-        protocolVersion: "1.0",
-        revision: 1,
-        identity: input2.identity,
-        cancelled: false,
-        steps: input2.steps.map((definition) => ({ definition, attempts: [{ attempt: 1, operationId: randomUUID3(), state: "Pending", evidenceLevel: "None" }] }))
-      };
-      checkedRun(run);
-      for (const step of run.steps)
-        await this.targetAvailable(run, step);
-      return this.save(run, 0);
-    });
-  }
-  async retain(source3) {
-    if ("kind" in source3.ref) {
-      const snapshot2 = await restoreCatalogSnapshot(source3.ref, { releaseDirectory: source3.releaseDirectory });
-      const retained4 = { ref: snapshot2.ref, directory: "snapshots/" + snapshot2.ref.snapshotHash }, root2 = join6(this.directory, retained4.directory);
-      for (const name of ["package.json", "manifest.json", "lock.json"])
-        await retainFile(join6(root2, "release", name), await readReleaseText(join6(resolve5(source3.releaseDirectory), name), readPrivate));
-      await this.restore(retained4);
-      return retained4;
-    }
-    const instruction = requireInstructionSource(source3);
-    const snapshot = await restoreResourceSnapshot(instruction.ref, { releaseDirectory: instruction.releaseDirectory }, instruction.profileRoot);
-    const retained3 = { ref: snapshot.ref, directory: "snapshots/" + snapshot.ref.snapshotHash }, root = join6(this.directory, retained3.directory);
-    for (const name of ["package.json", "manifest.json", "lock.json"])
-      await retainFile(join6(root, "release", name), await readReleaseText(join6(resolve5(source3.releaseDirectory), name), readPrivate));
-    await retainFile(join6(root, "profiles", snapshot.ref.profile.relativePath), snapshot.profileContent);
-    await this.restore(retained3);
-    return retained3;
-  }
-  restore(snapshot) {
-    requireValue(snapshot.directory === "snapshots/" + snapshot.ref.snapshotHash, "SnapshotPathMismatch", "snapshot");
-    const root = join6(this.directory, snapshot.directory);
-    if ("kind" in snapshot.ref)
-      return restoreCatalogSnapshot(snapshot.ref, { releaseDirectory: join6(root, "release") }).then(() => void 0);
-    return restoreResourceSnapshot(snapshot.ref, { releaseDirectory: join6(root, "release") }, join6(root, "profiles"));
-  }
-  async preparer(run, definition, prepared2, create = false) {
-    const libraryViewCreate = create && definition.objectKind === "View" && definition.operation === "Create" && definition.target.listType === 16 && prepared2.binding.objectId === "list.view" && prepared2.binding.operation === "create" && createPreparationRevision(prepared2.binding) !== void 0;
-    requireValue(prepared2.snapshots.length === (libraryViewCreate ? 3 : 2), "SnapshotBindingMismatch", "snapshots");
-    const viewSnapshot = await this.restore(prepared2.snapshots[0]), filterSnapshot = await this.restore(prepared2.snapshots[1]);
-    requireValue(viewSnapshot && filterSnapshot, "InstructionSnapshotRequired", "snapshot");
-    requireValue(viewSnapshot.ref.release.sourceRevision === filterSnapshot.ref.release.sourceRevision, "SnapshotBindingMismatch", "snapshots");
-    const listSnapshot = libraryViewCreate ? await this.restore(prepared2.snapshots[2]) : void 0;
-    requireValue(!libraryViewCreate || listSnapshot, "InstructionSnapshotRequired", "listSnapshot");
-    const options = { viewSnapshot, filterSnapshot, ...listSnapshot ? { listSnapshot } : {}, context: this.context(run), ...this.options.logger ? { logger: this.options.logger } : {} };
-    return create ? new ViewCreatePreparer(options, createPreparationRevision(prepared2.binding)) : new ViewPreparer(options);
-  }
-  checkPrepared(run, step, prepared2, newPreparation = false) {
-    exact(prepared2.binding, ["environment", "host", "objectId", "operation", "toolName", "contractHash", "adapterBinding"], [], "binding");
-    for (const key2 of ["objectId", "operation", "toolName", "adapterBinding"])
-      text(prepared2.binding[key2], key2);
-    sha256(prepared2.binding.contractHash);
-    checkBinding(prepared2.binding);
-    const readAction = currentAttempt(step).readAction;
-    if (readAction)
-      requireValue(same26(readAction.snapshots, prepared2.snapshots.map((s) => s.ref)) && readAction.binding.adapterBinding === prepared2.binding.adapterBinding, "ReadPreparationBindingMismatch", "prepared");
-    requireValue(prepared2.binding.environment === run.identity.environment && prepared2.binding.host === run.identity.host && prepared2.binding.operation === step.definition.operation.toLowerCase(), "AdapterBindingMismatch", "binding");
-    requireValue(prepared2.snapshots.every((snapshot) => snapshot.ref.release.sdkVersion === run.sdkVersion && snapshot.ref.release.protocolVersion === run.protocolVersion), "SnapshotVersionMismatch", "snapshots");
-    requireValue(prepared2.snapshots.every((snapshot) => {
-      if (run.identity.environment !== "production")
-        return snapshot.ref.release.resourceVersion.startsWith(run.identity.environment + "-");
-      if (newPreparation)
-        return isProductionAtomicSnapshotBound(prepared2.binding, snapshot.ref.release, this.options.publication);
-      return snapshot.ref.release.resourceVersion.startsWith("production-");
-    }), "SnapshotEnvironmentMismatch", "snapshots");
-    for (const previousStep of run.steps)
-      for (const previousAttempt of previousStep.attempts)
-        if (previousAttempt.prepared) {
-          const previous = previousAttempt.prepared;
-          if (previousStep.definition.stepKey === step.definition.stepKey)
-            requireValue(same26(previous.binding, prepared2.binding), "RunAdapterBindingMismatch", "binding");
-          for (const snapshot of prepared2.snapshots)
-            for (const prior of previous.snapshots) {
-              requireValue(same26(snapshot.ref.release, prior.ref.release) || "kind" in snapshot.ref && "kind" in prior.ref && permitsFormReportStatusRepairSnapshots(prepared2.request?.candidate.input, previous.request?.candidate.input, snapshot.ref.release, prior.ref.release), "RunSnapshotBindingMismatch", "release");
-              if (!("kind" in snapshot.ref) && !("kind" in prior.ref) && snapshot.ref.agentType === prior.ref.agentType)
-                requireValue(same26(snapshot.ref, prior.ref), "RunSnapshotBindingMismatch", "profile");
-            }
-        }
-    if (prepared2.kind === "PreparedView")
-      requireValue(same26(prepared2.input.target, step.definition.target) && step.definition.objectKind === "View" && step.definition.operation === (isViewCreateInput(prepared2.input) ? prepared2.input.operation : "Update") && prepared2.view.candidate.input.operation === step.definition.operation && same26(prepared2.view.candidate.input.target, step.definition.target) && prepared2.binding.objectId === "list.view", "StepTargetMismatch", "prepared");
-    if (prepared2.kind === "PreparedView" && isViewCreateInput(prepared2.input))
-      requireValue(readAction && readAction.binding.operation === "create" && readAction.binding.toolName === "appbuilder_list_contract" && prepared2.input.readActionHash === contentHash(asJson3(readAction)), "ReadPreparationBindingMismatch", "Create.readAction");
-    validateWorkflowPreparedBinding(run.identity, step.definition, prepared2);
-    if (prepared2.request) {
-      parseEnvelope({ protocolVersion: "1.0", sdkVersion: "0.1.0", context: { requestId: "store", traceId: "store" }, message: "FixedRequest", payload: prepared2.request });
-      requireValue(same26(prepared2.request.candidate.input.target, step.definition.target) && prepared2.request.candidate.input.objectKind === step.definition.objectKind && prepared2.request.candidate.input.operation === step.definition.operation && same26(prepared2.request.binding, prepared2.binding) && prepared2.request.resourceSnapshotHash === contentHash(asJson3(prepared2.snapshots.map((snapshot) => snapshot.ref.snapshotHash))) && (prepared2.kind !== "PreparedView" || same26(prepared2.request.candidate, prepared2.view.candidate)), "FixedRequestBindingMismatch", "request");
-    }
-  }
-  async prepareView(identity2, revision2, stepKey, attempt, value) {
-    requireValue(!isViewCreateInput(value.input), "ViewModeUnsupported", "prepareView");
-    return this.prepareStoredView(identity2, revision2, stepKey, attempt, value);
-  }
-  async prepareCreate(identity2, revision2, stepKey, attempt, value) {
-    requireValue(isViewCreateInput(value.input) && value.input.operation === "Create", "ViewModeUnsupported", "prepareCreate");
-    return this.prepareStoredView(identity2, revision2, stepKey, attempt, value);
-  }
-  async prepareStoredView(identity2, revision2, stepKey, attempt, value) {
-    const { encode, ...data3 } = value, input2 = structuredClone(data3), fixedIdentity = structuredClone(identity2);
-    return this.locked(async () => {
-      const run = await this.edit(fixedIdentity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending", "StepNotPreparable", stepKey);
-      await this.targetAvailable(run, step);
-      const snapshots = [];
-      for (const source3 of input2.snapshots)
-        snapshots.push(await this.retain(source3));
-      const preparer = await this.preparer(run, step.definition, { snapshots, binding: input2.binding }, isViewCreateInput(input2.input));
-      const { prepared: view } = await this.prepareArtifact(preparer, input2.input, input2.fixed);
-      const request = encode?.(view);
-      const prepared2 = structuredClone({
-        kind: "PreparedView",
-        input: input2.input,
-        view,
-        binding: input2.binding,
-        snapshots,
-        ...request ? { request } : {},
-        payloadHash: contentHash(asJson3(request ?? view))
-      });
-      this.bindObjectPlan(run, step, prepared2);
-      this.checkPrepared(run, step, prepared2, true);
-      current.prepared = prepared2;
-      this.move(step, "Prepared");
-      const saved = await this.save(run, revision2);
-      this.validated.set(current.operationId, preparer);
-      return saved;
-    });
-  }
-  prepareArtifact(preparer, input2, fixed) {
-    if (isViewCreateInput(input2)) {
-      requireValue(preparer instanceof ViewCreatePreparer, "ViewModeUnsupported", "preparer");
-      return preparer.prepareCreate(input2, fixed);
-    }
-    requireValue(preparer instanceof ViewPreparer, "ViewModeUnsupported", "preparer");
-    return preparer.prepareView(input2, fixed);
-  }
-  /** T02 fixed transport artifact, already domain/codec validated by its producer; no new codec or domain builder here. */
-  async prepareRequest(identity2, revision2, stepKey, attempt, request, sources, signal, workflowAuthority) {
-    signal?.throwIfAborted();
-    const fixed = structuredClone({ identity: identity2, request, sources });
-    assertWorkflowExecutionAuthority(fixed.request.candidate.input, workflowAuthority);
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending", "StepNotPreparable", stepKey);
-      await this.targetAvailable(run, step, fixed.request);
-      signal?.throwIfAborted();
-      const snapshots = [];
-      for (const source3 of fixed.sources) {
-        signal?.throwIfAborted();
-        snapshots.push(await this.retain(source3));
-      }
-      signal?.throwIfAborted();
-      const prepared2 = { kind: "FixedRequest", request: fixed.request, binding: fixed.request.binding, snapshots, payloadHash: contentHash(asJson3(fixed.request)) };
-      this.bindObjectPlan(run, step, prepared2);
-      this.checkPrepared(run, step, prepared2, true);
-      current.prepared = prepared2;
-      this.move(step, "Prepared");
-      const signalBound = fixed.request.binding.adapterBinding === COMPONENT_PERMISSION_BINDING || fixed.request.binding.adapterBinding === SCHEDULED_WORKFLOW_DRAFT_BINDING || fixed.request.binding.adapterBinding === native_document_library_generated_default.adapterBinding || fixed.request.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING || fixed.request.binding.adapterBinding === SCHEDULED_WORKFLOW_EXECUTION_BINDING || fixed.request.binding.adapterBinding === SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING || isFormReportNativeBinding(fixed.request.binding.adapterBinding) || fixed.request.binding.adapterBinding === FORM_REPORT_EXECUTION_BINDING || fixed.request.binding.adapterBinding === REAL_SOURCE_FORM_REPORT_BINDING || fixed.request.binding.adapterBinding === DATA_REPORT_EXECUTION_BINDING || [DASHBOARD_EXECUTION_BINDING, DASHBOARD_SAVE_BINDING].includes(fixed.request.binding.adapterBinding) || isAkAgentSaveBinding(fixed.request.binding.adapterBinding) || isAkAgentBinding(fixed.request.binding.adapterBinding);
-      const saved = await this.save(run, revision2, signalBound ? signal : void 0);
-      if (signal?.aborted && signalBound)
-        signal.throwIfAborted();
-      if (signal?.aborted) {
-        const cancelled = structuredClone(saved);
-        this.cancel(cancelled);
-        await this.save(cancelled, saved.revision);
-        signal.throwIfAborted();
-      }
-      return saved;
-    });
-  }
-  /** Add newly resolved child targets without rewriting the approved identity or any prior attempt. */
-  async appendSteps(identity2, revision2, steps) {
-    const fixed = structuredClone({ identity: identity2, steps });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && fixed.steps.length > 0 && run.steps.every((step) => currentAttempt(step).state === "Succeeded"), "StepsNotAppendable", "steps");
-      for (const definition of fixed.steps)
-        run.steps.push({ definition, attempts: [{ attempt: 1, operationId: randomUUID3(), state: "Pending", evidenceLevel: "None" }] });
-      checkedRun(run);
-      return this.save(run, revision2);
-    });
-  }
-  pause(run, source3) {
-    const blocked = /* @__PURE__ */ new Set([source3.definition.stepKey]);
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const step of run.steps)
-        if (!blocked.has(step.definition.stepKey) && (targetKey(run, step) === targetKey(run, source3) || step.definition.dependencyStepKeys.some((key2) => blocked.has(key2)))) {
-          blocked.add(step.definition.stepKey);
-          changed = true;
-        }
-    }
-    for (const step of run.steps)
-      if (blocked.has(step.definition.stepKey) && step !== source3 && ["Pending", "Prepared"].includes(currentAttempt(step).state)) {
-        const attempt = currentAttempt(step);
-        attempt.pausedBy = source3.definition.stepKey;
-        attempt.uncertainty = interruptedSubmission("Transport", "DependencyPaused");
-        attempt.evidenceLevel = "Unknown";
-        this.move(step, "WaitingManual");
-      }
-  }
-  outcome(run, step, value, lateReceipt = false) {
-    const attempt = currentAttempt(step);
-    requireValue(attempt.state === "Submitting" || lateReceipt && attempt.fileAction && attempt.state === "WaitingManual" && !attempt.pausedBy, "StepNotSubmitting", step.definition.stepKey);
-    const finish3 = (state2) => {
-      if (lateReceipt && attempt.state === "WaitingManual")
-        attempt.state = state2;
-      else
-        this.move(step, state2);
-    };
-    delete attempt.uncertainty;
-    this.validated.delete(attempt.operationId);
-    const result = validateResult(value.result);
-    attempt.result = result;
-    if (value.noWrite) {
-      validateNoWrite(value.noWrite, attempt, result);
-      attempt.noWrite = structuredClone(value.noWrite);
-    }
-    if (businessReceipt(result)) {
-      attempt.evidenceLevel = "BusinessReceipt";
-      finish3("Succeeded");
-    } else if (result.status === "Unknown" || result.receipt?.kind === "HostAcknowledged") {
-      attempt.evidenceLevel = result.receipt ? "CallObserved" : result.partialReceipts.length ? "PartialReceipt" : "Unknown";
-      if (result.receipt?.kind === "HostAcknowledged")
-        attempt.uncertainty = interruptedSubmission("Transport", "HostAcknowledgementOnly");
-      finish3("WaitingManual");
-      this.pause(run, step);
-    } else {
-      attempt.evidenceLevel = attempt.noWrite ? "KnownNoWrite" : result.partialReceipts.length ? "PartialReceipt" : "None";
-      finish3("Failed");
-    }
-  }
-  cancel(run) {
-    run.cancelled = true;
-    this.cancelledRuns.add(run.identity.runId);
-    for (const step of run.steps) {
-      const attempt = currentAttempt(step);
-      if (!["Pending", "Prepared"].includes(attempt.state) && !this.dependencyPaused(attempt))
-        continue;
-      attempt.result = validateResult({ status: "Cancelled", partialReceipts: [] });
-      this.validated.delete(attempt.operationId);
-      attempt.noWrite = { source: "LocalPreDispatch", operationId: attempt.operationId, code: "CancelledBeforeDispatch" };
-      attempt.evidenceLevel = "KnownNoWrite";
-      attempt.state = "Failed";
-      delete attempt.pausedBy;
-      delete attempt.uncertainty;
-    }
-  }
-  async cancelRun(identity2, revision2) {
-    const fixed = structuredClone(identity2);
-    return this.locked(async () => {
-      const run = await this.edit(fixed, revision2);
-      this.cancel(run);
-      return this.save(run, revision2);
-    });
-  }
-  /** Record a host-observed preparation error while no prepared request or submit action exists. */
-  async rejectPreparation(identity2, revision2, stepKey, attempt, error2) {
-    asJson3(error2);
-    const fixed = structuredClone({ identity: identity2, error: error2 });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.prepared && !current.fileAction, "PreparationAlreadyExposed", stepKey);
-      const result = validateResult({ status: "Failed", partialReceipts: [], error: { ...fixed.error, source: "Protocol", disposition: "none" } });
-      const noWrite = { source: "LocalPreDispatch", operationId: current.operationId, code: fixed.error.code };
-      validateNoWrite(noWrite, current, result);
-      current.result = result;
-      current.noWrite = noWrite;
-      current.evidenceLevel = "KnownNoWrite";
-      this.move(step, "Failed");
-      return this.save(run, revision2);
-    });
-  }
-  async newAttempt(identity2, revision2, stepKey, attempt) {
-    const fixed = structuredClone(identity2);
-    return this.locked(async () => {
-      const run = await this.edit(fixed, revision2), step = this.step(run, stepKey, attempt), previous = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && previous.state === "Failed" && previous.noWrite, "AttemptNotRetryable", stepKey);
-      if (previous.noWrite.source === "VerifiedReadback")
-        await this.targetAvailable(run, step);
-      step.attempts.push({ attempt: attempt + 1, operationId: randomUUID3(), state: "Pending", evidenceLevel: "None" });
-      return this.save(run, revision2);
-    });
-  }
-  /** Explicit recovery is local-only; a missing final receipt can never cause a call. */
-  async resume(identity2, revision2) {
-    const fixed = structuredClone(identity2);
-    return this.locked(async () => {
-      const run = await this.edit(fixed, revision2);
-      let changed = false;
-      for (const step of run.steps)
-        if (currentAttempt(step).state === "Submitting") {
-          this.outcome(run, step, { result: interruptedSubmission("Transport", "SubmissionReceiptMissing") });
-          changed = true;
-        }
-      const saved = changed ? await this.save(run, revision2) : checkedRun(run);
-      for (const step of saved.steps) {
-        const attempt = currentAttempt(step);
-        if (attempt.readAction)
-          for (const ref of attempt.readAction.snapshots)
-            await this.restore({ ref, directory: "snapshots/" + ref.snapshotHash });
-        if (attempt.prepared) {
-          if (attempt.state === "Prepared")
-            await this.restorePrepared(saved, step);
-          else
-            for (const snapshot of attempt.prepared.snapshots)
-              await this.restore(snapshot);
-        }
-      }
-      this.log({
-        level: "INFO",
-        event: "stage.finished",
-        component: "Store",
-        context: this.context(saved),
-        phase: "recovery",
-        status: changed ? "Unknown" : "Restored",
-        details: { recoveryDiscovery: changed ? "SubmittingWithoutReceipt" : "FixedRun", automaticReadback: false, automaticReplay: false }
-      });
-      return saved;
-    });
-  }
-  async restorePrepared(run, step) {
-    const attempt = currentAttempt(step), prepared2 = attempt.prepared;
-    this.checkPrepared(run, step, prepared2);
-    if (prepared2.kind === "FixedRequest") {
-      for (const snapshot of prepared2.snapshots)
-        await this.restore(snapshot);
-      return;
-    }
-    const restored = await this.preparer(run, step.definition, prepared2, isViewCreateInput(prepared2.input)), preparer = this.validated.get(attempt.operationId) ?? restored;
-    await this.prepareArtifact(preparer, prepared2.input, prepared2.view);
-    this.validated.set(attempt.operationId, preparer);
-  }
-  async submissionPreflight(run, step, binding, connection3, requiresRequest, workflowAuthority) {
-    const current = currentAttempt(step);
-    if (step.definition.objectKind === "DocumentLibrary" && step.definition.operation === "Create")
-      validateDocumentCreateSubmission(current.prepared?.request);
-    requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Prepared" && !current.fileAction, "StepNotSubmittable", step.definition.stepKey);
-    requireValue(same26(connectionOf(run.identity), connection3), "AdapterConnectionMismatch", "connection");
-    requireValue(same26(current.prepared.binding, binding), "AdapterBindingMismatch", "binding");
-    requireValue(!requiresRequest || current.prepared.request, "MissingFixedRequest", "prepared");
-    if (requiresRequest && current.prepared.request)
-      assertWorkflowExecutionAuthority(current.prepared.request.candidate.input, workflowAuthority);
-    requireValue(step.definition.dependencyStepKeys.every((key2) => currentAttempt(run.steps.find((s) => s.definition.stepKey === key2)).state === "Succeeded"), "DependencyNotSucceeded", step.definition.stepKey);
-    await this.targetAvailable(run, step);
-  }
-  /** Necessary pre-prepare read. T10 owns decoding returned wire data into a trusted typed baseline. */
-  async readHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources) {
-    return this.readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, false);
-  }
-  /** Create reads owner/Fields only. The not-yet-created target is never queried as an existing View. */
-  async readCreateHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources) {
-    return this.readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, true);
-  }
-  /** Complete layout readers keep the original action barrier and bind Type16 defaults to their ListAgent snapshot. */
-  async readCompleteViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources) {
-    requireValue(binding.operation === "create" || binding.operation === "read", "AdapterBindingMismatch", "binding.operation");
-    return this.readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, binding.operation === "create", true);
-  }
-  /** Record an observed Document read before storing the validated write. */
-  async bindDocumentReads(identity2, revision2, stepKey, attempt, binding, sources, signalOrLegacyEvidence, legacySignal) {
-    const signal = typeof signalOrLegacyEvidence === "string" ? legacySignal : signalOrLegacyEvidence;
-    signal?.throwIfAborted();
-    const fixed = structuredClone({ identity: identity2, binding, sources });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      signal?.throwIfAborted();
-      requireValue(!run.cancelled && current.state === "Pending" && !current.readAction && step.definition.target.listType === 16 && fixed.binding.adapterBinding === "codex-native-document-library-v1", "ReadNotAvailable", stepKey);
-      checkBinding(fixed.binding);
-      await this.targetAvailable(run, step);
-      signal?.throwIfAborted();
-      const snapshots = [];
-      for (const source3 of fixed.sources) {
-        signal?.throwIfAborted();
-        snapshots.push(await this.retain(source3));
-        signal?.throwIfAborted();
-      }
-      requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "DocmentLibraryPlanAgent", "SnapshotBindingMismatch", "snapshots");
-      current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision2, signal);
-      signal?.throwIfAborted();
-      return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
-    });
-  }
-  /** Record an observed Fields read for legacy callers. Preparation can consume refreshed responses. */
-  async bindFieldsReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
-    const fixed = structuredClone({ identity: identity2, binding, sources });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && current.state === "Pending" && !current.readAction && step.definition.objectKind === "Fields" && step.definition.operation === "Create" && step.definition.target.listType === 1 && fixed.binding.adapterBinding === native_fields_generated_default.adapterBinding, "ReadNotAvailable", stepKey);
-      checkBinding(fixed.binding);
-      await this.targetAvailable(run, step);
-      const snapshots = [];
-      for (const source3 of fixed.sources)
-        snapshots.push(await this.retain(source3));
-      requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "ListAgent", "SnapshotBindingMismatch", "snapshots");
-      current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision2);
-      return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
-    });
-  }
-  /** Bind only the finite Notification inputs. A baseline Read has its own durable action/step outside the two write steps. */
-  async bindNotificationReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
-    const fixed = structuredClone({ identity: identity2, binding, sources });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction && step.definition.objectKind === "Notification" && step.definition.target.listType === 1 && fixed.binding.adapterBinding === native_notification_generated_default.adapterBinding, "ReadNotAvailable", stepKey);
-      checkBinding(fixed.binding);
-      await this.targetAvailable(run, step);
-      const snapshots = [];
-      for (const source3 of fixed.sources)
-        snapshots.push(await this.retain(source3));
-      requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "ListAgent", "SnapshotBindingMismatch", "snapshots");
-      current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision2);
-      return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
-    });
-  }
-  /** Bind only the finite PublicForm inputs. A baseline Read has its own durable action/step outside the two write steps. */
-  async bindPublicFormReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
-    const fixed = structuredClone({ identity: identity2, binding, sources });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction && step.definition.objectKind === "PublicForm" && step.definition.target.listType === 1 && fixed.binding.adapterBinding === native_public_form_generated_default.adapterBinding, "ReadNotAvailable", stepKey);
-      checkBinding(fixed.binding);
-      await this.targetAvailable(run, step);
-      const snapshots = [];
-      for (const source3 of fixed.sources)
-        snapshots.push(await this.retain(source3));
-      requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === "PublicFormFormAgent", "SnapshotBindingMismatch", "snapshots");
-      current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision2);
-      return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
-    });
-  }
-  /** Bind the necessary host-observed Form/ListInfo reads without another MCP dispatch. */
-  async bindFormReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
-    return this.bindLayoutReads(identity2, revision2, stepKey, attempt, binding, sources, false);
-  }
-  async bindDefaultViewReads(identity2, revision2, stepKey, attempt, binding, sources, _legacyEvidence) {
-    return this.bindLayoutReads(identity2, revision2, stepKey, attempt, binding, sources, true);
-  }
-  async bindLayoutReads(identity2, revision2, stepKey, attempt, binding, sources, defaultView) {
-    const fixed = structuredClone({ identity: identity2, binding, sources });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      const defaultForm = step.definition.stepKey === "default-form" && step.definition.identitySource?.kind === "McpNecessaryIdentityRead";
-      const standaloneForm = !step.definition.identitySource && run.identity.environment === fixed.binding.environment && fixed.binding.host === run.identity.host && fixed.binding.objectId === "list.form" && fixed.binding.operation === "update" && fixed.binding.toolName === "appbuilder_list_object_write" && fixed.binding.contractHash === native_form_generated_default.tools.appbuilder_list_object_write.declarationHash;
-      const form = step.definition.objectKind === "Form" && (step.definition.operation === "Create" || step.definition.operation === "Update" && (defaultForm || standaloneForm));
-      const display = step.definition.objectKind === "FormDisplay" && step.definition.operation === "Update";
-      const view = defaultView && step.definition.objectKind === "View" && step.definition.operation === "Update" && step.definition.stepKey === "default-view" && step.definition.identitySource?.kind === "McpNecessaryIdentityRead";
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction && (defaultView ? view : form || display) && (step.definition.target.listType === 1 || !defaultView && step.definition.target.listType === 16) && fixed.binding.adapterBinding === (defaultView ? native_view_generated_default.adapterBinding : native_form_generated_default.adapterBinding), "ReadNotAvailable", stepKey);
-      checkBinding(fixed.binding);
-      await this.targetAvailable(run, step);
-      const snapshots = [];
-      for (const source3 of fixed.sources)
-        snapshots.push(await this.retain(source3));
-      requireValue(snapshots.length === 1 && snapshots[0].ref.agentType === (form ? "ListFormAgent" : "ListAgent"), "SnapshotBindingMismatch", "snapshots");
-      current.readAction = observedReadAction(run, step, fixed.binding, snapshots);
-      const saved = await this.save(run, revision2);
-      return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction };
-    });
-  }
-  async readViewHandoff(identity2, revision2, stepKey, attempt, binding, connection3, sources, create, complete = false) {
-    const fixed = structuredClone({ identity: identity2, binding, connection: connection3, sources });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(!run.cancelled && !this.cancelledRuns.has(run.identity.runId) && current.state === "Pending" && !current.readAction, "ReadNotAvailable", stepKey);
-      requireValue(same26(connectionOf(run.identity), fixed.connection), "AdapterConnectionMismatch", "connection");
-      checkBinding(fixed.binding);
-      requireValue(fixed.binding.host === run.identity.host && fixed.binding.environment === run.identity.environment && fixed.binding.objectId === "list.view" && fixed.binding.operation === (create ? "create" : "read") && (!create || fixed.binding.toolName === "appbuilder_list_contract") && step.definition.operation === (create ? "Create" : "Update") && step.definition.objectKind === "View" && (step.definition.target.listType === 1 || complete && step.definition.target.listType === 16), "AdapterBindingMismatch", "binding");
-      await this.targetAvailable(run, step);
-      const snapshots = [];
-      for (const source3 of fixed.sources)
-        snapshots.push(await this.retain(source3));
-      const libraryDefaults = complete && create && step.definition.target.listType === 16;
-      requireValue(snapshots.length === (libraryDefaults ? 3 : 2) && snapshots[0].ref.agentType === "ListLayoutAgent" && snapshots[1].ref.agentType === "FilterPlanningAgent" && (!libraryDefaults || snapshots[2].ref.agentType === "ListAgent") && snapshots.every((s) => same26(snapshots[0].ref.release, s.ref.release)) && snapshots.every((s) => run.identity.environment === "production" ? isProductionAtomicSnapshotBound(fixed.binding, s.ref.release, this.options.publication) : s.ref.release.resourceVersion.startsWith(run.identity.environment + "-")), "SnapshotBindingMismatch", "snapshots");
-      const payload = create ? { target: "View", mode: "Create" } : { applicationId: step.definition.target.applicationId, listId: step.definition.target.listId, kind: "View", objectId: step.definition.target.objectId };
-      const hash2 = contentHash(payload);
-      current.readAction = {
-        formatVersion: "1.0",
-        actionRef: randomUUID3(),
-        kind: "Read",
-        identity: run.identity,
-        stepKey,
-        attempt,
-        operationId: current.operationId,
-        target: step.definition.target,
-        binding: fixed.binding,
-        artifactHash: hash2,
-        payloadHash: hash2,
-        snapshots: snapshots.map((s) => s.ref)
-      };
-      const saved = await this.save(run, revision2);
-      return { run: saved, action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).readAction, payload };
-    });
-  }
-  /** Fix action association in the Submitting barrier, then expose it once. No host callback or network call. */
-  async claimNativeDispatch(identity2, revision2, action, signal, workflowAuthority) {
-    return this.claimDispatch(identity2, revision2, action, false, signal, workflowAuthority);
-  }
-  /** Explicit local simulation only. It grants no native transport authority. */
-  async claimWorkflowSimulation(identity2, revision2, action, signal, workflowAuthority) {
-    return this.claimDispatch(identity2, revision2, action, "Workflow", signal, workflowAuthority);
-  }
-  async claimFormReportSimulation(identity2, revision2, action, signal) {
-    return this.claimDispatch(identity2, revision2, action, "FormReport", signal);
-  }
-  async claimDataReportSimulation(identity2, revision2, action, signal) {
-    return this.claimDispatch(identity2, revision2, action, "DataReport", signal);
-  }
-  async claimDashboardSimulation(identity2, revision2, action, signal) {
-    return this.claimDispatch(identity2, revision2, action, "Dashboard", signal);
-  }
-  async claimAkAgentSimulation(identity2, revision2, action, kind, signal) {
-    requireValue(isAkAgentKind(kind), "AkAgentKindInvalid", "kind");
-    return this.claimDispatch(identity2, revision2, action, kind, signal);
-  }
-  async claimDispatch(identity2, revision2, action, simulation, signal, workflowAuthority) {
-    signal?.throwIfAborted();
-    const fixed = structuredClone({ identity: identity2, action });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, fixed.action.stepKey, fixed.action.attempt), current = currentAttempt(step);
-      signal?.throwIfAborted();
-      if (!simulation && this.options.requirePlanForNativeClaim)
-        requireValue(current.prepared?.objectPlanHash, "ObjectPlanApprovalRequired", "prepared");
-      requireValue(!run.cancelled && !this.cancelledRuns.has(identity2.runId) && current.state === "Submitting" && fixed.action.kind === "Submit" && same26(current.fileAction, fixed.action) && (simulation ? step.definition.objectKind === simulation && (isAkAgentKind(simulation) ? fixed.action.binding.adapterBinding === AKAGENT_EXECUTION_BINDINGS[simulation] : simulation === "Workflow" ? isLocalWorkflowBinding(fixed.action.binding.adapterBinding) : simulation === "FormReport" ? [FORM_REPORT_EXECUTION_BINDING, REAL_SOURCE_FORM_REPORT_BINDING].includes(fixed.action.binding.adapterBinding) : simulation === "Dashboard" ? fixed.action.binding.adapterBinding === DASHBOARD_EXECUTION_BINDING : [DATA_REPORT_EXECUTION_BINDING, DATA_REPORT_PARENT_BINDING].includes(fixed.action.binding.adapterBinding)) : (step.definition.objectKind !== "Workflow" || [WORKFLOW_NATIVE_SAVE_BINDING, SCHEDULED_WORKFLOW_DRAFT_BINDING].includes(fixed.action.binding.adapterBinding)) && (/* @__PURE__ */ new Set([COMPONENT_PERMISSION_BINDING, basic_list_execution_generated_default.adapterBinding, native_view_generated_default.adapterBinding, native_fields_generated_default.adapterBinding, native_form_generated_default.adapterBinding, native_notification_generated_default.adapterBinding, native_public_form_generated_default.adapterBinding, native_document_library_generated_default.adapterBinding, APP_EXECUTION_BINDING, LIST_WORKFLOW_EXECUTION_BINDING, WORKFLOW_NATIVE_SAVE_BINDING, SCHEDULED_WORKFLOW_DRAFT_BINDING, FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING, DATA_REPORT_DRAFT_BINDING, DASHBOARD_SAVE_BINDING, ...Object.values(AKAGENT_SAVE_BINDINGS)])).has(fixed.action.binding.adapterBinding)) && current.prepared?.request, "HostDispatchGateClosed", "action");
-      await this.restorePrepared(run, step);
-      signal?.throwIfAborted();
-      const input2 = current.prepared?.request?.candidate.input;
-      assertWorkflowExecutionAuthority(input2, workflowAuthority);
-      if (!simulation && isNativeAkAgentSaveInput(input2) && input2.operation === "Update") {
-        const p = input2.definition.construction;
-        requireValue(p.kind === "AkAgentSaveUpdate", "AkAgentSaveOwnCreateRequired", "parent");
-        validateAkAgentSaveParent(input2, confirmedSubmission(run, p.confirmedCreate.stepKey, p.confirmedCreate.attempt), p.baselineParent ? confirmedSubmission(run, p.baselineParent.stepKey, p.baselineParent.attempt) : void 0);
-      }
-      if (!simulation && isNativeDashboardSaveInput(input2))
-        validateDashboardSaveDispatch(input2);
-      if (!simulation && isNativeDashboardSaveInput(input2) && input2.operation === "Update") {
-        const p = input2.definition.construction;
-        requireValue(p.kind === "DashboardSaveUpdate", "DashboardSaveOwnCreateRequired", "parent");
-        validateDashboardSaveParent(input2, confirmedSubmission(run, p.confirmedCreate.stepKey, p.confirmedCreate.attempt), p.baselineParent ? confirmedSubmission(run, p.baselineParent.stepKey, p.baselineParent.attempt) : void 0);
-      }
-      if (!simulation && isNativeDataReportDraftInput(input2) && input2.operation === "Update") {
-        const p = input2.definition.construction;
-        requireValue(p.kind === "DataReportDraftRename", "DataReportDraftOwnCreateRequired", "parent");
-        validateDataReportDraftParent(input2, confirmedSubmission(run, p.confirmedCreate.stepKey, p.confirmedCreate.attempt));
-      }
-      if (!simulation && isNativeFormReportDraftInput(input2) && input2.preparation.kind !== "FormReportDraftCreate") {
-        const parent = input2.preparation.kind === "FormReportStatusRepair" ? input2.preparation.confirmedSaved : input2.preparation.confirmedCreate;
-        validateFormReportDraftParent(input2, confirmedSubmission(run, parent.stepKey, parent.attempt));
-      }
-      if (!simulation && isNativeScheduledDraftInput(input2) && input2.operation === "Update" && !(input2.preparation.kind === "ScheduledDraftEdit" && "changes" in input2.preparation)) {
-        const parent = input2.confirmedCreate;
-        requireValue(parent, "ScheduledOwnCreateRequired", "parent");
-        validateScheduledDraftParent(input2, confirmedSubmission(run, parent.stepKey, parent.attempt));
-      }
-      if (!simulation)
-        this.requireBasicListFields(run, step);
-      const reportSimulation = simulation && (isAkAgentKind(simulation) || ["FormReport", "DataReport", "Dashboard"].includes(step.definition.objectKind));
-      const reportPrefix = isAkAgentKind(simulation) ? "akagent-" + simulation.toLowerCase() : simulation === "Dashboard" ? "dashboard" : simulation === "DataReport" ? "data-report" : "form-report";
-      const reportMode = isAkAgentKind(simulation) ? simulation + "Simulation" : simulation === "Dashboard" ? "DashboardSimulation" : simulation === "DataReport" ? "DataReportSimulation" : "FormReportSimulation";
-      const path = join6(this.directory, (reportSimulation ? reportPrefix + "-simulation-" : simulation ? "workflow-simulation-" : "native-dispatch-") + contentHash(asJson3(fixed.action)) + ".json");
-      let exists = false;
-      try {
-        await readPrivate(path);
-        exists = true;
-      } catch (error2) {
-        if (errorCode(error2) !== "ENOENT")
-          throw error2;
-      }
-      signal?.throwIfAborted();
-      requireValue(!exists, reportSimulation ? "ReportSimulationAlreadyClaimed" : simulation ? "WorkflowSimulationAlreadyClaimed" : "NativeDispatchAlreadyClaimed", "action");
-      const claim = { formatVersion: "1.0", ...simulation ? { mode: reportSimulation ? reportMode : "WorkflowSimulation" } : {}, actionHash: contentHash(asJson3(fixed.action)), requestHash: current.prepared.request.requestHash };
-      try {
-        await atomicReplace(path, JSON.stringify(claim), this.abortableWriteFault(signal), run.revision);
-      } catch (error2) {
-        if (signal?.aborted)
-          signal.throwIfAborted();
-        this.outcome(run, step, {
-          result: validateResult({ status: "Failed", partialReceipts: [], error: { code: "NativeDispatchPersistenceFailed", paths: [], source: "Host", disposition: "none" } }),
-          noWrite: { source: "Adapter", operationId: fixed.action.operationId, code: "NativeDispatchPersistenceFailed" }
-        });
-        await this.save(run, revision2);
-        throw error2;
-      }
-      this.log({
-        level: "INFO",
-        event: "stage.finished",
-        component: "Store",
-        context: this.context(run, step),
-        phase: "handoff",
-        status: simulation ? "WorkflowSimulationClaimed" : "NativeDispatchClaimed",
-        details: { automaticReadback: false, automaticReplay: false }
-      });
-      return { run: checkedRun(run), action: deepFreeze(fixed.action), request: current.prepared.request };
-    });
-  }
-  requireBasicListFields(run, step) {
-    const request = currentAttempt(step).prepared?.request;
-    if (request?.binding.adapterBinding !== basic_list_execution_generated_default.adapterBinding)
-      return;
-    requireValue(request.candidate.input.objectKind === "BasicList", "BasicListTitleFieldRequired", "Fields");
-    if (request.candidate.input.definition.Fields?.length === 1)
-      return;
-    const contexts = request.candidate.input.resources.filter((r) => r.relativePath === "defaults/datalist/list/fixed-create.json");
-    requireValue(contexts.length === 1, "BasicListTitleFieldRequired", "Fields");
-    const context2 = object(JSON.parse(contexts[0].content), "context"), plan2 = object(context2.plan, "plan");
-    requireValue(plan2.systemFieldMode === "ServerDefault" && !Object.hasOwn(plan2, "titleFieldId") && contentHash(asJson3(plan2)) === run.identity.planHash && !Object.hasOwn(request.candidate.input.definition, "Fields") && !Object.hasOwn(object(object(request.arguments, "arguments").input, "input"), "Fields"), "BasicListTitleFieldRequired", "Fields");
-  }
-  async fileHandoff(identity2, revision2, stepKey, attempt, kind, binding, connection3, signal, workflowAuthority) {
-    signal?.throwIfAborted();
-    const fixed = structuredClone({ identity: identity2, binding, connection: connection3 });
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step), prepared2 = current.prepared;
-      signal?.throwIfAborted();
-      if (kind === "Submit" && this.options.requirePlanForHandoff)
-        requireValue(prepared2?.objectPlanHash, "ObjectPlanApprovalRequired", "prepared");
-      await this.submissionPreflight(run, step, fixed.binding, fixed.connection, kind === "Submit", workflowAuthority);
-      signal?.throwIfAborted();
-      requireValue(prepared2 && (kind === "PreparedView" ? prepared2.kind === "PreparedView" : kind === "Submit"), "MissingFixedRequest", "prepared");
-      await this.restorePrepared(run, step);
-      signal?.throwIfAborted();
-      if (kind === "Submit")
-        this.requireBasicListFields(run, step);
-      const action = {
-        formatVersion: "1.0",
-        actionRef: randomUUID3(),
-        kind,
-        identity: run.identity,
-        stepKey,
-        attempt,
-        operationId: current.operationId,
-        target: step.definition.target,
-        binding: prepared2.binding,
-        artifactHash: prepared2.kind === "PreparedView" ? prepared2.view.artifactHash : prepared2.request.requestHash,
-        payloadHash: prepared2.payloadHash,
-        snapshots: prepared2.snapshots.map((s) => s.ref)
-      };
-      current.fileAction = action;
-      this.move(step, "Submitting");
-      const saved = await this.save(run, revision2, signal);
-      signal?.throwIfAborted();
-      return {
-        run: saved,
-        action: currentAttempt(saved.steps.find((s) => s.definition.stepKey === stepKey)).fileAction,
-        payload: deepFreeze(structuredClone(kind === "Submit" ? prepared2.request : prepared2))
-      };
-    });
-  }
-  /** Freeze the read-only verification of the already uncertain permission Submit action. */
-  async permissionReadbackHandoff(identity2, revision2, stepKey, attempt, signal) {
-    signal?.throwIfAborted();
-    const fixed = structuredClone(identity2);
-    return this.locked(async () => {
-      const run = await this.edit(fixed, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step), request = current.prepared?.request;
-      requireValue(!run.cancelled && current.state === "WaitingManual" && !current.pausedBy && current.fileAction && request && isComponentPermissionInput(request.candidate.input), "PermissionReadbackNotAvailable", "step");
-      await this.restorePrepared(run, step);
-      signal?.throwIfAborted();
-      const call = componentPermissionReadbackCall(request.candidate.input), binding = { ...request.binding, operation: "read", toolName: call.toolName, contractHash: componentPermissionToolHash };
-      if (current.permissionReadbackAction)
-        return { run, action: current.permissionReadbackAction, call };
-      const action = { formatVersion: "1.0", actionRef: randomUUID3(), kind: "Read", identity: run.identity, stepKey, attempt, operationId: current.operationId, target: step.definition.target, binding, artifactHash: request.requestHash, payloadHash: contentHash(asJson3(call.arguments)), snapshots: [] };
-      current.permissionReadbackAction = action;
-      const saved = await this.save(run, revision2, signal);
-      signal?.throwIfAborted();
-      return { run: saved, action, call };
-    });
-  }
-  /** Receipt for the durable action and original artifact only. No Unknown manual unlock or replay. */
-  async acceptReceipt(identity2, revision2, receipt) {
-    const fixed = structuredClone({ identity: identity2, receipt });
-    return this.locked(async () => {
-      checkIdentity(fixed.identity);
-      exact(fixed.receipt, ["action", "outcome"], [], "receipt");
-      const loaded = await this.loadRun(fixed.identity.runId);
-      requireValue(same26(loaded.identity, fixed.identity), "RunBindingMismatch", "identity");
-      const run = structuredClone(loaded), step = this.step(run, fixed.receipt.action.stepKey, fixed.receipt.action.attempt), current = currentAttempt(step);
-      requireValue(current.fileAction && same26(current.fileAction, fixed.receipt.action), "FileActionMismatch", "action");
-      exact(fixed.receipt.outcome, ["result"], ["basicListCreateReadback", "listFieldsReadback", "listDefaultReadback", "permissionResponse", "noWrite", "observation", "workflowSaveResponse", "scheduledSaveResponse", "formReportDraftResponse", "dataReportDraftResponse", "dashboardSaveResponse", "bundleResponse", "formReportResponse", "dataReportResponse", "dashboardResponse", "akAgentResponse", "akAgentSaveResponse"], "outcome");
-      const result = validateResult(fixed.receipt.outcome.result);
-      if (fixed.receipt.outcome.noWrite) {
-        requireValue(["Adapter", "VerifiedReadback"].includes(fixed.receipt.outcome.noWrite.source), "InvalidNoWriteEvidence", "noWrite");
-        validateNoWrite(fixed.receipt.outcome.noWrite, current, result);
-      }
-      requireValue(step.definition.objectKind === "Workflow" || !fixed.receipt.outcome.observation, "UnexpectedWorkflowObservation", "outcome");
-      const documentRequest = current.prepared?.request, appInput = documentRequest?.candidate.input;
-      validateListWriteReadback(documentRequest, result, fixed.receipt.outcome.basicListCreateReadback, fixed.receipt.outcome.listFieldsReadback, fixed.receipt.outcome.listDefaultReadback, fixed.receipt.outcome.noWrite);
-      if (fixed.receipt.outcome.listDefaultReadback)
-        requireValue(documentRequest && current.prepared?.objectPlanHash && (step.definition.stepKey === "display" || step.definition.identitySource) && step.definition.stepKey === listDefaultStep(documentRequest), "ListDefaultReadbackOutsideScope", step.definition.stepKey);
-      const listWriteReadback = fixed.receipt.outcome.basicListCreateReadback || fixed.receipt.outcome.listFieldsReadback || fixed.receipt.outcome.listDefaultReadback;
-      if (listWriteReadback) {
-        const actionHash = contentHash(asJson3(fixed.receipt.action));
-        const bytes = await readPrivate(join6(this.directory, "native-dispatch-" + actionHash + ".json")).catch((error2) => {
-          if (errorCode(error2) !== "ENOENT")
-            throw error2;
-          throw new ProtocolError("ListCreateDispatchClaimRequired", "claim");
-        });
-        const claim = exact(JSON.parse(bytes), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === actionHash && claim.requestHash === documentRequest?.requestHash, "ListCreateDispatchClaimMismatch", "claim");
-      }
-      if (documentRequest?.binding.adapterBinding === native_document_library_generated_default.adapterBinding && documentRequest.binding.contractHash === DOCUMENT_MCP_CONTRACT_HASHES[documentRequest.binding.toolName]) {
-        const actionHash = contentHash(asJson3(fixed.receipt.action));
-        const bytes = await readPrivate(join6(this.directory, "native-dispatch-" + actionHash + ".json")).catch((error2) => {
-          if (errorCode(error2) !== "ENOENT")
-            throw error2;
-          throw new ProtocolError("DocumentDispatchClaimRequired", "claim");
-        });
-        const claim = exact(JSON.parse(bytes), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === actionHash && claim.requestHash === documentRequest.requestHash, "DocumentDispatchClaimMismatch", "claim");
-      }
-      requireValue(isNativeScheduledDraftInput(appInput) && current.prepared?.binding.adapterBinding === SCHEDULED_WORKFLOW_DRAFT_BINDING || !fixed.receipt.outcome.scheduledSaveResponse, "UnexpectedScheduledSaveResponse", "outcome");
-      requireValue(step.definition.objectKind === "Workflow" && current.prepared?.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING || !fixed.receipt.outcome.workflowSaveResponse, "UnexpectedWorkflowSaveResponse", "outcome");
-      requireValue(appInput?.objectKind === "ListWorkflowBundle" || !fixed.receipt.outcome.bundleResponse, "UnexpectedBundleResponse", "outcome");
-      requireValue(isNativeFormReportDraftInput(appInput) && isFormReportNativeBinding(current.prepared?.binding.adapterBinding ?? "") || !fixed.receipt.outcome.formReportDraftResponse, "UnexpectedReportDraftResponse", "outcome");
-      requireValue(!isNativeFormReportDraftInput(appInput) || !fixed.receipt.outcome.formReportResponse, "UnexpectedReportSimulationResponse", "outcome");
-      requireValue(step.definition.objectKind === "FormReport" || !fixed.receipt.outcome.formReportResponse, "UnexpectedReportSimulationResponse", "outcome");
-      requireValue(isNativeDataReportDraftInput(appInput) && current.prepared?.binding.adapterBinding === DATA_REPORT_DRAFT_BINDING || !fixed.receipt.outcome.dataReportDraftResponse, "UnexpectedDataReportDraftResponse", "outcome");
-      requireValue(!isNativeDataReportDraftInput(appInput) || !fixed.receipt.outcome.dataReportResponse, "UnexpectedDataReportSimulationResponse", "outcome");
-      requireValue(step.definition.objectKind === "DataReport" || !fixed.receipt.outcome.dataReportResponse, "UnexpectedDataReportSimulationResponse", "outcome");
-      requireValue(isNativeDashboardSaveInput(appInput) && current.prepared?.binding.adapterBinding === DASHBOARD_SAVE_BINDING || !fixed.receipt.outcome.dashboardSaveResponse, "UnexpectedDashboardSaveResponse", "outcome");
-      requireValue(step.definition.objectKind === "Dashboard" || !fixed.receipt.outcome.dashboardResponse, "UnexpectedDashboardSimulationResponse", "outcome");
-      requireValue(isAkAgentKind(step.definition.objectKind) || !fixed.receipt.outcome.akAgentResponse, "UnexpectedAkAgentSimulationResponse", "outcome");
-      requireValue(isNativeAkAgentSaveInput(appInput) && isAkAgentSaveBinding(current.prepared?.binding.adapterBinding ?? "") || !fixed.receipt.outcome.akAgentSaveResponse, "UnexpectedAkAgentSaveResponse", "outcome");
-      requireValue(isComponentPermissionInput(appInput) || !fixed.receipt.outcome.permissionResponse, "UnexpectedPermissionResponse", "outcome");
-      if (isComponentPermissionInput(appInput)) {
-        exact(fixed.receipt.outcome, ["result", "permissionResponse"], [], "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "PermissionDispatchClaimMismatch", "claim");
-        if (current.permissionReadbackAction)
-          validatePermissionReadbackAction(appInput, current.prepared.request.requestHash, current.permissionReadbackAction);
-        validateComponentPermissionResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.permissionResponse, current.permissionReadbackAction ? contentHash(asJson3(current.permissionReadbackAction)) : void 0);
-      } else if (isNativeAkAgentSaveInput(appInput) && isAkAgentSaveBinding(current.prepared?.binding.adapterBinding ?? "")) {
-        requireValue(!fixed.receipt.outcome.akAgentResponse && !fixed.receipt.outcome.observation && !fixed.receipt.outcome.noWrite, "UnexpectedAkAgentSaveObservation", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "AkAgentSaveClaimMismatch", "claim");
-        validateAkAgentSaveResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.akAgentSaveResponse);
-      } else if (isAkAgentKind(step.definition.objectKind)) {
-        const kind = step.definition.objectKind;
-        validateAkAgentResult(result);
-        validateAkAgentSimulationResponse(result, fixed.receipt.outcome.akAgentResponse, kind);
-        requireValue(!fixed.receipt.outcome.noWrite, "AkAgentSimulationNoWriteUnsupported", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "akagent-" + kind.toLowerCase() + "-simulation-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "mode", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.mode === kind + "Simulation" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "AkAgentSimulationClaimMismatch", "claim");
-      } else if (isNativeDashboardSaveInput(appInput) && current.prepared?.binding.adapterBinding === DASHBOARD_SAVE_BINDING) {
-        requireValue(!fixed.receipt.outcome.observation && !fixed.receipt.outcome.noWrite, "UnexpectedDashboardSaveObservation", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "DashboardSaveClaimMismatch", "claim");
-        validateDashboardSaveResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.dashboardSaveResponse);
-      } else if (step.definition.objectKind === "Dashboard") {
-        validateDashboardResult(result);
-        validateDashboardSimulationResponse(result, fixed.receipt.outcome.dashboardResponse);
-        requireValue(!fixed.receipt.outcome.noWrite, "DashboardSimulationNoWriteUnsupported", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "dashboard-simulation-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "mode", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.mode === "DashboardSimulation" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "DashboardSimulationClaimMismatch", "claim");
-      } else if (isNativeDataReportDraftInput(appInput) && current.prepared?.binding.adapterBinding === DATA_REPORT_DRAFT_BINDING) {
-        requireValue(!fixed.receipt.outcome.observation && !fixed.receipt.outcome.noWrite, "UnexpectedDataReportDraftObservation", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "DataReportDraftClaimMismatch", "claim");
-        validateDataReportDraftResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.dataReportDraftResponse);
-      } else if (step.definition.objectKind === "DataReport") {
-        validateDataReportResult(result);
-        validateDataReportSimulationResponse(result, fixed.receipt.outcome.dataReportResponse);
-        requireValue(!fixed.receipt.outcome.noWrite, "DataReportSimulationNoWriteUnsupported", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "data-report-simulation-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "mode", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.mode === "DataReportSimulation" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "DataReportSimulationClaimMismatch", "claim");
-      } else if (isNativeFormReportDraftInput(appInput) && isFormReportNativeBinding(current.prepared?.binding.adapterBinding ?? "")) {
-        requireValue(!fixed.receipt.outcome.observation && !fixed.receipt.outcome.noWrite, "UnexpectedReportDraftObservation", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "ReportDraftClaimMismatch", "claim");
-        validateFormReportDraftResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.formReportDraftResponse);
-      } else if (step.definition.objectKind === "FormReport") {
-        validateFormReportResult(result);
-        validateFormReportSimulationResponse(result, fixed.receipt.outcome.formReportResponse);
-        requireValue(!fixed.receipt.outcome.noWrite, "ReportSimulationNoWriteUnsupported", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "form-report-simulation-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "mode", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.mode === "FormReportSimulation" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "ReportSimulationClaimMismatch", "claim");
-      } else if (isNativeScheduledDraftInput(appInput) && current.prepared?.binding.adapterBinding === SCHEDULED_WORKFLOW_DRAFT_BINDING) {
-        requireValue(!fixed.receipt.outcome.observation && !fixed.receipt.outcome.noWrite, "UnexpectedScheduledDraftObservation", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "ScheduledDraftClaimMismatch", "claim");
-        validateScheduledDraftSaveResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.scheduledSaveResponse);
-      } else if (step.definition.objectKind === "Workflow" && isNativeWorkflowExecutionInput(appInput) && current.prepared?.binding.adapterBinding === WORKFLOW_NATIVE_SAVE_BINDING) {
-        requireValue(!fixed.receipt.outcome.observation && !fixed.receipt.outcome.noWrite, "UnexpectedWorkflowObservation", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "WorkflowNativeClaimMismatch", "claim");
-        validateWorkflowSaveResponse(appInput, current.prepared.request.requestHash, result, fixed.receipt.outcome.workflowSaveResponse);
-      } else if (step.definition.objectKind === "Workflow") {
-        validateWorkflowResult(result);
-        validateWorkflowSimulationObservation(result, fixed.receipt.outcome.observation);
-        requireValue(!fixed.receipt.outcome.noWrite, "WorkflowSimulationNoWriteUnsupported", "outcome");
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "workflow-simulation-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "mode", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.mode === "WorkflowSimulation" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "WorkflowSimulationClaimMismatch", "claim");
-      } else if (appInput?.objectKind === "ListWorkflowBundle") {
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "BundleStoreDispatchClaimMismatch", "claim");
-        requireValue(!fixed.receipt.outcome.noWrite, "BundleStoreNoWriteUnsupported", "outcome");
-        validateListWorkflowResult(appInput, result);
-        validateListWorkflowSaveResponse(appInput, result, fixed.receipt.outcome.bundleResponse);
-      } else if (appInput?.objectKind === "AppRoot" || appInput?.objectKind === "AppResource") {
-        const claim = exact(JSON.parse(await readPrivate(join6(this.directory, "native-dispatch-" + contentHash(asJson3(fixed.receipt.action)) + ".json"))), ["formatVersion", "actionHash", "requestHash"], [], "claim");
-        requireValue(claim.formatVersion === "1.0" && claim.actionHash === contentHash(asJson3(fixed.receipt.action)) && claim.requestHash === current.prepared.request.requestHash, "AppDispatchClaimMismatch", "claim");
-        validateAppResult(appInput, current.prepared.request.requestHash, result);
-      } else {
-        const ids = step.definition.objectKind === "Fields" && current.prepared?.request?.candidate.input.objectKind === "Fields" ? current.prepared.request.candidate.input.definition.Upserts.map((f) => f.FieldID) : [step.definition.target.objectId];
-        if ((/* @__PURE__ */ new Set([native_form_generated_default.adapterBinding, native_notification_generated_default.adapterBinding, native_public_form_generated_default.adapterBinding, native_document_library_generated_default.adapterBinding])).has(current.prepared?.binding.adapterBinding ?? "")) {
-          requireValue(!result.receipt || result.receipt.kind === "McpList", "ReceiptKindMismatch", "receipt");
-          requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && result.receipt?.kind === "McpList" && same26(result.receipt.ObjectIds, ids), "ReceiptTargetMismatch", "receipt");
-        }
-        for (const observed of [...result.partialReceipts, ...result.receipt ? [result.receipt] : []]) {
-          if (observed.kind === "HostObject")
-            requireValue(observed.ListId === step.definition.target.listId && observed.ObjectId === step.definition.target.objectId, "ReceiptTargetMismatch", "receipt");
-          if (observed.kind === "McpList") {
-            const kind = ["DocumentLibrary", "BasicList", "FormDisplay"].includes(step.definition.objectKind) ? "List" : step.definition.objectKind;
-            requireValue(observed.ListId === step.definition.target.listId && observed.Kind === kind && (step.definition.objectKind === "Fields" ? result.status === "Unknown" ? observed.ObjectIds.every((id2) => ids.includes(id2)) : same26(observed.ObjectIds, ids) : observed.ObjectIds.includes(step.definition.target.objectId)), "ReceiptTargetMismatch", "receipt");
-          }
-          if (step.definition.objectKind === "View")
-            requireValue(["HostObject", "HostDefinition", "McpList", "McpBoolean", "HostAcknowledged"].includes(observed.kind), "ReceiptKindMismatch", "receipt");
-        }
-      }
-      this.checkPrepared(run, step, current.prepared);
-      for (const snapshot of current.prepared.snapshots)
-        await this.restore(snapshot);
-      const receiptHash = contentHash(asJson3(fixed.receipt));
-      if (current.fileReceipts?.some((r) => r.receiptHash === receiptHash))
-        return { run: loaded, duplicate: true };
-      requireValue(run.revision === revision2, "RevisionConflict", "revision");
-      requireValue(current.state === "Submitting" || current.state === "WaitingManual" && !current.pausedBy, "ReceiptConflict", "receipt");
-      if (listWriteReadback)
-        requireValue((!run.cancelled || fixed.receipt.outcome.listFieldsReadback) && current.state === "WaitingManual" && current.result?.status === "Unknown" && current.result.partialReceipts.length === 0, "ListCreateReadbackUnavailable", step.definition.stepKey);
-      const outcome = structuredClone(fixed.receipt.outcome);
-      for (const prior of current.result?.partialReceipts ?? [])
-        if (!outcome.result.partialReceipts.some((r) => same26(r, prior)))
-          outcome.result.partialReceipts.push(prior);
-      if (outcome.noWrite)
-        validateNoWrite(outcome.noWrite, current, outcome.result);
-      this.outcome(run, step, outcome, true);
-      if (run.cancelled && fixed.receipt.outcome.listFieldsReadback)
-        this.cancel(run);
-      if ((businessReceipt(outcome.result) || outcome.noWrite?.source === "VerifiedReadback") && !run.cancelled)
-        for (const dependent of run.steps) {
-          const paused = currentAttempt(dependent);
-          if (this.dependencyPaused(paused, step.definition.stepKey)) {
-            paused.state = paused.prepared ? "Prepared" : "Pending";
-            paused.evidenceLevel = "None";
-            delete paused.pausedBy;
-            delete paused.uncertainty;
-          }
-        }
-      (current.fileReceipts ??= []).push({ receiptHash, outcome: fixed.receipt.outcome });
-      this.log({
-        level: "INFO",
-        event: "stage.finished",
-        component: "Store",
-        context: this.context(run, step),
-        phase: "receipt",
-        status: result.status,
-        ...result.serverRequestId ? { serverRequestId: result.serverRequestId } : {}
-      });
-      return { run: await this.save(run, revision2), duplicate: false };
-    });
-  }
-  /** Host callback receives the exact frozen local artifact. It is not encoded transport authority. */
-  handoff(identity2, revision2, stepKey, attempt, adapter, signal) {
-    return this.dispatch(identity2, revision2, stepKey, attempt, adapter, false, signal);
-  }
-  async dispatch(identity2, revision2, stepKey, attempt, adapter, requiresRequest, signal) {
-    const fixed = structuredClone({ identity: identity2, binding: adapter.binding, connection: adapter.connection }), call = adapter.dispatch.bind(adapter);
-    return this.locked(async () => {
-      const run = await this.edit(fixed.identity, revision2), step = this.step(run, stepKey, attempt), current = currentAttempt(step);
-      requireValue(step.definition.objectKind !== "FormReport", "FormReportIdentityReceiptUnconfirmed", "transport");
-      requireValue(!isAkAgentKind(step.definition.objectKind), "AkAgentIdentityReceiptUnconfirmed", "transport");
-      requireValue(step.definition.objectKind !== "Dashboard", "DashboardIdentityReceiptUnconfirmed", "transport");
-      requireValue(step.definition.objectKind !== "DataReport", "DataReportIdentityReceiptUnconfirmed", "transport");
-      requireValue(step.definition.objectKind !== "ComponentPermissions", "PermissionDispatchClaimRequired", "transport");
-      requireValue(step.definition.objectKind !== "Workflow", "WorkflowIdentityReceiptUnconfirmed", "transport");
-      requireValue(step.definition.objectKind !== "ListWorkflowBundle", "BundleStoreNativeClaimRequired", "transport");
-      await this.submissionPreflight(run, step, fixed.binding, fixed.connection, requiresRequest);
-      const onAbort = () => {
-        this.cancelledRuns.add(run.identity.runId);
-      };
-      signal?.addEventListener("abort", onAbort, { once: true });
-      try {
-        if (signal?.aborted) {
-          this.cancel(run);
-          return this.save(run, revision2);
-        }
-        await this.restorePrepared(run, step);
-        if (signal?.aborted) {
-          this.cancel(run);
-          return this.save(run, revision2);
-        }
-        this.move(step, "Submitting");
-        const submitting = await this.save(run, revision2);
-        const mutable = structuredClone(submitting), submittedStep = this.step(mutable, stepKey, attempt);
-        if (signal?.aborted) {
-          this.outcome(mutable, submittedStep, {
-            result: validateResult({ status: "Cancelled", partialReceipts: [] }),
-            noWrite: { source: "LocalPreDispatch", operationId: current.operationId, code: "CancelledBeforeDispatch" }
-          });
-          this.cancel(mutable);
-          return this.save(mutable, submitting.revision);
-        }
-        const observation = new ExecutionObservation(), finish3 = observation.stage("handoff", "host-reported");
-        this.log({ level: "INFO", event: "stage.started", component: "Store", context: this.context(mutable, submittedStep), phase: "handoff" });
-        let outcome;
-        let returned;
-        try {
-          const value = await call(deepFreeze(structuredClone(current.prepared)), current.operationId, signal);
-          returned = value;
-          exact(value, ["result"], ["noWrite"], "outcome");
-          validateResult(value.result);
-          if (value.noWrite) {
-            requireValue(value.noWrite.source === "Adapter", "InvalidNoWriteEvidence", "noWrite.source");
-            validateNoWrite(value.noWrite, current, value.result);
-          }
-          outcome = structuredClone(value);
-        } catch {
-          const unknown2 = structuredClone(interruptedSubmission(signal?.aborted ? "User" : "Transport", signal?.aborted ? "CancelledInFlight" : "MissingOrInvalidReceipt"));
-          const result = returned?.result;
-          for (const receipt of [...Array.isArray(result?.partialReceipts) ? result.partialReceipts : [], ...result?.receipt ? [result.receipt] : []]) {
-            try {
-              validateReceipt(receipt);
-              unknown2.partialReceipts.push(structuredClone(receipt));
-            } catch {
-            }
-          }
-          if (typeof result?.actualStatus === "string" || typeof result?.actualStatus === "number" && Number.isSafeInteger(result.actualStatus))
-            unknown2.actualStatus = result.actualStatus;
-          outcome = { result: validateResult(unknown2) };
-        }
-        this.outcome(mutable, submittedStep, outcome);
-        if (signal?.aborted)
-          this.cancel(mutable);
-        finish3(outcome.result.status);
-        const statistics = observation.summary(outcome.result.status);
-        this.log({
-          level: "INFO",
-          event: "stage.finished",
-          component: "Store",
-          context: this.context(mutable, submittedStep),
-          phase: "handoff",
-          status: outcome.result.status,
-          durationMs: statistics.durationMs,
-          ...outcome.result.serverRequestId ? { serverRequestId: outcome.result.serverRequestId } : {}
-        });
-        this.log({ level: "INFO", event: "run.statistics", component: "Store", context: this.context(mutable, submittedStep), ...statistics });
-        const saved = await this.save(mutable, submitting.revision);
-        if (signal?.aborted && !saved.cancelled) {
-          const cancelled = structuredClone(saved);
-          this.cancel(cancelled);
-          return this.save(cancelled, saved.revision);
-        }
-        return saved;
-      } finally {
-        signal?.removeEventListener("abort", onAbort);
-      }
-    });
-  }
-  submit(identity2, revision2, stepKey, attempt, adapter, signal) {
-    const binding = structuredClone(adapter.binding), connection3 = structuredClone(adapter.connection), submit2 = adapter.submit.bind(adapter);
-    return this.dispatch(identity2, revision2, stepKey, attempt, { binding, connection: connection3, async dispatch(prepared2, _operationId, signal2) {
-      return { result: await submit2(prepared2.request, signal2) };
-    } }, true, signal);
-  }
-};
 
 // dist/runtime/diagnostics.js
 import { constants as constants4 } from "node:fs";
@@ -1828,7 +468,7 @@ function verifyStandardListDefaultsReadback(plan2, ids, reads, expectedViewUrl, 
     const expectedRules = object(expected.Rules, "Rules");
     for (const key2 of ["show_color", "choices", "color_choices"]) {
       const saved = actualRules[key2];
-      requireValue(saved !== void 0 && canonicalJson(saved) === canonicalJson(expectedRules[key2]), "StandardListRadioColorsReadbackMismatch", `${expected.InternalName}.Rules.${key2}`);
+      requireValue(saved !== void 0 && canonicalJson(saved) === canonicalJson(expectedRules[key2]), "StandardListRadioColorsReadbackMismatch", "".concat(expected.InternalName, ".Rules.").concat(key2));
     }
   }
   const index = object(metadata2.ObjectIndex, "metadata.ObjectIndex");
@@ -3002,12 +1642,12 @@ var NativeViewAdapter = class {
 // dist/runtime/list-field-resources.js
 import { randomUUID as randomUUID5 } from "node:crypto";
 function fieldResourcePaths(type3) {
-  return [`samples/datalist/field/${type3}/default.json`, `schemas/datalist/field/${type3}/schema.json`];
+  return ["samples/datalist/field/".concat(type3, "/default.json"), "schemas/datalist/field/".concat(type3, "/schema.json")];
 }
 function checkListFieldDesign(fields) {
   const incomplete = [];
   for (const [index, field] of fields.entries()) {
-    const path = `fields[${index}]`;
+    const path = "fields[".concat(index, "]");
     requireValue(field && typeof field.type === "string", "InvalidListFieldType", path + ".type");
     if (field.type === "calculated-column" && !hasCalculatedFieldFormula(field))
       incomplete.push({ id: "Fields/Create", ...field.displayName ? { fieldName: field.displayName } : {}, path: path + ".rules", compatible: false });
@@ -3015,7 +1655,7 @@ function checkListFieldDesign(fields) {
       return { code: "InvalidListFieldType", operations: [{
         id: "Fields/Create",
         ...field.displayName ? { fieldName: field.displayName } : {},
-        path: `fields[${index}].type`,
+        path: "fields[".concat(index, "].type"),
         type: field.type,
         candidates: field.type === "date" ? ["datepicker"] : [],
         compatible: false
@@ -3038,7 +1678,7 @@ async function checkListFieldResources(fields, current) {
       return { code: "MissingRequiredResource", operations: [{
         id: "Fields/Create",
         ...field.displayName ? { fieldName: field.displayName } : {},
-        path: `fields[${index}].type`,
+        path: "fields[".concat(index, "].type"),
         type: field.type,
         missing,
         compatible: false
@@ -3060,7 +1700,7 @@ async function checkListFieldResources(fields, current) {
       return { code: error2.code, operations: [{
         id: "Fields/Create",
         ...field.displayName ? { fieldName: field.displayName } : {},
-        path: `fields[${index}]`,
+        path: "fields[".concat(index, "]"),
         reason: error2.path,
         compatible: false
       }] };
@@ -3076,4 +1716,233 @@ function captureListFieldDatePreparation(fields, context2) {
   requireValue(typeof timestamp === "string", "InvalidTenantDateContext", "currentTime");
   return { currentTime: timestamp, ...context2?.timeZone === void 0 ? {} : { timeZone: structuredClone(asJson3(context2.timeZone)) } };
 }
-export { requireListOperation, listCurrentResources, fieldResourcePaths, readListFieldFormulaResources, captureListFieldDatePreparation, basicListPlanHash, ListCoordinator, LocalStepStore, formValidationFields, resolveStandardListDefaultFields, planStandardListDefaults, assertStandardListDefaultForm, readUnboundListFormDisplay, readWorkflowFormulaResources, readCompleteWorkflowResources, readStandaloneApprovalWorkflowResources, checkListFieldDesign, checkListFieldResources, listOperationMismatches, STANDARD_LIST_DEFAULT_VIEW_URL, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback, DOCUMENT_CREATE_CONFIRMATION_HASH, validateDocumentCreateSubmission, basicListRootStep, readCompleteWorkflowExpressionResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, schemaValidationDiagnostic };
+
+// dist/runtime/native-fields.js
+function checkSchema(value, schemaValue, path = "arguments") {
+  const schema = object(schemaValue, "schema");
+  if (schema.enum)
+    requireValue(Array.isArray(schema.enum) && schema.enum.includes(value), "FieldsCodecSchemaMismatch", path);
+  if (schema.type === "object") {
+    const record3 = object(value, path), properties2 = object(schema.properties, "properties");
+    const required3 = Array.isArray(schema.required) ? schema.required : [];
+    exact(record3, required3, Object.keys(properties2).filter((k) => !required3.includes(k)), path);
+    for (const [key2, v] of Object.entries(record3))
+      checkSchema(v, properties2[key2], path + "." + key2);
+  } else if (schema.type === "array") {
+    requireValue(Array.isArray(value), "FieldsCodecSchemaMismatch", path);
+    for (const v of value)
+      checkSchema(v, schema.items, path);
+  } else if (schema.type === "integer")
+    requireValue(Number.isSafeInteger(value), "FieldsCodecSchemaMismatch", path);
+  else if (Array.isArray(schema.type))
+    requireValue(schema.type.includes(value === null ? "null" : typeof value), "FieldsCodecSchemaMismatch", path);
+  else if (schema.type)
+    requireValue(typeof value === schema.type || value === null && schema.nullable === true, "FieldsCodecSchemaMismatch", path);
+}
+var NativeFieldsAdapter = class {
+  logger;
+  dateContext;
+  identity;
+  binding;
+  constructor(identity2, logger, dateContext) {
+    this.logger = logger;
+    this.dateContext = dateContext;
+    checkIdentity(identity2);
+    requireValue(isNativeHost(identity2.host) && isAtomicNativeConnection(identity2), "AdapterBindingMismatch", "identity");
+    this.binding = deepFreeze({
+      host: identity2.host,
+      environment: identity2.environment,
+      objectId: "list.fields",
+      operation: "create",
+      toolName: "appbuilder_list_fields_write",
+      contractHash: sha256(native_fields_generated_default.tools.appbuilder_list_fields_write.declarationHash),
+      adapterBinding: native_fields_generated_default.adapterBinding
+    });
+    this.identity = deepFreeze(structuredClone(identity2));
+  }
+  capabilities() {
+    return {
+      execution: "native-host-handoff",
+      authentication: "host-managed",
+      authorization: "human-instruction-at-host",
+      object: "ordinary List Fields",
+      operation: "Create Upserts only",
+      automaticReadback: false,
+      automaticReplay: false,
+      rollback: false,
+      isFilterMapping: "unavailable",
+      fullDefinitionEquivalence: false,
+      serverConflict: false,
+      serverNoWrite: false
+    };
+  }
+  verifyReads(reads, target2) {
+    exact(reads, ["contract", "metadata", "fields"], ["lookupSources"], "reads");
+    requireListOperation(parseMcpBody(reads.contract), "Fields", "Create");
+    const baseline = decodeFieldsReads(reads.metadata, reads.fields, target2);
+    const lookupSources = decodeFieldLookupSources(reads.lookupSources ?? []);
+    return { baseline, lookupSources };
+  }
+  async bindReads(store, revision2, stepKey, attempt, reads, sources) {
+    asJson3({ reads, sources });
+    const fixed = deepFreeze(structuredClone({ reads, sources }));
+    const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey);
+    requireValue(step, "UnknownStep", stepKey);
+    this.verifyReads(fixed.reads, requireListTarget(step.definition.target));
+    return store.bindFieldsReads(this.identity, revision2, stepKey, attempt, this.binding, fixed.sources);
+  }
+  async prepare(store, revision2, stepKey, attempt, reads, sources, additions, approved) {
+    asJson3({ reads, sources, additions, approved });
+    const fixed = deepFreeze(structuredClone({ reads, sources, additions, approved }));
+    ({ reads, sources, additions, approved } = fixed);
+    const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey), fieldAttempt = step && currentAttempt(step);
+    requireValue(run.revision === revision2, "RevisionConflict", "revision");
+    requireValue(same26(run.identity, this.identity) && step?.definition.objectKind === "Fields" && step.definition.operation === "Create" && fieldAttempt?.attempt === attempt && fieldAttempt.state === "Pending", "StepNotPreparable", stepKey);
+    const { baseline: decoded, lookupSources } = this.verifyReads(reads, requireListTarget(step.definition.target)), resources = [];
+    requireValue(sources.length === 1 && sources[0]?.ref.agentType === "ListAgent", "SnapshotBindingMismatch", "sources");
+    const source3 = sources[0], snapshot = await restoreResourceSnapshot(source3.ref, { releaseDirectory: source3.releaseDirectory }, source3.profileRoot);
+    const baseline = { ...decoded, contentHash: contentHash(asJson3(decoded.definitions)) };
+    const selected2 = selectFieldAdditions(decoded.definitions, additions);
+    requireValue(selected2.additions.length > 0, "NoNewFieldsRequired", "additions");
+    const current = await listCurrentResources(source3, snapshot);
+    const paths = [...new Set(selected2.additions.map((field) => field.type))].flatMap(fieldResourcePaths);
+    if (requireListTarget(step.definition.target).listType === 16)
+      paths.push(DOCUMENT_SAMPLE_PATH);
+    resources.push(...await Promise.all(paths.map((path) => current.get(path))));
+    if (selected2.additions.some((field) => field.type === "calculated-column"))
+      resources.push(...await readListFieldFormulaResources(source3));
+    const dateDefaults = captureListFieldDatePreparation(selected2.additions, this.dateContext);
+    if (dateDefaults.timeZone !== void 0)
+      resources.push(await current.fieldTimeZones());
+    const context2 = canonicalJson(asJson3({ baseline, approved, ...dateDefaults, ...lookupSources.length ? { lookupSources } : {} }));
+    resources.push({ relativePath: "defaults/datalist/field/fixed-read.json", content: context2, contentHash: resourceDigest(context2), kind: "Default" });
+    const prepared2 = prepareFields({ target: requireListTarget(step.definition.target), baseline, resources, additions: selected2.additions, approved, ...dateDefaults }, lookupSources);
+    const args = encodeFields(prepared2.added, requireListTarget(step.definition.target));
+    checkSchema(args, native_fields_generated_default.operation.InputSchema);
+    const request = fixRequest({
+      candidate: prepared2.candidate,
+      binding: this.binding,
+      arguments: args,
+      resourceSnapshotHash: contentHash(asJson3(sources.map((s) => s.ref.snapshotHash))),
+      validation: {
+        candidateHash: contentHash(asJson3(prepared2.candidate)),
+        encodedArgumentsHash: contentHash(args),
+        schemaHash: contentHash(asJson3(native_fields_generated_default.operation.InputSchema)),
+        policy: "ProductChangeScopedCompatibility",
+        checkedPaths: ["/Upserts"]
+      }
+    });
+    const saved = await store.prepareRequest(this.identity, revision2, stepKey, attempt, request, sources);
+    this.logger?.log({
+      level: "INFO",
+      event: "stage.finished",
+      component: "Runtime",
+      phase: "prepare",
+      status: "HardValidated",
+      context: { requestId: fieldAttempt.operationId, traceId: this.identity.runId, runId: this.identity.runId, planRef: this.identity.planRef, stepKey, attempt, objectKind: "Fields", operation: "Create" },
+      details: { existingFieldCount: prepared2.existing.length, addedFieldCount: prepared2.added.length, isFilterMapping: "unavailable" }
+    });
+    return { run: saved, preparedFields: prepared2, fixedRequest: request, skippedFields: selected2.skipped };
+  }
+  async fixed(store, stepKey, attempt) {
+    const run = await store.loadRun(this.identity.runId), step = run.steps.find((s) => s.definition.stepKey === stepKey), current = step && currentAttempt(step), request = current?.prepared?.request;
+    requireValue(same26(run.identity, this.identity) && current?.attempt === attempt && request && request.candidate.input.objectKind === "Fields", "MissingFixedRequest", "request");
+    parseEnvelope({ protocolVersion: "1.0", sdkVersion: "0.1.0", context: { requestId: "fields", traceId: "fields" }, message: "FixedRequest", payload: request });
+    requireValue(same26(request.binding, this.binding) && same26(request.candidate.input.target, requireListTarget(step.definition.target)), "AdapterBindingMismatch", "request");
+    requireValue(same26(request.arguments, encodeFields(request.candidate.input.definition.Upserts, requireListTarget(step.definition.target))), "CodecCandidateMismatch", "request");
+    const contexts = request.candidate.input.resources.filter((r) => r.relativePath === "defaults/datalist/field/fixed-read.json");
+    requireValue(contexts.length === 1, "MissingFieldsPreparationContext", "context");
+    return { run, step, request, ids: request.candidate.input.definition.Upserts.map((f) => f.FieldID) };
+  }
+  async restorePrepared(store, revision2, stepKey, attempt) {
+    const fixed = await this.fixed(store, stepKey, attempt);
+    requireValue(fixed.run.revision === revision2, "RevisionConflict", "revision");
+    return deepFreeze(structuredClone(fixed.request));
+  }
+  async submitHandoff(store, revision2, stepKey, attempt) {
+    await this.fixed(store, stepKey, attempt);
+    return store.fileHandoff(this.identity, revision2, stepKey, attempt, "Submit", this.binding, connectionOf(this.identity));
+  }
+  async dispatchGate(store, revision2, action) {
+    requireValue(same26(action.identity, this.identity) && same26(action.binding, this.binding) && action.kind === "Submit", "FileActionMismatch", "action");
+    await this.fixed(store, action.stepKey, action.attempt);
+    const claim = await store.claimNativeDispatch(this.identity, revision2, action);
+    return { ...claim, call: {
+      action,
+      toolName: this.binding.toolName,
+      registeredToolName: registeredTool("appbuilder_list_fields_write"),
+      declarationHash: this.binding.contractHash,
+      arguments: claim.request.arguments
+    }, dispatch: "native-host-once", authorization: "required-at-host" };
+  }
+  async acceptResponse(store, revision2, action, response3) {
+    requireValue(same26(action.identity, this.identity) && same26(action.binding, this.binding) && action.kind === "Submit", "FileActionMismatch", "action");
+    const { request, ids } = await this.fixed(store, action.stepKey, action.attempt);
+    let result;
+    let body;
+    try {
+      body = parseMcpBody({ ...response3, isError: false });
+      result = decodeNumericReceipt(body, "List", { success: 0, failed: [] }, { ListId: requireListTarget(action.target).listId, Kind: "Fields", ObjectIds: ids }, response3.isError === true);
+    } catch {
+      result = interruptedSubmission("Transport", "InvalidMcpContent");
+    }
+    if (result.status !== "Succeeded") {
+      try {
+        const raw2 = { ...object(object(body, "response").Receipt, "Receipt"), kind: "McpList" };
+        validateReceipt(raw2);
+        const r = raw2;
+        if (r.ListId === requireListTarget(action.target).listId && r.Kind === "Fields" && r.ObjectIds.every((id2) => ids.includes(id2)))
+          result = validateResult({ ...result, partialReceipts: [...result.partialReceipts, r] });
+      } catch {
+      }
+    }
+    if (response3.serverRequestId)
+      result = validateResult({ ...result, serverRequestId: response3.serverRequestId });
+    const accepted = await store.acceptReceipt(this.identity, revision2, { action, outcome: { result } });
+    const fields = result.status === "Succeeded" ? request.candidate.input.objectKind === "Fields" ? request.candidate.input.definition.Upserts : [] : [];
+    return { ...accepted, confirmedFields: fields.map((f) => ({ ...f, proof: "WriteAcknowledged", isFilterProof: "BuilderOnlyNoMcpMapping" })) };
+  }
+  async reconcileUnknown(store, revision2, stepKey, attempt, reads) {
+    const { run, step, request } = await this.fixed(store, stepKey, attempt);
+    const current = currentAttempt(step), action = current.fileAction;
+    requireValue(action?.kind === "Submit", "ListFieldsReadbackUnavailable", stepKey);
+    if (reads === void 0) {
+      requireValue(run.revision === revision2, "RevisionConflict", "revision");
+      requireValue(current.state === "WaitingManual" && current.result?.status === "Unknown" && !current.result.partialReceipts.length, "ListFieldsReadbackUnavailable", stepKey);
+      const { applicationId, listId } = requireListTarget(step.definition.target);
+      return {
+        status: "NeedsReads",
+        revision: revision2,
+        actionRef: action.actionRef,
+        calls: listFieldsReadbackCalls(applicationId, listId),
+        automaticReplay: false
+      };
+    }
+    const captured = structuredClone(reads), result = listFieldsReadbackResult(request, captured);
+    const noWrite = result.error?.code === LIST_FIELDS_ABSENT ? { source: "VerifiedReadback", operationId: current.operationId, code: LIST_FIELDS_ABSENT } : void 0;
+    return store.acceptReceipt(this.identity, revision2, { action, outcome: {
+      result,
+      listFieldsReadback: captured,
+      ...noWrite ? { noWrite } : {}
+    } });
+  }
+  /** Downstream consumes the fixed request only after this action's exact stored server receipt. */
+  async confirmedField(store, stepKey, attempt, reference2) {
+    exact(reference2, [], ["fieldId", "fieldName", "internalName"], "reference");
+    requireValue(Object.values(reference2).some((v) => typeof v === "string" && v.length > 0), "MissingFieldReference", "reference");
+    const { run, step, request, ids } = await this.fixed(store, stepKey, attempt), current = currentAttempt(step), result = current.result;
+    requireValue(current.state === "Succeeded" && result?.status === "Succeeded" && result.actualStatus === 0 && result.receipt?.kind === "McpList" && result.receipt.Kind === "Fields" && result.receipt.ListId === requireListTarget(step.definition.target).listId && same26(result.receipt.ObjectIds, ids), "FieldsNotReceiptConfirmed", "result");
+    requireValue(request.candidate.input.objectKind === "Fields", "MissingFixedRequest", "request");
+    const matches = request.candidate.input.definition.Upserts.filter((f) => (reference2.fieldId === void 0 || reference2.fieldId === f.FieldID) && (reference2.fieldName === void 0 || reference2.fieldName === f.FieldName) && (reference2.internalName === void 0 || reference2.internalName === f.InternalName));
+    requireValue(matches.length === 1, "MissingOrAmbiguousConfirmedField", "reference");
+    return deepFreeze({
+      field: structuredClone(matches[0]),
+      proof: "WriteAcknowledged",
+      definitionProof: "HardValidatedFixedRequest",
+      isFilterMapping: "unavailable",
+      actionRef: current.fileAction.actionRef,
+      runId: run.identity.runId
+    });
+  }
+};
+export { listCurrentResources, basicListPlanHash, requireListOperation, ListCoordinator, NativeFieldsAdapter, formValidationFields, resolveStandardListDefaultFields, planStandardListDefaults, assertStandardListDefaultForm, readUnboundListFormDisplay, readWorkflowFormulaResources, readCompleteWorkflowResources, readStandaloneApprovalWorkflowResources, checkListFieldDesign, checkListFieldResources, listOperationMismatches, STANDARD_LIST_DEFAULT_VIEW_URL, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback, captureListFieldDatePreparation, basicListRootStep, readListFieldFormulaResources, readCompleteWorkflowExpressionResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, schemaValidationDiagnostic };

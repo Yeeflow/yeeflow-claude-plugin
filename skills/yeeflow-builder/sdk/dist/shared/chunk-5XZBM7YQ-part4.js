@@ -1,6 +1,6 @@
-import "./chunk-EQ6RBMBE-part3.js";
-import { requireFixedResource, int64, deepFreeze, requireFixedResources, requireValue, assertJson, canonicalJson, text, exact, object, sha256, contentDigest, validateDirectedAcyclicGraph, ProtocolError, isBuilderWhitespace, NativeJsonElement, NativeJsonValueError, nativeJsonRethrowableExceptionSource, serializeNativeJsonString, nativeJsonRawStringsEqual, NativeJsonDocument, assertAkAgentSecretFree, serializeProviderJsonNode, APP_SCHEMA_PATHS, appResourceWriteItems, isAkAgentKind, parseNativeGuid } from "./chunk-EQ6RBMBE-part2.js";
-import { compileJsonSchema, nextFieldIndex, dataReportControlType, DataReportValidationError, DATA_REPORT_GRAPH_REQUIREMENTS, validateCompleteDataReportGraph } from "./chunk-EQ6RBMBE-part3.js";
+import "./chunk-5XZBM7YQ-part3.js";
+import { requireFixedResource, int64, deepFreeze, requireFixedResources, requireValue, assertJson, canonicalJson, text, exact, object, sha256, contentDigest, validateDirectedAcyclicGraph, ProtocolError, isBuilderWhitespace, NativeJsonElement, NativeJsonValueError, nativeJsonRethrowableExceptionSource, serializeNativeJsonString, nativeJsonRawStringsEqual, NativeJsonDocument, assertAkAgentSecretFree, serializeProviderJsonNode, APP_SCHEMA_PATHS, appResourceWriteItems, isAkAgentKind, parseNativeGuid } from "./chunk-5XZBM7YQ-part2.js";
+import { compileJsonSchema, nextFieldIndex, dataReportControlType, DataReportValidationError, DATA_REPORT_GRAPH_REQUIREMENTS, validateCompleteDataReportGraph } from "./chunk-5XZBM7YQ-part3.js";
 
 
 // dist/core/domains/form-report/errors.js
@@ -80,7 +80,7 @@ function normalizeFormReportFilterKeys(settings3, nextGuid) {
             } while (used.has(id10));
           }
           used.add(id10);
-          condition.key = `${id10.slice(0, 8)}-${id10.slice(8, 12)}-${id10.slice(12, 16)}-${id10.slice(16, 20)}-${id10.slice(20)}`;
+          condition.key = "".concat(id10.slice(0, 8), "-").concat(id10.slice(8, 12), "-").concat(id10.slice(12, 16), "-").concat(id10.slice(16, 20), "-").concat(id10.slice(20));
         }
         if (Array.isArray(condition.conditions))
           visit(condition.conditions);
@@ -228,12 +228,12 @@ function validateCompleteDataReportBackingFields(fields2, output2, isCreate) {
   for (const column of output2) {
     const field3 = fields2.find((f) => f.InternalName === column.id), storage = reportStorageType(dataReportControlType(column));
     if (field3.Type !== dataReportControlType(column) || field3.FieldType !== storage || field3.DisplayName !== column.name)
-      fail7(`Data Report backing field '${column.id}' has a different name or type from its graph output.`);
+      fail7("Data Report backing field '".concat(column.id, "' has a different name or type from its graph output."));
     if (!isCreate || field3.FieldName === "Title")
       continue;
     const index2 = nextFieldIndex(allocated, storage), name = storage + index2;
     if (field3.FieldName !== name || field3.FieldIndex !== index2 || field3.IsSystem)
-      fail7(`Data Report backing field '${column.id}' must bind to '${name}' in graph output order.`);
+      fail7("Data Report backing field '".concat(column.id, "' must bind to '").concat(name, "' in graph output order."));
     allocated.push({ FieldType: storage, FieldIndex: index2, IsSystem: false, FieldName: name });
   }
 }
@@ -807,7 +807,7 @@ var AkAgentDefinitionError = class extends Error {
   path;
   detail;
   constructor(path, detail) {
-    super(`${path}: ${detail}`);
+    super("".concat(path, ": ").concat(detail));
     this.path = path;
     this.detail = detail;
   }
@@ -1021,7 +1021,7 @@ function validateAkAgentComponentValues(schema3, settings3, inputVariables, outp
     else if (object4(value)) {
       if (value.type === "expr" && value.exprType === "agent_ctx") {
         if (!(typeof value.id === "string" && typeof value.valueType === "string" && value.ctx === "agent_input" && inputVariables.some((v) => v.id === value.id && v.type === value.valueType)))
-          issues.push(`${path} formula must reference an existing current Agent input variable with matching valueType.`);
+          issues.push("".concat(path, " formula must reference an existing current Agent input variable with matching valueType."));
         return;
       }
       for (const item3 of Object.values(value))
@@ -1036,14 +1036,14 @@ function validateAkAgentComponentValues(schema3, settings3, inputVariables, outp
     for (const variable5 of variables6) {
       if (!object4(variable5))
         continue;
-      const id10 = variable5.Id == null ? "" : String(variable5.Id), path = `Settings.${direction}.${id10}.Value`;
+      const id10 = variable5.Id == null ? "" : String(variable5.Id), path = "Settings.".concat(direction, ".").concat(id10, ".Value");
       if (ids.has(id10))
-        issues.push(`Settings.${direction} contains duplicate variable ID '${id10}'.`);
+        issues.push("Settings.".concat(direction, " contains duplicate variable ID '").concat(id10, "'."));
       ids.add(id10);
       if (String(variable5.FillType) !== "2")
         continue;
       if (!Object.hasOwn(variable5, "Value")) {
-        issues.push(`${path} is required when FillType is '2'.`);
+        issues.push("".concat(path, " is required when FillType is '2'."));
         continue;
       }
       const value = variable5.Value;
@@ -1052,7 +1052,7 @@ function validateAkAgentComponentValues(schema3, settings3, inputVariables, outp
         continue;
       }
       if (!validator2.evaluate(value).valid) {
-        issues.push(`${path} must be a variable binding (numeric type 1) or non-empty WorkflowFormulaAgent token array (numeric type 2).`);
+        issues.push("".concat(path, " must be a variable binding (numeric type 1) or non-empty WorkflowFormulaAgent token array (numeric type 2)."));
         continue;
       }
       const wrapper = value;
@@ -1064,7 +1064,7 @@ function validateAkAgentComponentValues(schema3, settings3, inputVariables, outp
       let sourceType = typeof variable5.Type === "string" ? variable5.Type : null;
       sourceType = useListFieldTypes && direction === "Inputs" ? akAgentListFieldValueType(sourceType) : sourceType === null ? null : { input: "text", input_number: "number", datepicker: "date", switch: "boolean", "file-upload": "file" }[sourceType] ?? sourceType;
       if (!target6 || binding3.valueType !== target6.type || sourceType !== target6.type)
-        issues.push(`${path} must reference an existing current Agent ${direction} variable with matching Type and valueType.`);
+        issues.push("".concat(path, " must reference an existing current Agent ").concat(direction, " variable with matching Type and valueType."));
     }
   }
   return issues;
@@ -1090,9 +1090,9 @@ function initializeAkAgentAccessAppResources(input2) {
   assertAccess(object5(resources3), "Access App Resources resources must be an object.");
   assertAccess(Object.keys(resources3).every((key2) => Object.hasOwn(masks, key2)), "Access App Resources contains an unsupported resource category.");
   const checkMask = (key2, value) => {
-    assertAccess(object5(value) && typeof value.permissions === "number" && Number.isInteger(value.permissions), `Access App Resources ${key2} permissions must be an integer.`);
+    assertAccess(object5(value) && typeof value.permissions === "number" && Number.isInteger(value.permissions), "Access App Resources ".concat(key2, " permissions must be an integer."));
     const permissions2 = value.permissions;
-    assertAccess(permissions2 >= 0 && permissions2 <= 2147483647 && (permissions2 & ~masks[key2]) === 0, `Access App Resources ${key2} has unsupported permissions ${permissions2}; allowed mask is ${masks[key2]}.`);
+    assertAccess(permissions2 >= 0 && permissions2 <= 2147483647 && (permissions2 & ~masks[key2]) === 0, "Access App Resources ".concat(key2, " has unsupported permissions ").concat(permissions2, "; allowed mask is ").concat(masks[key2], "."));
   };
   for (const key2 of Object.keys(masks)) {
     const config3 = resources3[key2];
@@ -1100,21 +1100,21 @@ function initializeAkAgentAccessAppResources(input2) {
       resources3[key2] = null;
       continue;
     }
-    assertAccess(object5(config3), `Access App Resources ${key2} must be an object.`);
-    assertAccess(!Object.hasOwn(config3, "permissions"), `Access App Resources ${key2}.permissions must be inside all or items.`);
+    assertAccess(object5(config3), "Access App Resources ".concat(key2, " must be an object."));
+    assertAccess(!Object.hasOwn(config3, "permissions"), "Access App Resources ".concat(key2, ".permissions must be inside all or items."));
     if (config3.all != null)
       checkMask(key2, config3.all);
     const items = config3.items;
-    assertAccess(items == null || Array.isArray(items), `Access App Resources ${key2}.items must be an array.`);
+    assertAccess(items == null || Array.isArray(items), "Access App Resources ".concat(key2, ".items must be an array."));
     const ids = /* @__PURE__ */ new Set();
     for (const item3 of items ?? []) {
-      assertAccess(object5(item3) && nonempty2(item3.id) && !ids.has(String(item3.id)), `Access App Resources ${key2}.items requires non-empty, unique resource IDs.`);
+      assertAccess(object5(item3) && nonempty2(item3.id) && !ids.has(String(item3.id)), "Access App Resources ".concat(key2, ".items requires non-empty, unique resource IDs."));
       ids.add(String(item3.id));
       checkMask(key2, item3);
     }
     const all = object5(config3.all) ? config3.all : void 0, preserveAll = all && Object.keys(all).some((k) => k !== "permissions");
     if (all && Number(all.permissions) > 0) {
-      assertAccess(!Array.isArray(items) || items.length === 0, `Access App Resources ${key2} must select either all or items, not both.`);
+      assertAccess(!Array.isArray(items) || items.length === 0, "Access App Resources ".concat(key2, " must select either all or items, not both."));
       delete config3.items;
     } else if (Array.isArray(items) && items.length > 0) {
       if (!preserveAll)
@@ -1148,13 +1148,13 @@ function akAgentSettingsContractIssues(value, definition, path, original, updati
   if (updating && sameAkAgentValue(value, original))
     return [];
   if (value == null)
-    return updating && definition.enum != null ? [`${path} must not be null.`] : [];
+    return updating && definition.enum != null ? ["".concat(path, " must not be null.")] : [];
   const type2 = definition.valueType;
   if (typeof type2 === "string" && !(type2 === "any" || type2 === "string" && typeof value === "string" || type2 === "boolean" && typeof value === "boolean" || type2 === "number" && typeof value === "number" || type2 === "object" && object6(value) || type2 === "array" && Array.isArray(value) || type2 === "enum" && !object6(value) && !Array.isArray(value)))
-    return [`${path} must be ${type2}.`];
+    return ["".concat(path, " must be ").concat(type2, ".")];
   const issues = [];
   if (object6(definition.enum) && !Object.hasOwn(definition.enum, typeof value === "string" ? value : JSON.stringify(value)))
-    issues.push(`${path} must be one of: ${Object.keys(definition.enum).join(", ")}.`);
+    issues.push("".concat(path, " must be one of: ").concat(Object.keys(definition.enum).join(", "), "."));
   if (object6(value) && object6(definition.properties)) {
     for (const [key2, contract3] of Object.entries(definition.properties))
       if (object6(contract3) && Object.hasOwn(value, key2))
@@ -1163,7 +1163,7 @@ function akAgentSettingsContractIssues(value, definition, path, original, updati
   if (Array.isArray(value) && object6(definition.items))
     value.forEach((item3, index2) => {
       if (item3 != null)
-        issues.push(...akAgentSettingsContractIssues(item3, definition.items, `${path}[${index2}]`));
+        issues.push(...akAgentSettingsContractIssues(item3, definition.items, "".concat(path, "[").concat(index2, "]")));
     });
   return issues;
 }
@@ -1172,7 +1172,7 @@ function akAgentToolSettingsIssues(subType, settings3, baseline, accessAppResour
   if (!object6(settings3))
     return ["Settings must be an object."];
   if (subType < 1 || subType > 11)
-    return [`Unsupported Tool SubType ${subType}.`];
+    return ["Unsupported Tool SubType ".concat(subType, ".")];
   const runType = elementText(settings3.runType), userType = elementText(settings3.userType), data2 = settings3.Data;
   if (baseline && changed3("runType") && !(typeof settings3.runType === "string" && ["1", "2"].includes(runType)))
     issues.push("Settings.runType must be '1' or '2'.");
@@ -1189,7 +1189,7 @@ function akAgentToolSettingsIssues(subType, settings3, baseline, accessAppResour
   if (subType === 7) {
     for (const key2 of ["method", "address"])
       if (changed3(key2) && !nonempty3(settings3[key2]))
-        issues.push(`Call API requires Settings.${key2}.`);
+        issues.push("Call API requires Settings.".concat(key2, "."));
   }
   if (subType === 8 && changed3("baseurl", "schema") && !nonempty3(settings3.baseurl))
     issues.push("Call REST API requires Settings.baseurl; ask the customer to supply it when absent from schema.");
@@ -1206,7 +1206,7 @@ function akAgentToolSettingsIssues(subType, settings3, baseline, accessAppResour
     issues.push("Generate Document template mode requires at least one templateFiles entry with source field bindings.");
   const shape2 = (vars, name) => vars.forEach((v, i) => {
     if (!(object6(v) && nonempty3(v.Id) && nonempty3(v.Name) && nonempty3(v.Type) && ["1", "2"].includes(elementText(v.FillType))))
-      issues.push(`Settings.${name}[${i}] must include Id, Name, Type, and FillType ('1' or '2').`);
+      issues.push("Settings.".concat(name, "[").concat(i, "] must include Id, Name, Type, and FillType ('1' or '2')."));
   });
   const inputs = settings3.Inputs, outputs = settings3.Outputs;
   if (changed3("Inputs")) {
@@ -1219,7 +1219,7 @@ function akAgentToolSettingsIssues(subType, settings3, baseline, accessAppResour
     for (const input2 of inputs) {
       const types2 = ["text", "number", "boolean", "date", "img", "file", "richtext"];
       if (object6(input2) && Object.hasOwn(input2, "Type") && !types2.includes(elementText(input2.Type)))
-        issues.push(`Call API input Type '${elementText(input2.Type)}' is unsupported. Use one of: ${types2.join(", ")}.`);
+        issues.push("Call API input Type '".concat(elementText(input2.Type), "' is unsupported. Use one of: ").concat(types2.join(", "), "."));
     }
   if (changed3("runType", "Outputs") && runType === "1") {
     if (!Array.isArray(outputs))
@@ -1236,9 +1236,9 @@ function akAgentToolSettingsIssues(subType, settings3, baseline, accessAppResour
   }
   const fixed2 = (vars, expected, name) => {
     if (!Array.isArray(vars) || vars.length !== expected.length)
-      issues.push(`Settings.${name} must contain exactly these fixed IDs: ${expected.join(", ")}.`);
+      issues.push("Settings.".concat(name, " must contain exactly these fixed IDs: ").concat(expected.join(", "), "."));
     else if (!expected.every((id10, i) => object6(vars[i]) && vars[i].Id === id10))
-      issues.push(`Settings.${name} IDs and order must be: ${expected.join(", ")}.`);
+      issues.push("Settings.".concat(name, " IDs and order must be: ").concat(expected.join(", "), "."));
   };
   const inputIds = subType === 3 ? ["Filters", "Fields", "Sorts", "PageNumber", "PageSize"] : [5, 6].includes(subType) ? ["ListDataID"] : subType === 11 && settings3.generateMode !== "template" ? ["Content"] : [];
   if (inputIds.length && changed3("Inputs", "generateMode")) {
@@ -1301,9 +1301,9 @@ function validateCompleteAkAgentArtifact(value, copilot, resources3, baseline) {
     const changed3 = (...keys) => !original || keys.some((k) => Object.hasOwn(old, k) !== Object.hasOwn(settings3, k) || !sameAkAgentValue(old[k], settings3[k]));
     if (copilot && changed3("resType", "messageToDisplay") && (changed3("resType") && !(typeof settings3.resType === "string" && ["1", "2", "3"].includes(settings3.resType)) || settings3.resType === "3" && !nonempty4(settings3.messageToDisplay)))
       return { code: "agent_component_settings_invalid", message: "Copilot Tool responses require resType 1, 2 or 3; mode 3 requires messageToDisplay.", componentId: component3.ID };
-    const path = `schemas/akagent/components/subtype-${component3.SubType}.schema.json`;
+    const path = "schemas/akagent/components/subtype-".concat(component3.SubType, ".schema.json");
     if (!resources3.some((r) => r.relativePath === path))
-      return { code: "agent_component_schema_unavailable", message: `Settings schema for Tool SubType ${component3.SubType} is unavailable.`, subType: component3.SubType };
+      return { code: "agent_component_schema_unavailable", message: "Settings schema for Tool SubType ".concat(component3.SubType, " is unavailable."), subType: component3.SubType };
     const schemaDocument = requireFixedResource(resources3, path, "Schema");
     const valuePath = "schemas/akagent/components/variable-value.schema.json";
     if (!resources3.some((r) => r.relativePath === valuePath))
@@ -1322,13 +1322,13 @@ function validateCompleteAkAgentArtifact(value, copilot, resources3, baseline) {
       return { code: "agent_component_settings_invalid", message: issues[0], componentId: component3.ID, issues };
     const configurations = JSON.parse(schemaDocument.content).configurations;
     if (!object7(configurations))
-      throw new Error(`Component schema '${path}' must define configurations.`);
+      throw new Error("Component schema '".concat(path, "' must define configurations."));
     const schemaIssues = akAgentSettingsContractIssues(settings3, { valueType: "object", properties: configurations }, "Settings", old, original != null);
     if (schemaIssues.length)
-      return { code: "agent_component_settings_invalid", message: `Tool component SubType ${component3.SubType} settings do not match its subtype schema.`, componentId: component3.ID, issues: schemaIssues };
+      return { code: "agent_component_settings_invalid", message: "Tool component SubType ".concat(component3.SubType, " settings do not match its subtype schema."), componentId: component3.ID, issues: schemaIssues };
     const contractIssues = akAgentToolSettingsIssues(component3.SubType, settings3, old);
     if (contractIssues.length)
-      return { code: "agent_component_settings_invalid", message: `Tool component SubType ${component3.SubType} settings do not match its subtype contract.`, componentId: component3.ID, issues: contractIssues };
+      return { code: "agent_component_settings_invalid", message: "Tool component SubType ".concat(component3.SubType, " settings do not match its subtype contract."), componentId: component3.ID, issues: contractIssues };
   }
   return null;
 }
@@ -1343,7 +1343,7 @@ function nativeNodeObject(node2) {
   for (const property2 of node2.enumerateObject()) {
     const name = property2.name;
     if (object24.has(name))
-      throw new NativeJsonValueError("ArgumentException", `An item with the same key has already been added. Key: ${name} (Parameter 'key')`, void 0, "key");
+      throw new NativeJsonValueError("ArgumentException", "An item with the same key has already been added. Key: ".concat(name, " (Parameter 'key')"), void 0, "key");
     object24.set(name, property2.value);
   }
   return object24;
@@ -1362,7 +1362,7 @@ function writeNativeJsonNode(node2, encoder = "basic-latin", maxDepth = 1e3) {
     if (node3 instanceof NativeJsonElement)
       return node3.write(encoder, { maxDepth, initialDepth: depth });
     if ((node3 instanceof Map || Array.isArray(node3)) && depth >= maxDepth)
-      throw new NativeJsonValueError("InvalidOperationException", `CurrentDepth (${depth}) is equal to or larger than the maximum allowed depth of ${maxDepth}. Cannot write the next JSON object or array.`, nativeJsonRethrowableExceptionSource);
+      throw new NativeJsonValueError("InvalidOperationException", "CurrentDepth (".concat(depth, ") is equal to or larger than the maximum allowed depth of ").concat(maxDepth, ". Cannot write the next JSON object or array."), nativeJsonRethrowableExceptionSource);
     if (node3 instanceof Map)
       return "{" + [...node3].map(([key2, value]) => serializeNativeJsonString(key2, encoder) + ":" + encode3(value, depth + 1)).join(",") + "}";
     if (Array.isArray(node3))
@@ -1418,7 +1418,7 @@ function nativeJsonNodeToString(node2) {
 function writeIndented(node2, depth) {
   const type2 = kind2(node2), padding = "  ".repeat(depth), inner = padding + "  ";
   if ((type2 === "Object" || type2 === "Array") && depth >= 1e3)
-    throw new NativeJsonValueError("InvalidOperationException", `CurrentDepth (${depth}) is equal to or larger than the maximum allowed depth of 1000. Cannot write the next JSON object or array.`, nativeJsonRethrowableExceptionSource);
+    throw new NativeJsonValueError("InvalidOperationException", "CurrentDepth (".concat(depth, ") is equal to or larger than the maximum allowed depth of 1000. Cannot write the next JSON object or array."), nativeJsonRethrowableExceptionSource);
   if (type2 === "Object") {
     const entries2 = node2 instanceof Map ? [...node2] : [...node2.enumerateObject()].map((property2) => [property2.name, property2.value]);
     return entries2.length ? "{\n" + entries2.map(([name, value]) => inner + serializeNativeJsonString(name) + ": " + writeIndented(value, depth + 1)).join(",\n") + "\n" + padding + "}" : "{}";
@@ -1560,7 +1560,7 @@ function validateFilters(filters, fieldNames, access) {
   const required3 = (node2, name) => {
     const value = access.string(node2.get(name));
     if (value === void 0 || isBuilderWhitespace(value))
-      invalid(`Filter ${name} must be a non-empty string.`);
+      invalid("Filter ".concat(name, " must be a non-empty string."));
     return value;
   };
   const visit = (nodes2, depth) => {
@@ -1587,14 +1587,14 @@ function validateFilters(filters, fieldNames, access) {
       }
       const field3 = required3(filter2, "left");
       if (!fieldNames.has(field3))
-        invalid(`Filter field '${field3}' is not a FieldName in the selected list.`);
+        invalid("Filter field '".concat(field3, "' is not a FieldName in the selected list."));
       const op = required3(filter2, "op");
       if (!isNativeDataFilterOperator(op))
-        invalid(`Unsupported filter operator '${op}'.`);
+        invalid("Unsupported filter operator '".concat(op, "'."));
       const right = filter2.get("right");
       if (!nativeDataFilterRequiresRightOperand(op)) {
         if (!access.nil(right))
-          invalid(`Operator '${op}' does not accept a right operand.`);
+          invalid("Operator '".concat(op, "' does not accept a right operand."));
         continue;
       }
       const mode = filter2.get("showCus");
@@ -2047,7 +2047,7 @@ function prepareAkAgentUpdate(input2) {
       variables2([edit.value], "edit.value");
       const values3 = definition.Draft[edit.direction];
       requireValue(!values3.some((value) => value.id === edit.value.id), "AkAgentDuplicateVariable", "edit.value.id");
-      path = `/Draft/${edit.direction}/${values3.length}`;
+      path = "/Draft/".concat(edit.direction, "/").concat(values3.length);
       values3.push(structuredClone(edit.value));
     } else if (edit.kind === "Suggestions") {
       exact(edit, ["kind", "value"], [], "edit");
@@ -3970,12 +3970,12 @@ function validateFilterDomain(nodes2, fields2, dateEnvironment, allowRelativeDat
       orderedDates(parts2[0], parts2[1], dateEnvironment);
     } else if (filterNumericTypes.includes(type2)) {
       if (!finiteNumericOperand(node2.right))
-        throw new FilterSourceError("InvalidNumber", "right", `Invalid operand for field '${field3.fieldName}' of type '${field3.type}'.`);
+        throw new FilterSourceError("InvalidNumber", "right", "Invalid operand for field '".concat(field3.fieldName, "' of type '").concat(field3.type, "'."));
     } else if (filterDateTypes.includes(type2))
-      dateParts(node2.right, dateEnvironment, `Invalid operand for field '${field3.fieldName}' of type '${field3.type}'.`, node2);
+      dateParts(node2.right, dateEnvironment, "Invalid operand for field '".concat(field3.fieldName, "' of type '").concat(field3.type, "'."), node2);
     else if (["boolean", "bool", "switch"].includes(type2)) {
       if (!booleanOperand(node2.right))
-        throw new FilterSourceError("InvalidBoolean", "right", `Invalid operand for field '${field3.fieldName}' of type '${field3.type}'.`);
+        throw new FilterSourceError("InvalidBoolean", "right", "Invalid operand for field '".concat(field3.fieldName, "' of type '").concat(field3.type, "'."));
     } else if (filterScalarTextTypes.includes(type2) || filterReferenceTypes.includes(type2))
       requireValue(typeof node2.right === "string", "StringOperandRequired", "right");
   }

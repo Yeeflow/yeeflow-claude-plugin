@@ -1,7 +1,7 @@
-import "./chunk-EQ6RBMBE-part4.js";
-import { assertJson, object, requireFixedResource, deepFreeze, dashboardControlTypes, dashboardActionSteps, requireFixedResources, requireValue, canonicalJson, exact, int64, dashboardStepTypes, dashboardCollectionStepTypes, text, hasDashboardSourceExtension, contentDigest, sha256, validateResourceContents, trimBuilderWhitespace, parseNativeGuidExact, ProtocolError, serializeProviderJsonNode, materializeProviderJson, parseNativeJson, NativeJsonValueError, NativeJsonParseError, NativeSchemaBuildError, isBuilderWhitespace, nativeUnicodeRanges, serializeNativeJsonString, ordinalIgnoreCaseKey } from "./chunk-EQ6RBMBE-part2.js";
-import { controlTreeEntries, validateDashboardTableSource, validateDashboardChartSource, validateDataReportSource, validateControlIds, compileViewFilterSchema, validateFilterDomain, diffViewPaths, checkAppExecutionTarget, dashboardSaveContractHash, prepareDataReportUpdate, validateOfflineDataReportCandidate, prepareDataReport, validateDataReport, validateDataReportResources } from "./chunk-EQ6RBMBE-part4.js";
-import { compileJsonSchema, compileNativeJsonSchema, getNativeSchemaLeafIssues } from "./chunk-EQ6RBMBE-part3.js";
+import "./chunk-5XZBM7YQ-part4.js";
+import { assertJson, object, requireFixedResource, deepFreeze, dashboardControlTypes, dashboardActionSteps, requireFixedResources, requireValue, canonicalJson, exact, int64, dashboardStepTypes, dashboardCollectionStepTypes, text, hasDashboardSourceExtension, contentDigest, sha256, validateResourceContents, trimBuilderWhitespace, parseNativeGuidExact, ProtocolError, serializeProviderJsonNode, materializeProviderJson, parseNativeJson, NativeJsonValueError, NativeJsonParseError, NativeSchemaBuildError, isBuilderWhitespace, nativeUnicodeRanges, serializeNativeJsonString, ordinalIgnoreCaseKey, NativeJsonDateTimeOffsetValue, getNativeJsonString, nativeJsonRethrowableExceptionSource } from "./chunk-5XZBM7YQ-part2.js";
+import { controlTreeEntries, validateDashboardTableSource, validateDashboardChartSource, validateDataReportSource, validateControlIds, compileViewFilterSchema, validateFilterDomain, diffViewPaths, checkAppExecutionTarget, dashboardSaveContractHash, prepareDataReportUpdate, validateOfflineDataReportCandidate, prepareDataReport, validateDataReport, validateDataReportResources } from "./chunk-5XZBM7YQ-part4.js";
+import { compileJsonSchema, compileNativeJsonSchema, getNativeSchemaLeafIssues } from "./chunk-5XZBM7YQ-part3.js";
 
 
 // dist/core/domains/form/structure.js
@@ -12,25 +12,25 @@ function validateFormControlStructure(controls3, path, requireIds = true) {
   const errors = [], ids = /* @__PURE__ */ new Set();
   function visit(nodes2, parentPath) {
     for (let index2 = 0; index2 < nodes2.length; index2++) {
-      const node2 = nodes2[index2], location = `${parentPath}[${index2}]`;
+      const node2 = nodes2[index2], location = "".concat(parentPath, "[").concat(index2, "]");
       if (!record(node2)) {
-        errors.push(`${location} must be an object.`);
+        errors.push("".concat(location, " must be an object."));
         continue;
       }
       if (!nonblank(node2.type))
-        errors.push(`${location} must contain a non-empty type.`);
+        errors.push("".concat(location, " must contain a non-empty type."));
       if (requireIds) {
         if (!nonblank(node2.id))
-          errors.push(`${location} must contain a non-empty id.`);
+          errors.push("".concat(location, " must contain a non-empty id."));
         else if (ids.has(node2.id))
-          errors.push(`Duplicate control id '${node2.id}'.`);
+          errors.push("Duplicate control id '".concat(node2.id, "'."));
         else
           ids.add(node2.id);
       }
       if (Array.isArray(node2.children))
-        visit(node2.children, `${location}['children']`);
+        visit(node2.children, "".concat(location, "['children']"));
       else if (present(node2.children))
-        errors.push(`${location}['children'] must be an array.`);
+        errors.push("".concat(location, "['children'] must be an array."));
     }
   }
   visit(controls3, path);
@@ -120,14 +120,14 @@ function validateCompleteDashboardForm(input2, resources3, isNew = false) {
     if (vars == null)
       continue;
     if (!Array.isArray(vars)) {
-      errors.push(`$['${property2}'] must be an array or null.`);
+      errors.push("$['".concat(property2, "'] must be an array or null."));
       continue;
     }
     const ids = /* @__PURE__ */ new Set();
     for (const v of vars) {
       const id10 = object8(v) ? v.id : void 0;
       if (!nonempty5(id10) || ids.has(String(id10)))
-        errors.push(`$['${property2}'] contains a missing or duplicate id.`);
+        errors.push("$['".concat(property2, "'] contains a missing or duplicate id."));
       else
         ids.add(String(id10));
     }
@@ -260,7 +260,7 @@ var unsupportedReactHooks = [
   "useInsertionEffect"
 ];
 function unsupportedHook(script) {
-  return unsupportedReactHooks.find((hook) => new RegExp(`(?:\\.\\s*|\\[\\s*['"]|\\b)${hook}(?:['"]\\s*\\])?\\s*\\)?\\s*\\(`).test(script));
+  return unsupportedReactHooks.find((hook) => new RegExp("(?:\\.\\s*|\\[\\s*['\"]|\\b)".concat(hook, "(?:['\"]\\s*\\])?\\s*\\)?\\s*\\(")).test(script));
 }
 function removeDashboardControl(page2, controlId) {
   const update2 = (children3, prefix4) => {
@@ -269,10 +269,10 @@ function removeDashboardControl(page2, controlId) {
     const index2 = children3.findIndex((control) => control.id === controlId);
     if (index2 >= 0) {
       children3.splice(index2, 1);
-      return `${prefix4}/${index2}`;
+      return "".concat(prefix4, "/").concat(index2);
     }
     for (let index3 = 0; index3 < children3.length; index3++) {
-      const path = update2(children3[index3].children, `${prefix4}/${index3}/children`);
+      const path = update2(children3[index3].children, "".concat(prefix4, "/").concat(index3, "/children"));
       if (path)
         return path;
     }
@@ -914,7 +914,7 @@ function validateDashboardPage(definition, target6, source2, resources3, baselin
         requireValue(typeof script === "string" && script.trim().length > 0, "DashboardCustomCodeRequired", path + "/attrs/codein-script");
         const hook = unsupportedHook(script);
         if (hook)
-          requireValue(false, "DashboardCustomCodeUnsupportedReactHook", `${path}/attrs/codein-script (controlId=${c.id}, React.${hook})`);
+          requireValue(false, "DashboardCustomCodeUnsupportedReactHook", "".concat(path, "/attrs/codein-script (controlId=").concat(c.id, ", React.").concat(hook, ")"));
         metadataProjection({ attrs: { "codein-script": script } }, { properties: resource(resources3, "schemas/control/codein/schema.json").configurations }, path, resources3);
       }
     }
@@ -1793,7 +1793,7 @@ function taskOutcome(conditions) {
       continue;
     const decoded = right.replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
     for (const outcome of ["Approved", "Rejected", "Completed"])
-      if (decoded.includes(`data="${outcome}"`))
+      if (decoded.includes('data="'.concat(outcome, '"')))
         return outcome;
   }
   return void 0;
@@ -1808,9 +1808,9 @@ function evaluateWorkflowTopology(elements2, aliasesById = {}, requiredNodeTypes
     errors.push("Graph element ids must be unique.");
   for (const element14 of descendants) {
     if (!element14.resourceid?.trim())
-      errors.push(`Graph element '${element14.id}' must have a non-empty resourceid.`);
+      errors.push("Graph element '".concat(element14.id, "' must have a non-empty resourceid."));
     else if (element14.id !== element14.resourceid)
-      errors.push(`Graph element '${element14.id}' must use the same id and resourceid.`);
+      errors.push("Graph element '".concat(element14.id, "' must use the same id and resourceid."));
   }
   if (errors.length)
     return { valid: false, errors };
@@ -1820,24 +1820,24 @@ function evaluateWorkflowTopology(elements2, aliasesById = {}, requiredNodeTypes
     errors.push("The graph must contain at least one workflow node.");
   for (const start of nodes2.filter((n) => stencil(n) === "StartNoneEvent"))
     if (flows.some((f) => f.target?.id === start.id))
-      errors.push(`StartNoneEvent '${alias2(start.id)}' must not have incoming SequenceFlows. Recall and resubmission are platform-native behavior and must not be modeled as a connection back to StartNoneEvent.`);
+      errors.push("StartNoneEvent '".concat(alias2(start.id), "' must not have incoming SequenceFlows. Recall and resubmission are platform-native behavior and must not be modeled as a connection back to StartNoneEvent."));
   for (const flow of flows) {
     const source2 = flow.source?.id, target6 = flow.target?.id;
     if (!source2 || !nodesById.has(source2))
-      errors.push(`SequenceFlow '${flow.id}' has an invalid source.`);
+      errors.push("SequenceFlow '".concat(flow.id, "' has an invalid source."));
     else if (!nodesById.get(source2).outgoing?.some((r) => r.id === flow.id))
-      errors.push(`SequenceFlow '${flow.id}' is missing from its source outgoing references.`);
+      errors.push("SequenceFlow '".concat(flow.id, "' is missing from its source outgoing references."));
     if (!target6 || !nodesById.has(target6))
-      errors.push(`SequenceFlow '${flow.id}' has an invalid target.`);
+      errors.push("SequenceFlow '".concat(flow.id, "' has an invalid target."));
     else if (!nodesById.get(target6).incoming?.some((r) => r.id === flow.id))
-      errors.push(`SequenceFlow '${flow.id}' is missing from its target incoming references.`);
+      errors.push("SequenceFlow '".concat(flow.id, "' is missing from its target incoming references."));
     const conditions = array(flow.properties.conditioninfo), keys = conditions.filter((c) => c && typeof c === "object").map((c) => str(c.key));
     if (keys.some((k) => !k?.trim()) || new Set(keys).size !== keys.length)
-      errors.push(`SequenceFlow '${flow.id}' condition keys must be nonempty and unique.`);
+      errors.push("SequenceFlow '".concat(flow.id, "' condition keys must be nonempty and unique."));
     conditions.forEach((condition, i) => {
       for (const operand2 of ["left", "right"])
         if (typeof condition[operand2] === "string" && !condition[operand2].trim())
-          errors.push(`SequenceFlow '${flow.id}' conditioninfo[${i}].${operand2} must be populated through workflow_nodes_delegate_expression.`);
+          errors.push("SequenceFlow '".concat(flow.id, "' conditioninfo[").concat(i, "].").concat(operand2, " must be populated through workflow_nodes_delegate_expression."));
     });
   }
   const pairs = /* @__PURE__ */ new Map();
@@ -1848,28 +1848,28 @@ function evaluateWorkflowTopology(elements2, aliasesById = {}, requiredNodeTypes
     }
   for (const pair of pairs.values())
     if (pair.length > 1)
-      errors.push(`SequenceFlows '${pair.map((n) => alias2(n.id)).sort().join("', '")}' connect the same source and target. Two workflow nodes may have at most one directed SequenceFlow between them.`);
+      errors.push("SequenceFlows '".concat(pair.map((n) => alias2(n.id)).sort().join("', '"), "' connect the same source and target. Two workflow nodes may have at most one directed SequenceFlow between them."));
   for (const node2 of nodes2) {
     for (const reference of node2.incoming ?? [])
       if (!flowsById.has(reference.id) || flowsById.get(reference.id).target?.id !== node2.id)
-        errors.push(`Node '${node2.id}' has an invalid incoming reference '${reference.id}'.`);
+        errors.push("Node '".concat(node2.id, "' has an invalid incoming reference '").concat(reference.id, "'."));
     for (const reference of node2.outgoing ?? []) {
       const root = flowsById.get(reference.id), child2 = array(node2.children).find((n) => stencil(n) === "SequenceFlow" && n.id === reference.id && n.source?.id === node2.id && n.source?.port === "start");
       if (!(root?.source?.id === node2.id || stencil(node2) === "LoopBody" && child2))
-        errors.push(`Node '${node2.id}' has an invalid outgoing reference '${reference.id}'.`);
+        errors.push("Node '".concat(node2.id, "' has an invalid outgoing reference '").concat(reference.id, "'."));
     }
   }
   const positions = /* @__PURE__ */ new Map();
   for (const node2 of nodes2) {
     if (!node2.position || node2.position.x === void 0 || node2.position.y === void 0) {
-      errors.push(`Node '${alias2(node2.id)}' has no position.`);
+      errors.push("Node '".concat(alias2(node2.id), "' has no position."));
       continue;
     }
     const key2 = JSON.stringify([node2.position.x, node2.position.y]);
     positions.set(key2, [...positions.get(key2) ?? [], node2]);
   }
   for (const group2 of [...positions.values()].filter((g) => g.length > 1).sort((a, b) => a[0].position.x - b[0].position.x || a[0].position.y - b[0].position.y))
-    errors.push(`Workflow nodes '${group2.map((n) => alias2(n.id)).sort().join("', '")}' share position (${group2[0].position.x}, ${group2[0].position.y}).`);
+    errors.push("Workflow nodes '".concat(group2.map((n) => alias2(n.id)).sort().join("', '"), "' share position (").concat(group2[0].position.x, ", ").concat(group2[0].position.y, ")."));
   for (const task2 of nodes2.filter((n) => ["CandidateTask", "MultiAssignmentTask"].includes(stencil(n)))) {
     const type2 = task2.properties.tasktype ?? task2.properties["tasktype "];
     if (!["approve", "complete"].includes(String(type2)))
@@ -1882,13 +1882,13 @@ function evaluateWorkflowTopology(elements2, aliasesById = {}, requiredNodeTypes
       const compatible = type2 === "approve" ? ["Approved", "Rejected"].includes(outcome ?? "") : outcome === "Completed";
       const matching = conditions.some((c) => c.op === "s.=" && c.group === "string" && typeof c.left === "string" && typeof c.right === "string" && matchesTaskOutcome(c.left, c.right, task2.id, outcome ?? ""));
       if (!compatible || !matching)
-        errors.push(`Outgoing SequenceFlow '${alias2(flow.id)}' from ${stencil(task2)} '${alias2(task2.id)}' with tasktype '${type2}' must contain an s.=/string condition comparing that task's Outcome with the explicit business taskOutcome ${type2 === "approve" ? "Approved or Rejected." : "Completed."}`);
+        errors.push("Outgoing SequenceFlow '".concat(alias2(flow.id), "' from ").concat(stencil(task2), " '").concat(alias2(task2.id), "' with tasktype '").concat(type2, "' must contain an s.=/string condition comparing that task's Outcome with the explicit business taskOutcome ").concat(type2 === "approve" ? "Approved or Rejected." : "Completed."));
     }
   }
   for (const flow of flows) {
     const source2 = nodesById.get(flow.source?.id ?? ""), target6 = nodesById.get(flow.target?.id ?? "");
     if (source2 && target6 && ["CandidateTask", "MultiAssignmentTask"].includes(stencil(source2)) && stencil(target6) === "EndRejectEvent" && (source2.properties.tasktype ?? source2.properties["tasktype "]) === "approve" && taskOutcome(array(flow.properties.conditioninfo)) !== "Rejected")
-      errors.push(`SequenceFlow '${alias2(flow.id)}' targets EndRejectEvent directly from task '${alias2(source2.id)}', so an approval task route must use taskOutcome Rejected.`);
+      errors.push("SequenceFlow '".concat(alias2(flow.id), "' targets EndRejectEvent directly from task '").concat(alias2(source2.id), "', so an approval task route must use taskOutcome Rejected."));
   }
   for (const task2 of nodes2.filter((n) => ["CandidateTask", "MultiAssignmentTask"].includes(stencil(n)))) {
     const groups = /* @__PURE__ */ new Map();
@@ -1899,16 +1899,16 @@ function evaluateWorkflowTopology(elements2, aliasesById = {}, requiredNodeTypes
     }
     for (const [outcome, group2] of groups)
       if (group2.length > 1)
-        errors.push(`Task '${alias2(task2.id)}' has multiple SequenceFlows '${group2.map((n) => alias2(n.id)).sort().join("', '")}' gated only by the same taskOutcome ${outcome}. Add distinct business conditions or keep only one route. If one route represents rejection, create the source with tasktype 'approve' and use taskOutcome Rejected.`);
+        errors.push("Task '".concat(alias2(task2.id), "' has multiple SequenceFlows '").concat(group2.map((n) => alias2(n.id)).sort().join("', '"), "' gated only by the same taskOutcome ").concat(outcome, ". Add distinct business conditions or keep only one route. If one route represents rejection, create the source with tasktype 'approve' and use taskOutcome Rejected."));
   }
   const ordinary = reachable(nodes2.filter((n) => stencil(n) === "StartNoneEvent").map((n) => n.id), flows);
   for (const signal of nodes2.filter((n) => stencil(n) === "SignalEvent")) {
     const branch = reachable([signal.id], flows), shared = [...branch].filter((id10) => ordinary.has(id10)).map(alias2).sort();
     if (shared.length)
-      errors.push(`SignalEvent branch '${alias2(signal.id)}' shares node(s) '${shared.join("', '")}' with an ordinary StartNoneEvent branch. SignalEvent branches must be independent and may not merge into ordinary branches.`);
+      errors.push("SignalEvent branch '".concat(alias2(signal.id), "' shares node(s) '").concat(shared.join("', '"), "' with an ordinary StartNoneEvent branch. SignalEvent branches must be independent and may not merge into ordinary branches."));
     const ends2 = [...branch].filter((id10) => id10 !== signal.id && ["EndNoneEvent", "EndRejectEvent"].includes(stencil(nodesById.get(id10)))).map(alias2).sort();
     if (ends2.length)
-      errors.push(`SignalEvent branch '${alias2(signal.id)}' reaches end event(s) '${ends2.join("', '")}'. SignalEvent branches must terminate naturally at their final business node without EndNoneEvent or EndRejectEvent.`);
+      errors.push("SignalEvent branch '".concat(alias2(signal.id), "' reaches end event(s) '").concat(ends2.join("', '"), "'. SignalEvent branches must terminate naturally at their final business node without EndNoneEvent or EndRejectEvent."));
   }
   const ends = /* @__PURE__ */ new Map();
   for (const node2 of nodes2.filter((n) => stencil(n) === "EndNoneEvent")) {
@@ -1918,80 +1918,80 @@ function evaluateWorkflowTopology(elements2, aliasesById = {}, requiredNodeTypes
   }
   for (const group2 of ends.values())
     if (group2.length > 1)
-      errors.push(`Equivalent normal end nodes '${group2.map((n) => alias2(n.id)).sort().join("', '")}' are redundant. Route their incoming SequenceFlows to one shared EndNoneEvent and remove the other end nodes.`);
+      errors.push("Equivalent normal end nodes '".concat(group2.map((n) => alias2(n.id)).sort().join("', '"), "' are redundant. Route their incoming SequenceFlows to one shared EndNoneEvent and remove the other end nodes."));
   const loops = nodes2.filter((n) => stencil(n) === "Loop"), bodies = nodes2.filter((n) => stencil(n) === "LoopBody"), paired = /* @__PURE__ */ new Map();
   const connectors = (business, connections) => {
     const selected = business.filter((n) => stencil(n) === "Connector").sort((a, b) => alias2(a.id) < alias2(b.id) ? -1 : alias2(a.id) > alias2(b.id) ? 1 : 0);
     for (const node2 of selected)
       if (connections.filter((f) => f.target?.id === node2.id).length < 2)
-        errors.push(`Connector '${alias2(node2.id)}' must merge at least two incoming SequenceFlows.`);
+        errors.push("Connector '".concat(alias2(node2.id), "' must merge at least two incoming SequenceFlows."));
     for (const node2 of selected)
       if (!connections.some((f) => f.source?.id === node2.id))
-        errors.push(`Connector '${alias2(node2.id)}' must have at least one outgoing SequenceFlow; it cannot be a terminal or no-op placeholder.`);
+        errors.push("Connector '".concat(alias2(node2.id), "' must have at least one outgoing SequenceFlow; it cannot be a terminal or no-op placeholder."));
   };
   for (const loop of loops) {
     const ref = str(loop.bodyRef);
     if (!ref?.trim() || !bodies.some((n) => n.id === ref)) {
-      errors.push(`Loop '${alias2(loop.id)}' bodyRef must reference a top-level LoopBody node.`);
+      errors.push("Loop '".concat(alias2(loop.id), "' bodyRef must reference a top-level LoopBody node."));
       continue;
     }
     if (paired.has(ref))
-      errors.push(`LoopBody '${alias2(ref)}' is referenced by both Loop '${paired.get(ref)}' and Loop '${alias2(loop.id)}'. Each LoopBody may be paired with exactly one Loop.`);
+      errors.push("LoopBody '".concat(alias2(ref), "' is referenced by both Loop '").concat(paired.get(ref), "' and Loop '").concat(alias2(loop.id), "'. Each LoopBody may be paired with exactly one Loop."));
     else
       paired.set(ref, alias2(loop.id));
   }
   for (const body of bodies) {
     if (!paired.has(body.id))
-      errors.push(`LoopBody '${alias2(body.id)}' must be referenced by exactly one Loop.bodyRef.`);
+      errors.push("LoopBody '".concat(alias2(body.id), "' must be referenced by exactly one Loop.bodyRef."));
     const children3 = array(body.children), business = children3.filter((n) => stencil(n) !== "SequenceFlow"), connections = children3.filter((n) => stencil(n) === "SequenceFlow");
     if (!business.length)
-      errors.push(`LoopBody '${alias2(body.id)}' must contain at least one child business node.`);
+      errors.push("LoopBody '".concat(alias2(body.id), "' must contain at least one child business node."));
     for (const child2 of workflowGraphElements(children3)) {
       if (["EndNoneEvent", "EndRejectEvent"].includes(stencil(child2)))
-        errors.push(`LoopBody '${alias2(body.id)}' children must not contain End Events.`);
+        errors.push("LoopBody '".concat(alias2(body.id), "' children must not contain End Events."));
       if (stencil(child2) === "StartNoneEvent")
-        errors.push(`LoopBody '${alias2(body.id)}' children must not contain StartNoneEvent; the LoopBody is the entry node.`);
+        errors.push("LoopBody '".concat(alias2(body.id), "' children must not contain StartNoneEvent; the LoopBody is the entry node."));
       if (["Loop", "LoopBody"].includes(stencil(child2)))
-        errors.push(`LoopBody '${alias2(body.id)}' children must not contain nested ${stencil(child2)} nodes.`);
+        errors.push("LoopBody '".concat(alias2(body.id), "' children must not contain nested ").concat(stencil(child2), " nodes."));
     }
     if (business.length && !connections.some((f) => f.source?.id === body.id && business.some((n) => n.id === f.target?.id)))
-      errors.push(`LoopBody '${alias2(body.id)}' must start its child workflow with a SequenceFlow from the LoopBody to a child business node.`);
+      errors.push("LoopBody '".concat(alias2(body.id), "' must start its child workflow with a SequenceFlow from the LoopBody to a child business node."));
     const childIds = new Set(business.map((child2) => child2.id));
     for (const flow of connections) {
       if (!(flow.source?.id === body.id || childIds.has(flow.source?.id ?? "")) || !childIds.has(flow.target?.id ?? ""))
-        errors.push(`LoopBody '${alias2(body.id)}' SequenceFlow '${alias2(flow.id)}' must stay inside its loop body.`);
+        errors.push("LoopBody '".concat(alias2(body.id), "' SequenceFlow '").concat(alias2(flow.id), "' must stay inside its loop body."));
     }
     const reachableChildren = reachable([body.id], connections);
     for (const child2 of business)
       if (!reachableChildren.has(child2.id))
-        errors.push(`LoopBody '${alias2(body.id)}' child '${alias2(child2.id)}' must be reachable from the loop body entry.`);
+        errors.push("LoopBody '".concat(alias2(body.id), "' child '").concat(alias2(child2.id), "' must be reachable from the loop body entry."));
     connectors(business, connections);
     for (const flow of connections.filter((f) => f.source?.id === body.id && f.source?.port !== "start"))
-      errors.push(`LoopBody '${alias2(body.id)}' outgoing SequenceFlow '${alias2(flow.id)}' source.port must be 'start'.`);
+      errors.push("LoopBody '".concat(alias2(body.id), "' outgoing SequenceFlow '").concat(alias2(flow.id), "' source.port must be 'start'."));
   }
   for (const node2 of nodes2.filter((n) => stencil(n) === "LoopBreak"))
-    errors.push(`LoopBreak '${alias2(node2.id)}' is valid only inside LoopBody.children.`);
+    errors.push("LoopBreak '".concat(alias2(node2.id), "' is valid only inside LoopBody.children."));
   for (const loop of loops) {
     const body = bodies.find((n) => n.resourceid === loop.bodyRef);
     if (body && !flows.some((f) => f.source?.id === loop.id && f.target?.id === body.id))
-      errors.push(`Loop '${alias2(loop.id)}' must connect to its paired LoopBody '${alias2(body.id)}' with a top-level SequenceFlow.`);
+      errors.push("Loop '".concat(alias2(loop.id), "' must connect to its paired LoopBody '").concat(alias2(body.id), "' with a top-level SequenceFlow."));
   }
   const signals = reachable(nodes2.filter((n) => stencil(n) === "SignalEvent").map((n) => n.id), flows);
   if (nodes2.some((n) => stencil(n) === "StartNoneEvent")) {
     for (const node2 of nodes2.filter((n) => stencil(n) !== "SignalEvent"))
       if (!ordinary.has(node2.id) && !signals.has(node2.id))
-        errors.push(`Ordinary workflow node '${alias2(node2.id)}' (${stencil(node2)}) is not reachable from any StartNoneEvent.`);
+        errors.push("Ordinary workflow node '".concat(alias2(node2.id), "' (").concat(stencil(node2), ") is not reachable from any StartNoneEvent."));
   }
   for (const gateway of nodes2.filter((n) => stencil(n) === "InclusiveGateway")) {
     if (!flows.some((f) => f.target?.id === gateway.id))
-      errors.push(`InclusiveGateway '${alias2(gateway.id)}' must have at least one incoming SequenceFlow.`);
+      errors.push("InclusiveGateway '".concat(alias2(gateway.id), "' must have at least one incoming SequenceFlow."));
     if (!flows.some((f) => f.source?.id === gateway.id))
-      errors.push(`InclusiveGateway '${alias2(gateway.id)}' must have at least one outgoing SequenceFlow.`);
+      errors.push("InclusiveGateway '".concat(alias2(gateway.id), "' must have at least one outgoing SequenceFlow."));
   }
   connectors(nodes2, flows);
   for (const type2 of new Set(requiredNodeTypes))
     if (!nodes2.some((n) => stencil(n) === type2))
-      errors.push(`The user explicitly required a ${type2} node, but the final graph does not contain one.`);
+      errors.push("The user explicitly required a ".concat(type2, " node, but the final graph does not contain one."));
   return { valid: errors.length === 0, errors };
 }
 
@@ -2081,9 +2081,9 @@ function workflowMarkedPaths(node2, path, marker2) {
   const result2 = node2[marker2] === true ? [path] : [];
   if (record3(node2.properties))
     for (const [name, child2] of Object.entries(node2.properties))
-      result2.push(...workflowMarkedPaths(child2, `${path}.${name}`, marker2));
+      result2.push(...workflowMarkedPaths(child2, "".concat(path, ".").concat(name), marker2));
   if (node2.items !== void 0)
-    result2.push(...workflowMarkedPaths(node2.items, `${path}[]`, marker2));
+    result2.push(...workflowMarkedPaths(node2.items, "".concat(path, "[]"), marker2));
   if (Array.isArray(node2.oneOf))
     for (const alternative of node2.oneOf)
       result2.push(...workflowMarkedPaths(alternative, path, marker2));
@@ -2109,12 +2109,12 @@ function workflowPathValues(value, path) {
     const match = /^([A-Za-z_][A-Za-z0-9_-]*)(\[\])?$/.exec(segments[0]);
     if (!match)
       return;
-    const item3 = current[match[1]], location = prefix4 ? `${prefix4}.${match[1]}` : match[1];
+    const item3 = current[match[1]], location = prefix4 ? "".concat(prefix4, ".").concat(match[1]) : match[1];
     if (item3 === void 0)
       return;
     if (match[2]) {
       if (Array.isArray(item3))
-        item3.forEach((child2, i) => visit(child2, segments.slice(1), `${location}[${i}]`));
+        item3.forEach((child2, i) => visit(child2, segments.slice(1), "".concat(location, "[").concat(i, "]")));
     } else if (segments.length === 1)
       result2.push({ path: location, value: item3 });
     else
@@ -2146,7 +2146,7 @@ function normalizeWorkflowAgentInputs(nodes2, resources3) {
   }
 }
 function readContract(type2, resources3) {
-  const path = `schemas/workflow/node/${type2}/schema.json`, matches6 = resources3.filter((r) => r.relativePath.toLowerCase() === path.toLowerCase());
+  const path = "schemas/workflow/node/".concat(type2, "/schema.json"), matches6 = resources3.filter((r) => r.relativePath.toLowerCase() === path.toLowerCase());
   requireValue(matches6.length === 1 && matches6[0].kind === "Schema", "MissingWorkflowResource", path);
   const schema3 = object(JSON.parse(matches6[0].content), path);
   requireValue(Array.isArray(schema3.control_types) && schema3.control_types.includes(type2), "WorkflowTemplateTypeMismatch", type2);
@@ -2238,7 +2238,7 @@ function evaluatePropertyContract(type2, values3, contract3, options) {
   if (!options.draft) {
     for (const name of contract3.required)
       if (!Object.hasOwn(properties2, name))
-        add(`Workflow node '${type2}' requires property '${name}'.`, pointer2(name));
+        add("Workflow node '".concat(type2, "' requires property '").concat(name, "'."), pointer2(name));
   }
   if (type2 === "AI" && Object.hasOwn(properties2, "outputVariables") && Object.hasOwn(properties2, "type") && properties2.type !== "agent")
     add("Workflow node 'AI' property 'outputVariables' is valid only when property 'type' is 'agent'.");
@@ -2259,7 +2259,7 @@ function evaluatePropertyContract(type2, values3, contract3, options) {
       continue;
     const result2 = compileNativeJsonSchema(executionSchema(property2.schema, options.allowFormulaPlaceholders === true, options.draft === true)).evaluateList(value);
     if (!result2.valid)
-      add(`Workflow node '${type2}' property '${name}' is invalid: ${[...new Set(result2.diagnostics.flatMap((detail) => Object.values(detail.errors)))].join("; ") || "value does not match its nested Schema."}`, pointer2(name));
+      add("Workflow node '".concat(type2, "' property '").concat(name, "' is invalid: ").concat([...new Set(result2.diagnostics.flatMap((detail) => Object.values(detail.errors)))].join("; ") || "value does not match its nested Schema."), pointer2(name));
   }
   if (type2 === "Loop") {
     const source2 = properties2.loopValue, configured = record3(source2) && (typeof source2.value === "string" ? !!source2.value.trim() : Array.isArray(source2.value) ? !!source2.value.length : source2.value !== null && source2.value !== void 0);
@@ -2267,13 +2267,13 @@ function evaluatePropertyContract(type2, values3, contract3, options) {
       if (properties2.loopType === "list" && !(record3(source2) && source2.prefix === "__variables_" && !Object.hasOwn(source2, "type") && typeof source2.value === "string" && !!source2.value.trim()))
         add("Workflow node 'Loop' with loopType 'list' requires loopValue.prefix '__variables_' and a non-empty Workflow list-variable ID string in loopValue.value; loopValue.type and Formula expressions are not supported.");
       else if (["number", "values"].includes(String(properties2.loopType)) && !(record3(source2) && !Object.hasOwn(source2, "prefix") && source2.type === 2 && Array.isArray(source2.value)))
-        add(`Workflow node 'Loop' with loopType '${properties2.loopType}' requires loopValue.type 2 and a Yeeflow Calculation expression array in loopValue.value.`);
+        add("Workflow node 'Loop' with loopType '".concat(properties2.loopType, "' requires loopValue.type 2 and a Yeeflow Calculation expression array in loopValue.value."));
     }
   }
   const paths2 = [...new Set(Object.values(contract3.properties).flatMap((p) => p.formulaPaths))];
   for (const path of paths2.filter((p) => p === "variablesetting[].value"))
     if (workflowPathValues(values3, path).some((v) => !Array.isArray(v.value)))
-      add(`Workflow node '${type2}' formula path '${path}' must be a Formula token array. Use [] as the temporary placeholder; do not wrap it in {type:2,value:[...]}.`);
+      add("Workflow node '".concat(type2, "' formula path '").concat(path, "' must be a Formula token array. Use [] as the temporary placeholder; do not wrap it in {type:2,value:[...]}."));
   const emptyFormulaPaths = [...new Set(paths2.flatMap((p) => workflowPathValues(values3, p)).filter((v) => Array.isArray(v.value) && !v.value.length).map((v) => v.path))].sort();
   return { valid: errors.length === 0, errors, emptyFormulaPaths };
 }
@@ -2311,92 +2311,92 @@ var digits = (v) => typeof v === "string" && /^[0-9]+$/.test(v);
 var zeroGuid = "00000000-0000-0000-0000-000000000000";
 function taskAssignments(alias2, path, assignments, errors) {
   assignments.forEach((row, i) => {
-    const prefix4 = `Element '${alias2}': ${path}[${i}]`;
+    const prefix4 = "Element '".concat(alias2, "': ").concat(path, "[").concat(i, "]");
     if (!record4(row)) {
-      errors.push(`${prefix4} must be an object.`);
+      errors.push("".concat(prefix4, " must be an object."));
       return;
     }
     const type2 = str2(row.type), method = str2(row.method);
     if (!["user", "position"].includes(type2 ?? "")) {
-      errors.push(`${prefix4}.type must be 'user' or 'position'.`);
+      errors.push("".concat(prefix4, ".type must be 'user' or 'position'."));
       return;
     }
     const methods = type2 === "user" ? ["direct", "expression"] : ["position", "positionorg", "positionorgexpr", "positionloc", "positionlocexpr"];
     if (!methods.includes(method ?? "")) {
-      errors.push(`${prefix4} has invalid type/method combination '${type2}/${method ?? "<missing>"}'.`);
+      errors.push("".concat(prefix4, " has invalid type/method combination '").concat(type2, "/").concat(method ?? "<missing>", "'."));
       return;
     }
     if (blank2(row.title))
-      errors.push(`${prefix4}.title must be populated.`);
+      errors.push("".concat(prefix4, ".title must be populated."));
     if (type2 === "user" && method === "expression" && blank2(row.value))
-      errors.push(`Element '${alias2}': expression assignment path '${path}[${i}].value' must be populated through workflow_nodes_delegate_expression.`);
+      errors.push("Element '".concat(alias2, "': expression assignment path '").concat(path, "[").concat(i, "].value' must be populated through workflow_nodes_delegate_expression."));
     else if (type2 === "user" && method === "direct" && !digits(row.value))
-      errors.push(`Element '${alias2}': direct assignment path '${path}[${i}].value' must contain a user ID made only of decimal digits.`);
+      errors.push("Element '".concat(alias2, "': direct assignment path '").concat(path, "[").concat(i, "].value' must contain a user ID made only of decimal digits."));
     else if (type2 === "position" && !digits(row.position))
-      errors.push(`Element '${alias2}': position assignment path '${path}[${i}].position' must contain a position ID made only of decimal digits.`);
+      errors.push("Element '".concat(alias2, "': position assignment path '").concat(path, "[").concat(i, "].position' must contain a position ID made only of decimal digits."));
     else if (type2 === "position" && ["positionorg", "positionloc"].includes(method) && !digits(row.value))
-      errors.push(`Element '${alias2}': fixed position assignment method '${method}' requires '${path}[${i}].value' to contain a ${method === "positionorg" ? "organization" : "location"} ID made only of decimal digits.`);
+      errors.push("Element '".concat(alias2, "': fixed position assignment method '").concat(method, "' requires '").concat(path, "[").concat(i, "].value' to contain a ").concat(method === "positionorg" ? "organization" : "location", " ID made only of decimal digits."));
     else if (type2 === "position" && ["positionorgexpr", "positionlocexpr"].includes(method) && blank2(row.value))
-      errors.push(`Element '${alias2}': position assignment method '${method}' requires '${path}[${i}].value'.`);
+      errors.push("Element '".concat(alias2, "': position assignment method '").concat(method, "' requires '").concat(path, "[").concat(i, "].value'."));
   });
 }
 function workflowTaskFormReferenceErrors(type2, properties2, context3) {
   if (!["StartNoneEvent", "CandidateTask", "MultiAssignmentTask"].includes(type2))
     return [];
-  const prefix4 = `Workflow node '${type2}' property 'taskurl'`;
+  const prefix4 = "Workflow node '".concat(type2, "' property 'taskurl'");
   if (!context3)
-    return [`${prefix4} cannot be verified because the workflow Context Frame is missing.`];
+    return ["".concat(prefix4, " cannot be verified because the workflow Context Frame is missing.")];
   if (type2 === "StartNoneEvent" && context3.workflowType !== 2)
     return Object.hasOwn(properties2, "taskurl") && properties2.taskurl !== "" ? ["Workflow node 'StartNoneEvent' must not define 'taskurl' for a Data List or Scheduled workflow; these workflow types start without a request Form."] : [];
   if (!Object.hasOwn(properties2, "taskurl"))
-    return [`${prefix4} is required and must reference an existing Form GUID.`];
+    return ["".concat(prefix4, " is required and must reference an existing Form GUID.")];
   const raw3 = str2(properties2.taskurl), value = raw3 === void 0 ? void 0 : trimBuilderWhitespace(raw3);
   if (!value)
-    return [`${prefix4} must not be empty.`];
+    return ["".concat(prefix4, " must not be empty.")];
   const parsed = parseNativeGuidExact(value, "D");
   if (parsed === null)
-    return [`${prefix4} must be a GUID in D format for an existing Workflow Form; a Data List Form LayoutID is not valid here.`];
+    return ["".concat(prefix4, " must be a GUID in D format for an existing Workflow Form; a Data List Form LayoutID is not valid here.")];
   if (parsed === zeroGuid)
-    return [`${prefix4} must not be the all-zero GUID.`];
+    return ["".concat(prefix4, " must not be the all-zero GUID.")];
   const form3 = context3.pages.find((page2) => parseNativeGuidExact(page2.id, "D") === parsed);
   if (!form3)
-    return [`${prefix4} must reference an existing Form GUID from the workflow Context Frame; '${value}' was not found.`];
+    return ["".concat(prefix4, " must reference an existing Form GUID from the workflow Context Frame; '").concat(value, "' was not found.")];
   const role2 = type2 === "StartNoneEvent" ? 1 : 2;
-  return form3.type === role2 ? [] : [`${prefix4} must reference a ${role2 === 1 ? "request" : "task"} Form (type = ${role2}); '${value}' has type=${form3.type}.`];
+  return form3.type === role2 ? [] : ["".concat(prefix4, " must reference a ").concat(role2 === 1 ? "request" : "task", " Form (type = ").concat(role2, "); '").concat(value, "' has type=").concat(form3.type, ".")];
 }
 function workflowNodeSemanticErrors(node2, contract3, alias2 = node2.id, context3, requiredExpressionTargets = context3?.requiredExpressionTargets ?? []) {
-  const type2 = node2.stencil.id, properties2 = node2.properties, errors = workflowTaskFormReferenceErrors(type2, properties2, context3).map((e) => `Element '${alias2}': ${e}`);
+  const type2 = node2.stencil.id, properties2 = node2.properties, errors = workflowTaskFormReferenceErrors(type2, properties2, context3).map((e) => "Element '".concat(alias2, "': ").concat(e));
   if (type2 === "HttpRequest") {
-    if (properties2.requesttype === "url" && blank2(properties2.httpaddress) && !requiredExpressionTargets.includes(`${alias2}:httpaddress`))
-      errors.push(`Element '${alias2}': HttpRequest with requesttype 'url' requires a non-empty httpaddress.`);
+    if (properties2.requesttype === "url" && blank2(properties2.httpaddress) && !requiredExpressionTargets.includes("".concat(alias2, ":httpaddress")))
+      errors.push("Element '".concat(alias2, "': HttpRequest with requesttype 'url' requires a non-empty httpaddress."));
     if (properties2.requesttype === "connection") {
       for (const name of ["connectionId", "userConnectionId"])
         if (blank2(properties2[name]))
-          errors.push(`Element '${alias2}': HttpRequest with requesttype 'connection' requires a non-empty ${name}.`);
+          errors.push("Element '".concat(alias2, "': HttpRequest with requesttype 'connection' requires a non-empty ").concat(name, "."));
     }
   }
   if (type2 === "MailTask") {
     for (const name of ["to", "subject", "html"])
       if (blank2(properties2[name]))
-        errors.push(`Element '${alias2}': MailTask property '${name}' must be non-empty.`);
+        errors.push("Element '".concat(alias2, "': MailTask property '").concat(name, "' must be non-empty."));
   }
   if (["CandidateTask", "MultiAssignmentTask"].includes(type2)) {
     const assignments = properties2.usertaskassignment;
     if (type2 === "CandidateTask" && (!Array.isArray(assignments) || !assignments.length))
-      errors.push(`Element '${alias2}': CandidateTask requires a non-empty eligible candidate pool in 'usertaskassignment'.`);
+      errors.push("Element '".concat(alias2, "': CandidateTask requires a non-empty eligible candidate pool in 'usertaskassignment'."));
     else if (Array.isArray(assignments))
       taskAssignments(alias2, "usertaskassignment", assignments, errors);
     if (properties2.duedatetype === "express" && blank2(properties2.duedateexpress))
-      errors.push(`Element '${alias2}': duedateexpress must be populated through workflow_nodes_delegate_expression when duedatetype is 'express'.`);
+      errors.push("Element '".concat(alias2, "': duedateexpress must be populated through workflow_nodes_delegate_expression when duedatetype is 'express'."));
   }
   const seen = /* @__PURE__ */ new Set();
   for (const path of new Set(Object.values(contract3.properties).flatMap((p) => p.guidPaths)))
     for (const item3 of workflowPathValues(properties2, path)) {
       const parsed = typeof item3.value === "string" ? parseNativeGuidExact(item3.value, "D") : null;
       if (parsed === null || parsed === zeroGuid)
-        errors.push(`Element '${alias2}': GUID path '${path}' must contain a non-zero GUID.`);
+        errors.push("Element '".concat(alias2, "': GUID path '").concat(path, "' must contain a non-zero GUID."));
       else if (seen.has(parsed))
-        errors.push(`Element '${alias2}': GUID values at Schema-marked paths must be unique; duplicate '${parsed}'.`);
+        errors.push("Element '".concat(alias2, "': GUID values at Schema-marked paths must be unique; duplicate '").concat(parsed, "'."));
       else
         seen.add(parsed);
     }
@@ -2404,25 +2404,25 @@ function workflowNodeSemanticErrors(node2, contract3, alias2 = node2.id, context
     properties2.notifyrules.forEach((rule, i) => {
       if (!record4(rule))
         return;
-      const prefix4 = `Element '${alias2}': notifyrules[${i}]`, action2 = str2(rule.actiontype), date3 = rule.actiondate;
+      const prefix4 = "Element '".concat(alias2, "': notifyrules[").concat(i, "]"), action2 = str2(rule.actiontype), date3 = rule.actiondate;
       if (!record4(date3) || !["0", "-1", "1"].includes(str2(date3.relative) ?? ""))
-        errors.push(`${prefix4}.actiondate.relative must be '0', '-1', or '1'.`);
+        errors.push("".concat(prefix4, ".actiondate.relative must be '0', '-1', or '1'."));
       else if (date3.relative !== "0" && (!workflowPositiveDecimal(date3.value) || !["day", "hour", "minute"].includes(str2(date3.type) ?? "")))
-        errors.push(`${prefix4}.actiondate requires a positive value and day/hour/minute type for relative offsets.`);
+        errors.push("".concat(prefix4, ".actiondate requires a positive value and day/hour/minute type for relative offsets."));
       if (action2 === "1") {
         for (const field3 of ["from", "subject", "content"])
           if (blank2(rule[field3]))
-            errors.push(`${prefix4}.${field3} must be populated for a reminder action.`);
+            errors.push("".concat(prefix4, ".").concat(field3, " must be populated for a reminder action."));
         if (!Array.isArray(rule.to) || !rule.to.length)
-          errors.push(`${prefix4}.to must contain at least one recipient for a reminder action.`);
+          errors.push("".concat(prefix4, ".to must contain at least one recipient for a reminder action."));
         else
-          taskAssignments(alias2, `notifyrules[${i}].to`, rule.to, errors);
+          taskAssignments(alias2, "notifyrules[".concat(i, "].to"), rule.to, errors);
       } else if (action2 === "0") {
         const allowed2 = properties2.tasktype === "complete" ? ["Completed"] : ["Approved", "Rejected"];
         if (!allowed2.includes(str2(rule.content) ?? ""))
-          errors.push(`${prefix4}.content must be one of ${allowed2.join(", ")} for automatic processing.`);
+          errors.push("".concat(prefix4, ".content must be one of ").concat(allowed2.join(", "), " for automatic processing."));
       } else
-        errors.push(`${prefix4}.actiontype must be '0' or '1'.`);
+        errors.push("".concat(prefix4, ".actiontype must be '0' or '1'."));
     });
   return errors;
 }
@@ -2439,15 +2439,15 @@ function workflowLoopVariableReferenceErrors(type2, properties2, variables6) {
   const reference = variables6.listref.find((item3) => item3.id === id10);
   if (reference) {
     const owners = variables6.basic.filter((item3) => item3.type === "list" && item3.value === reference.id).map((item3) => item3.id);
-    const hint = owners.length ? `Use its owning basic Workflow list variable ID '${owners.join("' or '")}'.` : "Use the owning basic Workflow list variable ID.";
-    return [`Loop.loopValue.value '${id10}' is a listref schema ID, not a runtime Workflow list variable. ${hint}`];
+    const hint = owners.length ? "Use its owning basic Workflow list variable ID '".concat(owners.join("' or '"), "'.") : "Use the owning basic Workflow list variable ID.";
+    return ["Loop.loopValue.value '".concat(id10, "' is a listref schema ID, not a runtime Workflow list variable. ").concat(hint)];
   }
-  return [`Loop.loopValue.value '${id10}' does not identify a basic Workflow variable of type 'list'.`];
+  return ["Loop.loopValue.value '".concat(id10, "' does not identify a basic Workflow variable of type 'list'.")];
 }
 function workflowDocumentReferenceErrors(type2, properties2, approvedRequest) {
   if (type2 !== "GenerateDocument" || !Array.isArray(properties2.templateFiles))
     return [];
-  const ids = (labels) => new Set([...approvedRequest.matchAll(new RegExp(`(?:${labels.join("|")})[^0-9]{0,40}([1-9][0-9]{5,})`, "gi"))].map((match) => match[1]));
+  const ids = (labels) => new Set([...approvedRequest.matchAll(new RegExp("(?:".concat(labels.join("|"), ")[^0-9]{0,40}([1-9][0-9]{5,})"), "gi"))].map((match) => match[1]));
   const listSetIds = ids(["(?<![A-Za-z0-9])ListSet\\s*ID(?![A-Za-z0-9])"]);
   const listIds = ids(["(?<![A-Za-z0-9])List\\s*ID(?![A-Za-z0-9])"]);
   const dataIds = ids(["(?<![A-Za-z0-9])ListData\\s*ID(?![A-Za-z0-9])", "文档项\\s*ID", "path\\.selected", "(?<![A-Za-z0-9])selected(?![A-Za-z0-9])"]);
@@ -2458,13 +2458,13 @@ function workflowDocumentReferenceErrors(type2, properties2, approvedRequest) {
     if (!record5(template))
       continue;
     const checks = [
-      [record5(template.list) ? template.list.ListSetID : void 0, listSetIds, `templateFiles[${i}].list.ListSetID`],
-      [record5(template.list) ? template.list.ListID : void 0, listIds, `templateFiles[${i}].list.ListID`],
-      [record5(template.path) ? template.path.selected : void 0, dataIds, `templateFiles[${i}].path.selected`]
+      [record5(template.list) ? template.list.ListSetID : void 0, listSetIds, "templateFiles[".concat(i, "].list.ListSetID")],
+      [record5(template.list) ? template.list.ListID : void 0, listIds, "templateFiles[".concat(i, "].list.ListID")],
+      [record5(template.path) ? template.path.selected : void 0, dataIds, "templateFiles[".concat(i, "].path.selected")]
     ];
     for (const [value, approved, path] of checks)
       if (typeof value !== "string" || !approved.has(value))
-        return [`GenerateDocument ${path} must exactly match an authoritative ID from the approved request. Received '${typeof value === "string" ? value : ""}'; expected one of: ${[...approved].sort().join(", ")}. Copy the ID verbatim; do not insert, remove, shorten, or retype digits.`];
+        return ["GenerateDocument ".concat(path, " must exactly match an authoritative ID from the approved request. Received '").concat(typeof value === "string" ? value : "", "'; expected one of: ").concat([...approved].sort().join(", "), ". Copy the ID verbatim; do not insert, remove, shorten, or retype digits.")];
   }
   return [];
 }
@@ -2477,17 +2477,17 @@ function workflowDirectFlowReferenceErrors(conditions, variables6, insideLoopBod
       continue;
     const reference = condition.left.value, id10 = typeof reference.id === "string" ? reference.id : "", prop = typeof reference.prop === "string" ? reference.prop : "";
     if (variables6.listref.some((item3) => item3.id === id10))
-      return [`SequenceFlow conditioninfo[${i}].left uses listref ID '${id10}' as a direct list field. A listref is a schema identity, not a runtime variable or field identity. ${insideLoopBody ? `Use a type 2 Formula placeholder and delegate the current Loop item field 'LoopItem.${prop}' through FormulaAgent.` : "Use the exact context-confirmed field identity or a Formula expression."}`];
+      return ["SequenceFlow conditioninfo[".concat(i, "].left uses listref ID '").concat(id10, "' as a direct list field. A listref is a schema identity, not a runtime variable or field identity. ").concat(insideLoopBody ? "Use a type 2 Formula placeholder and delegate the current Loop item field 'LoopItem.".concat(prop, "' through FormulaAgent.") : "Use the exact context-confirmed field identity or a Formula expression.")];
     const owner = variables6.listref.find((item3) => item3.fields.some((field3) => field3.id === id10 || field3.id === prop));
     if (insideLoopBody && owner) {
       const field3 = owner.fields.find((field4) => field4.id === id10 || field4.id === prop);
-      return [`SequenceFlow conditioninfo[${i}].left references Workflow list field '${field3.id}' inside a LoopBody. Current Loop item fields must use a type 2 Formula placeholder and FormulaAgent with 'LoopItem.${field3.id}', not a type 1 list_field reference.`];
+      return ["SequenceFlow conditioninfo[".concat(i, "].left references Workflow list field '").concat(field3.id, "' inside a LoopBody. Current Loop item fields must use a type 2 Formula placeholder and FormulaAgent with 'LoopItem.").concat(field3.id, "', not a type 1 list_field reference.")];
     }
     if (workflowType === 1) {
       if (!owningListFields)
-        return [`SequenceFlow conditioninfo[${i}].left requires fields from the owning Data List context.`];
+        return ["SequenceFlow conditioninfo[".concat(i, "].left requires fields from the owning Data List context.")];
       if (!owningListFields.some((field3) => field3.InternalName === id10 && field3.FieldName === prop))
-        return [`SequenceFlow conditioninfo[${i}].left references an unknown Data List field (id '${id10}', prop '${prop}'). Copy id from InternalName and prop from FieldName of the same field.`];
+        return ["SequenceFlow conditioninfo[".concat(i, "].left references an unknown Data List field (id '").concat(id10, "', prop '").concat(prop, "'). Copy id from InternalName and prop from FieldName of the same field.")];
     }
   }
   return [];
@@ -2514,7 +2514,7 @@ function workflowPositionConflicts(nodes2, aliases2 = {}) {
 }
 function evaluateWorkflowNodeFinalStages(elements2, resources3, context3, state = {}, onNodeIssue) {
   const aliases2 = state.aliasesById ?? {}, formulaFailures = state.formulaFailures ?? {}, expressionFailures = state.expressionFailures ?? {};
-  const warnings = [...Object.entries(formulaFailures), ...Object.entries(expressionFailures)].sort(([a], [b]) => ordinal(a, b)).map(([target6, failure]) => `Delegation for '${target6}' failed with ${failure.code}: ${failure.message}`);
+  const warnings = [...Object.entries(formulaFailures), ...Object.entries(expressionFailures)].sort(([a], [b]) => ordinal(a, b)).map(([target6, failure]) => "Delegation for '".concat(target6, "' failed with ").concat(failure.code, ": ").concat(failure.message));
   const topology = evaluateWorkflowTopology(elements2, aliases2, state.requiredNodeTypes), descendants = workflowGraphElements(elements2);
   if (descendants.some((node2) => !node2.id?.trim() || !node2.resourceid?.trim() || node2.id !== node2.resourceid) || new Set(descendants.map((node2) => node2.id)).size !== descendants.length)
     return { valid: false, errors: topology.errors, warnings, positionConflicts: [] };
@@ -2525,12 +2525,12 @@ function evaluateWorkflowNodeFinalStages(elements2, resources3, context3, state 
     errors.push(...workflowDirectFlowReferenceErrors(flow.node.properties.conditioninfo ?? [], context3?.variables, flow.insideLoopBody, context3?.workflowType, context3?.owningListFields));
   for (const node2 of nodes2.filter((node3) => node3.stencil.id === "ContentList" && ["edit", "remove"].includes(String(node3.properties.type))))
     if (!Array.isArray(node2.properties.wheres) || !node2.properties.wheres.length)
-      errors.push(`ContentList '${aliases2[node2.id] ?? node2.id}' with operation '${node2.properties.type}' requires at least one wheres condition configured through data_filter_configure.`);
+      errors.push("ContentList '".concat(aliases2[node2.id] ?? node2.id, "' with operation '").concat(node2.properties.type, "' requires at least one wheres condition configured through data_filter_configure."));
   errors.push(...topology.errors);
   for (const [nodeIndex, node2] of elements2.entries()) {
     const addNodeError = (hint, path = "") => {
       errors.push(hint);
-      onNodeIssue?.({ nodeIndex, nodeId: node2.id, nodeType: node2.stencil.id, path: `/childshapes/${nodeIndex}${path}`, hint }, errors.length - 1);
+      onNodeIssue?.({ nodeIndex, nodeId: node2.id, nodeType: node2.stencil.id, path: "/childshapes/".concat(nodeIndex).concat(path), hint }, errors.length - 1);
     };
     const alias2 = aliases2[node2.id] ?? node2.id;
     let contract3;
@@ -2539,26 +2539,26 @@ function evaluateWorkflowNodeFinalStages(elements2, resources3, context3, state 
     } catch (error2) {
       if (!(error2 instanceof ProtocolError) || error2.code !== "MissingWorkflowResource")
         throw error2;
-      addNodeError(`Element '${alias2}' could not load Schema '${node2.stencil.id}': Schema for workflow node '${node2.stencil.id}' was not found.`);
+      addNodeError("Element '".concat(alias2, "' could not load Schema '").concat(node2.stencil.id, "': Schema for workflow node '").concat(node2.stencil.id, "' was not found."));
       continue;
     }
     const properties2 = Object.fromEntries(Object.entries(node2.properties).filter(([name]) => Object.hasOwn(contract3.properties, name)));
     const result2 = contracts.evaluate(node2.stencil.id, properties2, {
       allowFormulaPlaceholders: Object.keys(formulaFailures).some((target6) => target6.startsWith(alias2 + ":")),
-      onIssue: (hint, path) => addNodeError(`Element '${alias2}': ${hint}`, "/properties" + path)
+      onIssue: (hint, path) => addNodeError("Element '".concat(alias2, "': ").concat(hint), "/properties" + path)
     });
     for (const path of result2.emptyFormulaPaths)
-      if (!Object.hasOwn(formulaFailures, `${alias2}:${path}`))
-        addNodeError(`Element '${alias2}': formula path '${path.replace(/\[\d+\]/g, "[]")}' must be populated through workflow_nodes_delegate_formula.`, "/properties" + path.replace(/\[(\d+)\]/g, ".$1").split(".").map((segment) => "/" + segment).join(""));
+      if (!Object.hasOwn(formulaFailures, "".concat(alias2, ":").concat(path)))
+        addNodeError("Element '".concat(alias2, "': formula path '").concat(path.replace(/\[\d+\]/g, "[]"), "' must be populated through workflow_nodes_delegate_formula."), "/properties" + path.replace(/\[(\d+)\]/g, ".$1").split(".").map((segment) => "/" + segment).join(""));
     for (const hint of workflowNodeSemanticErrors(node2, contract3, alias2, context3, state.requiredExpressionTargets ?? context3?.requiredExpressionTargets ?? []))
       addNodeError(hint);
   }
   for (const run of [...state.pendingFormulaArtifacts ?? []].sort(ordinal))
-    errors.push(`Formula Artifact '${run}' is pending and must be applied through workflow_nodes_apply_formula before validation can succeed.`);
+    errors.push("Formula Artifact '".concat(run, "' is pending and must be applied through workflow_nodes_apply_formula before validation can succeed."));
   for (const run of [...state.pendingExpressionArtifacts ?? []].sort(ordinal))
-    errors.push(`Expression Artifact '${run}' for '${state.pendingExpressionTargets?.[run] ?? "its delegated target"}' is pending and must be applied through workflow_nodes_apply_expression before validation can succeed.`);
+    errors.push("Expression Artifact '".concat(run, "' for '").concat(state.pendingExpressionTargets?.[run] ?? "its delegated target", "' is pending and must be applied through workflow_nodes_apply_expression before validation can succeed."));
   for (const target6 of [...state.requiredExpressionTargets ?? []].sort(ordinal))
-    errors.push(`Workflow expression target '${target6}' is required and must be populated through workflow_nodes_delegate_expression before validation can succeed.`);
+    errors.push("Workflow expression target '".concat(target6, "' is required and must be populated through workflow_nodes_delegate_expression before validation can succeed."));
   return { valid: errors.length === 0, errors, warnings, positionConflicts: workflowPositionConflicts(elements2, aliases2), metrics: { nodeCount: nodes2.length, sequenceFlowCount: flows.length } };
 }
 
@@ -2685,7 +2685,7 @@ function prepareLegacyFormControlForEdit(source2) {
   const type2 = typeof control.type === "string" ? control.type : "", canonical = canonicalFormControlType(type2);
   if (type2 === canonical)
     return control;
-  requireValue(record6(control.attrs), "CONTROL_LEGACY_INVALID", `Legacy control '${type2}' must contain attrs.`);
+  requireValue(record6(control.attrs), "CONTROL_LEGACY_INVALID", "Legacy control '".concat(type2, "' must contain attrs."));
   const attrs = control.attrs;
   control.type = canonical;
   if (type2 === "select")
@@ -2719,7 +2719,7 @@ function prepareLegacyFormControlForValidation(source2, configurations) {
 // dist/core/domains/form/compact.js
 var record7 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 var nonblank2 = (value) => typeof value === "string" && !!value.trim();
-var jsonPath = (path, key2) => `${path}['${key2.replace(/'/g, "\\'")}']`;
+var jsonPath = (path, key2) => "".concat(path, "['").concat(key2.replace(/'/g, "\\'"), "']");
 var error = (code, path, message, fragment = void 0, schemaPath = null, suggestedFix = null) => ({ code, path, message, fragment: fragment === void 0 ? null : structuredClone(fragment), schemaPath, suggestedFix });
 function stringValue(value) {
   requireValue(value === void 0 || value === null || typeof value === "string", "InvalidCompactSchemaString", "schema");
@@ -2758,7 +2758,7 @@ function at2(value, pointer2) {
 }
 function appendPointer(path, pointer2) {
   const segments = pointer2.replace(/^#/, "").split("/").slice(1).filter(Boolean).map((part2) => part2.replace(/~1/g, "/").replace(/~0/g, "~"));
-  return path + segments.map((key2) => /^[+-]?\d+$/.test(key2.trim()) && Number(key2) >= -2147483648 && Number(key2) <= 2147483647 ? `[${key2}]` : jsonPath("", key2)).join("");
+  return path + segments.map((key2) => /^[+-]?\d+$/.test(key2.trim()) && Number(key2) >= -2147483648 && Number(key2) <= 2147483647 ? "[".concat(key2, "]") : jsonPath("", key2)).join("");
 }
 function embedded(schemaText, value, path) {
   return evaluateEmbeddedSchema(schemaText, value).map((issue3) => error(issue3.code, appendPointer(path, issue3.instancePointer), issue3.message, at2(value, issue3.instancePointer) ?? value, issue3.schemaPointer, issue3.suggestedFix));
@@ -2777,13 +2777,13 @@ function scalar(value, type2, definition, path, issues) {
   const valid = Array.isArray(alternatives2) ? alternatives2.some((name) => typeof name === "string" && (name === "string" ? typeof value === "string" : matches2(value, name))) : matches2(value, type2);
   if (!valid) {
     const kind3 = Array.isArray(value) ? "array" : record7(value) ? "object" : typeof value === "boolean" ? String(value) : typeof value;
-    issues.push(error("VALUE_TYPE_INVALID", path, `Expected '${type2}' but found '${kind3}'.`, value));
+    issues.push(error("VALUE_TYPE_INVALID", path, "Expected '".concat(type2, "' but found '").concat(kind3, "'."), value));
     return;
   }
   if (type2.toLowerCase() === "enum" && record7(definition.enum)) {
     const actual = JSON.stringify(value).replace(/^"+|"+$/g, "");
     if (!Object.hasOwn(definition.enum, actual) && !(Object.hasOwn(definition.enum, "{LayoutID}") && /^[0-9]+$/.test(actual)))
-      issues.push(error("ENUM_VALUE_INVALID", path, `Value '${actual}' is not one of the documented enum values.`, value));
+      issues.push(error("ENUM_VALUE_INVALID", path, "Value '".concat(actual, "' is not one of the documented enum values."), value));
   }
   const schemaText = definition.validationSchema !== void 0 && definition.validationSchema !== null ? JSON.stringify(definition.validationSchema) : stringValue(definition.description);
   if (schemaText?.trimStart().startsWith("{"))
@@ -2800,9 +2800,9 @@ function validateDefinition(value, definition, path, issues) {
   if (flag(definition.validateDeviceSlots)) {
     let slots;
     if (Array.isArray(value) && value.length >= 2 && value.length <= 4 && value[0] === null)
-      slots = value.slice(1).map((item3, index2) => [`[${index2 + 1}]`, item3]);
+      slots = value.slice(1).map((item3, index2) => ["[".concat(index2 + 1, "]"), item3]);
     else if (record7(value) && Object.keys(value).length > 0 && Object.keys(value).every((key2) => ["1", "2", "3"].includes(key2)))
-      slots = Object.entries(value).map(([key2, item3]) => [`['${key2}']`, item3]);
+      slots = Object.entries(value).map(([key2, item3]) => ["['".concat(key2, "']"), item3]);
     else {
       issues.push(error("DEVICE_VALUE_INVALID", path, "Expected [null, desktopValue, tabletValue, mobileValue] or a device map keyed by 1, 2, 3.", value));
       return;
@@ -2839,14 +2839,14 @@ function validateDefinition(value, definition, path, issues) {
     if (type2.toLowerCase() !== "array")
       value.forEach((item3, index2) => {
         if (item3 !== null)
-          scalar(item3, type2, definition, `${path}[${index2}]`, issues);
+          scalar(item3, type2, definition, "".concat(path, "[").concat(index2, "]"), issues);
       });
     return;
   }
   scalar(value, type2, definition, path, issues);
   if (flag(definition.validateItems) && record7(definition.items) && Array.isArray(value)) {
     const itemDefinition = definition.items;
-    value.forEach((item3, index2) => item3 !== null ? validateDefinition(item3, itemDefinition, `${path}[${index2}]`, issues) : issues.push(error("VALUE_TYPE_INVALID", `${path}[${index2}]`, "Expected a setting object.")));
+    value.forEach((item3, index2) => item3 !== null ? validateDefinition(item3, itemDefinition, "".concat(path, "[").concat(index2, "]"), issues) : issues.push(error("VALUE_TYPE_INVALID", "".concat(path, "[").concat(index2, "]"), "Expected a setting object.")));
   }
 }
 function schemaReader(source2) {
@@ -2884,7 +2884,7 @@ function schemaReader(source2) {
 function controls(nodes2, path, issues, reader, signal) {
   nodes2.forEach((node2, index2) => {
     signal?.throwIfAborted();
-    const location = `${path}[${index2}]`;
+    const location = "".concat(path, "[").concat(index2, "]");
     if (!record7(node2)) {
       issues.push(error("CONTROL_MUST_BE_OBJECT", location, "A Form control must be a JSON object.", node2));
       return;
@@ -2893,7 +2893,7 @@ function controls(nodes2, path, issues, reader, signal) {
     if (!nonblank2(type2))
       issues.push(error("CONTROL_TYPE_REQUIRED", jsonPath(location, "type"), "A Form control must contain a non-empty type.", node2));
     else {
-      const canonical = canonicalFormControlType(type2), schemaPath = `schemas/control/${canonical}/schema.json`;
+      const canonical = canonicalFormControlType(type2), schemaPath = "schemas/control/".concat(canonical, "/schema.json");
       let schema3;
       try {
         schema3 = reader.read(schemaPath);
@@ -2908,7 +2908,7 @@ function controls(nodes2, path, issues, reader, signal) {
         else {
           reader.resolve(schema3);
           if (Array.isArray(schema3.control_types) && !schema3.control_types.some((item3) => stringValue(item3)?.toLowerCase() === canonical.toLowerCase()))
-            issues.push(error("CONTROL_TYPE_MISMATCH", jsonPath(location, "type"), `Control type '${type2}' is not supported by schema '${schemaPath}'.`, type2));
+            issues.push(error("CONTROL_TYPE_MISMATCH", jsonPath(location, "type"), "Control type '".concat(type2, "' is not supported by schema '").concat(schemaPath, "'."), type2));
           if (record7(schema3.configurations)) {
             let compatible = true;
             try {
@@ -2920,7 +2920,7 @@ function controls(nodes2, path, issues, reader, signal) {
               compatible = false;
             }
             if (compatible && Array.isArray(node2.children) && node2.children.length > 0 && schema3.configurations.children == null)
-              issues.push(error("CONTROL_CHILDREN_UNSUPPORTED", jsonPath(location, "children"), `Control type '${type2}' does not support children.`));
+              issues.push(error("CONTROL_CHILDREN_UNSUPPORTED", jsonPath(location, "children"), "Control type '".concat(type2, "' does not support children.")));
           }
         }
       }
@@ -2990,7 +2990,7 @@ function requireFormMutation(condition, message) {
     throw new FormMutationError(message);
 }
 function formPointerSegments(pointer2) {
-  requireFormMutation(hasNativeFormText(pointer2) && pointer2.startsWith("/") && !pointer2.split("/").slice(1).some((key2) => !key2), `'${pointer2}' is not a valid non-root JSON Pointer. (Parameter 'pointer')`);
+  requireFormMutation(hasNativeFormText(pointer2) && pointer2.startsWith("/") && !pointer2.split("/").slice(1).some((key2) => !key2), "'".concat(pointer2, "' is not a valid non-root JSON Pointer. (Parameter 'pointer')"));
   return pointer2.slice(1).split("/").map((key2) => key2.replace(/~1/g, "/").replace(/~0/g, "~"));
 }
 function formPointerParent(value, parts2) {
@@ -3031,7 +3031,7 @@ function readForm(value) {
 }
 function requiredString(value, property2, description) {
   const text36 = value[property2];
-  requireAction(hasNativeFormText(text36), `${description} must contain a non-empty ${property2}.`);
+  requireAction(hasNativeFormText(text36), "".concat(description, " must contain a non-empty ").concat(property2, "."));
   return text36;
 }
 function nodeString(value) {
@@ -3042,7 +3042,7 @@ function nodeString(value) {
   if (record9(value) || Array.isArray(value))
     throw new FormMutationError("The node must be of type 'JsonValue'.");
   const kind3 = typeof value === "number" ? "Number" : value ? "True" : "False";
-  throw new FormMutationError(`An element of type '${kind3}' cannot be converted to a 'System.String'.`);
+  throw new FormMutationError("An element of type '".concat(kind3, "' cannot be converted to a 'System.String'."));
 }
 function nodeInt(value) {
   if (value == null)
@@ -3052,7 +3052,7 @@ function nodeInt(value) {
   if (record9(value) || Array.isArray(value))
     throw new FormMutationError("The node must be of type 'JsonValue'.");
   const kind3 = typeof value === "string" ? "String" : typeof value === "number" ? "Number" : value ? "True" : "False";
-  throw new FormMutationError(`An element of type '${kind3}' cannot be converted to a 'System.Int32'.`);
+  throw new FormMutationError("An element of type '".concat(kind3, "' cannot be converted to a 'System.Int32'."));
 }
 function findControl(root, id10) {
   if (root.children == null)
@@ -3078,13 +3078,13 @@ function findControl(root, id10) {
 function validateUsages(definition, root, usages) {
   const formType = nodeInt(definition.type), seen = /* @__PURE__ */ new Set();
   for (const usage of usages) {
-    const key2 = `${usage.type}:${usage.objectId}:${usage.attrPath}`;
+    const key2 = "".concat(usage.type, ":").concat(usage.objectId, ":").concat(usage.attrPath);
     requireAction(!seen.has(key2), "Duplicate Action usage target.");
     seen.add(key2);
     if (usage.type === "form") {
       requireAction(!(nodeInt(definition.pagetype) === 3 && usage.attrPath.endsWith("/onReject")), "Public Form Action usage path '/formAction/onReject' is not supported.");
       const prefix4 = record9(definition.formdef) || record9(definition.formDef) ? "/formdef" : "";
-      requireAction(["onLoad", "onSubmit", "onReject"].some((event) => usage.attrPath === `${prefix4}/formAction/${event}`), `Form Action usage path '${usage.attrPath}' is not supported.`);
+      requireAction(["onLoad", "onSubmit", "onReject"].some((event) => usage.attrPath === "".concat(prefix4, "/formAction/").concat(event)), "Form Action usage path '".concat(usage.attrPath, "' is not supported."));
       if (record9(definition.formdef)) {
         if (usage.attrPath.endsWith("/onReject"))
           requireAction(formType === 2, "Form onReject Action usage is supported only for Approval forms (type 2).");
@@ -3092,10 +3092,10 @@ function validateUsages(definition, root, usages) {
           requireAction(formType != null && [1, 2, 3].includes(formType), "Form onLoad and onSubmit Action usages are supported only for request, approval, or public forms.");
       }
     } else {
-      requireAction(findControl(root, usage.objectId), `Form control '${usage.objectId}' was not found.`);
+      requireAction(findControl(root, usage.objectId), "Form control '".concat(usage.objectId, "' was not found."));
       const property2 = usage.attrPath.split("/").filter(Boolean).at(-1);
       requireAction(property2, "Control Action usage attrPath must be a JSON Pointer.");
-      requireAction(usage.attrPath.startsWith("/attrs/") && ["control_event_rule", "input_change_action", "control_action"].includes(property2), `Control Action usage path '${usage.attrPath}' is not a supported Action-reference property.`);
+      requireAction(usage.attrPath.startsWith("/attrs/") && ["control_event_rule", "input_change_action", "control_action"].includes(property2), "Control Action usage path '".concat(usage.attrPath, "' is not a supported Action-reference property."));
     }
   }
 }
@@ -3322,7 +3322,7 @@ var NativeJsonEnumConverter = class {
     if (jsonName != null && typeof jsonName !== "string")
       throw new TypeError("A code-side enum naming policy must return a CLR string or null.");
     if (!jsonName || isBuilderWhitespace(jsonName[0]) || isBuilderWhitespace(jsonName.at(-1)) || this.#flags && jsonName.includes(","))
-      throw new NativeJsonValueError("InvalidOperationException", `Enum type '${this.#enumName}' uses unsupported identifier '${jsonName ?? ""}'. It must not be null, empty, or containing leading or trailing whitespace. Flags enums must additionally not contain commas.`);
+      throw new NativeJsonValueError("InvalidOperationException", "Enum type '".concat(this.#enumName, "' uses unsupported identifier '").concat(jsonName ?? "", "'. It must not be null, empty, or containing leading or trailing whitespace. Flags enums must additionally not contain commas."));
     return jsonName;
   }
   #addField(field3) {
@@ -3463,4 +3463,236 @@ var NativeJsonEnumConverter = class {
     return this.#flags ? { type: "string" } : { enum: this.#fields.map((field3) => field3.jsonName) };
   }
 };
-export { nativeCamelCaseName, prepareNativeJsonEnumConverter, hasNativeFormText, trimNativeFormText, FormMutationError, requireFormMutation, canonicalFormControlType, normalizeNewFormDefinition, validateCompactWorkflowForm, validateFormControlStructure, validateWorkflowVariables, evaluateWorkflowNodeFinalStages, prepareWorkflowTerminalGraph, workflowIdentifier, checkedDashboardExecutionInput, checkedDataReportExecutionInput, formRoot, findFormControl, dataReportOutputLayout, WORKFLOW_VARIABLE_SCHEMA, validateWorkflowVariableRegistryIdentities, formPointerSet, formPointerGet, formPointerSetNode, validateCompactControlSubtree, normalizeWorkflowAgentInputs, taskOutcomeConstant, taskOutcomeSourceId, initializeCompleteDashboardForm, DASHBOARD_RESOURCE_REQUIREMENTS, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, dashboardOptionalControls, dashboardResourceRequirements, validateDashboardResources, prepareDashboardPage, prepareDashboardPageUpdate, validateOfflineDashboardCandidate, prepareDashboardNativeDomain, checkedDashboardNativeSaveInput, checkDashboardExecutionTarget, prepareDataReportParentDomain, validateDataReportParentDomain, prepareDataReportDraftDomain, checkDataReportParentExecutionTarget, workflowGraphElements, workflowPathValues, WorkflowNodeContracts, workflowNodeSemanticErrors, workflowDocumentReferenceErrors, evaluateEmbeddedSchema, applyFormActionArtifact, getFormActions };
+
+// dist/core/native-json-strict-enum.js
+var limits2 = { sbyte: [-128n, 127n], byte: [0n, 255n], int16: [-32768n, 32767n], uint16: [0n, 65535n], int32: [-2147483648n, 2147483647n], uint32: [0n, 4294967295n], int64: [-9223372036854775808n, 9223372036854775807n], uint64: [0n, 18446744073709551615n] };
+function createNativeStrictEnumConverter(type2) {
+  const range = limits2[type2.underlying];
+  if (!range || !type2.name || !type2.enumName)
+    throw new TypeError("Complete actual StrictStringEnumConverter CLR metadata is required.");
+  const fieldNames = /* @__PURE__ */ new Map();
+  for (const field3 of type2.fields) {
+    if (typeof field3.name !== "string" || typeof field3.value !== "bigint" || field3.value < range[0] || field3.value > range[1])
+      throw new TypeError("The complete actual Enum.GetNames/GetValues metadata is required.");
+    let values3 = fieldNames.get(field3.name);
+    if (!values3) {
+      values3 = /* @__PURE__ */ new Set();
+      fieldNames.set(field3.name, values3);
+    }
+    values3.add(field3.value);
+  }
+  const writes = /* @__PURE__ */ new Map(), reads = /* @__PURE__ */ new Map();
+  const readable = /* @__PURE__ */ new Map();
+  for (const field3 of type2.fields) {
+    if (typeof field3.canonicalName !== "string" || typeof field3.canonicalReadable !== "boolean" || !fieldNames.get(field3.canonicalName)?.has(field3.value) || field3.canonicalParsedValue !== null && (typeof field3.canonicalParsedValue !== "bigint" || field3.canonicalParsedValue < range[0] || field3.canonicalParsedValue > range[1]))
+      throw new TypeError("Actual Enum.GetName and canonical TryParse metadata is required.");
+    if (writes.has(field3.value) && (writes.get(field3.value) !== field3.canonicalName || readable.get(field3.value) !== field3.canonicalReadable))
+      throw new TypeError("Aliases must retain the same actual Enum.GetName result.");
+    writes.set(field3.value, field3.canonicalName);
+    readable.set(field3.value, field3.canonicalReadable);
+    if (field3.canonicalReadable) {
+      if (field3.canonicalParsedValue === null || reads.has(field3.canonicalName) && reads.get(field3.canonicalName) !== field3.canonicalParsedValue)
+        throw new TypeError("Canonical names must retain their same actual TryParse result.");
+      reads.set(field3.canonicalName, field3.canonicalParsedValue);
+    }
+  }
+  for (const [name, value] of reads)
+    if (writes.get(value) !== name)
+      throw new TypeError("An accepted canonical name requires its actual IsDefined and GetName result.");
+  return Object.freeze({
+    readName: (name) => reads.get(name),
+    writeName: (value) => {
+      if (typeof value !== "bigint" || value < range[0] || value > range[1])
+        throw new TypeError("An actual CLR enum underlying value is required.");
+      return writes.get(value);
+    }
+  });
+}
+
+// dist/core/native-json-date-time-offset.js
+var ticksPerSecond2 = 10000000n;
+var ticksPerMinute2 = 600000000n;
+var ticksPerDay2 = 864000000000n;
+var maxTicks3 = 3155378975999999999n;
+var days365 = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
+var days366 = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
+var leap = (year) => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+var daysBeforeYear2 = (year) => {
+  const y = year - 1;
+  return y * 365 + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400);
+};
+var utf8 = new TextEncoder();
+function two(source2, at6) {
+  const a = source2[at6], b = source2[at6 + 1];
+  return a !== void 0 && b !== void 0 && a >= 48 && a <= 57 && b >= 48 && b <= 57 ? (a - 48) * 10 + b - 48 : void 0;
+}
+function parseOffset(source2, at6, data2) {
+  const hours = two(source2, at6);
+  if (hours === void 0)
+    return false;
+  data2.offsetHours = hours;
+  if (source2.length - at6 === 2)
+    return true;
+  if (source2.length - at6 !== 5 || source2[at6 + 2] !== 58)
+    return false;
+  const minutes = two(source2, at6 + 3);
+  if (minutes === void 0)
+    return false;
+  data2.offsetMinutes = minutes;
+  return true;
+}
+function parseParts(source2) {
+  if (source2.length < 10 || source2.length > 42)
+    return void 0;
+  const data2 = { year: 0, month: 0, day: 0, hour: 0, minute: 0, second: 0, fraction: 0, offsetHours: 0, offsetMinutes: 0, offsetToken: 0 };
+  for (let at7 = 0; at7 < 4; at7++) {
+    const b = source2[at7];
+    if (b < 48 || b > 57)
+      return void 0;
+    data2.year = data2.year * 10 + b - 48;
+  }
+  const month = two(source2, 5), day = two(source2, 8);
+  if (source2[4] !== 45 || source2[7] !== 45 || month === void 0 || day === void 0)
+    return void 0;
+  data2.month = month;
+  data2.day = day;
+  if (source2.length === 10)
+    return data2;
+  if (source2.length < 16 || source2[10] !== 84 || source2[13] !== 58)
+    return void 0;
+  const hour = two(source2, 11), minute = two(source2, 14);
+  if (hour === void 0 || minute === void 0)
+    return void 0;
+  data2.hour = hour;
+  data2.minute = minute;
+  if (source2.length === 16)
+    return data2;
+  let token = source2[16], at6 = 17;
+  if (token === 90) {
+    data2.offsetToken = token;
+    return at6 === source2.length ? data2 : void 0;
+  }
+  if (token === 43 || token === 45) {
+    data2.offsetToken = token;
+    return parseOffset(source2, at6, data2) ? data2 : void 0;
+  }
+  if (token !== 58 || source2.length < 19)
+    return void 0;
+  const second = two(source2, 17);
+  if (second === void 0)
+    return void 0;
+  data2.second = second;
+  if (source2.length === 19)
+    return data2;
+  token = source2[19];
+  at6 = 20;
+  if (token === 90) {
+    data2.offsetToken = token;
+    return at6 === source2.length ? data2 : void 0;
+  }
+  if (token === 43 || token === 45) {
+    data2.offsetToken = token;
+    return parseOffset(source2, at6, data2) ? data2 : void 0;
+  }
+  if (token !== 46 || source2.length < 21)
+    return void 0;
+  let digits2 = 0;
+  const fractionEnd = Math.min(at6 + 16, source2.length);
+  while (at6 < fractionEnd && source2[at6] >= 48 && source2[at6] <= 57) {
+    if (digits2 < 7) {
+      data2.fraction = data2.fraction * 10 + source2[at6] - 48;
+      digits2++;
+    }
+    at6++;
+  }
+  if (data2.fraction !== 0)
+    while (digits2 < 7) {
+      data2.fraction *= 10;
+      digits2++;
+    }
+  if (at6 === source2.length)
+    return data2;
+  token = source2[at6++];
+  if (token === 90) {
+    data2.offsetToken = token;
+    return at6 === source2.length ? data2 : void 0;
+  }
+  if (token === 43 || token === 45) {
+    data2.offsetToken = token;
+    return parseOffset(source2, at6, data2) ? data2 : void 0;
+  }
+  return void 0;
+}
+function dateTicks2(data2) {
+  if (data2.year === 0 || data2.month < 1 || data2.month > 12 || data2.day < 1 || data2.hour > 23 || data2.minute > 59 || data2.second > 59)
+    return void 0;
+  const months2 = leap(data2.year) ? days366 : days365;
+  if (data2.day > months2[data2.month] - months2[data2.month - 1])
+    return void 0;
+  return BigInt(daysBeforeYear2(data2.year) + months2[data2.month - 1] + data2.day - 1) * ticksPerDay2 + BigInt(data2.hour * 3600 + data2.minute * 60 + data2.second) * ticksPerSecond2 + BigInt(data2.fraction);
+}
+function valueWithOffset(ticks, offset) {
+  if (ticks - offset < 0n || ticks - offset > maxTicks3)
+    return void 0;
+  return new NativeJsonDateTimeOffsetValue(ticks, offset);
+}
+function tryParseNativeJsonDateTimeOffsetBytes(source2, resolveLocalOffset) {
+  const data2 = parseParts(source2);
+  if (!data2)
+    return void 0;
+  const ticks = dateTicks2(data2);
+  if (ticks === void 0)
+    return void 0;
+  if (data2.offsetToken !== 0) {
+    if (data2.offsetHours > 14 || data2.offsetMinutes > 59 || data2.offsetHours === 14 && data2.offsetMinutes !== 0)
+      return void 0;
+    let offset = BigInt(data2.offsetHours * 60 + data2.offsetMinutes) * ticksPerMinute2;
+    if (data2.offsetToken === 45)
+      offset = -offset;
+    return valueWithOffset(ticks, offset);
+  }
+  if (!resolveLocalOffset)
+    throw new TypeError("SourceHost local DateTimeOffset offset resolution is required.");
+  const resolved = resolveLocalOffset({ kind: "local", ticks: ticks.toString(), source: "parsed" });
+  if (typeof resolved.offsetTicks !== "string" || !/^[-]?[0-9]+$/.test(resolved.offsetTicks))
+    throw new TypeError("Actual SourceHost TimeZoneInfo offset ticks are required.");
+  return valueWithOffset(ticks, BigInt(resolved.offsetTicks));
+}
+function readNativeJsonDateTimeOffsetToken(rawLiteral, resolveLocalOffset) {
+  const bytes = utf8.encode(rawLiteral.slice(1, -1));
+  if (bytes.length < 10 || bytes.length > 252)
+    return void 0;
+  return tryParseNativeJsonDateTimeOffsetBytes(utf8.encode(getNativeJsonString(rawLiteral)), resolveLocalOffset);
+}
+function tryGetNativeJsonElementDateTimeOffset(element14, resolveLocalOffset) {
+  const raw3 = element14.getRawText(), kind3 = element14.valueKind;
+  if (kind3 !== "String")
+    throw new NativeJsonValueError("InvalidOperationException", "The requested operation requires an element of type 'String', but the target element has type '".concat(kind3, "'."), nativeJsonRethrowableExceptionSource);
+  const value = readNativeJsonDateTimeOffsetToken(raw3, resolveLocalOffset);
+  return { success: value !== void 0, value: value ?? new NativeJsonDateTimeOffsetValue(0n) };
+}
+function writeNativeJsonDateTimeOffset(value) {
+  if (!(value instanceof NativeJsonDateTimeOffsetValue))
+    throw new TypeError("A code-side actual CLR DateTimeOffset value is required.");
+  const totalDays = Number(value.ticks / ticksPerDay2);
+  let low2 = 1, high2 = 1e4;
+  while (low2 + 1 < high2) {
+    const mid = Math.floor((low2 + high2) / 2);
+    if (daysBeforeYear2(mid) <= totalDays)
+      low2 = mid;
+    else
+      high2 = mid;
+  }
+  const dayOfYear = totalDays - daysBeforeYear2(low2), months2 = leap(low2) ? days366 : days365;
+  let month = 1;
+  while (dayOfYear >= months2[month])
+    month++;
+  const day = dayOfYear - months2[month - 1] + 1, seconds = Number(value.ticks % ticksPerDay2 / ticksPerSecond2);
+  const pad = (n, width = 2) => n.toString().padStart(width, "0");
+  let fraction = (value.ticks % ticksPerSecond2).toString().padStart(7, "0");
+  while (fraction.endsWith("0"))
+    fraction = fraction.slice(0, -1);
+  const offsetMinutes = Number((value.offsetTicks < 0n ? -value.offsetTicks : value.offsetTicks) / ticksPerMinute2);
+  return '"' + pad(low2, 4) + "-" + pad(month) + "-" + pad(day) + "T" + pad(Math.floor(seconds / 3600)) + ":" + pad(Math.floor(seconds / 60) % 60) + ":" + pad(seconds % 60) + (fraction ? "." + fraction : "") + (value.offsetTicks < 0n ? "-" : "+") + pad(Math.floor(offsetMinutes / 60)) + ":" + pad(offsetMinutes % 60) + '"';
+}
+export { nativeCamelCaseName, prepareNativeJsonEnumConverter, createNativeStrictEnumConverter, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset, tryGetNativeJsonElementDateTimeOffset, hasNativeFormText, trimNativeFormText, FormMutationError, requireFormMutation, canonicalFormControlType, normalizeNewFormDefinition, validateCompactWorkflowForm, validateFormControlStructure, validateWorkflowVariables, evaluateWorkflowNodeFinalStages, prepareWorkflowTerminalGraph, workflowIdentifier, checkedDashboardExecutionInput, checkedDataReportExecutionInput, formRoot, findFormControl, dataReportOutputLayout, WORKFLOW_VARIABLE_SCHEMA, validateWorkflowVariableRegistryIdentities, formPointerSet, formPointerGet, formPointerSetNode, validateCompactControlSubtree, normalizeWorkflowAgentInputs, taskOutcomeConstant, taskOutcomeSourceId, initializeCompleteDashboardForm, DASHBOARD_RESOURCE_REQUIREMENTS, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, dashboardOptionalControls, dashboardResourceRequirements, validateDashboardResources, prepareDashboardPage, prepareDashboardPageUpdate, validateOfflineDashboardCandidate, prepareDashboardNativeDomain, checkedDashboardNativeSaveInput, checkDashboardExecutionTarget, prepareDataReportParentDomain, validateDataReportParentDomain, prepareDataReportDraftDomain, checkDataReportParentExecutionTarget, workflowGraphElements, workflowPathValues, WorkflowNodeContracts, workflowNodeSemanticErrors, workflowDocumentReferenceErrors, evaluateEmbeddedSchema, applyFormActionArtifact, getFormActions };

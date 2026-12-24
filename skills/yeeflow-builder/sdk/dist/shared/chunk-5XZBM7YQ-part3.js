@@ -1,5 +1,5 @@
-import "./chunk-EQ6RBMBE-part2.js";
-import { nativeUnicodeRanges, NativeSchemaBuildError, nativeRecord, nativeNumber, nativeIsString, nativeProperty, nativeString, nativeEntries, nativeNumberText, nativeCounter, nativeValueText, NativeJsonValueError, nativeIsInteger, nativeHasOwn, nativeDuplicates, ProtocolError, import_fast_uri, cloneNativeValue, nativeKeys, nativeFirstProperty, nativeEquivalent, nativeNumberCompare, nativeDivides, nativePropertyCount, canonicalJson, assertJson, import__2, import__, import_ajv, json_schema_draft_06_default, import_ajv_formats, readNativeValue, requireValue, object, requireFixedResource } from "./chunk-EQ6RBMBE-part2.js";
+import "./chunk-5XZBM7YQ-part2.js";
+import { nativeUnicodeRanges, NativeSchemaBuildError, nativeRecord, nativeNumber, nativeIsString, nativeProperty, nativeString, nativeEntries, nativeNumberText, nativeCounter, nativeValueText, NativeJsonValueError, nativeIsInteger, nativeHasOwn, nativeDuplicates, ProtocolError, import_fast_uri, cloneNativeValue, nativeKeys, nativeFirstProperty, nativeEquivalent, nativeNumberCompare, nativeDivides, nativePropertyCount, canonicalJson, assertJson, import__2, import__, import_ajv, json_schema_draft_06_default, import_ajv_formats, readNativeValue, requireValue, object, requireFixedResource } from "./chunk-5XZBM7YQ-part2.js";
 
 
 // dist/core/native-regex-data.js
@@ -76,7 +76,7 @@ var Parser = class {
     if (message === void 0)
       throw new Error("Unknown native regex resource " + key2);
     message = message.replace(/\{(\d+)\}/g, (_, n) => String(args[Number(n)]));
-    throw new NativeSchemaBuildError("InvalidJsonSchemaPattern", "pattern", `Invalid pattern '${this.pattern}' at offset ${this.pos}. ${message}`, "RegexParseException");
+    throw new NativeSchemaBuildError("InvalidJsonSchemaPattern", "pattern", "Invalid pattern '".concat(this.pattern, "' at offset ").concat(this.pos, ". ").concat(message), "RegexParseException");
   }
   node(kind3, data2 = {}) {
     return { kind: kind3, options: this.options, children: [], ...data2 };
@@ -707,7 +707,7 @@ function parseNativeSchemaRegex(patternInput, compiled = false) {
 
 // dist/core/json-schema-regex.js
 function parseError(pattern, offset, message) {
-  throw new NativeSchemaBuildError("InvalidJsonSchemaPattern", "pattern", `Invalid pattern '${pattern}' at offset ${offset}. ${message}`, "RegexParseException");
+  throw new NativeSchemaBuildError("InvalidJsonSchemaPattern", "pattern", "Invalid pattern '".concat(pattern, "' at offset ").concat(offset, ". ").concat(message), "RegexParseException");
 }
 var ecmaSpace = [[9, 13], [32, 32]];
 var unicodeSpace = [[9, 13], [32, 32], [133, 133], [160, 160], [5760, 5760], [8192, 8202], [8232, 8233], [8239, 8239], [8287, 8287], [12288, 12288]];
@@ -749,7 +749,7 @@ function translateCharacters(pattern, unicode) {
         const end = pattern.indexOf("}", i + 2), name = pattern.slice(i + 2, end);
         ranges2 = propertyRanges(name);
         if (end < 0 || !ranges2)
-          parseError(pattern, end < 0 ? pattern.length : end + 1, `Unknown property '${name}'.`);
+          parseError(pattern, end < 0 ? pattern.length : end + 1, "Unknown property '".concat(name, "'."));
         i = end;
       } else if (escape4 === "u" || escape4 === "x") {
         const length2 = escape4 === "u" ? 4 : 2, start = i + 1;
@@ -1137,7 +1137,7 @@ function nativeDialect(id10) {
     return "201909";
   if (/^https:\/\/json-schema.org\/draft\/2020-12\/schema#?$/.test(id10))
     return "202012";
-  throw new NativeSchemaBuildError("UnsupportedJsonSchemaDialect", id10, `Cannot find dialect with ID '${id10}'. If the meta-schema is based on Draft 2019-09 or Draft 2020-12 and carries a $vocabulary keyword, simply add the meta-schema to the schema registry. Otherwise, explicitly register the dialect.`);
+  throw new NativeSchemaBuildError("UnsupportedJsonSchemaDialect", id10, "Cannot find dialect with ID '".concat(id10, "'. If the meta-schema is based on Draft 2019-09 or Draft 2020-12 and carries a $vocabulary keyword, simply add the meta-schema to the schema registry. Otherwise, explicitly register the dialect."));
 }
 var isNativeKeyword = (dialect, keyword) => keywords[dialect].includes(keyword);
 var schemaValue = (v) => typeof v === "boolean" || nativeRecord(v);
@@ -1155,7 +1155,7 @@ function checkNativeSchema(input2, inherited = "v1") {
   if (typeof input2 === "boolean")
     return;
   if (!nativeRecord(input2))
-    throw new NativeSchemaBuildError("InvalidJsonSchema", "schema", `Schemas may only booleans or objects.  Received ${kind(input2)}`, "ArgumentException");
+    throw new NativeSchemaBuildError("InvalidJsonSchema", "schema", "Schemas may only booleans or objects.  Received ".concat(kind(input2)), "ArgumentException");
   const declaredDialect = nativeProperty(input2, "$schema");
   if (declaredDialect !== void 0 && (!nativeIsString(declaredDialect) || !/^[a-z][a-z0-9+.-]*:/i.test(nativeString(declaredDialect))))
     throw new NativeSchemaBuildError("InvalidJsonSchema", "$schema", "$schema value MUST be an absolute IRI");
@@ -1167,59 +1167,59 @@ function checkNativeSchema(input2, inherited = "v1") {
     };
     if (!isNativeKeyword(dialect, key2)) {
       if (dialect === "v1")
-        throw new NativeSchemaBuildError("UnsupportedAppSchemaKeyword", key2, `Unknown keywords (${key2}) are disallowed for this dialect.`);
+        throw new NativeSchemaBuildError("UnsupportedAppSchemaKeyword", key2, "Unknown keywords (".concat(key2, ") are disallowed for this dialect."));
       continue;
     }
     if (stringKeywords.has(key2)) {
       if (!nativeIsString(value))
-        fail7(`'${key2}' value must be a string, found ${kind(value)}`);
+        fail7("'".concat(key2, "' value must be a string, found ").concat(kind(value)));
       if (key2 === "pattern")
         nativeRegex(nativeString(value));
       if (key2 === "$anchor" || key2 === "$dynamicAnchor" || key2 === "$dynamicRef") {
         const anchor2 = String(value), pattern = key2 === "$dynamicRef" ? "^#[A-Za-z_][-A-Za-z0-9._]*$" : key2 === "$anchor" && dialect === "201909" ? "^[A-Za-z][-A-Za-z0-9.:_]*$" : "^[A-Za-z_][-A-Za-z0-9._]*$";
         if (!nativeRegex(pattern).test(anchor2))
-          fail7(`'${key2}' value${key2 === "$dynamicAnchor" ? ` '${anchor2}'` : ""} must match '${pattern}'`);
+          fail7("'".concat(key2, "' value").concat(key2 === "$dynamicAnchor" ? " '".concat(anchor2, "'") : "", " must match '").concat(pattern, "'"));
       }
     } else if (booleanKeywords.has(key2)) {
       if (typeof value !== "boolean")
-        fail7(`'${key2}' value must be a boolean, found ${kind(value)}`);
+        fail7("'".concat(key2, "' value must be a boolean, found ").concat(kind(value)));
     } else if (numericKeywords.has(key2)) {
       if (!nativeNumber(value))
-        fail7(`'${key2}' value must be a number, found ${kind(value)}`);
+        fail7("'".concat(key2, "' value must be a number, found ").concat(kind(value)));
     } else if (nonnegativeKeywords.has(key2)) {
       if (!nativeNumber(value))
-        fail7(`'${key2}' value must be a ${key2 === "maxContains" || key2 === "maxItems" ? "integer" : "number"}, found ${kind(value)}`);
+        fail7("'".concat(key2, "' value must be a ").concat(key2 === "maxContains" || key2 === "maxItems" ? "integer" : "number", ", found ").concat(kind(value)));
       const numeric = Number(nativeNumberText(value));
       if (numeric !== Math.trunc(numeric))
-        fail7(`'${key2}' value must be a integer, found Number`);
+        fail7("'".concat(key2, "' value must be a integer, found Number"));
       if (nativeCounter(value) < 0n)
-        fail7(`'${key2}' value must be non-negative, found ${nativeCounter(value)}`);
+        fail7("'".concat(key2, "' value must be non-negative, found ").concat(nativeCounter(value)));
     } else if (key2 === "enum" || key2 === "examples" || key2 === "required") {
       if (!Array.isArray(value))
-        fail7(`'${key2}' value must be an array, found ${kind(value)}${key2 === "required" ? "." : ""}`);
+        fail7("'".concat(key2, "' value must be an array, found ").concat(kind(value)).concat(key2 === "required" ? "." : ""));
       if (key2 === "required" && value.some((v) => !nativeIsString(v)))
-        fail7(`'required' value must be an array of strings.`);
+        fail7("'required' value must be an array of strings.");
       if (key2 === "required")
         for (const name of value)
           nativeString(name);
     } else if (key2 === "type") {
       if (!nativeIsString(value) && !Array.isArray(value))
-        fail7(`'type' must be either a string or an array of strings`);
+        fail7("'type' must be either a string or an array of strings");
       for (const type2 of Array.isArray(value) ? value : [value]) {
         if (!nativeIsString(type2))
-          fail7(`A 'type' array may only contain strings`);
+          fail7("A 'type' array may only contain strings");
         nativeString(type2);
         if (!typeNames.has(String(type2)))
-          fail7(`'${type2}' is not a valid JSON Schema value type`);
+          fail7("'".concat(type2, "' is not a valid JSON Schema value type"));
       }
     } else if (key2 === "$id") {
       if (!nativeIsString(value))
-        fail7(`'$id' requires a string in the format of a URI`);
+        fail7("'$id' requires a string in the format of a URI");
       if (!["06", "07"].includes(dialect) && String(value).includes("#") && !String(value).endsWith("#"))
-        fail7(`'$id' must not contain a non-empty fragment`);
+        fail7("'$id' must not contain a non-empty fragment");
     } else if (maps.has(key2)) {
       if (!nativeRecord(value))
-        fail7(`'${key2}' value must be an object, found ${kind(value)}`);
+        fail7("'".concat(key2, "' value must be an object, found ").concat(kind(value)));
       for (const [, child2] of nativeEntries(value)) {
         if (!schemaValue(child2))
           fail7("Values must be valid schemas");
@@ -1230,12 +1230,12 @@ function checkNativeSchema(input2, inherited = "v1") {
           nativeRegex(pattern);
     } else if (alternatives.has(key2)) {
       if (!Array.isArray(value))
-        fail7(`'${key2}' value must be an array, found ${kind(value)}${key2 === "prefixItems" ? "" : "."}`);
+        fail7("'".concat(key2, "' value must be an array, found ").concat(kind(value)).concat(key2 === "prefixItems" ? "" : "."));
       if (key2 !== "prefixItems" && value.length === 0)
-        fail7(`'${key2}' requires at least one subschema.`);
+        fail7("'".concat(key2, "' requires at least one subschema."));
       for (const child2 of value) {
         if (!schemaValue(child2))
-          fail7(key2 === "prefixItems" ? "Values must be valid schemas" : `'${key2}' values must be valid schemas.`);
+          fail7(key2 === "prefixItems" ? "Values must be valid schemas" : "'".concat(key2, "' values must be valid schemas."));
         checkNativeSchema(child2, dialect);
       }
     } else if (conditionals.has(key2) || schemas.has(key2)) {
@@ -1247,13 +1247,13 @@ function checkNativeSchema(input2, inherited = "v1") {
         }
       } else {
         if (!schemaValue(value))
-          fail7(conditionals.has(key2) ? `'${key2}' values must be valid schemas.` : `'${key2}' value must be ${key2 === "items" && ["06", "07", "201909"].includes(dialect) ? "an object" : "a valid schema"}, found ${kind(value)}`);
+          fail7(conditionals.has(key2) ? "'".concat(key2, "' values must be valid schemas.") : "'".concat(key2, "' value must be ").concat(key2 === "items" && ["06", "07", "201909"].includes(dialect) ? "an object" : "a valid schema", ", found ").concat(kind(value)));
         if (key2 !== "contentSchema")
           checkNativeSchema(value, dialect);
       }
     } else if (key2 === "dependencies" || key2 === "dependentRequired") {
       if (!nativeRecord(value))
-        fail7(`'${key2}' value must be an object, found ${kind(value)}`);
+        fail7("'".concat(key2, "' value must be an object, found ").concat(kind(value)));
       for (const child2 of Object.values(value)) {
         if (Array.isArray(child2) && child2.every((v) => nativeIsString(v))) {
           for (const name of child2)
@@ -1268,7 +1268,7 @@ function checkNativeSchema(input2, inherited = "v1") {
       }
     } else if (key2 === "$vocabulary") {
       if (!nativeRecord(value))
-        fail7(`'$vocabulary' value must be an object, found ${kind(value)}`);
+        fail7("'$vocabulary' value must be an object, found ".concat(kind(value)));
       if (Object.values(value).some((v) => typeof v !== "boolean"))
         fail7("Vocabulary requirements must be booleans");
     }
@@ -1312,7 +1312,7 @@ function getNativeSchemaLeafIssues(result2) {
   if (result2.valid)
     return [];
   const invalidChildren = result2.details.filter((detail) => !detail.valid);
-  return invalidChildren.length ? invalidChildren.flatMap(getNativeSchemaLeafIssues) : Object.entries(result2.errors).map(([keyword, message]) => `${result2.path} [${result2.evaluationPath}] ${keyword}: ${message}`);
+  return invalidChildren.length ? invalidChildren.flatMap(getNativeSchemaLeafIssues) : Object.entries(result2.errors).map(([keyword, message]) => "".concat(result2.path, " [").concat(result2.evaluationPath, "] ").concat(keyword, ": ").concat(message));
 }
 var pointer = (v) => String(v).replace(/~/g, "~0").replace(/\//g, "~1");
 var append = (p, ...keys) => p + keys.map((key2) => "/" + pointer(key2)).join("");
@@ -1335,7 +1335,7 @@ function assertionMessage(keyword, schema3, value) {
   switch (keyword) {
     case "type": {
       const expected = unique((Array.isArray(limit) ? limit : [limit]).map(String));
-      return `Value is ${nativeValueText(valueType(value))} but should be ${nativeValueText(typeOrder.filter((t) => expected.includes(t)).join(", ") || "0")}`;
+      return "Value is ".concat(nativeValueText(valueType(value)), " but should be ").concat(nativeValueText(typeOrder.filter((t) => expected.includes(t)).join(", ") || "0"));
     }
     case "const":
       return "Expected " + nativeValueText(serializedToken(limit));
@@ -1350,27 +1350,27 @@ function assertionMessage(keyword, schema3, value) {
       return "Some required property dependencies are missing: " + nativeValueText(unique(missing2.map(String)));
     }
     case "minimum":
-      return `${nativeNumberText(value)} should be at least ${nativeNumberText(limit)}`;
+      return "".concat(nativeNumberText(value), " should be at least ").concat(nativeNumberText(limit));
     case "maximum":
-      return `${nativeNumberText(value)} should be at most ${nativeNumberText(limit)}`;
+      return "".concat(nativeNumberText(value), " should be at most ").concat(nativeNumberText(limit));
     case "exclusiveMinimum":
-      return `${nativeNumberText(value)} should be greater than ${nativeNumberText(limit)}`;
+      return "".concat(nativeNumberText(value), " should be greater than ").concat(nativeNumberText(limit));
     case "exclusiveMaximum":
-      return `${nativeNumberText(value)} should be less than ${nativeNumberText(limit)}`;
+      return "".concat(nativeNumberText(value), " should be less than ").concat(nativeNumberText(limit));
     case "multipleOf":
-      return `${nativeNumberText(value)} should be a multiple of ${nativeNumberText(limit)}`;
+      return "".concat(nativeNumberText(value), " should be a multiple of ").concat(nativeNumberText(limit));
     case "minLength":
-      return `Value should be at least ${nativeCounter(limit)} characters`;
+      return "Value should be at least ".concat(nativeCounter(limit), " characters");
     case "maxLength":
-      return `Value should be at most ${nativeCounter(limit)} characters`;
+      return "Value should be at most ".concat(nativeCounter(limit), " characters");
     case "minItems":
-      return `Value should have at least ${nativeCounter(limit)} items`;
+      return "Value should have at least ".concat(nativeCounter(limit), " items");
     case "maxItems":
-      return `Value should have at most ${nativeCounter(limit)} items`;
+      return "Value should have at most ".concat(nativeCounter(limit), " items");
     case "minProperties":
-      return `Value should have at least ${nativeCounter(limit)} properties`;
+      return "Value should have at least ".concat(nativeCounter(limit), " properties");
     case "maxProperties":
-      return `Value should have at most ${nativeCounter(limit)} properties`;
+      return "Value should have at most ".concat(nativeCounter(limit), " properties");
     case "pattern":
       return "The string value is not a match for the indicated regular expression";
     case "format":
@@ -1484,7 +1484,7 @@ function createSchemaDiagnostics(schema3, options, atomic) {
       if (target6)
         return target6;
     }
-    throw new NativeSchemaBuildError("UnsupportedAppSchemaRef", resolved, `Could not resolve '${nativeUriDisplay(resolved)}'`, "RefResolutionException");
+    throw new NativeSchemaBuildError("UnsupportedAppSchemaRef", resolved, "Could not resolve '".concat(nativeUriDisplay(resolved), "'"), "RefResolutionException");
   }
   const checkedCycles = /* @__PURE__ */ new Set();
   function detectCycles(node2) {
@@ -1504,7 +1504,7 @@ function createSchemaDiagnostics(schema3, options, atomic) {
         throw error2;
       }
       if (found.has(target6))
-        throw new NativeSchemaBuildError("JsonSchemaEvaluationCycle", "$ref", `Cycle detected starting with a reference to '${reference}'`);
+        throw new NativeSchemaBuildError("JsonSchemaEvaluationCycle", "$ref", "Cycle detected starting with a reference to '".concat(reference, "'"));
       found.add(target6);
       current = target6;
     }
@@ -1532,7 +1532,7 @@ function createSchemaDiagnostics(schema3, options, atomic) {
     const dialect = nativeDialect(node2.dialect === "v1" ? void 0 : node2.dialect);
     const registration = node2.base + "#" + node2.schemaPointer + "|" + path;
     if (active.has(registration))
-      throw new NativeSchemaBuildError("JsonSchemaEvaluationCycle", evaluationPath, `Cycle detected at evaluation path '${evaluationPath}' and instance location '${path}'`);
+      throw new NativeSchemaBuildError("JsonSchemaEvaluationCycle", evaluationPath, "Cycle detected at evaluation path '".concat(evaluationPath, "' and instance location '").concat(path, "'"));
     const nextActive = new Set(active);
     nextActive.add(registration);
     let activeDefinition;
@@ -1594,7 +1594,7 @@ function createSchemaDiagnostics(schema3, options, atomic) {
         if (key2 === "anyOf" && matches6 === 0)
           fail7(key2, options.includeApplicatorErrors === false ? void 0 : "Value does not match any of the specified schemas");
         if (key2 === "oneOf" && matches6 !== 1)
-          fail7(key2, options.includeApplicatorErrors === false ? void 0 : `Expected 1 matching subschema but found ${matches6}`);
+          fail7(key2, options.includeApplicatorErrors === false ? void 0 : "Expected 1 matching subschema but found ".concat(matches6));
       } else if (key2 === "not" || key2 === "if") {
         const detail = child2(append("", key2));
         result2.details.push(detail);
@@ -1677,9 +1677,9 @@ function createSchemaDiagnostics(schema3, options, atomic) {
         const matches6 = details.flatMap((d, i) => d.valid ? [i] : []), minimum = schema4.minContains === void 0 ? 1n : nativeCounter(schema4.minContains), maximum = schema4.maxContains === void 0 ? 9223372036854775807n : nativeCounter(schema4.maxContains);
         result2.annotations.contains = matches6;
         if (BigInt(matches6.length) < minimum)
-          fail7(key2, `Value should contain at least ${minimum} matching items`);
+          fail7(key2, "Value should contain at least ".concat(minimum, " matching items"));
         else if (BigInt(matches6.length) > maximum)
-          fail7(key2, `Value should contain no more than ${maximum} matching items`);
+          fail7(key2, "Value should contain no more than ".concat(maximum, " matching items"));
       } else if (key2 === "prefixItems" && Array.isArray(value)) {
         const details = definition.slice(0, value.length).map((_, i) => child2(append("", key2, i), value[i], append(path, i)));
         result2.annotations.prefixItems = details.length - 1;
@@ -2763,7 +2763,7 @@ function nextFieldIndex(fields2, storage) {
   requireValue(Object.hasOwn(limits, storage), "UnsupportedStorageType", storage);
   const values3 = fields2.map((f) => object(f, "field"));
   for (let i = 1; i <= limits[storage]; i++)
-    if (!values3.some((f) => f.FieldName === `${storage}${i}` || f.IsSystem === false && f.FieldType === storage && f.FieldIndex === i))
+    if (!values3.some((f) => f.FieldName === "".concat(storage).concat(i) || f.IsSystem === false && f.FieldType === storage && f.FieldIndex === i))
       return i;
   throw new Error("FieldStorageExhausted");
 }
@@ -2787,7 +2787,7 @@ var files = {
 var DATA_REPORT_GRAPH_REQUIREMENTS = [
   "schemas/datareport/resource.schema.json",
   "schemas/data-filter/schema.json",
-  ...Object.values(files).map((file2) => `schemas/datareport/components/${file2}.schema.json`)
+  ...Object.values(files).map((file2) => "schemas/datareport/components/".concat(file2, ".schema.json"))
 ];
 var object2 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 var json = (value) => value;
@@ -2795,11 +2795,11 @@ var fail = (message) => {
   throw new DataReportValidationError(message);
 };
 function text2(value, key2) {
-  return object2(value) && typeof value[key2] === "string" && value[key2].trim() ? value[key2] : fail(`Required string '${key2}' is missing.`);
+  return object2(value) && typeof value[key2] === "string" && value[key2].trim() ? value[key2] : fail("Required string '".concat(key2, "' is missing."));
 }
 function prefix(value, start, kind3) {
   if (!value.startsWith(start) || value.length === start.length)
-    fail(`${kind3} ID '${value}' must begin with '${start}'.`);
+    fail("".concat(kind3, " ID '").concat(value, "' must begin with '").concat(start, "'."));
 }
 function dataReportControlType(field3) {
   return field3.type === "number" ? object2(field3.rules) && field3.rules.percentage === true ? "percent" : "input_number" : field3.type === "datetime" ? "datepicker" : field3.type === "boolean" ? "switch" : field3.type;
@@ -2859,18 +2859,18 @@ function graphSchemas(resources3) {
         if (field3) {
           if (shape2.stencil?.id === "map" && issue3.schemaPath.includes(field3.type === "calculated" ? "/oneOf/1/" : "/oneOf/0/"))
             return [];
-          fieldContext = `, field '${field3.id ?? ""}' (${field3.name ?? ""})`;
+          fieldContext = ", field '".concat(field3.id ?? "", "' (").concat(field3.name ?? "", ")");
         }
       }
-      const owner = prefix4 ? `component '${shape2.id ?? ""}' (${shape2.properties?.name ?? ""}, ${shape2.stencil?.id ?? ""})` : "Resource";
-      return [`${owner}${fieldContext}, ${prefix4}${issue3.path} [${issue3.keyword}]: ${issue3.message}`];
+      const owner = prefix4 ? "component '".concat(shape2.id ?? "", "' (").concat(shape2.properties?.name ?? "", ", ").concat(shape2.stencil?.id ?? "", ")") : "Resource";
+      return ["".concat(owner).concat(fieldContext, ", ").concat(prefix4).concat(issue3.path, " [").concat(issue3.keyword, "]: ").concat(issue3.message)];
     });
   }
   function componentIssues(value, index2) {
-    const prefix4 = `/childshapes/${index2}`, file2 = files[value.stencil?.id];
+    const prefix4 = "/childshapes/".concat(index2), file2 = files[value.stencil?.id];
     if (!file2)
-      return [`${prefix4}/stencil/id: unknown component type '${value.stencil?.id ?? ""}'.`];
-    return describe(evaluate(`datareport/components/${file2}.schema.json`, value), value, prefix4);
+      return ["".concat(prefix4, "/stencil/id: unknown component type '").concat(value.stencil?.id ?? "", "'.")];
+    return describe(evaluate("datareport/components/".concat(file2, ".schema.json"), value), value, prefix4);
   }
   const reject2 = (issues) => fail("Data Report Resource does not match its Schema: " + [...new Set(issues)].slice(0, 20).join("; "));
   return { resource: (value) => {
@@ -2893,7 +2893,7 @@ function conditionFields(conditions, fields2, owner) {
     }
     const left = text2(condition, "left");
     if (!fields2.has(left))
-      fail(`${owner} condition left '${left}' is not an available field.`);
+      fail("".concat(owner, " condition left '").concat(left, "' is not an available field."));
   }
 }
 function validateDataReportFormulaFields(value, upstreamIds) {
@@ -2906,7 +2906,7 @@ function validateDataReportFormulaFields(value, upstreamIds) {
         fail("Data Report formulas can reference only immediate-upstream list_field outputs.");
       const id10 = text2(value, "id");
       if (!upstreamIds.has(id10))
-        fail(`Data Report formula field '${id10}' is not emitted by its upstream component.`);
+        fail("Data Report formula field '".concat(id10, "' is not emitted by its upstream component."));
     }
     for (const child2 of Object.values(value))
       validateDataReportFormulaFields(child2, upstreamIds);
@@ -2914,18 +2914,18 @@ function validateDataReportFormulaFields(value, upstreamIds) {
 }
 function sourceMap(field3, sources2, upstream, requireEvery = false) {
   if (!object2(field3.src))
-    fail(`Field '${text2(field3, "id")}' requires an upstream source map.`);
+    fail("Field '".concat(text2(field3, "id"), "' requires an upstream source map."));
   for (const [index2, source2] of sources2.entries()) {
     if (!Object.hasOwn(field3.src, source2)) {
       if (requireEvery)
-        fail(`Field '${text2(field3, "id")}' is not mapped from '${source2}'.`);
+        fail("Field '".concat(text2(field3, "id"), "' is not mapped from '").concat(source2, "'."));
       continue;
     }
     if (typeof field3.src[source2] !== "string" || !upstream[index2].some((f) => f.id === field3.src[source2]))
-      fail(`Field '${text2(field3, "id")}' maps an unknown output of '${source2}'.`);
+      fail("Field '".concat(text2(field3, "id"), "' maps an unknown output of '").concat(source2, "'."));
   }
   if (Object.keys(field3.src).some((source2) => !sources2.includes(source2)))
-    fail(`Field '${text2(field3, "id")}' maps a non-upstream component.`);
+    fail("Field '".concat(text2(field3, "id"), "' maps a non-upstream component."));
 }
 function deriveLineage(fields2, sources2, upstream) {
   for (const field3 of fields2) {
@@ -2945,7 +2945,7 @@ function appendFields(fields2, sources2, upstream) {
     const mapped = sources2.map((source2, index2) => upstream[index2].find((f) => f.id === text2(field3.src, source2)));
     const type2 = dataReportControlType(mapped[0]), mismatch = mapped.findIndex((f) => dataReportControlType(f) !== type2);
     if (mismatch >= 0)
-      fail(`Append field '${text2(field3, "id")}' maps incompatible upstream types: '${sources2[0]}#${mapped[0].id}' is '${type2}', '${sources2[mismatch]}#${mapped[mismatch].id}' is '${dataReportControlType(mapped[mismatch])}'. Normalize the inputs with Field Settings before appending.`);
+      fail("Append field '".concat(text2(field3, "id"), "' maps incompatible upstream types: '").concat(sources2[0], "#").concat(mapped[0].id, "' is '").concat(type2, "', '").concat(sources2[mismatch], "#").concat(mapped[mismatch].id, "' is '").concat(dataReportControlType(mapped[mismatch]), "'. Normalize the inputs with Field Settings before appending."));
     const lineage = text2(field3, "source"), primary = mapped.find((f) => f.definition.source === lineage) ?? mapped[0];
     return { id: text2(field3, "id"), name: text2(field3, "name"), type: primary.type, rules: structuredClone(primary.rules), definition: structuredClone(field3) };
   });
@@ -2978,7 +2978,7 @@ var GraphResolver = class {
     for (const shape2 of graph.childshapes) {
       const id10 = text2(shape2, "id");
       if (this.byId.has(id10))
-        fail(`An item with the same key has already been added. Key: ${id10}`);
+        fail("An item with the same key has already been added. Key: ".concat(id10));
       this.byId.set(id10, shape2);
     }
     for (const shape2 of graph.childshapes)
@@ -2995,11 +2995,11 @@ var GraphResolver = class {
     this.visiting.add(id10);
     const node2 = this.byId.get(id10);
     if (!node2)
-      fail(`Unknown upstream Data Report component '${id10}'.`);
+      fail("Unknown upstream Data Report component '".concat(id10, "'."));
     const type2 = node2.stencil.id, p = node2.properties, sources2 = this.incoming.get(id10) ?? [];
     const count2 = (min, max) => {
       if (sources2.length < min || sources2.length > max)
-        fail(`Component '${type2}' has invalid incoming source count.`);
+        fail("Component '".concat(type2, "' has invalid incoming source count."));
     };
     let fields2;
     switch (type2) {
@@ -3032,7 +3032,7 @@ var GraphResolver = class {
         const keys = p.dimensions.map((f) => text2(f, "id"));
         for (const key2 of keys)
           if (!upstream.some((f) => f.id === key2))
-            fail(`Remove Duplicate dimension '${key2}' is not emitted by its upstream component.`);
+            fail("Remove Duplicate dimension '".concat(key2, "' is not emitted by its upstream component."));
         fields2 = [...keys.map((key2) => upstream.find((f) => f.id === key2)), ...upstream].filter((f, i, a) => a.findIndex((v) => v.id === f.id) === i);
         break;
       }
@@ -3056,12 +3056,12 @@ var GraphResolver = class {
         break;
       }
       default:
-        return fail(`Unsupported Data Report stencil '${type2}'.`);
+        return fail("Unsupported Data Report stencil '".concat(type2, "'."));
     }
     if (type2 === "input") {
       for (const field3 of p.fields)
-        if (text2(field3, "source") !== `${id10}#${text2(field3, "id")}`)
-          fail(`Data Source field '${field3.id}' has invalid lineage.`);
+        if (text2(field3, "source") !== "".concat(id10, "#").concat(text2(field3, "id")))
+          fail("Data Source field '".concat(field3.id, "' has invalid lineage."));
       conditionFields(p.conditions, new Set(this.sourceConditionFields?.[id10] ?? p.fields.map((f) => text2(f, "fieldName"))), "Data Source");
     } else {
       const upstream = sources2.map((source2) => this.resolve(source2)), upstreamIds = new Set(upstream.flat().map((f) => f.id));
@@ -3072,35 +3072,35 @@ var GraphResolver = class {
       } else if (type2 === "map")
         for (const field3 of p.fields) {
           if (field3.type === "calculated") {
-            if (text2(field3, "source") !== `${id10}#${text2(field3, "id")}`)
-              fail(`Field Settings calculated field '${field3.id}' has invalid self lineage.`);
+            if (text2(field3, "source") !== "".concat(id10, "#").concat(text2(field3, "id")))
+              fail("Field Settings calculated field '".concat(field3.id, "' has invalid self lineage."));
             validateDataReportFormulaFields(field3.rules.calculated, upstreamIds);
           } else if (!upstreamIds.has(field3.id))
-            fail(`Field Settings inherited field '${field3.id}' is not emitted by its upstream component.`);
+            fail("Field Settings inherited field '".concat(field3.id, "' is not emitted by its upstream component."));
         }
       else if (type2 === "group")
         for (const field3 of [...p.groups, ...p.metrics]) {
           if (upstreamIds.has(field3.id))
-            fail(`Group output field '${field3.id}' must use a new generated field ID.`);
+            fail("Group output field '".concat(field3.id, "' must use a new generated field ID."));
           sourceMap(field3, sources2, upstream, true);
           const sourceType = dataReportControlType(upstream[0].find((f) => f.id === text2(field3.src, sources2[0])));
           if (text2(field3, "type") !== sourceType)
-            fail(`Group output field '${field3.id}' type must match its upstream field type '${sourceType}'.`);
+            fail("Group output field '".concat(field3.id, "' type must match its upstream field type '").concat(sourceType, "'."));
         }
       else if (type2 === "distinct")
         for (const field3 of p.dimensions) {
           if (!upstreamIds.has(field3.id))
-            fail(`Component '${type2}' field '${field3.id}' is not emitted by its upstream component.`);
+            fail("Component '".concat(type2, "' field '").concat(field3.id, "' is not emitted by its upstream component."));
           sourceMap(field3, sources2, upstream);
         }
       else if (type2 === "join") {
         for (const relation of p.relation)
           for (const [index2, source2] of sources2.entries())
             if (typeof relation[source2] !== "string" || !upstream[index2].some((f) => f.id === relation[source2]))
-              fail(`Merge relation does not reference an output field of '${source2}'.`);
+              fail("Merge relation does not reference an output field of '".concat(source2, "'."));
       }
       if (new Set(fields2.map((f) => f.id)).size !== fields2.length)
-        fail(`Component '${id10}' emits duplicate field IDs.`);
+        fail("Component '".concat(id10, "' emits duplicate field IDs."));
     }
     this.visiting.delete(id10);
     this.resolved.set(id10, fields2);
@@ -3116,21 +3116,21 @@ function resolveGraph(graph, schemas2, sourceConditionFields) {
   for (const flow of graph.childshapes.filter((s) => s.stencil.id === "SequenceFlow")) {
     const source2 = text2(flow.source, "id"), target6 = text2(flow.target, "id"), sourceNode = resolver.byId.get(source2), targetNode = resolver.byId.get(target6);
     if (!sourceNode || sourceNode.stencil.id === "SequenceFlow")
-      fail(`Sequence Flow '${flow.id}' source '${source2}' is not a node.`);
+      fail("Sequence Flow '".concat(flow.id, "' source '").concat(source2, "' is not a node."));
     if (!targetNode || targetNode.stencil.id === "SequenceFlow")
-      fail(`Sequence Flow '${flow.id}' target '${target6}' is not a node.`);
+      fail("Sequence Flow '".concat(flow.id, "' target '").concat(target6, "' is not a node."));
     if (sourceNode.stencil.id === "input" && targetNode.stencil.id === "output")
-      fail(`Data Source '${source2}' cannot connect directly to Data output '${target6}'; add a transform component between them.`);
+      fail("Data Source '".concat(source2, "' cannot connect directly to Data output '").concat(target6, "'; add a transform component between them."));
     outgoing.set(source2, [...outgoing.get(source2) ?? [], target6]);
     for (const [node2, property2] of [[sourceNode, "outgoing"], [targetNode, "incoming"]])
       if (!node2[property2].some((ref) => text2(ref, "id") === flow.id))
-        fail(`Node '${node2.id}' does not reference Sequence Flow '${flow.id}' in ${property2}.`);
+        fail("Node '".concat(node2.id, "' does not reference Sequence Flow '").concat(flow.id, "' in ").concat(property2, "."));
   }
   for (const node2 of nodes2) {
     if ((resolver.incoming.get(node2.id)?.length ?? 0) !== node2.incoming.length)
-      fail(`Node '${node2.id}' incoming references do not match Sequence Flows.`);
+      fail("Node '".concat(node2.id, "' incoming references do not match Sequence Flows."));
     if ((outgoing.get(node2.id)?.length ?? 0) !== node2.outgoing.length)
-      fail(`Node '${node2.id}' outgoing references do not match Sequence Flows.`);
+      fail("Node '".concat(node2.id, "' outgoing references do not match Sequence Flows."));
   }
   const outputFields = resolver.resolve(output2[0].id);
   if (!outputFields.length)
@@ -3163,7 +3163,7 @@ function prepareCompleteDataReportGraph(input2, resources3, sourceConditionField
     visiting.add(id10);
     const node2 = resolver.byId.get(id10);
     if (!node2)
-      fail(`Unknown upstream Data Report component '${id10}'.`);
+      fail("Unknown upstream Data Report component '".concat(id10, "'."));
     const index2 = resource8.childshapes.indexOf(node2);
     if (node2.stencil.id === "SequenceFlow") {
       schemas2.component(node2, index2);
@@ -3181,7 +3181,7 @@ function prepareCompleteDataReportGraph(input2, resources3, sourceConditionField
           return field3;
         const original = upstream.find((f) => f.id === field3.id);
         if (!original)
-          fail(`Component '${id10}' (${type2}), /childshapes/${index2}/properties/fields/${fieldIndex}/id: inherited field '${field3.id}' is not emitted by its upstream component.`);
+          fail("Component '".concat(id10, "' (").concat(type2, "), /childshapes/").concat(index2, "/properties/fields/").concat(fieldIndex, "/id: inherited field '").concat(field3.id, "' is not emitted by its upstream component."));
         const inherited = inherit(original);
         if (Object.hasOwn(field3, "name"))
           inherited.name = field3.name;

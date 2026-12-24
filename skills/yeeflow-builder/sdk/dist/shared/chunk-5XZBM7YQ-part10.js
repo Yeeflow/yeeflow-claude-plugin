@@ -1,47 +1,13 @@
-import "./chunk-EQ6RBMBE-part9.js";
-import { NativeJsonDictionary, deserializeNativeJson, serializeNativeJson, NativeJsonSerializerError, resolveNativeJsonSerializerPolicy, NativeJsonDomNode, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-EQ6RBMBE-part6.js";
-import { AkAgentInitializationError, cloneNativeJsonNode, writeNativeJsonNode, nativeNodeObject, nativeJsonNodeDeepEquals, akAgentListFieldValueType, normalizeAkAgentValueType, applyNativeJsonNode, isAkAgentToolSubtype, isAkAgentComponentKind, nativeJsonNodeToString, validateCompleteNativeAkAgentQueryItemsFilters, completeAkAgentDefaultInputs, FilterSourceError, nativeDataFilterOperatorDefinitions, nativeFilterFiniteNumber, NativeFilterNullReferenceError, filterStaticValueCategory, filterFieldOperatorCapabilities, filterScalarTextTypes, filterReferenceTypes, filterNumericTypes, filterDateTypes, nativeFilterBoolean, parseNativeInvariantDate } from "./chunk-EQ6RBMBE-part4.js";
-import { NativeJsonElement, isBuilderWhitespace, serializeProviderJsonNode, NativeJsonValueError, NativeJsonParseError, nativeJsonRethrowableExceptionSource, validateNativeJsonText, parseNativeJson, scanNativeJsonValue, nativeJsonPosition, ordinalIgnoreCaseKey, NativeJsonDocument, materializeProviderJson, trimBuilderWhitespace, deepFreeze, requireFixedResources, object, requireValue, assertJson, ProtocolError, contentDigest, requireFixedResource, sameComponentPermissionTarget, PermissionDataError, validatePermissionConfiguration, exact, int64, canonicalJson, nativeLayoutResources, parseNativeGuid, NativeSchemaBuildError, NativeChildRuntimeError } from "./chunk-EQ6RBMBE-part2.js";
-import { normalizeTypedWorkflowFormula } from "./chunk-EQ6RBMBE-part8.js";
-import { workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, configureLayout, candidate, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions } from "./chunk-EQ6RBMBE-part7.js";
-import { compileNativeJsonSchema, compileJsonSchema, JsonSchemaValidationError, nativeRegex, compileNativeJsonSchemaRaw, getNativeSchemaListDetails } from "./chunk-EQ6RBMBE-part3.js";
-import { configureRowColors, anyNativeListSequence, filterSequence } from "./chunk-EQ6RBMBE-part9.js";
+import "./chunk-5XZBM7YQ-part9.js";
+import { AkAgentInitializationError, cloneNativeJsonNode, writeNativeJsonNode, nativeNodeObject, nativeJsonNodeDeepEquals, akAgentListFieldValueType, normalizeAkAgentValueType, applyNativeJsonNode, isAkAgentToolSubtype, isAkAgentComponentKind, nativeJsonNodeToString, validateCompleteNativeAkAgentQueryItemsFilters, completeAkAgentDefaultInputs, FilterSourceError, nativeDataFilterOperatorDefinitions, nativeFilterFiniteNumber, NativeFilterNullReferenceError, filterStaticValueCategory, filterFieldOperatorCapabilities, filterScalarTextTypes, filterReferenceTypes, filterNumericTypes, filterDateTypes, nativeFilterBoolean, parseNativeInvariantDate } from "./chunk-5XZBM7YQ-part4.js";
+import { NativeJsonElement, isBuilderWhitespace, serializeProviderJsonNode, NativeJsonValueError, NativeJsonParseError, nativeJsonRethrowableExceptionSource, validateNativeJsonText, parseNativeJson, scanNativeJsonValue, nativeJsonPosition, ordinalIgnoreCaseKey, NativeJsonDocument, materializeProviderJson, trimBuilderWhitespace, deepFreeze, requireFixedResources, object, requireValue, assertJson, ProtocolError, contentDigest, requireFixedResource, sameComponentPermissionTarget, PermissionDataError, validatePermissionConfiguration, exact, int64, canonicalJson, nativeLayoutResources, parseNativeGuid, NativeSchemaBuildError, NativeChildRuntimeError } from "./chunk-5XZBM7YQ-part2.js";
+import { deserializeNativeAccessResourcesJson, nativeAccessResourcesJsonTypes, serializeNativeAccessResourcesJson, configureRowColors, anyNativeListSequence, filterSequence } from "./chunk-5XZBM7YQ-part9.js";
+import { NativeJsonDictionary, NativeJsonSerializerError, resolveNativeJsonSerializerPolicy, deserializeNativeJson, serializeNativeJson, NativeJsonDomNode, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-5XZBM7YQ-part6.js";
+import { normalizeTypedWorkflowFormula } from "./chunk-5XZBM7YQ-part8.js";
+import { workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, configureLayout, candidate, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions } from "./chunk-5XZBM7YQ-part7.js";
+import { compileNativeJsonSchema, compileJsonSchema, JsonSchemaValidationError, nativeRegex, compileNativeJsonSchemaRaw, getNativeSchemaListDetails } from "./chunk-5XZBM7YQ-part3.js";
+import { __template } from "./chunk-5XZBM7YQ-part0.js";
 
-
-// dist/core/domains/agent-copilot/access-resources-json.js
-var prefix2 = "Akmii.AIBuilder.Engine.Tools.BuiltIn.AkAgent.AkAgentAccessAppResourcesSettings+";
-var extension = { extensionData: "AdditionalProperties", extensionDataDefault: new NativeJsonDictionary({ kind: "json-element" }) };
-var application2 = { kind: "object", name: prefix2 + "AccessApplication", members: [
-  { name: "WorkspaceID", type: { kind: "string" }, required: true },
-  { name: "AppID", type: { kind: "int32" }, required: true, numberHandling: 1 },
-  { name: "ListSetID", type: { kind: "string" }, required: true },
-  { name: "Value", type: { kind: "string" } }
-] };
-var permissions = { kind: "object", name: prefix2 + "AccessResourcePermissions", ...extension, members: [
-  { name: "Permissions", jsonName: "permissions", type: { kind: "int32" }, required: true }
-] };
-var item = { kind: "object", name: prefix2 + "AccessResourceItem", ...extension, members: [
-  { name: "Id", jsonName: "id", type: { kind: "string" }, required: true },
-  { name: "Permissions", jsonName: "permissions", type: { kind: "int32" }, required: true }
-] };
-var config = { kind: "object", name: prefix2 + "AccessResourceConfig", ...extension, members: [
-  { name: "All", jsonName: "all", type: permissions, ignore: "null" },
-  { name: "Items", jsonName: "items", type: { kind: "array", element: item }, ignore: "null" }
-] };
-var resources = { kind: "dictionary", value: config };
-var nativeAccessResourcesJsonTypes = {
-  AccessApplication: application2,
-  AccessResourceConfig: config,
-  AccessResourcePermissions: permissions,
-  AccessResourceItem: item,
-  Resources: resources
-};
-function deserializeNativeAccessResourcesJson(text36, type2, options = "default") {
-  return deserializeNativeJson(text36, nativeAccessResourcesJsonTypes[type2], options);
-}
-function serializeNativeAccessResourcesJson(value, type2, options = "default") {
-  return serializeNativeJson(value, nativeAccessResourcesJsonTypes[type2], options);
-}
 
 // dist/core/domains/agent-copilot/native-access-resources.js
 function invalid2(message) {
@@ -78,23 +44,23 @@ function normalize3(key2, config3, mask) {
   if (config3 === null)
     return null;
   if (config3.AdditionalProperties.has("permissions"))
-    invalid2(`Access App Resources ${key2}.permissions must be inside all or items.`);
+    invalid2("Access App Resources ".concat(key2, ".permissions must be inside all or items."));
   const validateMask = (permissions2) => {
     if (permissions2 < 0 || (permissions2 & ~mask) !== 0)
-      invalid2(`Access App Resources ${key2} has unsupported permissions ${permissions2}; allowed mask is ${mask}.`);
+      invalid2("Access App Resources ".concat(key2, " has unsupported permissions ").concat(permissions2, "; allowed mask is ").concat(mask, "."));
   };
   if (config3.All !== null)
     validateMask(config3.All.Permissions);
   const ids = /* @__PURE__ */ new Set();
   for (const item3 of config3.Items ?? []) {
     if (item3 === null || item3.Id === null || isBuilderWhitespace(item3.Id) || ids.has(item3.Id))
-      invalid2(`Access App Resources ${key2}.items requires non-empty, unique resource IDs.`);
+      invalid2("Access App Resources ".concat(key2, ".items requires non-empty, unique resource IDs."));
     ids.add(item3.Id);
     validateMask(item3.Permissions);
   }
   if (config3.All !== null && config3.All.Permissions > 0) {
     if (config3.Items?.length)
-      invalid2(`Access App Resources ${key2} must select either all or items, not both.`);
+      invalid2("Access App Resources ".concat(key2, " must select either all or items, not both."));
     return { ...config3, Items: null };
   }
   const preserveAll = (config3.All?.AdditionalProperties.size ?? 0) > 0;
@@ -148,7 +114,7 @@ function initializeDocument(settings3, nextTemplateId, nodes2) {
   const required3 = (value, name, location = name) => {
     const result2 = nodes2.scalar(value?.get(name));
     if (result2 === void 0 || isBuilderWhitespace(result2))
-      invalid3(`Missing '${location}' in tool source settings.`);
+      invalid3("Missing '".concat(location, "' in tool source settings."));
     return result2;
   };
   const readObject = (parent, key2) => {
@@ -325,7 +291,7 @@ function nativeAkAgentElementInt32(value) {
   if (value.valueKind === "Undefined")
     value.getRawText();
   if (value.valueKind !== "Number")
-    throw new NativeJsonValueError("InvalidOperationException", `The requested operation requires an element of type 'Number', but the target element has type '${value.valueKind}'.`, nativeJsonRethrowableExceptionSource);
+    throw new NativeJsonValueError("InvalidOperationException", "The requested operation requires an element of type 'Number', but the target element has type '".concat(value.valueKind, "'."), nativeJsonRethrowableExceptionSource);
   try {
     return deserializeNativeJson(value.getRawText(), { kind: "int32" });
   } catch (error2) {
@@ -367,7 +333,7 @@ function strictString(node2) {
     return null;
   if (node2 instanceof NativeJsonElement && node2.valueKind === "String")
     return node2.getString();
-  throw new NativeJsonValueError("InvalidOperationException", node2 instanceof NativeJsonElement && !["Object", "Array"].includes(node2.valueKind) ? `An element of type '${node2.valueKind}' cannot be converted to a 'System.String'.` : "The node must be of type 'JsonValue'.");
+  throw new NativeJsonValueError("InvalidOperationException", node2 instanceof NativeJsonElement && !["Object", "Array"].includes(node2.valueKind) ? "An element of type '".concat(node2.valueKind, "' cannot be converted to a 'System.String'.") : "The node must be of type 'JsonValue'.");
 }
 function matches4(node2, type2) {
   if (type2 === "any")
@@ -405,10 +371,10 @@ function validateCompleteNativeAkAgentSettingsContract(value, definition, path, 
     return [];
   const contract3 = object17(definition);
   if (nil2(value))
-    return updating && !nil2(contract3.get("enum")) ? [`${path} must not be null.`] : [];
+    return updating && !nil2(contract3.get("enum")) ? ["".concat(path, " must not be null.")] : [];
   const type2 = strictString(contract3.get("valueType"));
   if (type2 !== null && !matches4(value, type2))
-    return [`${path} must be ${type2}.`];
+    return ["".concat(path, " must be ").concat(type2, ".")];
   const issues = [], allowedNode = contract3.get("enum");
   if (isObject5(allowedNode)) {
     let actual = writeNativeJsonNode(value), start = 0, end = actual.length;
@@ -419,7 +385,7 @@ function validateCompleteNativeAkAgentSettingsContract(value, definition, path, 
     actual = actual.slice(start, end);
     const allowed2 = object17(allowedNode);
     if (!allowed2.has(actual))
-      issues.push(`${path} must be one of: ${[...allowed2.keys()].join(", ")}.`);
+      issues.push("".concat(path, " must be one of: ").concat([...allowed2.keys()].join(", "), "."));
   }
   const propertiesNode = isObject5(value) ? contract3.get("properties") : void 0;
   if (isObject5(value) && isObject5(propertiesNode))
@@ -427,14 +393,14 @@ function validateCompleteNativeAkAgentSettingsContract(value, definition, path, 
       if (isObject5(raw3)) {
         const fields2 = object17(value);
         if (fields2.has(name))
-          issues.push(...validateCompleteNativeAkAgentSettingsContract(fields2.get(name), raw3, `${path}.${name}`, object17(original)?.get(name) ?? null, updating));
+          issues.push(...validateCompleteNativeAkAgentSettingsContract(fields2.get(name), raw3, "".concat(path, ".").concat(name), object17(original)?.get(name) ?? null, updating));
       }
     }
   const values3 = array5(value), items = values3 ? contract3.get("items") : void 0;
   if (values3 && isObject5(items)) {
     for (let index2 = 0; index2 < values3.length; index2++)
       if (!nil2(values3[index2]))
-        issues.push(...validateCompleteNativeAkAgentSettingsContract(values3[index2], items, `${path}[${index2}]`));
+        issues.push(...validateCompleteNativeAkAgentSettingsContract(values3[index2], items, "".concat(path, "[").concat(index2, "]")));
   }
   return issues;
 }
@@ -448,18 +414,18 @@ function shape(variables6, direction, issues) {
   let index2 = 0;
   for (const variable5 of variables6.enumerateArray()) {
     if (variable5.valueKind !== "Object" || !nonempty8(variable5, "Id") || !nonempty8(variable5, "Name") || !nonempty8(variable5, "Type") || variable5.tryGetProperty("FillType") === void 0 || !["1", "2"].includes(nativeAkAgentElementText(variable5.getProperty("FillType"))))
-      issues.push(`Settings.${direction}[${index2}] must include Id, Name, Type, and FillType ('1' or '2').`);
+      issues.push("Settings.".concat(direction, "[").concat(index2, "] must include Id, Name, Type, and FillType ('1' or '2')."));
     index2++;
   }
 }
 function fixed(variables6, ids, direction, issues) {
   if (variables6?.valueKind !== "Array" || variables6.getArrayLength() !== ids.length) {
-    issues.push(`Settings.${direction} must contain exactly these fixed IDs: ${ids.join(", ")}.`);
+    issues.push("Settings.".concat(direction, " must contain exactly these fixed IDs: ").concat(ids.join(", "), "."));
     return;
   }
   const actual = [...variables6.enumerateArray()].map((item3) => item3.valueKind === "Object" ? item3.tryGetProperty("Id")?.getString() ?? "" : "");
   if (actual.some((id10, index2) => id10 !== ids[index2]))
-    issues.push(`Settings.${direction} IDs and order must be: ${ids.join(", ")}.`);
+    issues.push("Settings.".concat(direction, " IDs and order must be: ").concat(ids.join(", "), "."));
 }
 function editInputs(variables6, issues) {
   if (variables6?.valueKind !== "Array" || !variables6.getArrayLength()) {
@@ -476,7 +442,7 @@ function validateCompleteNativeAkAgentToolSettings(subType, settings3, baseline 
   if (settings3.valueKind !== "Object")
     return ["Settings must be an object."];
   if (subType < 1 || subType > 11)
-    return [`Unsupported Tool SubType ${subType}.`];
+    return ["Unsupported Tool SubType ".concat(subType, ".")];
   const issues = [], changed3 = (...keys) => baseline === null || keys.some((key2) => !sameCompleteNativeAkAgentProperty(baseline, settings3, key2));
   const run = settings3.tryGetProperty("runType"), user = settings3.tryGetProperty("userType"), runType = nativeAkAgentElementText(run), userType = nativeAkAgentElementText(user);
   if (baseline !== null && changed3("runType") && (run?.valueKind !== "String" || !["1", "2"].includes(runType)))
@@ -526,7 +492,7 @@ function validateCompleteNativeAkAgentToolSettings(subType, settings3, baseline 
     for (const input2 of inputs.enumerateArray()) {
       const type2 = input2.tryGetProperty("Type"), supported = ["text", "number", "boolean", "date", "img", "file", "richtext"];
       if (type2 !== void 0 && !supported.includes(nativeAkAgentElementText(type2)))
-        issues.push(`Call API input Type '${nativeAkAgentElementText(type2)}' is unsupported. Use one of: ${supported.join(", ")}.`);
+        issues.push("Call API input Type '".concat(nativeAkAgentElementText(type2), "' is unsupported. Use one of: ").concat(supported.join(", "), "."));
     }
   const outputs = settings3.tryGetProperty("Outputs");
   if (changed3("runType", "Outputs") && runType === "1") {
@@ -574,7 +540,7 @@ function* validateCompleteNativeAkAgentComponentValues(settings3, inputVariables
           return variable5.Id === id10.getString() && variable5.Type === valueType2.getString();
         });
         if (!valid)
-          issues.push(`${path} formula must reference an existing current Agent input variable with matching valueType.`);
+          issues.push("".concat(path, " formula must reference an existing current Agent input variable with matching valueType."));
         return;
       }
       for (const property2 of value.enumerateObject())
@@ -592,22 +558,22 @@ function* validateCompleteNativeAkAgentComponentValues(settings3, inputVariables
       if (variable5.Id === null)
         throw new NativeJsonValueError("ArgumentNullException", "Value cannot be null. (Parameter 'key')");
       if (byId.has(variable5.Id))
-        throw new NativeJsonValueError("ArgumentException", `An item with the same key has already been added. Key: ${variable5.Id}`);
+        throw new NativeJsonValueError("ArgumentException", "An item with the same key has already been added. Key: ".concat(variable5.Id));
       byId.set(variable5.Id, variable5);
     }
     for (const variable5 of variables6.enumerateArray()) {
       if (variable5.valueKind !== "Object")
         continue;
-      const id10 = nativeAkAgentElementText(variable5.tryGetProperty("Id")), path = `Settings.${direction}.${id10}.Value`;
+      const id10 = nativeAkAgentElementText(variable5.tryGetProperty("Id")), path = "Settings.".concat(direction, ".").concat(id10, ".Value");
       if (ids.has(id10))
-        issues.push(`Settings.${direction} contains duplicate variable ID '${id10}'.`);
+        issues.push("Settings.".concat(direction, " contains duplicate variable ID '").concat(id10, "'."));
       ids.add(id10);
       const fillType = variable5.tryGetProperty("FillType");
       if (fillType === void 0 || nativeAkAgentElementText(fillType) !== "2")
         continue;
       const value = variable5.tryGetProperty("Value");
       if (value === void 0) {
-        issues.push(`${path} is required when FillType is '2'.`);
+        issues.push("".concat(path, " is required when FillType is '2'."));
         continue;
       }
       if (isEditorValue(direction, id10)) {
@@ -615,7 +581,7 @@ function* validateCompleteNativeAkAgentComponentValues(settings3, inputVariables
         continue;
       }
       if (!(yield { kind: "EvaluateVariableValue", value })) {
-        issues.push(`${path} must be a variable binding (numeric type 1) or non-empty WorkflowFormulaAgent token array (numeric type 2).`);
+        issues.push("".concat(path, " must be a variable binding (numeric type 1) or non-empty WorkflowFormulaAgent token array (numeric type 2)."));
         continue;
       }
       if (nativeAkAgentElementInt32(value.getProperty("type")) === 2) {
@@ -629,7 +595,7 @@ function* validateCompleteNativeAkAgentComponentValues(settings3, inputVariables
         throw new NativeJsonValueError("ArgumentNullException", "Value cannot be null. (Parameter 'key')");
       const target6 = byId.get(targetId7);
       if (!target6 || binding3.getProperty("valueType").getString() !== target6.Type || sourceType !== target6.Type)
-        issues.push(`${path} must reference an existing current Agent ${direction} variable with matching Type and valueType.`);
+        issues.push("".concat(path, " must reference an existing current Agent ").concat(direction, " variable with matching Type and valueType."));
     }
   }
   return issues;
@@ -766,7 +732,7 @@ function readNativeAkAgentDefinition(text36, options = "context") {
     return definition;
   } catch (error2) {
     if (error2 instanceof NativeJsonValueError && error2.exceptionType === "InvalidOperationException" && error2.source === nativeJsonRethrowableExceptionSource)
-      throw new NativeJsonSerializerError("JsonException", `The JSON value could not be converted to Akmii.AIBuilder.Engine.Context.AkAgentDefinition. Path: $ | LineNumber: ${position.lineNumber} | BytePositionInLine: ${position.bytePositionInLine}.`, "$", position.lineNumber, position.bytePositionInLine);
+      throw new NativeJsonSerializerError("JsonException", "The JSON value could not be converted to Akmii.AIBuilder.Engine.Context.AkAgentDefinition. Path: $ | LineNumber: ".concat(position.lineNumber, " | BytePositionInLine: ").concat(position.bytePositionInLine, "."), "$", position.lineNumber, position.bytePositionInLine);
     throw error2;
   }
 }
@@ -805,7 +771,7 @@ var NativeAkAgentDefinitionError = class extends Error {
   detail;
   exceptionType = "InvalidDataException";
   constructor(path, detail) {
-    super(`${path}: ${detail}`);
+    super("".concat(path, ": ").concat(detail));
     this.path = path;
     this.detail = detail;
   }
@@ -1094,9 +1060,9 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
       if (propertyChanged("resType") && (!response2 || response2.valueKind !== "String" || !["1", "2", "3"].includes(response2.getString())) || response2?.valueKind === "String" && response2.getString() === "3" && !nonempty10(component3.Settings, "messageToDisplay"))
         return reject2("Copilot Tool responses require resType 1, 2 or 3; mode 3 requires messageToDisplay.");
     }
-    const document = yield { kind: "ReadSchema", relativePath: `schemas/akagent/components/subtype-${component3.SubType}.schema.json` };
+    const document = yield { kind: "ReadSchema", relativePath: "schemas/akagent/components/subtype-".concat(component3.SubType, ".schema.json") };
     if (document === null)
-      return { code: "agent_component_schema_unavailable", message: `Settings schema for Tool SubType ${component3.SubType} is unavailable.`, subType: component3.SubType };
+      return { code: "agent_component_schema_unavailable", message: "Settings schema for Tool SubType ".concat(component3.SubType, " is unavailable."), subType: component3.SubType };
     if (!compiled) {
       const valueDocument = yield { kind: "ReadSchema", relativePath: "schemas/akagent/components/variable-value.schema.json" };
       if (valueDocument === null)
@@ -1123,12 +1089,12 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
       return reject2(bindingIssues[0], bindingIssues);
     const schema3 = new NativeJsonElement(document.content);
     if (schema3.valueKind === "Null")
-      throw new NativeAkAgentArtifactSchemaError(`Component schema '${document.relativePath}' must be a JSON object.`);
+      throw new NativeAkAgentArtifactSchemaError("Component schema '".concat(document.relativePath, "' must be a JSON object."));
     if (schema3.valueKind !== "Object")
       objectRequired();
     const configurations = nativeNodeObject(schema3).get("configurations");
     if (configurations === void 0 || configurations === null || configurations instanceof NativeJsonElement && configurations.valueKind === "Null")
-      throw new NativeAkAgentArtifactSchemaError(`Component schema '${document.relativePath}' must define configurations.`);
+      throw new NativeAkAgentArtifactSchemaError("Component schema '".concat(document.relativePath, "' must define configurations."));
     if (!(configurations instanceof Map) && !(configurations instanceof NativeJsonElement && configurations.valueKind === "Object"))
       objectRequired();
     const settingsNode = new NativeJsonElement(serializeNativeJson(component3.Settings, { kind: "json-element" }, "context"));
@@ -1136,10 +1102,10 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
     const previous = original ? new NativeJsonElement(original.Settings.getRawText()) : null;
     const schemaIssues = validateCompleteNativeAkAgentSettingsContract(settingsNode, contract3, "Settings", previous, original !== void 0);
     if (schemaIssues.length > 0)
-      return reject2(`Tool component SubType ${component3.SubType} settings do not match its subtype schema.`, schemaIssues);
+      return reject2("Tool component SubType ".concat(component3.SubType, " settings do not match its subtype schema."), schemaIssues);
     const componentIssues = validateCompleteNativeAkAgentToolSettings(component3.SubType, component3.Settings, original?.Settings ?? null);
     if (componentIssues.length > 0)
-      return reject2(`Tool component SubType ${component3.SubType} settings do not match its subtype contract.`, componentIssues);
+      return reject2("Tool component SubType ".concat(component3.SubType, " settings do not match its subtype contract."), componentIssues);
   }
   return null;
 }
@@ -1154,13 +1120,13 @@ function agentVariableRows(settings3, draft2, property2, reader) {
   if (variables6 === void 0) {
     variables6 = reader.first(draft2(), property2);
     if (variables6 === void 0)
-      invalid4(`Selected Agent Draft.${property2} must be an array.`);
+      invalid4("Selected Agent Draft.".concat(property2, " must be an array."));
   }
   const entries2 = reader.array(variables6);
   if (!entries2)
-    invalid4(`Selected Agent Settings.${property2} must be an array.`);
+    invalid4("Selected Agent Settings.".concat(property2, " must be an array."));
   return entries2.map((variable5, index2) => {
-    const failure = `Selected Agent Settings.${property2}[${index2}] must include non-empty string id and type values.`;
+    const failure = "Selected Agent Settings.".concat(property2, "[").concat(index2, "] must include non-empty string id and type values.");
     if (!reader.isObject(variable5))
       invalid4(failure);
     const id10 = reader.string(reader.first(variable5, "id"));
@@ -1214,7 +1180,7 @@ var nativeBindings = {
   makeObject: (value) => value,
   makeString: (value) => new NativeJsonElement(serializeProviderJsonNode(value)),
   duplicateSource(id10) {
-    throw new NativeJsonValueError("ArgumentException", `An item with the same key has already been added. Key: ${id10}`);
+    throw new NativeJsonValueError("ArgumentException", "An item with the same key has already been added. Key: ".concat(id10));
   }
 };
 function buildCompleteNativeRunAgentInputs(requested, variables6) {
@@ -1227,12 +1193,12 @@ function buildSourceInputs(requested, variables6, nodes2) {
     if (!entry || !nonempty11(id10))
       invalid4("Run Agent Inputs must include an Id from the selected Agent.");
     if (byId.has(id10))
-      invalid4(`Run Agent Inputs contains duplicate Id '${id10}'.`);
+      invalid4("Run Agent Inputs contains duplicate Id '".concat(id10, "'."));
     byId.set(id10, entry);
   }
   const sourceIds = new Set(variables6.map((variable5) => variable5.id)), unknown2 = [...byId.keys()].filter((id10) => !sourceIds.has(id10));
   if (unknown2.length)
-    invalid4(`Run Agent Inputs contains IDs not defined by the selected Agent: ${unknown2.join(", ")}.`);
+    invalid4("Run Agent Inputs contains IDs not defined by the selected Agent: ".concat(unknown2.join(", "), "."));
   const optionalString3 = (value, name) => {
     const text36 = nodes2.string(value?.get(name));
     return nonempty11(text36) ? text36 : null;
@@ -1262,17 +1228,17 @@ function validateSourceBindings(selected, variables6, path, nodes2) {
   for (const selectedItem of selected) {
     const item3 = nodes2.object(nodes2.clone(selectedItem));
     if (!item3 || nodes2.nil(item3.get("Id")))
-      invalid4(`${path} entries must include an Id from the selected source.`);
+      invalid4("".concat(path, " entries must include an Id from the selected source."));
     const id10 = nodes2.text(item3.get("Id"));
     if (used.has(id10))
-      invalid4(`${path} contains duplicate variable ID '${id10}'.`);
+      invalid4("".concat(path, " contains duplicate variable ID '").concat(id10, "'."));
     used.add(id10);
     const source2 = byId.get(id10);
     if (!source2)
-      invalid4(`${path} contains '${id10}', which is not defined by the selected source.`);
+      invalid4("".concat(path, " contains '").concat(id10, "', which is not defined by the selected source."));
     const selectedType = nodes2.nil(item3.get("Type")) ? null : nodes2.text(item3.get("Type"));
     if (selectedType != null && selectedType !== source2.type)
-      invalid4(`${path} variable '${id10}' has Type '${selectedType}', but its source Type is '${source2.type}'.`);
+      invalid4("".concat(path, " variable '").concat(id10, "' has Type '").concat(selectedType, "', but its source Type is '").concat(source2.type, "'."));
     for (const [key2, value] of [["Name", source2.id], ["Label", source2.id], ["Desc", nonempty11(source2.description) ? source2.description : source2.id]])
       if (nodes2.nil(item3.get(key2)))
         item3.set(key2, nodes2.makeString(value));
@@ -1289,7 +1255,7 @@ function requiredCompleteNativeAkAgentSourceId(data2, component3) {
 function requiredSourceId(data2, component3, nodes2) {
   const value = data2.get("Value"), id10 = nodes2.nil(value) ? "" : nodes2.text(value);
   if (isBuilderWhitespace(id10))
-    invalid4(`${component3} requires Settings.Data.Value from the selected source.`);
+    invalid4("".concat(component3, " requires Settings.Data.Value from the selected source."));
   return id10;
 }
 function validateCompleteNativeAkAgentSourceIdentity(data2, source2, component3) {
@@ -1298,9 +1264,9 @@ function validateCompleteNativeAkAgentSourceIdentity(data2, source2, component3)
 function validateSourceIdentity(data2, source2, component3, nodes2) {
   const appId = data2.get("AppID"), listSetId = data2.get("ListSetID");
   if (source2.appId != null && !nodes2.nil(appId) && nodes2.text(appId) !== String(source2.appId))
-    invalid4(`${component3} Settings.Data.AppID does not match the selected source.`);
+    invalid4("".concat(component3, " Settings.Data.AppID does not match the selected source."));
   if (source2.listSetId != null && !nodes2.nil(listSetId) && nodes2.text(listSetId) !== source2.listSetId)
-    invalid4(`${component3} Settings.Data.ListSetID does not match the selected source.`);
+    invalid4("".concat(component3, " Settings.Data.ListSetID does not match the selected source."));
 }
 
 // dist/core/native-current-culture-int32.js
@@ -1356,7 +1322,7 @@ var NativeApplicationScopeArgumentNullError = class extends Error {
   name = "ArgumentNullException";
   exceptionType = "ArgumentNullException";
   constructor(paramName) {
-    super(`Value cannot be null. (Parameter '${paramName}')`);
+    super("Value cannot be null. (Parameter '".concat(paramName, "')"));
     this.paramName = paramName;
   }
 };
@@ -1419,7 +1385,7 @@ function getRequiredApplicationScope(runContext) {
   const ListSetId = readIdentifier(canonicalOrLegacy(runContext, listSetIdContextKey, "listSetId"));
   if (ListSetId === void 0)
     throw new NativeApplicationScopeValidationError("Run Context.listSetID must be a non-empty string or integer.");
-  return Object.freeze({ AppId, ListSetId, AppCategory: `${AppId}_${ListSetId}` });
+  return Object.freeze({ AppId, ListSetId, AppCategory: "".concat(AppId, "_").concat(ListSetId) });
 }
 
 // dist/core/domains/agent-copilot/native-selected-source.js
@@ -1439,7 +1405,7 @@ function prepareCompleteNativeAkAgentSelectedSource(input2) {
 function completeNativeAkAgentSelectedSourceBindings(prepared, source2, requested, runContext) {
   const { settings: settings3, data: data2, id: id10 } = prepared;
   if (source2 === null || source2.ID.toString() !== id10)
-    invalid5(`Selected Agent '${id10}' was not found or is not accessible.`);
+    invalid5("Selected Agent '".concat(id10, "' was not found or is not accessible."));
   let current;
   try {
     current = getRequiredApplicationScope(runContext);
@@ -1500,7 +1466,7 @@ function fieldsByName(metadata2) {
     if (field3.FieldName == null)
       throw new NativeJsonValueError("ArgumentNullException", "Value cannot be null. (Parameter 'key')");
     if (fields2.has(field3.FieldName))
-      throw new NativeJsonValueError("ArgumentException", `An item with the same key has already been added. Key: ${field3.FieldName}`);
+      throw new NativeJsonValueError("ArgumentException", "An item with the same key has already been added. Key: ".concat(field3.FieldName));
     fields2.set(field3.FieldName, field3);
   }
   return fields2;
@@ -1539,7 +1505,7 @@ function initializeListBindings(input2, metadata2, subType, nodes2) {
         continue;
       const values3 = nodes2.array(entry.get("Value"));
       if (!values3)
-        invalid6(`Settings.Inputs.${id10}.Value must be an editor array.`);
+        invalid6("Settings.Inputs.".concat(id10, ".Value must be an editor array."));
       if (id10 === "Filters") {
         nodes2.validateFilters(values3, new Set(fields2.keys()));
         continue;
@@ -1551,16 +1517,16 @@ function initializeListBindings(input2, metadata2, subType, nodes2) {
       for (let index2 = 0; index2 < values3.length; index2++) {
         const value = nodes2.object(values3[index2]);
         if (!value)
-          invalid6(`Settings.Inputs.${id10}.Value entries must be objects.`);
+          invalid6("Settings.Inputs.".concat(id10, ".Value entries must be objects."));
         values3[index2] = nodes2.objectValue(value);
         const name = optional4(value, id10 === "Fields" ? "Id" : "SortName");
         if (name === void 0)
-          invalid6(`Settings.Inputs.${id10} entries must identify a FieldName.`);
+          invalid6("Settings.Inputs.".concat(id10, " entries must identify a FieldName."));
         const field3 = fields2.get(name);
         if (!field3)
-          invalid6(`'${name}' is not a FieldName in the selected list.`);
+          invalid6("'".concat(name, "' is not a FieldName in the selected list."));
         if (used.has(name))
-          invalid6(`Settings.Inputs.${id10} contains duplicate field '${name}'.`);
+          invalid6("Settings.Inputs.".concat(id10, " contains duplicate field '").concat(name, "'."));
         used.add(name);
         if (id10 === "Fields") {
           value.set("Name", nodes2.fromProvider(field3.DisplayName));
@@ -1588,7 +1554,7 @@ function initializeListBindings(input2, metadata2, subType, nodes2) {
     if (id10 === void 0)
       invalid6("List tool Inputs entries must include an Id.");
     if (ids.has(id10))
-      invalid6(`List tool Inputs contains duplicate Id '${id10}'.`);
+      invalid6("List tool Inputs contains duplicate Id '".concat(id10, "'."));
     ids.add(id10);
     if ((subType === 5 || subType === 6) && id10 === "ListDataID") {
       if (nodes2.nil(node2.get("Name")))
@@ -1599,12 +1565,12 @@ function initializeListBindings(input2, metadata2, subType, nodes2) {
     } else {
       const field3 = fields2.get(id10);
       if (subType === 6 || !field3)
-        invalid6(`'${id10}' is not a writable FieldName in the selected list.`);
+        invalid6("'".concat(id10, "' is not a writable FieldName in the selected list."));
       if (field3.ReadOnly)
-        invalid6(`Selected field '${id10}' is read-only.`);
+        invalid6("Selected field '".concat(id10, "' is read-only."));
       const type2 = node2.get("Type");
       if (!nodes2.nil(type2) && akAgentListFieldValueType(nodes2.text(type2) ?? "") !== akAgentListFieldValueType(field3.Type))
-        invalid6(`Settings.Inputs field '${id10}' Type does not match the selected list field.`);
+        invalid6("Settings.Inputs field '".concat(id10, "' Type does not match the selected list field."));
       if (nodes2.nil(type2))
         node2.set("Type", nodes2.fromProvider(field3.Type));
       for (const key2 of ["Name", "Label", "Desc"])
@@ -1948,21 +1914,21 @@ function resolveField(reference, fields2) {
     if (typeof reference.prop !== "string")
       return "Nested List field reference is missing its InternalName prop.";
     const field3 = fields2.find((field4) => field4.internalName === reference.prop);
-    return field3 ? { type: Object.hasOwn(entity, field3.type) ? entity[field3.type] : null, label: "List field:" + field3.displayName, field: field3 } : `List field InternalName '${reference.prop}' is not available in the inherited Data List Context.`;
+    return field3 ? { type: Object.hasOwn(entity, field3.type) ? entity[field3.type] : null, label: "List field:" + field3.displayName, field: field3 } : "List field InternalName '".concat(reference.prop, "' is not available in the inherited Data List Context.");
   }
   const param = obj3(reference.param), source2 = record33(param.id) ? resolveField(param.id, fields2) : void 0;
   if (typeof source2 === "string")
     return source2;
   if (!source2)
-    return `List field derived reference '${reference.type}' is missing a valid nested param.id.`;
+    return "List field derived reference '".concat(reference.type, "' is missing a valid nested param.id.");
   if (source2.type !== reference.type)
-    return source2.type === null ? `List field path '${source2.label}' is a terminal value and cannot be expanded.` : `List field path '${source2.label}' exposes '${source2.type}' properties, not '${reference.type}'.`;
+    return source2.type === null ? "List field path '".concat(source2.label, "' is a terminal value and cannot be expanded.") : "List field path '".concat(source2.label, "' exposes '").concat(source2.type, "' properties, not '").concat(reference.type, "'.");
   const prop = typeof reference.prop === "string" ? reference.prop : "", properties2 = Object.hasOwn(derived, reference.type) ? derived[reference.type] : void 0;
   const property2 = properties2 && Object.hasOwn(properties2, prop) ? properties2[prop] : void 0;
   if (!property2)
-    return `Property '${prop}' is not available for List field derived type '${reference.type}'.`;
+    return "Property '".concat(prop, "' is not available for List field derived type '").concat(reference.type, "'.");
   if (reference.type === "metadata" && (!source2.field.categoryId || !trimBuilderWhitespace(source2.field.categoryId) || param.categoryId !== source2.field.categoryId))
-    return `Metadata List field '${source2.field.internalName}' must use its Context Rules.categoryId '${source2.field.categoryId ?? ""}'.`;
+    return "Metadata List field '".concat(source2.field.internalName, "' must use its Context Rules.categoryId '").concat(source2.field.categoryId ?? "", "'.");
   return { type: property2[0], label: source2.label + ":" + property2[1], field: source2.field };
 }
 var nested = (value) => record33(obj3(value.param).id) ? obj3(value.param).id : void 0;
@@ -2021,7 +1987,7 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
     if (id10.type === "variable") {
       const variableId = obj3(id10.param).id;
       if (typeof variableId !== "string" || !users.has(variableId))
-        issue3("REFERENCE_NOT_AVAILABLE", `Nested user Workflow Variable '${typeof variableId === "string" ? variableId : ""}' is not available as a user-type variable in the inherited Workflow Context.`);
+        issue3("REFERENCE_NOT_AVAILABLE", "Nested user Workflow Variable '".concat(typeof variableId === "string" ? variableId : "", "' is not available as a user-type variable in the inherited Workflow Context."));
     }
     checkUsers(id10);
   };
@@ -2034,11 +2000,11 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
       else {
         const prop = typeof value.prop === "string" ? value.prop : "", expected = Object.hasOwn(CURRENT_TASK_EXPRESSION_LABELS, prop) ? CURRENT_TASK_EXPRESSION_LABELS[prop] : void 0;
         if (!expected)
-          issue3("CURRENT_TASK_CONTEXT_PROPERTY_NOT_AVAILABLE", `Current Task Context property '${prop}' is not supported. Allowed properties are AssigneeID, DueDate, TaskID, Name, and TaskURL.`);
+          issue3("CURRENT_TASK_CONTEXT_PROPERTY_NOT_AVAILABLE", "Current Task Context property '".concat(prop, "' is not supported. Allowed properties are AssigneeID, DueDate, TaskID, Name, and TaskURL."));
         else if (isNested && prop !== "AssigneeID")
           issue3("CURRENT_TASK_CONTEXT_NESTED_PROPERTY_NOT_AVAILABLE", "Only Current Task Context AssigneeID is a User reference that may be nested under another expression property.");
         else if (!isNested && value.label !== expected)
-          issue3("CURRENT_TASK_CONTEXT_LABEL_INVALID", `Current Task Context property '${prop}' must use label '${expected}'.`);
+          issue3("CURRENT_TASK_CONTEXT_LABEL_INVALID", "Current Task Context property '".concat(prop, "' must use label '").concat(expected, "'."));
       }
     }
     const id10 = nested(value);
@@ -2049,7 +2015,7 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
   for (const segment of references2) {
     if (!Object.hasOwn(segment, "type")) {
       if (Object.hasOwn(segment, "value") && Object.hasOwn(segment, "label") && !constants2.has(segment.value + "" + segment.label))
-        issue3("REFERENCE_NOT_AVAILABLE", `Expression constant '${segment.label ?? ""}' is not available for scope '${scope}'.`);
+        issue3("REFERENCE_NOT_AVAILABLE", "Expression constant '".concat(segment.label ?? "", "' is not available for scope '").concat(scope, "'."));
       continue;
     }
     if (segment.type === null || segment.type === "text")
@@ -2060,13 +2026,13 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
       if (typeof resolved === "string")
         issue3("LIST_FIELD_REFERENCE_INVALID", resolved);
       else if (segment.label !== resolved.label)
-        issue3("LIST_FIELD_REFERENCE_INVALID", `List field reference label must be '${resolved.label}', but was '${typeof segment.label === "string" ? segment.label : ""}'.`);
+        issue3("LIST_FIELD_REFERENCE_INVALID", "List field reference label must be '".concat(resolved.label, "', but was '").concat(typeof segment.label === "string" ? segment.label : "", "'."));
     }
     checkTask(segment, false);
     const key2 = workflowExpressionReferenceKey(segment);
     const available = allowedTypes.has(segment.type) && (segment.type === "variable" ? variables6.has(key2) : ["application", "instance", "list"].includes(String(segment.type)) ? fixed2.has(key2) : segment.type === "listitem" ? fieldKeys.has(key2) : true);
     if (!available)
-      issue3("REFERENCE_NOT_AVAILABLE", `Expression reference '${segment.label ?? ""}' does not match the current Workflow Variables or a fixed Expression Context element.`);
+      issue3("REFERENCE_NOT_AVAILABLE", "Expression reference '".concat(segment.label ?? "", "' does not match the current Workflow Variables or a fixed Expression Context element."));
   }
   return issues;
 }
@@ -2210,7 +2176,7 @@ function evaluateWorkflowExpressionMode(expressionMode, intent3) {
       return { issues: [{ code: "EXPRESSION_INTENT_MODE_INVALID", path: "$.intent.expressionMode", message: "ExpressionMode must be empty, 'flow', or 'email'. (Parameter 'source')" }] };
     }
   }
-  return authoritative !== void 0 && authoritative !== mode ? { issues: [{ code: "EXPRESSION_MODE_MISMATCH", path: "$.expressionMode", message: `Submitted expressionMode '${mode}' does not match the authoritative intent mode '${authoritative}'.` }] } : { mode, issues: [] };
+  return authoritative !== void 0 && authoritative !== mode ? { issues: [{ code: "EXPRESSION_MODE_MISMATCH", path: "$.expressionMode", message: "Submitted expressionMode '".concat(mode, "' does not match the authoritative intent mode '").concat(authoritative, "'.") }] } : { mode, issues: [] };
 }
 function evaluateWorkflowExpressionMetadata(value) {
   assertJson(value);
@@ -2231,7 +2197,7 @@ function evaluateWorkflowExpressionMetadata(value) {
     for (const [name, child2] of Object.entries(value2)) {
       const childPath = path + "." + name;
       if (["derivedProperties", "derivedPropertySchema", "nestedReferenceTemplate", "segmentTemplate"].includes(name))
-        issues.push({ code: "CATALOG_METADATA_NOT_ALLOWED", path: childPath, message: `'${name}' is Expression Catalog metadata and must not be submitted as part of an expression segment.` });
+        issues.push({ code: "CATALOG_METADATA_NOT_ALLOWED", path: childPath, message: "'".concat(name, "' is Expression Catalog metadata and must not be submitted as part of an expression segment.") });
       visit(child2, childPath, param && name === "id" && record34(child2), name === "param" && record34(child2));
     }
   };
@@ -2252,8 +2218,8 @@ function evaluateWorkflowEmailTableStructure(document) {
       if (row.cells.length !== block.columns.length)
         issues.push({
           code: "EMAIL_TABLE_COLUMN_MISMATCH",
-          path: `$.content.table.rows[${index2}].cells`,
-          message: `Email table row ${index2} has ${row.cells.length} cells but the table defines ${block.columns.length} columns.`
+          path: "$.content.table.rows[".concat(index2, "].cells"),
+          message: "Email table row ".concat(index2, " has ").concat(row.cells.length, " cells but the table defines ").concat(block.columns.length, " columns.")
         });
     }
   }
@@ -2747,7 +2713,7 @@ function clarification(message, candidates2) {
 }
 function notNull(value, parameter) {
   if (value === null)
-    throw new NativeJsonValueError("ArgumentNullException", `Value cannot be null. (Parameter '${parameter}')`);
+    throw new NativeJsonValueError("ArgumentNullException", "Value cannot be null. (Parameter '".concat(parameter, "')"));
 }
 function detached(text36) {
   const document = new NativeJsonDocument(text36);
@@ -2761,7 +2727,7 @@ function serializeRight(value) {
   return detached(serializeNativeJson(value, { kind: typeof value === "string" ? "string" : "json-element", nullable: true }));
 }
 function nativeFilterOperator(name) {
-  return codes2.get(ordinalIgnoreCaseKey(name)) ?? argument(`Unsupported filter operator '${name}'.`);
+  return codes2.get(ordinalIgnoreCaseKey(name)) ?? argument("Unsupported filter operator '".concat(name, "'."));
 }
 function operator(name, options) {
   const p = options.sourcePrimitives;
@@ -2776,7 +2742,7 @@ function operator(name, options) {
   const parsed = p.TryParseInt32CurrentCulture(name);
   if (parsed.Success && parsed.Value >= 0 && parsed.Value < names2.length && names2[parsed.Value].length > 0 && name === p.FormatInt32Invariant(parsed.Value))
     return name;
-  return argument(`Unsupported filter operator '${name ?? ""}'.`);
+  return argument("Unsupported filter operator '".concat(name ?? "", "'."));
 }
 function finiteElement(value, options) {
   const parsed = options.sourcePrimitives?.TryGetDouble(value);
@@ -2840,7 +2806,7 @@ function effectiveType(field3, environment, primitives) {
       }
     }
   }
-  return clarification(`Calculated field '${fieldName3(field3) ?? ""}' is missing Rules.calculated_result.type.`);
+  return clarification("Calculated field '".concat(fieldName3(field3) ?? "", "' is missing Rules.calculated_result.type."));
 }
 function fieldFor2(left, fields2) {
   let found = null;
@@ -2853,7 +2819,7 @@ function fieldFor2(left, fields2) {
       throw new NativeJsonValueError("InvalidOperationException", "Sequence contains more than one matching element");
     found = field3;
   }
-  return found ?? clarification(`Field '${left ?? ""}' is not present in the bound data source.`);
+  return found ?? clarification("Field '".concat(left ?? "", "' is not present in the bound data source."));
 }
 function resolveNativeLookupFieldName(fields2, reference) {
   const matches6 = /* @__PURE__ */ new Set();
@@ -2868,19 +2834,19 @@ function resolveNativeLookupFieldName(fields2, reference) {
 function resolveLookup(reference, options) {
   if (reference === null || !options.resolveLookupFields || options.fields == null)
     return reference;
-  return resolveNativeLookupFieldName(options.fields, reference) ?? clarification(`Field '${reference}' is missing or ambiguous in the bound data source.`);
+  return resolveNativeLookupFieldName(options.fields, reference) ?? clarification("Field '".concat(reference, "' is missing or ambiguous in the bound data source."));
 }
 function category3(field3, environment, primitives) {
   const type2 = fieldName3(field3) === "ListDataID" ? "input_number" : effectiveType(field3, environment, primitives);
   const special = ["mutiple-metadata", "lookup", "identity-picker", "cost-center-picker", "organization-picker", "location-picker", "tag", "checkbox", "file-upload", "icon-upload", "signer"];
-  return special.includes(type2) ? "string" : filterStaticValueCategory(primitives?.LowerInvariant(type2) ?? type2) ?? clarification(`Static filter field type '${type2}' has no confirmed scalar mapping.`);
+  return special.includes(type2) ? "string" : filterStaticValueCategory(primitives?.LowerInvariant(type2) ?? type2) ?? clarification("Static filter field type '".concat(type2, "' has no confirmed scalar mapping."));
 }
 function allowedOperators(field3, type2) {
   if (fieldName3(field3) === "_Path")
     return [...filterFieldOperatorCapabilities(fieldName3(field3), type2, false, false)];
   const multiple = fieldRules(field3).valueKind === "Object" && fieldRules(field3).tryGetProperty("multiple")?.valueKind === "True", encrypted = fieldRules(field3).valueKind === "Object" && fieldRules(field3).tryGetProperty("encrypt")?.valueKind === "True";
   const result2 = filterFieldOperatorCapabilities(fieldName3(field3), type2, multiple, encrypted);
-  return result2 ? [...result2] : clarification(`Field type '${fieldType(field3) ?? ""}' requires an explicit operator capability mapping.`);
+  return result2 ? [...result2] : clarification("Field type '".concat(fieldType(field3) ?? "", "' requires an explicit operator capability mapping."));
 }
 function nativeFilterEffectiveType(field3, environment) {
   if (field3 === null)
@@ -2916,7 +2882,7 @@ function setValue2(node2, value, formulaRef, options) {
     const field3 = fieldFor2(node2.Left, options.fields), kind3 = category3(field3, options.dateEnvironment, options.sourcePrimitives);
     const check = (scalar4) => {
       if (kind3 === "number" && (scalar4.valueKind !== "Number" || !finiteElement(scalar4, options)) || kind3 === "boolean" && !["True", "False"].includes(scalar4.valueKind) || ["string", "datetime"].includes(kind3) && scalar4.valueKind !== "String")
-        argument(`Static input for '${fieldName3(field3) ?? ""}' must be ${kind3}; supply a typed value before storage serialization.`);
+        argument("Static input for '".concat(fieldName3(field3) ?? "", "' must be ").concat(kind3, "; supply a typed value before storage serialization."));
     };
     if (["9", "17"].includes(node2.Op ?? "") && value.valueKind === "Array")
       for (const item3 of value.enumerateArray())
@@ -2972,15 +2938,15 @@ function matches5(node2, group2, index2, match, options) {
 function validateField(node2, field3, options) {
   const type2 = fieldName3(field3) === "ListDataID" ? "input_number" : effectiveType(field3, options.dateEnvironment, options.sourcePrimitives), hasRight = !["6", "7", "11", "12"].includes(node2.Op ?? ""), isText = filterScalarTextTypes.includes(type2), isReference = filterReferenceTypes.includes(type2);
   if (!allowedOperators(field3, type2).includes(node2.Op))
-    argument(`Operator '${node2.Op ?? ""}' is incompatible with field '${fieldName3(field3) ?? ""}' of type '${fieldType(field3) ?? ""}'.`);
+    argument("Operator '".concat(node2.Op ?? "", "' is incompatible with field '").concat(fieldName3(field3) ?? "", "' of type '").concat(fieldType(field3) ?? "", "'."));
   if (hasRight && node2.ShowCus === true && (isText || isReference) && node2.Right !== null && node2.Right.valueKind !== "String")
-    argument(`Field '${fieldName3(field3) ?? ""}' requires a string or ID operand.`);
+    argument("Field '".concat(fieldName3(field3) ?? "", "' requires a string or ID operand."));
   if (node2.ShowCus === true && ["9", "17"].includes(node2.Op ?? "")) {
     const values3 = new NativeJsonDocument(node2.Right.getString());
     try {
       for (const item3 of values3.rootElement.enumerateArray())
         if ((isText || isReference) && item3.valueKind !== "String" || filterNumericTypes.includes(type2) && (item3.valueKind !== "Number" || !finiteElement(item3, options)))
-          argument(`Collection operands must match field type '${fieldType(field3) ?? ""}'.`);
+          argument("Collection operands must match field type '".concat(fieldType(field3) ?? "", "'."));
     } finally {
       values3.dispose();
     }
@@ -2988,7 +2954,7 @@ function validateField(node2, field3, options) {
   if ((filterNumericTypes.includes(type2) || filterDateTypes.includes(type2) || ["boolean", "bool", "switch"].includes(type2)) && hasRight && node2.ShowCus === true && node2.Right !== null && !["9", "17", "16"].includes(node2.Op ?? "")) {
     const scalar4 = node2.Right.valueKind === "String" ? node2.Right.getString() : node2.Right.getRawText();
     if (filterNumericTypes.includes(type2) && !finiteString(scalar4, options) || ["boolean", "bool", "switch"].includes(type2) && !(options.sourcePrimitives?.TryParseBoolean(scalar4) ?? nativeFilterBoolean(scalar4)) || filterDateTypes.includes(type2) && !parseDate(scalar4, options))
-      argument(`Invalid operand for field '${fieldName3(field3) ?? ""}' of type '${fieldType(field3) ?? ""}'.`);
+      argument("Invalid operand for field '".concat(fieldName3(field3) ?? "", "' of type '").concat(fieldType(field3) ?? "", "'."));
   }
 }
 function parseDate(text36, options) {
@@ -3182,7 +3148,7 @@ function applyNativeFilterCore(current, plan, options, outputValidation) {
       }
       break;
     default:
-      argument(`Unsupported plan operation '${operation ?? ""}'.`);
+      argument("Unsupported plan operation '".concat(operation ?? "", "'."));
   }
   validate(nodes2, options.fields, options);
   const json6 = options.nodeCodec?.WriteNodes(nodes2) ?? writeNativeFilterNodesJson(nodes2);
@@ -3591,74 +3557,8 @@ function evaluateNativeEmbeddedSchema(schemaText, value, options) {
 }
 
 // dist/core/domains/agent-copilot/native-tool-schema.js
-var originalSchema = String.raw`{
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["definition"],
-  "properties": {
-    "definition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [],
-      "properties": {
-        "Name": { "type": "string", "minLength": 1 },
-        "Description": { "type": "string" },
-        "IconUrl": {
-          "type": "object", "additionalProperties": true,
-          "description": "Icon presentation. Patch only changed i (icon), b (background) or c (foreground) on an existing Agent/Copilot; provide all three on creation or omit for defaults.",
-          "properties": { "i": { "type": "string", "minLength": 1 }, "b": { "type": "string" }, "c": { "type": "string" } }
-        },
-        "Settings": { "type": "object", "additionalProperties": true },
-        "Attr": { "type": "object", "additionalProperties": true },
-        "Status": { "type": "integer", "enum": [0, 1], "description": "0 disabled; 1 enabled. On creation, defaults to 0 for Copilot and 1 for AI Agent. On update, omit to preserve the current status." },
-        "Draft": {
-          "type": "object",
-          "additionalProperties": true,
-          "required": [],
-          "properties": {
-            "Prompt": { "type": "string" },
-            "InputVariables": { "$ref": "#/$defs/variables" },
-            "OutputVariables": { "$ref": "#/$defs/variables" },
-            "EnableWebSearch": { "type": "boolean", "default": false },
-            "Model": {
-              "type": "object",
-              "additionalProperties": true,
-              "description": "Use the approved model query results. Default: Id default, Type empty. Platform: Type is the outer provider dictionary key and Id is the inner model dictionary key from list_ai_agent_models, never the nested metadata Id; use supported Reasoning. Connection: Type connection, actual ConnectionId and selected DefaultModel or Models Id; omit Reasoning. Supply Id when changing provider or connection. Change Temperature only to the approved value when that selected model's AllowTemperature is true; omit to preserve the current value.",
-              "properties": {
-                "Id": { "type": "string", "default": "default" },
-                "Type": { "type": "string", "default": "" },
-                "ConnectionId": { "type": "string", "default": "" },
-                "Temperature": { "type": "number", "minimum": 0, "maximum": 2, "description": "Requested temperature, only when the approved selected-model metadata has AllowTemperature=true." },
-                "Reasoning": { "type": ["string", "null"], "description": "Only a queried supported effort. Omit for connection or unsupported models; use null to clear an existing effort. The default model uses medium unless explicitly overridden." }
-              }
-            },
-            "Skills": {
-              "type": "array",
-              "default": [],
-              "uniqueItems": true,
-              "items": { "type": "string", "enum": ["image"] }
-            }
-          }
-        }
-      }
-    }
-  },
-  "$defs": {
-    "variables": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "required": ["id", "type", "description"],
-        "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "type": { "type": "string", "enum": ["text", "number", "boolean", "date", "img", "file", "richtext"] },
-          "description": { "type": "string" }
-        }
-      }
-    }
-  }
-}`;
+var _a;
+var originalSchema = String.raw(_a || (_a = __template(['{\n  "type": "object",\n  "additionalProperties": false,\n  "required": ["definition"],\n  "properties": {\n    "definition": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": [],\n      "properties": {\n        "Name": { "type": "string", "minLength": 1 },\n        "Description": { "type": "string" },\n        "IconUrl": {\n          "type": "object", "additionalProperties": true,\n          "description": "Icon presentation. Patch only changed i (icon), b (background) or c (foreground) on an existing Agent/Copilot; provide all three on creation or omit for defaults.",\n          "properties": { "i": { "type": "string", "minLength": 1 }, "b": { "type": "string" }, "c": { "type": "string" } }\n        },\n        "Settings": { "type": "object", "additionalProperties": true },\n        "Attr": { "type": "object", "additionalProperties": true },\n        "Status": { "type": "integer", "enum": [0, 1], "description": "0 disabled; 1 enabled. On creation, defaults to 0 for Copilot and 1 for AI Agent. On update, omit to preserve the current status." },\n        "Draft": {\n          "type": "object",\n          "additionalProperties": true,\n          "required": [],\n          "properties": {\n            "Prompt": { "type": "string" },\n            "InputVariables": { "$ref": "#/$defs/variables" },\n            "OutputVariables": { "$ref": "#/$defs/variables" },\n            "EnableWebSearch": { "type": "boolean", "default": false },\n            "Model": {\n              "type": "object",\n              "additionalProperties": true,\n              "description": "Use the approved model query results. Default: Id default, Type empty. Platform: Type is the outer provider dictionary key and Id is the inner model dictionary key from list_ai_agent_models, never the nested metadata Id; use supported Reasoning. Connection: Type connection, actual ConnectionId and selected DefaultModel or Models Id; omit Reasoning. Supply Id when changing provider or connection. Change Temperature only to the approved value when that selected model\'s AllowTemperature is true; omit to preserve the current value.",\n              "properties": {\n                "Id": { "type": "string", "default": "default" },\n                "Type": { "type": "string", "default": "" },\n                "ConnectionId": { "type": "string", "default": "" },\n                "Temperature": { "type": "number", "minimum": 0, "maximum": 2, "description": "Requested temperature, only when the approved selected-model metadata has AllowTemperature=true." },\n                "Reasoning": { "type": ["string", "null"], "description": "Only a queried supported effort. Omit for connection or unsupported models; use null to clear an existing effort. The default model uses medium unless explicitly overridden." }\n              }\n            },\n            "Skills": {\n              "type": "array",\n              "default": [],\n              "uniqueItems": true,\n              "items": { "type": "string", "enum": ["image"] }\n            }\n          }\n        }\n      }\n    }\n  },\n  "$defs": {\n    "variables": {\n      "type": "array",\n      "items": {\n        "type": "object",\n        "additionalProperties": true,\n        "required": ["id", "type", "description"],\n        "properties": {\n          "id": { "type": "string", "minLength": 1 },\n          "type": { "type": "string", "enum": ["text", "number", "boolean", "date", "img", "file", "richtext"] },\n          "description": { "type": "string" }\n        }\n      }\n    }\n  }\n}'])));
 
 // dist/core/domains/list/native-filter-metadata.js
 var text11 = { kind: "string", nullable: true };
@@ -3732,7 +3632,7 @@ function resolveNativeFilterMetadataOption(category4, value) {
   const matches6 = items.filter((item3) => notNull2(item3).Name === value || notNull2(item3).Code === value);
   if (matches6.length === 1)
     return notNull2(matches6[0]);
-  throw new NativeFilterClarificationError(`Metadata option '${value ?? ""}' is missing or ambiguous in category '${category4.CategoryId ?? ""}'.`);
+  throw new NativeFilterClarificationError("Metadata option '".concat(value ?? "", "' is missing or ambiguous in category '").concat(category4.CategoryId ?? "", "'."));
 }
 function resolveNativeFilterMetadata(filter2, contracts, currentFilter = null, hashContext) {
   if (contracts === null)

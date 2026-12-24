@@ -1,86 +1,7 @@
-import "./chunk-EQ6RBMBE-part1.js";
-import { __commonJS, require_codegen, require_util, require_names, __toESM } from "./chunk-EQ6RBMBE-part0.js";
-import { require_dependentRequired, require_dependentSchemas, require_limitContains, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri } from "./chunk-EQ6RBMBE-part1.js";
+import "./chunk-5XZBM7YQ-part1.js";
+import { __commonJS, require_codegen, require_util, __template, __toESM } from "./chunk-5XZBM7YQ-part0.js";
+import { require_unevaluatedProperties, require_core, require_draft7, require_dynamic, require_next, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri } from "./chunk-5XZBM7YQ-part1.js";
 
-
-// node_modules/ajv/dist/vocabularies/next.js
-var require_next = __commonJS({
-  "node_modules/ajv/dist/vocabularies/next.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var dependentRequired_1 = require_dependentRequired();
-    var dependentSchemas_1 = require_dependentSchemas();
-    var limitContains_1 = require_limitContains();
-    var next = [dependentRequired_1.default, dependentSchemas_1.default, limitContains_1.default];
-    exports.default = next;
-  }
-});
-
-// node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js
-var require_unevaluatedProperties = __commonJS({
-  "node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var codegen_1 = require_codegen();
-    var util_1 = require_util();
-    var names_1 = require_names();
-    var error2 = {
-      message: "must NOT have unevaluated properties",
-      params: ({ params }) => (0, codegen_1._)`{unevaluatedProperty: ${params.unevaluatedProperty}}`
-    };
-    var def = {
-      keyword: "unevaluatedProperties",
-      type: "object",
-      schemaType: ["boolean", "object"],
-      trackErrors: true,
-      error: error2,
-      code(cxt) {
-        const { gen, schema: schema3, data: data2, errsCount, it } = cxt;
-        if (!errsCount)
-          throw new Error("ajv implementation error");
-        const { allErrors, props } = it;
-        if (props instanceof codegen_1.Name) {
-          gen.if((0, codegen_1._)`${props} !== true`, () => gen.forIn("key", data2, (key2) => gen.if(unevaluatedDynamic(props, key2), () => unevaluatedPropCode(key2))));
-        } else if (props !== true) {
-          gen.forIn("key", data2, (key2) => props === void 0 ? unevaluatedPropCode(key2) : gen.if(unevaluatedStatic(props, key2), () => unevaluatedPropCode(key2)));
-        }
-        it.props = true;
-        cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
-        function unevaluatedPropCode(key2) {
-          if (schema3 === false) {
-            cxt.setParams({ unevaluatedProperty: key2 });
-            cxt.error();
-            if (!allErrors)
-              gen.break();
-            return;
-          }
-          if (!(0, util_1.alwaysValidSchema)(it, schema3)) {
-            const valid = gen.name("valid");
-            cxt.subschema({
-              keyword: "unevaluatedProperties",
-              dataProp: key2,
-              dataPropType: util_1.Type.Str
-            }, valid);
-            if (!allErrors)
-              gen.if((0, codegen_1.not)(valid), () => gen.break());
-          }
-        }
-        function unevaluatedDynamic(evaluatedProps, key2) {
-          return (0, codegen_1._)`!${evaluatedProps} || !${evaluatedProps}[${key2}]`;
-        }
-        function unevaluatedStatic(evaluatedProps, key2) {
-          const ps = [];
-          for (const p in evaluatedProps) {
-            if (evaluatedProps[p] === true)
-              ps.push((0, codegen_1._)`${key2} !== ${p}`);
-          }
-          return (0, codegen_1.and)(...ps);
-        }
-      }
-    };
-    exports.default = def;
-  }
-});
 
 // node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedItems.js
 var require_unevaluatedItems = __commonJS({
@@ -89,10 +10,12 @@ var require_unevaluatedItems = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3, _b;
     var error2 = {
-      message: ({ params: { len } }) => (0, codegen_1.str)`must NOT have more than ${len} items`,
-      params: ({ params: { len } }) => (0, codegen_1._)`{limit: ${len}}`
+      message: ({ params: { len } }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have more than ", " items"])), len),
+      params: ({ params: { len } }) => (0, codegen_1._)(_b || (_b = __template(["{limit: ", "}"])), len)
     };
+    var _c, _d, _e;
     var def = {
       keyword: "unevaluatedItems",
       type: "array",
@@ -103,12 +26,12 @@ var require_unevaluatedItems = __commonJS({
         const items = it.items || 0;
         if (items === true)
           return;
-        const len = gen.const("len", (0, codegen_1._)`${data2}.length`);
+        const len = gen.const("len", (0, codegen_1._)(_c || (_c = __template(["", ".length"])), data2));
         if (schema3 === false) {
           cxt.setParams({ len: items });
-          cxt.fail((0, codegen_1._)`${len} > ${items}`);
+          cxt.fail((0, codegen_1._)(_d || (_d = __template(["", " > ", ""])), len, items));
         } else if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-          const valid = gen.var("valid", (0, codegen_1._)`${len} <= ${items}`);
+          const valid = gen.var("valid", (0, codegen_1._)(_e || (_e = __template(["", " <= ", ""])), len, items));
           gen.if((0, codegen_1.not)(valid), () => validateItems(valid, items));
           cxt.ok(valid);
         }
@@ -1317,10 +1240,12 @@ var require_limit = __commonJS({
       formatExclusiveMaximum: { okStr: "<", ok: ops.LT, fail: ops.GTE },
       formatExclusiveMinimum: { okStr: ">", ok: ops.GT, fail: ops.LTE }
     };
+    var _a3, _b;
     var error2 = {
-      message: ({ keyword, schemaCode }) => (0, codegen_1.str)`should be ${KWDs[keyword].okStr} ${schemaCode}`,
-      params: ({ keyword, schemaCode }) => (0, codegen_1._)`{comparison: ${KWDs[keyword].okStr}, limit: ${schemaCode}}`
+      message: ({ keyword, schemaCode }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["should be ", " ", ""])), KWDs[keyword].okStr, schemaCode),
+      params: ({ keyword, schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{comparison: ", ", limit: ", "}"])), KWDs[keyword].okStr, schemaCode)
     };
+    var _c, _d, _e, _f, _g, _h;
     exports.formatLimitDefinition = {
       keyword: Object.keys(KWDs),
       type: "string",
@@ -1342,8 +1267,8 @@ var require_limit = __commonJS({
             ref: self.formats,
             code: opts.code.formats
           });
-          const fmt = gen.const("fmt", (0, codegen_1._)`${fmts}[${fCxt.schemaCode}]`);
-          cxt.fail$data((0, codegen_1.or)((0, codegen_1._)`typeof ${fmt} != "object"`, (0, codegen_1._)`${fmt} instanceof RegExp`, (0, codegen_1._)`typeof ${fmt}.compare != "function"`, compareCode(fmt)));
+          const fmt = gen.const("fmt", (0, codegen_1._)(_c || (_c = __template(["", "[", "]"])), fmts, fCxt.schemaCode));
+          cxt.fail$data((0, codegen_1.or)((0, codegen_1._)(_d || (_d = __template(["typeof ", ' != "object"'])), fmt), (0, codegen_1._)(_e || (_e = __template(["", " instanceof RegExp"])), fmt), (0, codegen_1._)(_f || (_f = __template(["typeof ", '.compare != "function"'])), fmt), compareCode(fmt)));
         }
         function validateFormat() {
           const format = fCxt.schema;
@@ -1351,17 +1276,17 @@ var require_limit = __commonJS({
           if (!fmtDef || fmtDef === true)
             return;
           if (typeof fmtDef != "object" || fmtDef instanceof RegExp || typeof fmtDef.compare != "function") {
-            throw new Error(`"${keyword}": format "${format}" does not define "compare" function`);
+            throw new Error('"'.concat(keyword, '": format "').concat(format, '" does not define "compare" function'));
           }
           const fmt = gen.scopeValue("formats", {
             key: format,
             ref: fmtDef,
-            code: opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(format)}` : void 0
+            code: opts.code.formats ? (0, codegen_1._)(_g || (_g = __template(["", "", ""])), opts.code.formats, (0, codegen_1.getProperty)(format)) : void 0
           });
           cxt.fail$data(compareCode(fmt));
         }
         function compareCode(fmt) {
-          return (0, codegen_1._)`${fmt}.compare(${data2}, ${schemaCode}) ${KWDs[keyword].fail} 0`;
+          return (0, codegen_1._)(_h || (_h = __template(["", ".compare(", ", ", ") ", " 0"])), fmt, data2, schemaCode, KWDs[keyword].fail);
         }
       },
       dependencies: ["format"]
@@ -1400,13 +1325,14 @@ var require_dist = __commonJS({
       const formats = mode === "fast" ? formats_1.fastFormats : formats_1.fullFormats;
       const f = formats[name];
       if (!f)
-        throw new Error(`Unknown format "${name}"`);
+        throw new Error('Unknown format "'.concat(name, '"'));
       return f;
     };
+    var _a3;
     function addFormats(ajv, list5, fs, exportName) {
-      var _a;
+      var _a4;
       var _b;
-      (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
+      (_a4 = (_b = ajv.opts.code).formats) !== null && _a4 !== void 0 ? _a4 : _b.formats = (0, codegen_1._)(_a3 || (_a3 = __template(['require("ajv-formats/dist/formats").', ""])), exportName);
       for (const f of list5)
         ajv.addFormat(f, fs[f]);
     }
@@ -1438,7 +1364,7 @@ var ProtocolError = class extends Error {
   code;
   path;
   constructor(code, path) {
-    super(`${code}: ${path}`);
+    super("".concat(code, ": ").concat(path));
     this.code = code;
     this.path = path;
   }
@@ -1471,9 +1397,9 @@ function object(value, path) {
 function exact(value, required3, optional4, path) {
   const record46 = object(value, path);
   for (const key2 of Object.keys(record46))
-    requireValue(required3.includes(key2) || optional4.includes(key2), "UnknownField", `${path}.${key2}`);
+    requireValue(required3.includes(key2) || optional4.includes(key2), "UnknownField", "".concat(path, ".").concat(key2));
   for (const key2 of required3)
-    requireValue(Object.hasOwn(record46, key2), "MissingField", `${path}.${key2}`);
+    requireValue(Object.hasOwn(record46, key2), "MissingField", "".concat(path, ".").concat(key2));
   return record46;
 }
 function assertJson(value, path = "$", active = /* @__PURE__ */ new Set()) {
@@ -1486,17 +1412,17 @@ function assertJson(value, path = "$", active = /* @__PURE__ */ new Set()) {
   requireValue(typeof value === "object" && value !== null && !active.has(value), "InvalidJson", path);
   active.add(value);
   if (Array.isArray(value))
-    value.forEach((item3, index2) => assertJson(item3, `${path}[${index2}]`, active));
+    value.forEach((item3, index2) => assertJson(item3, "".concat(path, "[").concat(index2, "]"), active));
   else
     for (const [key2, item3] of Object.entries(object(value, path))) {
       requireValue(!["__proto__", "constructor", "prototype"].includes(key2), "UnsafeKey", path);
-      assertJson(item3, `${path}.${key2}`, active);
+      assertJson(item3, "".concat(path, ".").concat(key2), active);
     }
   active.delete(value);
 }
 function canonicalJson(value) {
   assertJson(value);
-  const encode3 = (v) => Array.isArray(v) ? `[${v.map(encode3).join(",")}]` : v !== null && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${encode3(v[k])}`).join(",")}}` : JSON.stringify(v);
+  const encode3 = (v) => Array.isArray(v) ? "[".concat(v.map(encode3).join(","), "]") : v !== null && typeof v === "object" ? "{".concat(Object.keys(v).sort().map((k) => "".concat(JSON.stringify(k), ":").concat(encode3(v[k]))).join(","), "}") : JSON.stringify(v);
   return encode3(value);
 }
 function deepFreeze(value) {
@@ -1514,7 +1440,7 @@ var ListFieldFormulaError = class extends ProtocolError {
   reason;
   formulaPath;
   constructor(code, field3, reason, formulaPath = "$") {
-    super(code, `${field3}.Rules.calculated ${formulaPath}: ${reason}`);
+    super(code, "".concat(field3, ".Rules.calculated ").concat(formulaPath, ": ").concat(reason));
     this.field = field3;
     this.reason = reason;
     this.formulaPath = formulaPath;
@@ -1542,14 +1468,14 @@ var WORKFLOW_BUILDER_PHASES = [
 var codexApp = false;
 
 // dist/contracts/tool-names.js
-var registeredAppPrefix = `mcp__codex_apps__${product.id}_`;
-var directPrefix = `mcp__${product.connector}__`;
+var registeredAppPrefix = "mcp__codex_apps__".concat(product.id, "_");
+var directPrefix = "mcp__".concat(product.connector, "__");
 var toolPrefix = codexApp ? registeredAppPrefix : directPrefix;
 function registeredTool(name) {
-  return `${toolPrefix}${name}`;
+  return "".concat(toolPrefix).concat(name);
 }
 function logicalTool(name) {
-  const appPrefix = `mcp__codex_apps__${product.connector}_`;
+  const appPrefix = "mcp__codex_apps__".concat(product.connector, "_");
   if (name.startsWith(appPrefix))
     return name.slice(appPrefix.length);
   if (name.startsWith(registeredAppPrefix))
@@ -1557,7 +1483,7 @@ function logicalTool(name) {
   return name.startsWith(directPrefix) ? name.slice(directPrefix.length) : name;
 }
 function pinnedTool(name) {
-  return `mcp__yeeflow_mcp__${name}`;
+  return "mcp__yeeflow_mcp__".concat(name);
 }
 
 // dist/contracts/app.js
@@ -1854,7 +1780,7 @@ function nativeLayoutResources(type2) {
   const source2 = NATIVE_LAYOUT_SOURCES[type2];
   if (!source2)
     throw new ProtocolError("UnsupportedLayoutType", String(type2));
-  return { sample: `samples/datalist/layout/${source2.sample}.json`, schema: `schemas/datalist/layout/${source2.schema}/schema.json` };
+  return { sample: "samples/datalist/layout/".concat(source2.sample, ".json"), schema: "schemas/datalist/layout/".concat(source2.schema, "/schema.json") };
 }
 
 // dist/contracts/ordinal.js
@@ -1886,7 +1812,7 @@ var NativeJsonParseError = class extends Error {
   path = null;
   nativeMessage;
   constructor(message, lineNumber, bytePositionInLine) {
-    super(`${message} LineNumber: ${lineNumber} | BytePositionInLine: ${bytePositionInLine}.`);
+    super("".concat(message, " LineNumber: ").concat(lineNumber, " | BytePositionInLine: ").concat(bytePositionInLine, "."));
     this.lineNumber = lineNumber;
     this.bytePositionInLine = bytePositionInLine;
     this.nativeMessage = this.message;
@@ -1982,7 +1908,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
         return JSON.parse(literal2);
       }
       if (text36.charCodeAt(at6) < 32)
-        fail7(`'${character()}' is invalid within a JSON string. The string should be correctly escaped.`);
+        fail7("'".concat(character(), "' is invalid within a JSON string. The string should be correctly escaped."));
       if (c === "\\") {
         at6++;
         if (at6 === text36.length)
@@ -1993,12 +1919,12 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
             if (at6 === text36.length)
               fail7(endString);
             if (!/[0-9a-fA-F]/.test(text36[at6]))
-              fail7(`'${character()}' is not a hex digit following '\\u' within a JSON string. The string should be correctly escaped.`);
+              fail7("'".concat(character(), "' is not a hex digit following '\\u' within a JSON string. The string should be correctly escaped."));
           }
           continue;
         }
         if (!'"\\/bfnrt'.includes(text36[at6]))
-          fail7(`'${character()}' is an invalid escapable character within a JSON string. The string should be correctly escaped.`);
+          fail7("'".concat(character(), "' is an invalid escapable character within a JSON string. The string should be correctly escaped."));
       }
       at6++;
     }
@@ -2010,7 +1936,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
       if (at6 === text36.length)
         fail7(endDigit);
       if (!digit(text36[at6]))
-        fail7(`'${character()}' is invalid within a number, ${context3}. Expected a digit ('0'-'9').`);
+        fail7("'".concat(character(), "' is invalid within a number, ").concat(context3, ". Expected a digit ('0'-'9')."));
       while (digit(text36[at6]))
         at6++;
     }
@@ -2019,12 +1945,12 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
       if (at6 === text36.length)
         fail7(endDigit);
       if (!digit(text36[at6]))
-        fail7(`'${character()}' is invalid within a number, immediately after a sign character ('+' or '-'). Expected a digit ('0'-'9').`);
+        fail7("'".concat(character(), "' is invalid within a number, immediately after a sign character ('+' or '-'). Expected a digit ('0'-'9')."));
     }
     if (text36[at6] === "0") {
       at6++;
       if (digit(text36[at6]))
-        fail7(`Invalid leading zero before '${character()}'.`);
+        fail7("Invalid leading zero before '".concat(character(), "'."));
     } else
       digits2("immediately after a sign character ('+' or '-')");
     const delimiter = () => at6 === text36.length || " 	\r\n,]}/".includes(text36[at6]);
@@ -2032,7 +1958,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
       at6++;
       digits2("immediately after a decimal point ('.')");
       if (!delimiter() && text36[at6] !== "e" && text36[at6] !== "E")
-        fail7(`'${character()}' is an invalid end of a number. Expected 'E' or 'e'.`);
+        fail7("'".concat(character(), "' is an invalid end of a number. Expected 'E' or 'e'."));
     }
     if (text36[at6] === "e" || text36[at6] === "E") {
       at6++;
@@ -2041,9 +1967,9 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
       digits2("immediately after a sign character ('+' or '-')");
     }
     if (at6 === text36.length && depth > 0)
-      fail7(`'${text36[at6 - 1]}' is an invalid end of a number. Expected a delimiter.`);
+      fail7("'".concat(text36[at6 - 1], "' is an invalid end of a number. Expected a delimiter."));
     if (!delimiter())
-      fail7(`'${character()}' is an invalid end of a number. Expected a delimiter.`);
+      fail7("'".concat(character(), "' is an invalid end of a number. Expected a delimiter."));
     const result2 = { number: text36.slice(start, at6) };
     emit("Number", start, depth, result2);
     return result2;
@@ -2063,7 +1989,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
     if (c === "[" || c === "{") {
       const object24 = c === "{", end = object24 ? "}" : "]";
       if (depth >= maxDepth)
-        fail7(`The maximum configured depth of ${maxDepth} has been exceeded. Cannot read next JSON ${object24 ? "object" : "array"}.`);
+        fail7("The maximum configured depth of ".concat(maxDepth, " has been exceeded. Cannot read next JSON ").concat(object24 ? "object" : "array", "."));
       const start = at6++;
       emit(object24 ? "StartObject" : "StartArray", start, depth);
       space();
@@ -2081,13 +2007,13 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
           if (firstItem && text36[at6] === "/")
             fail7("'/' is invalid after a value. Expected either ',', '}', or ']'.");
           if (text36[at6] !== '"')
-            fail7(`'${character()}' is an invalid start of a property name. Expected a '"'.`);
+            fail7("'".concat(character(), "' is an invalid start of a property name. Expected a '\"'."));
           const keyStart = at6, key2 = string34(), stringEnd = at6;
           space();
           if (at6 === text36.length)
             fail7(endValue);
           if (text36[at6] !== ":")
-            fail7(`'${character()}' is invalid after a property name. Expected a ':'.`);
+            fail7("'".concat(character(), "' is invalid after a property name. Expected a ':'."));
           at6++;
           emit("PropertyName", keyStart, depth + 1, key2, stringEnd);
           properties2.push([key2, value(depth + 1, true)]);
@@ -2102,7 +2028,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
           return object24 ? { properties: properties2 } : items;
         }
         if (text36[at6] !== ",")
-          fail7(`'${character()}' is invalid after a value. Expected either ',', '}', or ']'.`);
+          fail7("'".concat(character(), "' is invalid after a value. Expected either ',', '}', or ']'."));
         const comma = at6++;
         space();
         if (at6 === text36.length) {
@@ -2110,7 +2036,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
           fail7("Expected start of a property name or value, but instead reached end of data.");
         }
         if (text36[at6] === end)
-          fail7(`The JSON ${object24 ? "object" : "array"} contains a trailing comma at the end which is not supported in this mode. Change the reader options.`);
+          fail7("The JSON ".concat(object24 ? "object" : "array", " contains a trailing comma at the end which is not supported in this mode. Change the reader options."));
         firstItem = false;
       }
     }
@@ -2121,13 +2047,13 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
         const start = at6;
         for (const expected of literal2) {
           if (text36[at6] !== expected)
-            fail7(`'${normalizeNativeJsonString(text36.slice(start))}' is an invalid JSON literal. Expected the literal '${literal2}'.`);
+            fail7("'".concat(normalizeNativeJsonString(text36.slice(start)), "' is an invalid JSON literal. Expected the literal '").concat(literal2, "'."));
           at6++;
         }
         emit(result2 === null ? "Null" : result2 ? "True" : "False", start, depth, result2);
         return result2;
       }
-    fail7(`'${character()}' is an invalid start of a value.`);
+    fail7("'".concat(character(), "' is an invalid start of a value."));
   }
   space();
   if (at6 === text36.length)
@@ -2137,7 +2063,7 @@ function readNativeJson(text36, options, onToken, singleValue = false) {
     return node2;
   space();
   if (at6 !== text36.length)
-    fail7(`'${character()}' is invalid after a single JSON value. Expected end of data.`);
+    fail7("'".concat(character(), "' is invalid after a single JSON value. Expected end of data."));
   return node2;
 }
 function parseNativeJson(text36, options = {}) {
@@ -2158,17 +2084,17 @@ function readString(value) {
       const next = value.charCodeAt(++i);
       if (next >= 56320 && next <= 57343)
         continue;
-      throw new NativeJsonValueError("InvalidOperationException", `Cannot read invalid UTF-16 JSON text as string. Invalid surrogate value: '0x${next.toString(16).toUpperCase()}'.`, nativeJsonRethrowableExceptionSource);
+      throw new NativeJsonValueError("InvalidOperationException", "Cannot read invalid UTF-16 JSON text as string. Invalid surrogate value: '0x".concat(next.toString(16).toUpperCase(), "'."), nativeJsonRethrowableExceptionSource);
     }
     if (code >= 56320 && code <= 57343)
-      throw new NativeJsonValueError("InvalidOperationException", `Cannot read invalid UTF-16 JSON text as string. Invalid surrogate value: '0x${code.toString(16).toUpperCase()}'.`, nativeJsonRethrowableExceptionSource);
+      throw new NativeJsonValueError("InvalidOperationException", "Cannot read invalid UTF-16 JSON text as string. Invalid surrogate value: '0x".concat(code.toString(16).toUpperCase(), "'."), nativeJsonRethrowableExceptionSource);
   }
   return value;
 }
 function getNativeJsonString(rawLiteral) {
   const raw3 = normalizeNativeJsonString(rawLiteral);
   const invalid13 = (code) => {
-    throw new NativeJsonValueError("InvalidOperationException", `Cannot read invalid UTF-16 JSON text as string. Invalid surrogate value: '0x${code.toString(16).toUpperCase()}'.`, nativeJsonRethrowableExceptionSource);
+    throw new NativeJsonValueError("InvalidOperationException", "Cannot read invalid UTF-16 JSON text as string. Invalid surrogate value: '0x".concat(code.toString(16).toUpperCase(), "'."), nativeJsonRethrowableExceptionSource);
   };
   for (let at6 = 1; at6 < raw3.length - 1; at6++) {
     if (raw3[at6] !== "\\")
@@ -2221,7 +2147,7 @@ function materializeProviderJson(node2) {
     for (const [key2] of node2.properties) {
       readString(key2);
       if (result2.has(key2))
-        throw new NativeJsonValueError("ArgumentException", `An item with the same key has already been added. Key: ${key2} (Parameter 'key')`, void 0, "key");
+        throw new NativeJsonValueError("ArgumentException", "An item with the same key has already been added. Key: ".concat(key2, " (Parameter 'key')"), void 0, "key");
       result2.set(key2, null);
     }
     for (const [key2, value] of node2.properties)
@@ -2525,7 +2451,7 @@ var NativeJsonElement = class _NativeJsonElement {
   #require(kind3) {
     const value = this.#check();
     if (value.kind !== kind3)
-      throw new NativeJsonValueError("InvalidOperationException", `The requested operation requires an element of type '${kind3}', but the target element has type '${value.kind}'.`, nativeJsonRethrowableExceptionSource);
+      throw new NativeJsonValueError("InvalidOperationException", "The requested operation requires an element of type '".concat(kind3, "', but the target element has type '").concat(value.kind, "'."), nativeJsonRethrowableExceptionSource);
     return value;
   }
   /** Equality with default(JsonElement) compares the struct state without accessing its document. */
@@ -2607,7 +2533,7 @@ var NativeJsonElement = class _NativeJsonElement {
       return true;
     if (kind3 === "False")
       return false;
-    throw new NativeJsonValueError("InvalidOperationException", `The requested operation requires an element of type 'Boolean', but the target element has type '${kind3}'.`, nativeJsonRethrowableExceptionSource);
+    throw new NativeJsonValueError("InvalidOperationException", "The requested operation requires an element of type 'Boolean', but the target element has type '".concat(kind3, "'."), nativeJsonRethrowableExceptionSource);
   }
   getArrayLength() {
     return this.#require("Array").items.length;
@@ -2619,7 +2545,7 @@ var NativeJsonElement = class _NativeJsonElement {
     function encode3(element14, depth) {
       const kind3 = element14.valueKind;
       if ((kind3 === "Object" || kind3 === "Array") && depth >= maxDepth)
-        throw new NativeJsonValueError("InvalidOperationException", `CurrentDepth (${depth}) is equal to or larger than the maximum allowed depth of ${maxDepth}. Cannot write the next JSON object or array.`, nativeJsonRethrowableExceptionSource);
+        throw new NativeJsonValueError("InvalidOperationException", "CurrentDepth (".concat(depth, ") is equal to or larger than the maximum allowed depth of ").concat(maxDepth, ". Cannot write the next JSON object or array."), nativeJsonRethrowableExceptionSource);
       switch (kind3) {
         case "Object":
           return "{" + [...element14.enumerateObject()].map((property2) => serializeProviderJsonNode(property2.name, encoder) + ":" + encode3(property2.value, depth + 1)).join(",") + "}";
@@ -3006,7 +2932,7 @@ var PermissionArgumentError = class extends Error {
 var PermissionArgumentNullError = class extends Error {
   name = "ArgumentNullException";
   constructor(parameter) {
-    super(`Value cannot be null. (Parameter '${parameter}')`);
+    super("Value cannot be null. (Parameter '".concat(parameter, "')"));
   }
 };
 var PermissionDataError = class extends Error {
@@ -3048,7 +2974,7 @@ function normalizePermissionConfiguration(configuration2) {
   return configuration2.Type === "ListRoles" && !configuration2.BreakInherit ? { ...configuration2, DirectGrants: [] } : configuration2;
 }
 function permissionPrincipalKey(principal3) {
-  return `${principal3.Kind}:${principal3.ID ?? ""}:${principal3.GroupScope ?? ""}:${principal3.GroupApplication?.AppID ?? ""}:${principal3.GroupApplication?.ListSetID ?? ""}`;
+  return "".concat(principal3.Kind, ":").concat(principal3.ID ?? "", ":").concat(principal3.GroupScope ?? "", ":").concat(principal3.GroupApplication?.AppID ?? "", ":").concat(principal3.GroupApplication?.ListSetID ?? "");
 }
 function validatePermissionPrincipal(target6, principal3) {
   if (principal3 == null || !["User", "Organization", "Group", "Everyone"].includes(principal3.Kind))
@@ -3164,8 +3090,8 @@ function validatePermissionConfiguration(target6, supplied) {
 
 // dist/core/domains/permissions/text.js
 var whitespace = "[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]";
-var blank = new RegExp(`^${whitespace}*$`);
-var trim = new RegExp(`^${whitespace}+|${whitespace}+$`, "g");
+var blank = new RegExp("^".concat(whitespace, "*$"));
+var trim = new RegExp("^".concat(whitespace, "+|").concat(whitespace, "+$"), "g");
 function permissionBlank(value) {
   return value == null || blank.test(value);
 }
@@ -3911,7 +3837,7 @@ function nativeDuplicates(items) {
     const key2 = nativeNumber(value) ? "decimal:" + decimal(value) : equalityBucket(value);
     const entries2 = seen.get(key2) ?? [], match = entries2.find((entry) => nativeEquivalent(entry.value, value));
     if (match)
-      result2.push(`(${match.index},${index2})`);
+      result2.push("(".concat(match.index, ",").concat(index2, ")"));
     else {
       entries2.push({ value, index: index2 });
       seen.set(key2, entries2);

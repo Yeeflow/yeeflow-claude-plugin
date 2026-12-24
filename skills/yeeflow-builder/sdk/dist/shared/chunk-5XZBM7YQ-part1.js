@@ -1,257 +1,6 @@
-import "./chunk-EQ6RBMBE-part0.js";
-import { __commonJS, require_codegen, require_util, require_names, require_errors, require_boolSchema, require_dataType, require_applicability, require_defaults, require_rules } from "./chunk-EQ6RBMBE-part0.js";
+import "./chunk-5XZBM7YQ-part0.js";
+import { __commonJS, require_codegen, require_util, __template, require_boolSchema, require_dataType, require_applicability, require_defaults, require_keyword, require_names, require_errors, require_rules, require_code2 } from "./chunk-5XZBM7YQ-part0.js";
 
-
-// node_modules/ajv/dist/vocabularies/code.js
-var require_code2 = __commonJS({
-  "node_modules/ajv/dist/vocabularies/code.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = exports.schemaProperties = exports.allSchemaProperties = exports.noPropertyInData = exports.propertyInData = exports.isOwnProperty = exports.hasPropFunc = exports.reportMissingProp = exports.checkMissingProp = exports.checkReportMissingProp = void 0;
-    var codegen_1 = require_codegen();
-    var util_1 = require_util();
-    var names_1 = require_names();
-    var util_2 = require_util();
-    function checkReportMissingProp(cxt, prop) {
-      const { gen, data: data2, it } = cxt;
-      gen.if(noPropertyInData(gen, data2, prop, it.opts.ownProperties), () => {
-        cxt.setParams({ missingProperty: (0, codegen_1._)`${prop}` }, true);
-        cxt.error();
-      });
-    }
-    exports.checkReportMissingProp = checkReportMissingProp;
-    function checkMissingProp({ gen, data: data2, it: { opts } }, properties2, missing2) {
-      return (0, codegen_1.or)(...properties2.map((prop) => (0, codegen_1.and)(noPropertyInData(gen, data2, prop, opts.ownProperties), (0, codegen_1._)`${missing2} = ${prop}`)));
-    }
-    exports.checkMissingProp = checkMissingProp;
-    function reportMissingProp(cxt, missing2) {
-      cxt.setParams({ missingProperty: missing2 }, true);
-      cxt.error();
-    }
-    exports.reportMissingProp = reportMissingProp;
-    function hasPropFunc(gen) {
-      return gen.scopeValue("func", {
-        // eslint-disable-next-line @typescript-eslint/unbound-method
-        ref: Object.prototype.hasOwnProperty,
-        code: (0, codegen_1._)`Object.prototype.hasOwnProperty`
-      });
-    }
-    exports.hasPropFunc = hasPropFunc;
-    function isOwnProperty(gen, data2, property2) {
-      return (0, codegen_1._)`${hasPropFunc(gen)}.call(${data2}, ${property2})`;
-    }
-    exports.isOwnProperty = isOwnProperty;
-    function propertyInData(gen, data2, property2, ownProperties) {
-      const cond = (0, codegen_1._)`${data2}${(0, codegen_1.getProperty)(property2)} !== undefined`;
-      return ownProperties ? (0, codegen_1._)`${cond} && ${isOwnProperty(gen, data2, property2)}` : cond;
-    }
-    exports.propertyInData = propertyInData;
-    function noPropertyInData(gen, data2, property2, ownProperties) {
-      const cond = (0, codegen_1._)`${data2}${(0, codegen_1.getProperty)(property2)} === undefined`;
-      return ownProperties ? (0, codegen_1.or)(cond, (0, codegen_1.not)(isOwnProperty(gen, data2, property2))) : cond;
-    }
-    exports.noPropertyInData = noPropertyInData;
-    function allSchemaProperties(schemaMap) {
-      return schemaMap ? Object.keys(schemaMap).filter((p) => p !== "__proto__") : [];
-    }
-    exports.allSchemaProperties = allSchemaProperties;
-    function schemaProperties(it, schemaMap) {
-      return allSchemaProperties(schemaMap).filter((p) => !(0, util_1.alwaysValidSchema)(it, schemaMap[p]));
-    }
-    exports.schemaProperties = schemaProperties;
-    function callValidateCode({ schemaCode, data: data2, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context3, passSchema) {
-      const dataAndSchema = passSchema ? (0, codegen_1._)`${schemaCode}, ${data2}, ${topSchemaRef}${schemaPath}` : data2;
-      const valCxt = [
-        [names_1.default.instancePath, (0, codegen_1.strConcat)(names_1.default.instancePath, errorPath)],
-        [names_1.default.parentData, it.parentData],
-        [names_1.default.parentDataProperty, it.parentDataProperty],
-        [names_1.default.rootData, names_1.default.rootData]
-      ];
-      if (it.opts.dynamicRef)
-        valCxt.push([names_1.default.dynamicAnchors, names_1.default.dynamicAnchors]);
-      const args = (0, codegen_1._)`${dataAndSchema}, ${gen.object(...valCxt)}`;
-      return context3 !== codegen_1.nil ? (0, codegen_1._)`${func}.call(${context3}, ${args})` : (0, codegen_1._)`${func}(${args})`;
-    }
-    exports.callValidateCode = callValidateCode;
-    var newRegExp = (0, codegen_1._)`new RegExp`;
-    function usePattern({ gen, it: { opts } }, pattern) {
-      const u = opts.unicodeRegExp ? "u" : "";
-      const { regExp } = opts.code;
-      const rx = regExp(pattern, u);
-      return gen.scopeValue("pattern", {
-        key: rx.toString(),
-        ref: rx,
-        code: (0, codegen_1._)`${regExp.code === "new RegExp" ? newRegExp : (0, util_2.useFunc)(gen, regExp)}(${pattern}, ${u})`
-      });
-    }
-    exports.usePattern = usePattern;
-    function validateArray(cxt) {
-      const { gen, data: data2, keyword, it } = cxt;
-      const valid = gen.name("valid");
-      if (it.allErrors) {
-        const validArr = gen.let("valid", true);
-        validateItems(() => gen.assign(validArr, false));
-        return validArr;
-      }
-      gen.var(valid, true);
-      validateItems(() => gen.break());
-      return valid;
-      function validateItems(notValid) {
-        const len = gen.const("len", (0, codegen_1._)`${data2}.length`);
-        gen.forRange("i", 0, len, (i) => {
-          cxt.subschema({
-            keyword,
-            dataProp: i,
-            dataPropType: util_1.Type.Num
-          }, valid);
-          gen.if((0, codegen_1.not)(valid), notValid);
-        });
-      }
-    }
-    exports.validateArray = validateArray;
-    function validateUnion(cxt) {
-      const { gen, schema: schema3, keyword, it } = cxt;
-      if (!Array.isArray(schema3))
-        throw new Error("ajv implementation error");
-      const alwaysValid = schema3.some((sch) => (0, util_1.alwaysValidSchema)(it, sch));
-      if (alwaysValid && !it.opts.unevaluated)
-        return;
-      const valid = gen.let("valid", false);
-      const schValid = gen.name("_valid");
-      gen.block(() => schema3.forEach((_sch, i) => {
-        const schCxt = cxt.subschema({
-          keyword,
-          schemaProp: i,
-          compositeRule: true
-        }, schValid);
-        gen.assign(valid, (0, codegen_1._)`${valid} || ${schValid}`);
-        const merged = cxt.mergeValidEvaluated(schCxt, schValid);
-        if (!merged)
-          gen.if((0, codegen_1.not)(valid));
-      }));
-      cxt.result(valid, () => cxt.reset(), () => cxt.error(true));
-    }
-    exports.validateUnion = validateUnion;
-  }
-});
-
-// node_modules/ajv/dist/compile/validate/keyword.js
-var require_keyword = __commonJS({
-  "node_modules/ajv/dist/compile/validate/keyword.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.validateKeywordUsage = exports.validSchemaType = exports.funcKeywordCode = exports.macroKeywordCode = void 0;
-    var codegen_1 = require_codegen();
-    var names_1 = require_names();
-    var code_1 = require_code2();
-    var errors_1 = require_errors();
-    function macroKeywordCode(cxt, def) {
-      const { gen, keyword, schema: schema3, parentSchema, it } = cxt;
-      const macroSchema = def.macro.call(it.self, schema3, parentSchema, it);
-      const schemaRef = useKeyword(gen, keyword, macroSchema);
-      if (it.opts.validateSchema !== false)
-        it.self.validateSchema(macroSchema, true);
-      const valid = gen.name("valid");
-      cxt.subschema({
-        schema: macroSchema,
-        schemaPath: codegen_1.nil,
-        errSchemaPath: `${it.errSchemaPath}/${keyword}`,
-        topSchemaRef: schemaRef,
-        compositeRule: true
-      }, valid);
-      cxt.pass(valid, () => cxt.error(true));
-    }
-    exports.macroKeywordCode = macroKeywordCode;
-    function funcKeywordCode(cxt, def) {
-      var _a;
-      const { gen, keyword, schema: schema3, parentSchema, $data, it } = cxt;
-      checkAsyncKeyword(it, def);
-      const validate2 = !$data && def.compile ? def.compile.call(it.self, schema3, parentSchema, it) : def.validate;
-      const validateRef = useKeyword(gen, keyword, validate2);
-      const valid = gen.let("valid");
-      cxt.block$data(valid, validateKeyword);
-      cxt.ok((_a = def.valid) !== null && _a !== void 0 ? _a : valid);
-      function validateKeyword() {
-        if (def.errors === false) {
-          assignValid();
-          if (def.modifying)
-            modifyData(cxt);
-          reportErrs(() => cxt.error());
-        } else {
-          const ruleErrs = def.async ? validateAsync() : validateSync();
-          if (def.modifying)
-            modifyData(cxt);
-          reportErrs(() => addErrs(cxt, ruleErrs));
-        }
-      }
-      function validateAsync() {
-        const ruleErrs = gen.let("ruleErrs", null);
-        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
-        return ruleErrs;
-      }
-      function validateSync() {
-        const validateErrs = (0, codegen_1._)`${validateRef}.errors`;
-        gen.assign(validateErrs, null);
-        assignValid(codegen_1.nil);
-        return validateErrs;
-      }
-      function assignValid(_await = def.async ? (0, codegen_1._)`await ` : codegen_1.nil) {
-        const passCxt = it.opts.passContext ? names_1.default.this : names_1.default.self;
-        const passSchema = !("compile" in def && !$data || def.schema === false);
-        gen.assign(valid, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
-      }
-      function reportErrs(errors) {
-        var _a2;
-        gen.if((0, codegen_1.not)((_a2 = def.valid) !== null && _a2 !== void 0 ? _a2 : valid), errors);
-      }
-    }
-    exports.funcKeywordCode = funcKeywordCode;
-    function modifyData(cxt) {
-      const { gen, data: data2, it } = cxt;
-      gen.if(it.parentData, () => gen.assign(data2, (0, codegen_1._)`${it.parentData}[${it.parentDataProperty}]`));
-    }
-    function addErrs(cxt, errs) {
-      const { gen } = cxt;
-      gen.if((0, codegen_1._)`Array.isArray(${errs})`, () => {
-        gen.assign(names_1.default.vErrors, (0, codegen_1._)`${names_1.default.vErrors} === null ? ${errs} : ${names_1.default.vErrors}.concat(${errs})`).assign(names_1.default.errors, (0, codegen_1._)`${names_1.default.vErrors}.length`);
-        (0, errors_1.extendErrors)(cxt);
-      }, () => cxt.error());
-    }
-    function checkAsyncKeyword({ schemaEnv }, def) {
-      if (def.async && !schemaEnv.$async)
-        throw new Error("async keyword in sync schema");
-    }
-    function useKeyword(gen, keyword, result2) {
-      if (result2 === void 0)
-        throw new Error(`keyword "${keyword}" failed to compile`);
-      return gen.scopeValue("keyword", typeof result2 == "function" ? { ref: result2 } : { ref: result2, code: (0, codegen_1.stringify)(result2) });
-    }
-    function validSchemaType(schema3, schemaType, allowUndefined = false) {
-      return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema3) : st === "object" ? schema3 && typeof schema3 == "object" && !Array.isArray(schema3) : typeof schema3 == st || allowUndefined && typeof schema3 == "undefined");
-    }
-    exports.validSchemaType = validSchemaType;
-    function validateKeywordUsage({ schema: schema3, opts, self, errSchemaPath }, def, keyword) {
-      if (Array.isArray(def.keyword) ? !def.keyword.includes(keyword) : def.keyword !== keyword) {
-        throw new Error("ajv implementation error");
-      }
-      const deps = def.dependencies;
-      if (deps === null || deps === void 0 ? void 0 : deps.some((kwd) => !Object.prototype.hasOwnProperty.call(schema3, kwd))) {
-        throw new Error(`parent schema must have dependencies of ${keyword}: ${deps.join(",")}`);
-      }
-      if (def.validateSchema) {
-        const valid = def.validateSchema(schema3[keyword]);
-        if (!valid) {
-          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.errorsText(def.validateSchema.errors);
-          if (opts.validateSchema === "log")
-            self.logger.error(msg);
-          else
-            throw new Error(msg);
-        }
-      }
-    }
-    exports.validateKeywordUsage = validateKeywordUsage;
-  }
-});
 
 // node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
@@ -261,6 +10,7 @@ var require_subschema = __commonJS({
     exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3, _b;
     function getSubschema(it, { keyword, schemaProp, schema: schema3, schemaPath, errSchemaPath, topSchemaRef }) {
       if (keyword !== void 0 && schema3 !== void 0) {
         throw new Error('both "keyword" and "schema" passed, only one allowed');
@@ -269,12 +19,12 @@ var require_subschema = __commonJS({
         const sch = it.schema[keyword];
         return schemaProp === void 0 ? {
           schema: sch,
-          schemaPath: (0, codegen_1._)`${it.schemaPath}${(0, codegen_1.getProperty)(keyword)}`,
-          errSchemaPath: `${it.errSchemaPath}/${keyword}`
+          schemaPath: (0, codegen_1._)(_a3 || (_a3 = __template(["", "", ""])), it.schemaPath, (0, codegen_1.getProperty)(keyword)),
+          errSchemaPath: "".concat(it.errSchemaPath, "/").concat(keyword)
         } : {
           schema: sch[schemaProp],
-          schemaPath: (0, codegen_1._)`${it.schemaPath}${(0, codegen_1.getProperty)(keyword)}${(0, codegen_1.getProperty)(schemaProp)}`,
-          errSchemaPath: `${it.errSchemaPath}/${keyword}/${(0, util_1.escapeFragment)(schemaProp)}`
+          schemaPath: (0, codegen_1._)(_b || (_b = __template(["", "", "", ""])), it.schemaPath, (0, codegen_1.getProperty)(keyword), (0, codegen_1.getProperty)(schemaProp)),
+          errSchemaPath: "".concat(it.errSchemaPath, "/").concat(keyword, "/").concat((0, util_1.escapeFragment)(schemaProp))
         };
       }
       if (schema3 !== void 0) {
@@ -291,6 +41,7 @@ var require_subschema = __commonJS({
       throw new Error('either "keyword" or "schema" must be passed');
     }
     exports.getSubschema = getSubschema;
+    var _c, _d, _e;
     function extendSubschemaData(subschema, it, { dataProp, dataPropType: dpType, data: data2, dataTypes, propertyName: propertyName2 }) {
       if (data2 !== void 0 && dataProp !== void 0) {
         throw new Error('both "data" and "dataProp" passed, only one allowed');
@@ -298,10 +49,10 @@ var require_subschema = __commonJS({
       const { gen } = it;
       if (dataProp !== void 0) {
         const { errorPath, dataPathArr, opts } = it;
-        const nextData = gen.let("data", (0, codegen_1._)`${it.data}${(0, codegen_1.getProperty)(dataProp)}`, true);
+        const nextData = gen.let("data", (0, codegen_1._)(_c || (_c = __template(["", "", ""])), it.data, (0, codegen_1.getProperty)(dataProp)), true);
         dataContextProps(nextData);
-        subschema.errorPath = (0, codegen_1.str)`${errorPath}${(0, util_1.getErrorPath)(dataProp, dpType, opts.jsPropertySyntax)}`;
-        subschema.parentDataProperty = (0, codegen_1._)`${dataProp}`;
+        subschema.errorPath = (0, codegen_1.str)(_d || (_d = __template(["", "", ""])), errorPath, (0, util_1.getErrorPath)(dataProp, dpType, opts.jsPropertySyntax));
+        subschema.parentDataProperty = (0, codegen_1._)(_e || (_e = __template(["", ""])), dataProp);
         subschema.dataPathArr = [...dataPathArr, subschema.parentDataProperty];
       }
       if (data2 !== void 0) {
@@ -597,8 +348,8 @@ var require_resolve = __commonJS({
         function addAnchor(anchor2) {
           if (typeof anchor2 == "string") {
             if (!ANCHOR.test(anchor2))
-              throw new Error(`invalid anchor "${anchor2}"`);
-            addRef.call(this, `#${anchor2}`);
+              throw new Error('invalid anchor "'.concat(anchor2, '"'));
+            addRef.call(this, "#".concat(anchor2));
           }
         }
       });
@@ -608,7 +359,7 @@ var require_resolve = __commonJS({
           throw ambiguos(ref);
       }
       function ambiguos(ref) {
-        return new Error(`reference "${ref}" resolves to more than one schema`);
+        return new Error('reference "'.concat(ref, '" resolves to more than one schema'));
       }
     }
     exports.getSchemaRefs = getSchemaRefs;
@@ -644,35 +395,38 @@ var require_validate = __commonJS({
       validateFunction(it, () => (0, boolSchema_1.topBoolOrEmptySchema)(it));
     }
     exports.validateFunctionCode = validateFunctionCode;
+    var _a3, _b, _c;
     function validateFunction({ gen, validateName, schema: schema3, schemaEnv, opts }, body) {
       if (opts.code.es5) {
-        gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${names_1.default.valCxt}`, schemaEnv.$async, () => {
-          gen.code((0, codegen_1._)`"use strict"; ${funcSourceUrl(schema3, opts)}`);
+        gen.func(validateName, (0, codegen_1._)(_a3 || (_a3 = __template(["", ", ", ""])), names_1.default.data, names_1.default.valCxt), schemaEnv.$async, () => {
+          gen.code((0, codegen_1._)(_b || (_b = __template(['"use strict"; ', ""])), funcSourceUrl(schema3, opts)));
           destructureValCxtES5(gen, opts);
           gen.code(body);
         });
       } else {
-        gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${destructureValCxt(opts)}`, schemaEnv.$async, () => gen.code(funcSourceUrl(schema3, opts)).code(body));
+        gen.func(validateName, (0, codegen_1._)(_c || (_c = __template(["", ", ", ""])), names_1.default.data, destructureValCxt(opts)), schemaEnv.$async, () => gen.code(funcSourceUrl(schema3, opts)).code(body));
       }
     }
+    var _d, _e;
     function destructureValCxt(opts) {
-      return (0, codegen_1._)`{${names_1.default.instancePath}="", ${names_1.default.parentData}, ${names_1.default.parentDataProperty}, ${names_1.default.rootData}=${names_1.default.data}${opts.dynamicRef ? (0, codegen_1._)`, ${names_1.default.dynamicAnchors}={}` : codegen_1.nil}}={}`;
+      return (0, codegen_1._)(_e || (_e = __template(["{", '="", ', ", ", ", ", "=", "", "}={}"])), names_1.default.instancePath, names_1.default.parentData, names_1.default.parentDataProperty, names_1.default.rootData, names_1.default.data, opts.dynamicRef ? (0, codegen_1._)(_d || (_d = __template([", ", "={}"])), names_1.default.dynamicAnchors) : codegen_1.nil);
     }
+    var _f, _g, _h, _i, _j, _k, _l, _m, _n;
     function destructureValCxtES5(gen, opts) {
       gen.if(names_1.default.valCxt, () => {
-        gen.var(names_1.default.instancePath, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.instancePath}`);
-        gen.var(names_1.default.parentData, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.parentData}`);
-        gen.var(names_1.default.parentDataProperty, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.parentDataProperty}`);
-        gen.var(names_1.default.rootData, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.rootData}`);
+        gen.var(names_1.default.instancePath, (0, codegen_1._)(_f || (_f = __template(["", ".", ""])), names_1.default.valCxt, names_1.default.instancePath));
+        gen.var(names_1.default.parentData, (0, codegen_1._)(_g || (_g = __template(["", ".", ""])), names_1.default.valCxt, names_1.default.parentData));
+        gen.var(names_1.default.parentDataProperty, (0, codegen_1._)(_h || (_h = __template(["", ".", ""])), names_1.default.valCxt, names_1.default.parentDataProperty));
+        gen.var(names_1.default.rootData, (0, codegen_1._)(_i || (_i = __template(["", ".", ""])), names_1.default.valCxt, names_1.default.rootData));
         if (opts.dynamicRef)
-          gen.var(names_1.default.dynamicAnchors, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.dynamicAnchors}`);
+          gen.var(names_1.default.dynamicAnchors, (0, codegen_1._)(_j || (_j = __template(["", ".", ""])), names_1.default.valCxt, names_1.default.dynamicAnchors));
       }, () => {
-        gen.var(names_1.default.instancePath, (0, codegen_1._)`""`);
-        gen.var(names_1.default.parentData, (0, codegen_1._)`undefined`);
-        gen.var(names_1.default.parentDataProperty, (0, codegen_1._)`undefined`);
+        gen.var(names_1.default.instancePath, (0, codegen_1._)(_k || (_k = __template(['""']))));
+        gen.var(names_1.default.parentData, (0, codegen_1._)(_l || (_l = __template(["undefined"]))));
+        gen.var(names_1.default.parentDataProperty, (0, codegen_1._)(_m || (_m = __template(["undefined"]))));
         gen.var(names_1.default.rootData, names_1.default.data);
         if (opts.dynamicRef)
-          gen.var(names_1.default.dynamicAnchors, (0, codegen_1._)`{}`);
+          gen.var(names_1.default.dynamicAnchors, (0, codegen_1._)(_n || (_n = __template(["{}"]))));
       });
     }
     function topSchemaObjCode(it) {
@@ -690,15 +444,17 @@ var require_validate = __commonJS({
       });
       return;
     }
+    var _o, _p, _q, _r, _s, _t, _u;
     function resetEvaluated(it) {
       const { gen, validateName } = it;
-      it.evaluated = gen.const("evaluated", (0, codegen_1._)`${validateName}.evaluated`);
-      gen.if((0, codegen_1._)`${it.evaluated}.dynamicProps`, () => gen.assign((0, codegen_1._)`${it.evaluated}.props`, (0, codegen_1._)`undefined`));
-      gen.if((0, codegen_1._)`${it.evaluated}.dynamicItems`, () => gen.assign((0, codegen_1._)`${it.evaluated}.items`, (0, codegen_1._)`undefined`));
+      it.evaluated = gen.const("evaluated", (0, codegen_1._)(_o || (_o = __template(["", ".evaluated"])), validateName));
+      gen.if((0, codegen_1._)(_p || (_p = __template(["", ".dynamicProps"])), it.evaluated), () => gen.assign((0, codegen_1._)(_q || (_q = __template(["", ".props"])), it.evaluated), (0, codegen_1._)(_r || (_r = __template(["undefined"])))));
+      gen.if((0, codegen_1._)(_s || (_s = __template(["", ".dynamicItems"])), it.evaluated), () => gen.assign((0, codegen_1._)(_t || (_t = __template(["", ".items"])), it.evaluated), (0, codegen_1._)(_u || (_u = __template(["undefined"])))));
     }
+    var _v;
     function funcSourceUrl(schema3, opts) {
       const schId = typeof schema3 == "object" && schema3[opts.schemaId];
-      return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)`/*# sourceURL=${schId} */` : codegen_1.nil;
+      return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)(_v || (_v = __template(["/*# sourceURL=", " */"])), schId) : codegen_1.nil;
     }
     function subschemaCode(it, valid) {
       if (isSchemaObj(it)) {
@@ -721,6 +477,7 @@ var require_validate = __commonJS({
     function isSchemaObj(it) {
       return typeof it.schema != "boolean";
     }
+    var _w;
     function subSchemaObjCode(it, valid) {
       const { schema: schema3, gen, opts } = it;
       if (opts.$comment && schema3.$comment)
@@ -729,7 +486,7 @@ var require_validate = __commonJS({
       checkAsyncSchema(it);
       const errsCount = gen.const("_errs", names_1.default.errors);
       typeAndKeywords(it, errsCount);
-      gen.var(valid, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
+      gen.var(valid, (0, codegen_1._)(_w || (_w = __template(["", " === ", ""])), errsCount, names_1.default.errors));
     }
     function checkKeywords(it) {
       (0, util_1.checkUnknownRules)(it);
@@ -745,7 +502,7 @@ var require_validate = __commonJS({
     function checkRefsAndKeywords(it) {
       const { schema: schema3, errSchemaPath, opts, self } = it;
       if (schema3.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema3, self.RULES)) {
-        self.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
+        self.logger.warn('$ref: keywords ignored in schema at path "'.concat(errSchemaPath, '"'));
       }
     }
     function checkNoDefault(it) {
@@ -763,33 +520,37 @@ var require_validate = __commonJS({
       if (it.schema.$async && !it.schemaEnv.$async)
         throw new Error("async schema in sync schema");
     }
+    var _x, _y, _z;
     function commentKeyword({ gen, schemaEnv, schema: schema3, errSchemaPath, opts }) {
       const msg = schema3.$comment;
       if (opts.$comment === true) {
-        gen.code((0, codegen_1._)`${names_1.default.self}.logger.log(${msg})`);
+        gen.code((0, codegen_1._)(_x || (_x = __template(["", ".logger.log(", ")"])), names_1.default.self, msg));
       } else if (typeof opts.$comment == "function") {
-        const schemaPath = (0, codegen_1.str)`${errSchemaPath}/$comment`;
+        const schemaPath = (0, codegen_1.str)(_y || (_y = __template(["", "/$comment"])), errSchemaPath);
         const rootName = gen.scopeValue("root", { ref: schemaEnv.root });
-        gen.code((0, codegen_1._)`${names_1.default.self}.opts.$comment(${msg}, ${schemaPath}, ${rootName}.schema)`);
+        gen.code((0, codegen_1._)(_z || (_z = __template(["", ".opts.$comment(", ", ", ", ", ".schema)"])), names_1.default.self, msg, schemaPath, rootName));
       }
     }
+    var _A, _B, _C, _D;
     function returnResults(it) {
       const { gen, schemaEnv, validateName, ValidationError, opts } = it;
       if (schemaEnv.$async) {
-        gen.if((0, codegen_1._)`${names_1.default.errors} === 0`, () => gen.return(names_1.default.data), () => gen.throw((0, codegen_1._)`new ${ValidationError}(${names_1.default.vErrors})`));
+        gen.if((0, codegen_1._)(_A || (_A = __template(["", " === 0"])), names_1.default.errors), () => gen.return(names_1.default.data), () => gen.throw((0, codegen_1._)(_B || (_B = __template(["new ", "(", ")"])), ValidationError, names_1.default.vErrors)));
       } else {
-        gen.assign((0, codegen_1._)`${validateName}.errors`, names_1.default.vErrors);
+        gen.assign((0, codegen_1._)(_C || (_C = __template(["", ".errors"])), validateName), names_1.default.vErrors);
         if (opts.unevaluated)
           assignEvaluated(it);
-        gen.return((0, codegen_1._)`${names_1.default.errors} === 0`);
+        gen.return((0, codegen_1._)(_D || (_D = __template(["", " === 0"])), names_1.default.errors));
       }
     }
+    var _E, _F;
     function assignEvaluated({ gen, evaluated, props, items }) {
       if (props instanceof codegen_1.Name)
-        gen.assign((0, codegen_1._)`${evaluated}.props`, props);
+        gen.assign((0, codegen_1._)(_E || (_E = __template(["", ".props"])), evaluated), props);
       if (items instanceof codegen_1.Name)
-        gen.assign((0, codegen_1._)`${evaluated}.items`, items);
+        gen.assign((0, codegen_1._)(_F || (_F = __template(["", ".items"])), evaluated), items);
     }
+    var _G;
     function schemaKeywords(it, types2, typeErrors, errsCount) {
       const { gen, schema: schema3, data: data2, allErrors, opts, self } = it;
       const { RULES } = self;
@@ -819,7 +580,7 @@ var require_validate = __commonJS({
           iterateKeywords(it, group2);
         }
         if (!allErrors)
-          gen.if((0, codegen_1._)`${names_1.default.errors} === ${errsCount || 0}`);
+          gen.if((0, codegen_1._)(_G || (_G = __template(["", " === ", ""])), names_1.default.errors, errsCount || 0));
       }
     }
     function iterateKeywords(it, group2) {
@@ -851,7 +612,7 @@ var require_validate = __commonJS({
       }
       types2.forEach((t) => {
         if (!includesType(it.dataTypes, t)) {
-          strictTypesError(it, `type "${t}" not allowed by context "${it.dataTypes.join(",")}"`);
+          strictTypesError(it, 'type "'.concat(t, '" not allowed by context "').concat(it.dataTypes.join(","), '"'));
         }
       });
       narrowSchemaTypes(it, types2);
@@ -868,7 +629,7 @@ var require_validate = __commonJS({
         if (typeof rule == "object" && (0, applicability_1.shouldUseRule)(it.schema, rule)) {
           const { type: type2 } = rule.definition;
           if (type2.length && !type2.some((t) => hasApplicableType(ts, t))) {
-            strictTypesError(it, `missing type "${type2.join(",")}" for keyword "${keyword}"`);
+            strictTypesError(it, 'missing type "'.concat(type2.join(","), '" for keyword "').concat(keyword, '"'));
           }
         }
       }
@@ -891,9 +652,10 @@ var require_validate = __commonJS({
     }
     function strictTypesError(it, msg) {
       const schemaPath = it.schemaEnv.baseId + it.errSchemaPath;
-      msg += ` at "${schemaPath}" (strictTypes)`;
+      msg += ' at "'.concat(schemaPath, '" (strictTypes)');
       (0, util_1.checkStrictMode)(it, msg, it.opts.strictTypes);
     }
+    var _H, _I, _J, _K;
     var KeywordCxt = class {
       constructor(it, def, keyword) {
         (0, keyword_1.validateKeywordUsage)(it, def, keyword);
@@ -914,7 +676,7 @@ var require_validate = __commonJS({
         } else {
           this.schemaCode = this.schemaValue;
           if (!(0, keyword_1.validSchemaType)(this.schema, def.schemaType, def.allowUndefined)) {
-            throw new Error(`${keyword} value must be ${JSON.stringify(def.schemaType)}`);
+            throw new Error("".concat(keyword, " value must be ").concat(JSON.stringify(def.schemaType)));
           }
         }
         if ("code" in def ? def.trackErrors : def.errors !== false) {
@@ -963,7 +725,7 @@ var require_validate = __commonJS({
         if (!this.$data)
           return this.fail(condition);
         const { schemaCode } = this;
-        this.fail((0, codegen_1._)`${schemaCode} !== undefined && (${(0, codegen_1.or)(this.invalid$data(), condition)})`);
+        this.fail((0, codegen_1._)(_H || (_H = __template(["", " !== undefined && (", ")"])), schemaCode, (0, codegen_1.or)(this.invalid$data(), condition)));
       }
       error(append2, errorParams, errorPaths) {
         if (errorParams) {
@@ -1006,7 +768,7 @@ var require_validate = __commonJS({
         if (!this.$data)
           return;
         const { gen, schemaCode, schemaType, def } = this;
-        gen.if((0, codegen_1.or)((0, codegen_1._)`${schemaCode} === undefined`, $dataValid));
+        gen.if((0, codegen_1.or)((0, codegen_1._)(_I || (_I = __template(["", " === undefined"])), schemaCode), $dataValid));
         if (valid !== codegen_1.nil)
           gen.assign(valid, true);
         if (schemaType.length || def.validateSchema) {
@@ -1025,14 +787,14 @@ var require_validate = __commonJS({
             if (!(schemaCode instanceof codegen_1.Name))
               throw new Error("ajv implementation error");
             const st = Array.isArray(schemaType) ? schemaType : [schemaType];
-            return (0, codegen_1._)`${(0, dataType_2.checkDataTypes)(st, schemaCode, it.opts.strictNumbers, dataType_2.DataType.Wrong)}`;
+            return (0, codegen_1._)(_J || (_J = __template(["", ""])), (0, dataType_2.checkDataTypes)(st, schemaCode, it.opts.strictNumbers, dataType_2.DataType.Wrong));
           }
           return codegen_1.nil;
         }
         function invalid$DataSchema() {
           if (def.validateSchema) {
             const validateSchemaRef = gen.scopeValue("validate$data", { ref: def.validateSchema });
-            return (0, codegen_1._)`!${validateSchemaRef}(${schemaCode})`;
+            return (0, codegen_1._)(_K || (_K = __template(["!", "(", ")"])), validateSchemaRef, schemaCode);
           }
           return codegen_1.nil;
         }
@@ -1079,6 +841,7 @@ var require_validate = __commonJS({
     }
     var JSON_POINTER = /^\/(?:[^~]|~0|~1)*$/;
     var RELATIVE_JSON_POINTER = /^([0-9]+)(#|\/(?:[^~]|~0|~1)*)?$/;
+    var _L, _M;
     function getData($data, { dataLevel, dataNames, dataPathArr }) {
       let jsonPointer2;
       let data2;
@@ -1086,13 +849,13 @@ var require_validate = __commonJS({
         return names_1.default.rootData;
       if ($data[0] === "/") {
         if (!JSON_POINTER.test($data))
-          throw new Error(`Invalid JSON-pointer: ${$data}`);
+          throw new Error("Invalid JSON-pointer: ".concat($data));
         jsonPointer2 = $data;
         data2 = names_1.default.rootData;
       } else {
         const matches6 = RELATIVE_JSON_POINTER.exec($data);
         if (!matches6)
-          throw new Error(`Invalid JSON-pointer: ${$data}`);
+          throw new Error("Invalid JSON-pointer: ".concat($data));
         const up = +matches6[1];
         jsonPointer2 = matches6[2];
         if (jsonPointer2 === "#") {
@@ -1110,13 +873,13 @@ var require_validate = __commonJS({
       const segments = jsonPointer2.split("/");
       for (const segment of segments) {
         if (segment) {
-          data2 = (0, codegen_1._)`${data2}${(0, codegen_1.getProperty)((0, util_1.unescapeJsonPointer)(segment))}`;
-          expr = (0, codegen_1._)`${expr} && ${data2}`;
+          data2 = (0, codegen_1._)(_L || (_L = __template(["", "", ""])), data2, (0, codegen_1.getProperty)((0, util_1.unescapeJsonPointer)(segment)));
+          expr = (0, codegen_1._)(_M || (_M = __template(["", " && ", ""])), expr, data2);
         }
       }
       return expr;
       function errorMsg(pointerType, up) {
-        return `Cannot access ${pointerType} ${up} levels up, current level is ${dataLevel}`;
+        return "Cannot access ".concat(pointerType, " ").concat(up, " levels up, current level is ").concat(dataLevel);
       }
     }
     exports.getData = getData;
@@ -1147,7 +910,7 @@ var require_ref_error = __commonJS({
     var resolve_1 = require_resolve();
     var MissingRefError = class extends Error {
       constructor(resolver, baseId, ref, msg) {
-        super(msg || `can't resolve reference ${ref} from id ${baseId}`);
+        super(msg || "can't resolve reference ".concat(ref, " from id ").concat(baseId));
         this.missingRef = (0, resolve_1.resolveUrl)(resolver, baseId, ref);
         this.missingSchema = (0, resolve_1.normalizeId)((0, resolve_1.getFullPath)(resolver, this.missingRef));
       }
@@ -1170,7 +933,7 @@ var require_compile = __commonJS({
     var validate_1 = require_validate();
     var SchemaEnv = class {
       constructor(env) {
-        var _a;
+        var _a4;
         this.refs = {};
         this.dynamicAnchors = {};
         let schema3;
@@ -1179,7 +942,7 @@ var require_compile = __commonJS({
         this.schema = env.schema;
         this.schemaId = env.schemaId;
         this.root = env.root || this;
-        this.baseId = (_a = env.baseId) !== null && _a !== void 0 ? _a : (0, resolve_1.normalizeId)(schema3 === null || schema3 === void 0 ? void 0 : schema3[env.schemaId || "$id"]);
+        this.baseId = (_a4 = env.baseId) !== null && _a4 !== void 0 ? _a4 : (0, resolve_1.normalizeId)(schema3 === null || schema3 === void 0 ? void 0 : schema3[env.schemaId || "$id"]);
         this.schemaPath = env.schemaPath;
         this.localRefs = env.localRefs;
         this.meta = env.meta;
@@ -1188,6 +951,7 @@ var require_compile = __commonJS({
       }
     };
     exports.SchemaEnv = SchemaEnv;
+    var _a3, _b;
     function compileSchema(sch) {
       const _sch = getCompilingSchema.call(this, sch);
       if (_sch)
@@ -1200,7 +964,7 @@ var require_compile = __commonJS({
       if (sch.$async) {
         _ValidationError = gen.scopeValue("Error", {
           ref: validation_error_1.default,
-          code: (0, codegen_1._)`require("ajv/dist/runtime/validation_error").default`
+          code: (0, codegen_1._)(_a3 || (_a3 = __template(['require("ajv/dist/runtime/validation_error").default'])))
         });
       }
       const validateName = gen.scopeName("validate");
@@ -1226,7 +990,7 @@ var require_compile = __commonJS({
         baseId: sch.baseId || rootId,
         schemaPath: codegen_1.nil,
         errSchemaPath: sch.schemaPath || (this.opts.jtd ? "" : "#"),
-        errorPath: (0, codegen_1._)`""`,
+        errorPath: (0, codegen_1._)(_b || (_b = __template(['""']))),
         opts: this.opts,
         self: this
       };
@@ -1236,10 +1000,10 @@ var require_compile = __commonJS({
         (0, validate_1.validateFunctionCode)(schemaCxt);
         gen.optimize(this.opts.code.optimize);
         const validateCode = gen.toString();
-        sourceCode = `${gen.scopeRefs(names_1.default.scope)}return ${validateCode}`;
+        sourceCode = "".concat(gen.scopeRefs(names_1.default.scope), "return ").concat(validateCode);
         if (this.opts.code.process)
           sourceCode = this.opts.code.process(sourceCode, sch);
-        const makeValidate = new Function(`${names_1.default.self}`, `${names_1.default.scope}`, sourceCode);
+        const makeValidate = new Function("".concat(names_1.default.self), "".concat(names_1.default.scope), sourceCode);
         const validate2 = makeValidate(this, this.scope.get());
         this.scope.value(validateName, { ref: validate2 });
         validate2.errors = null;
@@ -1275,14 +1039,14 @@ var require_compile = __commonJS({
     }
     exports.compileSchema = compileSchema;
     function resolveRef(root, baseId, ref) {
-      var _a;
+      var _a4;
       ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
       let _sch = resolve2.call(this, root, ref);
       if (_sch === void 0) {
-        const schema3 = (_a = root.localRefs) === null || _a === void 0 ? void 0 : _a[ref];
+        const schema3 = (_a4 = root.localRefs) === null || _a4 === void 0 ? void 0 : _a4[ref];
         const { schemaId } = this.opts;
         if (schema3)
           _sch = new SchemaEnv({ schema: schema3, schemaId, root, baseId });
@@ -1351,8 +1115,8 @@ var require_compile = __commonJS({
       "definitions"
     ]);
     function getJsonPointer(parsedRef, { baseId, schema: schema3, root }) {
-      var _a;
-      if (((_a = parsedRef.fragment) === null || _a === void 0 ? void 0 : _a[0]) !== "/")
+      var _a4;
+      if (((_a4 = parsedRef.fragment) === null || _a4 === void 0 ? void 0 : _a4[0]) !== "/")
         return;
       for (const part2 of parsedRef.fragment.slice(1).split("/")) {
         if (typeof schema3 === "boolean")
@@ -1530,7 +1294,7 @@ var require_utils = __commonJS({
       let input2 = bracketed ? host.slice(1, -1) : host;
       if (bracketed && isIPvFuture(input2)) {
         input2 = input2.toLowerCase();
-        return { host: `[${input2}]`, escapedHost: input2, isIPV6: false, isIPVFuture: true };
+        return { host: "[".concat(input2, "]"), escapedHost: input2, isIPV6: false, isIPVFuture: true };
       }
       if (findToken(input2, ":") < 2) {
         return { host, isIPV6: false, error: bracketed };
@@ -1894,7 +1658,7 @@ var require_utils = __commonJS({
             ipV6res = normalizeIPv6(host);
           }
           if (ipV6res.isIPV6 === true || ipV6res.isIPVFuture === true) {
-            host = `[${ipV6res.escapedHost}]`;
+            host = "[".concat(ipV6res.escapedHost, "]");
           } else {
             host = reescapeHostDelimiters(host, false);
           }
@@ -2018,7 +1782,7 @@ var require_schemes = __commonJS({
         const scheme = options.scheme || urnComponent.scheme || "urn";
         urnComponent.nid = matches6[1].toLowerCase();
         urnComponent.nss = matches6[2];
-        const urnScheme = `${scheme}:${options.nid || urnComponent.nid}`;
+        const urnScheme = "".concat(scheme, ":").concat(options.nid || urnComponent.nid);
         const schemeHandler = getSchemeHandler(urnScheme);
         urnComponent.path = void 0;
         if (schemeHandler) {
@@ -2035,14 +1799,14 @@ var require_schemes = __commonJS({
       }
       const scheme = options.scheme || urnComponent.scheme || "urn";
       const nid = urnComponent.nid.toLowerCase();
-      const urnScheme = `${scheme}:${options.nid || nid}`;
+      const urnScheme = "".concat(scheme, ":").concat(options.nid || nid);
       const schemeHandler = getSchemeHandler(urnScheme);
       if (schemeHandler) {
         urnComponent = schemeHandler.serialize(urnComponent, options);
       }
       const uriComponent = urnComponent;
       const nss = urnComponent.nss;
-      uriComponent.path = `${nid || options.nid}:${nss}`;
+      uriComponent.path = "".concat(nid || options.nid, ":").concat(nss);
       options.skipEscape = true;
       return uriComponent;
     }
@@ -2666,9 +2430,9 @@ var require_core = __commonJS({
     };
     var MAX_EXPRESSION = 200;
     function requiredOptions(o) {
-      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
+      var _a3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
       const s = o.strict;
-      const _optz = (_a = o.code) === null || _a === void 0 ? void 0 : _a.optimize;
+      const _optz = (_a3 = o.code) === null || _a3 === void 0 ? void 0 : _a3.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
       const regExp = (_c = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
       const uriResolver = (_d = o.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
@@ -2745,7 +2509,7 @@ var require_core = __commonJS({
         if (typeof schemaKeyRef == "string") {
           v = this.getSchema(schemaKeyRef);
           if (!v)
-            throw new Error(`no schema with key or ref "${schemaKeyRef}"`);
+            throw new Error('no schema with key or ref "'.concat(schemaKeyRef, '"'));
         } else {
           v = this.compile(schemaKeyRef);
         }
@@ -2787,7 +2551,7 @@ var require_core = __commonJS({
         }
         function checkLoaded({ missingSchema: ref, missingRef }) {
           if (this.refs[ref]) {
-            throw new Error(`AnySchema ${ref} is loaded but ${missingRef} cannot be resolved`);
+            throw new Error("AnySchema ".concat(ref, " is loaded but ").concat(missingRef, " cannot be resolved"));
           }
         }
         async function loadMissingSchema(ref) {
@@ -2820,7 +2584,7 @@ var require_core = __commonJS({
           const { schemaId } = this.opts;
           id10 = schema3[schemaId];
           if (id10 !== void 0 && typeof id10 != "string") {
-            throw new Error(`schema ${schemaId} must be string`);
+            throw new Error("schema ".concat(schemaId, " must be string"));
           }
         }
         key2 = (0, resolve_1.normalizeId)(key2 || id10);
@@ -2977,7 +2741,7 @@ var require_core = __commonJS({
       errorsText(errors = this.errors, { separator = ", ", dataVar = "data" } = {}) {
         if (!errors || errors.length === 0)
           return "No errors";
-        return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text36, msg) => text36 + separator + msg);
+        return errors.map((e) => "".concat(dataVar).concat(e.instancePath, " ").concat(e.message)).reduce((text36, msg) => text36 + separator + msg);
       }
       $dataMetaSchema(metaSchema, keywordsJsonPointers) {
         const rules2 = this.RULES.all;
@@ -3041,7 +2805,7 @@ var require_core = __commonJS({
       }
       _checkUnique(id10) {
         if (this.schemas[id10] || this.refs[id10]) {
-          throw new Error(`schema with key or id "${id10}" already exists`);
+          throw new Error('schema with key or id "'.concat(id10, '" already exists'));
         }
       }
       _compileSchemaEnv(sch) {
@@ -3070,7 +2834,7 @@ var require_core = __commonJS({
       for (const key2 in checkOpts) {
         const opt = key2;
         if (opt in options)
-          this.logger[log](`${msg}: option ${key2}. ${checkOpts[opt]}`);
+          this.logger[log]("".concat(msg, ": option ").concat(key2, ". ").concat(checkOpts[opt]));
       }
     }
     function getSchEnv(keyRef) {
@@ -3131,9 +2895,9 @@ var require_core = __commonJS({
       const { RULES } = this;
       (0, util_1.eachItem)(keyword, (kwd) => {
         if (RULES.keywords[kwd])
-          throw new Error(`Keyword ${kwd} is already defined`);
+          throw new Error("Keyword ".concat(kwd, " is already defined"));
         if (!KEYWORD_NAME.test(kwd))
-          throw new Error(`Keyword ${kwd} has invalid name`);
+          throw new Error("Keyword ".concat(kwd, " has invalid name"));
       });
       if (!def)
         return;
@@ -3142,7 +2906,7 @@ var require_core = __commonJS({
       }
     }
     function addRule(keyword, definition, dataType) {
-      var _a;
+      var _a3;
       const post = definition === null || definition === void 0 ? void 0 : definition.post;
       if (dataType && post)
         throw new Error('keyword with "post" flag cannot have "type"');
@@ -3168,7 +2932,7 @@ var require_core = __commonJS({
       else
         ruleGroup.rules.push(rule);
       RULES.all[keyword] = rule;
-      (_a = definition.implements) === null || _a === void 0 ? void 0 : _a.forEach((kwd) => this.addKeyword(kwd));
+      (_a3 = definition.implements) === null || _a3 === void 0 ? void 0 : _a3.forEach((kwd) => this.addKeyword(kwd));
     }
     function addBeforeRule(ruleGroup, rule, before) {
       const i = ruleGroup.rules.findIndex((_rule) => _rule.keyword === before);
@@ -3176,7 +2940,7 @@ var require_core = __commonJS({
         ruleGroup.rules.splice(i, 0, rule);
       } else {
         ruleGroup.rules.push(rule);
-        this.logger.warn(`rule ${before} is not defined`);
+        this.logger.warn("rule ".concat(before, " is not defined"));
       }
     }
     function keywordMetaschema(def) {
@@ -3223,6 +2987,7 @@ var require_ref = __commonJS({
     var names_1 = require_names();
     var compile_1 = require_compile();
     var util_1 = require_util();
+    var _a3;
     var def = {
       keyword: "$ref",
       schemaType: "string",
@@ -3242,7 +3007,7 @@ var require_ref = __commonJS({
           if (env === root)
             return callRef(cxt, validateName, env, env.$async);
           const rootName = gen.scopeValue("root", { ref: root });
-          return callRef(cxt, (0, codegen_1._)`${rootName}.validate`, root, root.$async);
+          return callRef(cxt, (0, codegen_1._)(_a3 || (_a3 = __template(["", ".validate"])), rootName), root, root.$async);
         }
         function callValidate(sch) {
           const v = getValidate(cxt, sch);
@@ -3263,11 +3028,13 @@ var require_ref = __commonJS({
         }
       }
     };
+    var _b;
     function getValidate(cxt, sch) {
       const { gen } = cxt;
-      return sch.validate ? gen.scopeValue("validate", { ref: sch.validate }) : (0, codegen_1._)`${gen.scopeValue("wrapper", { ref: sch })}.validate`;
+      return sch.validate ? gen.scopeValue("validate", { ref: sch.validate }) : (0, codegen_1._)(_b || (_b = __template(["", ".validate"])), gen.scopeValue("wrapper", { ref: sch }));
     }
     exports.getValidate = getValidate;
+    var _c, _d, _e, _f, _g, _h, _i;
     function callRef(cxt, v, sch, $async) {
       const { gen, it } = cxt;
       const { allErrors, schemaEnv: env, opts } = it;
@@ -3281,12 +3048,12 @@ var require_ref = __commonJS({
           throw new Error("async schema referenced by sync schema");
         const valid = gen.let("valid");
         gen.try(() => {
-          gen.code((0, codegen_1._)`await ${(0, code_1.callValidateCode)(cxt, v, passCxt)}`);
+          gen.code((0, codegen_1._)(_c || (_c = __template(["await ", ""])), (0, code_1.callValidateCode)(cxt, v, passCxt)));
           addEvaluatedFrom(v);
           if (!allErrors)
             gen.assign(valid, true);
         }, (e) => {
-          gen.if((0, codegen_1._)`!(${e} instanceof ${it.ValidationError})`, () => gen.throw(e));
+          gen.if((0, codegen_1._)(_d || (_d = __template(["!(", " instanceof ", ")"])), e, it.ValidationError), () => gen.throw(e));
           addErrorsFrom(e);
           if (!allErrors)
             gen.assign(valid, false);
@@ -3297,22 +3064,22 @@ var require_ref = __commonJS({
         cxt.result((0, code_1.callValidateCode)(cxt, v, passCxt), () => addEvaluatedFrom(v), () => addErrorsFrom(v));
       }
       function addErrorsFrom(source2) {
-        const errs = (0, codegen_1._)`${source2}.errors`;
-        gen.assign(names_1.default.vErrors, (0, codegen_1._)`${names_1.default.vErrors} === null ? ${errs} : ${names_1.default.vErrors}.concat(${errs})`);
-        gen.assign(names_1.default.errors, (0, codegen_1._)`${names_1.default.vErrors}.length`);
+        const errs = (0, codegen_1._)(_e || (_e = __template(["", ".errors"])), source2);
+        gen.assign(names_1.default.vErrors, (0, codegen_1._)(_f || (_f = __template(["", " === null ? ", " : ", ".concat(", ")"])), names_1.default.vErrors, errs, names_1.default.vErrors, errs));
+        gen.assign(names_1.default.errors, (0, codegen_1._)(_g || (_g = __template(["", ".length"])), names_1.default.vErrors));
       }
       function addEvaluatedFrom(source2) {
-        var _a;
+        var _a4;
         if (!it.opts.unevaluated)
           return;
-        const schEvaluated = (_a = sch === null || sch === void 0 ? void 0 : sch.validate) === null || _a === void 0 ? void 0 : _a.evaluated;
+        const schEvaluated = (_a4 = sch === null || sch === void 0 ? void 0 : sch.validate) === null || _a4 === void 0 ? void 0 : _a4.evaluated;
         if (it.props !== true) {
           if (schEvaluated && !schEvaluated.dynamicProps) {
             if (schEvaluated.props !== void 0) {
               it.props = util_1.mergeEvaluated.props(gen, schEvaluated.props, it.props);
             }
           } else {
-            const props = gen.var("props", (0, codegen_1._)`${source2}.evaluated.props`);
+            const props = gen.var("props", (0, codegen_1._)(_h || (_h = __template(["", ".evaluated.props"])), source2));
             it.props = util_1.mergeEvaluated.props(gen, props, it.props, codegen_1.Name);
           }
         }
@@ -3322,7 +3089,7 @@ var require_ref = __commonJS({
               it.items = util_1.mergeEvaluated.items(gen, schEvaluated.items, it.items);
             }
           } else {
-            const items = gen.var("items", (0, codegen_1._)`${source2}.evaluated.items`);
+            const items = gen.var("items", (0, codegen_1._)(_i || (_i = __template(["", ".evaluated.items"])), source2));
             it.items = util_1.mergeEvaluated.items(gen, items, it.items, codegen_1.Name);
           }
         }
@@ -3367,10 +3134,12 @@ var require_limitNumber = __commonJS({
       exclusiveMaximum: { okStr: "<", ok: ops.LT, fail: ops.GTE },
       exclusiveMinimum: { okStr: ">", ok: ops.GT, fail: ops.LTE }
     };
+    var _a3, _b;
     var error2 = {
-      message: ({ keyword, schemaCode }) => (0, codegen_1.str)`must be ${KWDs[keyword].okStr} ${schemaCode}`,
-      params: ({ keyword, schemaCode }) => (0, codegen_1._)`{comparison: ${KWDs[keyword].okStr}, limit: ${schemaCode}}`
+      message: ({ keyword, schemaCode }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must be ", " ", ""])), KWDs[keyword].okStr, schemaCode),
+      params: ({ keyword, schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{comparison: ", ", limit: ", "}"])), KWDs[keyword].okStr, schemaCode)
     };
+    var _c;
     var def = {
       keyword: Object.keys(KWDs),
       type: "number",
@@ -3379,7 +3148,7 @@ var require_limitNumber = __commonJS({
       error: error2,
       code(cxt) {
         const { keyword, data: data2, schemaCode } = cxt;
-        cxt.fail$data((0, codegen_1._)`${data2} ${KWDs[keyword].fail} ${schemaCode} || isNaN(${data2})`);
+        cxt.fail$data((0, codegen_1._)(_c || (_c = __template(["", " ", " ", " || isNaN(", ")"])), data2, KWDs[keyword].fail, schemaCode, data2));
       }
     };
     exports.default = def;
@@ -3392,10 +3161,12 @@ var require_multipleOf = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
+    var _a3, _b;
     var error2 = {
-      message: ({ schemaCode }) => (0, codegen_1.str)`must be multiple of ${schemaCode}`,
-      params: ({ schemaCode }) => (0, codegen_1._)`{multipleOf: ${schemaCode}}`
+      message: ({ schemaCode }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must be multiple of ", ""])), schemaCode),
+      params: ({ schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{multipleOf: ", "}"])), schemaCode)
     };
+    var _c, _d, _e;
     var def = {
       keyword: "multipleOf",
       type: "number",
@@ -3406,8 +3177,8 @@ var require_multipleOf = __commonJS({
         const { gen, data: data2, schemaCode, it } = cxt;
         const prec = it.opts.multipleOfPrecision;
         const res = gen.let("res");
-        const invalid13 = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
-        cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data2}/${schemaCode}, ${invalid13}))`);
+        const invalid13 = prec ? (0, codegen_1._)(_c || (_c = __template(["Math.abs(Math.round(", ") - ", ") > 1e-", ""])), res, res, prec) : (0, codegen_1._)(_d || (_d = __template(["", " !== parseInt(", ")"])), res, res);
+        cxt.fail$data((0, codegen_1._)(_e || (_e = __template(["(", " === 0 || (", " = ", "/", ", ", "))"])), schemaCode, res, data2, schemaCode, invalid13));
       }
     };
     exports.default = def;
@@ -3448,13 +3219,15 @@ var require_limitLength = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var ucs2length_1 = require_ucs2length();
+    var _a3, _b;
     var error2 = {
       message({ keyword, schemaCode }) {
         const comp = keyword === "maxLength" ? "more" : "fewer";
-        return (0, codegen_1.str)`must NOT have ${comp} than ${schemaCode} characters`;
+        return (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have ", " than ", " characters"])), comp, schemaCode);
       },
-      params: ({ schemaCode }) => (0, codegen_1._)`{limit: ${schemaCode}}`
+      params: ({ schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{limit: ", "}"])), schemaCode)
     };
+    var _c, _d, _e;
     var def = {
       keyword: ["maxLength", "minLength"],
       type: "string",
@@ -3464,8 +3237,8 @@ var require_limitLength = __commonJS({
       code(cxt) {
         const { keyword, data: data2, schemaCode, it } = cxt;
         const op = keyword === "maxLength" ? codegen_1.operators.GT : codegen_1.operators.LT;
-        const len = it.opts.unicode === false ? (0, codegen_1._)`${data2}.length` : (0, codegen_1._)`${(0, util_1.useFunc)(cxt.gen, ucs2length_1.default)}(${data2})`;
-        cxt.fail$data((0, codegen_1._)`${len} ${op} ${schemaCode}`);
+        const len = it.opts.unicode === false ? (0, codegen_1._)(_c || (_c = __template(["", ".length"])), data2) : (0, codegen_1._)(_d || (_d = __template(["", "(", ")"])), (0, util_1.useFunc)(cxt.gen, ucs2length_1.default), data2);
+        cxt.fail$data((0, codegen_1._)(_e || (_e = __template(["", " ", " ", ""])), len, op, schemaCode));
       }
     };
     exports.default = def;
@@ -3480,10 +3253,12 @@ var require_pattern = __commonJS({
     var code_1 = require_code2();
     var util_1 = require_util();
     var codegen_1 = require_codegen();
+    var _a3, _b;
     var error2 = {
-      message: ({ schemaCode }) => (0, codegen_1.str)`must match pattern "${schemaCode}"`,
-      params: ({ schemaCode }) => (0, codegen_1._)`{pattern: ${schemaCode}}`
+      message: ({ schemaCode }) => (0, codegen_1.str)(_a3 || (_a3 = __template(['must match pattern "', '"'])), schemaCode),
+      params: ({ schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{pattern: ", "}"])), schemaCode)
     };
+    var _c, _d, _e, _f;
     var def = {
       keyword: "pattern",
       type: "string",
@@ -3495,13 +3270,13 @@ var require_pattern = __commonJS({
         const u = it.opts.unicodeRegExp ? "u" : "";
         if ($data) {
           const { regExp } = it.opts.code;
-          const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)`new RegExp` : (0, util_1.useFunc)(gen, regExp);
+          const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)(_c || (_c = __template(["new RegExp"]))) : (0, util_1.useFunc)(gen, regExp);
           const valid = gen.let("valid");
-          gen.try(() => gen.assign(valid, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data2})`), () => gen.assign(valid, false));
-          cxt.fail$data((0, codegen_1._)`!${valid}`);
+          gen.try(() => gen.assign(valid, (0, codegen_1._)(_d || (_d = __template(["", "(", ", ", ").test(", ")"])), regExpCode, schemaCode, u, data2)), () => gen.assign(valid, false));
+          cxt.fail$data((0, codegen_1._)(_e || (_e = __template(["!", ""])), valid));
         } else {
           const regExp = (0, code_1.usePattern)(cxt, schema3);
-          cxt.fail$data((0, codegen_1._)`!${regExp}.test(${data2})`);
+          cxt.fail$data((0, codegen_1._)(_f || (_f = __template(["!", ".test(", ")"])), regExp, data2));
         }
       }
     };
@@ -3515,13 +3290,15 @@ var require_limitProperties = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
+    var _a3, _b;
     var error2 = {
       message({ keyword, schemaCode }) {
         const comp = keyword === "maxProperties" ? "more" : "fewer";
-        return (0, codegen_1.str)`must NOT have ${comp} than ${schemaCode} properties`;
+        return (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have ", " than ", " properties"])), comp, schemaCode);
       },
-      params: ({ schemaCode }) => (0, codegen_1._)`{limit: ${schemaCode}}`
+      params: ({ schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{limit: ", "}"])), schemaCode)
     };
+    var _c;
     var def = {
       keyword: ["maxProperties", "minProperties"],
       type: "object",
@@ -3531,7 +3308,7 @@ var require_limitProperties = __commonJS({
       code(cxt) {
         const { keyword, data: data2, schemaCode } = cxt;
         const op = keyword === "maxProperties" ? codegen_1.operators.GT : codegen_1.operators.LT;
-        cxt.fail$data((0, codegen_1._)`Object.keys(${data2}).length ${op} ${schemaCode}`);
+        cxt.fail$data((0, codegen_1._)(_c || (_c = __template(["Object.keys(", ").length ", " ", ""])), data2, op, schemaCode));
       }
     };
     exports.default = def;
@@ -3546,9 +3323,10 @@ var require_required = __commonJS({
     var code_1 = require_code2();
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3, _b;
     var error2 = {
-      message: ({ params: { missingProperty } }) => (0, codegen_1.str)`must have required property '${missingProperty}'`,
-      params: ({ params: { missingProperty } }) => (0, codegen_1._)`{missingProperty: ${missingProperty}}`
+      message: ({ params: { missingProperty } }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must have required property '", "'"])), missingProperty),
+      params: ({ params: { missingProperty } }) => (0, codegen_1._)(_b || (_b = __template(["{missingProperty: ", "}"])), missingProperty)
     };
     var def = {
       keyword: "required",
@@ -3572,7 +3350,7 @@ var require_required = __commonJS({
           for (const requiredKey of schema3) {
             if ((props === null || props === void 0 ? void 0 : props[requiredKey]) === void 0 && !definedProperties.has(requiredKey)) {
               const schemaPath = it.schemaEnv.baseId + it.errSchemaPath;
-              const msg = `required property "${requiredKey}" is not defined at "${schemaPath}" (strictRequired)`;
+              const msg = 'required property "'.concat(requiredKey, '" is not defined at "').concat(schemaPath, '" (strictRequired)');
               (0, util_1.checkStrictMode)(it, msg, it.opts.strictRequired);
             }
           }
@@ -3626,13 +3404,15 @@ var require_limitItems = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
+    var _a3, _b;
     var error2 = {
       message({ keyword, schemaCode }) {
         const comp = keyword === "maxItems" ? "more" : "fewer";
-        return (0, codegen_1.str)`must NOT have ${comp} than ${schemaCode} items`;
+        return (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have ", " than ", " items"])), comp, schemaCode);
       },
-      params: ({ schemaCode }) => (0, codegen_1._)`{limit: ${schemaCode}}`
+      params: ({ schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{limit: ", "}"])), schemaCode)
     };
+    var _c;
     var def = {
       keyword: ["maxItems", "minItems"],
       type: "array",
@@ -3642,7 +3422,7 @@ var require_limitItems = __commonJS({
       code(cxt) {
         const { keyword, data: data2, schemaCode } = cxt;
         const op = keyword === "maxItems" ? codegen_1.operators.GT : codegen_1.operators.LT;
-        cxt.fail$data((0, codegen_1._)`${data2}.length ${op} ${schemaCode}`);
+        cxt.fail$data((0, codegen_1._)(_c || (_c = __template(["", ".length ", " ", ""])), data2, op, schemaCode));
       }
     };
     exports.default = def;
@@ -3669,10 +3449,12 @@ var require_uniqueItems = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var equal_1 = require_equal();
+    var _a3, _b;
     var error2 = {
-      message: ({ params: { i, j } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j} and ${i} are identical)`,
-      params: ({ params: { i, j } }) => (0, codegen_1._)`{i: ${i}, j: ${j}}`
+      message: ({ params: { i, j } }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have duplicate items (items ## ", " and ", " are identical)"])), j, i),
+      params: ({ params: { i, j } }) => (0, codegen_1._)(_b || (_b = __template(["{i: ", ", j: ", "}"])), i, j)
     };
+    var _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
     var def = {
       keyword: "uniqueItems",
       type: "array",
@@ -3685,14 +3467,14 @@ var require_uniqueItems = __commonJS({
           return;
         const valid = gen.let("valid");
         const itemTypes = parentSchema.items ? (0, dataType_1.getSchemaTypes)(parentSchema.items) : [];
-        cxt.block$data(valid, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
+        cxt.block$data(valid, validateUniqueItems, (0, codegen_1._)(_c || (_c = __template(["", " === false"])), schemaCode));
         cxt.ok(valid);
         function validateUniqueItems() {
-          const i = gen.let("i", (0, codegen_1._)`${data2}.length`);
+          const i = gen.let("i", (0, codegen_1._)(_d || (_d = __template(["", ".length"])), data2));
           const j = gen.let("j");
           cxt.setParams({ i, j });
           gen.assign(valid, true);
-          gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j));
+          gen.if((0, codegen_1._)(_e || (_e = __template(["", " > 1"])), i), () => (canOptimize() ? loopN : loopN2)(i, j));
         }
         function canOptimize() {
           return itemTypes.length > 0 && !itemTypes.some((t) => t === "object" || t === "array");
@@ -3700,23 +3482,23 @@ var require_uniqueItems = __commonJS({
         function loopN(i, j) {
           const item3 = gen.name("item");
           const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item3, it.opts.strictNumbers, dataType_1.DataType.Wrong);
-          const indices = gen.const("indices", (0, codegen_1._)`{}`);
-          gen.for((0, codegen_1._)`;${i}--;`, () => {
-            gen.let(item3, (0, codegen_1._)`${data2}[${i}]`);
-            gen.if(wrongType, (0, codegen_1._)`continue`);
+          const indices = gen.const("indices", (0, codegen_1._)(_f || (_f = __template(["{}"]))));
+          gen.for((0, codegen_1._)(_g || (_g = __template([";", "--;"])), i), () => {
+            gen.let(item3, (0, codegen_1._)(_h || (_h = __template(["", "[", "]"])), data2, i));
+            gen.if(wrongType, (0, codegen_1._)(_i || (_i = __template(["continue"]))));
             if (itemTypes.length > 1)
-              gen.if((0, codegen_1._)`typeof ${item3} == "string"`, (0, codegen_1._)`${item3} += "_"`);
-            gen.if((0, codegen_1._)`typeof ${indices}[${item3}] == "number"`, () => {
-              gen.assign(j, (0, codegen_1._)`${indices}[${item3}]`);
+              gen.if((0, codegen_1._)(_j || (_j = __template(["typeof ", ' == "string"'])), item3), (0, codegen_1._)(_k || (_k = __template(["", ' += "_"'])), item3));
+            gen.if((0, codegen_1._)(_l || (_l = __template(["typeof ", "[", '] == "number"'])), indices, item3), () => {
+              gen.assign(j, (0, codegen_1._)(_m || (_m = __template(["", "[", "]"])), indices, item3));
               cxt.error();
               gen.assign(valid, false).break();
-            }).code((0, codegen_1._)`${indices}[${item3}] = ${i}`);
+            }).code((0, codegen_1._)(_n || (_n = __template(["", "[", "] = ", ""])), indices, item3, i));
           });
         }
         function loopN2(i, j) {
           const eql = (0, util_1.useFunc)(gen, equal_1.default);
           const outer = gen.name("outer");
-          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j} = ${i}; ${j}--;`, () => gen.if((0, codegen_1._)`${eql}(${data2}[${i}], ${data2}[${j}])`, () => {
+          gen.label(outer).for((0, codegen_1._)(_o || (_o = __template([";", "--;"])), i), () => gen.for((0, codegen_1._)(_p || (_p = __template(["", " = ", "; ", "--;"])), j, i, j), () => gen.if((0, codegen_1._)(_q || (_q = __template(["", "(", "[", "], ", "[", "])"])), eql, data2, i, data2, j), () => {
             cxt.error();
             gen.assign(valid, false).break(outer);
           })));
@@ -3735,10 +3517,12 @@ var require_const = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var equal_1 = require_equal();
+    var _a3;
     var error2 = {
       message: "must be equal to constant",
-      params: ({ schemaCode }) => (0, codegen_1._)`{allowedValue: ${schemaCode}}`
+      params: ({ schemaCode }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{allowedValue: ", "}"])), schemaCode)
     };
+    var _b, _c;
     var def = {
       keyword: "const",
       $data: true,
@@ -3746,9 +3530,9 @@ var require_const = __commonJS({
       code(cxt) {
         const { gen, data: data2, $data, schemaCode, schema: schema3 } = cxt;
         if ($data || schema3 && typeof schema3 == "object") {
-          cxt.fail$data((0, codegen_1._)`!${(0, util_1.useFunc)(gen, equal_1.default)}(${data2}, ${schemaCode})`);
+          cxt.fail$data((0, codegen_1._)(_b || (_b = __template(["!", "(", ", ", ")"])), (0, util_1.useFunc)(gen, equal_1.default), data2, schemaCode));
         } else {
-          cxt.fail((0, codegen_1._)`${schema3} !== ${data2}`);
+          cxt.fail((0, codegen_1._)(_c || (_c = __template(["", " !== ", ""])), schema3, data2));
         }
       }
     };
@@ -3764,10 +3548,12 @@ var require_enum = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var equal_1 = require_equal();
+    var _a3;
     var error2 = {
       message: "must be equal to one of the allowed values",
-      params: ({ schemaCode }) => (0, codegen_1._)`{allowedValues: ${schemaCode}}`
+      params: ({ schemaCode }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{allowedValues: ", "}"])), schemaCode)
     };
+    var _b, _c, _d;
     var def = {
       keyword: "enum",
       schemaType: "array",
@@ -3793,11 +3579,11 @@ var require_enum = __commonJS({
         cxt.pass(valid);
         function loopEnum() {
           gen.assign(valid, false);
-          gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data2}, ${v})`, () => gen.assign(valid, true).break()));
+          gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)(_b || (_b = __template(["", "(", ", ", ")"])), getEql(), data2, v), () => gen.assign(valid, true).break()));
         }
         function equalCode(vSchema, i) {
           const sch = schema3[i];
-          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data2}, ${vSchema}[${i}])` : (0, codegen_1._)`${data2} === ${sch}`;
+          return typeof sch === "object" && sch !== null ? (0, codegen_1._)(_c || (_c = __template(["", "(", ", ", "[", "])"])), getEql(), data2, vSchema, i) : (0, codegen_1._)(_d || (_d = __template(["", " === ", ""])), data2, sch);
         }
       }
     };
@@ -3851,9 +3637,10 @@ var require_additionalItems = __commonJS({
     exports.validateAdditionalItems = void 0;
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3, _b;
     var error2 = {
-      message: ({ params: { len } }) => (0, codegen_1.str)`must NOT have more than ${len} items`,
-      params: ({ params: { len } }) => (0, codegen_1._)`{limit: ${len}}`
+      message: ({ params: { len } }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have more than ", " items"])), len),
+      params: ({ params: { len } }) => (0, codegen_1._)(_b || (_b = __template(["{limit: ", "}"])), len)
     };
     var def = {
       keyword: "additionalItems",
@@ -3871,15 +3658,16 @@ var require_additionalItems = __commonJS({
         validateAdditionalItems(cxt, items);
       }
     };
+    var _c, _d, _e;
     function validateAdditionalItems(cxt, items) {
       const { gen, schema: schema3, data: data2, keyword, it } = cxt;
       it.items = true;
-      const len = gen.const("len", (0, codegen_1._)`${data2}.length`);
+      const len = gen.const("len", (0, codegen_1._)(_c || (_c = __template(["", ".length"])), data2));
       if (schema3 === false) {
         cxt.setParams({ len: items.length });
-        cxt.pass((0, codegen_1._)`${len} <= ${items.length}`);
+        cxt.pass((0, codegen_1._)(_d || (_d = __template(["", " <= ", ""])), len, items.length));
       } else if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-        const valid = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
+        const valid = gen.var("valid", (0, codegen_1._)(_e || (_e = __template(["", " <= ", ""])), len, items.length));
         gen.if((0, codegen_1.not)(valid), () => validateItems(valid));
         cxt.ok(valid);
       }
@@ -3920,6 +3708,7 @@ var require_items = __commonJS({
         cxt.ok((0, code_1.validateArray)(cxt));
       }
     };
+    var _a3, _b;
     function validateTuple(cxt, extraItems, schArr = cxt.schema) {
       const { gen, parentSchema, data: data2, keyword, it } = cxt;
       checkStrictTuple(parentSchema);
@@ -3927,11 +3716,11 @@ var require_items = __commonJS({
         it.items = util_1.mergeEvaluated.items(gen, schArr.length, it.items);
       }
       const valid = gen.name("valid");
-      const len = gen.const("len", (0, codegen_1._)`${data2}.length`);
+      const len = gen.const("len", (0, codegen_1._)(_a3 || (_a3 = __template(["", ".length"])), data2));
       schArr.forEach((sch, i) => {
         if ((0, util_1.alwaysValidSchema)(it, sch))
           return;
-        gen.if((0, codegen_1._)`${len} > ${i}`, () => cxt.subschema({
+        gen.if((0, codegen_1._)(_b || (_b = __template(["", " > ", ""])), len, i), () => cxt.subschema({
           keyword,
           schemaProp: i,
           dataProp: i
@@ -3943,7 +3732,7 @@ var require_items = __commonJS({
         const l = schArr.length;
         const fullTuple = l === sch.minItems && (l === sch.maxItems || sch[extraItems] === false);
         if (opts.strictTuples && !fullTuple) {
-          const msg = `"${keyword}" is ${l}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
+          const msg = '"'.concat(keyword, '" is ').concat(l, "-tuple, but minItems or maxItems/").concat(extraItems, ' are not specified or different at path "').concat(errSchemaPath, '"');
           (0, util_1.checkStrictMode)(it, msg, opts.strictTuples);
         }
       }
@@ -3979,9 +3768,10 @@ var require_items2020 = __commonJS({
     var util_1 = require_util();
     var code_1 = require_code2();
     var additionalItems_1 = require_additionalItems();
+    var _a3, _b;
     var error2 = {
-      message: ({ params: { len } }) => (0, codegen_1.str)`must NOT have more than ${len} items`,
-      params: ({ params: { len } }) => (0, codegen_1._)`{limit: ${len}}`
+      message: ({ params: { len } }) => (0, codegen_1.str)(_a3 || (_a3 = __template(["must NOT have more than ", " items"])), len),
+      params: ({ params: { len } }) => (0, codegen_1._)(_b || (_b = __template(["{limit: ", "}"])), len)
     };
     var def = {
       keyword: "items",
@@ -4012,10 +3802,12 @@ var require_contains = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3, _b, _c, _d;
     var error2 = {
-      message: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1.str)`must contain at least ${min} valid item(s)` : (0, codegen_1.str)`must contain at least ${min} and no more than ${max} valid item(s)`,
-      params: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1._)`{minContains: ${min}}` : (0, codegen_1._)`{minContains: ${min}, maxContains: ${max}}`
+      message: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1.str)(_a3 || (_a3 = __template(["must contain at least ", " valid item(s)"])), min) : (0, codegen_1.str)(_b || (_b = __template(["must contain at least ", " and no more than ", " valid item(s)"])), min, max),
+      params: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1._)(_c || (_c = __template(["{minContains: ", "}"])), min) : (0, codegen_1._)(_d || (_d = __template(["{minContains: ", ", maxContains: ", "}"])), min, max)
     };
+    var _e, _f, _g, _h, _i, _j, _k, _l;
     var def = {
       keyword: "contains",
       type: "array",
@@ -4034,21 +3826,21 @@ var require_contains = __commonJS({
         } else {
           min = 1;
         }
-        const len = gen.const("len", (0, codegen_1._)`${data2}.length`);
+        const len = gen.const("len", (0, codegen_1._)(_e || (_e = __template(["", ".length"])), data2));
         cxt.setParams({ min, max });
         if (max === void 0 && min === 0) {
-          (0, util_1.checkStrictMode)(it, `"minContains" == 0 without "maxContains": "contains" keyword ignored`);
+          (0, util_1.checkStrictMode)(it, '"minContains" == 0 without "maxContains": "contains" keyword ignored');
           return;
         }
         if (max !== void 0 && min > max) {
-          (0, util_1.checkStrictMode)(it, `"minContains" > "maxContains" is always invalid`);
+          (0, util_1.checkStrictMode)(it, '"minContains" > "maxContains" is always invalid');
           cxt.fail();
           return;
         }
         if ((0, util_1.alwaysValidSchema)(it, schema3)) {
-          let cond = (0, codegen_1._)`${len} >= ${min}`;
+          let cond = (0, codegen_1._)(_f || (_f = __template(["", " >= ", ""])), len, min);
           if (max !== void 0)
-            cond = (0, codegen_1._)`${cond} && ${len} <= ${max}`;
+            cond = (0, codegen_1._)(_g || (_g = __template(["", " && ", " <= ", ""])), cond, len, max);
           cxt.pass(cond);
           return;
         }
@@ -4059,7 +3851,7 @@ var require_contains = __commonJS({
         } else if (min === 0) {
           gen.let(valid, true);
           if (max !== void 0)
-            gen.if((0, codegen_1._)`${data2}.length > 0`, validateItemsWithCount);
+            gen.if((0, codegen_1._)(_h || (_h = __template(["", ".length > 0"])), data2), validateItemsWithCount);
         } else {
           gen.let(valid, false);
           validateItemsWithCount();
@@ -4082,15 +3874,15 @@ var require_contains = __commonJS({
           });
         }
         function checkLimits(count2) {
-          gen.code((0, codegen_1._)`${count2}++`);
+          gen.code((0, codegen_1._)(_i || (_i = __template(["", "++"])), count2));
           if (max === void 0) {
-            gen.if((0, codegen_1._)`${count2} >= ${min}`, () => gen.assign(valid, true).break());
+            gen.if((0, codegen_1._)(_j || (_j = __template(["", " >= ", ""])), count2, min), () => gen.assign(valid, true).break());
           } else {
-            gen.if((0, codegen_1._)`${count2} > ${max}`, () => gen.assign(valid, false).break());
+            gen.if((0, codegen_1._)(_k || (_k = __template(["", " > ", ""])), count2, max), () => gen.assign(valid, false).break());
             if (min === 1)
               gen.assign(valid, true);
             else
-              gen.if((0, codegen_1._)`${count2} >= ${min}`, () => gen.assign(valid, true));
+              gen.if((0, codegen_1._)(_l || (_l = __template(["", " >= ", ""])), count2, min), () => gen.assign(valid, true));
           }
         }
       }
@@ -4108,15 +3900,13 @@ var require_dependencies = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var code_1 = require_code2();
+    var _a3, _b;
     exports.error = {
       message: ({ params: { property: property2, depsCount, deps } }) => {
         const property_ies = depsCount === 1 ? "property" : "properties";
-        return (0, codegen_1.str)`must have ${property_ies} ${deps} when property ${property2} is present`;
+        return (0, codegen_1.str)(_a3 || (_a3 = __template(["must have ", " ", " when property ", " is present"])), property_ies, deps, property2);
       },
-      params: ({ params: { property: property2, depsCount, deps, missingProperty } }) => (0, codegen_1._)`{property: ${property2},
-    missingProperty: ${missingProperty},
-    depsCount: ${depsCount},
-    deps: ${deps}}`
+      params: ({ params: { property: property2, depsCount, deps, missingProperty } }) => (0, codegen_1._)(_b || (_b = __template(["{property: ", ",\n    missingProperty: ", ",\n    depsCount: ", ",\n    deps: ", "}"])), property2, missingProperty, depsCount, deps)
       // TODO change to reference
     };
     var def = {
@@ -4141,6 +3931,7 @@ var require_dependencies = __commonJS({
       }
       return [propertyDeps, schemaDeps];
     }
+    var _c;
     function validatePropertyDeps(cxt, propertyDeps = cxt.schema) {
       const { gen, data: data2, it } = cxt;
       if (Object.keys(propertyDeps).length === 0)
@@ -4163,7 +3954,7 @@ var require_dependencies = __commonJS({
             }
           });
         } else {
-          gen.if((0, codegen_1._)`${hasProperty} && (${(0, code_1.checkMissingProp)(cxt, deps, missing2)})`);
+          gen.if((0, codegen_1._)(_c || (_c = __template(["", " && (", ")"])), hasProperty, (0, code_1.checkMissingProp)(cxt, deps, missing2)));
           (0, code_1.reportMissingProp)(cxt, missing2);
           gen.else();
         }
@@ -4200,9 +3991,10 @@ var require_propertyNames = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3;
     var error2 = {
       message: "property name must be valid",
-      params: ({ params }) => (0, codegen_1._)`{propertyName: ${params.propertyName}}`
+      params: ({ params }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{propertyName: ", "}"])), params.propertyName)
     };
     var def = {
       keyword: "propertyNames",
@@ -4245,10 +4037,12 @@ var require_additionalProperties = __commonJS({
     var codegen_1 = require_codegen();
     var names_1 = require_names();
     var util_1 = require_util();
+    var _a3;
     var error2 = {
       message: "must NOT have additional properties",
-      params: ({ params }) => (0, codegen_1._)`{additionalProperty: ${params.additionalProperty}}`
+      params: ({ params }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{additionalProperty: ", "}"])), params.additionalProperty)
     };
+    var _b, _c, _d, _e;
     var def = {
       keyword: "additionalProperties",
       type: ["object"],
@@ -4267,7 +4061,7 @@ var require_additionalProperties = __commonJS({
         const props = (0, code_1.allSchemaProperties)(parentSchema.properties);
         const patProps = (0, code_1.allSchemaProperties)(parentSchema.patternProperties);
         checkAdditionalProperties();
-        cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
+        cxt.ok((0, codegen_1._)(_b || (_b = __template(["", " === ", ""])), errsCount, names_1.default.errors));
         function checkAdditionalProperties() {
           gen.forIn("key", data2, (key2) => {
             if (!props.length && !patProps.length)
@@ -4282,17 +4076,17 @@ var require_additionalProperties = __commonJS({
             const propsSchema = (0, util_1.schemaRefOrVal)(it, parentSchema.properties, "properties");
             definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key2);
           } else if (props.length) {
-            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key2} === ${p}`));
+            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)(_c || (_c = __template(["", " === ", ""])), key2, p)));
           } else {
             definedProp = codegen_1.nil;
           }
           if (patProps.length) {
-            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key2})`));
+            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)(_d || (_d = __template(["", ".test(", ")"])), (0, code_1.usePattern)(cxt, p), key2)));
           }
           return (0, codegen_1.not)(definedProp);
         }
         function deleteAdditional(key2) {
-          gen.code((0, codegen_1._)`delete ${data2}[${key2}]`);
+          gen.code((0, codegen_1._)(_e || (_e = __template(["delete ", "[", "]"])), data2, key2));
         }
         function additionalPropertyCode(key2) {
           if (opts.removeAdditional === "all" || opts.removeAdditional && schema3 === false) {
@@ -4409,6 +4203,7 @@ var require_patternProperties = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var util_2 = require_util();
+    var _a3, _b;
     var def = {
       keyword: "patternProperties",
       type: "object",
@@ -4444,13 +4239,13 @@ var require_patternProperties = __commonJS({
         function checkMatchingProperties(pat) {
           for (const prop in checkProperties) {
             if (new RegExp(pat).test(prop)) {
-              (0, util_1.checkStrictMode)(it, `property ${prop} matches pattern ${pat} (use allowMatchingProperties)`);
+              (0, util_1.checkStrictMode)(it, "property ".concat(prop, " matches pattern ").concat(pat, " (use allowMatchingProperties)"));
             }
           }
         }
         function validateProperties(pat) {
           gen.forIn("key", data2, (key2) => {
-            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key2})`, () => {
+            gen.if((0, codegen_1._)(_a3 || (_a3 = __template(["", ".test(", ")"])), (0, code_1.usePattern)(cxt, pat), key2), () => {
               const alwaysValid = alwaysValidPatterns.includes(pat);
               if (!alwaysValid) {
                 cxt.subschema({
@@ -4461,7 +4256,7 @@ var require_patternProperties = __commonJS({
                 }, valid);
               }
               if (it.opts.unevaluated && props !== true) {
-                gen.assign((0, codegen_1._)`${props}[${key2}]`, true);
+                gen.assign((0, codegen_1._)(_b || (_b = __template(["", "[", "]"])), props, key2), true);
               } else if (!alwaysValid && !it.allErrors) {
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
               }
@@ -4529,10 +4324,12 @@ var require_oneOf = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3;
     var error2 = {
       message: "must match exactly one schema in oneOf",
-      params: ({ params }) => (0, codegen_1._)`{passingSchemas: ${params.passing}}`
+      params: ({ params }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{passingSchemas: ", "}"])), params.passing)
     };
+    var _b, _c;
     var def = {
       keyword: "oneOf",
       schemaType: "array",
@@ -4564,7 +4361,7 @@ var require_oneOf = __commonJS({
               }, schValid);
             }
             if (i > 0) {
-              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
+              gen.if((0, codegen_1._)(_b || (_b = __template(["", " && ", ""])), schValid, valid)).assign(valid, false).assign(passing, (0, codegen_1._)(_c || (_c = __template(["[", ", ", "]"])), passing, i)).else();
             }
             gen.if(schValid, () => {
               gen.assign(valid, true);
@@ -4614,10 +4411,12 @@ var require_if = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
+    var _a3, _b;
     var error2 = {
-      message: ({ params }) => (0, codegen_1.str)`must match "${params.ifClause}" schema`,
-      params: ({ params }) => (0, codegen_1._)`{failingKeyword: ${params.ifClause}}`
+      message: ({ params }) => (0, codegen_1.str)(_a3 || (_a3 = __template(['must match "', '" schema'])), params.ifClause),
+      params: ({ params }) => (0, codegen_1._)(_b || (_b = __template(["{failingKeyword: ", "}"])), params.ifClause)
     };
+    var _c;
     var def = {
       keyword: "if",
       schemaType: ["object", "boolean"],
@@ -4661,7 +4460,7 @@ var require_if = __commonJS({
             gen.assign(valid, schValid);
             cxt.mergeValidEvaluated(schCxt, valid);
             if (ifClause)
-              gen.assign(ifClause, (0, codegen_1._)`${keyword}`);
+              gen.assign(ifClause, (0, codegen_1._)(_c || (_c = __template(["", ""])), keyword));
             else
               cxt.setParams({ ifClause: keyword });
           };
@@ -4687,7 +4486,7 @@ var require_thenElse = __commonJS({
       schemaType: ["object", "boolean"],
       code({ keyword, parentSchema, it }) {
         if (parentSchema.if === void 0)
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignored`);
+          (0, util_1.checkStrictMode)(it, '"'.concat(keyword, '" without "if" is ignored'));
       }
     };
     exports.default = def;
@@ -4748,10 +4547,12 @@ var require_format = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
+    var _a3, _b;
     var error2 = {
-      message: ({ schemaCode }) => (0, codegen_1.str)`must match format "${schemaCode}"`,
-      params: ({ schemaCode }) => (0, codegen_1._)`{format: ${schemaCode}}`
+      message: ({ schemaCode }) => (0, codegen_1.str)(_a3 || (_a3 = __template(['must match format "', '"'])), schemaCode),
+      params: ({ schemaCode }) => (0, codegen_1._)(_b || (_b = __template(["{format: ", "}"])), schemaCode)
     };
+    var _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
     var def = {
       keyword: "format",
       type: ["number", "string"],
@@ -4772,20 +4573,20 @@ var require_format = __commonJS({
             ref: self.formats,
             code: opts.code.formats
           });
-          const fDef = gen.const("fDef", (0, codegen_1._)`${fmts}[${schemaCode}]`);
+          const fDef = gen.const("fDef", (0, codegen_1._)(_c || (_c = __template(["", "[", "]"])), fmts, schemaCode));
           const fType = gen.let("fType");
           const format = gen.let("format");
-          gen.if((0, codegen_1._)`typeof ${fDef} == "object" && !(${fDef} instanceof RegExp)`, () => gen.assign(fType, (0, codegen_1._)`${fDef}.type || "string"`).assign(format, (0, codegen_1._)`${fDef}.validate`), () => gen.assign(fType, (0, codegen_1._)`"string"`).assign(format, fDef));
+          gen.if((0, codegen_1._)(_d || (_d = __template(["typeof ", ' == "object" && !(', " instanceof RegExp)"])), fDef, fDef), () => gen.assign(fType, (0, codegen_1._)(_e || (_e = __template(["", '.type || "string"'])), fDef)).assign(format, (0, codegen_1._)(_f || (_f = __template(["", ".validate"])), fDef)), () => gen.assign(fType, (0, codegen_1._)(_g || (_g = __template(['"string"'])))).assign(format, fDef));
           cxt.fail$data((0, codegen_1.or)(unknownFmt(), invalidFmt()));
           function unknownFmt() {
             if (opts.strictSchema === false)
               return codegen_1.nil;
-            return (0, codegen_1._)`${schemaCode} && !${format}`;
+            return (0, codegen_1._)(_h || (_h = __template(["", " && !", ""])), schemaCode, format);
           }
           function invalidFmt() {
-            const callFormat = schemaEnv.$async ? (0, codegen_1._)`(${fDef}.async ? await ${format}(${data2}) : ${format}(${data2}))` : (0, codegen_1._)`${format}(${data2})`;
-            const validData = (0, codegen_1._)`(typeof ${format} == "function" ? ${callFormat} : ${format}.test(${data2}))`;
-            return (0, codegen_1._)`${format} && ${format} !== true && ${fType} === ${ruleType} && !${validData}`;
+            const callFormat = schemaEnv.$async ? (0, codegen_1._)(_i || (_i = __template(["(", ".async ? await ", "(", ") : ", "(", "))"])), fDef, format, data2, format, data2) : (0, codegen_1._)(_j || (_j = __template(["", "(", ")"])), format, data2);
+            const validData = (0, codegen_1._)(_k || (_k = __template(["(typeof ", ' == "function" ? ', " : ", ".test(", "))"])), format, callFormat, format, data2);
+            return (0, codegen_1._)(_l || (_l = __template(["", " && ", " !== true && ", " === ", " && !", ""])), format, format, fType, ruleType, validData);
           }
         }
         function validateFormat() {
@@ -4806,14 +4607,14 @@ var require_format = __commonJS({
             }
             throw new Error(unknownMsg());
             function unknownMsg() {
-              return `unknown format "${schema3}" ignored in schema at path "${errSchemaPath}"`;
+              return 'unknown format "'.concat(schema3, '" ignored in schema at path "').concat(errSchemaPath, '"');
             }
           }
           function getFormat(fmtDef) {
-            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(schema3)}` : void 0;
+            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)(_m || (_m = __template(["", "", ""])), opts.code.formats, (0, codegen_1.getProperty)(schema3)) : void 0;
             const fmt = gen.scopeValue("formats", { key: schema3, ref: fmtDef, code });
             if (typeof fmtDef == "object" && !(fmtDef instanceof RegExp)) {
-              return [fmtDef.type || "string", fmtDef.validate, (0, codegen_1._)`${fmt}.validate`];
+              return [fmtDef.type || "string", fmtDef.validate, (0, codegen_1._)(_n || (_n = __template(["", ".validate"])), fmt)];
             }
             return ["string", fmtDef, fmt];
           }
@@ -4821,9 +4622,9 @@ var require_format = __commonJS({
             if (typeof formatDef == "object" && !(formatDef instanceof RegExp) && formatDef.async) {
               if (!schemaEnv.$async)
                 throw new Error("async format in sync schema");
-              return (0, codegen_1._)`await ${fmtRef}(${data2})`;
+              return (0, codegen_1._)(_o || (_o = __template(["await ", "(", ")"])), fmtRef, data2);
             }
-            return typeof format == "function" ? (0, codegen_1._)`${fmtRef}(${data2})` : (0, codegen_1._)`${fmtRef}.test(${data2})`;
+            return typeof format == "function" ? (0, codegen_1._)(_p || (_p = __template(["", "(", ")"])), fmtRef, data2) : (0, codegen_1._)(_q || (_q = __template(["", ".test(", ")"])), fmtRef, data2);
           }
         }
       }
@@ -4912,10 +4713,12 @@ var require_discriminator = __commonJS({
     var compile_1 = require_compile();
     var ref_error_1 = require_ref_error();
     var util_1 = require_util();
+    var _a3;
     var error2 = {
-      message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? `tag "${tagName}" must be string` : `value of tag "${tagName}" must be in oneOf`,
-      params: ({ params: { discrError, tag, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag}}`
+      message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? 'tag "'.concat(tagName, '" must be string') : 'value of tag "'.concat(tagName, '" must be in oneOf'),
+      params: ({ params: { discrError, tag, tagName } }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{error: ", ", tag: ", ", tagValue: ", "}"])), discrError, tagName, tag)
     };
+    var _b, _c, _d;
     var def = {
       keyword: "discriminator",
       type: "object",
@@ -4935,14 +4738,14 @@ var require_discriminator = __commonJS({
         if (!oneOf)
           throw new Error("discriminator: requires oneOf keyword");
         const valid = gen.let("valid", false);
-        const tag = gen.const("tag", (0, codegen_1._)`${data2}${(0, codegen_1.getProperty)(tagName)}`);
-        gen.if((0, codegen_1._)`typeof ${tag} == "string"`, () => validateMapping(), () => cxt.error(false, { discrError: types_1.DiscrError.Tag, tag, tagName }));
+        const tag = gen.const("tag", (0, codegen_1._)(_b || (_b = __template(["", "", ""])), data2, (0, codegen_1.getProperty)(tagName)));
+        gen.if((0, codegen_1._)(_c || (_c = __template(["typeof ", ' == "string"'])), tag), () => validateMapping(), () => cxt.error(false, { discrError: types_1.DiscrError.Tag, tag, tagName }));
         cxt.ok(valid);
         function validateMapping() {
           const mapping2 = getMapping();
           gen.if(false);
           for (const tagValue in mapping2) {
-            gen.elseIf((0, codegen_1._)`${tag} === ${tagValue}`);
+            gen.elseIf((0, codegen_1._)(_d || (_d = __template(["", " === ", ""])), tag, tagValue));
             gen.assign(valid, applyTagSchema(mapping2[tagValue]));
           }
           gen.else();
@@ -4956,7 +4759,7 @@ var require_discriminator = __commonJS({
           return _valid;
         }
         function getMapping() {
-          var _a;
+          var _a4;
           const oneOfMapping = {};
           const topRequired = hasRequired(parentSchema);
           let tagRequired = true;
@@ -4970,15 +4773,15 @@ var require_discriminator = __commonJS({
               if (sch === void 0)
                 throw new ref_error_1.default(it.opts.uriResolver, it.baseId, ref);
             }
-            const propSch = (_a = sch === null || sch === void 0 ? void 0 : sch.properties) === null || _a === void 0 ? void 0 : _a[tagName];
+            const propSch = (_a4 = sch === null || sch === void 0 ? void 0 : sch.properties) === null || _a4 === void 0 ? void 0 : _a4[tagName];
             if (typeof propSch != "object") {
-              throw new Error(`discriminator: oneOf subschemas (or referenced schemas) must have "properties/${tagName}"`);
+              throw new Error('discriminator: oneOf subschemas (or referenced schemas) must have "properties/'.concat(tagName, '"'));
             }
             tagRequired = tagRequired && (topRequired || hasRequired(sch));
             addMappings(propSch, i);
           }
           if (!tagRequired)
-            throw new Error(`discriminator: "${tagName}" must be required`);
+            throw new Error('discriminator: "'.concat(tagName, '" must be required'));
           return oneOfMapping;
           function hasRequired({ required: required3 }) {
             return Array.isArray(required3) && required3.includes(tagName);
@@ -4991,12 +4794,12 @@ var require_discriminator = __commonJS({
                 addMapping(tagValue, i);
               }
             } else {
-              throw new Error(`discriminator: "properties/${tagName}" must have "const" or "enum"`);
+              throw new Error('discriminator: "properties/'.concat(tagName, '" must have "const" or "enum"'));
             }
           }
           function addMapping(tagValue, i) {
             if (typeof tagValue != "string" || tagValue in oneOfMapping) {
-              throw new Error(`discriminator: "${tagName}" values must be unique strings`);
+              throw new Error('discriminator: "'.concat(tagName, '" values must be unique strings'));
             }
             oneOfMapping[tagValue] = i;
           }
@@ -5249,12 +5052,13 @@ var require_dynamicAnchor = __commonJS({
       schemaType: "string",
       code: (cxt) => dynamicAnchor(cxt, cxt.schema)
     };
+    var _a3, _b;
     function dynamicAnchor(cxt, anchor2) {
       const { gen, it } = cxt;
       it.schemaEnv.root.dynamicAnchors[anchor2] = true;
-      const v = (0, codegen_1._)`${names_1.default.dynamicAnchors}${(0, codegen_1.getProperty)(anchor2)}`;
+      const v = (0, codegen_1._)(_a3 || (_a3 = __template(["", "", ""])), names_1.default.dynamicAnchors, (0, codegen_1.getProperty)(anchor2));
       const validate2 = it.errSchemaPath === "#" ? it.validateName : _getValidate(cxt);
-      gen.if((0, codegen_1._)`!${v}`, () => gen.assign(v, validate2));
+      gen.if((0, codegen_1._)(_b || (_b = __template(["!", ""])), v), () => gen.assign(v, validate2));
     }
     exports.dynamicAnchor = dynamicAnchor;
     function _getValidate(cxt) {
@@ -5283,10 +5087,11 @@ var require_dynamicRef = __commonJS({
       schemaType: "string",
       code: (cxt) => dynamicRef(cxt, cxt.schema)
     };
+    var _a3;
     function dynamicRef(cxt, ref) {
       const { gen, keyword, it } = cxt;
       if (ref[0] !== "#")
-        throw new Error(`"${keyword}" only supports hash fragment reference`);
+        throw new Error('"'.concat(keyword, '" only supports hash fragment reference'));
       const anchor2 = ref.slice(1);
       if (it.allErrors) {
         _dynamicRef();
@@ -5297,7 +5102,7 @@ var require_dynamicRef = __commonJS({
       }
       function _dynamicRef(valid) {
         if (it.schemaEnv.root.dynamicAnchors[anchor2]) {
-          const v = gen.let("_v", (0, codegen_1._)`${names_1.default.dynamicAnchors}${(0, codegen_1.getProperty)(anchor2)}`);
+          const v = gen.let("_v", (0, codegen_1._)(_a3 || (_a3 = __template(["", "", ""])), names_1.default.dynamicAnchors, (0, codegen_1.getProperty)(anchor2)));
           gen.if(v, _callRef(v, valid), _callRef(it.validateName, valid));
         } else {
           _callRef(it.validateName, valid)();
@@ -5410,11 +5215,92 @@ var require_limitContains = __commonJS({
       schemaType: "number",
       code({ keyword, parentSchema, it }) {
         if (parentSchema.contains === void 0) {
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignored`);
+          (0, util_1.checkStrictMode)(it, '"'.concat(keyword, '" without "contains" is ignored'));
         }
       }
     };
     exports.default = def;
   }
 });
-export { require_dependentRequired, require_dependentSchemas, require_limitContains, require_core, require_draft7, require_dynamic, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri };
+
+// node_modules/ajv/dist/vocabularies/next.js
+var require_next = __commonJS({
+  "node_modules/ajv/dist/vocabularies/next.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var dependentRequired_1 = require_dependentRequired();
+    var dependentSchemas_1 = require_dependentSchemas();
+    var limitContains_1 = require_limitContains();
+    var next = [dependentRequired_1.default, dependentSchemas_1.default, limitContains_1.default];
+    exports.default = next;
+  }
+});
+
+// node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js
+var require_unevaluatedProperties = __commonJS({
+  "node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var codegen_1 = require_codegen();
+    var util_1 = require_util();
+    var names_1 = require_names();
+    var _a3;
+    var error2 = {
+      message: "must NOT have unevaluated properties",
+      params: ({ params }) => (0, codegen_1._)(_a3 || (_a3 = __template(["{unevaluatedProperty: ", "}"])), params.unevaluatedProperty)
+    };
+    var _b, _c, _d, _e;
+    var def = {
+      keyword: "unevaluatedProperties",
+      type: "object",
+      schemaType: ["boolean", "object"],
+      trackErrors: true,
+      error: error2,
+      code(cxt) {
+        const { gen, schema: schema3, data: data2, errsCount, it } = cxt;
+        if (!errsCount)
+          throw new Error("ajv implementation error");
+        const { allErrors, props } = it;
+        if (props instanceof codegen_1.Name) {
+          gen.if((0, codegen_1._)(_b || (_b = __template(["", " !== true"])), props), () => gen.forIn("key", data2, (key2) => gen.if(unevaluatedDynamic(props, key2), () => unevaluatedPropCode(key2))));
+        } else if (props !== true) {
+          gen.forIn("key", data2, (key2) => props === void 0 ? unevaluatedPropCode(key2) : gen.if(unevaluatedStatic(props, key2), () => unevaluatedPropCode(key2)));
+        }
+        it.props = true;
+        cxt.ok((0, codegen_1._)(_c || (_c = __template(["", " === ", ""])), errsCount, names_1.default.errors));
+        function unevaluatedPropCode(key2) {
+          if (schema3 === false) {
+            cxt.setParams({ unevaluatedProperty: key2 });
+            cxt.error();
+            if (!allErrors)
+              gen.break();
+            return;
+          }
+          if (!(0, util_1.alwaysValidSchema)(it, schema3)) {
+            const valid = gen.name("valid");
+            cxt.subschema({
+              keyword: "unevaluatedProperties",
+              dataProp: key2,
+              dataPropType: util_1.Type.Str
+            }, valid);
+            if (!allErrors)
+              gen.if((0, codegen_1.not)(valid), () => gen.break());
+          }
+        }
+        function unevaluatedDynamic(evaluatedProps, key2) {
+          return (0, codegen_1._)(_d || (_d = __template(["!", " || !", "[", "]"])), evaluatedProps, evaluatedProps, key2);
+        }
+        function unevaluatedStatic(evaluatedProps, key2) {
+          const ps = [];
+          for (const p in evaluatedProps) {
+            if (evaluatedProps[p] === true)
+              ps.push((0, codegen_1._)(_e || (_e = __template(["", " !== ", ""])), key2, p));
+          }
+          return (0, codegen_1.and)(...ps);
+        }
+      }
+    };
+    exports.default = def;
+  }
+});
+export { require_unevaluatedProperties, require_core, require_draft7, require_dynamic, require_next, require_discriminator, require_validate, require_validation_error, require_ref_error, require_core2, require_validation, require_applicator, require_format2, require_metadata, require_ajv, require_fast_uri };

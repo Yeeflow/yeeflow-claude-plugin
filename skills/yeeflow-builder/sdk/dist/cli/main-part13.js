@@ -3,9 +3,10 @@ import { NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes, NativeJson
 import { nativeChildArgument, createNativeContextFrame, NativeToolExecutionResult, appendNativeContextFrame, withNativeWorkflowConnectionEndpoints, NativeDesignerClientToolInvocation, designerReceiptHash, NativeTaskRuntimeStateAccessor, NativeAIBuilderTool } from "./main-part8.js";
 import { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction } from "./main-part12.js";
 import { contentHash, decodeBusinessIdAllocation, prepareNativeComponentPermissions, readBusinessComponentDetail, compareNativeComponentPermissionReadback, readBusinessComponentContract, native_agent_copilot_generated_default, akAgentDefinitionFromCarrier, decodeAkAgentCarrier } from "./main-part1.js";
-import { same26, checkPlannedUpdate, asJson3, checkIdentity, currentAttempt, connectionOf } from "./main-part6.js";
+import { same26, asJson3, checkIdentity, currentAttempt, connectionOf } from "./main-part5.js";
 import { openCurrentResourceAuthority } from "./main-part2.js";
 import { createSnapshotCustomCodeCompiler, FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator } from "./main-part11.js";
+import { checkPlannedUpdate } from "./main-part6.js";
 import { cliReleaseRoot, currentCliResourceCatalog } from "./main-part3.js";
 
 
@@ -338,10 +339,10 @@ function createNativeListFrame(definition) {
 function readNativeFormContextDefinition(bindings, operation4) {
   const state2 = bindings.StateFromObject(bindings.AgentContext.Current.StateObject);
   if (state2 === null)
-    throw new NativeChildRuntimeError("InvalidOperationException", `Agent '${bindings.AgentContext.Current.AgentType}' does not expose a Form definition state.`);
+    throw new NativeChildRuntimeError("InvalidOperationException", "Agent '".concat(bindings.AgentContext.Current.AgentType, "' does not expose a Form definition state."));
   const definition = state2.Definition;
   if (definition === null)
-    throw new NativeChildRuntimeError("InvalidOperationException", `Form definition must be initialized before ${operation4}.`);
+    throw new NativeChildRuntimeError("InvalidOperationException", "Form definition must be initialized before ".concat(operation4, "."));
   return definition;
 }
 function readNativeFormDefinitionForContext(bindings, owner, operation4 = "this operation") {
@@ -441,7 +442,7 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
     return new NativeJsonDomObject(void 0, void 0, this.Bindings.JsonDomHashContext);
   }
   async GetRequiredAsync(path, cancellationToken) {
-    return await this.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken) ?? invalidOperation(`Required control resource '${path}' was not found.`);
+    return await this.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken) ?? invalidOperation("Required control resource '".concat(path, "' was not found."));
   }
   /** Original ControlToolSupport.LoadDefaultSampleAsync differs from FormControlBuildSupport's direct sample reader. */
   async LoadDefaultControlSampleAsync(type3, cancellationToken) {
@@ -458,41 +459,41 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
       }
       return panel === null ? invalidData("Toggle default sample must contain a toggle-panel template.") : panel.deepClone().asObject();
     }
-    const document = await this.GetRequiredAsync(`samples/control/${type3}/default.json`, cancellationToken);
-    const sample = parseObject(document.Content, `Default sample '${document.RelativePath}' must be a JSON object.`, this.Bindings.JsonDomHashContext);
+    const document = await this.GetRequiredAsync("samples/control/".concat(type3, "/default.json"), cancellationToken);
+    const sample = parseObject(document.Content, "Default sample '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
     if (sample.get("type")?.getValue(nativeJsonDomTypes.string) !== type3)
-      invalidData(`Default sample '${document.RelativePath}' does not match control type '${type3}'.`);
+      invalidData("Default sample '".concat(document.RelativePath, "' does not match control type '").concat(type3, "'."));
     return sample;
   }
   async LoadDefaultSampleAsync(type3, cancellationToken) {
-    const path = `samples/control/${type3}/default.json`, document = await this.GetRequiredAsync(path, cancellationToken);
-    return parseObject(document.Content, `Default sample '${document.RelativePath}' must contain a JSON object.`, this.Bindings.JsonDomHashContext);
+    const path = "samples/control/".concat(type3, "/default.json"), document = await this.GetRequiredAsync(path, cancellationToken);
+    return parseObject(document.Content, "Default sample '".concat(document.RelativePath, "' must contain a JSON object."), this.Bindings.JsonDomHashContext);
   }
   async LoadControlSampleAsync(type3, sampleName, cancellationToken) {
     validateNativeFormControlTypeName(type3);
     if (sampleName === null || isBuilderWhitespace(sampleName) || sampleName.includes("/") || sampleName.includes("\\"))
       throw new NativeChildRuntimeError("ArgumentException", "A sample name must be a file name without a path. (Parameter 'sampleName')", null, "sampleName");
-    const document = await this.GetRequiredAsync(`samples/control/${type3}/${sampleName}.json`, cancellationToken);
-    const sample = parseObject(document.Content, `Control sample '${document.RelativePath}' must be a JSON object.`, this.Bindings.JsonDomHashContext);
+    const document = await this.GetRequiredAsync("samples/control/".concat(type3, "/").concat(sampleName, ".json"), cancellationToken);
+    const sample = parseObject(document.Content, "Control sample '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
     if (sample.get("type")?.getValue(nativeJsonDomTypes.string) !== type3)
-      invalidData(`Control sample '${document.RelativePath}' does not match control type '${type3}'.`);
+      invalidData("Control sample '".concat(document.RelativePath, "' does not match control type '").concat(type3, "'."));
     return sample;
   }
   /** Complete generic original ControlToolSupport configuration readers. */
   async TryLoadControlConfigurationsAsync(type3, cancellationToken) {
     type3 = canonicalFormControlType(type3);
     validateNativeFormControlTypeName(type3);
-    const document = await this.Bindings.ResourceCatalog.GetAsync(`schemas/control/${type3}/schema.json`, ["control"], cancellationToken);
+    const document = await this.Bindings.ResourceCatalog.GetAsync("schemas/control/".concat(type3, "/schema.json"), ["control"], cancellationToken);
     if (document === null)
       return null;
-    const schema = parseObject(document.Content, `Control Schema '${document.RelativePath}' must be a JSON object.`, this.Bindings.JsonDomHashContext);
-    const types2 = schema.get("control_types")?.asArray() ?? invalidData(`Control Schema '${document.RelativePath}' must contain control_types.`);
+    const schema = parseObject(document.Content, "Control Schema '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
+    const types2 = schema.get("control_types")?.asArray() ?? invalidData("Control Schema '".concat(document.RelativePath, "' must contain control_types."));
     if (!nativeFormSchemaTypesContain(types2, type3))
-      invalidData(`Control Schema '${document.RelativePath}' does not declare '${type3}'.`);
-    return schema.get("configurations")?.asObject() ?? invalidData(`Control Schema '${document.RelativePath}' must contain configurations.`);
+      invalidData("Control Schema '".concat(document.RelativePath, "' does not declare '").concat(type3, "'."));
+    return schema.get("configurations")?.asObject() ?? invalidData("Control Schema '".concat(document.RelativePath, "' must contain configurations."));
   }
   async LoadControlConfigurationsAsync(type3, cancellationToken) {
-    return await this.TryLoadControlConfigurationsAsync(type3, cancellationToken) ?? invalidOperation(`Required control resource 'schemas/control/${type3}/schema.json' was not found.`);
+    return await this.TryLoadControlConfigurationsAsync(type3, cancellationToken) ?? invalidOperation("Required control resource 'schemas/control/".concat(type3, "/schema.json' was not found."));
   }
   async LoadTogglePanelSchemaAsync(cancellationToken) {
     const configurations = await this.LoadControlConfigurationsAsync("toggle", cancellationToken);
@@ -607,12 +608,12 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
       if (controlType === "toggle-panel")
         schema = await this.LoadTogglePanelSchemaAsync(cancellationToken);
       else {
-        const document = await this.Bindings.ResourceCatalog.GetAsync(`schemas/control/${controlType}/schema.json`, ["control"], cancellationToken) ?? invalidOperation(`Required control Schema for '${controlType}' was not found.`);
-        schema = parseObject(document.Content, `Control Schema '${document.RelativePath}' must be a JSON object.`, this.Bindings.JsonDomHashContext);
+        const document = await this.Bindings.ResourceCatalog.GetAsync("schemas/control/".concat(controlType, "/schema.json"), ["control"], cancellationToken) ?? invalidOperation("Required control Schema for '".concat(controlType, "' was not found."));
+        schema = parseObject(document.Content, "Control Schema '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
       }
       const types2 = schema.get("control_types");
       if (!(types2 instanceof NativeJsonDomArray) || !nativeFormSchemaTypesContain(types2, controlType))
-        invalidData(`Control Schema does not declare control type '${controlType}'.`);
+        invalidData("Control Schema does not declare control type '".concat(controlType, "'."));
       if (intent.get("startsFromSample")?.getValue(nativeJsonDomTypes.boolean) === true) {
         const existing = intent.get("existingControl");
         if (existing instanceof NativeJsonDomObject) {
@@ -639,7 +640,7 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
     return nativeChildAgentRequest({
       AgentType: analytics ? "DashboardAnalyticsControlAgent" : "FormControlAgent",
       UserMessage: intent.toJsonString("context"),
-      DisplayTitle: `${targetControlId === null ? "Create" : "Update"} ${controlType} control`,
+      DisplayTitle: "".concat(targetControlId === null ? "Create" : "Update", " ").concat(controlType, " control"),
       TargetObjectKey: targetControlId,
       InitialDefinition: initialDefinition,
       AdditionalContextFrames: frames
@@ -647,10 +648,10 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
   }
   async LoadKeyControlTypesAsync(cancellationToken) {
     const document = await this.GetRequiredAsync(_NativeFormControlBuildSupport.KeyControlsPath, cancellationToken);
-    const values = NativeJsonDomNode.parse(document.Content, void 0, {}, this.Bindings.JsonDomHashContext)?.asArray() ?? invalidData(`Key control list '${_NativeFormControlBuildSupport.KeyControlsPath}' must contain a JSON array.`);
+    const values = NativeJsonDomNode.parse(document.Content, void 0, {}, this.Bindings.JsonDomHashContext)?.asArray() ?? invalidData("Key control list '".concat(_NativeFormControlBuildSupport.KeyControlsPath, "' must contain a JSON array."));
     const types2 = /* @__PURE__ */ new Set();
     for (const value of values) {
-      const type3 = value?.getValue(nativeJsonDomTypes.string) ?? invalidData(`Key control list '${_NativeFormControlBuildSupport.KeyControlsPath}' contains an invalid type.`);
+      const type3 = value?.getValue(nativeJsonDomTypes.string) ?? invalidData("Key control list '".concat(_NativeFormControlBuildSupport.KeyControlsPath, "' contains an invalid type."));
       validateNativeFormControlTypeName(type3);
       types2.add(type3);
     }
@@ -658,7 +659,7 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
   }
   async TryLoadContractAsync(type3, cancellationToken) {
     validateNativeFormControlTypeName(type3);
-    const path = `schemas/control/${type3}/schema.json`, document = await this.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken);
+    const path = "schemas/control/".concat(type3, "/schema.json"), document = await this.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken);
     return document === null ? null : parseNativeFormControlBuildContract(type3, document.Content, document.RelativePath, this.Bindings.JsonDomHashContext);
   }
   Placement(request, target2, controlId, parentId, displayIndex, agentType, kind, path = null, oneRow = false) {
@@ -677,9 +678,9 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
     };
   }
   CreateSpecialPropertyRequest(request, property, rule2, control, id2, index, target2, parentId) {
-    const requirement = property.Requirement ?? invalidOperation(`Special property '${property.Path}' requires a requirement.`);
+    const requirement = property.Requirement ?? invalidOperation("Special property '".concat(property.Path, "' requires a requirement."));
     if (rule2.IsCode && rule2.IsFormula)
-      invalidData(`Control property '${property.Path}' cannot be marked both isCode and isFormula.`);
+      invalidData("Control property '".concat(property.Path, "' cannot be marked both isCode and isFormula."));
     if (rule2.IsCode)
       return nativeChildAgentRequest({
         AgentType: "FrontendCustomCodeAgent",
@@ -688,14 +689,14 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
           name: "System.Object",
           members: ["codeType", "requirement", "controlId", "propertyPath"].map((name) => ({ name, type: { kind: "string" } }))
         }, "context"),
-        DisplayTitle: `Build ${request.Type} custom code`,
+        DisplayTitle: "Build ".concat(request.Type, " custom code"),
         TargetObjectKey: id2,
         InitialDefinition: buildNativeFormCodeInitialDefinition(control, property.Path, this.Bindings.CurrentCulture),
         AdditionalContextFrames: [createNativeContextFrame("form.control", id2), createNativeContextFrame("custom-code", property.Path)],
         ResumeData: this.Placement(request, target2, id2, parentId, index, "FrontendCustomCodeAgent", "property", property.Path)
       });
     if (!rule2.IsFormula)
-      invalidData(`Control property '${property.Path}' is not marked isCode or isFormula.`);
+      invalidData("Control property '".concat(property.Path, "' is not marked isCode or isFormula."));
     const intent = new NativeJsonElement(serializeNativeJson({ scope: "form", expectedValueType: "array", insertionContext: { targetType: "workflowControlProperty", controlId: id2, targetPath: property.Path, instruction: requirement }, references: [] }, {
       kind: "object",
       name: "System.Object",
@@ -710,7 +711,7 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
     return nativeChildAgentRequest({
       AgentType: "WorkflowFormulaAgent",
       UserMessage: intent.getRawText(),
-      DisplayTitle: `Configure ${request.Type} calculated formula`,
+      DisplayTitle: "Configure ".concat(request.Type, " calculated formula"),
       TargetObjectKey: id2,
       InitialDefinition: buildNativeFormFormulaInitialDefinition(control, property.Path, this.Bindings.CurrentCulture),
       AdditionalContextFrames: [createNativeContextFrame("form.control", id2), createNativeContextFrame("formula", property.Path)],
@@ -729,20 +730,20 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
       applyNativeFormControlOverrides(control, request.Properties, contract3, this.Bindings.JsonDomHashContext);
       applyNativeFormControlPresentationDefaults(control, request.Placeholder, request.NvLabel);
       applyNativeFormControlRunContextDefaults(control, this.Bindings.RunContext);
-      const id2 = readNativeFormRequiredString(control, "id", `Default sample for control type '${request.Type}'`), children = [];
+      const id2 = readNativeFormRequiredString(control, "id", "Default sample for control type '".concat(request.Type, "'")), children = [];
       for (const property of request.Properties)
         if (property.Requirement !== null || property.FormulaDirectSource !== null) {
           const rule2 = contract3.Properties.get(property.Path);
           if (property.FormulaDirectSource !== null) {
             if (!rule2.IsFormula || rule2.IsCode)
-              argument2(`Control property '${property.Path}' is not a Formula-only property.`);
+              argument2("Control property '".concat(property.Path, "' is not a Formula-only property."));
             try {
               const resolution = await this.Bindings.DirectFormulaResolver.ResolveAsync(property.FormulaDirectSource, cancellationToken);
               NativeFormJsonPointer.SetElement(control, property.Path, resolution.Expression, this.Bindings.JsonDomHashContext);
             } catch (error2) {
               if (!(error2 instanceof NativeDirectFormulaBuildError))
                 throw error2;
-              const wrapped = new NativeChildRuntimeError("ArgumentException", `${error2.message} (Parameter '${property.Path}')`, null, property.Path);
+              const wrapped = new NativeChildRuntimeError("ArgumentException", "".concat(error2.message, " (Parameter '").concat(property.Path, "')"), null, property.Path);
               Object.defineProperties(wrapped, { cause: { value: error2 }, InnerException: { value: error2 } });
               throw wrapped;
             }
@@ -753,7 +754,7 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
       return { DirectControl: control, DirectControlId: id2, ChildRequests: children };
     }
     if (request.Requirement === null || isBuilderWhitespace(request.Requirement))
-      argument2(`Control type '${request.Type}' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema.`);
+      argument2("Control type '".concat(request.Type, "' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema."));
     const intent = this.CreateControlAgentIntent("create", request.Type, request.Requirement);
     intent.set("parentControlId", string8(parentControlId));
     if (request.Type === "kanban" || request.Type === "gantt")
@@ -764,23 +765,23 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
       }
     let initial = await this.PrepareInitialControlAsync(request.Type, cancellationToken);
     if (oneRow || request.Properties !== null && request.Properties.length > 0) {
-      const control = parseObject(initial.getRawText(), `Initial definition for control type '${request.Type}' must contain an object.`, this.Bindings.JsonDomHashContext);
+      const control = parseObject(initial.getRawText(), "Initial definition for control type '".concat(request.Type, "' must contain an object."), this.Bindings.JsonDomHashContext);
       if (oneRow)
         setNativeFormControlOneRow(control);
       if (request.Properties !== null && request.Properties.length > 0)
-        applyNativeFormControlOverrides(control, request.Properties, contract3 ?? invalidOperation(`Control type '${request.Type}' requires a Schema before applying properties.`), this.Bindings.JsonDomHashContext, false);
+        applyNativeFormControlOverrides(control, request.Properties, contract3 ?? invalidOperation("Control type '".concat(request.Type, "' requires a Schema before applying properties.")), this.Bindings.JsonDomHashContext, false);
       initial = publishNativeFormControlNode(control);
     }
     let child3;
     if (agentType === "FormControlAgent")
       child3 = await this.PrepareControlAgentRequestAsync(request.Type, intent, initial, cancellationToken, null, null, parentControlType);
     else {
-      const document = await this.Bindings.ResourceCatalog.GetAsync(`schemas/control/${request.Type}/schema.json`, ["control"], cancellationToken) ?? invalidOperation(`Required control Schema for '${request.Type}' was not found.`);
-      const schema = parseObject(document.Content, `Control Schema '${document.RelativePath}' must be a JSON object.`, this.Bindings.JsonDomHashContext), types2 = schema.get("control_types");
+      const document = await this.Bindings.ResourceCatalog.GetAsync("schemas/control/".concat(request.Type, "/schema.json"), ["control"], cancellationToken) ?? invalidOperation("Required control Schema for '".concat(request.Type, "' was not found."));
+      const schema = parseObject(document.Content, "Control Schema '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext), types2 = schema.get("control_types");
       if (!(types2 instanceof NativeJsonDomArray) || !nativeFormSchemaTypesContain(types2, request.Type))
-        invalidData(`Control Schema '${document.RelativePath}' does not declare control type '${request.Type}'.`);
+        invalidData("Control Schema '".concat(document.RelativePath, "' does not declare control type '").concat(request.Type, "'."));
       intent.set("controlSchema", schema);
-      child3 = nativeChildAgentRequest({ AgentType: agentType, UserMessage: intent.toJsonString("context"), DisplayTitle: `Create ${request.Type} control`, InitialDefinition: initial });
+      child3 = nativeChildAgentRequest({ AgentType: agentType, UserMessage: intent.toJsonString("context"), DisplayTitle: "Create ".concat(request.Type, " control"), InitialDefinition: initial });
     }
     return { DirectControl: null, DirectControlId: null, ChildRequests: [{ ...child3, ResumeData: this.Placement(request, target2, parentControlId, parentControlId, displayIndex, agentType, "control", null, oneRow) }] };
   }
@@ -788,7 +789,7 @@ var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
 
 // dist/runtime/native-definition-validator.js
 var type2 = (clrType, jsonType) => ({ clrType, jsonType });
-var array3 = (name, item) => type2(`System.Collections.Generic.IReadOnlyList<${name}>`, { kind: "array", element: item });
+var array3 = (name, item) => type2("System.Collections.Generic.IReadOnlyList<".concat(name, ">"), { kind: "array", element: item });
 var infoType = type2("Akmii.AIBuilder.Engine.Context.DataListInfoDefinition", nativeDataListInfoDefinitionJsonType);
 var fieldsType2 = array3("Akmii.AIBuilder.Engine.Context.DataListFieldDefinition", nativeDataListFieldDefinitionJsonType);
 var mappingsType = array3("Akmii.AIBuilder.Engine.Context.ListFlowMappingInfo", nativeListFlowMappingInfoJsonType);
@@ -819,7 +820,7 @@ var NativeFormContextSupport = class {
       case "DashboardAgent":
         return ["schemas/dashboard/form/schema.json", ["dashboard/form"]];
       default:
-        throw new NativeChildRuntimeError("InvalidOperationException", `Agent '${agentType}' is not a supported Form Agent.`);
+        throw new NativeChildRuntimeError("InvalidOperationException", "Agent '".concat(agentType, "' is not a supported Form Agent."));
     }
   }
   static async LoadSchemaAsync(resourceCatalog, agentTypeOrAccessor, logger, hashContext, cancellationToken) {
@@ -829,10 +830,10 @@ var NativeFormContextSupport = class {
     const document = await nativeListObject(resourceCatalog).GetAsync(schemaPath, scopes, cancellationToken);
     if (document === null) {
       nativeListObject(logger).LogWarning("Form schema was not found. AgentType={AgentType} SchemaPath={SchemaPath} Scopes={Scopes}", agentType, schemaPath, scopes.join(","));
-      throw new NativeChildRuntimeError("InvalidOperationException", `Form schema '${schemaPath}' was not found.`);
+      throw new NativeChildRuntimeError("InvalidOperationException", "Form schema '".concat(schemaPath, "' was not found."));
     }
     nativeListObject(logger).LogDebug("Loaded Form schema. AgentType={AgentType} SchemaPath={SchemaPath} ContentLength={ContentLength}", agentType, schemaPath, nativeListObject(document.Content).length);
-    return NativeJsonDomNode.parse(document.Content, void 0, {}, hashContext)?.asObject() ?? invalidData2(`Form schema '${schemaPath}' must contain a JSON object.`);
+    return NativeJsonDomNode.parse(document.Content, void 0, {}, hashContext)?.asObject() ?? invalidData2("Form schema '".concat(schemaPath, "' must contain a JSON object."));
   }
 };
 var NativeFormControlMutationSupport = class {
@@ -890,7 +891,7 @@ function invalidData3(message) {
   throw new NativeChildRuntimeError("InvalidDataException", message);
 }
 function argument3(message, parameter2) {
-  throw new NativeChildRuntimeError("ArgumentException", message + (parameter2 === void 0 ? "" : ` (Parameter '${parameter2}')`), null, parameter2 ?? null);
+  throw new NativeChildRuntimeError("ArgumentException", message + (parameter2 === void 0 ? "" : " (Parameter '".concat(parameter2, "')")), null, parameter2 ?? null);
 }
 function source(values) {
   if (values === null)
@@ -930,7 +931,7 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
     const changes = this.ParseChanges(properties2), normalizedControlId = controlId === null || isBuilderWhitespace(controlId) ? null : trimBuilderWhitespace(controlId);
     if (controlId !== null && normalizedControlId === null)
       argument3("controlId must be a non-empty control ID when provided.", "controlId");
-    const definitionElement = NativeFormContextSupport.ReadDefinition(this.Bindings, normalizedControlId === null ? "setting Form properties" : `setting properties on Form control '${normalizedControlId}'`);
+    const definitionElement = NativeFormContextSupport.ReadDefinition(this.Bindings, normalizedControlId === null ? "setting Form properties" : "setting properties on Form control '".concat(normalizedControlId, "'"));
     const definition = NativeJsonDomNode.parse(definitionElement.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext)?.asObject() ?? invalidData3("Form definition must contain a JSON object.");
     if (normalizedControlId !== null)
       return await this.SetControlPropertiesAsync(definition, normalizedControlId, changes, cancellationToken);
@@ -939,7 +940,7 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
     for (let index = 0; index < changes.length; index++) {
       let change = changes[index];
       if (paths.has(change.Path))
-        argument3(`Duplicate form property path '${change.Path ?? ""}'.`);
+        argument3("Duplicate form property path '".concat(change.Path ?? "", "'."));
       paths.add(change.Path);
       const property = NativeFormPropertySchema.GetPropertyDefinition(schema, change.Path), padding = change.Value;
       if (this.Bindings.AgentType === "ListFormAgent" && ["/formAction/onLoad", "/formAction/onSubmit", "/formAction/onReject"].includes(change.Path ?? "") && padding != null) {
@@ -982,12 +983,12 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
       if (change.Value !== null && !change.IsDirectFormula) {
         const issues = validateNativeWorkflowFormPropertyIssues(NativeJsonDomNode.parse(change.Value.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext), property, change.Path, this.Bindings.PropertyValidation);
         if (issues.length > 0)
-          return NativeToolExecutionResult.Reject("form_property_invalid", issues.map((issue3) => `${issue3.Path}: ${issue3.Message}`).join("; "));
+          return NativeToolExecutionResult.Reject("form_property_invalid", issues.map((issue3) => "".concat(issue3.Path, ": ").concat(issue3.Message)).join("; "));
       }
       if (change.FormulaDirectSource !== null) {
         const agentType = NativeFormPropertySchema.GetAgentType({ ...change, Requirement: "direct formula source" }, property);
         if (agentType !== "WorkflowFormulaAgent")
-          argument3(`Form property '${change.Path ?? ""}' is not a Formula property.`);
+          argument3("Form property '".concat(change.Path ?? "", "' is not a Formula property."));
         try {
           const resolution = await this.Bindings.DirectFormulaResolver.ResolveAsync(change.FormulaDirectSource, cancellationToken);
           changes[index] = { ...change, Value: resolution.Expression, FormulaDirectSource: null, IsDirectFormula: true };
@@ -1026,11 +1027,11 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
   async SetControlPropertiesAsync(definition, controlId, changes, cancellationToken) {
     const location = NativeFormControlMutationSupport.Find(definition, controlId);
     if (location === void 0)
-      return NativeToolExecutionResult.Reject("control_not_found", `Form control '${controlId}' was not found.`, { controlId });
+      return NativeToolExecutionResult.Reject("control_not_found", "Form control '".concat(controlId, "' was not found."), { controlId });
     const requirementChanges = changes.filter((change) => change.Requirement !== null || change.FormulaDirectSource !== null);
     if (requirementChanges.length > 0)
       return NativeToolExecutionResult.Reject("control_property_requirement_unsupported", "Control properties accept only value. Use the dedicated control formula or code Tool for Agent-backed control behavior.", { controlId, paths: requirementChanges.map((change) => change.Path) });
-    const control = nativeFormDomNode(location.control).asObject(), controlType = control.get("type")?.getValue(nativeJsonDomTypes.string) ?? invalidData3(`Form control '${controlId}' must contain a non-empty type.`);
+    const control = nativeFormDomNode(location.control).asObject(), controlType = control.get("type")?.getValue(nativeJsonDomTypes.string) ?? invalidData3("Form control '".concat(controlId, "' must contain a non-empty type."));
     const isTogglePanel = controlType === "toggle-panel";
     if (isTogglePanel && nativeFormDomNode(location.parent)?.get("type")?.getValue(nativeJsonDomTypes.string) !== "toggle")
       return NativeToolExecutionResult.Reject("toggle_panel_parent_invalid", "A toggle-panel must belong to a toggle control.");
@@ -1041,7 +1042,7 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
     if (structuralPaths.length > 0)
       return NativeToolExecutionResult.Reject("control_property_structural", "Control identity and children must be changed with the dedicated structural Tools.", { controlId, paths: structuralPaths });
     const updatedDefinition = definition.deepClone().asObject(), found = NativeFormControlMutationSupport.Find(updatedDefinition, controlId);
-    const updatedControl = nativeFormDomNode(found?.control)?.asObject() ?? invalidData3(`Form control '${controlId}' was not found after cloning the Form definition.`);
+    const updatedControl = nativeFormDomNode(found?.control)?.asObject() ?? invalidData3("Form control '".concat(controlId, "' was not found after cloning the Form definition."));
     try {
       if (controlType === "table")
         updatedControl.set("attrs", prepareNativeLegacyFormControlForEdit(updatedControl, this.Bindings.Legacy).get("attrs")?.deepClone() ?? null);
@@ -1072,7 +1073,7 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
         }
       }
       if (parentChanges.length > 0) {
-        const updatedLocation = NativeFormControlMutationSupport.Find(updatedDefinition, controlId) ?? invalidData3(`Form control '${controlId}' was not found after cloning the Form definition.`);
+        const updatedLocation = NativeFormControlMutationSupport.Find(updatedDefinition, controlId) ?? invalidData3("Form control '".concat(controlId, "' was not found after cloning the Form definition."));
         const updatedParent = nativeFormDomNode(updatedLocation.parent)?.asObject() ?? invalidData3("A toggle-panel must belong to a toggle control.");
         const toggleContract = await support.LoadControlToolContractAsync("toggle", cancellationToken, true);
         this.ApplyControlChanges(updatedParent, parentChanges, toggleContract);
@@ -1108,7 +1109,7 @@ var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
   static ApplyStaticChange(definition, change, bindings) {
     const value = change.Value;
     if (value === null)
-      throw new NativeChildRuntimeError("InvalidOperationException", `Static Form property '${change.Path ?? ""}' has no value.`);
+      throw new NativeChildRuntimeError("InvalidOperationException", "Static Form property '".concat(change.Path ?? "", "' has no value."));
     if (change.Path === "/title") {
       const title = value.getString();
       definition.set("title", NativeJsonDomValue.create(title, nativeJsonDomTypes.string, void 0, bindings.JsonDomHashContext));
@@ -1176,17 +1177,17 @@ function applicationStyleOptions(layout, includeFonts, includeColors) {
     if (entries == null)
       return [];
     if (!Array.isArray(entries))
-      throw new Error(`${section} must be an array.`);
+      throw new Error("".concat(section, " must be an array."));
     const options = [];
     for (const entry of entries) {
       if (entry == null)
         continue;
       if (!isObject(entry) || entry.label != null && typeof entry.label !== "string")
-        throw new Error(`Invalid ${section} label.`);
+        throw new Error("Invalid ".concat(section, " label."));
       if (typeof entry.label !== "string" || entry.label.trim().length === 0)
         continue;
       const normalized = entry.label.replace(/\s+/g, "_");
-      const key2 = color ? entry.id === "extra-color-1" || entry.id === "extra-color-2" ? `var(--c--${entry.id})` : `var(--cus-c--${normalized})` : `cus-f--${normalized}`;
+      const key2 = color ? entry.id === "extra-color-1" || entry.id === "extra-color-2" ? "var(--c--".concat(entry.id, ")") : "var(--cus-c--".concat(normalized, ")") : "cus-f--".concat(normalized);
       options.push({ key: key2, label: entry.label });
     }
     const counts = /* @__PURE__ */ new Map();
@@ -1204,7 +1205,7 @@ function colorPaths(schema, path = "") {
   if (isObject(schema.properties)) {
     for (const [name, child3] of Object.entries(schema.properties))
       if (isObject(child3))
-        for (const member3 of colorPaths(child3, `${path}/${name.replaceAll("~", "~0").replaceAll("/", "~1")}`))
+        for (const member3 of colorPaths(child3, "".concat(path, "/").concat(name.replaceAll("~", "~0").replaceAll("/", "~1"))))
           paths.add(member3);
   }
   for (const keyword of ["oneOf", "anyOf", "allOf"])
@@ -1266,12 +1267,12 @@ async function readNativeControlStyleCatalog(catalog, scopes, type3, target2, mo
   async function load(path) {
     const document = await catalog.GetAsync(path, scopes, signal);
     if (document === null)
-      throw new Error(`Style resource '${path}' is unavailable.`);
+      throw new Error("Style resource '".concat(path, "' is unavailable."));
     return document.Content;
   }
   async function loadSchema(path) {
     if (!path.startsWith("schemas/control/shared/") || path.includes("..") || path.includes("\\"))
-      throw new Error(`Invalid shared control schema reference '${path}'.`);
+      throw new Error("Invalid shared control schema reference '".concat(path, "'."));
     return JSON.parse(await load(path));
   }
   const directory = JSON.parse(await load("schemas/control/styles/catalog.json"));
@@ -1285,7 +1286,7 @@ async function readNativeControlStyleCatalog(catalog, scopes, type3, target2, mo
     for (const rule2 of directory.groups[id2].configurations) {
       const location = { path: rule2.path, target: rule2.target, mode: rule2.mode ?? null, state: rule2.state ?? null };
       if (seen.has(rule2.path))
-        throw new Error(`Duplicate style path '${rule2.path}' for '${type3}'.`);
+        throw new Error("Duplicate style path '".concat(rule2.path, "' for '").concat(type3, "'."));
       seen.add(rule2.path);
       if (target2 != null && target2 !== location.target || mode != null && location.mode != null && mode !== location.mode || state2 != null && state2 !== location.state)
         continue;
@@ -1313,13 +1314,13 @@ async function readNativeControlStyleCatalog(catalog, scopes, type3, target2, mo
         const properties2 = schema.properties;
         for (const [name, member3] of Object.entries(properties2 ?? {})) {
           if (!member3)
-            throw new Error(`Missing nested style field '${rule2.path}/${name}'.`);
+            throw new Error("Missing nested style field '".concat(rule2.path, "/").concat(name, "'."));
           const child3 = name === "fam" && directory.fontFamilySchemaRef !== void 0 ? fontFamilySchema ??= await loadSchema(directory.fontFamilySchemaRef) : member3;
           const alternatives = child3.oneOf;
           const device = alternatives?.some((candidate3) => candidate3.type === "array") ?? false;
           fields.push(withSpacingVariables({
             ...location,
-            path: `${rule2.path}/${name}`,
+            path: "".concat(rule2.path, "/").concat(name),
             description: child3.description,
             device,
             schema: deviceSchema(child3, device),
@@ -1448,18 +1449,18 @@ function merge3(previous, next, path, schema) {
   if (!isObject(next))
     return structuredClone(next);
   if (previous != null && !isObject(previous))
-    throw new Error(`Cannot merge the existing style object at '${path}'.`);
+    throw new Error("Cannot merge the existing style object at '".concat(path, "'."));
   const result = Object.assign(/* @__PURE__ */ Object.create(null), structuredClone(previous ?? {}));
   const properties2 = schema?.properties;
   for (const [key2, value] of Object.entries(next))
-    result[key2] = value === null ? null : merge3(result[key2], value, `${path}/${key2}`, properties2?.[key2]);
+    result[key2] = value === null ? null : merge3(result[key2], value, "".concat(path, "/").concat(key2), properties2?.[key2]);
   return result;
 }
 function readDeviceSlots(current, path) {
   let slots;
   if (Array.isArray(current)) {
     if (current.length < 2 || current.length > 4 || current[0] !== null)
-      throw new Error(`Cannot merge the existing device values at '${path}'.`);
+      throw new Error("Cannot merge the existing device values at '".concat(path, "'."));
     slots = structuredClone(current);
   } else if (isObject(current) && Object.keys(current).length > 0 && Object.keys(current).every((key2) => ["1", "2", "3"].includes(key2))) {
     slots = [null, current["1"] ?? null, current["2"] ?? null, current["3"] ?? null].map((value) => structuredClone(value));
@@ -1509,15 +1510,15 @@ function readTypography(previous, editedFields, path) {
     for (const field of /* @__PURE__ */ new Set([...Object.keys(desktop), ...Object.keys(device)])) {
       if (!typographyDeviceFields.has(field)) {
         if (!editedFields.has(field) && JSON.stringify(desktop[field]) !== JSON.stringify(device[field]))
-          throw new Error(`Cannot convert legacy typography with different device values for '${field}'.`);
+          throw new Error("Cannot convert legacy typography with different device values for '".concat(field, "'."));
         continue;
       }
-      const values = readDeviceSlots(device[field], `${path}/${field}`);
+      const values = readDeviceSlots(device[field], "".concat(path, "/").concat(field));
       const value = values[slot2] ?? values[1];
       if (value != null)
-        local[field] = mergeTypographySlot(local[field], slot2, value, `${path}/${field}`);
+        local[field] = mergeTypographySlot(local[field], slot2, value, "".concat(path, "/").concat(field));
       else if (desktop[field] != null)
-        throw new Error(`Cannot preserve a legacy typography device default for '${field}'.`);
+        throw new Error("Cannot preserve a legacy typography device default for '".concat(field, "'."));
     }
   }
   return local;
@@ -1530,17 +1531,17 @@ function mergeTypography(previous, edits, path) {
     if (device.length === 0)
       continue;
     for (const { field, value } of device.sort((first, second) => first.field.localeCompare(second.field))) {
-      local[field] = typographyDeviceFields.has(field) ? mergeTypographySlot(local[field], slot2, value, `${path}/${field}`) : structuredClone(value);
+      local[field] = typographyDeviceFields.has(field) ? mergeTypographySlot(local[field], slot2, value, "".concat(path, "/").concat(field)) : structuredClone(value);
     }
     if (device.some((edit) => edit.field === "size" || edit.field === "sizeu")) {
-      const sizes = readDeviceSlots(local.size, `${path}/size`);
-      const units3 = readDeviceSlots(local.sizeu, `${path}/sizeu`);
+      const sizes = readDeviceSlots(local.size, "".concat(path, "/size"));
+      const units3 = readDeviceSlots(local.sizeu, "".concat(path, "/sizeu"));
       const size = sizes[slot2] ?? sizes[1], usesCalc = (units3[slot2] ?? units3[1]) === "calc";
       const requiredUnit = typeof size === "number" && usesCalc ? "px" : typeof size === "string" && !usesCalc && size.includes("(") ? "calc" : null;
       if (requiredUnit !== null) {
         if (device.some((edit) => edit.field === "sizeu"))
           throw new Error("The font size is incompatible with its CSS unit.");
-        local.sizeu = mergeTypographySlot(local.sizeu, slot2, requiredUnit, `${path}/sizeu`);
+        local.sizeu = mergeTypographySlot(local.sizeu, slot2, requiredUnit, "".concat(path, "/sizeu"));
       }
     }
   }
@@ -1555,7 +1556,7 @@ function normalizeNativeControlStyleProposal(fields, changes) {
     if (!isObject(change) || Object.keys(change).some((key2) => !["path", "value", "device"].includes(key2)) || typeof change.path !== "string" || change.value == null)
       throw new Error("The proposal contains an unsupported style path or value.");
     if (change.device != null && typeof change.device !== "string")
-      throw new Error(`Invalid device at '${change.path}'.`);
+      throw new Error("Invalid device at '".concat(change.path, "'."));
     const device = typeof change.device === "string" ? change.device : null;
     const direct2 = rules.get(change.path);
     if (direct2 !== void 0) {
@@ -1566,11 +1567,11 @@ function normalizeNativeControlStyleProposal(fields, changes) {
     const parents = fields.filter((field) => field.colorPaths?.some((member3) => member3.length > 0 && field.path + member3 === source3) && colorPaths(field.schema).some((member3) => member3.length > 0 && field.path + member3 === source3));
     if (parents.length !== 1) {
       const suggestions = fields.filter((field) => source3.startsWith(field.path + "/")).map((field) => field.path);
-      throw new Error(`Unsupported style path '${source3}': expected one declared color member. Authorized parent fields: ${suggestions.join(", ")}.`);
+      throw new Error("Unsupported style path '".concat(source3, "': expected one declared color member. Authorized parent fields: ").concat(suggestions.join(", "), "."));
     }
     const parent = parents[0];
     if (device !== null || parent.device || typeof change.value !== "string")
-      throw new Error(`Invalid color member '${source3}': use a string with no device override. Authorized parent: '${parent.path}'.`);
+      throw new Error("Invalid color member '".concat(source3, "': use a string with no device override. Authorized parent: '").concat(parent.path, "'."));
     let patch = {};
     const value = patch;
     const segments = NativeFormJsonPointer.Parse(source3.slice(parent.path.length));
@@ -1593,10 +1594,10 @@ function normalizeNativeControlStyleProposal(fields, changes) {
     if (!isObject(first) || !isObject(next)) {
       if (evaluateEquality(first, next))
         return first;
-      throw new Error(`Conflicting style values at '${path}' from '${source3}'.`);
+      throw new Error("Conflicting style values at '".concat(path, "' from '").concat(source3, "'."));
     }
     for (const [name, value] of Object.entries(next)) {
-      const merged = Object.hasOwn(first, name) ? combine(first[name], value, `${path}/${name}`, source3) : structuredClone(value);
+      const merged = Object.hasOwn(first, name) ? combine(first[name], value, "".concat(path, "/").concat(name), source3) : structuredClone(value);
       Object.defineProperty(first, name, { value: merged, enumerable: true, configurable: true, writable: true });
     }
     return first;
@@ -1633,9 +1634,9 @@ function normalizeNativeControlStyleProposal(fields, changes) {
       continue;
     emitted.add(key2);
     if (group.some((candidate3) => candidate3.device !== null))
-      throw new Error(`Invalid device selection at '${entry.field.path}': colors are shared across devices.`);
+      throw new Error("Invalid device selection at '".concat(entry.field.path, "': colors are shared across devices."));
     if (group.filter((candidate3) => !candidate3.alias).length > 1)
-      throw new Error(`Duplicate style parent '${entry.field.path}'.`);
+      throw new Error("Duplicate style parent '".concat(entry.field.path, "'."));
     let merged = structuredClone(group[0].change.value);
     for (const candidate3 of group.slice(1))
       merged = combine(merged, candidate3.change.value, entry.field.path, candidate3.source);
@@ -1660,14 +1661,14 @@ function prepareStyleProposal(control, fields, rawChanges, parentType, colorOpti
   for (const change of changes) {
     const rule2 = rules.get(change.path);
     if (!matchesParent(rule2.condition, parentType))
-      throw new Error(`Style '${rule2.path}' requires '${rule2.condition}'.`);
+      throw new Error("Style '".concat(rule2.path, "' requires '").concat(rule2.condition, "'."));
     const slot2 = change.device == null ? rule2.device ? 1 : 0 : change.device === "desktop" ? 1 : change.device === "tablet" ? 2 : change.device === "mobile" ? 3 : -1;
-    const key2 = `${rule2.path}:${slot2}`;
+    const key2 = "".concat(rule2.path, ":").concat(slot2);
     if (slot2 < 0 || change.device != null && !rule2.device || seen.has(key2))
-      throw new Error(`Invalid or duplicate device selection at '${rule2.path}'.`);
+      throw new Error("Invalid or duplicate device selection at '".concat(rule2.path, "'."));
     seen.add(key2);
     if (rule2.device && Array.isArray(change.value) || evaluateEmbeddedSchema(JSON.stringify(rule2.schema), change.value).length > 0)
-      throw new Error(`Invalid style value at '${rule2.path}'.`);
+      throw new Error("Invalid style value at '".concat(rule2.path, "'."));
     const typographyPath = rule2.typographyPath ?? (rule2.path.startsWith(headingTypography + "/") ? headingTypography : null);
     if (typographyPath !== null) {
       if (typographyPath === rule2.path) {
@@ -1715,7 +1716,7 @@ function prepareStyleProposal(control, fields, rawChanges, parentType, colorOpti
     for (const name of rules.get(path)?.requiredStringMembers ?? []) {
       const member3 = isObject(value) ? value[name] : null;
       if (typeof member3 !== "string" || !member3.trim())
-        throw new Error(`Style '${path}' requires '${name}'.`);
+        throw new Error("Style '".concat(path, "' requires '").concat(name, "'."));
     }
     result.push({ path, value });
   }
@@ -2006,13 +2007,13 @@ function listFieldSearch(context2, keyword, formIDs) {
     return name?.valueKind === "String" && name.getString() === keyword;
   }) : [];
   if (matches.length !== 1)
-    return NativeToolExecutionResult.Reject("designer_list_field_mapping_missing", `The current datalist frame must contain a unique mapping for FieldName '${keyword}'.`);
+    return NativeToolExecutionResult.Reject("designer_list_field_mapping_missing", "The current datalist frame must contain a unique mapping for FieldName '".concat(keyword, "'."));
   if (owner.kind === "form")
     return { formIDs, keyword };
   const internalName = matches[0].tryGetProperty("InternalName");
   const binding = internalName?.valueKind === "String" ? internalName.getString() : null;
   if (binding === null || isBuilderWhitespace(binding))
-    return NativeToolExecutionResult.Reject("designer_list_field_mapping_missing", `The current datalist frame is missing InternalName for FieldName '${keyword}'.`);
+    return NativeToolExecutionResult.Reject("designer_list_field_mapping_missing", "The current datalist frame is missing InternalName for FieldName '".concat(keyword, "'."));
   return { formIDs, keyword: "____customListFields_" + binding };
 }
 var searchNativeDesignerObjects = createNativeDesignerSearchHandler(false);
@@ -2172,7 +2173,7 @@ var NativeDesignerClientToolBridge = class _NativeDesignerClientToolBridge {
 
 // dist/runtime/native-collection-configure-tool.js
 function collectionArgument(message, parameter2 = null) {
-  throw new NativeChildRuntimeError("ArgumentException", message + (parameter2 === null ? "" : ` (Parameter '${parameter2}')`), null, parameter2);
+  throw new NativeChildRuntimeError("ArgumentException", message + (parameter2 === null ? "" : " (Parameter '".concat(parameter2, "')")), null, parameter2);
 }
 function collectionInvalid(message) {
   throw new NativeChildRuntimeError("InvalidDataException", message);
@@ -2268,7 +2269,7 @@ var NativeCollectionSelectSampleHandler = class {
       RequestedCapabilities: [...request.RequiredCapabilities].sort(collectionOrdinal),
       SceneSlots: new Map([...selected2.SceneSlots].map(([key2, value]) => [key2, b.ConstructRecord("WorkflowCollectionSceneSlot", [value.NvLabel, value.Type], () => ({}))]))
     })) })), cancellationToken);
-    const sample = await this.GetRequiredAsync(`samples/control/collection/${selected2.File}`, cancellationToken), root = NativeJsonDomNode.parse(sample.Content, void 0, {}, b.Support.Bindings.JsonDomHashContext)?.asObject() ?? collectionInvalid(`Collection Sample '${selected2.File}' must be a JSON object.`);
+    const sample = await this.GetRequiredAsync("samples/control/collection/".concat(selected2.File), cancellationToken), root = NativeJsonDomNode.parse(sample.Content, void 0, {}, b.Support.Bindings.JsonDomHashContext)?.asObject() ?? collectionInvalid("Collection Sample '".concat(selected2.File, "' must be a JSON object."));
     return new NativeToolExecutionResult({
       sampleId: selected2.Id,
       sampleFile: selected2.File,
@@ -2285,7 +2286,7 @@ var NativeCollectionSelectSampleHandler = class {
     });
   }
   async GetRequiredAsync(path, cancellationToken) {
-    return await this.Bindings.Support.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken) ?? operation2(`Required Collection Sample resource '${path}' was not found.`);
+    return await this.Bindings.Support.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken) ?? operation2("Required Collection Sample resource '".concat(path, "' was not found."));
   }
   Select(candidates, request) {
     let fallback = null;
@@ -2360,7 +2361,7 @@ var NativeCollectionSelectSampleHandler = class {
     if (!(slots instanceof NativeJsonDomObject))
       return result;
     for (const [role, node] of slots) {
-      const slot2 = node?.asObject() ?? collectionInvalid(`Collection Sample scene slot '${role}' must be an object.`), nvLabel = this.Required(slot2, "nvLabel"), type3 = this.Required(slot2, "type");
+      const slot2 = node?.asObject() ?? collectionInvalid("Collection Sample scene slot '".concat(role, "' must be an object.")), nvLabel = this.Required(slot2, "nvLabel"), type3 = this.Required(slot2, "type");
       result.set(role, {
         NvLabel: nvLabel,
         Type: type3
@@ -2369,7 +2370,7 @@ var NativeCollectionSelectSampleHandler = class {
     return result;
   }
   Required(value, name) {
-    return this.Optional(value, name) ?? collectionInvalid(`Collection Sample index entry requires '${name}'.`);
+    return this.Optional(value, name) ?? collectionInvalid("Collection Sample index entry requires '".concat(name, "'."));
   }
   Optional(value, name) {
     const raw2 = collectionText(value.get(name)), trimmed = raw2 === null ? null : trimBuilderWhitespace(raw2);
@@ -2429,24 +2430,7 @@ var NativeCollectionSelectSampleTool = class _NativeCollectionSelectSampleTool e
     return this.Operations.BindHandler(new NativeCollectionSelectSampleHandler(this.Operations.GetExecutionBindings(context2)), nativeCollectionSelectSampleParameters);
   }
 };
-var nativeCollectionSelectSampleInputSchema = `{
-  "type": "object", "additionalProperties": false,
-  "required": ["requirement"],
-  "properties": {
-    "requirement": {
-      "type": "object", "additionalProperties": false,
-      "properties": {
-        "view": { "type": "string", "enum": ["list", "card", "default"] },
-        "responsive": { "type": "boolean" },
-        "selectionMode": { "type": "string", "enum": ["none", "multiple"] },
-        "features": {
-          "type": "array", "maxItems": 20, "uniqueItems": true,
-          "items": { "type": "string", "enum": ["search", "create", "pagination", "row-edit", "row-delete", "batch-actions", "image", "user", "attachment", "progress", "status"] }
-        }
-      }
-    }
-  }
-}`;
+var nativeCollectionSelectSampleInputSchema = '{\n  "type": "object", "additionalProperties": false,\n  "required": ["requirement"],\n  "properties": {\n    "requirement": {\n      "type": "object", "additionalProperties": false,\n      "properties": {\n        "view": { "type": "string", "enum": ["list", "card", "default"] },\n        "responsive": { "type": "boolean" },\n        "selectionMode": { "type": "string", "enum": ["none", "multiple"] },\n        "features": {\n          "type": "array", "maxItems": 20, "uniqueItems": true,\n          "items": { "type": "string", "enum": ["search", "create", "pagination", "row-edit", "row-delete", "batch-actions", "image", "user", "attachment", "progress", "status"] }\n        }\n      }\n    }\n  }\n}';
 
 // dist/runtime/native-collection-scene-tools.js
 function operation3(message) {
@@ -2528,19 +2512,19 @@ var NativeCollectionSceneConfigureHandler = class {
         if (!(slots instanceof NativeJsonDomObject))
           continue;
         for (const [role, node] of slots) {
-          const slot2 = node?.asObject() ?? collectionInvalid(`Collection scene slot '${role}' must be an object.`), candidate3 = {
+          const slot2 = node?.asObject() ?? collectionInvalid("Collection scene slot '".concat(role, "' must be an object.")), candidate3 = {
             NvLabel: this.ReadRequiredString(slot2, "nvLabel"),
             Type: this.ReadRequiredString(slot2, "type")
           }, existing = result.get(role);
           if (existing !== void 0 && (existing.NvLabel !== candidate3.NvLabel || existing.Type !== candidate3.Type))
-            collectionInvalid(`Collection scene slot '${role}' has inconsistent selectors.`);
+            collectionInvalid("Collection scene slot '".concat(role, "' has inconsistent selectors."));
           result.set(role, candidate3);
         }
       }
     return result;
   }
   ResolveSlot(root, slots, role) {
-    const slot2 = slots.get(role) ?? operation3(`Collection Samples do not declare scene slot '${role}'.`);
+    const slot2 = slots.get(role) ?? operation3("Collection Samples do not declare scene slot '".concat(role, "'."));
     return NativeCollectionSceneToolSupport.FindRequiredNode(root, slot2.NvLabel, slot2.Type);
   }
   GetAvailableSlots(root, slots) {
@@ -2585,12 +2569,12 @@ var NativeCollectionSceneConfigureHandler = class {
   }
   ReadText(value, property) {
     if (value.valueKind !== "String" || collectionBlank(value.getString()))
-      collectionArgument(`${property} must be a non-empty string.`);
+      collectionArgument("".concat(property, " must be a non-empty string."));
     return trimBuilderWhitespace(value.getString());
   }
   ReadRequiredString(value, property) {
     const raw2 = collectionText(value.get(property)), trimmed = raw2 === null ? null : trimBuilderWhitespace(raw2);
-    return trimmed !== null && trimmed.length > 0 ? trimmed : collectionInvalid(`Collection scene slot requires '${property}'.`);
+    return trimmed !== null && trimmed.length > 0 ? trimmed : collectionInvalid("Collection scene slot requires '".concat(property, "'."));
   }
 };
 var nativeCollectionSceneConfigureParameters = [{
@@ -2635,48 +2619,7 @@ var NativeCollectionSceneConfigureTool = class _NativeCollectionSceneConfigureTo
     return this.Operations.BindHandler(new NativeCollectionSceneConfigureHandler(this.Operations.GetExecutionBindings(context2)), nativeCollectionSceneConfigureParameters);
   }
 };
-var nativeCollectionSceneConfigureInputSchema = `{
-  "type": "object", "additionalProperties": false, "required": ["configuration"],
-  "properties": {
-    "configuration": {
-      "type": "object", "additionalProperties": false, "minProperties": 1,
-      "properties": {
-        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
-        "search": {
-          "type": "object", "additionalProperties": false, "minProperties": 1,
-          "properties": {
-            "label": { "type": "string", "minLength": 1, "maxLength": 200 },
-            "placeholder": { "type": "string", "minLength": 1, "maxLength": 200 }
-          }
-        },
-        "primaryAction": {
-          "type": "object", "additionalProperties": false, "required": ["label"],
-          "properties": { "label": { "type": "string", "minLength": 1, "maxLength": 200 } }
-        },
-        "batchActions": {
-          "type": "object", "additionalProperties": false, "minProperties": 1,
-          "properties": {
-            "completeLabel": { "type": "string", "minLength": 1, "maxLength": 200 },
-            "deleteLabel": { "type": "string", "minLength": 1, "maxLength": 200 }
-          }
-        },
-        "pagination": {
-          "type": "object", "additionalProperties": false,
-          "oneOf": [
-            { "required": ["mode", "count"], "not": { "anyOf": [{ "required": ["enabled"] }, { "required": ["pageSize"] }] } },
-            { "required": ["enabled"], "not": { "anyOf": [{ "required": ["mode"] }, { "required": ["count"] }] } }
-          ],
-          "properties": {
-            "mode": { "type": "string", "enum": ["topN", "paged"], "description": "topN fixes the total number returned; paged sets records per page." },
-            "count": { "type": "integer", "minimum": 1, "maximum": 1000 },
-            "enabled": { "type": "boolean" },
-            "pageSize": { "type": "integer", "minimum": 1, "maximum": 1000 }
-          }
-        }
-      }
-    }
-  }
-}`;
+var nativeCollectionSceneConfigureInputSchema = '{\n  "type": "object", "additionalProperties": false, "required": ["configuration"],\n  "properties": {\n    "configuration": {\n      "type": "object", "additionalProperties": false, "minProperties": 1,\n      "properties": {\n        "title": { "type": "string", "minLength": 1, "maxLength": 200 },\n        "search": {\n          "type": "object", "additionalProperties": false, "minProperties": 1,\n          "properties": {\n            "label": { "type": "string", "minLength": 1, "maxLength": 200 },\n            "placeholder": { "type": "string", "minLength": 1, "maxLength": 200 }\n          }\n        },\n        "primaryAction": {\n          "type": "object", "additionalProperties": false, "required": ["label"],\n          "properties": { "label": { "type": "string", "minLength": 1, "maxLength": 200 } }\n        },\n        "batchActions": {\n          "type": "object", "additionalProperties": false, "minProperties": 1,\n          "properties": {\n            "completeLabel": { "type": "string", "minLength": 1, "maxLength": 200 },\n            "deleteLabel": { "type": "string", "minLength": 1, "maxLength": 200 }\n          }\n        },\n        "pagination": {\n          "type": "object", "additionalProperties": false,\n          "oneOf": [\n            { "required": ["mode", "count"], "not": { "anyOf": [{ "required": ["enabled"] }, { "required": ["pageSize"] }] } },\n            { "required": ["enabled"], "not": { "anyOf": [{ "required": ["mode"] }, { "required": ["count"] }] } }\n          ],\n          "properties": {\n            "mode": { "type": "string", "enum": ["topN", "paged"], "description": "topN fixes the total number returned; paged sets records per page." },\n            "count": { "type": "integer", "minimum": 1, "maximum": 1000 },\n            "enabled": { "type": "boolean" },\n            "pageSize": { "type": "integer", "minimum": 1, "maximum": 1000 }\n          }\n        }\n      }\n    }\n  }\n}';
 
 // dist/runtime/native-sublist-table-child-builder.js
 var emptyProperties2 = new NativeJsonElement("[]");
@@ -2807,7 +2750,7 @@ function workflowFormDiagnostic(command, error2) {
     }
   }
   if (command === "workflow initialize-definition" && error2 instanceof ProtocolError && error2.code === "workflow_initialization_invalid" && ["workflow.key", "workflow.name", "workflow.description", "workflow.workflowType"].includes(error2.path))
-    return { reason: `Invalid ${error2.path}` };
+    return { reason: "Invalid ".concat(error2.path) };
   if (command !== "workflow prepare" || !(error2 instanceof ProtocolError) || !["workflow_form_build_failed", "WorkflowFormConstructionFailed"].includes(error2.code))
     return void 0;
   if (error2.path === "Control type 'datepicker' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema.")
@@ -3292,7 +3235,7 @@ function checkPublishedMember(scope2, agentID, raw2) {
   const response3 = mcp(evidence.response, "publishedListRead.response");
   const body = object(parseMcpBody(response3), "agents_list");
   requireValue(body.Status === 0 && Array.isArray(body.Data), "AgentRunApplicationMembershipUnconfirmed", "publishedListResponse");
-  const members = body.Data.map((value, index) => object(value, `agents_list.Data[${index}]`));
+  const members = body.Data.map((value, index) => object(value, "agents_list.Data[".concat(index, "]")));
   requireValue(members.some((member3) => String(member3.Id) === agentID), "AgentRunApplicationMembershipUnconfirmed", "agentID");
   assertJson({ arguments: args, body });
   requireValue(scope2.appId === 30 || scope2.appId === 41, "AgentRunScopeMismatch", "scope.appId");
@@ -3320,17 +3263,17 @@ function validateRequest(request, variables) {
   const input2 = object(request, "request");
   requireValue(Array.isArray(variables), "AgentRunInputContractUnavailable", "agentResponse.Data.InputVariables");
   const contract3 = variables.map((item, index) => {
-    const record3 = object(item, `InputVariables[${index}]`);
-    const id2 = text(record3.Id, `InputVariables[${index}].Id`), type3 = variableType(record3.Type, `InputVariables[${index}].Type`);
+    const record3 = object(item, "InputVariables[".concat(index, "]"));
+    const id2 = text(record3.Id, "InputVariables[".concat(index, "].Id")), type3 = variableType(record3.Type, "InputVariables[".concat(index, "].Type"));
     return { id: id2, type: type3 };
   });
   requireValue(new Set(contract3.map((item) => item.id)).size === contract3.length, "AgentRunInputContractInvalid", "InputVariables");
   const byId = new Map(contract3.map((item) => [item.id, item.type]));
   for (const [key2, value] of Object.entries(input2)) {
     const type3 = byId.get(key2);
-    requireValue(type3 !== void 0, "AgentRunInputVariableUnknown", `request.${key2}`);
+    requireValue(type3 !== void 0, "AgentRunInputVariableUnknown", "request.".concat(key2));
     const valid = type3 === "number" ? typeof value === "number" : type3 === "boolean" ? typeof value === "boolean" : ["text", "richtext", "date"].includes(type3) ? typeof value === "string" : false;
-    requireValue(valid, "AgentRunInputValueTypeMismatch", `request.${key2}`);
+    requireValue(valid, "AgentRunInputValueTypeMismatch", "request.".concat(key2));
   }
 }
 var AgentRuntimeCliAdapter = class {

@@ -7,7 +7,6 @@
   },
   "homepage": "https://www.yeeflow.com",
   "repository": "https://github.com/Yeeflow/yeeflow-claude-plugin",
-  "icon": "./assets/yeeflow-logo-only-blue.png",
   "privacyPolicyUrl": "https://www.yeeflow.com/privacy",
   "keywords": [
     "yeeflow",
@@ -18,8 +17,9 @@
   "supportUrl": "https://support.yeeflow.com/en/",
   "termsOfServiceUrl": "https://www.yeeflow.com/terms",
   "description": "Build Yeeflow object definitions with the bundled SDK and operate Yeeflow through MCP.",
+  "icon": "./.claude-plugin/icon.png",
   "mcpServers": "./.mcp.json",
   "name": "yeeflow",
   "skills": "./skills/",
-  "version": "2.0.0-rc.68"
+  "version": "2.0.0"
 }

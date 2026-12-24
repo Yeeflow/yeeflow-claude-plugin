@@ -1,12 +1,12 @@
-import "./chunk-EQ6RBMBE-part11.js";
-import { nativeRegexCaseEquivalences, NativeFormJsonPointer, nativeBuilderImageMaxSizeBytes, validateNativeServicePortalGroupRemoval, validateAllNativeDataListForms, NativeComponentPermissionRules, nativeApplicationScopeJsonType } from "./chunk-EQ6RBMBE-part11.js";
-import { ProtocolError, NativeChildRuntimeError, isBuilderWhitespace, NativeJsonElement, trimBuilderWhitespace, NativeJsonParseError, parseNativeGuidExact, int64, assertAkAgentSecretFree, exact, requireValue, object, assertJson, deepFreeze, parseNativeGuid, nativePlanRefJsonType } from "./chunk-EQ6RBMBE-part2.js";
-import { NativeRegexOptions, parseNativeSchemaRegex, nativeRegexWord, compileNativeJsonSchemaRaw, getNativeSchemaListDetails, compileJsonSchema } from "./chunk-EQ6RBMBE-part3.js";
-import { NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomObject, NativeJsonDomArray, NativeJsonDomNode, serializeNativeJson, NativeJsonDictionary, resolveNativeJsonSerializerPolicy } from "./chunk-EQ6RBMBE-part6.js";
-import { akAgentListFieldValueType } from "./chunk-EQ6RBMBE-part4.js";
-import { nativeListObject, filterSequence, nativeListEnumerable, anyNativeListSequence } from "./chunk-EQ6RBMBE-part9.js";
-import { nativePermissionJsonTypes, validateNativeFilterOutputRawSchema } from "./chunk-EQ6RBMBE-part10.js";
-import { taskOutcomeConstant, taskOutcomeSourceId } from "./chunk-EQ6RBMBE-part5.js";
+import "./chunk-5XZBM7YQ-part11.js";
+import { nativeRegexCaseEquivalences, NativeFormJsonPointer, nativeBuilderImageMaxSizeBytes, validateNativeServicePortalGroupRemoval, validateAllNativeDataListForms, NativeComponentPermissionRules, nativeApplicationScopeJsonType } from "./chunk-5XZBM7YQ-part11.js";
+import { ProtocolError, NativeChildRuntimeError, isBuilderWhitespace, NativeJsonElement, trimBuilderWhitespace, NativeJsonParseError, parseNativeGuidExact, int64, assertAkAgentSecretFree, exact, requireValue, object, assertJson, deepFreeze, parseNativeGuid, nativePlanRefJsonType } from "./chunk-5XZBM7YQ-part2.js";
+import { NativeRegexOptions, parseNativeSchemaRegex, nativeRegexWord, compileNativeJsonSchemaRaw, getNativeSchemaListDetails, compileJsonSchema } from "./chunk-5XZBM7YQ-part3.js";
+import { NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomObject, NativeJsonDomArray, NativeJsonDomNode, serializeNativeJson, NativeJsonDictionary, resolveNativeJsonSerializerPolicy } from "./chunk-5XZBM7YQ-part6.js";
+import { akAgentListFieldValueType } from "./chunk-5XZBM7YQ-part4.js";
+import { nativeListObject, filterSequence, nativeListEnumerable, anyNativeListSequence } from "./chunk-5XZBM7YQ-part9.js";
+import { nativePermissionJsonTypes, validateNativeFilterOutputRawSchema } from "./chunk-5XZBM7YQ-part10.js";
+import { taskOutcomeConstant, taskOutcomeSourceId } from "./chunk-5XZBM7YQ-part5.js";
 
 
 // dist/core/native-regex-casing.js
@@ -608,13 +608,13 @@ function validateNativeLookupControlRebind(control, original, includes) {
       invalid10("listfield", "Specify the display field of the new Lookup source list.");
     const requireSetting = (path, value) => {
       if (value !== null && !(value instanceof NativeJsonDomArray && value.count === 0) && (!(value instanceof NativeJsonDomValue) || nonblank6(string23(value))) && !includes(path))
-        invalid10(path.replaceAll("/", "."), `Specify or clear the Lookup ${path} setting when changing the source list.`);
+        invalid10(path.replaceAll("/", "."), "Specify or clear the Lookup ".concat(path, " setting when changing the source list."));
     };
     requireSetting("list_tooltip_field", attrs.get("list_tooltip_field"));
     for (const sort of ["sort-first", "sort-second"]) {
       const rule = attrs.get(sort);
       if (rule instanceof NativeJsonDomObject)
-        requireSetting(`${sort}/SortName`, rule.get("SortName"));
+        requireSetting("".concat(sort, "/SortName"), rule.get("SortName"));
     }
     requireSetting("search-fields", attrs.get("search-fields"));
     requireSetting("addition", mappings);
@@ -649,13 +649,13 @@ async function resolveNativeLookupControlSourceFields(lists, attrs, changed3, si
   for (const key2 of ["sort-first", "sort-second"]) {
     const rule = attrs.get(key2);
     if (includes(key2) && rule instanceof NativeJsonDomObject)
-      collect2(rule, "SortName", `${key2}.SortName`);
+      collect2(rule, "SortName", "".concat(key2, ".SortName"));
   }
   const search = attrs.get("search-fields");
   if (includes("search-fields") && search instanceof NativeJsonDomArray) {
     let index2 = 0;
     for (const item3 of search) {
-      const slot = index2++, path = `search-fields[${slot}]`, reference = string23(item3);
+      const slot = index2++, path = "search-fields[".concat(slot, "]"), reference = string23(item3);
       if (!nonblank6(reference))
         invalid10(path, "Each Lookup search field must be a non-empty source field reference.");
       references2.push({ reference, path, set: (name) => search.set(slot, NativeJsonDomValue.create(name, nativeJsonDomTypes.string)) });
@@ -666,7 +666,7 @@ async function resolveNativeLookupControlSourceFields(lists, attrs, changed3, si
     let index2 = 0;
     for (const mapping2 of mappings) {
       if (mapping2 instanceof NativeJsonDomObject)
-        collect2(mapping2, "FieldName", `addition[${index2}].FieldName`);
+        collect2(mapping2, "FieldName", "addition[".concat(index2, "].FieldName"));
       index2++;
     }
   }
@@ -674,16 +674,16 @@ async function resolveNativeLookupControlSourceFields(lists, attrs, changed3, si
     return;
   if (!nonblank6(listId))
     invalid10("listid", "Specify the source list before configuring Lookup source fields.");
-  const source2 = await readLookupSource(lists, listId, signal) ?? invalid10("listid", `Cannot verify the fields of Lookup source list '${listId}'.`);
+  const source2 = await readLookupSource(lists, listId, signal) ?? invalid10("listid", "Cannot verify the fields of Lookup source list '".concat(listId, "'."));
   for (const [key2, expected] of [["appid", String(source2.AppId)], ["listsetid", source2.ListSetId]]) {
     const value = text15(attrs.get(key2));
     if (value !== null && value !== expected)
-      invalid10(key2, `The ${key2} does not match Lookup source list '${source2.ListId}'.`);
+      invalid10(key2, "The ".concat(key2, " does not match Lookup source list '").concat(source2.ListId, "'."));
   }
   const resolved = references2.map(({ reference, path, set: set2 }) => {
     const names3 = new Set((source2.Fields ?? []).flatMap((field3) => field3 !== null && field3.FieldName !== null && (field3.FieldName === reference || field3.InternalName === reference) ? [field3.FieldName] : []));
     if (names3.size !== 1)
-      invalid10(path, `Field '${reference}' is missing or ambiguous in Lookup source list '${source2.ListId}'.`);
+      invalid10(path, "Field '".concat(reference, "' is missing or ambiguous in Lookup source list '").concat(source2.ListId, "'."));
     return { set: set2, name: [...names3][0] };
   });
   for (const { set: set2, name } of resolved)
@@ -720,7 +720,7 @@ async function validateNativeLookupListBindings(controls3, variables6, lists, si
     const refId = variable5?.Value?.valueKind === "String" ? variable5.Value.getString() : null;
     const ref = refId === null ? null : variables6.ListReferences?.find((item3) => item3?.Id === refId);
     if (!ref) {
-      issue3("LOOKUP_LIST_TARGET_INVALID", `${path}.addition-list`, "Lookup List addition-list must identify an existing Workflow List variable with a listref.");
+      issue3("LOOKUP_LIST_TARGET_INVALID", "".concat(path, ".addition-list"), "Lookup List addition-list must identify an existing Workflow List variable with a listref.");
       continue;
     }
     const listId = text15(attrs.get("listid"));
@@ -730,7 +730,7 @@ async function validateNativeLookupListBindings(controls3, variables6, lists, si
         sources2.set(listId, await readLookupSource(lists, listId, signal));
       source2 = sources2.get(listId) ?? null;
       if (source2 === null) {
-        issue3("LOOKUP_LIST_SOURCE_INVALID", `${path}.listid`, `Cannot verify the source fields of Lookup List '${listId}'.`);
+        issue3("LOOKUP_LIST_SOURCE_INVALID", "".concat(path, ".listid"), "Cannot verify the source fields of Lookup List '".concat(listId, "'."));
         continue;
       }
     }
@@ -738,19 +738,19 @@ async function validateNativeLookupListBindings(controls3, variables6, lists, si
       const mappingPath = mapping2.getPath(), targetId7 = text15(mapping2.get("RelationName"));
       const target6 = ref.Fields?.find((item3) => item3?.Id === targetId7);
       if (!target6) {
-        issue3("LOOKUP_LIST_TARGET_FIELD_INVALID", `${mappingPath}.RelationName`, `Field '${targetId7}' does not exist in receiving listref '${ref.Id}'.`);
+        issue3("LOOKUP_LIST_TARGET_FIELD_INVALID", "".concat(mappingPath, ".RelationName"), "Field '".concat(targetId7, "' does not exist in receiving listref '").concat(ref.Id, "'."));
         continue;
       }
       const flag3 = mapping2.get("RelationFieldIsMultiple")?.getValueKind(), multiple = targetMultiple(target6);
       if ((flag3 === "True" || flag3 === "False") && multiple !== null && flag3 === "True" !== multiple)
-        issue3("LOOKUP_LIST_TARGET_MULTIPLICITY_INVALID", `${mappingPath}.RelationFieldIsMultiple`, `RelationFieldIsMultiple must match receiving field '${target6.Id}'.`);
+        issue3("LOOKUP_LIST_TARGET_MULTIPLICITY_INVALID", "".concat(mappingPath, ".RelationFieldIsMultiple"), "RelationFieldIsMultiple must match receiving field '".concat(target6.Id, "'."));
       if (source2 === null)
         continue;
       const sourceName = text15(mapping2.get("FieldName")), field3 = source2.Fields?.find((item3) => item3?.FieldName === sourceName);
       if (!field3)
-        issue3("LOOKUP_LIST_SOURCE_FIELD_INVALID", `${mappingPath}.FieldName`, `Field '${sourceName}' does not exist in source list '${source2.ListId}'.`);
+        issue3("LOOKUP_LIST_SOURCE_FIELD_INVALID", "".concat(mappingPath, ".FieldName"), "Field '".concat(sourceName, "' does not exist in source list '").concat(source2.ListId, "'."));
       else if (sourceValueType(field3) !== target6.Type)
-        issue3("LOOKUP_LIST_TARGET_TYPE_INVALID", `${mappingPath}.RelationName`, `Source field '${sourceName}' of type '${field3.Type}' is incompatible with receiving field '${target6.Id}' of type '${target6.Type}'.`);
+        issue3("LOOKUP_LIST_TARGET_TYPE_INVALID", "".concat(mappingPath, ".RelationName"), "Source field '".concat(sourceName, "' of type '").concat(field3.Type, "' is incompatible with receiving field '").concat(target6.Id, "' of type '").concat(target6.Type, "'."));
     }
   }
   return issues;
@@ -823,7 +823,7 @@ function addContract(properties2, path, definition, includeAllProperties) {
   const nested2 = definition.get("properties");
   if (nested2 instanceof NativeJsonDomObject)
     for (const [name, child2] of nested2)
-      addContract(properties2, `${path}/${encode2(name)}`, child2, includeAllProperties);
+      addContract(properties2, "".concat(path, "/").concat(encode2(name)), child2, includeAllProperties);
 }
 function buildNativeControlToolContract(type2, configurations, includeAllProperties = false) {
   const properties2 = new NativeJsonDictionary(nativeControlPropertyContractJsonType);
@@ -832,9 +832,9 @@ function buildNativeControlToolContract(type2, configurations, includeAllPropert
       const attrs = node2?.get("properties")?.asObject();
       if (attrs !== void 0)
         for (const [key2, child2] of attrs)
-          addContract(properties2, `/attrs/${encode2(key2)}`, child2, includeAllProperties);
+          addContract(properties2, "/attrs/".concat(encode2(key2)), child2, includeAllProperties);
     } else if (!["id", "type", "children"].includes(name))
-      addContract(properties2, `/${encode2(name)}`, node2, includeAllProperties);
+      addContract(properties2, "/".concat(encode2(name)), node2, includeAllProperties);
   }
   if (!properties2.has("/nv_label"))
     properties2.add("/nv_label", property("string"));
@@ -868,7 +868,7 @@ function applyNativeControlToolPresentationDefaults(control, contract3 = null, e
   const label = readText2(nativeListObject(control).get("label"));
   if (explicitPaths?.has("/nv_label") !== true && readText2(control.get("nv_label")) === null) {
     const binding3 = readText2(control.get("binding"));
-    const value = binding3 !== null ? binding3.startsWith("field_") ? binding3 : `field_${binding3}` : label ?? `${readText2(control.get("type")) ?? ""}_${readText2(control.get("id")) ?? ""}`;
+    const value = binding3 !== null ? binding3.startsWith("field_") ? binding3 : "field_".concat(binding3) : label ?? "".concat(readText2(control.get("type")) ?? "", "_").concat(readText2(control.get("id")) ?? "");
     control.set("nv_label", NativeJsonDomValue.create(value, nativeJsonDomTypes.string, void 0, control.hashContext));
   }
   if (contract3 !== null && nativeListObject(contract3.Properties).has("/attrs/placeholder") && explicitPaths?.has("/attrs/placeholder") !== true) {
@@ -895,7 +895,7 @@ function applyNativeControlToolPresentationDefaults(control, contract3 = null, e
         "lookup",
         "lookup-list"
       ].includes(readText2(control.get("type")) ?? "");
-      attrs.set("placeholder", NativeJsonDomValue.create(chinese ? `${selection ? "请选择" : "请输入"}${label}` : `${selection ? "Select" : "Enter"} ${label}`, nativeJsonDomTypes.string, void 0, attrs.hashContext));
+      attrs.set("placeholder", NativeJsonDomValue.create(chinese ? "".concat(selection ? "请选择" : "请输入").concat(label) : "".concat(selection ? "Select" : "Enter", " ").concat(label), nativeJsonDomTypes.string, void 0, attrs.hashContext));
     }
   }
 }
@@ -973,9 +973,9 @@ function applyNativeControlToolOverrides(control, overrides2, contract3, require
       argument6("Control identity and children must be changed with the dedicated structural Tools.");
     const rules2 = nativeListObject(nativeListObject(contract3).Properties), found = rules2.get(path), rule = found === void 0 ? property("any") : nativeListObject(found);
     if (rule.IsCode)
-      argument6(`Control type '${contract3.Type ?? ""}' property '${path}' must be configured through control_configure_codein.`);
+      argument6("Control type '".concat(contract3.Type ?? "", "' property '").concat(path, "' must be configured through control_configure_codein."));
     if (seenPaths.has(path))
-      argument6(`Control type '${contract3.Type ?? ""}' has duplicate property path '${path}'.`);
+      argument6("Control type '".concat(contract3.Type ?? "", "' has duplicate property path '").concat(path, "'."));
     seenPaths.add(path);
     paths2.add(path);
     const value = normalizeNumericDefault(item3.getProperty("value"), path, contract3.Type, rule);
@@ -993,15 +993,15 @@ function applyNativeControlToolOverrides(control, overrides2, contract3, require
       continue;
     }
     if (path === "/attrs/lablay" && !isLabelLayout(value))
-      argument6(`Control type '${contract3.Type ?? ""}' property '/attrs/lablay' must use only default, side, or top as a device-aware value such as [null, "top"]. Use /displayLabel to show or hide a label.`);
+      argument6("Control type '".concat(contract3.Type ?? "", "' property '/attrs/lablay' must use only default, side, or top as a device-aware value such as [null, \"top\"]. Use /displayLabel to show or hide a label."));
     if (!isExpectedType(value, rule)) {
-      const expected = rule.ValueType === "enum" && rule.EnumValues !== null && rule.EnumValues.length > 0 ? `one of: ${rule.EnumValues.join(", ")}` : `a ${rule.ValueType ?? ""} value`;
-      argument6(`Control type '${contract3.Type ?? ""}' property '${path}' must be ${expected}.${rule.AllowDevice ? " Use a device-aware array such as [null, value] when configuring this property." : ""}`);
+      const expected = rule.ValueType === "enum" && rule.EnumValues !== null && rule.EnumValues.length > 0 ? "one of: ".concat(rule.EnumValues.join(", ")) : "a ".concat(rule.ValueType ?? "", " value");
+      argument6("Control type '".concat(contract3.Type ?? "", "' property '").concat(path, "' must be ").concat(expected, ".").concat(rule.AllowDevice ? " Use a device-aware array such as [null, value] when configuring this property." : ""));
     }
     NativeFormJsonPointer.SetElement(control, path, normalizeValue(value, rule, operations), hashContext);
   }
   validateNativeLookupControlRebind(control, previous, (propertyPath2) => {
-    const fieldPath = `/attrs/${propertyPath2}`;
+    const fieldPath = "/attrs/".concat(propertyPath2);
     return entries2.some((item3) => {
       const overridePath = item3.getProperty("path").getString() ?? "";
       return fieldPath === overridePath || fieldPath.startsWith(overridePath + "/") && NativeFormJsonPointer.Get(NativeJsonDomNode.parse(item3.getProperty("value").getRawText(), void 0, {}, hashContext), fieldPath.slice(overridePath.length), currentCulture) !== null;
@@ -1023,7 +1023,7 @@ function applyNativeControlToolOverrides(control, overrides2, contract3, require
         missing2.push(key2);
     }
     if (missing2.length > 0)
-      argument6(`Control type '${contract3.Type ?? ""}' requires properties: ${missing2.join(", ")}.`);
+      argument6("Control type '".concat(contract3.Type ?? "", "' requires properties: ").concat(missing2.join(", "), "."));
   }
 }
 
@@ -1222,7 +1222,7 @@ function* findNativeWorkflowNodeMarkedPaths(node2, path, marker2, primitives) {
   }
 }
 function readNativeWorkflowNodeBuildContract(content, type2, primitives) {
-  const schema3 = NativeJsonDomNode.parse(content, void 0, {}, primitives.HashContext)?.asObject() ?? fail6(`Schema for workflow node '${type2}' must be an object.`), controls3 = schema3.get("control_types")?.asArray();
+  const schema3 = NativeJsonDomNode.parse(content, void 0, {}, primitives.HashContext)?.asObject() ?? fail6("Schema for workflow node '".concat(type2, "' must be an object.")), controls3 = schema3.get("control_types")?.asArray();
   let declares = false;
   if (controls3 !== void 0) {
     for (const item3 of controls3)
@@ -1232,8 +1232,8 @@ function readNativeWorkflowNodeBuildContract(content, type2, primitives) {
       }
   }
   if (!declares)
-    fail6(`Schema for workflow node '${type2}' does not declare that node type.`);
-  const configuration2 = schema3.get("configurations")?.get("properties")?.asObject() ?? fail6(`Schema for workflow node '${type2}' has no configurations.properties contract.`), definitions = configuration2.get("properties")?.asObject() ?? fail6(`Schema for workflow node '${type2}' has no configurations.properties contract.`);
+    fail6("Schema for workflow node '".concat(type2, "' does not declare that node type."));
+  const configuration2 = schema3.get("configurations")?.get("properties")?.asObject() ?? fail6("Schema for workflow node '".concat(type2, "' has no configurations.properties contract.")), definitions = configuration2.get("properties")?.asObject() ?? fail6("Schema for workflow node '".concat(type2, "' has no configurations.properties contract."));
   const required3 = configuration2.get("required"), requiredProperties = [];
   if (required3 instanceof NativeJsonDomArray)
     for (const item3 of required3) {
@@ -1253,7 +1253,7 @@ function readNativeWorkflowNodeBuildContract(content, type2, primitives) {
   }
   const unknown2 = requiredProperties.filter((name) => !properties2.has(name));
   if (unknown2.length > 0)
-    fail6(`Schema for workflow node '${type2}' requires unknown properties: ` + unknown2.join(", "));
+    fail6("Schema for workflow node '".concat(type2, "' requires unknown properties: ") + unknown2.join(", "));
   return { Type: type2, Properties: properties2, RequiredProperties: requiredProperties };
 }
 var NativeWorkflowNodeExpressionKind;
@@ -1440,7 +1440,7 @@ var NativeServicePortalImagePolicy = class _NativeServicePortalImagePolicy {
   }
   Describe(field3) {
     const [pixels, types2] = this.Rules(field3);
-    return `Original inspected HTTPS image URL. Accepts ${types2.join(",")}; width/height each 1–${this.Primitives.FormatCurrentCultureInt32(pixels)} px; at most ${this.Primitives.FormatCurrentCultureInt32(nativeBuilderImageMaxSizeBytes)} bytes (10 MiB). Empty clears; omission preserves.`;
+    return "Original inspected HTTPS image URL. Accepts ".concat(types2.join(","), "; width/height each 1–").concat(this.Primitives.FormatCurrentCultureInt32(pixels), " px; at most ").concat(this.Primitives.FormatCurrentCultureInt32(nativeBuilderImageMaxSizeBytes), " bytes (10 MiB). Empty clears; omission preserves.");
   }
   Validate(fieldOrPortal, urlOrBaseline, previousOrImages, images = null) {
     if (typeof fieldOrPortal === "string")
@@ -1456,22 +1456,22 @@ var NativeServicePortalImagePolicy = class _NativeServicePortalImagePolicy {
       return;
     const uri2 = this.Primitives.TryCreateAbsoluteUri(url);
     if (!uri2.Success || this.Primitives.UriScheme(nativeListObject(uri2.Value)) !== "https")
-      invalid11(`Portal.${field3} requires an absolute HTTPS upload URL.`);
+      invalid11("Portal.".concat(field3, " requires an absolute HTTPS upload URL."));
     const matches6 = this.Primitives.DistinctImages(filterSequence(images, (image2) => nativeListObject(image2).Url === url));
     if (matches6.length !== 1)
-      invalid11(`Portal.${field3} requires exactly one original image inspection for this URL.`);
+      invalid11("Portal.".concat(field3, " requires exactly one original image inspection for this URL."));
     const image = nativeListObject(matches6[0]);
     if (!image.HasInspectionHash)
-      invalid11(`Portal.${field3} requires automatic original-file inspection.`);
+      invalid11("Portal.".concat(field3, " requires automatic original-file inspection."));
     const [pixels, types2] = this.Rules(field3);
     if (!types2.includes(image.MediaType))
-      invalid11(`Portal.${field3} supports ${types2.join(",")}.`);
+      invalid11("Portal.".concat(field3, " supports ").concat(types2.join(","), "."));
     const size = image.SizeBytes;
     if (size === null || size <= 0n || size > BigInt(nativeBuilderImageMaxSizeBytes))
-      invalid11(`Portal.${field3} image size is ${image.SizeBytes === null ? "unknown" : this.Primitives.FormatCurrentCultureInt64(image.SizeBytes)} bytes; allowed range is 1–${this.Primitives.FormatCurrentCultureInt32(nativeBuilderImageMaxSizeBytes)} bytes (10 MiB).`);
+      invalid11("Portal.".concat(field3, " image size is ").concat(image.SizeBytes === null ? "unknown" : this.Primitives.FormatCurrentCultureInt64(image.SizeBytes), " bytes; allowed range is 1–").concat(this.Primitives.FormatCurrentCultureInt32(nativeBuilderImageMaxSizeBytes), " bytes (10 MiB)."));
     const width = image.Width;
     if (width === null || width <= 0 || image.Height === null || image.Height <= 0 || image.Width > pixels || image.Height > pixels)
-      invalid11(`Portal.${field3} image dimensions are ${image.Width === null ? "unknown" : this.Primitives.FormatCurrentCultureInt32(image.Width)} x ${image.Height === null ? "unknown" : this.Primitives.FormatCurrentCultureInt32(image.Height)}; width/height must each be 1–${this.Primitives.FormatCurrentCultureInt32(pixels)} pixels (maximum ${this.Primitives.FormatCurrentCultureInt32(pixels)} x ${this.Primitives.FormatCurrentCultureInt32(pixels)}).`);
+      invalid11("Portal.".concat(field3, " image dimensions are ").concat(image.Width === null ? "unknown" : this.Primitives.FormatCurrentCultureInt32(image.Width), " x ").concat(image.Height === null ? "unknown" : this.Primitives.FormatCurrentCultureInt32(image.Height), "; width/height must each be 1–").concat(this.Primitives.FormatCurrentCultureInt32(pixels), " pixels (maximum ").concat(this.Primitives.FormatCurrentCultureInt32(pixels), " x ").concat(this.Primitives.FormatCurrentCultureInt32(pixels), ")."));
   }
 };
 
@@ -1655,7 +1655,7 @@ var NativeServicePortalDefinitionValidator = class {
   }
   static Require(valid, path, message) {
     if (!valid)
-      throw new NativeChildRuntimeError("InvalidDataException", `${path}: ${message}`);
+      throw new NativeChildRuntimeError("InvalidDataException", "".concat(path, ": ").concat(message));
   }
 };
 function invalid12(message) {
@@ -2511,7 +2511,7 @@ var NativeAppSettingsInputSchema = class _NativeAppSettingsInputSchema {
     return new NativeJsonDomArray(items);
   }
   Required(context3, section) {
-    return this.Document(context3, `schemas/app/${section}/schema.json`);
+    return this.Document(context3, "schemas/app/".concat(section, "/schema.json"));
   }
   Document(context3, path) {
     return this.Primitives.Query.SingleOrDefault(nativeListObject(nativeListObject(context3).ResourceSnapshot).Resources, (resource8) => nativeListObject(resource8).RelativePath === path)?.Content ?? (() => {
@@ -2592,7 +2592,7 @@ var NativeAppSettingsInputSchema = class _NativeAppSettingsInputSchema {
   Validate(context3, section, data2) {
     const request = this.Primitives.SerializeRequestDefault(section, data2);
     if (this.Primitives.GetUtf8ByteCount(request.getRawText()) > _NativeAppSettingsInputSchema.MaxInputBytes)
-      throw new NativeAppSettingsInputException("$.data", `Settings input must not exceed ${_NativeAppSettingsInputSchema.MaxInputBytes} UTF-8 bytes.`);
+      throw new NativeAppSettingsInputException("$.data", "Settings input must not exceed ".concat(_NativeAppSettingsInputSchema.MaxInputBytes, " UTF-8 bytes."));
     if (this.CountRecords(data2) > 200)
       throw new NativeAppSettingsInputException("$.data", "A settings batch must not contain more than 200 submitted records.");
     const result2 = compileNativeJsonSchemaRaw(this.Build(context3).toJsonString()).evaluateHierarchyText(request.getRawText());
@@ -2601,7 +2601,7 @@ var NativeAppSettingsInputSchema = class _NativeAppSettingsInputSchema {
         for (const detail of getNativeSchemaListDetails(result2))
           if (!detail.valid && Object.keys(detail.errors).length > 0)
             for (const message of Object.values(detail.errors))
-              yield `${detail.path}: ${message}`;
+              yield "".concat(detail.path, ": ").concat(message);
       })());
       const first = [];
       for (const issue3 of issues) {
@@ -2858,7 +2858,7 @@ function readSize(node2, propertyName2, primitives) {
   const decimal3 = value.tryGetValue(nativeJsonDomTypes.decimal);
   if (decimal3.success)
     return primitives.DecimalToDouble(decimal3.value);
-  throw new NativeChildRuntimeError("InvalidDataException", `Workflow node size.${propertyName2} must be numeric.`);
+  throw new NativeChildRuntimeError("InvalidDataException", "Workflow node size.".concat(propertyName2, " must be numeric."));
 }
 var nativeWorkflowNodeWidth = (node2, primitives) => readSize(node2, "width", primitives) ?? (["InclusiveGateway", "Connector"].includes(readNativeWorkflowNodeStencil(node2)) ? nativeWorkflowGatewayWidth : nativeWorkflowDefaultNodeWidth);
 function nativeWorkflowNodeHeight(node2, primitives) {
@@ -2969,7 +2969,7 @@ function findNativeWorkflowDirectTaskOutcomeRoutingErrors(nodes2, flows, aliases
     const taskType = text24(source2.get("properties")?.get("tasktype") ?? null) ?? text24(source2.get("properties")?.get("tasktype ") ?? null), value = flow.get("properties")?.get("conditioninfo"), conditions = value instanceof NativeJsonDomArray ? value : new NativeJsonDomArray([], void 0, flow.hashContext);
     const outcome = readNativeWorkflowTaskOutcomeCondition(conditions, primitives);
     if (readNativeWorkflowNodeStencil(target6) === "EndRejectEvent" && taskType === "approve" && outcome !== "Rejected")
-      errors.push(`SequenceFlow '${flowAlias ?? ""}' targets EndRejectEvent directly from task '${taskAlias ?? ""}', so an approval task route must use taskOutcome Rejected.`);
+      errors.push("SequenceFlow '".concat(flowAlias ?? "", "' targets EndRejectEvent directly from task '").concat(taskAlias ?? "", "', so an approval task route must use taskOutcome Rejected."));
   }
   for (const node2 of nativeListEnumerable(nodes2)) {
     if (!task(node2))
@@ -2993,7 +2993,7 @@ function findNativeWorkflowDirectTaskOutcomeRoutingErrors(nodes2, flows, aliases
           const id11 = text24(nativeListObject(flow.get("id")));
           return primitives.GetValueOrDefault(aliases2, id11, id11);
         }).sort((a, b) => a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1);
-        errors.push(`Task '${alias2 ?? ""}' has multiple SequenceFlows '${names3.map((value) => value ?? "").join("', '")}' gated only by the same taskOutcome ${outcome}. Add distinct business conditions or keep only one route. If one route represents rejection, create the source with tasktype 'approve' and use taskOutcome Rejected.`);
+        errors.push("Task '".concat(alias2 ?? "", "' has multiple SequenceFlows '").concat(names3.map((value) => value ?? "").join("', '"), "' gated only by the same taskOutcome ").concat(outcome, ". Add distinct business conditions or keep only one route. If one route represents rejection, create the source with tasktype 'approve' and use taskOutcome Rejected."));
       }
   }
   return [...new Set(errors)];

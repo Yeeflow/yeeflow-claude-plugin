@@ -1,14 +1,14 @@
 import "./main-part11.js";
-import { checkIdentity, asJson3, same26, privateDirectory, readPrivate, errorCode, atomicReplace, LocalWriter, connectionOf, validateNativeFilterFormulas, interruptedSubmission } from "./main-part6.js";
-import { text, exact, requireValue, deepFreeze, normalizedScopes, assertJson, NativeDesignPlanAgentTypes, int64, sha256, registeredTool, pinnedTool, object, matchesMcpEndpoint, isNativeHost, isMcpPermissionDenied, parseMcpBody, assertAkAgentSecretFree, validatePermissionConfiguration, ProtocolError, readNativeAkAgentDefinition, NativeAkAgentUpdatePlan, validateCompleteNativeAkAgentArtifact, compileNativeJsonSchemaRaw, prepareKnowledgeDefinition, compileNativeFilterOutputSchema, NativeJsonElement, collectNativeFilterFormulaExpressions, scopeAllows, prepareCompleteCustomServiceSave, prepareCustomServiceDefinitionSave, customServiceFromHost, validateCustomCode, prepareAkAgentCreate, prepareAkAgentUpdate, validatePermissionApplication, validateComponentPermissionSnapshot, permissionPrincipalKey, nativeNodeObject, completeNativeAkAgentSelectedSourceBindings, prepareCompleteNativeAkAgentSelectedSource, nativeJsonNodeDeepEquals, initializeCompleteNativeAkAgentListBindings, initializeCompleteNativeAkAgentDocumentSettings, validateHostModelOptions, prepareComponentPermissionChanges, canonicalJson, decodeUatLayoutMetadataRead, updateListMetadata, normalizeDataListFieldDefault, isNativeGuid, requireFixedResource, datePickerMode, configureDataListFields, validateSpecifiedDatePickerDefault, hasCalculatedFieldFormula, ListFieldFormulaError, validateDataListFieldRules, ordinalIgnoreCaseKey, validateCalculatedFieldFormulas, validateFormWire, compileJsonSchema, decodeNotification, evaluateListNotificationMetadata, validateNotificationDelivery, validateNotificationRules, encodeNotification, decodePublicForm, decodeUatMetadataReadV2, prepareCompletePublicFormUpdate, encodePublicForm, NativeChildRuntimeError, NativeChildAgentStartMode, trimBuilderWhitespace, isBuilderWhitespace, nativeTaskStep, NativeTaskStatus, NativeSuspendReason, NativeChildAgentSequence, nativeDataListMetadataJsonTypes, nativeControlFormulaArtifactJsonType, nativeContextScopeChainJsonType, emptyNativeContextScope, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, NativeAgentArtifactSource, resolveNativeWorkflowDelegatedIntent, tryCreateNativeWorkflowFormContextFrame, writeNativeWorkflowFormContextFrame, readNativeWorkflowFormContextFrame, NativeJsonParseError, readNativeContextFrame } from "./main-part0.js";
+import { checkIdentity, asJson3, same26, connectionOf, native_notification_generated_default, native_public_form_generated_default, interruptedSubmission } from "./main-part5.js";
+import { text, exact, requireValue, deepFreeze, normalizedScopes, assertJson, NativeDesignPlanAgentTypes, int64, sha256, registeredTool, pinnedTool, object, matchesMcpEndpoint, isNativeHost, isMcpPermissionDenied, parseMcpBody, assertAkAgentSecretFree, validatePermissionConfiguration, ProtocolError, readNativeAkAgentDefinition, NativeAkAgentUpdatePlan, validateCompleteNativeAkAgentArtifact, compileNativeJsonSchemaRaw, prepareKnowledgeDefinition, compileNativeFilterOutputSchema, NativeJsonElement, collectNativeFilterFormulaExpressions, scopeAllows, prepareCompleteCustomServiceSave, prepareCustomServiceDefinitionSave, customServiceFromHost, validateCustomCode, prepareAkAgentCreate, prepareAkAgentUpdate, validatePermissionApplication, validateComponentPermissionSnapshot, permissionPrincipalKey, nativeNodeObject, completeNativeAkAgentSelectedSourceBindings, prepareCompleteNativeAkAgentSelectedSource, nativeJsonNodeDeepEquals, initializeCompleteNativeAkAgentListBindings, initializeCompleteNativeAkAgentDocumentSettings, validateHostModelOptions, prepareComponentPermissionChanges, canonicalJson, decodeUatLayoutMetadataRead, updateListMetadata, normalizeDataListFieldDefault, isNativeGuid, requireFixedResource, datePickerMode, configureDataListFields, validateSpecifiedDatePickerDefault, hasCalculatedFieldFormula, ListFieldFormulaError, validateDataListFieldRules, ordinalIgnoreCaseKey, validateCalculatedFieldFormulas, validateFormWire, compileJsonSchema, decodeNotification, evaluateListNotificationMetadata, validateNotificationDelivery, validateNotificationRules, encodeNotification, decodePublicForm, decodeUatMetadataReadV2, prepareCompletePublicFormUpdate, encodePublicForm, NativeChildRuntimeError, NativeChildAgentStartMode, trimBuilderWhitespace, isBuilderWhitespace, nativeTaskStep, NativeTaskStatus, NativeSuspendReason, NativeChildAgentSequence, nativeDataListMetadataJsonTypes, __template, nativeControlFormulaArtifactJsonType, nativeContextScopeChainJsonType, emptyNativeContextScope, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, NativeAgentArtifactSource, resolveNativeWorkflowDelegatedIntent, tryCreateNativeWorkflowFormContextFrame, writeNativeWorkflowFormContextFrame, readNativeWorkflowFormContextFrame, NativeJsonParseError, readNativeContextFrame } from "./main-part0.js";
 import { contentHash, akAgentDefinitionFromCarrier, decodeAkAgentCarrier, checkBusinessComponentScope, readBusinessComponentDetail, readBusinessComponentContract, native_agent_copilot_generated_default, decodeKnowledgeDetail, encodeKnowledgeDetail, decodeCustomServiceDetail, encodeCustomServiceDetail, encodeAkAgentCandidate, comparePermissionSnapshot, compareNativeComponentPermissionReadback, decodePermissionApply, native_data_report_generated_default, readBusinessComponentSummaries, readBusinessCopilotDeployments, decodeBusinessIdAllocation, decodeNumericReceipt, validateResult } from "./main-part1.js";
 import { portalApprovedIntentHash, portalIntentOperation, portalExecutionScopeHash, acceptPortalIntentWrite, prepareApprovedPortalIntent, claimApprovedPortalIntent, verifySavedPortalSection, readBackUnknownPortalWrite, fixedAppEngineScope, executeApprovedAppPortalGrantReduction, executeApprovedAppPortalGrantMutation, executeApprovedPortalIntent } from "./main-part11.js";
 import { portalRequestHash, portalConnectionHash, observeUnknownPortalWrite, validateNativePortalGrantMutation } from "./main-part9.js";
+import { privateDirectory, readPrivate, errorCode, atomicReplace, LocalWriter, validateNativeFilterFormulas } from "./main-part6.js";
 import { native_workflow_generated_default, openCurrentResourceAuthority } from "./main-part2.js";
 import { native_bundle_generated_default, copilotDeploymentSaveToolHash, native_fields_generated_default, restoreResourceSnapshot } from "./main-part3.js";
 import { captureAkAgentCatalogEntry, akAgentResources } from "./main-part10.js";
 import { requireListOperation, listCurrentResources, readListFieldFormulaResources, formValidationFields } from "./main-part7.js";
-import { native_notification_generated_default, native_public_form_generated_default } from "./main-part5.js";
 import { notificationDelivery, completeFormResources, nativeChildConfigurationError, nativeChildNotNull, nativeChildArgument, nativeChildRequired, NativeAgentContextRuntime, NativeAgentContextRegistrationRuntime, appendNativeContextFrames, nativeExecutionStateError, createNativeContextFrame, replaceOrAppendNativeContextFrame, appendNativeContextFrame } from "./main-part8.js";
 
 
@@ -53,8 +53,8 @@ var ServicePortalIntentStore = class {
   }
   async path(identity2, approvalRef) {
     const directory = await privateDirectory(this.#directory);
-    const id2 = attemptId(identity2, approvalRef), attemptDirectory = await privateDirectory(`${directory}/${id2}`);
-    return { directory: attemptDirectory, path: `${attemptDirectory}/record.json`, id: id2 };
+    const id2 = attemptId(identity2, approvalRef), attemptDirectory = await privateDirectory("".concat(directory, "/").concat(id2));
+    return { directory: attemptDirectory, path: "".concat(attemptDirectory, "/record.json"), id: id2 };
   }
   async load(path, id2, identity2, approvalRef) {
     try {
@@ -279,7 +279,7 @@ var NATIVE_APP_REMINDER_READ_CONTRACTS = deepFreeze({
 function nativeListData(body, path) {
   const envelope = object(body, path);
   requireValue(envelope.Status === 0, "AppReminderNativeReadFailed", path);
-  return object(envelope.Data, `${path}.Data`);
+  return object(envelope.Data, "".concat(path, ".Data"));
 }
 async function queryNativeAppListReminders(host, app, input2, signal) {
   const scope2 = fixedAppEngineScope(app), query = fixedQuery(input2), { workflowKey } = query;
@@ -355,7 +355,7 @@ function nativeTarget(application) {
   return { appId: appId2, listSetId: int64(listSetId, "TargetApplication.ListSetID"), applicationId: listSetId };
 }
 function stageContext(context2, stage) {
-  return { ...context2, actionKey: `app-chat-copilot:${contentHash([context2.actionKey, stage])}` };
+  return { ...context2, actionKey: "app-chat-copilot:".concat(contentHash([context2.actionKey, stage])) };
 }
 async function readAppChatResourceDefinition(host, context2, input2, signal) {
   exact(input2, ["resourceType", "resourceId"], [], "resourceDefinition");
@@ -550,7 +550,7 @@ function nativeDefinition(carrier2, kind, schema) {
   const jsonText = (value, raw2, components) => "{" + Object.entries(value).map(([key2, value2]) => {
     const original = raw2[key2];
     const content = key2 === "Components" && components !== void 0 ? components : ["Draft", "Settings", "IconUrl", "Attr"].includes(key2) && typeof original === "string" ? original : JSON.stringify(value2);
-    return `${JSON.stringify(key2)}:${content}`;
+    return "".concat(JSON.stringify(key2), ":").concat(content);
   }).join(",") + "}";
   return readNativeAkAgentDefinition(jsonText(definition, carrier2, "[" + definition.Components.map((item, index) => jsonText(item, carrier2.Components[index])).join(",") + "]"));
 }
@@ -699,7 +699,7 @@ async function prepareScopedCustomServiceSave(context2, input2, signal) {
   const prior = baselineFor(context2, "CustomService", input2.resourceId, input2);
   const authority = await openCurrentResourceAuthority(context2.catalog, signal);
   const resource = await authority.read("schemas/app/custom-service/schema.json", context2.allowedScopes, signal);
-  const applicationCategory = `${context2.scope.appId}_${context2.scope.listSetId}`;
+  const applicationCategory = "".concat(context2.scope.appId, "_").concat(context2.scope.listSetId);
   const baseline = prior && decodeCustomServiceDetail(prior, schema);
   const saveContext = {
     applicationCategory,
@@ -2116,7 +2116,7 @@ function patchExistingListFields(fields, patches, resources) {
       const control = String(original.Type);
       requireValue(/^[a-z][a-z0-9_-]*$/.test(control), "InvalidFieldType", control);
       requireValue(patch.formula === void 0 || control === "calculated-column", "ExistingFieldFormulaUnsupported", id2);
-      const schema = object(JSON.parse(requireFixedResource(resources, `schemas/datalist/field/${control}/schema.json`, "Schema").content), "schema");
+      const schema = object(JSON.parse(requireFixedResource(resources, "schemas/datalist/field/".concat(control, "/schema.json"), "Schema").content), "schema");
       const properties2 = object(object(object(schema.configurations, "configurations").Rules, "Rules").properties, "properties");
       for (const key2 of Object.keys(requested))
         requireValue(Object.hasOwn(properties2, key2), "UnsupportedFieldPresentation", key2);
@@ -2231,7 +2231,7 @@ async function buildNativeListMaintenance(input2, reads, source3, current, signa
     }
     for (const fieldType of fieldTypes) {
       requireValue(typeof fieldType === "string" && /^[a-z][a-z0-9_-]*$/.test(fieldType), "ExistingFieldNotWritable", "fieldPatch");
-      const path = `schemas/datalist/field/${fieldType}/schema.json`;
+      const path = "schemas/datalist/field/".concat(fieldType, "/schema.json");
       const resource = await catalog.get(path, signal);
       requireValue(resource?.kind === "Schema", "MissingFieldSchema", path);
       resources.push({ relativePath: resource.relativePath, content: resource.content, contentHash: resource.contentHash, kind: resource.kind });
@@ -2593,7 +2593,7 @@ var NativeListWriteJournal = class _NativeListWriteJournal {
   }
   path(identity2, stepKey) {
     checkIdentity(identity2);
-    return join17(this.directory, `${contentHash(asJson3({ runId: identity2.runId, stepKey: text(stepKey, "stepKey") }))}.json`);
+    return join17(this.directory, "".concat(contentHash(asJson3({ runId: identity2.runId, stepKey: text(stepKey, "stepKey") })), ".json"));
   }
   async read(path) {
     try {
@@ -2658,8 +2658,7 @@ function initialDraft(context2, mode, identity2) {
     case NativeChildAgentStartMode.ExecuteApprovedPlan:
       return null;
     default:
-      throw new NativeChildRuntimeError("ArgumentOutOfRangeException", `Unknown child Agent start mode. (Parameter 'startMode')
-Actual value was ${mode}.`, null, "startMode");
+      throw new NativeChildRuntimeError("ArgumentOutOfRangeException", "Unknown child Agent start mode. (Parameter 'startMode')\nActual value was ".concat(mode, "."), null, "startMode");
   }
 }
 function serializeResume(context2, value) {
@@ -2677,7 +2676,7 @@ async function createNativeChildAgentSequence(context2, requests, signal) {
   for (let index = 0; index < requests.length; index++) {
     const request = requests[index];
     if (request == null)
-      nativeChildArgument(`Child Agent request at index '${index}' is null.`, "requests");
+      nativeChildArgument("Child Agent request at index '".concat(index, "' is null."), "requests");
     nativeChildRequired(request.AgentType, "AgentType");
     const agentType = trimBuilderWhitespace(request.AgentType);
     nativeChildRequired(request.UserMessage, "UserMessage");
@@ -2743,64 +2742,14 @@ var requestTitleSchema = JSON.stringify({
 var fieldListType = { kind: "array", element: nativeDataListMetadataJsonTypes.DataListFieldMetadata, collection: "System.Collections.Generic.List`1" };
 
 // dist/runtime/native-data-filter-schema.js
-var knowledgeSchema = String.raw`{"type":"object","additionalProperties":false,"required":["path","requirement"],"properties":{
-  "path":{"type":"string","description":"Exact filterTargets.path returned by app_knowledge_prepare."},
-  "mode":{"type":"string","enum":["auto","create","modify","replace","append","delete"]},
-  "requirement":{"description":"Pass the complete approved filter intent in natural language, including OR/AND and expression requirements unchanged. Use [] only to clear.","anyOf":[{"type":"string","minLength":1},{"type":"array","maxItems":0}]}
-}}`;
-var baseSchema = String.raw`{
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["configuration"],
-  "properties": {
-    "configuration": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["logic", "filters"],
-      "properties": {
-        "logic": { "type": "string", "enum": ["and", "or"], "description": "Logical operator between root filters. The first persisted filter is always and." },
-        "filters": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/filter" } }
-      }
-    }
-  },
-  "$defs": {
-    "filter": {
-      "oneOf": [
-        { "$ref": "#/$defs/leaf" },
-        { "$ref": "#/$defs/group" }
-      ]
-    },
-    "leaf": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["field", "operator"],
-      "properties": {
-        "field": { "type": "string", "minLength": 1, "maxLength": 128, "description": "Trusted data-source FieldName." },
-        "operator": { "type": "string", "enum": ["equals", "lessThanOrEqual", "greaterThanOrEqual", "greaterThan", "lessThan", "notEqual", "empty", "notEmpty", "startsWith", "in", "contains", "isCurrentUser", "containsCurrentUser", "endsWith", "between", "notIn", "notContains"], "description": "Semantic comparison operator. Use these names, never persisted numeric op codes. Examples: greaterThanOrEqual means >=, greaterThan means >, in means IN." },
-        "staticValue": { "description": "Semantic fixed right operand. IN and NOT IN require an array; BETWEEN requires { start, end }." },
-        "formulaRequirement": { "type": "string", "minLength": 1, "maxLength": 20000, "description": "Business requirement for a Formula right operand." },
-        "aiLabel": { "type": "string", "minLength": 1, "description": "AIAgent Query Items only: label for an AI-generated right operand; pair with aiDescription." },
-        "aiDescription": { "type": "string", "minLength": 1, "description": "AIAgent Query Items only: description for an AI-generated right operand; pair with aiLabel." }
-      },
-      "allOf": [
-        {
-          "not": { "required": ["staticValue", "formulaRequirement"] }
-        }
-      ]
-    },
-    "group": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["logic", "conditions"],
-      "properties": {
-        "logic": { "type": "string", "enum": ["and", "or"], "description": "Logical operator between this group's direct leaf conditions." },
-        "conditions": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "$ref": "#/$defs/leaf" } }
-      }
-    }
-  }
-}`;
-var sourceSchema = String.raw`{"type":"object","additionalProperties":false,"required":["listId","fields"],"description":"Trusted source identity and fields supplied by the user or task. Takes precedence over target bindings and is used without source verification or a host metadata lookup. Preserve exact FieldName and rules. Type is optional: standard TextN, DatetimeN, DecimalN, BigintN, BitN and system FieldNames determine the storage type. Preserve an explicitly supplied control type; do not ask for type when FieldName determines storage type.","properties":{"listId":{"type":"string","minLength":1},"fields":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["fieldName","rules"],"properties":{"fieldName":{"type":"string","minLength":1},"internalName":{"type":"string"},"displayName":{"type":"string"},"type":{"type":"string","minLength":1},"rules":{"type":"object"}}}}}}`;
-var anyOfSchema = String.raw`[{"required":["configuration"]},{"required":["path","requirement"]},{"required":["alias","requirement"]}]`;
+var _a;
+var knowledgeSchema = String.raw(_a || (_a = __template(['{"type":"object","additionalProperties":false,"required":["path","requirement"],"properties":{\n  "path":{"type":"string","description":"Exact filterTargets.path returned by app_knowledge_prepare."},\n  "mode":{"type":"string","enum":["auto","create","modify","replace","append","delete"]},\n  "requirement":{"description":"Pass the complete approved filter intent in natural language, including OR/AND and expression requirements unchanged. Use [] only to clear.","anyOf":[{"type":"string","minLength":1},{"type":"array","maxItems":0}]}\n}}'])));
+var _b;
+var baseSchema = String.raw(_b || (_b = __template(['{\n  "type": "object",\n  "additionalProperties": false,\n  "required": ["configuration"],\n  "properties": {\n    "configuration": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": ["logic", "filters"],\n      "properties": {\n        "logic": { "type": "string", "enum": ["and", "or"], "description": "Logical operator between root filters. The first persisted filter is always and." },\n        "filters": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/filter" } }\n      }\n    }\n  },\n  "$defs": {\n    "filter": {\n      "oneOf": [\n        { "$ref": "#/$defs/leaf" },\n        { "$ref": "#/$defs/group" }\n      ]\n    },\n    "leaf": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": ["field", "operator"],\n      "properties": {\n        "field": { "type": "string", "minLength": 1, "maxLength": 128, "description": "Trusted data-source FieldName." },\n        "operator": { "type": "string", "enum": ["equals", "lessThanOrEqual", "greaterThanOrEqual", "greaterThan", "lessThan", "notEqual", "empty", "notEmpty", "startsWith", "in", "contains", "isCurrentUser", "containsCurrentUser", "endsWith", "between", "notIn", "notContains"], "description": "Semantic comparison operator. Use these names, never persisted numeric op codes. Examples: greaterThanOrEqual means >=, greaterThan means >, in means IN." },\n        "staticValue": { "description": "Semantic fixed right operand. IN and NOT IN require an array; BETWEEN requires { start, end }." },\n        "formulaRequirement": { "type": "string", "minLength": 1, "maxLength": 20000, "description": "Business requirement for a Formula right operand." },\n        "aiLabel": { "type": "string", "minLength": 1, "description": "AIAgent Query Items only: label for an AI-generated right operand; pair with aiDescription." },\n        "aiDescription": { "type": "string", "minLength": 1, "description": "AIAgent Query Items only: description for an AI-generated right operand; pair with aiLabel." }\n      },\n      "allOf": [\n        {\n          "not": { "required": ["staticValue", "formulaRequirement"] }\n        }\n      ]\n    },\n    "group": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": ["logic", "conditions"],\n      "properties": {\n        "logic": { "type": "string", "enum": ["and", "or"], "description": "Logical operator between this group\'s direct leaf conditions." },\n        "conditions": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "$ref": "#/$defs/leaf" } }\n      }\n    }\n  }\n}'])));
+var _c;
+var sourceSchema = String.raw(_c || (_c = __template(['{"type":"object","additionalProperties":false,"required":["listId","fields"],"description":"Trusted source identity and fields supplied by the user or task. Takes precedence over target bindings and is used without source verification or a host metadata lookup. Preserve exact FieldName and rules. Type is optional: standard TextN, DatetimeN, DecimalN, BigintN, BitN and system FieldNames determine the storage type. Preserve an explicitly supplied control type; do not ask for type when FieldName determines storage type.","properties":{"listId":{"type":"string","minLength":1},"fields":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["fieldName","rules"],"properties":{"fieldName":{"type":"string","minLength":1},"internalName":{"type":"string"},"displayName":{"type":"string"},"type":{"type":"string","minLength":1},"rules":{"type":"object"}}}}}}'])));
+var _d;
+var anyOfSchema = String.raw(_d || (_d = __template(['[{"required":["configuration"]},{"required":["path","requirement"]},{"required":["alias","requirement"]}]'])));
 
 // dist/runtime/native-form-context.js
 var ns2 = "Akmii.AIBuilder.Engine.Context.";

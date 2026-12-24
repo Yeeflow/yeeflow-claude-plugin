@@ -1,5 +1,5 @@
 import "./main-part10.js";
-import { checkIdentity, connectionOf, same26, fixRequest, asJson3, currentAttempt, workflowLifecycleSummary, dependsOn, nextWorkflowLifecyclePhase, workflowLifecycleCallData, LocalWriter, readPrivate, errorCode, atomicReplace, privateDirectory } from "./main-part6.js";
+import { checkIdentity, connectionOf, same26, fixRequest, asJson3, currentAttempt, workflowLifecycleSummary, dependsOn, nextWorkflowLifecyclePhase, workflowLifecycleCallData } from "./main-part5.js";
 import { deepFreeze, requireValue, candidate, normalizedScopes, scopeAllows, isScheduledWorkflowExecutionInput, registeredTool, scheduledDraftContractHash, assertJson, prepareScheduledWorkflow, parseMcpBody, validateCustomCode, exact, contentDigest, readControlSchemaBehavior, object, validateWorkflowPermissionSnapshot, text, sha256, normalizeApprovalComponentRead, WORKFLOW_LIFECYCLE_TOOLS, pinnedTool, int64, matchesMcpEndpoint, isNativeHost, decodeDashboardCarrier, requireDashboardCarrierSourceExtension, prepareDashboardPageUpdate, decodeFormReportCarrier, native_form_report_generated_default, workflowIdentifier, formReportViewSample, formReportListViewSample, canonicalJson, isBuilderWhitespace, trimBuilderWhitespace, PORTAL_SETTINGS_RESOURCE_PATHS } from "./main-part0.js";
 import { NativeWorkflowAdapter } from "./main-part8.js";
 import { workflowSaveContractHash, workflowSaveToolHash, WORKFLOW_NATIVE_SAVE_BINDING, WORKFLOW_EXECUTION_BINDING, workflowExecutionArguments, issueWorkflowExecutionAuthority, createCatalogSnapshot, restoreCatalogSnapshot, workflowPrincipalFromReads, workflowNativeSaveResponse, workflowSimulationResponse, LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowExecutionArguments, listWorkflowSaveResponse, captureAppPluginPublication, withWorkflowDraftEditAuthority, workflowPrincipalFromCurrentUser, assertCliRelease, native_fields_generated_default } from "./main-part3.js";
@@ -8,6 +8,7 @@ import { contentHash, DASHBOARD_SAVE_BINDING, prepareDashboardSave, validateDash
 import { readStandaloneApprovalWorkflowResources, readCompleteWorkflowResources } from "./main-part7.js";
 import { listWorkflowBundleResources, NativeScheduledWorkflowAdapter, scheduledWorkflowScopes, scheduledWorkflowDraftResources, validateNativePortalGrantMutation, validatePortalInitialize, portalSectionRead, portalConnectionHash, portalRequestHash, preparePortalInitialize, portalDomainCheck, portalSummaryRead, observePortalSummary, portalInfoRead, preparePortalInfoUpdate, portalDashboardRead, portalGrantListRead, prepareNativePortalGrantMutation, portalResourceTarget, preparePortalSectionUpdate, observeUnknownPortalWrite, observePortalWrite, comparePortalWriteReadback, portalListOperationBits } from "./main-part9.js";
 import { NativeDataReportAdapter, NativeDashboardAdapter, captureDashboardCatalogEntry, dashboardPageResources, dashboardScopes, NativeAgentAdapter, NativeCopilotAdapter, captureAkAgentCatalogEntry, akAgentResources, akAgentScopes, withWorkflowHostAction, recordWorkflowPublication, verifyWorkflowPublicationBaseline, ensureNoWorkflowPublicationClaim, projectDashboardTableSource, projectDataReportGraphSource, formReportResources, projectFormReportSource } from "./main-part10.js";
+import { LocalWriter, readPrivate, errorCode, atomicReplace, privateDirectory } from "./main-part6.js";
 
 
 // dist/runtime/native-workflow-store.js
@@ -2123,7 +2124,7 @@ var DataReportPublicationStore = class {
   }
   path(identity2, target2) {
     const { environment, endpoint: endpoint2 } = identity2;
-    return join13(this.store.directory, `data-report-publication-${contentHash(asJson3({ environment, endpoint: endpoint2, target: target2 }))}.json`);
+    return join13(this.store.directory, "data-report-publication-".concat(contentHash(asJson3({ environment, endpoint: endpoint2, target: target2 })), ".json"));
   }
   async load(identity2, target2) {
     const path = this.path(identity2, target2);
@@ -3018,7 +3019,7 @@ var text3 = { type: "string", minLength: 1 };
 var runId = { type: "string", pattern: "^[1-9][0-9]*$" };
 var scalar = { type: ["number", "string"] };
 var schemaObject = (properties2, required3 = []) => ({ type: "object", additionalProperties: false, properties: properties2, ...required3.length ? { required: required3 } : {} });
-var reference = (name) => ({ $ref: `#/$defs/${name}` });
+var reference = (name) => ({ $ref: "#/$defs/".concat(name) });
 var edgeValues = schemaObject({ top: scalar, right: scalar, bottom: scalar, left: scalar });
 var edgeSlot = { anyOf: [reference("edgeValues"), { type: "null" }] };
 var units2 = { type: ["string", "null"] };

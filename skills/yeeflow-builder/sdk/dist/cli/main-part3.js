@@ -1911,7 +1911,7 @@ function hostContext(reads, target2, fields, publication2) {
     assertJson(field);
     const system = list_workflow_native_codec_generated_default.systemFieldSentinels.find((value2) => value2.FieldID === field.FieldID);
     const id2 = system ? system.FieldID : int64(field.FieldID, "FieldID");
-    requireValue(!seen.has(id2), "BundleHostFieldMismatch", `FieldID=${id2}, duplicate FieldID`);
+    requireValue(!seen.has(id2), "BundleHostFieldMismatch", "FieldID=".concat(id2, ", duplicate FieldID"));
     if (system) {
       const sentinel = system;
       const differences = [.../* @__PURE__ */ new Set([...Object.keys(field), ...Object.keys(sentinel)])].sort().filter((key2) => {
@@ -1919,9 +1919,9 @@ function hostContext(reads, target2, fields, publication2) {
           return false;
         return !Object.hasOwn(field, key2) || !Object.hasOwn(sentinel, key2) || !same23(field[key2], sentinel[key2]);
       });
-      requireValue(differences.length === 0, "BundleHostFieldMismatch", `FieldID=${id2}, properties=${differences.join(",")}`);
+      requireValue(differences.length === 0, "BundleHostFieldMismatch", "FieldID=".concat(id2, ", properties=").concat(differences.join(",")));
     } else {
-      requireValue(field.ListID === target2.listId, "BundleHostFieldMismatch", `FieldID=${id2}, properties=ListID`);
+      requireValue(field.ListID === target2.listId, "BundleHostFieldMismatch", "FieldID=".concat(id2, ", properties=ListID"));
     }
     seen.add(id2);
     return field;
@@ -2785,9 +2785,7 @@ import { join as join2, resolve as resolve2 } from "node:path";
 // dist/runtime/compact-profiles.js
 var prefix = "<!-- builder-catalog-profile-v1 ";
 function profileReference(agentType, resourceVersion, profile) {
-  return `${prefix}${agentType} ${resourceVersion} ${profile.contentHash} ${profile.length} -->
-Read this profile via \`builder profile\` with builderAgentType \`${agentType}\`.
-`;
+  return "".concat(prefix).concat(agentType, " ").concat(resourceVersion, " ").concat(profile.contentHash, " ").concat(profile.length, " -->\nRead this profile via `builder profile` with builderAgentType `").concat(agentType, "`.\n");
 }
 async function readProfile(catalog, agentType, root, relativePath, signal, expected) {
   const file = await catalog.fileCache.read({
@@ -2800,7 +2798,7 @@ async function readProfile(catalog, agentType, root, relativePath, signal, expec
   let document = { content: file.content, contentHash: file.contentHash, length: file.length };
   if (file.content.startsWith(prefix)) {
     const host = relativePath.split("/")[1];
-    requireValue(isNativeHost(host) && relativePath === `host-profiles/${host}/current/${agentType}.md`, "CurrentResourceProfileMismatch", relativePath);
+    requireValue(isNativeHost(host) && relativePath === "host-profiles/".concat(host, "/current/").concat(agentType, ".md"), "CurrentResourceProfileMismatch", relativePath);
     const { instructions: content } = await catalog.resolveBuilderInstructions(agentType, signal);
     document = { content, contentHash: resourceDigest(content), length: Buffer.byteLength(content) };
     requireValue(file.content === profileReference(agentType, catalog.lock.resourceVersion, document), "CurrentResourceProfileMismatch", relativePath);
@@ -3037,7 +3035,7 @@ async function loadCliRelease(packageRoot) {
   const agentTypes = new Set(authority.manifest.agents.map((agent) => agent.agentType));
   const currentLock = canonicalReleaseJson(authority.release);
   for (const bundle of resources.bundles) {
-    requireValue(agentTypes.delete(bundle.agentType) && /^[A-Za-z][A-Za-z0-9_-]*$/.test(bundle.agentType) && canonicalReleaseJson(bundle.release) === currentLock && bundle.profile.relativePath === `host-profiles/${release.host}/current/${bundle.agentType}.md` && Number.isSafeInteger(bundle.profile.length) && bundle.profile.length > 0, "CurrentResourceProfileMismatch", "resources");
+    requireValue(agentTypes.delete(bundle.agentType) && /^[A-Za-z][A-Za-z0-9_-]*$/.test(bundle.agentType) && canonicalReleaseJson(bundle.release) === currentLock && bundle.profile.relativePath === "host-profiles/".concat(release.host, "/current/").concat(bundle.agentType, ".md") && Number.isSafeInteger(bundle.profile.length) && bundle.profile.length > 0, "CurrentResourceProfileMismatch", "resources");
     sha256(bundle.profile.contentHash, bundle.profile.relativePath);
   }
   requireValue(agentTypes.size === 0, "CurrentResourceProfileMismatch", "resources");

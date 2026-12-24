@@ -2,16 +2,17 @@
 import "./main-part13.js";
 import { requireValue, deepFreeze, assertJson, exact, isNativeHost, sha256, text, matchesMcpEndpoint, registeredTool, object, int64, canonicalJson, prepareLocalApprovalWorkflow, FormMutationError, ProtocolError, NativeFileHostAdapter, CodexHostAdapter, product, ListFieldFormulaError } from "./main-part0.js";
 import { cliReleaseRoot, currentCliResourceCatalog, createResourceSnapshot, isAtomicNativeConnection, assertCliRelease, captureAppPluginPublication, cliObjectPlanPublication, cliReleaseStatus, isNewResourcePreparation, currentCliResourceSource, verifyCliPreparationResources, decodeListWorkflowDefinition, composeForm, currentCliResourceSnapshot, loadCliRelease } from "./main-part3.js";
-import { same26, checkIdentity, asJson3, currentAttempt, connectionOf, managedUpdateInputs, managedUpdate, checkPlannedUpdate, workflowLifecycleSummary, requireListTarget, isDashboardFieldPath, canonicalLocalPath, createRuntimeLogger } from "./main-part6.js";
+import { same26, checkIdentity, asJson3, currentAttempt, connectionOf, workflowLifecycleSummary, requireListTarget } from "./main-part5.js";
 import { prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore } from "./main-part12.js";
 import { contentHash, LocalResourceCatalog, ClaudeCodeHostAdapter, ExecutionObservation } from "./main-part1.js";
-import { LocalStepStore, readCompleteWorkflowExpressionResources, readCompleteWorkflowResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, ListCoordinator, NativeViewAdapter, schemaValidationDiagnostic } from "./main-part7.js";
+import { LocalStepStore, managedUpdateInputs, managedUpdate, checkPlannedUpdate, isDashboardFieldPath, canonicalLocalPath, createRuntimeLogger } from "./main-part6.js";
 import { portalRequestHash, portalConnectionHash, portalSummaryRead, portalInfoRead, portalSectionRead, previewPortalMenuAccess, ComponentPermissionStoreAdapter, NativeScheduledWorkflowAdapter, NativeAppAdapter, NativeWorkflowBundleAdapter, preflightListFields, publishedListCreatePreflight, AppCoordinator, listCreateContinuation, verifyListCreate, prepareStandardListChild, NativeBasicListAdapter, reconcileListDefault, reconcileListFields, claimNextListWrite, acceptNextListWrite, listRunPreparationUpgrade, NativePublicFormAdapter, PublicFormBaselineReader } from "./main-part9.js";
 import { portalExecutionScopeHash, WORKFLOW_SAVE_HOST_COMMAND, WORKFLOW_LIFECYCLE_HOST_COMMAND, WorkflowHostExecutor, workflowDraftMcpAccess, NativeWorkflowDraftEditStoreAdapter, fixedAppEngineScope, validatePublishedCustomCode, NativeListWorkflowStoreAdapter, NativeWorkflowStoreAdapter, NativeAgentStoreAdapter, NativeCopilotStoreAdapter, NativeDashboardStoreAdapter, DATA_REPORT_PUBLICATION_CONTRACTS, DataReportPublicationStore, NativeDataReportStoreAdapter, NativeScheduledWorkflowStoreAdapter, buildBuilderInstructionProfile, readBuilderControlSchemaBehavior } from "./main-part11.js";
 import { SCHEDULED_PUBLICATION_COMMANDS, WORKFLOW_PUBLISH_COMMAND, WORKFLOW_PUBLICATION_STATUS_COMMAND, ScheduledWorkflowPublicationStore, WorkflowPublicationStore, OBJECT_PLAN_COMMAND_INPUTS, runCreationPlan, executeObjectPlanCommand, editPublicForm, creationExecution, cliRunDirectory, NativeAgentAdapter, NativeCopilotAdapter, NativeDashboardAdapter, inspectDataReportGraphSource, NativeDataReportAdapter, NativeFormReportStoreAdapter, NativeFormReportAdapter, RealSourceFormReportAdapter, NativeDocumentLibraryAdapter, NativeAppStoreAdapter, currentDocumentSnapshotSource, DashboardResourceScopeDenied } from "./main-part10.js";
+import { readCompleteWorkflowExpressionResources, readCompleteWorkflowResources, diagnosticLogs, diagnosticStatus, diagnosticRun, exportDiagnostics, ListCoordinator, NativeFieldsAdapter, NativeViewAdapter, schemaValidationDiagnostic } from "./main-part7.js";
 import { evaluateStandaloneWorkflowExpression, readWorkflowResource, prepareCurrentDataReportGraphSave, prepareCurrentDataReportGraph, FormReportParentStatusError } from "./main-part2.js";
 import { SCOPED_REPORT_LIFECYCLE_INPUTS, AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, executeScopedReportLifecycle, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL } from "./main-part13.js";
-import { notificationAuthorityFromPublication, initializeCurrentWorkflowDefinition, evaluateCurrentWorkflowFormula, NativeWorkflowAdapter, NativeFieldsAdapter, NativeFormAdapter, NativeNotificationAdapter, NotificationBaselineReader } from "./main-part8.js";
+import { notificationAuthorityFromPublication, initializeCurrentWorkflowDefinition, evaluateCurrentWorkflowFormula, NativeWorkflowAdapter, NativeFormAdapter, NativeNotificationAdapter, NotificationBaselineReader } from "./main-part8.js";
 
 
 // dist/cli/list-write-lifecycle.js
@@ -551,9 +552,9 @@ async function executeStandaloneWorkflowExpression(raw2, release, signal) {
   const submission = { expressionMode, segments: structuredClone(segments) };
   requireValue(Array.isArray(frames), "ExpressionContextMismatch", "workflowExpression.frames");
   const context2 = frames.map((value, index) => {
-    const frame2 = exact(value, ["kind"], ["data", "objectKey"], `workflowExpression.frames[${index}]`);
+    const frame2 = exact(value, ["kind"], ["data", "objectKey"], "workflowExpression.frames[".concat(index, "]"));
     const { kind, data: data3, objectKey } = frame2;
-    requireValue(typeof kind === "string" && kind.length > 0 && (objectKey === void 0 || objectKey === null || typeof objectKey === "string"), "ExpressionContextMismatch", `workflowExpression.frames[${index}]`);
+    requireValue(typeof kind === "string" && kind.length > 0 && (objectKey === void 0 || objectKey === null || typeof objectKey === "string"), "ExpressionContextMismatch", "workflowExpression.frames[".concat(index, "]"));
     if (data3 !== void 0)
       assertJson(data3);
     return { kind, ...objectKey !== void 0 ? { objectKey } : {}, ...data3 !== void 0 ? { data: structuredClone(data3) } : {} };
@@ -2326,7 +2327,8 @@ async function executeCommand(command, input2, projectRoot, logger, release, sig
     return { ...summary(run), preparedView: prepared2.kind === "PreparedView" ? prepared2.view : null, fixedRequest: prepared2.request };
   }
   if (command === "run resume") {
-    const { writerOwnerId, recoveryToken: legacyOwnerId } = input2;
+    const { writerOwnerId } = input2;
+    const legacyOwnerId = input2.recoveryToken;
     requireValue(writerOwnerId === void 0 || legacyOwnerId === void 0 || writerOwnerId === legacyOwnerId, "WriterRecoveryIdentityMismatch", "writerOwnerId");
     const ownerId = writerOwnerId ?? legacyOwnerId;
     if (ownerId !== void 0)

@@ -1,12 +1,12 @@
 import "./main-part8.js";
 import { deepFreeze, requireValue, normalizedScopes, scopeAllows, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowResources, validateScheduledWorkflowConstructionResources, isNativeHost, matchesMcpEndpoint, ProtocolError, assertJson, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, exact, sha256, object, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, LIST_WORKFLOW_RESOURCE_PATHS, requireFixedResources, prepareListWorkflowBundle, prepareListWorkflowBundleUpdate, rebuildListWorkflowBundleCreate, parseMcpBody, decodePublicForm, registeredTool, isFieldWriteAcknowledgement, decodeUatMetadataReadV2, encodePublicForm, validateFormWire, text, prepareCompletePublicForm, preparePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, int64, candidate, prepareBasicList, encodeBasicList, dataListLookupSourceIssue, collectFieldLookupBindings, allocateStandardListDefaultFormControls, NativeJsonElement, nativeJsonNodeDeepEquals, NativeServicePortalDefinitionValidator, NativeServicePortalResourceConstants, canonicalJson, product, isMcpPermissionDenied, verifyPortalBasicPatch, preparePortalSettings, native_app_generated_default, APP_SCHEMA_PATHS, prepareAppCreate, encodeApp, prepareAppSettings, prepareAppResources, encodeAppResources, PORTAL_SETTINGS_RESOURCE_PATHS, assertResourceReleaseIdentity, topologicalOrder, validateAppWorkspace, validateAppIdentity } from "./main-part0.js";
 import { native_scheduled_workflow_generated_default, openCurrentResourceAuthority, captureCatalogLock, validateScheduledCreateReads, prepareNativeScheduledRename, scheduledNativeContractHash, prepareNativeScheduledCreate, prepareNativeScheduledCarrierRename, prepareScheduledDraftEdit, scheduledConstructionFactsHash, native_basic_list_generated_default, basic_list_execution_generated_default } from "./main-part2.js";
-import { checkConnection, same26, checkIdentity, currentAttempt, requireListTarget, privateDirectory, LocalWriter, readPrivate, errorCode, asJson3, atomicReplace, fixRequest, connectionOf, interruptedSubmission, parseEnvelope, basicListCreateReadbackCalls, basicListCreateReadbackResult, LIST_FIELDS_ABSENT, listFieldsReadbackCalls, listDefaultStep, listDefaultReadbackCalls, listDefaultReadbackResult, checkDefinition, targetKey, confirmedSubmission } from "./main-part6.js";
+import { checkConnection, same26, checkIdentity, currentAttempt, requireListTarget, asJson3, native_public_form_generated_default, fixRequest, connectionOf, interruptedSubmission, parseEnvelope, basicListCreateReadbackCalls, basicListCreateReadbackResult, LIST_FIELDS_ABSENT, listFieldsReadbackCalls, listDefaultStep, listDefaultReadbackCalls, listDefaultReadbackResult, checkDefinition, targetKey, confirmedSubmission } from "./main-part5.js";
 import { captureAppPluginPublication, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, restoreResourceSnapshot, currentCliResourceCatalog, isAtomicNativeConnection, currentCliResourceSnapshot, validateAppAppearanceGuidSource } from "./main-part3.js";
 import { contentHash, resourceDigest, decodeNumericReceipt, validateReceipt, validateResult, nativeComponentPermissionTools, componentPermissionToolHash, COMPONENT_PERMISSION_BINDING, validateNativeComponentPermissionTools, prepareNativeComponentPermissions, componentPermissionExecutionArguments, isComponentPermissionInput, componentPermissionResponse, componentPermissionReadbackCall, compareNativeComponentPermissionReadback } from "./main-part1.js";
-import { native_public_form_generated_default } from "./main-part5.js";
-import { requireListOperation, LocalStepStore, formValidationFields, basicListPlanHash, checkListFieldDesign, checkListFieldResources, planStandardListDefaults, listOperationMismatches, ListCoordinator, listCurrentResources, STANDARD_LIST_DEFAULT_VIEW_URL, resolveStandardListDefaultFields, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback } from "./main-part7.js";
-import { NativeFieldsAdapter, completeFormResources, NativeFormAdapter } from "./main-part8.js";
+import { privateDirectory, LocalWriter, readPrivate, errorCode, atomicReplace, LocalStepStore } from "./main-part6.js";
+import { requireListOperation, NativeFieldsAdapter, formValidationFields, basicListPlanHash, checkListFieldDesign, checkListFieldResources, planStandardListDefaults, listOperationMismatches, ListCoordinator, listCurrentResources, STANDARD_LIST_DEFAULT_VIEW_URL, resolveStandardListDefaultFields, NativeViewAdapter, buildStandardListDefaultViewColumns, verifyStandardListDefaultsReadback } from "./main-part7.js";
+import { completeFormResources, NativeFormAdapter } from "./main-part8.js";
 
 
 // dist/runtime/native-scheduled-workflow.js
@@ -1069,7 +1069,7 @@ function checks(plan2, defaults) {
   }
   return operations2.map((check2) => {
     const mode = check2.operation === "create" ? "Create" : "Update";
-    return { ...check2, id: `${check2.target}/${mode}`, arguments: { target: check2.target, mode } };
+    return { ...check2, id: "".concat(check2.target, "/").concat(mode), arguments: { target: check2.target, mode } };
   });
 }
 function listCreatePreflight(plan2, defaults, responses) {
@@ -1319,11 +1319,11 @@ function listFieldLookupReads(plan2) {
   const sources = /* @__PURE__ */ new Map();
   for (const field of plan2.fields) {
     const issue3 = field.type === "lookup" ? dataListLookupSourceIssue(field.rules) : void 0;
-    requireValue(!issue3, "ListLookupSourceRequired", `fields.${field.internalName}.${issue3?.path ?? "Rules"}`);
+    requireValue(!issue3, "ListLookupSourceRequired", "fields.".concat(field.internalName, ".").concat(issue3?.path ?? "Rules"));
     if (!field.rules || typeof field.rules !== "object" || Array.isArray(field.rules))
       continue;
     const bindings = collectFieldLookupBindings(field.type, field.rules, null, (path, message) => {
-      requireValue(false, "InvalidListLookupSource", `fields.${field.internalName}.${path}: ${message}`);
+      requireValue(false, "InvalidListLookupSource", "fields.".concat(field.internalName, ".").concat(path, ": ").concat(message));
     });
     for (const binding of bindings) {
       const listId = int64(binding.listId, "Lookup source ListID");
@@ -2209,7 +2209,7 @@ function comparePortalSectionRows(request, value) {
 // dist/runtime/uat-service-portal.js
 var infoFields = ["Name", "Domain", "Description", "Type", "IconUrl", "LogoUrl", "Settings", "Flag", "Status", "DefaultGroupId"];
 var sameDomain = (left, right) => left.toLowerCase() === right.toLowerCase();
-var matchesCreatedDomain = (savedDomain, requestedPrefix) => sameDomain(savedDomain, requestedPrefix) || sameDomain(savedDomain, `${requestedPrefix}.eportal.${product.id}.cn`);
+var matchesCreatedDomain = (savedDomain, requestedPrefix) => sameDomain(savedDomain, requestedPrefix) || sameDomain(savedDomain, "".concat(requestedPrefix, ".eportal.").concat(product.id, ".cn"));
 var json21 = (value) => {
   assertJson(value);
   return value;

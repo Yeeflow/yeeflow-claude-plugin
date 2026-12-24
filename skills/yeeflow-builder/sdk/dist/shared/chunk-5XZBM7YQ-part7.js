@@ -1,164 +1,10 @@
-import "./chunk-EQ6RBMBE-part6.js";
-import { deepFreeze, int64, requireValue, text, isFieldWriteAcknowledgement, ProtocolError, ordinalIgnoreCaseKey, parseNativeJson, NativeJsonParseError, exact, serializeNativeJsonString, object, assertJson, trimBuilderWhitespace, isBuilderWhitespace, canonicalJson, contentDigest, requireFixedResources, parseNativeGuidExact, listWorkflowCaseLabel, assertResourceReleaseIdentity, checkedComponentPermissionExecutionInput, DOCUMENT_SAMPLE_PATH, validateResourceContents, requireFixedResource, NativeJsonElement, parseNativeGuid, NativeJsonDocument, NATIVE_LAYOUT_SOURCES, nativeLayoutTypes, nativeLayoutResources, sha256, isNativeGuid, nativeRecord } from "./chunk-EQ6RBMBE-part2.js";
-import { validateWorkflowVariables, evaluateWorkflowNodeFinalStages, workflowIdentifier, checkedDashboardExecutionInput, checkedDataReportExecutionInput } from "./chunk-EQ6RBMBE-part5.js";
-import { validateWorkflowForms, WorkflowGraphValidationError, checkedFormReportExecutionInput, checkedWorkflowExecutionInput, deserializeNativeJson, serializeNativeJson, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomNode, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-EQ6RBMBE-part6.js";
-import { checkAppExecutionTarget, checkedAkAgentNativeSaveInput, checkedAkAgentExecutionInput, checkedAppExecutionInput, FilterSourceError, nativeJsonNodeDeepEquals, nativeNodeObject, cloneNativeJsonNode, writeNativeJsonNode, filterKey, mutateFilter, resolveFilterMetadata, validateFilterDomain, diffViewPaths } from "./chunk-EQ6RBMBE-part4.js";
-import { nextFieldIndex } from "./chunk-EQ6RBMBE-part3.js";
+import "./chunk-5XZBM7YQ-part6.js";
+import { requireValue, exact, serializeNativeJsonString, object, assertJson, trimBuilderWhitespace, text, isBuilderWhitespace, canonicalJson, contentDigest, requireFixedResources, int64, parseNativeGuidExact, listWorkflowCaseLabel, deepFreeze, assertResourceReleaseIdentity, checkedComponentPermissionExecutionInput, DOCUMENT_SAMPLE_PATH, validateResourceContents, ProtocolError, requireFixedResource, NativeJsonElement, parseNativeGuid, NativeJsonDocument, NATIVE_LAYOUT_SOURCES, nativeLayoutTypes, nativeLayoutResources, isFieldWriteAcknowledgement, sha256, isNativeGuid, NativeJsonParseError, nativeRecord } from "./chunk-5XZBM7YQ-part2.js";
+import { validateConfirmedFields, validateListFlowMappings, validateListNotifications, validateCompletedListWorkflowAssociations, validateWorkflowForms, WorkflowGraphValidationError, listWorkflowInitialLayout, checkedFormReportExecutionInput, checkedWorkflowExecutionInput, deserializeNativeJson, serializeNativeJson, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomNode, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-5XZBM7YQ-part6.js";
+import { validateWorkflowVariables, evaluateWorkflowNodeFinalStages, workflowIdentifier, checkedDashboardExecutionInput, checkedDataReportExecutionInput, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset } from "./chunk-5XZBM7YQ-part5.js";
+import { checkAppExecutionTarget, checkedAkAgentNativeSaveInput, checkedAkAgentExecutionInput, checkedAppExecutionInput, FilterSourceError, nativeJsonNodeDeepEquals, nativeNodeObject, cloneNativeJsonNode, writeNativeJsonNode, filterKey, mutateFilter, resolveFilterMetadata, validateFilterDomain, diffViewPaths } from "./chunk-5XZBM7YQ-part4.js";
+import { nextFieldIndex } from "./chunk-5XZBM7YQ-part3.js";
 
-
-// dist/contracts/list-workflow-layout.js
-var listWorkflowInitialLayout = deepFreeze({
-  StartNoneEvent: { x: 200, y: 200 },
-  EndNoneEvent: { x: 465, y: 200 },
-  graphposition: { x: 200, y: 200, width: 475, height: 60 },
-  eventDiameter: 60
-});
-
-// dist/core/domains/list/confirmed-fields.js
-function validateConfirmedFields(values3, listId) {
-  int64(listId);
-  requireValue(Array.isArray(values3), "ConfirmedFieldsUnavailable", "fields");
-  const ids = /* @__PURE__ */ new Set(), names3 = /* @__PURE__ */ new Set(), internal = /* @__PURE__ */ new Set();
-  for (const value of values3) {
-    const f = value.field;
-    int64(f.FieldID);
-    text(value.actionRef, "actionRef");
-    text(value.runId, "runId");
-    requireValue(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value.actionRef), "UnconfirmedField", "actionRef");
-    text(f.InternalName, "InternalName");
-    text(f.DisplayName, "DisplayName");
-    requireValue(isFieldWriteAcknowledgement(value.proof) && value.definitionProof === "HardValidatedFixedRequest" && value.isFilterMapping === "unavailable" && f.ListID === listId && f.IsSystem === false && typeof f.Type === "string" && f.Type.trim().length > 0 && typeof f.FieldType === "string" && f.FieldType.trim().length > 0 && Number.isInteger(f.FieldIndex) && f.FieldIndex > 0 && f.FieldName === f.FieldType + f.FieldIndex && !ids.has(f.FieldID) && !names3.has(f.FieldName) && !internal.has(f.InternalName), "UnconfirmedField", "fields");
-    ids.add(f.FieldID);
-    names3.add(f.FieldName);
-    internal.add(f.InternalName);
-  }
-  return [...values3];
-}
-
-// dist/core/domains/list/workflow-associations.js
-var fail2 = (message) => {
-  throw new ProtocolError("ListAssociationRejected", message);
-};
-var present2 = (value) => typeof value === "string" && value.trim().length > 0;
-var required = (value, path) => {
-  if (!present2(value))
-    fail2(`${path} is required.`);
-};
-function numericId(id10) {
-  if (typeof id10 !== "string" || !/^-?\d+$/.test(id10))
-    return;
-  const value = BigInt(id10);
-  return value >= -9223372036854775808n && value <= 9223372036854775807n ? value : void 0;
-}
-function validateListFlowMappings(mappings, workflows) {
-  const byKey = /* @__PURE__ */ new Map(), workflowIds = /* @__PURE__ */ new Set();
-  for (const workflow4 of workflows) {
-    required(workflow4.key, "workflows[].Key");
-    const key2 = ordinalIgnoreCaseKey(workflow4.key);
-    if (byKey.has(key2))
-      fail2(`workflows contains duplicate Key '${workflow4.key}'.`);
-    byKey.set(key2, workflow4);
-    if (present2(workflow4.id)) {
-      if (workflowIds.has(workflow4.id))
-        fail2("workflows must contain unique id values.");
-      workflowIds.add(workflow4.id);
-    }
-  }
-  const ids = /* @__PURE__ */ new Set(), keys = /* @__PURE__ */ new Set();
-  mappings.forEach((mapping2, index2) => {
-    const path = `listFlowMappings[${index2}]`;
-    if (!mapping2)
-      fail2(`${path} is required.`);
-    const value = mapping2, id10 = numericId(value.ID);
-    if (id10 === void 0 || id10 <= 0n || ids.has(id10))
-      fail2(`${path}.ID must be a unique positive value.`);
-    ids.add(id10);
-    required(value.Title, `${path}.Title`);
-    required(value.DefKey, `${path}.DefKey`);
-    const key2 = ordinalIgnoreCaseKey(value.DefKey);
-    if (keys.has(key2))
-      fail2(`${path}.DefKey must be unique.`);
-    keys.add(key2);
-    const workflow4 = byKey.get(key2);
-    if (!workflow4)
-      fail2(`${path}.DefKey must reference a workflow Key in workflows.`);
-    required(workflow4.Name, `workflows[${value.DefKey}].Name`);
-    if (workflow4.definitionJson == null)
-      fail2(`workflows[${value.DefKey}].definitionJson is required.`);
-    if (workflow4.definitionJson.workflowType !== 1)
-      fail2(`workflows[${value.DefKey}].workflowType must be 1 for a Data List workflow.`);
-    let setting3;
-    if (value.Setting === null)
-      fail2("Value cannot be null. (Parameter 'json')");
-    try {
-      setting3 = parseNativeJson(value.Setting === void 0 ? "" : value.Setting);
-    } catch (error2) {
-      if (error2 instanceof NativeJsonParseError)
-        fail2(`${path}.Setting must be valid JSON: ${error2.message}`);
-      throw error2;
-    }
-    if (setting3 === null || typeof setting3 !== "object" || Array.isArray(setting3) || !Object.hasOwn(setting3, "properties"))
-      fail2(`${path}.Setting must be a JSON object string.`);
-  });
-}
-function validateListNotifications(notifications, mappings = []) {
-  const mappingIds = /* @__PURE__ */ new Set(), ids = /* @__PURE__ */ new Set();
-  for (const mapping2 of mappings) {
-    const id10 = numericId(mapping2.ID);
-    if (mappingIds.has(id10))
-      fail2(`An item with the same key has already been added. Key: ${id10}`);
-    mappingIds.add(id10);
-  }
-  notifications.forEach((notification3, index2) => {
-    const path = `notifications[${index2}]`;
-    if (!notification3)
-      fail2(`${path} is required.`);
-    const value = notification3, id10 = numericId(value.ID), category4 = numericId(value.CategoryID);
-    if (id10 === void 0 || id10 <= 0n || ids.has(id10))
-      fail2(`${path}.ID must be unique and positive.`);
-    ids.add(id10);
-    required(value.Title, `${path}.Title`);
-    const hasCategory = value.CategoryID != null && category4 !== 0n, workflow4 = category4 !== void 0 && category4 > 1n;
-    if (hasCategory && !workflow4)
-      fail2(`${path}.CategoryID must be omitted (or legacy 0) for a normal reminder or greater than 1 for a workflow trigger notification. ID=${id10}, Title='${value.Title}', CategoryID=${value.CategoryID}.`);
-    if (value.SendType === 16 && !workflow4)
-      fail2(`${path}.CategoryID must reference a ListFlowMapping for SendType 16. ID=${id10}, Title='${value.Title}', CategoryID=${value.CategoryID ?? "null"}.`);
-    if (workflow4) {
-      if (!mappingIds.has(category4))
-        fail2(`${path}.CategoryID must reference an existing ListFlowMapping ID.`);
-      if (value.SendType !== 16)
-        fail2(`${path}.SendType must be 16 for a workflow trigger notification.`);
-      if (![1, 3, 4].includes(value.Type))
-        fail2(`${path}.Type must be 1, 3, or 4 for a workflow trigger notification.`);
-    } else if (![1, 2, 4, 8].includes(value.SendType))
-      fail2(`${path}.SendType must be 1, 2, 4, or 8.`);
-    if (value.Type < 1 || value.Type > 5)
-      fail2(`${path}.Type must be from 1 to 5.`);
-    const sender = /^\d+$/.test(value.From) ? numericId(value.From) : void 0;
-    if (!workflow4 && !["", "0"].includes(value.From) && (sender === void 0 || sender <= 0n))
-      fail2(`${path}.From must be empty, '0', or a positive mail-setting ID.`);
-    if (![0, 1].includes(value.Status))
-      fail2(`${path}.Status must be 0 or 1.`);
-  });
-}
-function validateCompletedListWorkflowAssociations(mappings, workflows, notifications) {
-  const byKey = /* @__PURE__ */ new Set();
-  for (const mapping2 of mappings) {
-    const key2 = ordinalIgnoreCaseKey(mapping2.DefKey);
-    if (byKey.has(key2))
-      fail2(`Workflow key '${mapping2.DefKey}' must be referenced by only one ListFlowMapping.`);
-    byKey.add(key2);
-  }
-  for (const workflow4 of workflows)
-    if (!byKey.has(ordinalIgnoreCaseKey(workflow4.key)))
-      fail2(`Workflow '${workflow4.key}' must be referenced by exactly one ListFlowMapping.`);
-  for (const mapping2 of mappings)
-    if (notifications.some((notification3) => numericId(notification3.CategoryID) === numericId(mapping2.ID) && ![0, 1].includes(notification3.Status)))
-      fail2(`Workflow-trigger notifications for '${mapping2.DefKey}' must have Status 0 or 1.`);
-  for (const workflow4 of workflows)
-    if (!present2(workflow4.id))
-      fail2(`Workflow '${workflow4.key}' must have a persisted ID.`);
-}
 
 // dist/core/domains/list/notification-trigger.js
 var samples = ["item-added", "scheduled", "date-field", "item-changed", "comment-added"];
@@ -200,7 +46,7 @@ function workflowExpressionHtmlEncode(value) {
   let encoded = "";
   for (const character of value) {
     const code = character.codePointAt(0);
-    encoded += character === '"' ? "&quot;" : character === "&" ? "&amp;" : character === "<" ? "&lt;" : character === ">" ? "&gt;" : character === "'" ? "&#39;" : code >= 160 && code <= 255 || code > 65535 ? `&#${code};` : character;
+    encoded += character === '"' ? "&quot;" : character === "&" ? "&amp;" : character === "<" ? "&lt;" : character === ">" ? "&gt;" : character === "'" ? "&#39;" : code >= 160 && code <= 255 || code > 65535 ? "&#".concat(code, ";") : character;
   }
   return encoded;
 }
@@ -239,7 +85,7 @@ function serializeWorkflowExpressionReference(value) {
   assertJson(value);
   const reference = object(value, "reference"), label = string(reference.label, "reference/label");
   const data2 = Object.hasOwn(reference, "type") ? "$" + referenceJson(value) : string(reference.value, "reference/value");
-  return `<input type="button" data="${workflowExpressionHtmlEncode(data2 ?? "")}" expr="__" tabindex="-1" value="${workflowExpressionHtmlEncode(label ?? "")}">`;
+  return '<input type="button" data="'.concat(workflowExpressionHtmlEncode(data2 ?? ""), '" expr="__" tabindex="-1" value="').concat(workflowExpressionHtmlEncode(label ?? ""), '">');
 }
 function workflowExpressionReferenceKey(value) {
   assertJson(value);
@@ -280,15 +126,15 @@ var ConditionError = class extends Error {
 function operand(condition, name, context3, path) {
   const fieldName4 = name + "Field";
   if (Object.hasOwn(condition, name) && Object.hasOwn(condition, fieldName4))
-    throw new ConditionError(`${path}.${name} and ${path}.${fieldName4} cannot both be set.`);
+    throw new ConditionError("".concat(path, ".").concat(name, " and ").concat(path, ".").concat(fieldName4, " cannot both be set."));
   if (Object.hasOwn(condition, fieldName4)) {
     const reference = condition[fieldName4];
     if (typeof reference !== "string" || !trimBuilderWhitespace(reference))
-      throw new ConditionError(`${path}.${fieldName4} must be a non-empty field reference.`);
+      throw new ConditionError("".concat(path, ".").concat(fieldName4, " must be a non-empty field reference."));
     const fieldReference = trimBuilderWhitespace(reference);
     const fields2 = context3.fields.filter(record14).filter((field4) => ["DisplayName", "InternalName", "FieldName", "FieldID"].some((key2) => field4[key2] === fieldReference));
     if (fields2.length !== 1)
-      throw new ConditionError(fields2.length ? `Data List field reference '${reference}' is ambiguous; use InternalName or FieldName.` : `Data List field '${reference}' was not found in the trusted datalist Context Frame.`, "field_reference_invalid");
+      throw new ConditionError(fields2.length ? "Data List field reference '".concat(reference, "' is ambiguous; use InternalName or FieldName.") : "Data List field '".concat(reference, "' was not found in the trusted datalist Context Frame."), "field_reference_invalid");
     const field3 = fields2[0];
     if (context3.frames.some((frame2) => frame2.kind === "datalist.form"))
       return String(field3.FieldName);
@@ -304,9 +150,9 @@ function operand(condition, name, context3, path) {
     return void 0;
   const literal2 = condition[name];
   if (typeof literal2 !== "string" || literal2.length === 0)
-    throw new ConditionError(`${path}.${name} must be a non-empty static text value.`);
+    throw new ConditionError("".concat(path, ".").concat(name, " must be a non-empty static text value."));
   if (/<input/i.test(literal2))
-    throw new ConditionError(`${path}.${name} accepts static text only; delegate expression HTML instead.`);
+    throw new ConditionError("".concat(path, ".").concat(name, " accepts static text only; delegate expression HTML instead."));
   return literal2;
 }
 function createListNotificationConditions(input2, context3, generatedKeys) {
@@ -317,32 +163,32 @@ function createListNotificationConditions(input2, context3, generatedKeys) {
   let keyIndex = 0;
   function create(conditions, path) {
     return conditions.map((condition, index2) => {
-      const current = `${path}[${index2}]`;
+      const current = "".concat(path, "[").concat(index2, "]");
       if (!record14(condition))
-        throw new ConditionError(`${current} must be an object.`);
+        throw new ConditionError("".concat(current, " must be an object."));
       const pre = optional(condition, "pre") ?? "and";
       if (!["and", "or"].includes(pre))
-        throw new ConditionError(`${current}.pre must be 'and' or 'or'.`);
+        throw new ConditionError("".concat(current, ".pre must be 'and' or 'or'."));
       const requestedOp = optional(condition, "op");
       if (!requestedOp)
-        throw new ConditionError(`${current}.op is required.`);
+        throw new ConditionError("".concat(current, ".op is required."));
       const left = operand(condition, "left", context3, current), right = operand(condition, "right", context3, current);
       const configuredGroup = optional(condition, "group") ?? optional(condition, "type");
       const group2 = configuredGroup ? configuredGroup : inferNotificationConditionGroup(requestedOp), op = normalizeOperator(group2, requestedOp);
       if (!(["isNull", "isNotNull"].includes(op) && Object.hasOwn(operators2, group2) || operators2[group2]?.includes(op)))
-        throw new ConditionError(`${current}.op '${op}' is not valid for type '${group2}'.`);
+        throw new ConditionError("".concat(current, ".op '").concat(op, "' is not valid for type '").concat(group2, "'."));
       let children3;
       if (Object.hasOwn(condition, "conditions")) {
         if (!Array.isArray(condition.conditions))
-          throw new ConditionError(`${current}.conditions must be an array.`);
+          throw new ConditionError("".concat(current, ".conditions must be an array."));
         if (condition.conditions.length > 0)
           children3 = create(condition.conditions, current + ".conditions");
       }
       const unary = ["isNull", "isNotNull", "b.isTrue", "b.isFalse"].includes(op);
       if (children3 && left !== void 0)
-        throw new ConditionError(`${current}.left cannot be set when conditions contains child conditions.`);
+        throw new ConditionError("".concat(current, ".left cannot be set when conditions contains child conditions."));
       if (unary && right !== void 0)
-        throw new ConditionError(`${current}.right must be omitted for unary operator '${op}'.`);
+        throw new ConditionError("".concat(current, ".right must be omitted for unary operator '").concat(op, "'."));
       const key2 = generatedKeys[keyIndex++];
       requireValue(typeof key2 === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key2), "NotificationConditionKeyMissing", current + ".key");
       return { key: key2, pre, left: children3 ? null : left ?? "", op, right: unary ? null : right ?? "", ...children3 ? { conditions: children3 } : {} };
@@ -450,38 +296,38 @@ function evaluateListNotificationMetadata(notifications, mappings = []) {
   const mappingIds = new Set(mappings.map((mapping2) => integer3(mapping2.ID))), ids = /* @__PURE__ */ new Set();
   const reject2 = (message) => ({ valid: false, errors: [message] });
   for (let i = 0; i < notifications.length; i++) {
-    const item3 = notifications[i], path = `notifications[${i}]`;
+    const item3 = notifications[i], path = "notifications[".concat(i, "]");
     if (!item3)
-      return reject2(`${path} is required.`);
+      return reject2("".concat(path, " is required."));
     const id10 = integer3(item3.ID);
     if (id10 === void 0 || id10 <= 0n || ids.has(id10))
-      return reject2(`${path}.ID must be unique and positive.`);
+      return reject2("".concat(path, ".ID must be unique and positive."));
     ids.add(id10);
     if (typeof item3.Title !== "string" || isBuilderWhitespace(item3.Title))
-      return reject2(`${path}.Title is required.`);
+      return reject2("".concat(path, ".Title is required."));
     const category4 = item3.CategoryID == null ? void 0 : integer3(item3.CategoryID), bound = category4 !== void 0 && category4 !== 0n, workflow4 = category4 !== void 0 && category4 > 1n;
     if (item3.CategoryID != null && category4 === void 0)
-      return reject2(`${path}.CategoryID must be an Int64 value.`);
+      return reject2("".concat(path, ".CategoryID must be an Int64 value."));
     if (bound && !workflow4)
-      return reject2(`${path}.CategoryID must be omitted (or legacy 0) for a normal reminder or greater than 1 for a workflow trigger notification. ID=${item3.ID}, Title='${item3.Title}', CategoryID=${item3.CategoryID}.`);
+      return reject2("".concat(path, ".CategoryID must be omitted (or legacy 0) for a normal reminder or greater than 1 for a workflow trigger notification. ID=").concat(item3.ID, ", Title='").concat(item3.Title, "', CategoryID=").concat(item3.CategoryID, "."));
     if (item3.SendType === 16 && !workflow4)
-      return reject2(`${path}.CategoryID must reference a ListFlowMapping for SendType 16. ID=${item3.ID}, Title='${item3.Title}', CategoryID=${item3.CategoryID ?? "null"}.`);
+      return reject2("".concat(path, ".CategoryID must reference a ListFlowMapping for SendType 16. ID=").concat(item3.ID, ", Title='").concat(item3.Title, "', CategoryID=").concat(item3.CategoryID ?? "null", "."));
     if (workflow4) {
       if (!mappingIds.has(category4))
-        return reject2(`${path}.CategoryID must reference an existing ListFlowMapping ID.`);
+        return reject2("".concat(path, ".CategoryID must reference an existing ListFlowMapping ID."));
       if (item3.SendType !== 16)
-        return reject2(`${path}.SendType must be 16 for a workflow trigger notification.`);
+        return reject2("".concat(path, ".SendType must be 16 for a workflow trigger notification."));
       if (![1, 3, 4].includes(item3.Type))
-        return reject2(`${path}.Type must be 1, 3, or 4 for a workflow trigger notification.`);
+        return reject2("".concat(path, ".Type must be 1, 3, or 4 for a workflow trigger notification."));
     } else if (![1, 2, 4, 8].includes(item3.SendType))
-      return reject2(`${path}.SendType must be 1, 2, 4, or 8.`);
+      return reject2("".concat(path, ".SendType must be 1, 2, 4, or 8."));
     if (item3.Type < 1 || item3.Type > 5)
-      return reject2(`${path}.Type must be from 1 to 5.`);
+      return reject2("".concat(path, ".Type must be from 1 to 5."));
     const sender = integer3(item3.From);
     if (!workflow4 && !["", "0"].includes(item3.From) && (!/^[0-9]+$/.test(item3.From) || sender === void 0 || sender <= 0n))
-      return reject2(`${path}.From must be empty, '0', or a positive mail-setting ID.`);
+      return reject2("".concat(path, ".From must be empty, '0', or a positive mail-setting ID."));
     if (![0, 1].includes(item3.Status))
-      return reject2(`${path}.Status must be 0 or 1.`);
+      return reject2("".concat(path, ".Status must be 0 or 1."));
   }
   return { valid: true, errors: [] };
 }
@@ -525,8 +371,8 @@ var LIST_WORKFLOW_RESOURCE_PATHS = [
   "samples/datalist/notification/workflow-date-field.json",
   "schemas/workflow/variables/schema.json",
   ...["StartNoneEvent", "EndNoneEvent", "SequenceFlow"].flatMap((type2) => [
-    `schemas/workflow/node/${type2}/schema.json`,
-    `samples/workflow/node/${type2}/${type2 === "EndNoneEvent" ? "without-email" : "default"}.json`
+    "schemas/workflow/node/".concat(type2, "/schema.json"),
+    "samples/workflow/node/".concat(type2, "/").concat(type2 === "EndNoneEvent" ? "without-email" : "default", ".json")
   ])
 ];
 var json4 = (v) => {
@@ -534,7 +380,7 @@ var json4 = (v) => {
   return v;
 };
 var same12 = (a, b) => canonicalJson(json4(a)) === canonicalJson(json4(b));
-var nodeSample = (type2) => `samples/workflow/node/${type2}/${type2 === "EndNoneEvent" ? "without-email" : "default"}.json`;
+var nodeSample = (type2) => "samples/workflow/node/".concat(type2, "/").concat(type2 === "EndNoneEvent" ? "without-email" : "default", ".json");
 function resource3(resources3, path) {
   const matches6 = resources3.filter((r) => r.relativePath === path);
   requireValue(matches6.length === 1, "MissingBundleResource", path);
@@ -978,7 +824,7 @@ function checkUnchanged(prior, next, paths2, path = "") {
   requireValue(prior && next && typeof prior === "object" && typeof next === "object" && Array.isArray(prior) === Array.isArray(next), "ChangeOutsideScope", path);
   for (const key2 of /* @__PURE__ */ new Set([...Object.keys(prior), ...Object.keys(next)])) {
     const escaped = key2.replace(/~/g, "~0").replace(/\//g, "~1");
-    checkUnchanged(prior[key2], next[key2], paths2, `${path}/${escaped}`);
+    checkUnchanged(prior[key2], next[key2], paths2, "".concat(path, "/").concat(escaped));
   }
 }
 function candidate(input2) {
@@ -1004,7 +850,7 @@ function candidate(input2) {
   requireValue(["Create", "Update"].includes(input2.operation), "OperationOutsideScope", "operation");
   exact(input2.target, ["applicationId", "listId", "objectId", "listType"], [], "target");
   for (const key2 of ["applicationId", "listId", "objectId"])
-    int64(input2.target[key2], `target.${key2}`);
+    int64(input2.target[key2], "target.".concat(key2));
   requireValue(input2.target.listType === 1 || input2.target.listType === 16, "UnsupportedListType", "target.listType");
   assertJson(input2.definition, "definition");
   const definition = object(input2.definition, "definition");
@@ -1048,7 +894,7 @@ function candidate(input2) {
     assertJson(input2.baseline, "baseline");
     const prior = object(input2.baseline, "baseline");
     const idKey = input2.objectKind === "Notification" || input2.objectKind === "PublicForm" ? "ID" : input2.objectKind === "View" || input2.objectKind === "Form" ? "LayoutID" : "ListID";
-    requireValue(prior[idKey] === definition[idKey], "IdentityMismatch", `baseline.${idKey}`);
+    requireValue(prior[idKey] === definition[idKey], "IdentityMismatch", "baseline.".concat(idKey));
     checkUnchanged(input2.baseline, input2.definition, input2.changedPaths);
   } else
     requireValue(input2.baseline === void 0, "UnexpectedBaseline", "baseline");
@@ -1088,7 +934,7 @@ function candidate(input2) {
 // dist/core/domains/list/list-defaults.js
 function validateListDefaultOptions(type2, _options) {
   if (type2 !== 1 && type2 !== 16)
-    throw new ProtocolError("ListTypeUnsupported", `Unsupported Data List Type '${type2}'. (Parameter 'type')`);
+    throw new ProtocolError("ListTypeUnsupported", "Unsupported Data List Type '".concat(type2, "'. (Parameter 'type')"));
 }
 function positiveNativeLong(value) {
   const match = /^[\u0009-\u000d ]*([+-]?[0-9]+)[\u0009-\u000d ]*\0*$/.exec(value);
@@ -1102,7 +948,7 @@ function prepareListDefaultFields(type2, options, libraryFields) {
   const label = typeof options.titleFieldDisplayName === "string" && options.titleFieldDisplayName.trim() ? options.titleFieldDisplayName.trim() : "Title";
   let placeholder = typeof options.titleFieldPlaceholder === "string" && options.titleFieldPlaceholder.trim() ? options.titleFieldPlaceholder.trim() : void 0;
   if (placeholder === void 0 && label !== "Title")
-    placeholder = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(label) ? `请输入${label}` : `Please input ${label}`;
+    placeholder = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(label) ? "请输入".concat(label) : "Please input ".concat(label);
   if (type2 === 16) {
     if (!Array.isArray(libraryFields) || !libraryFields.length)
       throw new ProtocolError("ListDefaultFieldsInvalid", "Document library default fields sample cannot be empty.");
@@ -1437,7 +1283,7 @@ function resolveJsonProperty(definition, pointer2, label = "JSON property", erro
     throw new ProtocolError(errorCode, message);
   };
   if (!pointer2.startsWith("/") || pointer2.slice(1).split("/").some((segment) => !segment))
-    fail7(`'${pointer2}' is not a valid non-root JSON Pointer. (Parameter 'pointer')`);
+    fail7("'".concat(pointer2, "' is not a valid non-root JSON Pointer. (Parameter 'pointer')"));
   if (/~(?![01])/.test(pointer2))
     fail7("Invalid JSON Pointer escape.");
   const root = structuredClone(definition);
@@ -1457,13 +1303,13 @@ function resolveJsonProperty(definition, pointer2, label = "JSON property", erro
     } else if (Array.isArray(current) && /^\s*[+-]?\d+\s*$/.test(key2)) {
       const position = Number(key2);
       if (position < 0 || position > 2147483647 || position >= current.length)
-        fail7(`The ${label} parent path does not exist.`);
+        fail7("The ".concat(label, " parent path does not exist."));
       current = current[position];
     } else
-      fail7(`The ${label} parent path does not exist.`);
+      fail7("The ".concat(label, " parent path does not exist."));
   }
   if (!isObject2(current))
-    return fail7(`A ${label} must be an object property.`);
+    return fail7("A ".concat(label, " must be an object property."));
   const property2 = segments.at(-1);
   return { root, parent: current, property: property2, ancestors, current: own(current, property2) ?? [] };
 }
@@ -1514,11 +1360,11 @@ function validateLayoutDefinition(layout2, listType) {
     if (!obj(p) || !str3(p.ID) || !integer4(p.Type) || p.Type < 1 || p.Type > 3)
       fail7("layouts[].Read entries require ID and numeric Type 1 (user), 2 (organization), or 3 (user group).");
   if (!supportedLayoutTypes(listType).includes(layout2.Type))
-    fail7(`Layout Type '${layout2.Type}' is not supported by Data List Type '${listType}'.`);
+    fail7("Layout Type '".concat(layout2.Type, "' is not supported by Data List Type '").concat(listType, "'."));
   const required3 = layout2.Type === 100 || layout2.Type === 102 ? ["Columns", "Scope"] : layout2.Type === 998 ? ["Columns"] : layout2.Type === 105 ? ["Scope"] : [];
   for (const p of required3)
     if (view3[p] === void 0 || view3[p] === null)
-      fail7(`layouts[].LayoutView.${p} is required for Type '${layout2.Type}'.`);
+      fail7("layouts[].LayoutView.".concat(p, " is required for Type '").concat(layout2.Type, "'."));
 }
 function validateAllLayouts(layouts, listType, requireExactlyOneDefault = true) {
   if (!layouts.length)
@@ -1534,16 +1380,16 @@ function validateAllLayouts(layouts, listType, requireExactlyOneDefault = true) 
     throw new ProtocolError("InvalidLayoutDefinition", "views[].Ext1.Url must be unique across the current Data List views.");
   const count2 = layouts.filter((v) => v.IsDefault).length;
   if (requireExactlyOneDefault && count2 !== 1)
-    throw new ProtocolError("InvalidLayoutDefinition", `A Data List must have exactly one default layout, but found ${count2}.`);
+    throw new ProtocolError("InvalidLayoutDefinition", "A Data List must have exactly one default layout, but found ".concat(count2, "."));
 }
 var hex2 = (v) => typeof v === "string" && /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v);
 function calendarColor(value, path) {
   if (!obj(value))
-    return `${path} must be an object containing background and color hex values for Calendar Type 100.`;
+    return "".concat(path, " must be an object containing background and color hex values for Calendar Type 100.");
   if (!hex2(value.background) || !hex2(value.color))
-    return `${path} must contain background and color hexadecimal CSS values for Calendar Type 100.`;
+    return "".concat(path, " must contain background and color hexadecimal CSS values for Calendar Type 100.");
   if (String(value.background).toLowerCase() === String(value.color).toLowerCase())
-    return `${path}.background and ${path}.color must not be the same for Calendar Type 100.`;
+    return "".concat(path, ".background and ").concat(path, ".color must not be the same for Calendar Type 100.");
 }
 function layoutSettingError(type2, view3) {
   if (type2 === 998 && Object.hasOwn(view3, "OtherField") && (!Array.isArray(view3.OtherField) || view3.OtherField.some((v) => !["CreatedBy", "Created", "Modified", "ModifiedBy"].includes(String(v)))))
@@ -1552,23 +1398,23 @@ function layoutSettingError(type2, view3) {
   const required3 = type2 === 100 ? ["StartTime", "EndTime", "Title"] : ["DateTime", "Title"];
   if ((type2 === 100 || type2 === 102) && Object.hasOwn(view3, "Columns")) {
     if (!obj(view3.Columns))
-      return `LayoutView.Columns must be an object for Type ${type2}.`;
+      return "LayoutView.Columns must be an object for Type ".concat(type2, ".");
     for (const [key2, value] of Object.entries(view3.Columns)) {
       if (!props.includes(key2))
-        return `LayoutView.Columns.${key2} is not valid for Type ${type2}.`;
+        return "LayoutView.Columns.".concat(key2, " is not valid for Type ").concat(type2, ".");
       if (!str3(value))
-        return `LayoutView.Columns.${key2} must be a non-empty string for Type ${type2}.`;
+        return "LayoutView.Columns.".concat(key2, " must be a non-empty string for Type ").concat(type2, ".");
     }
     for (const key2 of required3)
       if (!Object.hasOwn(view3.Columns, key2))
-        return `LayoutView.Columns.${key2} is required for Type ${type2}.`;
+        return "LayoutView.Columns.".concat(key2, " is required for Type ").concat(type2, ".");
   }
   if ((type2 === 100 || type2 === 102) && Object.hasOwn(view3, "Scope")) {
     if (!integer4(view3.Scope))
-      return `LayoutView.Scope must be an integer for Type ${type2}.`;
+      return "LayoutView.Scope must be an integer for Type ".concat(type2, ".");
     const values3 = type2 === 100 ? [2, 4, 8] : [1, 2];
     if (!values3.includes(view3.Scope))
-      return `LayoutView.Scope must be one of ${values3.join(", ")} for Type ${type2}.`;
+      return "LayoutView.Scope must be one of ".concat(values3.join(", "), " for Type ").concat(type2, ".");
   }
   if (type2 === 998 && Object.hasOwn(view3, "Columns") && !integer4(view3.Columns))
     return "LayoutView.Columns must be an integer for Type 998.";
@@ -1591,7 +1437,7 @@ function layoutSettingError(type2, view3) {
         continue;
       const name = typeof c.FieldName === "string" ? c.FieldName : "<unknown>";
       if (used.has(c.Mobile))
-        return `LayoutView.layout[].Mobile position ${c.Mobile} is assigned to both '${used.get(c.Mobile)}' and '${name}'.`;
+        return "LayoutView.layout[].Mobile position ".concat(c.Mobile, " is assigned to both '").concat(used.get(c.Mobile), "' and '").concat(name, "'.");
       used.set(c.Mobile, name);
     }
   }
@@ -1657,7 +1503,7 @@ function layoutSettingError(type2, view3) {
       return "LayoutView.ExternalSetting.ListID is required for Calendar Type 100.";
     for (const key2 of ["StartTime", "EndTime", "Title"])
       if (!str3(source2.Columns[key2]))
-        return `LayoutView.ExternalSetting.Columns.${key2} is required for Calendar Type 100.`;
+        return "LayoutView.ExternalSetting.Columns.".concat(key2, " is required for Calendar Type 100.");
     if (Object.hasOwn(source2, "View") && (!integer4(source2.View) || ![1, 2].includes(source2.View)))
       return "LayoutView.ExternalSetting.View must be 1 or 2 for Calendar Type 100.";
     if (Object.hasOwn(source2, "DefaultColor")) {
@@ -1823,7 +1669,7 @@ function validateViewDefinitionFilter(target6, fields2, definition, validator2, 
       const isGroup2 = Array.isArray(node2.conditions) && node2.conditions.length > 0;
       project2(node2, path + "/" + i, isGroup2);
       if (isGroup2)
-        node2.conditions.forEach((child2, j) => project2(child2, `${path}/${i}/conditions/${j}`, false));
+        node2.conditions.forEach((child2, j) => project2(child2, "".concat(path, "/").concat(i, "/conditions/").concat(j), false));
     });
   try {
     validator2.validate(schemaProjection);
@@ -1930,7 +1776,7 @@ function resolveLayoutFieldName(name, fields2) {
   const native2 = fields2.filter((f) => f.FieldName === name);
   if (native2.length)
     return single(native2, "Sequence contains more than one matching element");
-  return single(fields2.filter((f) => f.InternalName === name), `Field reference '${name}' does not match a FieldName or InternalName in the current Data List.`);
+  return single(fields2.filter((f) => f.InternalName === name), "Field reference '".concat(name, "' does not match a FieldName or InternalName in the current Data List."));
 }
 function resolveLayoutField(value, fields2) {
   if (typeof value === "string")
@@ -1953,11 +1799,11 @@ function selectDefaultViewFieldsFromBusiness(listType, fields2, businessFields, 
   if (requested !== void 0) {
     if (!requested.length || requested.some((n) => !present3(n)) || new Set(requested).size !== requested.length)
       fail3("defaultViewFields must contain non-empty, unique InternalName values.");
-    return requested.map((n) => single(fields2.filter((f) => f.InternalName === n), `defaultViewFields references unknown InternalName '${n}'.`));
+    return requested.map((n) => single(fields2.filter((f) => f.InternalName === n), "defaultViewFields references unknown InternalName '".concat(n, "'.")));
   }
   const candidates2 = businessFields.filter((f) => !f.IsSystem && !["richtext", "list"].includes(f.Type));
   if (!candidates2.length)
-    return (listType === 16 ? ["Title", "Text4", "Bigint2", "ModifiedBy", "Modified"] : ["Title"]).map((n) => single(fields2.filter((f) => f.FieldName === n), `Default view requires field '${n}'.`));
+    return (listType === 16 ? ["Title", "Text4", "Bigint2", "ModifiedBy", "Modified"] : ["Title"]).map((n) => single(fields2.filter((f) => f.FieldName === n), "Default view requires field '".concat(n, "'.")));
   if (candidates2.length > (listType === 16 ? 8 : 10))
     fail3("Too many default view candidates. Supply the exact ordered columns from the approved plan; do not silently truncate or choose again.");
   return listType === 16 ? [requiredSingle(fields2.filter((f) => f.InternalName === "Title")), requiredSingle(fields2.filter((f) => f.InternalName === "FileInfo")), ...candidates2] : candidates2;
@@ -1983,13 +1829,13 @@ function removeDisplayStyle(value) {
 }
 var slug = (source2) => source2.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function uniqueLayoutUrl(source2, title, type2, views2, current) {
-  const base = slug(source2) || slug(title ?? "") || `view-${LAYOUT_CONTRACTS[type2].sample}`;
+  const base = slug(source2) || slug(title ?? "") || "view-".concat(LAYOUT_CONTRACTS[type2].sample);
   const used = new Set(views2.filter((v) => v.LayoutID !== current && typeof v.Url === "string").map((v) => v.Url.trim().toLowerCase()));
   if (!used.has(base))
     return base;
   for (let suffix = 2; ; suffix++)
-    if (!used.has(`${base}-${suffix}`))
-      return `${base}-${suffix}`;
+    if (!used.has("".concat(base, "-").concat(suffix)))
+      return "".concat(base, "-").concat(suffix);
 }
 function normalizeRead(permission, value, category4, explicit) {
   const read2 = value ?? [];
@@ -2115,12 +1961,12 @@ function normalizeReferences(type2, view3, ext, fields2, previous, create, setti
         if (isObj2(r))
           name(r, "SortName");
       if (sorts.length > 2)
-        fail3(`LayoutView.${key2} supports at most two entries: primary sort first and secondary sort second.`);
+        fail3("LayoutView.".concat(key2, " supports at most two entries: primary sort first and secondary sort second."));
       sorts.forEach((r, i) => {
         if (!isObj2(r) || !present3(r.SortName))
-          fail3(`LayoutView.${key2} entries require SortName.`);
+          fail3("LayoutView.".concat(key2, " entries require SortName."));
         if (typeof r.SortByDesc !== "boolean")
-          fail3(`LayoutView.${key2}[${i}].SortByDesc must be a boolean (true or false), not a string.`);
+          fail3("LayoutView.".concat(key2, "[").concat(i, "].SortByDesc must be a boolean (true or false), not a string."));
       });
     }
   if ((create || Object.hasOwn(settings3, "layout")) && Array.isArray(view3.layout)) {
@@ -2173,13 +2019,13 @@ function validateFieldContracts(type2, view3, fields2) {
   const typed3 = (v, expected, path) => {
     const f = resolve2(v);
     if (f.Type !== expected)
-      fail3(`${path} must reference a ${expected} field.`);
+      fail3("".concat(path, " must reference a ").concat(expected, " field."));
     return f;
   };
   const display = (v, path) => {
     const f = resolve2(v);
     if (["richtext", "file-upload", "icon-upload", "signer"].includes(f.Type))
-      fail3(`${path} cannot reference a ${f.Type} field.`);
+      fail3("".concat(path, " cannot reference a ").concat(f.Type, " field."));
   };
   if (type2 === 100 || type2 === 102) {
     if (present3(view3.ColorClass))
@@ -2193,7 +2039,7 @@ function validateFieldContracts(type2, view3, fields2) {
         const m = raw3;
         for (const k of ["ID", "Name", "Code"])
           if (!present3(m[k]))
-            fail3(`LayoutView.ColorClassSetting.${k} must be a non-empty string.`);
+            fail3("LayoutView.ColorClassSetting.".concat(k, " must be a non-empty string."));
         if (m.ID !== m.Name || m.ID !== m.Code)
           fail3("LayoutView.ColorClassSetting ID, Name, and Code must be identical.");
         if (type2 === 102 && !present3(m.Color))
@@ -2210,7 +2056,7 @@ function validateFieldContracts(type2, view3, fields2) {
       typed3(c.DateTime, "datepicker", "Timeline Columns.DateTime");
     for (const k of type2 === 100 ? ["Title", "Description"] : ["Title", "SubTitle", "Description"])
       if (typeof c[k] === "string")
-        display(c[k], `${type2 === 100 ? "Calendar" : "Timeline"} Columns.${k}`);
+        display(c[k], "".concat(type2 === 100 ? "Calendar" : "Timeline", " Columns.").concat(k));
   }
   if (type2 === 998) {
     typed3(view3.TitleField, "input", "News TitleField");
@@ -2222,8 +2068,8 @@ function validateFieldContracts(type2, view3, fields2) {
   if (type2 === 105) {
     typed3(view3.TaskNameField, "input", "Gantt TaskNameField");
     for (const k of ["StartDateField", "EndDateField"])
-      if (typed3(view3[k], "datepicker", `Gantt ${k}`).IsSystem)
-        fail3(`Gantt ${k} cannot reference a system field.`);
+      if (typed3(view3[k], "datepicker", "Gantt ".concat(k)).IsSystem)
+        fail3("Gantt ".concat(k, " cannot reference a system field."));
     if (typeof view3.GroupByField === "string" && !["radio", "select"].includes(resolve2(view3.GroupByField).Type))
       fail3("Gantt GroupByField must reference a radio or select field.");
   }
@@ -2237,7 +2083,7 @@ function findLayoutFormulaTargets(view3, ext) {
       results.push({ root, pointer: pointer2, directSource: structuredClone(v.formulaDirectSource) });
     else if (isObj2(v) || Array.isArray(v))
       for (const [k, child2] of Object.entries(v))
-        walk3(child2, root, `${pointer2}/${k}`);
+        walk3(child2, root, "".concat(pointer2, "/").concat(k));
   };
   walk3(view3, "LayoutView", "");
   walk3(ext, "Ext1", "");
@@ -2265,7 +2111,7 @@ function configureLayout(request, context3) {
   if (!create && request.type !== void 0 && request.type !== actual)
     fail3("Layout Type is immutable; create a new layout to change view type.");
   if (!contract3)
-    fail3(`Unsupported layout Type '${actual}'.`);
+    fail3("Unsupported layout Type '".concat(actual, "'."));
   const c = contract3;
   const first = create && context3.viewIndex.length === 0;
   if (first && request.isDefault === false)
@@ -2279,7 +2125,7 @@ function configureLayout(request, context3) {
     if (k.toLowerCase() === "filter")
       fail3("Configure LayoutView.filter with data_filter_configure after the layout has been created or updated; do not supply it in settings.");
     if (k !== "Ext1" && k !== queryChangesProperty && !c.view.includes(k))
-      fail3(`'${k}' is not valid for layout Type '${actual}'.`);
+      fail3("'".concat(k, "' is not valid for layout Type '").concat(actual, "'."));
   }
   if (actual === 100 && Array.isArray(request.settings.ExternalSetting)) {
     for (const v of request.settings.ExternalSetting)
@@ -2303,7 +2149,7 @@ function configureLayout(request, context3) {
         fail3("settings.Ext1 must be an object.");
       for (const [key2, val] of Object.entries(v)) {
         if (!c.ext.includes(key2))
-          fail3(`Ext1.${key2} is not valid for layout Type '${actual}'.`);
+          fail3("Ext1.".concat(key2, " is not valid for layout Type '").concat(actual, "'."));
         ext[key2] = structuredClone(val);
         requestedUrl ||= key2 === "Url";
       }
@@ -2314,7 +2160,7 @@ function configureLayout(request, context3) {
   }
   if (changesQuery) {
     const existing = Object.hasOwn(view3, "query") ? Array.isArray(view3.query) ? view3.query : fail3("The existing query must be an array.") : void 0;
-    view3.query = applyViewQueryChanges(request.settings[queryChangesProperty], existing, context3.listType, context3.fields, (name) => single(context3.fields.filter((field3) => field3.FieldName === name), `Field reference '${name}' does not match a FieldName or InternalName in the current Data List.`), queryDescriptor, (entry) => isObj2(entry) ? entry.FieldName : void 0, (entry) => structuredClone(entry), fail3);
+    view3.query = applyViewQueryChanges(request.settings[queryChangesProperty], existing, context3.listType, context3.fields, (name) => single(context3.fields.filter((field3) => field3.FieldName === name), "Field reference '".concat(name, "' does not match a FieldName or InternalName in the current Data List.")), queryDescriptor, (entry) => isObj2(entry) ? entry.FieldName : void 0, (entry) => structuredClone(entry), fail3);
   }
   if (create)
     creationDefaults(actual, view3, ext);
@@ -2335,10 +2181,10 @@ function configureLayout(request, context3) {
   const read2 = unchanged ? old.Read : normalizeRead(permission, request.read ?? old?.Read, context3.appCategory, request.read !== void 0);
   for (const k of c.requiredView)
     if (view3[k] == null)
-      fail3(`LayoutView.${k} is required for Type ${actual}.`);
+      fail3("LayoutView.".concat(k, " is required for Type ").concat(actual, "."));
   for (const k of c.requiredExt)
     if (ext[k] == null)
-      fail3(`Ext1.${k} is required for Type ${actual}.`);
+      fail3("Ext1.".concat(k, " is required for Type ").concat(actual, "."));
   if (create) {
     const error2 = layoutSettingError(actual, view3);
     if (error2)
@@ -2639,7 +2485,7 @@ function dataListLookupSourceIssue(rules2, integerToken = true) {
     return { path: "Rules.appid", message: "Specify the AppID of the Lookup source list." };
   for (const property2 of ["listid", "listsetid", "listfield"])
     if (!nonblank3(rules2[property2]))
-      return { path: `Rules.${property2}`, message: `Specify the Lookup source ${property2}.` };
+      return { path: "Rules.".concat(property2), message: "Specify the Lookup source ".concat(property2, ".") };
 }
 var FieldRulesError = class extends ProtocolError {
   details;
@@ -2671,7 +2517,7 @@ function validateDataListFieldRules(type2, rules2, resources3, options = {}) {
   assertJson(rules2);
   if (record17(rules2) && Object.keys(rules2).length === 0)
     return;
-  const schema3 = object(JSON.parse(requireFixedResource(resources3, `schemas/datalist/field/${type2}/schema.json`, "Schema").content), "schema");
+  const schema3 = object(JSON.parse(requireFixedResource(resources3, "schemas/datalist/field/".concat(type2, "/schema.json"), "Schema").content), "schema");
   const allowed2 = object(object(object(schema3.configurations, "configurations").Rules, "Rules").properties, "properties");
   const fail7 = (path, message) => {
     throw new FieldRulesError(type2, path, message, allowed2, options.sampleRules);
@@ -2708,27 +2554,27 @@ function validateDataListFieldRules(type2, rules2, resources3, options = {}) {
     if (!Array.isArray(variables6) || variables6.length === 0)
       fail7("Rules.list-variables", "Rules.list-variables must be a non-empty array.");
     for (const [index2, entry] of variables6.entries()) {
-      const path = `Rules.list-variables[${index2}]`;
+      const path = "Rules.list-variables[".concat(index2, "]");
       if (!record17(entry))
-        fail7(path, `${path} must be an object.`);
+        fail7(path, "".concat(path, " must be an object."));
       const variable5 = entry;
       if (!nonblank3(variable5.idx))
-        fail7(`${path}.idx`, `${path}.idx must be a non-empty string.`);
+        fail7("".concat(path, ".idx"), "".concat(path, ".idx must be a non-empty string."));
       if (!isNativeGuid(String(variable5.idx)))
-        fail7(`${path}.idx`, `${path}.idx must be a UUID.`);
+        fail7("".concat(path, ".idx"), "".concat(path, ".idx must be a UUID."));
       for (const key2 of ["id", "name", "type"])
         if (!nonblank3(variable5[key2]))
-          fail7(`${path}.${key2}`, `${path}.${key2} must be a non-empty string.`);
+          fail7("".concat(path, ".").concat(key2), "".concat(path, ".").concat(key2, " must be a non-empty string."));
       const childType = trimBuilderWhitespace(String(variable5.type));
       if (!["text", "number", "boolean", "date", "file", "metadata", "user", "costcenter", "groupselect", "location", "lookup", "img", "mutiple-metadata"].includes(childType))
-        fail7(`${path}.type`, `${path}.type is not a supported list-variable type.`);
+        fail7("".concat(path, ".type"), "".concat(path, ".type is not a supported list-variable type."));
       if (typeof variable5.editable !== "boolean")
-        fail7(`${path}.editable`, `${path}.editable must be a boolean.`);
+        fail7("".concat(path, ".editable"), "".concat(path, ".editable must be a boolean."));
       if (Object.hasOwn(variable5, "displayFieldName") && !nonblank3(variable5.displayFieldName))
-        fail7(`${path}.displayFieldName`, `${path}.displayFieldName must be a non-empty FieldName string.`);
+        fail7("".concat(path, ".displayFieldName"), "".concat(path, ".displayFieldName must be a non-empty FieldName string."));
       if (!Object.hasOwn(variable5, "value")) {
         if (["metadata", "mutiple-metadata", "lookup"].includes(childType))
-          fail7(`${path}.value`, `${path}.value is required when type is '${childType}'.`);
+          fail7("".concat(path, ".value"), "".concat(path, ".value is required when type is '").concat(childType, "'."));
         continue;
       }
       let value = variable5.value;
@@ -2736,16 +2582,16 @@ function validateDataListFieldRules(type2, rules2, resources3, options = {}) {
         try {
           value = JSON.parse(value);
         } catch {
-          fail7(`${path}.value`, `${path}.value must be a JSON object for lookup fields.`);
+          fail7("".concat(path, ".value"), "".concat(path, ".value must be a JSON object for lookup fields."));
         }
       }
       if (!record17(value))
-        fail7(`${path}.value`, `${path}.value must be an object.`);
+        fail7("".concat(path, ".value"), "".concat(path, ".value must be an object."));
       const source2 = value;
       if (["metadata", "mutiple-metadata"].includes(childType) && (!(typeof source2.source === "string" && ["0", "app"].includes(source2.source)) || !nonblank3(source2.categoryId)))
-        fail7(`${path}.value`, `${path}.value requires source ('0' or 'app') and non-empty categoryId.`);
+        fail7("".concat(path, ".value"), "".concat(path, ".value requires source ('0' or 'app') and non-empty categoryId."));
       if (childType === "lookup" && !nonblank3(source2.ListID))
-        fail7(`${path}.value.ListID`, `${path}.value.ListID must be a non-empty string.`);
+        fail7("".concat(path, ".value.ListID"), "".concat(path, ".value.ListID must be a non-empty string."));
     }
   }
   function visit(value, contracts, path, original) {
@@ -2755,21 +2601,21 @@ function validateDataListFieldRules(type2, rules2, resources3, options = {}) {
       const contract3 = contracts[name];
       if (!record17(contract3))
         continue;
-      const location = `${path}.${name}`, formula = contract3.isFormula === true;
+      const location = "".concat(path, ".").concat(name), formula = contract3.isFormula === true;
       if (formula && !options.allowFormulaValues)
-        fail7(location, `${location} is formula-backed and must be configured through a Formula Agent.`);
+        fail7(location, "".concat(location, " is formula-backed and must be configured through a Formula Agent."));
       if (item3 === null)
-        fail7(location, `${location} cannot be null.`);
+        fail7(location, "".concat(location, " cannot be null."));
       const kind3 = contract3.valueType;
       const valid = kind3 === "string" ? typeof item3 === "string" : kind3 === "boolean" ? typeof item3 === "boolean" : kind3 === "number" ? typeof item3 === "number" : kind3 === "array" ? Array.isArray(item3) : kind3 === "object" ? record17(item3) : kind3 === "enum" ? !record17(item3) && !Array.isArray(item3) : true;
       if (!valid)
-        fail7(location, `${location} must have Schema valueType '${kind3}'.`);
+        fail7(location, "".concat(location, " must have Schema valueType '").concat(kind3, "'."));
       if (formula && options.allowFormulaValues && Array.isArray(item3) && item3.length === 0)
-        fail7(location, `${location} must contain a non-empty formula token array.`);
+        fail7(location, "".concat(location, " must contain a non-empty formula token array."));
       if (record17(contract3.properties) && record17(item3))
         visit(item3, contract3.properties, location, record17(original?.[name]) ? original[name] : void 0);
       if (kind3 === "enum" && record17(contract3.enum) && !Object.hasOwn(contract3.enum, JSON.stringify(item3).replace(/^"|"$/g, "")))
-        fail7(location, `${location} must be one of: ${Object.keys(contract3.enum).join(", ")}.`);
+        fail7(location, "".concat(location, " must be one of: ").concat(Object.keys(contract3.enum).join(", "), "."));
     }
   }
   visit(requested, allowed2, "Rules", baseline);
@@ -2843,7 +2689,7 @@ function resolveDatePickerDefault(mode, defaultValue2, context3, loadZones, inva
   const ticks = parsed.utcTicks - unixEpochTicks;
   const utcMilliseconds = Number((ticks < 0n ? ticks - 9999n : ticks) / 10000n);
   const parts2 = new Map(format.formatToParts(utcMilliseconds).map((part2) => [part2.type, part2.value]));
-  return `${parts2.get("year").padStart(4, "0")}-${parts2.get("month")}-${parts2.get("day")}`;
+  return "".concat(parts2.get("year").padStart(4, "0"), "-").concat(parts2.get("month"), "-").concat(parts2.get("day"));
 }
 
 // dist/core/domains/list/field-lookup.js
@@ -2897,13 +2743,13 @@ function validateFieldLookupRebind(rules2, original, changes, requested, fail7) 
     fail7("Rules.listfield", "Specify the display field of the new Lookup source list.");
   const requireReference = (path, node2, change) => {
     if (change === null && (isArray(node2) ? count(node2) > 0 : isObject3(node2) || fieldName2(node2) !== null))
-      fail7(`Rules.${path.replace("/", ".")}`, `Specify or clear the Lookup ${path} setting when changing the source list.`);
+      fail7("Rules.".concat(path.replace("/", ".")), "Specify or clear the Lookup ".concat(path, " setting when changing the source list."));
   };
   requireReference("list_tooltip_field", get(rules2, "list_tooltip_field"), get(changes, "list_tooltip_field"));
   for (const property2 of ["sort-first", "sort-second"]) {
     const sort = get(rules2, property2), sortChange = get(changes, property2);
     if (isObject3(sort))
-      requireReference(`${property2}/SortName`, get(sort, "SortName"), isObject3(sortChange) ? get(sortChange, "SortName") : null);
+      requireReference("".concat(property2, "/SortName"), get(sort, "SortName"), isObject3(sortChange) ? get(sortChange, "SortName") : null);
   }
   for (const property2 of ["search-fields", "addition"])
     requireReference(property2, get(rules2, property2), get(changes, property2));
@@ -2919,16 +2765,16 @@ function sourceBinding(rules2, requested, fail7) {
   const references2 = [];
   for (const name of ["listfield", "list_tooltip_field"])
     if (sourceChanged || includes(name))
-      addReference(references2, rules2, name, `Rules.${name}`);
+      addReference(references2, rules2, name, "Rules.".concat(name));
   for (const name of ["sort-first", "sort-second"]) {
     const sort = get(rules2, name);
     if ((sourceChanged || includes(name)) && isObject3(sort))
-      addReference(references2, sort, "SortName", `Rules.${name}.SortName`);
+      addReference(references2, sort, "SortName", "Rules.".concat(name, ".SortName"));
   }
   const search = get(rules2, "search-fields");
   if ((sourceChanged || includes("search-fields")) && isArray(search))
     for (let index2 = 0; index2 < count(search); index2++) {
-      const name = string2(at4(search, index2)), path = `Rules.search-fields[${index2}]`;
+      const name = string2(at4(search, index2)), path = "Rules.search-fields[".concat(index2, "]");
       if (name === null || isBuilderWhitespace(name))
         fail7(path, "Each Lookup search field must be a non-empty source field reference.");
       const position = index2;
@@ -2940,7 +2786,7 @@ function sourceBinding(rules2, requested, fail7) {
     for (let index2 = 0; index2 < count(addition); index2++) {
       const mapping2 = at4(addition, index2);
       if (isObject3(mapping2))
-        addReference(references2, mapping2, "FieldName", `Rules.addition[${index2}].FieldName`);
+        addReference(references2, mapping2, "FieldName", "Rules.addition[".concat(index2, "].FieldName"));
     }
   if (references2.length === 0)
     return [];
@@ -2974,16 +2820,16 @@ function sublistBindings(rules2) {
     if (value === null)
       continue;
     const name = display(get(variable5, "displayFieldName")) ?? ["displayFieldName", "listfield", "listField", "displayField"].map((property2) => display(get(value, property2))).find((reference) => reference !== null);
-    const listId = fieldName2(get(value, "ListID")), path = `Rules.list-variables[${index2}]`;
+    const listId = fieldName2(get(value, "ListID")), path = "Rules.list-variables[".concat(index2, "]");
     if (!name || listId === null)
       continue;
     result2.push({
       listId,
       appId: get(value, "AppID"),
       listSetId: get(value, "ListSetID"),
-      path: `${path}.value.`,
+      path: "".concat(path, ".value."),
       sublist: true,
-      references: [{ name, path: `${path}.displayFieldName`, set: (resolved) => setString(variable5, "displayFieldName", resolved) }]
+      references: [{ name, path: "".concat(path, ".displayFieldName"), set: (resolved) => setString(variable5, "displayFieldName", resolved) }]
     });
   }
   return result2;
@@ -2999,11 +2845,11 @@ function applyFieldLookupBinding(binding3, metadata2, fail7) {
   const { listId, path, sublist, appId, listSetId, references: references2 } = binding3;
   const listKey = sublist ? "ListID" : "listid", appKey = sublist ? "AppID" : "appid", setKey = sublist ? "ListSetID" : "listsetid";
   if (metadata2?.ListId !== listId || metadata2.Fields === null)
-    fail7(path + listKey, `Cannot verify the fields of Lookup source list '${listId}'.`);
+    fail7(path + listKey, "Cannot verify the fields of Lookup source list '".concat(listId, "'."));
   if (appId !== null && nodeText(appId) !== String(metadata2.AppId))
-    fail7(path + appKey, `The ${appKey} does not match Lookup source list '${listId}'.`);
+    fail7(path + appKey, "The ".concat(appKey, " does not match Lookup source list '").concat(listId, "'."));
   if (listSetId !== null && nodeText(listSetId) !== metadata2.ListSetId)
-    fail7(path + setKey, `The ${setKey} does not match Lookup source list '${listId}'.`);
+    fail7(path + setKey, "The ".concat(setKey, " does not match Lookup source list '").concat(listId, "'."));
   for (const { name, path: fieldPath, set: set2 } of references2) {
     const matches6 = /* @__PURE__ */ new Set();
     for (const field3 of metadata2.Fields)
@@ -3011,7 +2857,7 @@ function applyFieldLookupBinding(binding3, metadata2, fail7) {
         matches6.add(field3.FieldName);
     const [resolved] = matches6;
     if (matches6.size !== 1 || resolved == null)
-      fail7(fieldPath, `Field '${name}' is missing or ambiguous in Lookup source list '${listId}'.`);
+      fail7(fieldPath, "Field '".concat(name, "' is missing or ambiguous in Lookup source list '").concat(listId, "'."));
     set2(resolved);
   }
 }
@@ -3072,12 +2918,12 @@ function percent(value, name) {
   if (typeof value === "number")
     numeric = value;
   else {
-    requireValue(nonblank4(value), "datalist_field_invalid", `${name} must be a number or a percentage such as '20%'.`);
+    requireValue(nonblank4(value), "datalist_field_invalid", "".concat(name, " must be a number or a percentage such as '20%'."));
     let trimmed = trimBuilderWhitespace(value);
     const suffix = trimmed.endsWith("%");
     if (suffix)
       trimmed = trimBuilderWhitespace(trimmed.slice(0, -1));
-    requireValue(/^[+-]?(?:[\d,]+(?:\.\d*)?|\.\d+)[+-]?$/.test(trimmed), "datalist_field_invalid", `${name} must be a number or a percentage such as '20%'.`);
+    requireValue(/^[+-]?(?:[\d,]+(?:\.\d*)?|\.\d+)[+-]?$/.test(trimmed), "datalist_field_invalid", "".concat(name, " must be a number or a percentage such as '20%'."));
     if (/[+-]$/.test(trimmed))
       trimmed = trimmed.at(-1) + trimmed.slice(0, -1);
     numeric = Number(trimmed.replace(/,/g, ""));
@@ -3161,7 +3007,7 @@ function normalizeRequested(type2, rules2, create, uuid2, baseline) {
   if (type2 === "percent") {
     for (const key2 of ["number_min", "number_max"])
       if (result2[key2] != null)
-        result2[key2] = percent(result2[key2], `rules.${key2}`);
+        result2[key2] = percent(result2[key2], "rules.".concat(key2));
   }
   if (["input_number", "currency", "percent"].includes(type2))
     precision(result2);
@@ -3171,7 +3017,7 @@ function normalizeRequested(type2, rules2, create, uuid2, baseline) {
     result2["list-variables"] = result2["list-variables"].map((entry, index2) => {
       if (!record18(entry) || Object.keys(entry).some((key2) => !["idx", "id", "name", "type", "editable", "value", "displayFieldName"].includes(key2)) || !Object.hasOwn(entry, "type") || !Object.hasOwn(entry, "editable"))
         return entry;
-      const normalized2 = { idx: uuid2(), id: `field_${index2 + 1}`, name: nonblank4(entry.name) ? trimBuilderWhitespace(entry.name) : `field${index2 + 1}`, type: structuredClone(entry.type), editable: structuredClone(entry.editable) };
+      const normalized2 = { idx: uuid2(), id: "field_".concat(index2 + 1), name: nonblank4(entry.name) ? trimBuilderWhitespace(entry.name) : "field".concat(index2 + 1), type: structuredClone(entry.type), editable: structuredClone(entry.editable) };
       for (const key2 of ["value", "displayFieldName"])
         if (entry[key2] != null)
           normalized2[key2] = structuredClone(entry[key2]);
@@ -3251,7 +3097,7 @@ function configureDataListFields(input2) {
     let uuidIndex = 0;
     const uuid2 = () => text(allocation?.uuids?.[uuidIndex++], "allocatedUuid");
     const sample2 = () => {
-      const value = object(JSON.parse(requireFixedResource(input2.resources, `samples/datalist/field/${type2}/default.json`, "Sample").content), "sample");
+      const value = object(JSON.parse(requireFixedResource(input2.resources, "samples/datalist/field/".concat(type2, "/default.json"), "Sample").content), "sample");
       requireValue(value.Type === type2, "FieldSampleMismatch", type2);
       return value;
     };
@@ -3320,7 +3166,7 @@ function configureDataListFields(input2) {
       if (["metadata", "mutiple-metadata", "datepicker", "time"].includes(type2) || type2 === "radio" && rules2.displayStyle === "dropdown") {
         if (!nonblank4(rules2.placeholder)) {
           const name = trimBuilderWhitespace(field3.DisplayName);
-          rules2.placeholder = /[\u3400-\u9fff\uf900-\ufaff]/.test(name) ? `请选择${name}` : `Please select ${name}`;
+          rules2.placeholder = /[\u3400-\u9fff\uf900-\ufaff]/.test(name) ? "请选择".concat(name) : "Please select ".concat(name);
         }
       }
     }
@@ -3387,7 +3233,7 @@ function validateCalculationTokenOrder(expression, path = "$", allowOperatorless
       return [];
     for (let i = 0; i < token.params.length; i++)
       if (Array.isArray(token.params[i])) {
-        const errors = validateCalculationTokenOrder(token.params[i], `${location}.params[${i}]`, true);
+        const errors = validateCalculationTokenOrder(token.params[i], "".concat(location, ".params[").concat(i, "]"), true);
         if (errors.length)
           return errors;
       }
@@ -3395,7 +3241,7 @@ function validateCalculationTokenOrder(expression, path = "$", allowOperatorless
   };
   if (allowOperatorlessCollection && !expression.some((token) => record19(token) && token.type === "op")) {
     for (let i = 0; i < expression.length; i++) {
-      const errors = parameters(expression[i], `${path}[${i}]`);
+      const errors = parameters(expression[i], "".concat(path, "[").concat(i, "]"));
       if (errors.length)
         return errors;
     }
@@ -3403,7 +3249,7 @@ function validateCalculationTokenOrder(expression, path = "$", allowOperatorless
   }
   let expectsOperand = true, depth = 0;
   for (let i = 0; i < expression.length; i++) {
-    const token = expression[i], location = `${path}[${i}]`;
+    const token = expression[i], location = "".concat(path, "[").concat(i, "]");
     if (!record19(token))
       continue;
     if (token.type !== "op") {
@@ -3430,7 +3276,7 @@ function validateCalculationTokenOrder(expression, path = "$", allowOperatorless
     }
   }
   if (expectsOperand)
-    return issue3(`${path}[${expression.length - 1}]`, "Expression cannot end with a binary operator or an opening parenthesis; a right operand is required.");
+    return issue3("".concat(path, "[").concat(expression.length - 1, "]"), "Expression cannot end with a binary operator or an opening parenthesis; a right operand is required.");
   return depth ? issue3(path, "Expression contains an opening parenthesis without a matching closing parenthesis.") : [];
 }
 function templateValue(template, actual, substitutions) {
@@ -3492,7 +3338,7 @@ function validateCalculationFunctionSignatures(expression, schemas2) {
       continue;
     const definitions = schema3.params, args = token.params, required3 = definitions.filter((p) => !record19(p) || p.optional !== true).length;
     if (args.length < required3 || args.length > definitions.length) {
-      issues.push({ code: "FUNCTION_PARAMETER_COUNT_INVALID", path: "$", message: `Function '${name}' requires ${required3} to ${definitions.length} parameters but received ${args.length}.` });
+      issues.push({ code: "FUNCTION_PARAMETER_COUNT_INVALID", path: "$", message: "Function '".concat(name, "' requires ").concat(required3, " to ").concat(definitions.length, " parameters but received ").concat(args.length, ".") });
       continue;
     }
     args.forEach((arg, index2) => {
@@ -3501,9 +3347,9 @@ function validateCalculationFunctionSignatures(expression, schemas2) {
         return;
       const allowed2 = definition.enum, rawString = allowed2.length > 0 && allowed2.every((v) => typeof v === "string");
       if (rawString && typeof arg !== "string")
-        issues.push({ code: "FUNCTION_PARAMETER_ENUM_INVALID", path: "$", message: `Function '${name}' parameter ${index2 + 1} must be a raw enum string; do not wrap it in a literal token or expression array.` });
+        issues.push({ code: "FUNCTION_PARAMETER_ENUM_INVALID", path: "$", message: "Function '".concat(name, "' parameter ").concat(index2 + 1, " must be a raw enum string; do not wrap it in a literal token or expression array.") });
       else if (typeof arg === "string" && !allowed2.some((v) => v === arg || record19(v) && v.key === arg))
-        issues.push({ code: "FUNCTION_PARAMETER_ENUM_INVALID", path: "$", message: `Function '${name}' parameter ${index2 + 1} does not allow value '${arg}'.` });
+        issues.push({ code: "FUNCTION_PARAMETER_ENUM_INVALID", path: "$", message: "Function '".concat(name, "' parameter ").concat(index2 + 1, " does not allow value '").concat(arg, "'.") });
     });
   }
   return issues;
@@ -3703,4 +3549,4 @@ function isFormulaReferenceValid(frames, catalog, reference, scope = resolveForm
     return !Object.hasOwn(reference, "key") && !Object.hasOwn(reference, "prop") && buildFormulaContextReferences(frames, scope, contextKind).filter((item3) => item3.source === "sublistField").some((item3) => Object.values(item3.token).every((value) => typeof value === "string" && !isBuilderWhitespace(value)) && exactStrings(reference, item3.token)) && matchesCatalog();
   return matchesCatalog();
 }
-export { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, validateConfirmedFields, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts, validateDataListFieldRules, FieldRulesError, workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions, nativeFilterPlanJsonType, createListDefaultInfo, createListDefaultFields, listWorkflowInitialLayout, LIST_WORKFLOW_NAME, LIST_WORKFLOW_RESOURCE_PATHS, prepareListWorkflowTrigger, replaceListWorkflowConditions, editListWorkflowTrigger, validateListWorkflowBundle, prepareListWorkflowBundle, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowLogicalTarget, checkListWorkflowExecutionTarget, checkedListWorkflowExecutionInput, prepareBasicList, nativeFilterInputJsonType, withNativeFilterDateSource, encodeNativeViewFilterDateRights, readJsonPointer, resolveJsonProperty, checkViewCreateInput, buildViewCreate, finishViewCreate, dataListLookupSourceIssue, datePickerMode, datePickerTimeZoneResource, validateSpecifiedDatePickerDefault, collectFieldLookupBindings, normalizeDataListFieldDefault, validateListFieldCreateRules };
+export { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts, validateDataListFieldRules, FieldRulesError, workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions, nativeFilterPlanJsonType, createListDefaultInfo, createListDefaultFields, LIST_WORKFLOW_NAME, LIST_WORKFLOW_RESOURCE_PATHS, prepareListWorkflowTrigger, replaceListWorkflowConditions, editListWorkflowTrigger, validateListWorkflowBundle, prepareListWorkflowBundle, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowLogicalTarget, checkListWorkflowExecutionTarget, checkedListWorkflowExecutionInput, prepareBasicList, nativeFilterInputJsonType, withNativeFilterDateSource, encodeNativeViewFilterDateRights, readJsonPointer, resolveJsonProperty, checkViewCreateInput, buildViewCreate, finishViewCreate, dataListLookupSourceIssue, datePickerMode, datePickerTimeZoneResource, validateSpecifiedDatePickerDefault, collectFieldLookupBindings, normalizeDataListFieldDefault, validateListFieldCreateRules };

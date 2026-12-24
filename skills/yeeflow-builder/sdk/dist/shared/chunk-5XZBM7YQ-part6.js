@@ -1,241 +1,9 @@
-import "./chunk-EQ6RBMBE-part5.js";
-import { NativeJsonDateTimeOffsetValue, getNativeJsonString, NativeJsonValueError, nativeJsonRethrowableExceptionSource, NativeJsonDecimalValue, NativeJsonElement, validateNativeJsonText, nativeJsonPosition, materializeProviderJson, ordinalIgnoreCaseKey, NativeJsonDocument, scanNativeJson, NativeJsonParseError, serializeNativeJsonString, nativeJsonRawStringsEqual, assertJson, parseProviderJson, isBuilderWhitespace, trimBuilderWhitespace, text, requireValue, ProtocolError, object, requireFixedResources, deepFreeze, exact, int64, canonicalJson, requireFixedResource, validateResourceContents, sha256, assertResourceReleaseIdentity, contentDigest, WORKFLOW_BUILDER_PHASES, normalizedScopes, scopeAllows } from "./chunk-EQ6RBMBE-part2.js";
-import { nativeCamelCaseName, prepareNativeJsonEnumConverter, hasNativeFormText, trimNativeFormText, FormMutationError, requireFormMutation, canonicalFormControlType, normalizeNewFormDefinition, validateCompactWorkflowForm, validateFormControlStructure, validateWorkflowVariables, evaluateWorkflowNodeFinalStages, prepareWorkflowTerminalGraph } from "./chunk-EQ6RBMBE-part5.js";
-import { nativeJsonNodeDeepEquals, cloneNativeJsonNode, nativeNodeObject, writeNativeJsonNode, checkAppExecutionTarget } from "./chunk-EQ6RBMBE-part4.js";
-import { compileJsonSchema, compileNativeJsonSchema } from "./chunk-EQ6RBMBE-part3.js";
+import "./chunk-5XZBM7YQ-part5.js";
+import { NativeJsonDecimalValue, NativeJsonValueError, nativeJsonRethrowableExceptionSource, NativeJsonDateTimeOffsetValue, NativeJsonElement, validateNativeJsonText, nativeJsonPosition, materializeProviderJson, ordinalIgnoreCaseKey, NativeJsonDocument, getNativeJsonString, scanNativeJson, NativeJsonParseError, serializeNativeJsonString, nativeJsonRawStringsEqual, assertJson, parseProviderJson, isBuilderWhitespace, trimBuilderWhitespace, text, requireValue, ProtocolError, object, requireFixedResources, deepFreeze, exact, int64, canonicalJson, requireFixedResource, validateResourceContents, sha256, assertResourceReleaseIdentity, contentDigest, WORKFLOW_BUILDER_PHASES, normalizedScopes, scopeAllows, isFieldWriteAcknowledgement, parseNativeJson } from "./chunk-5XZBM7YQ-part2.js";
+import { nativeCamelCaseName, prepareNativeJsonEnumConverter, createNativeStrictEnumConverter, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset, tryGetNativeJsonElementDateTimeOffset, hasNativeFormText, trimNativeFormText, FormMutationError, requireFormMutation, canonicalFormControlType, normalizeNewFormDefinition, validateCompactWorkflowForm, validateFormControlStructure, validateWorkflowVariables, evaluateWorkflowNodeFinalStages, prepareWorkflowTerminalGraph } from "./chunk-5XZBM7YQ-part5.js";
+import { nativeJsonNodeDeepEquals, cloneNativeJsonNode, nativeNodeObject, writeNativeJsonNode, checkAppExecutionTarget } from "./chunk-5XZBM7YQ-part4.js";
+import { compileJsonSchema, compileNativeJsonSchema } from "./chunk-5XZBM7YQ-part3.js";
 
-
-// dist/core/native-json-strict-enum.js
-var limits2 = { sbyte: [-128n, 127n], byte: [0n, 255n], int16: [-32768n, 32767n], uint16: [0n, 65535n], int32: [-2147483648n, 2147483647n], uint32: [0n, 4294967295n], int64: [-9223372036854775808n, 9223372036854775807n], uint64: [0n, 18446744073709551615n] };
-function createNativeStrictEnumConverter(type2) {
-  const range = limits2[type2.underlying];
-  if (!range || !type2.name || !type2.enumName)
-    throw new TypeError("Complete actual StrictStringEnumConverter CLR metadata is required.");
-  const fieldNames = /* @__PURE__ */ new Map();
-  for (const field3 of type2.fields) {
-    if (typeof field3.name !== "string" || typeof field3.value !== "bigint" || field3.value < range[0] || field3.value > range[1])
-      throw new TypeError("The complete actual Enum.GetNames/GetValues metadata is required.");
-    let values3 = fieldNames.get(field3.name);
-    if (!values3) {
-      values3 = /* @__PURE__ */ new Set();
-      fieldNames.set(field3.name, values3);
-    }
-    values3.add(field3.value);
-  }
-  const writes = /* @__PURE__ */ new Map(), reads = /* @__PURE__ */ new Map();
-  const readable = /* @__PURE__ */ new Map();
-  for (const field3 of type2.fields) {
-    if (typeof field3.canonicalName !== "string" || typeof field3.canonicalReadable !== "boolean" || !fieldNames.get(field3.canonicalName)?.has(field3.value) || field3.canonicalParsedValue !== null && (typeof field3.canonicalParsedValue !== "bigint" || field3.canonicalParsedValue < range[0] || field3.canonicalParsedValue > range[1]))
-      throw new TypeError("Actual Enum.GetName and canonical TryParse metadata is required.");
-    if (writes.has(field3.value) && (writes.get(field3.value) !== field3.canonicalName || readable.get(field3.value) !== field3.canonicalReadable))
-      throw new TypeError("Aliases must retain the same actual Enum.GetName result.");
-    writes.set(field3.value, field3.canonicalName);
-    readable.set(field3.value, field3.canonicalReadable);
-    if (field3.canonicalReadable) {
-      if (field3.canonicalParsedValue === null || reads.has(field3.canonicalName) && reads.get(field3.canonicalName) !== field3.canonicalParsedValue)
-        throw new TypeError("Canonical names must retain their same actual TryParse result.");
-      reads.set(field3.canonicalName, field3.canonicalParsedValue);
-    }
-  }
-  for (const [name, value] of reads)
-    if (writes.get(value) !== name)
-      throw new TypeError("An accepted canonical name requires its actual IsDefined and GetName result.");
-  return Object.freeze({
-    readName: (name) => reads.get(name),
-    writeName: (value) => {
-      if (typeof value !== "bigint" || value < range[0] || value > range[1])
-        throw new TypeError("An actual CLR enum underlying value is required.");
-      return writes.get(value);
-    }
-  });
-}
-
-// dist/core/native-json-date-time-offset.js
-var ticksPerSecond2 = 10000000n;
-var ticksPerMinute2 = 600000000n;
-var ticksPerDay2 = 864000000000n;
-var maxTicks3 = 3155378975999999999n;
-var days365 = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
-var days366 = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
-var leap = (year) => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-var daysBeforeYear2 = (year) => {
-  const y = year - 1;
-  return y * 365 + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400);
-};
-var utf8 = new TextEncoder();
-function two(source2, at6) {
-  const a = source2[at6], b = source2[at6 + 1];
-  return a !== void 0 && b !== void 0 && a >= 48 && a <= 57 && b >= 48 && b <= 57 ? (a - 48) * 10 + b - 48 : void 0;
-}
-function parseOffset(source2, at6, data2) {
-  const hours = two(source2, at6);
-  if (hours === void 0)
-    return false;
-  data2.offsetHours = hours;
-  if (source2.length - at6 === 2)
-    return true;
-  if (source2.length - at6 !== 5 || source2[at6 + 2] !== 58)
-    return false;
-  const minutes = two(source2, at6 + 3);
-  if (minutes === void 0)
-    return false;
-  data2.offsetMinutes = minutes;
-  return true;
-}
-function parseParts(source2) {
-  if (source2.length < 10 || source2.length > 42)
-    return void 0;
-  const data2 = { year: 0, month: 0, day: 0, hour: 0, minute: 0, second: 0, fraction: 0, offsetHours: 0, offsetMinutes: 0, offsetToken: 0 };
-  for (let at7 = 0; at7 < 4; at7++) {
-    const b = source2[at7];
-    if (b < 48 || b > 57)
-      return void 0;
-    data2.year = data2.year * 10 + b - 48;
-  }
-  const month = two(source2, 5), day = two(source2, 8);
-  if (source2[4] !== 45 || source2[7] !== 45 || month === void 0 || day === void 0)
-    return void 0;
-  data2.month = month;
-  data2.day = day;
-  if (source2.length === 10)
-    return data2;
-  if (source2.length < 16 || source2[10] !== 84 || source2[13] !== 58)
-    return void 0;
-  const hour = two(source2, 11), minute = two(source2, 14);
-  if (hour === void 0 || minute === void 0)
-    return void 0;
-  data2.hour = hour;
-  data2.minute = minute;
-  if (source2.length === 16)
-    return data2;
-  let token = source2[16], at6 = 17;
-  if (token === 90) {
-    data2.offsetToken = token;
-    return at6 === source2.length ? data2 : void 0;
-  }
-  if (token === 43 || token === 45) {
-    data2.offsetToken = token;
-    return parseOffset(source2, at6, data2) ? data2 : void 0;
-  }
-  if (token !== 58 || source2.length < 19)
-    return void 0;
-  const second = two(source2, 17);
-  if (second === void 0)
-    return void 0;
-  data2.second = second;
-  if (source2.length === 19)
-    return data2;
-  token = source2[19];
-  at6 = 20;
-  if (token === 90) {
-    data2.offsetToken = token;
-    return at6 === source2.length ? data2 : void 0;
-  }
-  if (token === 43 || token === 45) {
-    data2.offsetToken = token;
-    return parseOffset(source2, at6, data2) ? data2 : void 0;
-  }
-  if (token !== 46 || source2.length < 21)
-    return void 0;
-  let digits2 = 0;
-  const fractionEnd = Math.min(at6 + 16, source2.length);
-  while (at6 < fractionEnd && source2[at6] >= 48 && source2[at6] <= 57) {
-    if (digits2 < 7) {
-      data2.fraction = data2.fraction * 10 + source2[at6] - 48;
-      digits2++;
-    }
-    at6++;
-  }
-  if (data2.fraction !== 0)
-    while (digits2 < 7) {
-      data2.fraction *= 10;
-      digits2++;
-    }
-  if (at6 === source2.length)
-    return data2;
-  token = source2[at6++];
-  if (token === 90) {
-    data2.offsetToken = token;
-    return at6 === source2.length ? data2 : void 0;
-  }
-  if (token === 43 || token === 45) {
-    data2.offsetToken = token;
-    return parseOffset(source2, at6, data2) ? data2 : void 0;
-  }
-  return void 0;
-}
-function dateTicks2(data2) {
-  if (data2.year === 0 || data2.month < 1 || data2.month > 12 || data2.day < 1 || data2.hour > 23 || data2.minute > 59 || data2.second > 59)
-    return void 0;
-  const months2 = leap(data2.year) ? days366 : days365;
-  if (data2.day > months2[data2.month] - months2[data2.month - 1])
-    return void 0;
-  return BigInt(daysBeforeYear2(data2.year) + months2[data2.month - 1] + data2.day - 1) * ticksPerDay2 + BigInt(data2.hour * 3600 + data2.minute * 60 + data2.second) * ticksPerSecond2 + BigInt(data2.fraction);
-}
-function valueWithOffset(ticks, offset) {
-  if (ticks - offset < 0n || ticks - offset > maxTicks3)
-    return void 0;
-  return new NativeJsonDateTimeOffsetValue(ticks, offset);
-}
-function tryParseNativeJsonDateTimeOffsetBytes(source2, resolveLocalOffset) {
-  const data2 = parseParts(source2);
-  if (!data2)
-    return void 0;
-  const ticks = dateTicks2(data2);
-  if (ticks === void 0)
-    return void 0;
-  if (data2.offsetToken !== 0) {
-    if (data2.offsetHours > 14 || data2.offsetMinutes > 59 || data2.offsetHours === 14 && data2.offsetMinutes !== 0)
-      return void 0;
-    let offset = BigInt(data2.offsetHours * 60 + data2.offsetMinutes) * ticksPerMinute2;
-    if (data2.offsetToken === 45)
-      offset = -offset;
-    return valueWithOffset(ticks, offset);
-  }
-  if (!resolveLocalOffset)
-    throw new TypeError("SourceHost local DateTimeOffset offset resolution is required.");
-  const resolved = resolveLocalOffset({ kind: "local", ticks: ticks.toString(), source: "parsed" });
-  if (typeof resolved.offsetTicks !== "string" || !/^[-]?[0-9]+$/.test(resolved.offsetTicks))
-    throw new TypeError("Actual SourceHost TimeZoneInfo offset ticks are required.");
-  return valueWithOffset(ticks, BigInt(resolved.offsetTicks));
-}
-function readNativeJsonDateTimeOffsetToken(rawLiteral, resolveLocalOffset) {
-  const bytes = utf8.encode(rawLiteral.slice(1, -1));
-  if (bytes.length < 10 || bytes.length > 252)
-    return void 0;
-  return tryParseNativeJsonDateTimeOffsetBytes(utf8.encode(getNativeJsonString(rawLiteral)), resolveLocalOffset);
-}
-function tryGetNativeJsonElementDateTimeOffset(element14, resolveLocalOffset) {
-  const raw3 = element14.getRawText(), kind3 = element14.valueKind;
-  if (kind3 !== "String")
-    throw new NativeJsonValueError("InvalidOperationException", `The requested operation requires an element of type 'String', but the target element has type '${kind3}'.`, nativeJsonRethrowableExceptionSource);
-  const value = readNativeJsonDateTimeOffsetToken(raw3, resolveLocalOffset);
-  return { success: value !== void 0, value: value ?? new NativeJsonDateTimeOffsetValue(0n) };
-}
-function writeNativeJsonDateTimeOffset(value) {
-  if (!(value instanceof NativeJsonDateTimeOffsetValue))
-    throw new TypeError("A code-side actual CLR DateTimeOffset value is required.");
-  const totalDays = Number(value.ticks / ticksPerDay2);
-  let low2 = 1, high2 = 1e4;
-  while (low2 + 1 < high2) {
-    const mid = Math.floor((low2 + high2) / 2);
-    if (daysBeforeYear2(mid) <= totalDays)
-      low2 = mid;
-    else
-      high2 = mid;
-  }
-  const dayOfYear = totalDays - daysBeforeYear2(low2), months2 = leap(low2) ? days366 : days365;
-  let month = 1;
-  while (dayOfYear >= months2[month])
-    month++;
-  const day = dayOfYear - months2[month - 1] + 1, seconds = Number(value.ticks % ticksPerDay2 / ticksPerSecond2);
-  const pad = (n, width = 2) => n.toString().padStart(width, "0");
-  let fraction = (value.ticks % ticksPerSecond2).toString().padStart(7, "0");
-  while (fraction.endsWith("0"))
-    fraction = fraction.slice(0, -1);
-  const offsetMinutes = Number((value.offsetTicks < 0n ? -value.offsetTicks : value.offsetTicks) / ticksPerMinute2);
-  return '"' + pad(low2, 4) + "-" + pad(month) + "-" + pad(day) + "T" + pad(Math.floor(seconds / 3600)) + ":" + pad(Math.floor(seconds / 60) % 60) + ":" + pad(seconds % 60) + (fraction ? "." + fraction : "") + (value.offsetTicks < 0n ? "-" : "+") + pad(Math.floor(offsetMinutes / 60)) + ":" + pad(offsetMinutes % 60) + '"';
-}
 
 // dist/core/native-json-decimal.js
 var utf82 = new TextEncoder();
@@ -397,7 +165,7 @@ function tryReadNativeJsonDecimal(text36) {
 function tryGetNativeJsonElementDecimal(element14) {
   const raw3 = element14.getRawText(), kind3 = element14.valueKind;
   if (kind3 !== "Number")
-    throw new NativeJsonValueError("InvalidOperationException", `The requested operation requires an element of type 'Number', but the target element has type '${kind3}'.`, nativeJsonRethrowableExceptionSource);
+    throw new NativeJsonValueError("InvalidOperationException", "The requested operation requires an element of type 'Number', but the target element has type '".concat(kind3, "'."), nativeJsonRethrowableExceptionSource);
   const value = tryReadNativeJsonDecimal(raw3);
   return { success: value !== void 0, value: value ?? new NativeJsonDecimalValue(0n) };
 }
@@ -447,7 +215,7 @@ function resolveNativeJsonSerializerPolicy(options = "default") {
   if (typeof options === "string") {
     const policy2 = Object.hasOwn(profilePolicies, options) ? profilePolicies[options] : void 0;
     if (!policy2)
-      throw new TypeError(`Unsupported native JSON serializer profile: ${options}.`);
+      throw new TypeError("Unsupported native JSON serializer profile: ".concat(options, "."));
     return policy2;
   }
   if (!options || typeof options !== "object")
@@ -555,7 +323,7 @@ var NativeJsonDictionary = class extends Map {
     dictionaryKey(key2);
     const index2 = this.#indices.get(key2);
     if (index2 === void 0)
-      dictionaryFailure("KeyNotFoundException", `The given key '${key2}' was not present in the dictionary.`);
+      dictionaryFailure("KeyNotFoundException", "The given key '".concat(key2, "' was not present in the dictionary."));
     return this.#slots[index2].value;
   }
   tryGetValue(key2) {
@@ -572,7 +340,7 @@ var NativeJsonDictionary = class extends Map {
         return true;
       }
       if (behavior === "throw")
-        dictionaryFailure("ArgumentException", `An item with the same key has already been added. Key: ${key2}`);
+        dictionaryFailure("ArgumentException", "An item with the same key has already been added. Key: ".concat(key2));
       return false;
     }
     if (this.#capacity === 0)
@@ -716,16 +484,16 @@ function clrType(type2) {
   if (type2.kind === "object" || type2.kind === "parse-value-converter")
     return type2.name;
   if (type2.kind === "dictionary")
-    return `${type2.collection ?? "System.Collections.Generic.Dictionary`2"}[System.String,${clrType(type2.value)}]`;
+    return "".concat(type2.collection ?? "System.Collections.Generic.Dictionary`2", "[System.String,").concat(clrType(type2.value), "]");
   if (type2.kind === "array")
-    return type2.clrArray ? `${clrType(type2.element)}[]` : `${type2.collection ?? "System.Collections.Generic.IReadOnlyList`1"}[${clrType(type2.element)}]`;
-  const name = type2.kind === "enum" || type2.kind === "clr-enum" || type2.kind === "strict-enum" ? type2.name : `System.${{ string: "String", boolean: "Boolean", int32: "Int32", int64: "Int64", double: "Double", decimal: "Decimal", "json-element": "Text.Json.JsonElement", "date-time-offset": "DateTimeOffset" }[type2.kind]}`;
-  return type2.nullable && type2.kind !== "string" ? `System.Nullable\`1[${name}]` : name;
+    return type2.clrArray ? "".concat(clrType(type2.element), "[]") : "".concat(type2.collection ?? "System.Collections.Generic.IReadOnlyList`1", "[").concat(clrType(type2.element), "]");
+  const name = type2.kind === "enum" || type2.kind === "clr-enum" || type2.kind === "strict-enum" ? type2.name : "System.".concat({ string: "String", boolean: "Boolean", int32: "Int32", int64: "Int64", double: "Double", decimal: "Decimal", "json-element": "Text.Json.JsonElement", "date-time-offset": "DateTimeOffset" }[type2.kind]);
+  return type2.nullable && type2.kind !== "string" ? "System.Nullable`1[".concat(name, "]") : name;
 }
 function missingPropertyNames(members2, options) {
   let names3 = "";
   for (const member8 of members2) {
-    names3 += (names3 ? ", " : "") + `'${memberName(member8, options)}'`;
+    names3 += (names3 ? ", " : "") + "'".concat(memberName(member8, options), "'");
     if (names3.length >= 60)
       break;
   }
@@ -779,8 +547,8 @@ var pathSpecialCharacters = /* @__PURE__ */ new Set([8, 9, 10, 12, 13, 32, 34, 3
 function propertyPath(path, name) {
   for (let i = 0; i < name.length; i++)
     if (pathSpecialCharacters.has(name.charCodeAt(i)))
-      return `${path}['${name}']`;
-  return `${path}.${name}`;
+      return "".concat(path, "['").concat(name, "']");
+  return "".concat(path, ".").concat(name);
 }
 function integer(text36, bits, quoted, longString3) {
   if (quoted && longString3)
@@ -830,13 +598,13 @@ function deserializeNativeJson(text36, type2, options = "default") {
   function error2(message, path, token, append2 = false, unsupported = false) {
     const position = nativeJsonPosition(text36, token.end);
     if (append2)
-      message += ` Path: ${path} | LineNumber: ${position.lineNumber} | BytePositionInLine: ${position.bytePositionInLine}.`;
+      message += " Path: ".concat(path, " | LineNumber: ").concat(position.lineNumber, " | BytePositionInLine: ").concat(position.bytePositionInLine, ".");
     throw new NativeJsonSerializerError(unsupported ? "NotSupportedException" : "JsonException", message, unsupported ? null : path, unsupported ? null : position.lineNumber, unsupported ? null : position.bytePositionInLine);
   }
   function conversion(type3, path, token) {
     const frame2 = stack.at(-1);
     const errorType = frame2?.type.kind === "object" && frame2.type.constructorParameters && type3.kind !== "object" && type3.kind !== "array" && type3.kind !== "dictionary" ? frame2.type : type3;
-    return error2(`The JSON value could not be converted to ${clrType(errorType)}.`, path, token, true);
+    return error2("The JSON value could not be converted to ".concat(clrType(errorType), "."), path, token, true);
   }
   function readString4(token, target6, path) {
     try {
@@ -846,7 +614,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
     }
   }
   function missingDiscriminator(frame2, token) {
-    return error2(`The JSON payload for polymorphic interface or abstract type '${clrType(frame2.type)}' must specify a type discriminator.`, frame2.path, token, true, true);
+    return error2("The JSON payload for polymorphic interface or abstract type '".concat(clrType(frame2.type), "' must specify a type discriminator."), frame2.path, token, true, true);
   }
   function finishMetadata(frame2, token) {
     if (frame2.metadataPending === void 0)
@@ -856,7 +624,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
       return;
     const derived2 = base.discriminator.types[String(frame2.metadataPending)];
     if (!derived2)
-      error2(`Read unrecognized type discriminator id '${frame2.metadataPending}'.`, frame2.path, token, true);
+      error2("Read unrecognized type discriminator id '".concat(frame2.metadataPending, "'."), frame2.path, token, true);
     frame2.type = derived2;
     frame2.value = objectDefaults(derived2);
     delete frame2.metadataPending;
@@ -894,7 +662,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
         error2("The metadata property is either not supported by the type or is not the first property in the deserialized JSON object.", path2, token, true);
       if (name === frame2.metadataName) {
         if (frame2.metadataSeen)
-          error2(`Deserialized object contains a duplicate '${name}' metadata property.`, path2, token, true);
+          error2("Deserialized object contains a duplicate '".concat(name, "' metadata property."), path2, token, true);
         frame2.metadataSeen = true;
         frame2.pending = { path: path2, metadata: true };
         return;
@@ -908,7 +676,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
         return (policy.propertyNameCaseInsensitive ? ordinalIgnoreCaseKey(candidate2) : candidate2) === normalized2;
       });
       if (!member8 && !frame2.type.extensionData && (frame2.type.disallow ?? policy.unmappedMemberHandling === "disallow"))
-        error2(`The JSON property '${name}' could not be mapped to any .NET member contained in type '${frame2.type.name}'.`, path2, token);
+        error2("The JSON property '".concat(name, "' could not be mapped to any .NET member contained in type '").concat(frame2.type.name, "'."), path2, token);
       frame2.pending = member8 && member8.ignore !== "always" && member8.readOnly !== true ? { type: member8.type, member: member8, path: path2 } : !member8 && frame2.type.extensionData ? { type: { kind: "json-element" }, extensionKey: name, path: path2 } : { path: path2 };
       return;
     }
@@ -923,7 +691,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
           missingDiscriminator(frame2, token);
         const missing2 = frame2.type.members.filter((member8) => member8.required && !frame2.seen.has(member8.name));
         if (missing2.length)
-          error2(`JSON deserialization for type '${frame2.type.name}' was missing required properties including: ${missingPropertyNames(missing2, policy)}.`, frame2.path, token);
+          error2("JSON deserialization for type '".concat(frame2.type.name, "' was missing required properties including: ").concat(missingPropertyNames(missing2, policy), "."), frame2.path, token);
         for (const property2 of frame2.buffered) {
           try {
             frame2.value[property2.member.name] = deserializeNativeJson(property2.value.getRawText(), property2.member.type, { ...policy, numberHandling: property2.member.numberHandling ?? frame2.numberHandling });
@@ -932,7 +700,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
               throw failure;
             const path2 = property2.path + failure.path.slice(1);
             const position = nativeJsonPosition(text36, token.end);
-            const message = failure.nativeMessage.replace(/ Path: .*? \| LineNumber: \d+ \| BytePositionInLine: \d+\.$/s, ` Path: ${path2} | LineNumber: ${position.lineNumber} | BytePositionInLine: ${position.bytePositionInLine}.`);
+            const message = failure.nativeMessage.replace(/ Path: .*? \| LineNumber: \d+ \| BytePositionInLine: \d+\.$/s, " Path: ".concat(path2, " | LineNumber: ").concat(position.lineNumber, " | BytePositionInLine: ").concat(position.bytePositionInLine, "."));
             throw new NativeJsonSerializerError(failure.exceptionType, message, path2, position.lineNumber, position.bytePositionInLine);
           }
         }
@@ -947,7 +715,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
       const { path: path2 } = frame2.pending;
       delete frame2.pending;
       if (token.type !== "String" && token.type !== "Number")
-        error2(`The '$id', '$ref' or '$type' metadata properties must be JSON strings. Current token type is '${token.type}'.`, path2, token, true);
+        error2("The '$id', '$ref' or '$type' metadata properties must be JSON strings. Current token type is '".concat(token.type, "'."), path2, token, true);
       if (token.type === "String")
         frame2.metadataPending = readString4(token, frame2.type, path2);
       else {
@@ -968,7 +736,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
         target6 = frame2.type.element;
         numberHandling = frame2.numberHandling;
         const values3 = frame2.value;
-        path = `${frame2.path}[${values3.length}]`;
+        path = "".concat(frame2.path, "[").concat(values3.length, "]");
         assign2 = (value) => {
           values3.push(value);
         };
@@ -1012,7 +780,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
     const completed = assign2;
     assign2 = (value) => {
       completed(value);
-      errorPath = frame2?.type.kind === "array" ? `${frame2.path}[${frame2.value.length}]` : frame2?.type.kind === "dictionary" ? frame2.dictionaryPath ?? frame2.path : frame2?.path ?? "$";
+      errorPath = frame2?.type.kind === "array" ? "".concat(frame2.path, "[").concat(frame2.value.length, "]") : frame2?.type.kind === "dictionary" ? frame2.dictionaryPath ?? frame2.path : frame2?.path ?? "$";
     };
     errorPath = path;
     if (target6.kind === "dictionary")
@@ -1062,13 +830,13 @@ function deserializeNativeJson(text36, type2, options = "default") {
         conversion(target6, path, token);
       stack.push({ type: target6, path, value: target6.kind === "object" ? objectDefaults(target6) : target6.kind === "dictionary" ? new NativeJsonDictionary(target6.value) : [], seen: /* @__PURE__ */ new Set(), numberHandling: target6.kind === "object" ? target6.numberHandling ?? policy.numberHandling : numberHandling, buffered: [], metadataSeen: false, ordinaryMemberSeen: false, ...target6.kind === "object" && target6.discriminator ? { metadataName: target6.discriminator.name } : {}, assign: assign2 });
       if (target6.kind === "array")
-        errorPath = `${path}[0]`;
+        errorPath = "".concat(path, "[0]");
       return;
     }
     if (target6.kind === "clr-enum") {
       const converter = enums.get(target6);
       if (!converter.supported)
-        error2(`The type '${target6.name}' is not supported.`, path, token, true, true);
+        error2("The type '".concat(target6.name, "' is not supported."), path, token, true, true);
       const value = token.type === "String" ? converter.readString(readString4(token, target6, path)) : token.type === "Number" ? converter.readNumber(token.value.number) : void 0;
       if (value === void 0)
         conversion(target6, path, token);
@@ -1077,7 +845,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
     }
     if (target6.kind === "strict-enum") {
       if (token.type !== "String")
-        error2(`Expected a supported ${target6.enumName} name.`, path, token);
+        error2("Expected a supported ".concat(target6.enumName, " name."), path, token);
       let name;
       try {
         name = getNativeJsonString(text36.slice(token.start, token.stringEnd ?? token.end));
@@ -1088,7 +856,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
       }
       const value = strictEnums.get(target6).readName(name);
       if (value === void 0)
-        error2(`Expected a supported ${target6.enumName} name.`, path, token);
+        error2("Expected a supported ".concat(target6.enumName, " name."), path, token);
       assign2(value);
       return;
     }
@@ -1110,10 +878,10 @@ function deserializeNativeJson(text36, type2, options = "default") {
     }
     if (target6.kind === "enum") {
       if (token.type !== "String")
-        error2(`Expected a supported ${target6.name.split(".").at(-1)} name.`, path, token);
+        error2("Expected a supported ".concat(target6.name.split(".").at(-1), " name."), path, token);
       const value = readString4(token, target6, path);
       if (!target6.values.includes(value))
-        error2(`Expected a supported ${target6.name.split(".").at(-1)} name.`, path, token);
+        error2("Expected a supported ".concat(target6.name.split(".").at(-1), " name."), path, token);
       assign2(value);
       return;
     }
@@ -1170,7 +938,7 @@ function deserializeNativeJson(text36, type2, options = "default") {
   } catch (error3) {
     if (!(error3 instanceof NativeJsonParseError))
       throw error3;
-    const message = error3.message.replace(" LineNumber:", ` Path: ${errorPath} | LineNumber:`);
+    const message = error3.message.replace(" LineNumber:", " Path: ".concat(errorPath, " | LineNumber:"));
     throw new NativeJsonSerializerError("JsonException", message, errorPath, error3.lineNumber, error3.bytePositionInLine);
   }
   return result2;
@@ -1190,7 +958,7 @@ function serializeNativeJson(value, type2, options = "default") {
     if (type3.kind === "dictionary")
       checkDictionaryType(type3);
     if (throughConverter && depth >= policy.maxDepth)
-      throw new NativeJsonSerializerError("JsonException", `A possible object cycle was detected. This can either be due to a cycle or if the object depth is larger than the maximum allowed depth of ${policy.maxDepth}. Consider using ReferenceHandler.Preserve on JsonSerializerOptions to support cycles. Path: ${path}.`, path, null, null);
+      throw new NativeJsonSerializerError("JsonException", "A possible object cycle was detected. This can either be due to a cycle or if the object depth is larger than the maximum allowed depth of ".concat(policy.maxDepth, ". Consider using ReferenceHandler.Preserve on JsonSerializerOptions to support cycles. Path: ").concat(path, "."), path, null, null);
     if (value2 === null)
       return "null";
     if (type3.kind === "parse-value-converter") {
@@ -1208,16 +976,16 @@ function serializeNativeJson(value, type2, options = "default") {
     if (type3.kind === "clr-enum") {
       const converter = enums.get(type3);
       if (!converter.supported)
-        throw new NativeJsonSerializerError("NotSupportedException", `The type '${type3.name}' is not supported. Path: ${path}.`, path, null, null);
+        throw new NativeJsonSerializerError("NotSupportedException", "The type '".concat(type3.name, "' is not supported. Path: ").concat(path, "."), path, null, null);
       const encoded = converter.writeValue(value2);
       if (encoded === void 0)
-        throw new NativeJsonSerializerError("JsonException", `The object or value could not be serialized. Path: ${path}.`, path, null, null);
+        throw new NativeJsonSerializerError("JsonException", "The object or value could not be serialized. Path: ".concat(path, "."), path, null, null);
       return encoded;
     }
     if (type3.kind === "strict-enum") {
       const name = strictEnums.get(type3).writeName(value2);
       if (name === void 0)
-        throw new NativeJsonSerializerError("JsonException", `Unsupported ${type3.enumName} value.`, path, null, null);
+        throw new NativeJsonSerializerError("JsonException", "Unsupported ".concat(type3.enumName, " value."), path, null, null);
       return quote2(name);
     }
     if (type3.kind === "json-element") {
@@ -1226,7 +994,7 @@ function serializeNativeJson(value, type2, options = "default") {
       } catch (failure) {
         if (!(failure instanceof NativeJsonValueError) || failure.exceptionType !== "InvalidOperationException" || failure.source !== nativeJsonRethrowableExceptionSource)
           throw failure;
-        throw new NativeJsonSerializerError("JsonException", `The object or value could not be serialized. Path: ${path}.`, path, null, null);
+        throw new NativeJsonSerializerError("JsonException", "The object or value could not be serialized. Path: ".concat(path, "."), path, null, null);
       }
     }
     if (type3.kind === "dictionary") {
@@ -1285,7 +1053,7 @@ function serializeNativeJson(value, type2, options = "default") {
       return numberHandling & 2 ? '"' + text36 + '"' : text36;
     }
     if (type3.kind === "enum" && !type3.values.includes(value2))
-      throw new NativeJsonSerializerError("JsonException", `Unsupported ${type3.name.split(".").at(-1)} value.`, path, null, null);
+      throw new NativeJsonSerializerError("JsonException", "Unsupported ".concat(type3.name.split(".").at(-1), " value."), path, null, null);
     return typeof value2 === "string" ? quote2(value2) : String(value2);
   }
   const writer = parseValueConverterWriterContexts.at(-1);
@@ -1319,7 +1087,7 @@ function writeNativeDouble(value) {
 var NativeJsonDomDependencyError = class extends Error {
   api;
   constructor(api) {
-    super(`Original Source implementation is required for ${api}.`);
+    super("Original Source implementation is required for ".concat(api, "."));
     this.api = api;
   }
 };
@@ -1344,7 +1112,7 @@ function domFailure(type2, message, parameterName) {
 }
 function domNull(value, parameter) {
   if (value === null || value === void 0)
-    domFailure("ArgumentNullException", `Value cannot be null. (Parameter '${parameter}')`, parameter);
+    domFailure("ArgumentNullException", "Value cannot be null. (Parameter '".concat(parameter, "')"), parameter);
 }
 function domInt32(value) {
   if (!Number.isInteger(value) || value < -2147483648 || value > 2147483647)
@@ -1366,18 +1134,17 @@ function listIndex(index2, count2, insert = false) {
 function domNonNegative(value, parameter) {
   domInt32(value);
   if (value < 0)
-    domFailure("ArgumentOutOfRangeException", `Non-negative number required. (Parameter '${parameter}')`, parameter);
+    domFailure("ArgumentOutOfRangeException", "Non-negative number required. (Parameter '".concat(parameter, "')"), parameter);
 }
 function domNodeNonNegative(value, parameter) {
   domInt32(value);
   if (value < 0)
-    domFailure("ArgumentOutOfRangeException", `{0} ('{1}') must be a non-negative value. (Parameter '${parameter}')`, parameter);
+    domFailure("ArgumentOutOfRangeException", "{0} ('{1}') must be a non-negative value. (Parameter '".concat(parameter, "')"), parameter);
 }
 function domOrderedNonNegative(value, parameter) {
   domInt32(value);
   if (value < 0)
-    domFailure("ArgumentOutOfRangeException", `${parameter} ('${value}') must be a non-negative value. (Parameter '${parameter}')
-Actual value was ${value}.`, parameter);
+    domFailure("ArgumentOutOfRangeException", "".concat(parameter, " ('").concat(value, "') must be a non-negative value. (Parameter '").concat(parameter, "')\nActual value was ").concat(value, "."), parameter);
 }
 function domIterator(enumerator) {
   return { next: () => enumerator.moveNext() ? { done: false, value: enumerator.current } : { done: true, value: void 0 }, [Symbol.iterator]() {
@@ -1580,7 +1347,7 @@ var NativeJsonDomOrderedDictionary = class {
     const found = this.#find(key2);
     if (found.index >= 0) {
       if (behavior === "throw")
-        domFailure("ArgumentException", `An item with the same key has already been added. Key: ${key2} (Parameter 'key')`, "key");
+        domFailure("ArgumentException", "An item with the same key has already been added. Key: ".concat(key2, " (Parameter 'key')"), "key");
       return { added: false, index: found.index };
     }
     if (index2 < 0)
@@ -1624,7 +1391,7 @@ var NativeJsonDomOrderedDictionary = class {
     }
     const found = this.#find(key2);
     if (found.index >= 0)
-      domFailure("ArgumentException", `An item with the same key has already been added. Key: ${key2} (Parameter 'key')`, "key");
+      domFailure("ArgumentException", "An item with the same key has already been added. Key: ".concat(key2, " (Parameter 'key')"), "key");
     this.#repair(index2, 0, true);
     entry.hash = found.hash;
     entry.key = key2;
@@ -1816,8 +1583,7 @@ var NativeJsonDomList = class {
     domNull(array11, "destinationArray");
     domInt32(index2);
     if (index2 < 0)
-      domFailure("ArgumentOutOfRangeException", `destinationIndex ('${index2}') must be greater than or equal to '0'. (Parameter 'destinationIndex')
-Actual value was ${index2}.`, "destinationIndex");
+      domFailure("ArgumentOutOfRangeException", "destinationIndex ('".concat(index2, "') must be greater than or equal to '0'. (Parameter 'destinationIndex')\nActual value was ").concat(index2, "."), "destinationIndex");
     if (index2 + this.#size > array11.length)
       domFailure("ArgumentException", "Destination array was not long enough. Check the destination index, length, and the array's lower bounds. (Parameter 'destinationArray')", "destinationArray");
     for (let at6 = 0; at6 < this.#size; at6++)
@@ -1871,7 +1637,7 @@ function dependency(api) {
   throw new NativeJsonDomDependencyError(api);
 }
 function wrong(type2) {
-  return domFailure("InvalidOperationException", `The node must be of type '${type2}'.`);
+  return domFailure("InvalidOperationException", "The node must be of type '".concat(type2, "'."));
 }
 function nodeOptions(options) {
   if (options === void 0)
@@ -1893,7 +1659,7 @@ var pathSpecialCharacters2 = /* @__PURE__ */ new Set([8, 9, 10, 12, 13, 32, 34, 
 function pathProperty(name) {
   for (let at6 = 0; at6 < name.length; at6++)
     if (pathSpecialCharacters2.has(name.charCodeAt(at6)))
-      return `['${name}']`;
+      return "['".concat(name, "']");
   return "." + name;
 }
 var primitiveKinds = Object.freeze({
@@ -1967,7 +1733,7 @@ function valueDefault(request) {
     return new NativeJsonDecimalValue(0n);
   if (primitiveKinds[type2] === "Number") {
     if (!["System.Int32", "System.Int16", "System.UInt16", "System.SByte", "System.Byte", "System.UInt32", "System.Double", "System.Single"].includes(type2))
-      dependency(`CLR default(${type2}) unique value representation`);
+      dependency("CLR default(".concat(type2, ") unique value representation"));
     return 0;
   }
   if (type2 === "System.Text.Json.JsonElement")
@@ -1975,11 +1741,11 @@ function valueDefault(request) {
   if (type2 === "System.DateTimeOffset")
     return new NativeJsonDateTimeOffsetValue(0n);
   if (primitiveKinds[type2] === "String" && !["System.String", "System.Uri", "System.Version"].includes(type2))
-    dependency(`CLR default(${type2}) actual nominal value`);
+    dependency("CLR default(".concat(type2, ") actual nominal value"));
   if (typeof request !== "string" && request.isValueType)
-    dependency(`CLR default(${type2}) actual nominal value`);
+    dependency("CLR default(".concat(type2, ") actual nominal value"));
   if (!["System.String", "System.Object", "System.Uri", "System.Version"].includes(type2) && (typeof request === "string" || request.isValueType === void 0))
-    dependency(`CLR default(${type2}) actual value/reference type metadata`);
+    dependency("CLR default(".concat(type2, ") actual value/reference type metadata"));
   return null;
 }
 function writeContext(options) {
@@ -1993,7 +1759,7 @@ function writeContext(options) {
 }
 function startContainer(context3, depth) {
   if (depth >= context3.maxDepth)
-    throw new NativeJsonValueError("InvalidOperationException", `CurrentDepth (${depth}) is equal to or larger than the maximum allowed depth of ${context3.maxDepth}. Cannot write the next JSON object or array.`, nativeJsonRethrowableExceptionSource);
+    throw new NativeJsonValueError("InvalidOperationException", "CurrentDepth (".concat(depth, ") is equal to or larger than the maximum allowed depth of ").concat(context3.maxDepth, ". Cannot write the next JSON object or array."), nativeJsonRethrowableExceptionSource);
 }
 function indentJson(text36, depth, maxDepth) {
   const tokens = [];
@@ -2202,7 +1968,7 @@ var NativeJsonDomNode = class _NativeJsonDomNode {
         converted = new NativeJsonSerializerError("JsonException", failure.message.replace(" LineNumber:", " Path: $ | LineNumber:"), "$", failure.lineNumber, failure.bytePositionInLine);
       } else if (failure instanceof NativeJsonValueError && failure.source === nativeJsonRethrowableExceptionSource && (failure.exceptionType === "InvalidOperationException" || failure.exceptionType === "FormatException")) {
         const position = nativeJsonPosition(json6, firstToken.end);
-        converted = new NativeJsonSerializerError("JsonException", `The JSON value could not be converted to System.Text.Json.Nodes.JsonNode. Path: $ | LineNumber: ${position.lineNumber} | BytePositionInLine: ${position.bytePositionInLine}.`, "$", position.lineNumber, position.bytePositionInLine);
+        converted = new NativeJsonSerializerError("JsonException", "The JSON value could not be converted to System.Text.Json.Nodes.JsonNode. Path: $ | LineNumber: ".concat(position.lineNumber, " | BytePositionInLine: ").concat(position.bytePositionInLine, "."), "$", position.lineNumber, position.bytePositionInLine);
       } else
         throw failure;
       Object.defineProperty(converted, "innerException", { value: failure, enumerable: false });
@@ -2654,7 +2420,7 @@ var NativeJsonDomArray = class _NativeJsonDomArray extends NativeJsonDomNode {
     }
   }
   pathForChildCore(child2) {
-    return this.getPath() + `[${this.list.indexOf(child2) >>> 0}]`;
+    return this.getPath() + "[".concat(this.list.indexOf(child2) >>> 0, "]");
   }
   deepClone() {
     if (this.#list === void 0)
@@ -2750,7 +2516,7 @@ var NativeJsonDomElementValue = class _NativeJsonDomElementValue extends NativeJ
   getValue(request) {
     const result2 = this.tryGetValue(request);
     if (!result2.success)
-      domFailure("InvalidOperationException", `An element of type '${this.value.valueKind}' cannot be converted to a '${clr(request)}'.`);
+      domFailure("InvalidOperationException", "An element of type '".concat(this.value.valueKind, "' cannot be converted to a '").concat(clr(request), "'."));
     return result2.value;
   }
   deepEqualsCore(other) {
@@ -2779,13 +2545,13 @@ var NativeJsonDomTypedValue = class extends NativeJsonDomValue {
     if (target6 === "System.Object" || runtime === target6 || this.typeInfo.assignableTo?.includes(target6))
       return { success: true, value: this.value };
     if (this.typeInfo.assignableTo === void 0 && !["System.String", "System.Boolean", "System.Char", "System.Int32", "System.Int64", "System.Double", "System.Decimal", "System.DateTimeOffset", "System.Text.Json.JsonElement"].includes(target6))
-      dependency(`CLR Is(${target6}) actual runtime base/interface metadata`);
+      dependency("CLR Is(".concat(target6, ") actual runtime base/interface metadata"));
     return { success: false, value: valueDefault(request) };
   }
   getValue(request) {
     const result2 = this.tryGetValue(request);
     if (!result2.success)
-      domFailure("InvalidOperationException", `A value of type '${this.typeInfo.clrType}' cannot be converted to a '${clr(request)}'.`);
+      domFailure("InvalidOperationException", "A value of type '".concat(this.typeInfo.clrType, "' cannot be converted to a '").concat(clr(request), "'."));
     return result2.value;
   }
   serializeValueCore(context3) {
@@ -2793,7 +2559,7 @@ var NativeJsonDomTypedValue = class extends NativeJsonDomValue {
       dependency("JsonValue customized original CLR converter");
     const actualType = this.typeInfo.nullableUnderlyingClrType ?? this.typeInfo.clrType;
     if (primitiveKinds[actualType] !== void 0 && primitiveSerializerKinds[actualType] !== this.typeInfo.jsonType.kind)
-      dependency(`JsonValue<${actualType}> original unique CLR converter`);
+      dependency("JsonValue<".concat(actualType, "> original unique CLR converter"));
     const policy = resolveNativeJsonSerializerPolicy(context3.serializerOptions ?? this.typeInfo.serializerOptions ?? "default");
     return serializeNativeJson(this.value, this.typeInfo.jsonType, { ...policy, encoder: context3.encoder });
   }
@@ -2885,7 +2651,7 @@ var NativeJsonDomJsonPrimitiveValue = class _NativeJsonDomJsonPrimitiveValue ext
   getValue(request) {
     const result2 = this.tryGetValue(request);
     if (!result2.success)
-      domFailure("InvalidOperationException", `An element of type '${this.#element.valueKind}' cannot be converted to a '${clr(request)}'.`);
+      domFailure("InvalidOperationException", "An element of type '".concat(this.#element.valueKind, "' cannot be converted to a '").concat(clr(request), "'."));
     return result2.value;
   }
   writeCore(context3, depth) {
@@ -2908,13 +2674,13 @@ function tryElementValue(element14, request) {
     return { success: false, value: valueDefault(request) };
   const descriptor = requestDescriptor(request);
   if (primitiveSerializerKinds[type2] === void 0 || descriptor?.kind !== primitiveSerializerKinds[type2])
-    dependency(`JsonElement.TryGetValue<${type2}> original unique CLR converter/type metadata`);
+    dependency("JsonElement.TryGetValue<".concat(type2, "> original unique CLR converter/type metadata"));
   if (type2 === "System.Decimal")
     return tryGetNativeJsonElementDecimal(element14);
   if (type2 === "System.DateTimeOffset")
     return tryGetNativeJsonElementDateTimeOffset(element14, descriptor?.kind === "date-time-offset" ? descriptor.resolveLocalOffset : void 0);
   if (descriptor === void 0)
-    dependency(`JsonElement.TryGetValue<${type2}> unique primitive converter`);
+    dependency("JsonElement.TryGetValue<".concat(type2, "> unique primitive converter"));
   try {
     return { success: true, value: deserializeNativeJson(element14.getRawText(), descriptor) };
   } catch (failure) {
@@ -3224,7 +2990,7 @@ function nativeFormNodeGetString(node2) {
     throw new NativeJsonValueError("InvalidOperationException", "The node must be of type 'JsonValue'.");
   if (node2.valueKind === "String")
     return node2.getString();
-  throw new NativeJsonValueError("InvalidOperationException", `An element of type '${node2.valueKind}' cannot be converted to a 'System.String'.`);
+  throw new NativeJsonValueError("InvalidOperationException", "An element of type '".concat(node2.valueKind, "' cannot be converted to a 'System.String'."));
 }
 function nativeFormLiteral(value) {
   return nativeFormDomView(NativeJsonDomValue.create(value, typeof value === "string" ? nativeJsonDomTypes.string : typeof value === "boolean" ? nativeJsonDomTypes.boolean : nativeJsonDomTypes.int32));
@@ -3385,22 +3151,22 @@ function bindingError(variables6, owner, property2, requiredType) {
     return;
   const value = owner[property2], binding3 = typeof value === "string" ? value : null;
   if (!hasNativeFormText(binding3))
-    return { code: "control_binding_required", message: `'${property2}' requires a compatible '${requiredType}' variable.` };
+    return { code: "control_binding_required", message: "'".concat(property2, "' requires a compatible '").concat(requiredType, "' variable.") };
   if (requiredType === "filter") {
     const id10 = binding3.startsWith("__filter_") ? binding3.slice(9) : binding3;
     if (!variables6.filter.some((variable5) => variable5.id === id10))
-      return { code: "control_binding_invalid", message: `Filter variable '${binding3}' is unavailable.` };
+      return { code: "control_binding_invalid", message: "Filter variable '".concat(binding3, "' is unavailable.") };
   } else if (binding3.startsWith("__temp_")) {
     if (!variables6.tempVars.some((variable5) => variable5.id === binding3.slice(7)))
-      return { code: "control_binding_invalid", message: `Temporary variable '${binding3}' is unavailable.` };
+      return { code: "control_binding_invalid", message: "Temporary variable '".concat(binding3, "' is unavailable.") };
   } else {
     const variable5 = variables6.basic.find((variable6) => variable6.id === binding3);
     if (!variable5)
-      return { code: "control_binding_invalid", message: `Binding '${binding3}' requires a trusted '${requiredType}' variable.` };
+      return { code: "control_binding_invalid", message: "Binding '".concat(binding3, "' requires a trusted '").concat(requiredType, "' variable.") };
     if (requiredType !== "any" && variable5.type !== requiredType)
       return {
         code: "control_binding_type_mismatch",
-        message: `Variable '${binding3}' has type '${variable5.type}'; the replacement requires '${requiredType}'. Supply another compatible variable.`
+        message: "Variable '".concat(binding3, "' has type '").concat(variable5.type, "'; the replacement requires '").concat(requiredType, "'. Supply another compatible variable.")
       };
   }
 }
@@ -3494,7 +3260,7 @@ function dataListFieldControl(field3, id10, uuid2) {
     isUnique: field3.IsUnique,
     isSystem: field3.IsSystem,
     status: field3.Status,
-    nv_label: `field_${field3.FieldName}`
+    nv_label: "field_".concat(field3.FieldName)
   };
   if (!record12(attrs.common))
     attrs.common = {};
@@ -3564,7 +3330,7 @@ function dataListWorkflowFieldControl(field3, id10) {
     identifier: field3.FieldName,
     InternalName: field3.InternalName,
     fieldID: field3.FieldID,
-    binding: `____customListFields_${field3.InternalName}`
+    binding: "____customListFields_".concat(field3.InternalName)
   };
 }
 function resolveDataListFormField(fields2, reference) {
@@ -3572,7 +3338,7 @@ function resolveDataListFormField(fields2, reference) {
   requireFormMutation(normalized2.length > 0, "Each list field reference must be non-empty.");
   const matches6 = fields2.filter((field3) => [field3.DisplayName, field3.InternalName, field3.FieldName, field3.FieldID].includes(normalized2));
   if (matches6.length !== 1)
-    throw new FormMutationError(matches6.length ? `Data List field reference '${reference}' is ambiguous; use InternalName or FieldName.` : `Data List field '${reference}' was not found in the trusted datalist Context Frame.`);
+    throw new FormMutationError(matches6.length ? "Data List field reference '".concat(reference, "' is ambiguous; use InternalName or FieldName.") : "Data List field '".concat(reference, "' was not found in the trusted datalist Context Frame."));
   return matches6[0];
 }
 
@@ -3584,7 +3350,7 @@ function validateWorkflowFormBindings(form3, variables6, fields2) {
   const listIssues = [], filterIssues = [];
   function visit(value, path) {
     if (Array.isArray(value)) {
-      value.forEach((child2, index2) => visit(child2, `${path}[${index2}]`));
+      value.forEach((child2, index2) => visit(child2, "".concat(path, "[").concat(index2, "]")));
       return;
     }
     if (!record13(value))
@@ -3592,12 +3358,12 @@ function validateWorkflowFormBindings(form3, variables6, fields2) {
     const binding3 = typeof value.binding === "string" ? value.binding : null, type2 = typeof value.type === "string" ? value.type : null;
     if (fields2) {
       const variable5 = binding3 !== null && variables6 && [...variables6.basic, ...variables6.listref, ...variables6.filter, ...variables6.tempVars].some((entry) => entry.id === binding3);
-      const field3 = fields2.find((entry) => binding3 !== null && (binding3 === entry.FieldID || binding3 === `____customListFields_${entry.InternalName}`) || !variable5 && value.nv_label === `field_${entry.FieldName}`);
+      const field3 = fields2.find((entry) => binding3 !== null && (binding3 === entry.FieldID || binding3 === "____customListFields_".concat(entry.InternalName)) || !variable5 && value.nv_label === "field_".concat(entry.FieldName));
       if (field3 || binding3?.startsWith("____customListFields_") || value.isListControl === true) {
         const expected = field3 ? dataListWorkflowFieldControl(field3, "validation-only") : void 0;
         if (!expected || ["isListControl", "identifier", "InternalName", "fieldID", "binding"].some((key2) => value[key2] !== expected[key2])) {
-          const target6 = field3 ? `field '${field3.InternalName}' (fieldName='${field3.FieldName}', fieldID='${field3.FieldID}')` : "a trusted Data List field";
-          const fix = `Remove this invalid generic control with form_delete_control, then use addListField with fields referencing ${target6}. For a read-only field pass properties:[{path:'/readonly',value:true}]; preserve requested label overrides. Do not bind a generic control to a FieldID.`;
+          const target6 = field3 ? "field '".concat(field3.InternalName, "' (fieldName='").concat(field3.FieldName, "', fieldID='").concat(field3.FieldID, "')") : "a trusted Data List field";
+          const fix = "Remove this invalid generic control with form_delete_control, then use addListField with fields referencing ".concat(target6, ". For a read-only field pass properties:[{path:'/readonly',value:true}]; preserve requested label overrides. Do not bind a generic control to a FieldID.");
           listIssues.push(issue2("LIST_FIELD_BINDING_INVALID", path, fix, value, fix));
         }
       }
@@ -3605,7 +3371,7 @@ function validateWorkflowFormBindings(form3, variables6, fields2) {
     if (filterProducers.has(type2 ?? "") || binding3?.startsWith("__filter_")) {
       const id10 = binding3?.startsWith("__filter_") ? binding3.slice(9) : null;
       if (!id10?.trim() || variables6?.filter.filter((entry) => entry.id === id10).length !== 1)
-        filterIssues.push(issue2("FILTER_VARIABLE_BINDING_INVALID", path + ".binding", `Control '${type2 ?? ""}' must bind to one registered Workflow filter variable. WorkflowAgent must register the logical ID in variables.filter with workflow_upsert_variable, then bind '__filter_<id>'; never retain a Sample binding or use a basic variable.`, value));
+        filterIssues.push(issue2("FILTER_VARIABLE_BINDING_INVALID", path + ".binding", "Control '".concat(type2 ?? "", "' must bind to one registered Workflow filter variable. WorkflowAgent must register the logical ID in variables.filter with workflow_upsert_variable, then bind '__filter_<id>'; never retain a Sample binding or use a basic variable."), value));
     }
     if (value.formdef !== void 0)
       visit(value.formdef, path + ".formdef");
@@ -3677,7 +3443,7 @@ var WorkflowFormValidationError = class extends ProtocolError {
   formId;
   issues;
   constructor(formId, issues) {
-    super("form_validation_failed", issues.map((issue3) => `${issue3.path} [${issue3.code}] ${issue3.message}`).join("; "));
+    super("form_validation_failed", issues.map((issue3) => "".concat(issue3.path, " [").concat(issue3.code, "] ").concat(issue3.message)).join("; "));
     this.formId = formId;
     this.issues = issues;
   }
@@ -3686,16 +3452,16 @@ function validateFormControlResources(forms, resources3, code) {
   const available = new Set(resources3.filter((resource8) => resource8.kind === "Schema").map((resource8) => resource8.relativePath.toLowerCase()));
   const visit = (controls3, path) => {
     controls3.forEach((control, index2) => {
-      const type2 = text(control.type, `${path}/${index2}/type`), schemaPath = `schemas/control/${canonicalFormControlType(type2)}/schema.json`;
+      const type2 = text(control.type, "".concat(path, "/").concat(index2, "/type")), schemaPath = "schemas/control/".concat(canonicalFormControlType(type2), "/schema.json");
       requireValue(available.has(schemaPath.toLowerCase()), code, schemaPath);
       if (Array.isArray(control.children))
-        visit(control.children, `${path}/${index2}/children`);
+        visit(control.children, "".concat(path, "/").concat(index2, "/children"));
     });
   };
   forms.forEach((form3, index2) => {
-    const children3 = object(form3.formdef, `pageurls/${index2}/formdef`).children;
-    requireValue(Array.isArray(children3), "InvalidWorkflowFormDefinition", `pageurls/${index2}/formdef/children`);
-    visit(children3, `pageurls/${index2}/formdef/children`);
+    const children3 = object(form3.formdef, "pageurls/".concat(index2, "/formdef")).children;
+    requireValue(Array.isArray(children3), "InvalidWorkflowFormDefinition", "pageurls/".concat(index2, "/formdef/children"));
+    visit(children3, "pageurls/".concat(index2, "/formdef/children"));
   });
 }
 function validateWorkflowForms(forms, variables6, _preserveExtensions = false, sources2, workflowType = 2, fields2) {
@@ -3743,7 +3509,7 @@ function resolve(value, zones) {
   const backend = [...new Set(matches6.filter((zone) => trimBuilderWhitespace(zone.be)).map((zone) => ordinalIgnoreCaseKey(zone.be)))];
   if (backend.length === 1)
     return { zone: matches6.find((zone) => ordinalIgnoreCaseKey(zone.be) === backend[0]) };
-  return { error: backend.length > 1 ? `TimeZone '${value}' is ambiguous. Use the timezone resource's full display name or frontend value (for example 'Asia/Shanghai') instead of a UTC offset alone.` : `TimeZone '${value}' was not found in the timezone resource. Use a resource display name, frontend value, or backend value.` };
+  return { error: backend.length > 1 ? "TimeZone '".concat(value, "' is ambiguous. Use the timezone resource's full display name or frontend value (for example 'Asia/Shanghai') instead of a UTC offset alone.") : "TimeZone '".concat(value, "' was not found in the timezone resource. Use a resource display name, frontend value, or backend value.") };
 }
 function date2(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
@@ -3802,7 +3568,7 @@ var SCHEDULED_WORKFLOW_RESOURCE_PATHS = [
   "schemas/workflow/scheduled-settings/schema.json",
   "schemas/workflow/form/schema.json",
   "timezone/timezone.json",
-  ...Object.entries(samplePaths).flatMap(([type2, path]) => [`schemas/workflow/node/${type2}/schema.json`, path])
+  ...Object.entries(samplePaths).flatMap(([type2, path]) => ["schemas/workflow/node/".concat(type2, "/schema.json"), path])
 ];
 var SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS = deepFreeze(SCHEDULED_WORKFLOW_RESOURCE_PATHS.map((path) => [path, path.startsWith("schemas/") ? "Schema" : path.startsWith("timezone/") ? "Timezone" : "Sample"]));
 function validateScheduledWorkflowResources(resources3) {
@@ -3914,7 +3680,7 @@ var WorkflowGraphValidationError = class extends ProtocolError {
     super(code, "/childshapes");
     this.details = details;
     this.summary = summary;
-    this.message = [`${code}: ${summary}`, ...details.map((issue3) => issue3.hint)].join("\n");
+    this.message = ["".concat(code, ": ").concat(summary), ...details.map((issue3) => issue3.hint)].join("\n");
   }
 };
 
@@ -4070,13 +3836,13 @@ function withSequentialApprovalLayoutIfMissing(body) {
   requireValue(starts.length === 1 && flows.length === nodes2.length - 1 && byId.size === nodes2.length && nodes2.every((node2) => typeof node2.id === "string" && !!node2.id && !specialNodes.has(node2.stencil.id) && !Object.hasOwn(node2, "size") && !Object.hasOwn(node2, "bounds") && !Object.hasOwn(node2, "children")), code, "childshapes: provide positions for graphs other than a single chain of standard cards");
   for (const flow of flows) {
     const source2 = flow.source?.id, target6 = flow.target?.id;
-    requireValue(typeof source2 === "string" && byId.has(source2) && typeof target6 === "string" && byId.has(target6) && !outgoing.has(source2) && !flow.vertices?.length, code, `childshapes/${flow.id}: invalid endpoints, branching, or explicit routing`);
+    requireValue(typeof source2 === "string" && byId.has(source2) && typeof target6 === "string" && byId.has(target6) && !outgoing.has(source2) && !flow.vertices?.length, code, "childshapes/".concat(flow.id, ": invalid endpoints, branching, or explicit routing"));
     outgoing.set(source2, flow);
   }
   const ordered = [], visited = /* @__PURE__ */ new Set();
   let current = starts[0];
   while (current) {
-    requireValue(!visited.has(current.id), code, `childshapes/${current.id}: cyclic path`);
+    requireValue(!visited.has(current.id), code, "childshapes/".concat(current.id, ": cyclic path"));
     ordered.push(current);
     visited.add(current.id);
     const next = outgoing.get(current.id)?.target?.id;
@@ -4127,7 +3893,7 @@ var WORKFLOW_RESOURCE_PATHS = [
   "schemas/workflow/variables/schema.json",
   "schemas/workflow/form/schema.json",
   "schemas/control/input/schema.json",
-  ...Object.keys(samplePaths2).map((type2) => `schemas/workflow/node/${type2}/schema.json`)
+  ...Object.keys(samplePaths2).map((type2) => "schemas/workflow/node/".concat(type2, "/schema.json"))
 ];
 function checkApprovalWorkflowTarget(value) {
   exact(value, ["applicationId", "workflowId", "key", "workflowType"], [], "target");
@@ -4423,4 +4189,158 @@ function checkedFormReportExecutionInput(input2) {
   requireValue(Array.isArray(input2.references) && input2.references.length === 0 && same11(input2.changedPaths, paths2) && Array.isArray(input2.allowedScopes) && input2.allowedScopes.length > 0 && input2.allowedScopes.every((s) => typeof s === "string" && s.trim().length > 0), "ReportExecutionScopeMismatch", "references/paths/scopes");
   return deepFreeze(structuredClone(input2));
 }
-export { validateWorkflowForms, WorkflowGraphValidationError, checkedFormReportExecutionInput, checkedWorkflowExecutionInput, deserializeNativeJson, serializeNativeJson, readNativeJsonDateTimeOffsetToken, writeNativeJsonDateTimeOffset, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomNode, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonSerializerError, resolveDataListFormField, dataListWorkflowFieldControl, dataListFieldControl, nativeFormObject, nativeFormArrayProperty, isNativeFormNull, nativeFormNodeGetString, cloneNativeFormNode, nativeFormParse, nativeFormLiteral, nativeFormArray, nativeFormDomNode, nativeFormObjectProperty, nativeFormTryString, nativeFormDomView, nativeFormImportDom, serializeNativeFormDefinition, readFormPropertyResource, prepareFormControlReplacement, validateWorkflowFormDefinition, WorkflowFormValidationError, withSequentialApprovalLayoutIfMissing, validateFinalizedApprovalDefinitionStages, createWorkflowDefinitionValidationContext, NativeJsonDictionary, resolveNativeJsonSerializerPolicy, nativeFormFindById, tryReadNativeJsonDecimal, NativeJsonDomHashContext, NativeFormTreeVisitAction, nativeFormTraverse, validateEditedVariableBindings, configureScheduledWorkflowSettings, SCHEDULED_WORKFLOW_NAME, scheduledDraftContractHash, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, validateScheduledWorkflowResources, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowConstructionResources, checkScheduledWorkflowTarget, validateScheduledWorkflow, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, validateFinalizedApprovalDefinition, WORKFLOW_RESOURCE_PATHS, validateApprovalWorkflow, prepareApprovalWorkflowDefinition, prepareApprovalWorkflow, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflowUpdate, checkWorkflowExecutionTarget, isScheduledWorkflowExecutionInput, checkFormReportExecutionTarget, checkRealSourceFormReportExecutionTarget };
+
+// dist/contracts/list-workflow-layout.js
+var listWorkflowInitialLayout = deepFreeze({
+  StartNoneEvent: { x: 200, y: 200 },
+  EndNoneEvent: { x: 465, y: 200 },
+  graphposition: { x: 200, y: 200, width: 475, height: 60 },
+  eventDiameter: 60
+});
+
+// dist/core/domains/list/confirmed-fields.js
+function validateConfirmedFields(values3, listId) {
+  int64(listId);
+  requireValue(Array.isArray(values3), "ConfirmedFieldsUnavailable", "fields");
+  const ids = /* @__PURE__ */ new Set(), names3 = /* @__PURE__ */ new Set(), internal = /* @__PURE__ */ new Set();
+  for (const value of values3) {
+    const f = value.field;
+    int64(f.FieldID);
+    text(value.actionRef, "actionRef");
+    text(value.runId, "runId");
+    requireValue(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value.actionRef), "UnconfirmedField", "actionRef");
+    text(f.InternalName, "InternalName");
+    text(f.DisplayName, "DisplayName");
+    requireValue(isFieldWriteAcknowledgement(value.proof) && value.definitionProof === "HardValidatedFixedRequest" && value.isFilterMapping === "unavailable" && f.ListID === listId && f.IsSystem === false && typeof f.Type === "string" && f.Type.trim().length > 0 && typeof f.FieldType === "string" && f.FieldType.trim().length > 0 && Number.isInteger(f.FieldIndex) && f.FieldIndex > 0 && f.FieldName === f.FieldType + f.FieldIndex && !ids.has(f.FieldID) && !names3.has(f.FieldName) && !internal.has(f.InternalName), "UnconfirmedField", "fields");
+    ids.add(f.FieldID);
+    names3.add(f.FieldName);
+    internal.add(f.InternalName);
+  }
+  return [...values3];
+}
+
+// dist/core/domains/list/workflow-associations.js
+var fail2 = (message) => {
+  throw new ProtocolError("ListAssociationRejected", message);
+};
+var present2 = (value) => typeof value === "string" && value.trim().length > 0;
+var required = (value, path) => {
+  if (!present2(value))
+    fail2("".concat(path, " is required."));
+};
+function numericId(id10) {
+  if (typeof id10 !== "string" || !/^-?\d+$/.test(id10))
+    return;
+  const value = BigInt(id10);
+  return value >= -9223372036854775808n && value <= 9223372036854775807n ? value : void 0;
+}
+function validateListFlowMappings(mappings, workflows) {
+  const byKey = /* @__PURE__ */ new Map(), workflowIds = /* @__PURE__ */ new Set();
+  for (const workflow4 of workflows) {
+    required(workflow4.key, "workflows[].Key");
+    const key2 = ordinalIgnoreCaseKey(workflow4.key);
+    if (byKey.has(key2))
+      fail2("workflows contains duplicate Key '".concat(workflow4.key, "'."));
+    byKey.set(key2, workflow4);
+    if (present2(workflow4.id)) {
+      if (workflowIds.has(workflow4.id))
+        fail2("workflows must contain unique id values.");
+      workflowIds.add(workflow4.id);
+    }
+  }
+  const ids = /* @__PURE__ */ new Set(), keys = /* @__PURE__ */ new Set();
+  mappings.forEach((mapping2, index2) => {
+    const path = "listFlowMappings[".concat(index2, "]");
+    if (!mapping2)
+      fail2("".concat(path, " is required."));
+    const value = mapping2, id10 = numericId(value.ID);
+    if (id10 === void 0 || id10 <= 0n || ids.has(id10))
+      fail2("".concat(path, ".ID must be a unique positive value."));
+    ids.add(id10);
+    required(value.Title, "".concat(path, ".Title"));
+    required(value.DefKey, "".concat(path, ".DefKey"));
+    const key2 = ordinalIgnoreCaseKey(value.DefKey);
+    if (keys.has(key2))
+      fail2("".concat(path, ".DefKey must be unique."));
+    keys.add(key2);
+    const workflow4 = byKey.get(key2);
+    if (!workflow4)
+      fail2("".concat(path, ".DefKey must reference a workflow Key in workflows."));
+    required(workflow4.Name, "workflows[".concat(value.DefKey, "].Name"));
+    if (workflow4.definitionJson == null)
+      fail2("workflows[".concat(value.DefKey, "].definitionJson is required."));
+    if (workflow4.definitionJson.workflowType !== 1)
+      fail2("workflows[".concat(value.DefKey, "].workflowType must be 1 for a Data List workflow."));
+    let setting3;
+    if (value.Setting === null)
+      fail2("Value cannot be null. (Parameter 'json')");
+    try {
+      setting3 = parseNativeJson(value.Setting === void 0 ? "" : value.Setting);
+    } catch (error2) {
+      if (error2 instanceof NativeJsonParseError)
+        fail2("".concat(path, ".Setting must be valid JSON: ").concat(error2.message));
+      throw error2;
+    }
+    if (setting3 === null || typeof setting3 !== "object" || Array.isArray(setting3) || !Object.hasOwn(setting3, "properties"))
+      fail2("".concat(path, ".Setting must be a JSON object string."));
+  });
+}
+function validateListNotifications(notifications, mappings = []) {
+  const mappingIds = /* @__PURE__ */ new Set(), ids = /* @__PURE__ */ new Set();
+  for (const mapping2 of mappings) {
+    const id10 = numericId(mapping2.ID);
+    if (mappingIds.has(id10))
+      fail2("An item with the same key has already been added. Key: ".concat(id10));
+    mappingIds.add(id10);
+  }
+  notifications.forEach((notification3, index2) => {
+    const path = "notifications[".concat(index2, "]");
+    if (!notification3)
+      fail2("".concat(path, " is required."));
+    const value = notification3, id10 = numericId(value.ID), category4 = numericId(value.CategoryID);
+    if (id10 === void 0 || id10 <= 0n || ids.has(id10))
+      fail2("".concat(path, ".ID must be unique and positive."));
+    ids.add(id10);
+    required(value.Title, "".concat(path, ".Title"));
+    const hasCategory = value.CategoryID != null && category4 !== 0n, workflow4 = category4 !== void 0 && category4 > 1n;
+    if (hasCategory && !workflow4)
+      fail2("".concat(path, ".CategoryID must be omitted (or legacy 0) for a normal reminder or greater than 1 for a workflow trigger notification. ID=").concat(id10, ", Title='").concat(value.Title, "', CategoryID=").concat(value.CategoryID, "."));
+    if (value.SendType === 16 && !workflow4)
+      fail2("".concat(path, ".CategoryID must reference a ListFlowMapping for SendType 16. ID=").concat(id10, ", Title='").concat(value.Title, "', CategoryID=").concat(value.CategoryID ?? "null", "."));
+    if (workflow4) {
+      if (!mappingIds.has(category4))
+        fail2("".concat(path, ".CategoryID must reference an existing ListFlowMapping ID."));
+      if (value.SendType !== 16)
+        fail2("".concat(path, ".SendType must be 16 for a workflow trigger notification."));
+      if (![1, 3, 4].includes(value.Type))
+        fail2("".concat(path, ".Type must be 1, 3, or 4 for a workflow trigger notification."));
+    } else if (![1, 2, 4, 8].includes(value.SendType))
+      fail2("".concat(path, ".SendType must be 1, 2, 4, or 8."));
+    if (value.Type < 1 || value.Type > 5)
+      fail2("".concat(path, ".Type must be from 1 to 5."));
+    const sender = /^\d+$/.test(value.From) ? numericId(value.From) : void 0;
+    if (!workflow4 && !["", "0"].includes(value.From) && (sender === void 0 || sender <= 0n))
+      fail2("".concat(path, ".From must be empty, '0', or a positive mail-setting ID."));
+    if (![0, 1].includes(value.Status))
+      fail2("".concat(path, ".Status must be 0 or 1."));
+  });
+}
+function validateCompletedListWorkflowAssociations(mappings, workflows, notifications) {
+  const byKey = /* @__PURE__ */ new Set();
+  for (const mapping2 of mappings) {
+    const key2 = ordinalIgnoreCaseKey(mapping2.DefKey);
+    if (byKey.has(key2))
+      fail2("Workflow key '".concat(mapping2.DefKey, "' must be referenced by only one ListFlowMapping."));
+    byKey.add(key2);
+  }
+  for (const workflow4 of workflows)
+    if (!byKey.has(ordinalIgnoreCaseKey(workflow4.key)))
+      fail2("Workflow '".concat(workflow4.key, "' must be referenced by exactly one ListFlowMapping."));
+  for (const mapping2 of mappings)
+    if (notifications.some((notification3) => numericId(notification3.CategoryID) === numericId(mapping2.ID) && ![0, 1].includes(notification3.Status)))
+      fail2("Workflow-trigger notifications for '".concat(mapping2.DefKey, "' must have Status 0 or 1."));
+  for (const workflow4 of workflows)
+    if (!present2(workflow4.id))
+      fail2("Workflow '".concat(workflow4.key, "' must have a persisted ID."));
+}
+export { validateConfirmedFields, validateListFlowMappings, validateListNotifications, validateCompletedListWorkflowAssociations, validateWorkflowForms, WorkflowGraphValidationError, listWorkflowInitialLayout, checkedFormReportExecutionInput, checkedWorkflowExecutionInput, deserializeNativeJson, serializeNativeJson, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomNode, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonSerializerError, resolveDataListFormField, dataListWorkflowFieldControl, dataListFieldControl, nativeFormObject, nativeFormArrayProperty, isNativeFormNull, nativeFormNodeGetString, cloneNativeFormNode, nativeFormParse, nativeFormLiteral, nativeFormArray, nativeFormDomNode, nativeFormObjectProperty, nativeFormTryString, nativeFormDomView, nativeFormImportDom, serializeNativeFormDefinition, readFormPropertyResource, prepareFormControlReplacement, validateWorkflowFormDefinition, WorkflowFormValidationError, withSequentialApprovalLayoutIfMissing, validateFinalizedApprovalDefinitionStages, createWorkflowDefinitionValidationContext, NativeJsonDictionary, resolveNativeJsonSerializerPolicy, nativeFormFindById, tryReadNativeJsonDecimal, NativeJsonDomHashContext, NativeFormTreeVisitAction, nativeFormTraverse, validateEditedVariableBindings, configureScheduledWorkflowSettings, SCHEDULED_WORKFLOW_NAME, scheduledDraftContractHash, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, validateScheduledWorkflowResources, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowConstructionResources, checkScheduledWorkflowTarget, validateScheduledWorkflow, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, validateFinalizedApprovalDefinition, WORKFLOW_RESOURCE_PATHS, validateApprovalWorkflow, prepareApprovalWorkflowDefinition, prepareApprovalWorkflow, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflowUpdate, checkWorkflowExecutionTarget, isScheduledWorkflowExecutionInput, checkFormReportExecutionTarget, checkRealSourceFormReportExecutionTarget };

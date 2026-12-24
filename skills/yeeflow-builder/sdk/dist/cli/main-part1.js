@@ -25,7 +25,7 @@ function decodeBusinessIdAllocation(response3, count) {
   if (hasText && structuredContent !== void 0) {
     requireValue(Array.isArray(structured) && equals(values, structured), "ConflictingMcpContent", "allocationResponse");
   }
-  const ids = values.map((value, index) => int64(value, `allocationResponse[${index}]`));
+  const ids = values.map((value, index) => int64(value, "allocationResponse[".concat(index, "]")));
   requireValue(new Set(ids).size === ids.length, "BusinessComponentAllocationMismatch", "allocationResponse");
   return ids;
 }
@@ -1362,14 +1362,14 @@ function visit(node, action) {
 }
 function object2(node, path) {
   if (node === null)
-    throw new Error(`Schema '${path}' is empty.`);
+    throw new Error("Schema '".concat(path, "' is empty."));
   if (!(node instanceof Map))
     throw new Error("The node must be of type 'JsonObject'.");
   return node;
 }
 function pathFrom(source3, reference2) {
   if (/^[a-z][a-z\d+.-]*:/i.test(reference2) || reference2.startsWith("/") || reference2.startsWith("\\\\"))
-    throw new Error(`Schema '${source3}' references unsupported absolute URI '${reference2}'.`);
+    throw new Error("Schema '".concat(source3, "' references unsupported absolute URI '").concat(reference2, "'."));
   const parts = source3.split("/").slice(0, -1);
   for (const part of reference2.split("/")) {
     if (part === "..") {
@@ -1382,7 +1382,7 @@ function pathFrom(source3, reference2) {
   }
   const path = parts.join("/").replace(/\\/g, "/");
   if (path.split("/").some((part) => part === ".." || part === "." || part === ""))
-    throw new Error(`Resource path '${path}' is invalid.`);
+    throw new Error("Resource path '".concat(path, "' is invalid."));
   return path;
 }
 function projectProviderSchema(sourcePath, documents) {
@@ -1391,13 +1391,13 @@ function projectProviderSchema(sourcePath, documents) {
     throw new Error("The value cannot be an empty string or composed entirely of whitespace. (Parameter 'path')");
   sourcePath = sourcePath.replace(/\\/g, "/").replace(/^\/+/, "");
   if (sourcePath.split("/").some((part) => part === "" || part === "." || part === ".."))
-    throw new Error(`Resource path '${requestedPath}' is invalid.`);
+    throw new Error("Resource path '".concat(requestedPath, "' is invalid."));
   const sources = new Map(documents.map((document) => [ordinalIgnoreCaseKey(document.relativePath), document.content]));
   const paths = /* @__PURE__ */ new Map();
   const read3 = (path) => {
     const content = sources.get(ordinalIgnoreCaseKey(path));
     if (content === void 0)
-      throw new Error(`AI Builder resource '${path}' was not found.`);
+      throw new Error("AI Builder resource '".concat(path, "' was not found."));
     paths.set(ordinalIgnoreCaseKey(path), path);
     return object2(parseProviderJson(content), path);
   };
@@ -1408,7 +1408,7 @@ function projectProviderSchema(sourcePath, documents) {
         if (key2 === "$ref" && typeof value === "string" && !isBuilderWhitespace(value) && !value.startsWith("#")) {
           const index = value.indexOf("#"), path = index < 0 ? value : value.slice(0, index), fragment = index < 0 ? "" : value.slice(index);
           if (isBuilderWhitespace(path) || fragment !== "" && fragment !== "#" && !fragment.startsWith("#/"))
-            throw new Error(`Schema reference '${value}' is not supported.`);
+            throw new Error("Schema reference '".concat(value, "' is not supported."));
           const resolved = pathFrom(source3, path), identity2 = ordinalIgnoreCaseKey(resolved);
           let bundleKey = bundled.get(identity2);
           if (!bundleKey) {
@@ -1422,7 +1422,7 @@ function projectProviderSchema(sourcePath, documents) {
               if (typeof ref !== "string" || isBuilderWhitespace(ref) || !ref.startsWith("#"))
                 return;
               if (ref !== "#" && !ref.startsWith("#/"))
-                throw new Error(`Schema reference '${ref}' uses an unsupported local anchor.`);
+                throw new Error("Schema reference '".concat(ref, "' uses an unsupported local anchor."));
               obj2.set("$ref", "#/$defs/" + bundleKey + (ref === "#" ? "" : ref.slice(1)));
             });
             expand(external, resolved);
@@ -3511,15 +3511,15 @@ var LocalResourceCatalog = class {
       if (!(error2 instanceof ProtocolError) || error2.code !== "EmptyResource")
         throw error2;
       if (!allowEmpty)
-        throw new Error(`AI Builder resource '${path}' is empty.`);
+        throw new Error("AI Builder resource '".concat(path, "' is empty."));
       const file = this.file(release, path), encoded = release.files.find((file2) => file2.path === path);
       document = { ...this.index(file), content: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.from(encoded.base64, "base64")) };
     }
     const content = document.content.charCodeAt(0) === 65279 ? document.content.slice(1) : document.content;
     if (!allowEmpty && isBuilderWhitespace(content))
-      throw new Error(`AI Builder resource '${path}' is empty.`);
+      throw new Error("AI Builder resource '".concat(path, "' is empty."));
     if (validateSchema && document.kind === "Schema" && JSON.parse(content) === null)
-      throw new Error(`Schema '${path}' is empty.`);
+      throw new Error("Schema '".concat(path, "' is empty."));
     return deepFreeze({
       kind: document.kind,
       relativePath: path,

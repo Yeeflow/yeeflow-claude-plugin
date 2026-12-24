@@ -56,7 +56,7 @@ async function prepareCurrentDataReportGraph(catalog, input2, allowedScopes, sig
   exact(fixed, ["graph", "sourceConditionFields"], ["throughNodeId"], "dataReportGraphInput");
   requireValue(Array.isArray(fixed.graph?.childshapes), "InvalidDataReportGraph", "graph.childshapes");
   for (const [index, shape] of fixed.graph.childshapes.entries()) {
-    const path = `graph.childshapes/${index}`, node = object(shape, path);
+    const path = "graph.childshapes/".concat(index), node = object(shape, path);
     requireValue(typeof object(node.stencil, path + "/stencil").id === "string", "InvalidDataReportGraph", path + "/stencil/id");
     object(node.properties, path + "/properties");
   }
@@ -1561,7 +1561,7 @@ function prepareScheduledDraftEdit(input2, pub, resources, signal, existing = fa
     Settings: configured ? encodeScheduledWorkflowSettings(newSettings, Settings) : Settings,
     DefResource: same17(definitionJson, original) ? DefResource : compressMarkedWorkflowResource(JSON.stringify(definitionJson, null, 2) + "\n", signal)
   };
-  const changedPaths = ["Name", "Description", "Settings", "DefResource"].filter((k) => detail[k] !== baseline[k]).map((k) => `/${k}`);
+  const changedPaths = ["Name", "Description", "Settings", "DefResource"].filter((k) => detail[k] !== baseline[k]).map((k) => "/".concat(k));
   requireValue(changedPaths.length > 0, "ScheduledEditUnchanged", "definition");
   const request = { applicationId: target2.applicationId, componentType: "ScheduleForm", deleteMissing: false, detail };
   signal?.throwIfAborted();
@@ -1965,7 +1965,7 @@ function dateTime(value) {
   if (!match || match[1] === "0000")
     return void 0;
   const [, year, month, day, hour, minute, second = "00"] = match;
-  const iso = `${year}-${month}-${day}T${hour}:${minute}:${second}.000Z`;
+  const iso = "".concat(year, "-").concat(month, "-").concat(day, "T").concat(hour, ":").concat(minute, ":").concat(second, ".000Z");
   const time = Date.parse(iso);
   return Number.isFinite(time) && new Date(time).toISOString() === iso ? time : void 0;
 }
@@ -1974,7 +1974,7 @@ function delayErrors(node) {
   if (node.stencil.id !== "Delay" || node.properties.type !== "until" || until.subType !== "specific")
     return [];
   const specific = obj(until.specific);
-  const target2 = dateTime(`${scalarText(specific.date).trim()} ${scalarText(specific.time).trim()}`);
+  const target2 = dateTime("".concat(scalarText(specific.date).trim(), " ").concat(scalarText(specific.time).trim()));
   if (target2 === void 0)
     return ["Delay specific target requires a valid yyyy-MM-dd date and HH:mm[:ss] time."];
   return target2 > Date.now() + 1e3 * 24 * 60 * 60 * 1e3 ? ["Delay specific target exceeds the maximum of 1000 days."] : [];
@@ -1995,8 +1995,8 @@ function formulaValidator(resources) {
 function expressionPaths(node) {
   const rules = rows(node.properties.notifyrules);
   return new Map([
-    ...rows(node.properties.usertaskassignment).map((row, index) => [`usertaskassignment[${index}]`, row]),
-    ...rules.flatMap((rule2, index) => rows(rule2.to).map((row, recipient) => [`notifyrules[${index}].to[${recipient}]`, row]))
+    ...rows(node.properties.usertaskassignment).map((row, index) => ["usertaskassignment[".concat(index, "]"), row]),
+    ...rules.flatMap((rule2, index) => rows(rule2.to).map((row, recipient) => ["notifyrules[".concat(index, "].to[").concat(recipient, "]"), row]))
   ]);
 }
 function assignmentExpressionErrors(path, value, assignments) {
@@ -2011,8 +2011,8 @@ function assignmentExpressionErrors(path, value, assignments) {
     return void 0;
   const expression = scalarText(assignment.value);
   if (assignment.type === "user")
-    return value === `User: ${expression}` ? [] : ["User assignment title must match the applied expression."];
-  const suffix = ` By ${assignment.method === "positionorgexpr" ? "department" : "location"} ${expression}`;
+    return value === "User: ".concat(expression) ? [] : ["User assignment title must match the applied expression."];
+  const suffix = " By ".concat(assignment.method === "positionorgexpr" ? "department" : "location", " ").concat(expression);
   const stem = value.slice(0, -suffix.length);
   return value.endsWith(suffix) && /^Job position: [^<>]+$/iu.test(stem) ? [] : ["Position assignment title must match the applied expression and position."];
 }
@@ -2026,11 +2026,11 @@ function listActionErrors(node) {
   const { type: type3, listdatas, wheres } = node.properties;
   const errors = [];
   if ((type3 === "add" || type3 === "edit") && !rows(listdatas).length)
-    errors.push(`ContentList '${type3}' requires at least one listdatas field assignment.`);
+    errors.push("ContentList '".concat(type3, "' requires at least one listdatas field assignment."));
   if (type3 === "add" && rows(listdatas).some((field) => field.Per !== "0"))
     errors.push("ContentList 'add' must use Per '0' for every field assignment.");
   if ((type3 === "edit" || type3 === "remove") && !rows(wheres).length)
-    errors.push(`ContentList '${type3}' requires a nonempty wheres filter.`);
+    errors.push("ContentList '".concat(type3, "' requires a nonempty wheres filter."));
   return errors;
 }
 function sourceOutcomeErrors(node, source3) {
@@ -2050,8 +2050,8 @@ function sourceOutcomeErrors(node, source3) {
     const right = typeof condition.right === "string" ? parseStandaloneWorkflowFlowHtml(condition.right) : void 0;
     const outcome = right?.length === 1 ? scalarText(obj(right[0]).value) : "";
     const sourceKnown = source3 && actionTypes.task.includes(source3.stencil.id);
-    if (!sourceKnown || condition.op !== "s.=" || condition.group !== "string" || !expected.includes(outcome) || condition.left !== serializeWorkflowExpression([{ type: "task", param: { defid: source3.id }, prop: "Outcome", label: `${label2}:Outcome` }]) || condition.right !== serializeWorkflowExpression([{ value: outcome, label: `Task outcome:${outcome}` }]))
-      errors.push(`conditioninfo[${index}] must compare the source task's Outcome to a compatible task outcome constant.`);
+    if (!sourceKnown || condition.op !== "s.=" || condition.group !== "string" || !expected.includes(outcome) || condition.left !== serializeWorkflowExpression([{ type: "task", param: { defid: source3.id }, prop: "Outcome", label: "".concat(label2, ":Outcome") }]) || condition.right !== serializeWorkflowExpression([{ value: outcome, label: "Task outcome:".concat(outcome) }]))
+      errors.push("conditioninfo[".concat(index, "] must compare the source task's Outcome to a compatible task outcome constant."));
   }
   return errors;
 }
@@ -2062,7 +2062,7 @@ function directConditionErrors(node, context2) {
   for (const [index, condition] of rows(node.properties.conditioninfo).entries()) {
     const left = obj(condition.left), ref = obj(left.value);
     if (left.type === 1 && (ref.exprType !== "variable" || !context2.workflow.variables.basic.some((variable) => variable.id === ref.id && variable.type === ref.valueType)))
-      errors.push(`conditioninfo[${index}].left must use a confirmed variable id and valueType for a direct Approval Workflow reference.`);
+      errors.push("conditioninfo[".concat(index, "].left must use a confirmed variable id and valueType for a direct Approval Workflow reference."));
   }
   return errors;
 }
@@ -2118,7 +2118,7 @@ function unverifiedExpressionReferences(segments, catalog, nodes, context2, isUs
     }
     return void 0;
   }
-  return segments.filter((reference2) => Object.hasOwn(reference2, "type") && reference2.type !== "text" && !prove(reference2)).map((reference2) => `Expression '${scalarText(reference2.label)}' does not match the Workflow Context or an authorized Expression template.`);
+  return segments.filter((reference2) => Object.hasOwn(reference2, "type") && reference2.type !== "text" && !prove(reference2)).map((reference2) => "Expression '".concat(scalarText(reference2.label), "' does not match the Workflow Context or an authorized Expression template."));
 }
 var same20 = (a, b) => {
   assertJson(a);
@@ -2167,11 +2167,11 @@ function createStandaloneWorkflowNodeValidation(expressions = [], baseline) {
           return workflowPathValues(original.properties, path).some((item) => item.path === value.path && item.value === value.value);
         };
         const contract3 = contracts2.get(node.stencil.id), alias = context2.state.aliasesById[node.id] ?? node.id;
-        const add = (issues, path) => errors.push(...issues.map((issue3) => `Element '${alias}'${path ? ` ${path}` : ""}: ${issue3}`));
+        const add = (issues, path) => errors.push(...issues.map((issue3) => "Element '".concat(alias, "'").concat(path ? " ".concat(path) : "", ": ").concat(issue3)));
         if (!topLevel.has(node.id)) {
           const properties3 = contracts2.evaluate(node.stencil.id, node.properties);
           add(properties3.errors);
-          add(properties3.emptyFormulaPaths.map((path) => `Formula path '${path}' must be populated.`));
+          add(properties3.emptyFormulaPaths.map((path) => "Formula path '".concat(path, "' must be populated.")));
           errors.push(...workflowNodeSemanticErrors(node, contract3, alias, context2.workflow));
           add(delayErrors(node));
         }
@@ -2249,7 +2249,7 @@ function createStandaloneWorkflowNodeValidation(expressions = [], baseline) {
         }
       }
       for (const expression of emailExpressions.filter((input2) => !usedEmailExpressions.has(input2)))
-        errors.push(`Email Expression target '${expression.nodeId}:${expression.path}' was not found.`);
+        errors.push("Email Expression target '".concat(expression.nodeId, ":").concat(expression.path, "' was not found."));
       return errors;
     },
     validateDelaySpecificTarget: delayErrors
