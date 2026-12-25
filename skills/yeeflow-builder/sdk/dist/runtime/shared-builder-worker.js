@@ -1,6 +1,6 @@
 import {
   executeSharedCoreRequest
-} from "../shared/chunk-2EXJRL3T.js";
+} from "../shared/chunk-2Y3KNSK5.js";
 
 // dist/runtime/shared-builder-worker.js
 import { createInterface } from "node:readline";
