@@ -1,3435 +1,3301 @@
 import "./main-part12.js";
-import { NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes, NativeJsonDomArray, nativeContextScopeChainJsonType, isBuilderWhitespace, nativeControlFormulaArtifactJsonType, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, emptyNativeContextScope, nativeControlExpressionArtifactJsonType, nativeListObject, nativeListAgentFrameFromDefinition, frame, NativeChildRuntimeError, readNativeFormDefinition, NativeJsonDomNode, validateNativeFormControlTypeName, canonicalFormControlType, nativeFormSchemaTypesContain, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeFormControlRunContextDefaults, publishNativeFormControlNode, nativeFormTraverse, nativeFormDomView, nativeFormDomNode, NativeFormTreeVisitAction, nativeControlSortingProducerContextJsonType, isNativeFormAnalyticsControlType, prepareNativeFormControlReplacement, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, projectNativeFormControlDetails, nativeChildAgentRequest, parseNativeFormControlBuildContract, buildNativeFormCodeInitialDefinition, NativeJsonElement, buildNativeFormFormulaInitialDefinition, parseNativeFormControlRequest, resolveNativeFormControlAgentType, isNativeFormAgentProperty, setNativeFormControlOneRow, applyNativeFormControlOverrides, applyNativeFormControlPresentationDefaults, readNativeFormRequiredString, NativeFormJsonPointer, NativeDirectFormulaBuildError, nativeDataListInfoDefinitionJsonType, nativeDataListFieldDefinitionJsonType, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, nativeDataListLayoutDefinitionJsonType, nativeListReminderMetadataJsonType, nativeListTriggerBindingJsonType, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, resolveNativeJsonSerializerPolicy, NativeFormPropertySchemaCore, trimBuilderWhitespace, validateNativeWorkflowFormPropertyIssues, prepareNativeLegacyFormControlForEdit, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, NativeLookupControlFieldError, applyNativeControlToolOverrides, resolveNativeFormRoot, evaluateEmbeddedSchema, exact, object, text, requireValue, formPointerSet, NativeDesignPlanBaselineContextCore, mapNativeListSequence, NativeAkAgentBaselineComponent, NativeAkAgentBaselineDirectory, NativeDesignPlanBaselineFrame, nativeDesignPlanJsonPolicy, nativeFormulaWorkflowFrameValue, readNativeFormulaWorkflowFrame, NativeToolExecutionStatus, nativeDataListMetadataJsonTypes, NativeDesignerClientToolBridgeCore, nativeDesignerClientToolBridgeMaxResultBytes, NativeDesignerClientToolOptions, NativeDesignerClientToolCall, nativeDesignerJsonPayloadWireOptions, NativeDesignerClientToolStatus, NativeTaskStatus, NativeSuspendReason, NativeJsonDocument, NativeControlOperationKind, NativeCollectionSceneToolSupport, controlTreeEntries, initializeCompleteDashboardForm, regenerateInsertedControlIds, validateControlIds, ProtocolError, WorkflowGraphValidationError, logicalTool, deepFreeze, int64, parseMcpBody, sha256, assertJson, validateHostModelOptions, assertAkAgentSecretFree, matchesMcpEndpoint, isNativeHost, registeredTool } from "./main-part0.js";
-import { nativeChildArgument, createNativeContextFrame, NativeToolExecutionResult, appendNativeContextFrame, withNativeWorkflowConnectionEndpoints, NativeDesignerClientToolInvocation, designerReceiptHash, NativeTaskRuntimeStateAccessor, NativeAIBuilderTool } from "./main-part8.js";
-import { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction } from "./main-part12.js";
-import { contentHash, decodeBusinessIdAllocation, prepareNativeComponentPermissions, readBusinessComponentDetail, compareNativeComponentPermissionReadback, readBusinessComponentContract, native_agent_copilot_generated_default, akAgentDefinitionFromCarrier, decodeAkAgentCarrier } from "./main-part1.js";
-import { same26, asJson3, checkIdentity, currentAttempt, connectionOf } from "./main-part5.js";
-import { openCurrentResourceAuthority } from "./main-part2.js";
-import { createSnapshotCustomCodeCompiler, FileScopedReportSaveStore, observeScopedReportSaveResponse, ScopedReportPreparation, SCOPED_REPORT_READ_CONTRACTS, ScopedReportSaveCoordinator } from "./main-part11.js";
-import { checkPlannedUpdate } from "./main-part6.js";
-import { cliReleaseRoot, currentCliResourceCatalog } from "./main-part3.js";
+import { checkIdentity, asJson3, same26, connectionOf, native_notification_generated_default, native_public_form_generated_default, interruptedSubmission } from "./main-part6.js";
+import { text, exact, requireValue, deepFreeze, normalizedScopes, assertJson, NativeDesignPlanAgentTypes, int64, sha256, registeredTool, pinnedTool, object, matchesMcpEndpoint, isNativeHost, assertAkAgentSecretFree, validatePermissionConfiguration, ProtocolError, readNativeAkAgentDefinition, NativeAkAgentUpdatePlan, validateCompleteNativeAkAgentArtifact, compileNativeJsonSchemaRaw, prepareKnowledgeDefinition, compileNativeFilterOutputSchema, NativeJsonElement, collectNativeFilterFormulaExpressions, scopeAllows, prepareCompleteCustomServiceSave, prepareCustomServiceDefinitionSave, customServiceFromHost, validateCustomCode, prepareAkAgentCreate, prepareAkAgentUpdate, validatePermissionApplication, validateComponentPermissionSnapshot, permissionPrincipalKey, nativeNodeObject, completeNativeAkAgentSelectedSourceBindings, prepareCompleteNativeAkAgentSelectedSource, nativeJsonNodeDeepEquals, initializeCompleteNativeAkAgentListBindings, initializeCompleteNativeAkAgentDocumentSettings, validateHostModelOptions, prepareComponentPermissionChanges, canonicalJson, updateListMetadata, normalizeDataListFieldDefault, isNativeGuid, requireFixedResource, datePickerMode, configureDataListFields, validateSpecifiedDatePickerDefault, hasCalculatedFieldFormula, ListFieldFormulaError, validateDataListFieldRules, ordinalIgnoreCaseKey, validateCalculatedFieldFormulas, compileJsonSchema, evaluateListNotificationMetadata, validateNotificationDelivery, validateNotificationRules, prepareCompletePublicFormUpdate, NativeChildRuntimeError, NativeChildAgentStartMode, trimBuilderWhitespace, isBuilderWhitespace, nativeTaskStep, NativeTaskStatus, NativeSuspendReason, NativeChildAgentSequence, nativeDataListMetadataJsonTypes, __template, nativeControlFormulaArtifactJsonType, nativeContextScopeChainJsonType, emptyNativeContextScope, NativeJsonDictionary, serializeNativeJson, deserializeNativeJson, NativeAgentArtifactSource, resolveNativeWorkflowDelegatedIntent, tryCreateNativeWorkflowFormContextFrame, writeNativeWorkflowFormContextFrame, readNativeWorkflowFormContextFrame, NativeJsonParseError, readNativeContextFrame } from "./main-part0.js";
+import { contentHash, akAgentDefinitionFromCarrier, decodeAkAgentCarrier, native_agent_copilot_generated_default, encodeAkAgentCandidate, comparePermissionSnapshot, compareNativeComponentPermissionReadback, decodePermissionApply, native_data_report_generated_default, decodeNumericReceipt, validateResult } from "./main-part2.js";
+import { portalApprovedIntentHash, portalIntentOperation, portalExecutionScopeHash, acceptPortalIntentWrite, prepareApprovedPortalIntent, claimApprovedPortalIntent, verifySavedPortalSection, readBackUnknownPortalWrite, fixedAppEngineScope, executeApprovedAppPortalGrantReduction, executeApprovedAppPortalGrantMutation, executeApprovedPortalIntent } from "./main-part12.js";
+import { portalRequestHash, portalConnectionHash, observeUnknownPortalWrite, validateNativePortalGrantMutation } from "./main-part10.js";
+import { privateDirectory, readPrivate, errorCode, atomicReplace, LocalWriter, validateNativeFilterFormulas } from "./main-part7.js";
+import { native_workflow_generated_default, openCurrentResourceAuthority } from "./main-part3.js";
+import { native_bundle_generated_default, copilotDeploymentSaveToolHash, native_fields_generated_default, restoreResourceSnapshot } from "./main-part4.js";
+import { isMcpPermissionDenied, parseMcpBody, checkBusinessComponentScope, readBusinessComponentDetail, readBusinessComponentContract, decodeKnowledgeDetail, encodeKnowledgeDetail, decodeCustomServiceDetail, encodeCustomServiceDetail, readBusinessComponentSummaries, readBusinessCopilotDeployments, decodeBusinessIdAllocation, decodeUatLayoutMetadataRead, validateFormWire, decodeNotification, encodeNotification, decodePublicForm, decodeUatMetadataReadV2, encodePublicForm } from "./main-part1.js";
+import { captureAkAgentCatalogEntry, akAgentResources } from "./main-part11.js";
+import { requireListOperation, listCurrentResources, readListFieldFormulaResources, formValidationFields } from "./main-part8.js";
+import { notificationDelivery, completeFormResources, nativeChildConfigurationError, nativeChildNotNull, nativeChildArgument, nativeChildRequired, NativeAgentContextRuntime, NativeAgentContextRegistrationRuntime, appendNativeContextFrames, nativeExecutionStateError, createNativeContextFrame, replaceOrAppendNativeContextFrame, appendNativeContextFrame } from "./main-part9.js";
 
 
-// dist/runtime/native-sample-json-id-regenerator.js
-import { randomUUID as randomUUID19 } from "node:crypto";
-var NativeSampleJsonIdRegenerator = class {
-  static CreateId() {
-    return randomUUID19();
-  }
-  static RegenerateIds(sample) {
-    if (sample instanceof NativeJsonDomObject) {
-      if (sample.containsKey("id") && !sample.containsKey("exprType"))
-        sample.set("id", NativeJsonDomValue.create(this.CreateId(), nativeJsonDomTypes.string));
-      for (const [, value] of [...sample])
-        this.RegenerateIds(value);
-    } else if (sample instanceof NativeJsonDomArray) {
-      for (const child3 of sample)
-        this.RegenerateIds(child3);
-    }
-  }
-  static RegenerateControlIds(control) {
-    if (control instanceof NativeJsonDomArray) {
-      for (const child3 of control)
-        this.RegenerateControlIds(child3);
-      return;
-    }
-    if (!(control instanceof NativeJsonDomObject))
-      return;
-    control.set("id", NativeJsonDomValue.create(this.CreateId(), nativeJsonDomTypes.string));
-    const children = control.get("children");
-    if (children instanceof NativeJsonDomArray)
-      for (const child3 of children)
-        this.RegenerateControlIds(child3);
-  }
-};
-
-// dist/runtime/native-formula-context.js
-var ns3 = "Akmii.AIBuilder.Engine.Context.";
-var string4 = { kind: "string" };
-var element3 = { kind: "json-element", nullable: true };
-var requirementsReadType = { kind: "object", name: ns3 + "WorkflowFormulaAgentRequirements", constructorParameters: true, members: [
-  { name: "ContextScope", type: nativeContextScopeChainJsonType, defaultValue: { Frames: [] }, constructorParameter: false },
-  { name: "ExistingFormula", type: element3, constructorParameter: false }
-] };
-var requirementsWriteType = { ...requirementsReadType, members: [...requirementsReadType.members, { name: "Operation", type: string4 }] };
-var stateType2 = { kind: "object", name: ns3 + "WorkflowFormulaAgentState", members: [
-  { name: "Definition", type: element3 },
-  { name: "IsSubmitted", type: { kind: "boolean" } },
-  { name: "LoadedFunctions", type: { kind: "array", element: string4 }, defaultValue: [] },
-  { name: "LoadedSamples", type: { kind: "array", element: string4 }, defaultValue: [] }
-] };
-var invocationType = {
-  kind: "object",
-  name: ns3 + "AIWorkflowFormulaInvocationContextFrame",
-  constructorParameters: true,
-  members: ["NodeType", "Path", "FormulaSurface"].map((name) => ({ name, jsonName: name[0].toLowerCase() + name.slice(1), type: string4 }))
-};
-function normalizeNativeWorkflowFormulaScope(scope2) {
-  if (scope2 === "form")
-    return "workflow.form";
-  if (scope2 === "list")
-    return "list.field";
-  if (["workflow", "workflow.form", "list.field", "list.form", "list.workflow", "akagent", "datareport", "dashboard", "list.workflow.form"].includes(scope2))
-    return scope2;
-  return nativeChildArgument("Formula scope must be 'workflow', 'workflow.form', 'list.field', 'list.form', 'list.workflow', 'list.workflow.form', 'akagent', 'datareport', or 'dashboard'.", "scope");
+// dist/runtime/service-portal-store.js
+function attemptId(identity2, approvalRef) {
+  checkIdentity(identity2);
+  text(approvalRef, "approvalRef");
+  return contentHash(asJson3({ identity: identity2, approvalRef }));
 }
-function parseNativeWorkflowFormulaIntent(source3) {
-  const invalid2 = (message) => nativeChildArgument(message, "source");
-  const optional = (value, name) => {
-    const property = value.tryGetProperty(name);
-    if (property === void 0)
-      return null;
-    if (property.valueKind !== "String" || isBuilderWhitespace(property.getString() ?? ""))
-      invalid2("Formula intent property '" + name + "' must be a non-empty string.");
-    return property.getString();
-  };
-  const required3 = (value, name) => optional(value, name) ?? invalid2("Formula intent property '" + name + "' must be a non-empty string.");
-  if (source3.valueKind !== "Object")
-    invalid2("Formula intent must be a JSON object.");
-  const scope2 = normalizeNativeWorkflowFormulaScope(required3(source3, "scope")), expected = required3(source3, "expectedValueType");
-  const insertion = source3.tryGetProperty("insertionContext");
-  if (insertion !== void 0 && insertion.valueKind !== "Object")
-    invalid2("Formula intent insertionContext must be an object.");
-  const insertionContext = insertion?.clone() ?? null;
-  const references = source3.tryGetProperty("references");
-  if (references?.valueKind !== "Array")
-    invalid2("Formula intent references must be an array.");
-  const items2 = [];
-  for (const reference2 of references.enumerateArray()) {
-    if (reference2.valueKind !== "Object")
-      invalid2("Each Formula intent reference must be an object.");
-    if (required3(reference2, "type") !== "expr")
-      invalid2("Each Formula intent reference type must be 'expr'.");
-    const key2 = optional(reference2, "key"), ctx = optional(reference2, "ctx");
-    const unexpected = [...reference2.enumerateObject()].find((property) => !["type", "exprType", "valueType", "id", "name", "key", "ctx"].includes(property.name));
-    if (unexpected !== void 0)
-      invalid2("Formula intent reference property '" + unexpected.name + "' is not supported.");
-    items2.push({
-      ExprType: required3(reference2, "exprType"),
-      ValueType: required3(reference2, "valueType"),
-      Id: required3(reference2, "id"),
-      Name: required3(reference2, "name"),
-      Key: key2,
-      Ctx: ctx
-    });
-  }
-  return { Scope: scope2, ExpectedValueType: expected, InsertionContext: insertionContext, References: items2 };
-}
-
-// dist/runtime/native-direct-formula.js
-var nativeDirectFormulaEventPaths = Object.freeze(["source.kind", "source.id", "source.fieldId"]);
-
-// dist/runtime/native-specialized-control-state.js
-var ns4 = "Akmii.AIBuilder.Engine.Context.";
-var string5 = { kind: "string" };
-var element4 = { kind: "json-element", nullable: true };
-var dictionary3 = (value) => ({ kind: "dictionary", value, collection: "System.Collections.Generic.IReadOnlyDictionary`2", comparer: "ordinal" });
-var sceneSlot = {
-  kind: "object",
-  name: ns4 + "WorkflowCollectionSceneSlot",
-  constructorParameters: true,
-  members: [{ name: "NvLabel", type: string5 }, { name: "Type", type: string5 }]
-};
-var nativeWorkflowCollectionSampleSelectionJsonType = {
-  kind: "object",
-  name: ns4 + "WorkflowCollectionSampleSelection",
-  constructorParameters: true,
-  members: [
-    { name: "SampleId", type: string5 },
-    { name: "SampleFile", type: string5 },
-    { name: "RootType", type: string5 },
-    { name: "PrimaryCollectionNodeId", type: string5 },
-    { name: "FallbackUsed", type: { kind: "boolean" } },
-    { name: "RequestedCapabilities", type: { kind: "array", element: string5 }, constructorParameter: false, defaultValue: [] },
-    { name: "SceneSlots", type: dictionary3(sceneSlot), constructorParameter: false, defaultValue: /* @__PURE__ */ new Map() }
-  ]
-};
-function requirementsType2(name) {
-  return { kind: "object", name: ns4 + name, constructorParameters: true, members: [
-    { name: "ControlIntent", type: { kind: "json-element" } },
-    { name: "ContextScope", type: nativeContextScopeChainJsonType, constructorParameter: false, defaultValue: { Frames: [] } }
-  ] };
-}
-function stateType3(name, extra = []) {
-  return {
-    kind: "object",
-    name: ns4 + name,
-    members: [
-      { name: "Definition", type: element4 },
-      ...extra,
-      { name: "AppliedChildArtifacts", type: dictionary3(string5), defaultValue: /* @__PURE__ */ new Map() },
-      { name: "PendingFormulaArtifacts", type: dictionary3(nativeControlFormulaArtifactJsonType), defaultValue: /* @__PURE__ */ new Map() }
-    ]
-  };
-}
-var NativeSpecializedControlStateBase = class {
-  Definition;
-  AppliedChildArtifacts;
-  PendingFormulaArtifacts;
-  constructor(values) {
-    this.Definition = values.Definition === void 0 ? null : values.Definition;
-    this.AppliedChildArtifacts = values.AppliedChildArtifacts === void 0 ? new NativeJsonDictionary(string5) : values.AppliedChildArtifacts;
-    this.PendingFormulaArtifacts = values.PendingFormulaArtifacts === void 0 ? new NativeJsonDictionary(nativeControlFormulaArtifactJsonType) : values.PendingFormulaArtifacts;
-  }
-};
-function createRequirementsCodec(name, ctor) {
-  const descriptor = requirementsType2(name);
-  return {
-    name,
-    is: (value) => value instanceof ctor,
-    scopedRequirements: (value) => value,
-    serialize: (value) => serializeNativeJson({ ControlIntent: value.ControlIntent, ContextScope: value.ContextScope }, descriptor, "context"),
-    deserialize(json25) {
-      const value = deserializeNativeJson(json25, descriptor, "context");
-      return value === null ? null : new ctor(value.ControlIntent, value.ContextScope);
-    }
-  };
-}
-function createStateCodec(name, descriptor, ctor) {
-  return {
-    name,
-    is: (value) => value instanceof ctor,
-    serialize: (value) => serializeNativeJson(value, descriptor, "context"),
-    deserialize(json25) {
-      const value = deserializeNativeJson(json25, descriptor, "context");
-      return value === null ? null : new ctor(value);
-    }
-  };
-}
-var NativeWorkflowTableControlAgentRequirements = class {
-  ControlIntent;
-  ContextScope;
-  constructor(ControlIntent, ContextScope = emptyNativeContextScope) {
-    this.ControlIntent = ControlIntent;
-    this.ContextScope = ContextScope;
-  }
-};
-var NativeWorkflowTableControlAgentState = class _NativeWorkflowTableControlAgentState extends NativeSpecializedControlStateBase {
-  constructor(values = {}) {
-    super(values);
-  }
-  WithDefinition(definition) {
-    return new _NativeWorkflowTableControlAgentState({ ...this, Definition: definition });
-  }
-};
-var nativeWorkflowTableControlRequirementsType = createRequirementsCodec("WorkflowTableControlAgentRequirements", NativeWorkflowTableControlAgentRequirements);
-var nativeWorkflowTableControlStateType = createStateCodec("WorkflowTableControlAgentState", stateType3("WorkflowTableControlAgentState"), NativeWorkflowTableControlAgentState);
-var NativeWorkflowKanbanControlAgentRequirements = class {
-  ControlIntent;
-  ContextScope;
-  constructor(ControlIntent, ContextScope = emptyNativeContextScope) {
-    this.ControlIntent = ControlIntent;
-    this.ContextScope = ContextScope;
-  }
-};
-var NativeWorkflowKanbanControlAgentState = class _NativeWorkflowKanbanControlAgentState extends NativeSpecializedControlStateBase {
-  ResolvedDataSource;
-  ResolvedFields;
-  constructor(values = {}) {
-    super(values);
-    this.ResolvedDataSource = values.ResolvedDataSource === void 0 ? null : values.ResolvedDataSource;
-    this.ResolvedFields = values.ResolvedFields === void 0 ? null : values.ResolvedFields;
-  }
-  WithDefinition(definition) {
-    return new _NativeWorkflowKanbanControlAgentState({ ...this, Definition: definition });
-  }
-};
-var nativeWorkflowKanbanControlRequirementsType = createRequirementsCodec("WorkflowKanbanControlAgentRequirements", NativeWorkflowKanbanControlAgentRequirements);
-var nativeWorkflowKanbanControlStateType = createStateCodec("WorkflowKanbanControlAgentState", stateType3("WorkflowKanbanControlAgentState", [{ name: "ResolvedDataSource", type: element4 }, { name: "ResolvedFields", type: element4 }]), NativeWorkflowKanbanControlAgentState);
-var NativeWorkflowGanttControlAgentRequirements = class {
-  ControlIntent;
-  ContextScope;
-  constructor(ControlIntent, ContextScope = emptyNativeContextScope) {
-    this.ControlIntent = ControlIntent;
-    this.ContextScope = ContextScope;
-  }
-};
-var NativeWorkflowGanttControlAgentState = class _NativeWorkflowGanttControlAgentState extends NativeSpecializedControlStateBase {
-  constructor(values = {}) {
-    super(values);
-  }
-  WithDefinition(definition) {
-    return new _NativeWorkflowGanttControlAgentState({ ...this, Definition: definition });
-  }
-};
-var nativeWorkflowGanttControlRequirementsType = createRequirementsCodec("WorkflowGanttControlAgentRequirements", NativeWorkflowGanttControlAgentRequirements);
-var nativeWorkflowGanttControlStateType = createStateCodec("WorkflowGanttControlAgentState", stateType3("WorkflowGanttControlAgentState"), NativeWorkflowGanttControlAgentState);
-var NativeWorkflowCollectionControlAgentRequirements = class {
-  ControlIntent;
-  ContextScope;
-  constructor(ControlIntent, ContextScope = emptyNativeContextScope) {
-    this.ControlIntent = ControlIntent;
-    this.ContextScope = ContextScope;
-  }
-};
-var NativeWorkflowCollectionControlAgentState = class _NativeWorkflowCollectionControlAgentState extends NativeSpecializedControlStateBase {
-  SelectedSample;
-  CardTemplateBodyReplaced;
-  constructor(values = {}) {
-    super(values);
-    this.SelectedSample = values.SelectedSample === void 0 ? null : values.SelectedSample;
-    this.CardTemplateBodyReplaced = values.CardTemplateBodyReplaced ?? false;
-  }
-  WithDefinition(definition) {
-    return new _NativeWorkflowCollectionControlAgentState({ ...this, Definition: definition });
-  }
-};
-var nativeWorkflowCollectionControlRequirementsType = createRequirementsCodec("WorkflowCollectionControlAgentRequirements", NativeWorkflowCollectionControlAgentRequirements);
-var nativeWorkflowCollectionControlStateType = createStateCodec("WorkflowCollectionControlAgentState", stateType3("WorkflowCollectionControlAgentState", [{ name: "SelectedSample", type: nativeWorkflowCollectionSampleSelectionJsonType }, { name: "CardTemplateBodyReplaced", type: { kind: "boolean" } }]), NativeWorkflowCollectionControlAgentState);
-var NativeWorkflowSublistControlAgentRequirements = class {
-  ControlIntent;
-  ContextScope;
-  constructor(ControlIntent, ContextScope = emptyNativeContextScope) {
-    this.ControlIntent = ControlIntent;
-    this.ContextScope = ContextScope;
-  }
-};
-var NativeWorkflowSublistControlAgentState = class _NativeWorkflowSublistControlAgentState extends NativeSpecializedControlStateBase {
-  OperationColumnIds;
-  constructor(values = {}) {
-    super(values);
-    this.OperationColumnIds = values.OperationColumnIds === void 0 ? [] : values.OperationColumnIds;
-  }
-  WithDefinition(definition) {
-    return new _NativeWorkflowSublistControlAgentState({ ...this, Definition: definition });
-  }
-};
-var nativeWorkflowSublistControlRequirementsType = createRequirementsCodec("WorkflowSublistControlAgentRequirements", NativeWorkflowSublistControlAgentRequirements);
-var nativeWorkflowSublistControlStateType = createStateCodec("WorkflowSublistControlAgentState", stateType3("WorkflowSublistControlAgentState", [{ name: "OperationColumnIds", type: { kind: "array", element: string5 }, defaultValue: [] }]), NativeWorkflowSublistControlAgentState);
-var NativeDashboardAnalyticsControlAgentRequirements = class {
-  ControlIntent;
-  ContextScope;
-  constructor(ControlIntent, ContextScope = emptyNativeContextScope) {
-    this.ControlIntent = ControlIntent;
-    this.ContextScope = ContextScope;
-  }
-};
-var NativeDashboardAnalyticsControlAgentState = class _NativeDashboardAnalyticsControlAgentState extends NativeSpecializedControlStateBase {
-  constructor(values = {}) {
-    super(values);
-  }
-  WithDefinition(definition) {
-    return new _NativeDashboardAnalyticsControlAgentState({ ...this, Definition: definition.clone() });
-  }
-};
-var nativeDashboardAnalyticsControlRequirementsType = createRequirementsCodec("DashboardAnalyticsControlAgentRequirements", NativeDashboardAnalyticsControlAgentRequirements);
-var nativeDashboardAnalyticsControlStateType = createStateCodec("DashboardAnalyticsControlAgentState", stateType3("DashboardAnalyticsControlAgentState"), NativeDashboardAnalyticsControlAgentState);
-
-// dist/runtime/native-control-context.js
-var ns5 = "Akmii.AIBuilder.Engine.Context.";
-var string6 = { kind: "string" };
-var requirementsJsonType2 = { kind: "object", name: ns5 + "WorkflowControlAgentRequirements", constructorParameters: true, members: [
-  { name: "ControlIntent", type: { kind: "json-element" } },
-  { name: "ContextScope", type: nativeContextScopeChainJsonType, constructorParameter: false, defaultValue: { Frames: [] } }
-] };
-var dictionary4 = (value) => ({ kind: "dictionary", value, collection: "System.Collections.Generic.IReadOnlyDictionary`2", comparer: "ordinal" });
-var stateJsonType = { kind: "object", name: ns5 + "WorkflowControlAgentState", members: [
-  { name: "Definition", type: { kind: "json-element", nullable: true } },
-  { name: "AppliedChildArtifacts", type: dictionary4(string6), defaultValue: /* @__PURE__ */ new Map() },
-  { name: "PendingFormulaArtifacts", type: dictionary4(nativeControlFormulaArtifactJsonType), defaultValue: /* @__PURE__ */ new Map() },
-  { name: "PendingExpressionArtifacts", type: dictionary4(nativeControlExpressionArtifactJsonType), defaultValue: /* @__PURE__ */ new Map() }
-] };
-
-// dist/runtime/native-list-context.js
-function createNativeListFrame(definition) {
-  return createNativeContextFrame("datalist", nativeListObject(nativeListObject(definition).ListInfo).ListId, { value: nativeListAgentFrameFromDefinition(definition), type: frame });
-}
-
-// dist/runtime/native-form-control-query.js
-function readNativeFormContextDefinition(bindings, operation4) {
-  const state2 = bindings.StateFromObject(bindings.AgentContext.Current.StateObject);
-  if (state2 === null)
-    throw new NativeChildRuntimeError("InvalidOperationException", "Agent '".concat(bindings.AgentContext.Current.AgentType, "' does not expose a Form definition state."));
-  const definition = state2.Definition;
-  if (definition === null)
-    throw new NativeChildRuntimeError("InvalidOperationException", "Form definition must be initialized before ".concat(operation4, "."));
-  return definition;
-}
-function readNativeFormDefinitionForContext(bindings, owner, operation4 = "this operation") {
-  return readNativeFormDefinition(readNativeFormContextDefinition(bindings, operation4), owner, bindings.JsonDomHashContext);
-}
-
-// dist/runtime/native-standard-views.js
-var element5 = { kind: "json-element" };
-var string7 = { kind: "string" };
-var int323 = { kind: "int32" };
-var boolean2 = { kind: "boolean" };
-var emptyArray = { kind: "array", element: { kind: "object", name: "System.Object", members: [] } };
-var member2 = (name, type3) => ({ name, type: type3 });
-var object3 = (name, members) => ({ kind: "object", name, members });
-var grid = object3("ListCreateStandardViews.Grid", [member2("layout", element5), ...["sort", "query", "filter"].map((name) => member2(name, emptyArray))]);
-var news = object3("ListCreateStandardViews.News", [
-  member2("Columns", int323),
-  member2("Records", int323),
-  member2("TitleField", string7),
-  member2("SummaryField", string7),
-  member2("ImageSetting", object3("ListCreateStandardViews.ImageSetting", [member2("Position", string7), member2("Ratio", { kind: "double" }), member2("width", int323)])),
-  member2("SummaryLength", int323),
-  member2("OtherField", { kind: "array", element: string7 }),
-  member2("OtherFieldSplit", string7),
-  ...["Sort", "query", "Filter"].map((name) => member2(name, emptyArray))
-]);
-var calendar = object3("ListCreateStandardViews.Calendar", [
-  member2("Scope", int323),
-  member2("Columns", object3("ListCreateStandardViews.CalendarColumns", ["StartTime", "EndTime", "Title", "Description"].map((name) => member2(name, string7)))),
-  member2("DefaultColor", object3("ListCreateStandardViews.CalendarColor", ["background", "color"].map((name) => member2(name, string7)))),
-  member2("Hidden", boolean2),
-  ...["ExternalSetting", "query", "Filter"].map((name) => member2(name, emptyArray))
-]);
-var timeline = object3("ListCreateStandardViews.Timeline", [
-  member2("Scope", int323),
-  member2("Columns", object3("ListCreateStandardViews.TimelineColumns", ["DateTime", "Title", "Description"].map((name) => member2(name, string7)))),
-  member2("DefaultColor", string7),
-  ...["query", "Filter"].map((name) => member2(name, emptyArray))
-]);
-var gantt = object3("ListCreateStandardViews.Gantt", [...["Scope", "TaskNameField", "StartDateField", "EndDateField"].map((name) => member2(name, string7)), ...["Sort", "query", "Filter"].map((name) => member2(name, emptyArray))]);
-var ext = object3("ListCreateStandardViews.Ext1", [member2("Url", string7)]);
-
-// dist/runtime/native-specialized-control-context.js
-var ns6 = "Akmii.AIBuilder.Engine.Context.";
-var dataSourceContext = {
-  kind: "object",
-  name: ns6 + "WorkflowSpecializedControlScope+ControlDataSourceContext",
-  constructorParameters: true,
-  members: [{ name: "DataSource", type: { kind: "json-element", nullable: true } }, { name: "Fields", type: { kind: "json-element", nullable: true } }]
-};
-
-// dist/runtime/native-layout-configure.js
-var nativeLayoutConfigureParameters = [
-  { Name: "operation", ClrType: "System.String", Description: null, Optional: false },
-  { Name: "settings", ClrType: "System.Text.Json.JsonElement", Description: null, Optional: false },
-  { Name: "type", ClrType: "System.Nullable<System.Int32>", Description: null, Optional: true, DefaultValue: null },
-  ...["layoutId", "title"].map((Name) => ({ Name, ClrType: "System.String", Description: null, Optional: true, DefaultValue: null })),
-  ...["isDefault", "isItemPerm"].map((Name) => ({ Name, ClrType: "System.Nullable<System.Boolean>", Description: null, Optional: true, DefaultValue: null })),
-  { Name: "read", ClrType: "System.Nullable<System.Text.Json.JsonElement>", Description: null, Optional: true, DefaultValue: null },
-  { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }
-];
-
-// dist/runtime/native-layout-delegation.js
-var intentType = { kind: "object", name: "DataListLayoutDelegationTool.Intent", members: [
-  ...["operation", "requirement"].map((name) => ({ name, type: { kind: "string" } })),
-  { name: "type", type: { kind: "int32", nullable: true } },
-  ...["title", "layoutId"].map((name) => ({ name, type: { kind: "string", nullable: true } })),
-  ...["targetDefault", "isDefault", "isItemPerm"].map((name) => ({ name, type: { kind: "boolean", nullable: true } }))
-] };
-
-// dist/runtime/native-form-control-build-support.js
-function invalidData(message) {
-  throw new NativeChildRuntimeError("InvalidDataException", message);
-}
-function invalidOperation(message) {
-  throw new NativeChildRuntimeError("InvalidOperationException", message);
-}
-function argument2(message) {
-  throw new NativeChildRuntimeError("ArgumentException", message);
-}
-function nullReference2() {
-  throw new NativeChildRuntimeError("NullReferenceException", "Object reference not set to an instance of an object.");
-}
-var string8 = (value) => NativeJsonDomValue.create(value, nativeJsonDomTypes.string);
-function parseObject(content, message, hash2) {
-  return NativeJsonDomNode.parse(content, void 0, {}, hash2)?.asObject() ?? invalidData(message);
-}
-var NativeFormControlBuildSupport = class _NativeFormControlBuildSupport {
-  Bindings;
-  static ControlSchemaDirectory = "schemas/control";
-  static ControlSampleDirectory = "samples/control";
-  static KeyControlsPath = "schemas/control/key-controls.json";
-  constructor(Bindings) {
-    this.Bindings = Bindings;
-  }
-  Object() {
-    return new NativeJsonDomObject(void 0, void 0, this.Bindings.JsonDomHashContext);
-  }
-  async GetRequiredAsync(path, cancellationToken) {
-    return await this.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken) ?? invalidOperation("Required control resource '".concat(path, "' was not found."));
-  }
-  /** Original ControlToolSupport.LoadDefaultSampleAsync differs from FormControlBuildSupport's direct sample reader. */
-  async LoadDefaultControlSampleAsync(type3, cancellationToken) {
-    validateNativeFormControlTypeName(type3);
-    if (type3 === "toggle-panel") {
-      const toggle = await this.LoadDefaultControlSampleAsync("toggle", cancellationToken), children = toggle.get("children")?.asArray();
-      let panel = null;
-      if (children !== void 0) {
-        for (const child3 of children)
-          if (child3 instanceof NativeJsonDomObject && child3.get("type")?.getValue(nativeJsonDomTypes.string) === "toggle-panel") {
-            panel = child3;
-            break;
-          }
-      }
-      return panel === null ? invalidData("Toggle default sample must contain a toggle-panel template.") : panel.deepClone().asObject();
-    }
-    const document = await this.GetRequiredAsync("samples/control/".concat(type3, "/default.json"), cancellationToken);
-    const sample = parseObject(document.Content, "Default sample '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
-    if (sample.get("type")?.getValue(nativeJsonDomTypes.string) !== type3)
-      invalidData("Default sample '".concat(document.RelativePath, "' does not match control type '").concat(type3, "'."));
-    return sample;
-  }
-  async LoadDefaultSampleAsync(type3, cancellationToken) {
-    const path = "samples/control/".concat(type3, "/default.json"), document = await this.GetRequiredAsync(path, cancellationToken);
-    return parseObject(document.Content, "Default sample '".concat(document.RelativePath, "' must contain a JSON object."), this.Bindings.JsonDomHashContext);
-  }
-  async LoadControlSampleAsync(type3, sampleName, cancellationToken) {
-    validateNativeFormControlTypeName(type3);
-    if (sampleName === null || isBuilderWhitespace(sampleName) || sampleName.includes("/") || sampleName.includes("\\"))
-      throw new NativeChildRuntimeError("ArgumentException", "A sample name must be a file name without a path. (Parameter 'sampleName')", null, "sampleName");
-    const document = await this.GetRequiredAsync("samples/control/".concat(type3, "/").concat(sampleName, ".json"), cancellationToken);
-    const sample = parseObject(document.Content, "Control sample '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
-    if (sample.get("type")?.getValue(nativeJsonDomTypes.string) !== type3)
-      invalidData("Control sample '".concat(document.RelativePath, "' does not match control type '").concat(type3, "'."));
-    return sample;
-  }
-  /** Complete generic original ControlToolSupport configuration readers. */
-  async TryLoadControlConfigurationsAsync(type3, cancellationToken) {
-    type3 = canonicalFormControlType(type3);
-    validateNativeFormControlTypeName(type3);
-    const document = await this.Bindings.ResourceCatalog.GetAsync("schemas/control/".concat(type3, "/schema.json"), ["control"], cancellationToken);
-    if (document === null)
-      return null;
-    const schema = parseObject(document.Content, "Control Schema '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
-    const types2 = schema.get("control_types")?.asArray() ?? invalidData("Control Schema '".concat(document.RelativePath, "' must contain control_types."));
-    if (!nativeFormSchemaTypesContain(types2, type3))
-      invalidData("Control Schema '".concat(document.RelativePath, "' does not declare '").concat(type3, "'."));
-    return schema.get("configurations")?.asObject() ?? invalidData("Control Schema '".concat(document.RelativePath, "' must contain configurations."));
-  }
-  async LoadControlConfigurationsAsync(type3, cancellationToken) {
-    return await this.TryLoadControlConfigurationsAsync(type3, cancellationToken) ?? invalidOperation("Required control resource 'schemas/control/".concat(type3, "/schema.json' was not found."));
-  }
-  async LoadTogglePanelSchemaAsync(cancellationToken) {
-    const configurations = await this.LoadControlConfigurationsAsync("toggle", cancellationToken);
-    const description2 = configurations.get("children")?.get("description")?.getValue(nativeJsonDomTypes.string) ?? invalidData("Toggle Schema must declare its inline toggle-panel definition.");
-    const properties2 = NativeJsonDomNode.parse(description2, void 0, {}, this.Bindings.JsonDomHashContext)?.get("items")?.get("properties")?.asObject() ?? invalidData("Toggle Schema must declare inline panel properties.");
-    const result = this.Object();
-    result.set("control_types", new NativeJsonDomArray([string8("toggle-panel")]));
-    result.set("configurations", properties2.deepClone());
-    return result;
-  }
-  /** Entire original ControlToolSupport.LoadContractAsync, using its full eight-member contract. */
-  async LoadControlToolContractAsync(type3, cancellationToken, includeAllProperties = false) {
-    if (type3 === "toggle-panel")
-      return await this.LoadTogglePanelControlToolContractAsync(cancellationToken);
-    const configurations = await this.LoadControlConfigurationsAsync(type3, cancellationToken);
-    return buildNativeControlToolContract(type3, configurations, includeAllProperties);
-  }
-  /** Entire original LoadTogglePanelContractAsync, reusing the sole inline-panel schema loader. */
-  async LoadTogglePanelControlToolContractAsync(cancellationToken) {
-    return buildNativeTogglePanelControlToolContract(await this.LoadTogglePanelSchemaAsync(cancellationToken));
-  }
-  async PrepareInitialControlAsync(controlType, cancellationToken, replacementControlId = null) {
-    let control;
-    if (replacementControlId === null && ["table-v2", "kanban", "gantt"].includes(controlType)) {
-      control = this.Object();
-      control.set("id", string8(NativeSampleJsonIdRegenerator.CreateId()));
-      control.set("type", string8(controlType));
-      control.set("label", string8(controlType === "table-v2" ? "Table" : controlType === "kanban" ? "Kanban" : "Gantt"));
-      const attrs = this.Object();
-      if (controlType === "kanban") {
-        attrs.set("data", this.Object());
-        attrs.set("actions", new NativeJsonDomArray());
-      }
-      if (controlType === "gantt") {
-        const data3 = this.Object(), gantt2 = this.Object();
-        gantt2.set("fields", this.Object());
-        gantt2.set("atts", this.Object());
-        data3.set("gantt", gantt2);
-        attrs.set("data", data3);
-      }
-      control.set("attrs", attrs);
-      if (controlType === "table-v2")
-        control.set("children", new NativeJsonDomArray());
-      else if (controlType === "kanban") {
-        const node = (type3) => {
-          const item = this.Object();
-          item.set("id", string8(NativeSampleJsonIdRegenerator.CreateId()));
-          item.set("type", string8(type3));
-          item.set("attrs", this.Object());
-          item.set("children", new NativeJsonDomArray());
-          return item;
-        };
-        control.set("children", new NativeJsonDomArray([node("kanban-body"), node("kanban-footer")]));
-      }
-    } else {
-      control = await this.LoadDefaultControlSampleAsync(controlType, cancellationToken);
-      NativeSampleJsonIdRegenerator.RegenerateIds(control);
-      if (control.get("binding")?.getValue(nativeJsonDomTypes.string)?.startsWith("__filter_") === true)
-        control.set("binding", string8(""));
-      applyNativeFormControlRunContextDefaults(control, this.Bindings.RunContext);
-      if (replacementControlId !== null) {
-        control.set("id", string8(replacementControlId));
-        const extension = control.get("exts");
-        if (extension instanceof NativeJsonDomObject)
-          extension.set("i", string8(replacementControlId));
-      }
-    }
-    if (controlType === "list") {
-      const currentAttrs = control.get("attrs"), attrs = currentAttrs instanceof NativeJsonDomObject ? currentAttrs : this.Object();
-      for (const name of ["list-fields", "list-variables", "actions"])
-        attrs.set(name, new NativeJsonDomArray());
-      control.set("attrs", attrs);
-      control.set("binding", string8(""));
-      control.set("children", new NativeJsonDomArray());
-    }
-    return publishNativeFormControlNode(control);
-  }
-  CreateControlAgentIntent(operation4, controlType, requirement) {
-    const intent = this.Object();
-    intent.set("operation", string8(operation4));
-    intent.set("controlType", string8(controlType));
-    intent.set("requirement", string8(requirement));
-    return intent;
-  }
-  WorkflowVariables() {
-    const current = this.Bindings.AgentContext.Current;
-    return current instanceof NativeWorkflowFormAgentContext ? this.Bindings.ContextOperations.GetRequiredWorkflowFrame(current.Requirements.ContextScope).Variables : null;
-  }
-  /** Original ControlQueryFormulaSupport.CreateSortingBindingsFrame, retaining its root children lookup. */
-  CreateSortingBindingsFrame(form) {
-    const ids = [], root = NativeJsonDomNode.parse(form.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext);
-    nativeFormTraverse(nativeFormDomView(root?.get("children") ?? null), (value) => {
-      const control = nativeFormDomNode(value).asObject();
-      if (control.get("type")?.toString() === "sorting-filters") {
-        const binding = control.get("binding")?.toString();
-        if (binding !== void 0 && binding.startsWith("__filter_")) {
-          const list = control.get("attrs")?.get("sort_list");
-          if (list instanceof NativeJsonDomArray && list.count > 0)
-            ids.push(binding.slice(9));
-        }
-      }
-      return { action: NativeFormTreeVisitAction.Continue };
-    });
-    return createNativeContextFrame("sorting-filter-bindings", null, { value: { VariableIds: ids }, type: nativeControlSortingProducerContextJsonType });
-  }
-  async PrepareControlAgentRequestAsync(controlType, intent, initialDefinition, cancellationToken, targetControlId = null, workflowVariables = null, styleParentType = null) {
-    let frames = [];
-    const analytics = isNativeFormAnalyticsControlType(controlType);
-    if (!analytics) {
-      validateNativeFormControlTypeName(controlType);
-      let schema;
-      if (controlType === "toggle-panel")
-        schema = await this.LoadTogglePanelSchemaAsync(cancellationToken);
-      else {
-        const document = await this.Bindings.ResourceCatalog.GetAsync("schemas/control/".concat(controlType, "/schema.json"), ["control"], cancellationToken) ?? invalidOperation("Required control Schema for '".concat(controlType, "' was not found."));
-        schema = parseObject(document.Content, "Control Schema '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext);
-      }
-      const types2 = schema.get("control_types");
-      if (!(types2 instanceof NativeJsonDomArray) || !nativeFormSchemaTypesContain(types2, controlType))
-        invalidData("Control Schema does not declare control type '".concat(controlType, "'."));
-      if (intent.get("startsFromSample")?.getValue(nativeJsonDomTypes.boolean) === true) {
-        const existing = intent.get("existingControl");
-        if (existing instanceof NativeJsonDomObject) {
-          const existingType = existing.get("type")?.getValue(nativeJsonDomTypes.string);
-          if (typeof existingType === "string" && existingType !== controlType)
-            initialDefinition = prepareNativeFormControlReplacement(existing, initialDefinition, schema, workflowVariables ?? this.WorkflowVariables(), this.Bindings.JsonDomHashContext);
-        }
-      }
-      frames = [createNativeContextFrame("workflow.control.schema", controlType, { value: { ControlType: controlType, ControlSchema: this.Bindings.SerializeDefaultNodeToElement(schema) }, type: nativeWorkflowControlSchemaContextJsonType })];
-      const id2 = initialDefinition.tryGetProperty("id");
-      if (styleParentType !== null && id2?.valueKind === "String")
-        frames.push(createNativeContextFrame(nativeControlStyleParentFrameKind, id2.getString(), { value: { ParentType: styleParentType }, type: nativeControlStyleParentContextJsonType }));
-    }
-    if (this.Bindings.AgentContext.Current instanceof NativeWorkflowFormAgentContext || this.Bindings.AgentContext.Current instanceof NativeListFormAgentContext) {
-      const state2 = this.Bindings.StateFromObject(this.Bindings.AgentContext.Current.StateObject);
-      if (state2 !== null) {
-        const form = state2.Definition;
-        if (form !== null)
-          frames = [...frames, this.CreateSortingBindingsFrame(form)];
-      }
-    }
-    const initial = NativeJsonDomNode.parse(initialDefinition.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext) ?? nullReference2();
-    intent.set("controlSummary", projectNativeFormControlDetails(initial.asObject(), true));
-    return nativeChildAgentRequest({
-      AgentType: analytics ? "DashboardAnalyticsControlAgent" : "FormControlAgent",
-      UserMessage: intent.toJsonString("context"),
-      DisplayTitle: "".concat(targetControlId === null ? "Create" : "Update", " ").concat(controlType, " control"),
-      TargetObjectKey: targetControlId,
-      InitialDefinition: initialDefinition,
-      AdditionalContextFrames: frames
-    });
-  }
-  async LoadKeyControlTypesAsync(cancellationToken) {
-    const document = await this.GetRequiredAsync(_NativeFormControlBuildSupport.KeyControlsPath, cancellationToken);
-    const values = NativeJsonDomNode.parse(document.Content, void 0, {}, this.Bindings.JsonDomHashContext)?.asArray() ?? invalidData("Key control list '".concat(_NativeFormControlBuildSupport.KeyControlsPath, "' must contain a JSON array."));
-    const types2 = /* @__PURE__ */ new Set();
-    for (const value of values) {
-      const type3 = value?.getValue(nativeJsonDomTypes.string) ?? invalidData("Key control list '".concat(_NativeFormControlBuildSupport.KeyControlsPath, "' contains an invalid type."));
-      validateNativeFormControlTypeName(type3);
-      types2.add(type3);
-    }
-    return types2;
-  }
-  async TryLoadContractAsync(type3, cancellationToken) {
-    validateNativeFormControlTypeName(type3);
-    const path = "schemas/control/".concat(type3, "/schema.json"), document = await this.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken);
-    return document === null ? null : parseNativeFormControlBuildContract(type3, document.Content, document.RelativePath, this.Bindings.JsonDomHashContext);
-  }
-  Placement(request, target2, controlId, parentId, displayIndex, agentType, kind, path = null, oneRow = false) {
-    return {
-      Kind: kind,
-      Target: target2,
-      ControlId: controlId,
-      ParentControlId: parentId,
-      DisplayIndex: displayIndex,
-      Type: request.Type,
-      PropertyPath: path,
-      AgentType: agentType,
-      OneRow: oneRow,
-      Placeholder: kind === "control" ? request.Placeholder : null,
-      NvLabel: kind === "control" ? request.NvLabel : null
-    };
-  }
-  CreateSpecialPropertyRequest(request, property, rule2, control, id2, index, target2, parentId) {
-    const requirement = property.Requirement ?? invalidOperation("Special property '".concat(property.Path, "' requires a requirement."));
-    if (rule2.IsCode && rule2.IsFormula)
-      invalidData("Control property '".concat(property.Path, "' cannot be marked both isCode and isFormula."));
-    if (rule2.IsCode)
-      return nativeChildAgentRequest({
-        AgentType: "FrontendCustomCodeAgent",
-        UserMessage: serializeNativeJson({ codeType: "component", requirement, controlId: id2, propertyPath: property.Path }, {
-          kind: "object",
-          name: "System.Object",
-          members: ["codeType", "requirement", "controlId", "propertyPath"].map((name) => ({ name, type: { kind: "string" } }))
-        }, "context"),
-        DisplayTitle: "Build ".concat(request.Type, " custom code"),
-        TargetObjectKey: id2,
-        InitialDefinition: buildNativeFormCodeInitialDefinition(control, property.Path, this.Bindings.CurrentCulture),
-        AdditionalContextFrames: [createNativeContextFrame("form.control", id2), createNativeContextFrame("custom-code", property.Path)],
-        ResumeData: this.Placement(request, target2, id2, parentId, index, "FrontendCustomCodeAgent", "property", property.Path)
-      });
-    if (!rule2.IsFormula)
-      invalidData("Control property '".concat(property.Path, "' is not marked isCode or isFormula."));
-    const intent = new NativeJsonElement(serializeNativeJson({ scope: "form", expectedValueType: "array", insertionContext: { targetType: "workflowControlProperty", controlId: id2, targetPath: property.Path, instruction: requirement }, references: [] }, {
-      kind: "object",
-      name: "System.Object",
-      members: [
-        { name: "scope", type: { kind: "string" } },
-        { name: "expectedValueType", type: { kind: "string" } },
-        { name: "insertionContext", type: { kind: "object", name: "System.Object", members: ["targetType", "controlId", "targetPath", "instruction"].map((name) => ({ name, type: { kind: "string" } })) } },
-        { name: "references", type: { kind: "array", clrArray: true, element: { kind: "object", name: "System.Object", members: [] } } }
-      ]
-    }, "default"));
-    parseNativeWorkflowFormulaIntent(intent);
-    return nativeChildAgentRequest({
-      AgentType: "WorkflowFormulaAgent",
-      UserMessage: intent.getRawText(),
-      DisplayTitle: "Configure ".concat(request.Type, " calculated formula"),
-      TargetObjectKey: id2,
-      InitialDefinition: buildNativeFormFormulaInitialDefinition(control, property.Path, this.Bindings.CurrentCulture),
-      AdditionalContextFrames: [createNativeContextFrame("form.control", id2), createNativeContextFrame("formula", property.Path)],
-      ResumeData: this.Placement(request, target2, id2, parentId, index, "WorkflowFormulaAgent", "property", property.Path)
-    });
-  }
-  async BuildAsync(definition, _keyTypes, displayIndex, target2, parentControlId, oneRow, cancellationToken, parentControlType = null) {
-    const request = parseNativeFormControlRequest(definition), contract3 = await this.TryLoadContractAsync(request.Type, cancellationToken), agentType = resolveNativeFormControlAgentType(request.Type);
-    if (agentType === "FormControlAgent" && request.Requirement === null && contract3 !== null && request.Properties !== null && request.Properties.every((property) => contract3.Properties.has(property.Path)) && request.Properties.every((property) => property.Requirement === null && property.FormulaDirectSource === null || isNativeFormAgentProperty(contract3.Properties.get(property.Path)))) {
-      const control = await this.LoadDefaultSampleAsync(request.Type, cancellationToken);
-      NativeSampleJsonIdRegenerator.RegenerateIds(control);
-      if (control.get("binding")?.getValue(nativeJsonDomTypes.string)?.startsWith("__filter_") === true)
-        control.set("binding", string8(""));
-      if (oneRow)
-        setNativeFormControlOneRow(control);
-      applyNativeFormControlOverrides(control, request.Properties, contract3, this.Bindings.JsonDomHashContext);
-      applyNativeFormControlPresentationDefaults(control, request.Placeholder, request.NvLabel);
-      applyNativeFormControlRunContextDefaults(control, this.Bindings.RunContext);
-      const id2 = readNativeFormRequiredString(control, "id", "Default sample for control type '".concat(request.Type, "'")), children = [];
-      for (const property of request.Properties)
-        if (property.Requirement !== null || property.FormulaDirectSource !== null) {
-          const rule2 = contract3.Properties.get(property.Path);
-          if (property.FormulaDirectSource !== null) {
-            if (!rule2.IsFormula || rule2.IsCode)
-              argument2("Control property '".concat(property.Path, "' is not a Formula-only property."));
-            try {
-              const resolution = await this.Bindings.DirectFormulaResolver.ResolveAsync(property.FormulaDirectSource, cancellationToken);
-              NativeFormJsonPointer.SetElement(control, property.Path, resolution.Expression, this.Bindings.JsonDomHashContext);
-            } catch (error2) {
-              if (!(error2 instanceof NativeDirectFormulaBuildError))
-                throw error2;
-              const wrapped = new NativeChildRuntimeError("ArgumentException", "".concat(error2.message, " (Parameter '").concat(property.Path, "')"), null, property.Path);
-              Object.defineProperties(wrapped, { cause: { value: error2 }, InnerException: { value: error2 } });
-              throw wrapped;
-            }
-            continue;
-          }
-          children.push(this.CreateSpecialPropertyRequest(request, property, rule2, control, id2, displayIndex, target2, parentControlId));
-        }
-      return { DirectControl: control, DirectControlId: id2, ChildRequests: children };
-    }
-    if (request.Requirement === null || isBuilderWhitespace(request.Requirement))
-      argument2("Control type '".concat(request.Type, "' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema."));
-    const intent = this.CreateControlAgentIntent("create", request.Type, request.Requirement);
-    intent.set("parentControlId", string8(parentControlId));
-    if (request.Type === "kanban" || request.Type === "gantt")
-      for (const key2 of ["dataSource", "fields"]) {
-        const value = definition.tryGetProperty(key2);
-        if (value !== void 0)
-          intent.set(key2, NativeJsonDomNode.parse(value.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext));
-      }
-    let initial = await this.PrepareInitialControlAsync(request.Type, cancellationToken);
-    if (oneRow || request.Properties !== null && request.Properties.length > 0) {
-      const control = parseObject(initial.getRawText(), "Initial definition for control type '".concat(request.Type, "' must contain an object."), this.Bindings.JsonDomHashContext);
-      if (oneRow)
-        setNativeFormControlOneRow(control);
-      if (request.Properties !== null && request.Properties.length > 0)
-        applyNativeFormControlOverrides(control, request.Properties, contract3 ?? invalidOperation("Control type '".concat(request.Type, "' requires a Schema before applying properties.")), this.Bindings.JsonDomHashContext, false);
-      initial = publishNativeFormControlNode(control);
-    }
-    let child3;
-    if (agentType === "FormControlAgent")
-      child3 = await this.PrepareControlAgentRequestAsync(request.Type, intent, initial, cancellationToken, null, null, parentControlType);
+function validateRecord(value, expectedId, identity2, approvalRef) {
+  const record3 = exact(value, ["formatVersion", "attemptId", "identity", "approvalRef", "status", "execution"], ["claim", "writeObservation", "outcome", "readback"], "portal record");
+  requireValue(record3.formatVersion === "1.0" && record3.attemptId === expectedId && same26(record3.identity, identity2) && record3.approvalRef === approvalRef && ["Prepared", "Claimed", "Accepted"].includes(record3.status), "PortalIntentRecordBindingMismatch", "record");
+  const { execution } = record3;
+  requireValue(execution.scope.identity && same26(execution.scope.identity, identity2) && execution.scope.approvalRef === approvalRef && execution.scope.intentHash === portalApprovedIntentHash(execution.intent) && execution.scope.applicationId === execution.preparation.request.arguments.applicationId && execution.scope.operation === portalIntentOperation(execution.intent), "PortalIntentRecordBindingMismatch", "execution");
+  requireValue(execution.preparation.requestHash === portalRequestHash(execution.preparation.request) && execution.preparation.connectionHash === portalConnectionHash({
+    environment: identity2.environment,
+    host: identity2.host,
+    endpoint: identity2.endpoint,
+    connectionIdentity: identity2.connectionIdentity
+  }), "PortalIntentRecordBindingMismatch", "preparation");
+  if (record3.status === "Prepared") {
+    requireValue(!record3.claim && !record3.writeObservation && !record3.outcome, "PortalIntentRecordStateMismatch", "record");
+  } else {
+    requireValue(record3.claim && record3.claim.scopeHash === portalExecutionScopeHash(execution.scope) && record3.claim.connectionHash === execution.preparation.connectionHash && record3.claim.requestHash === execution.preparation.requestHash, "PortalIntentRecordClaimMismatch", "claim");
+    if (record3.status === "Claimed")
+      requireValue(!record3.writeObservation && !record3.outcome, "PortalIntentRecordStateMismatch", "record");
     else {
-      const document = await this.Bindings.ResourceCatalog.GetAsync("schemas/control/".concat(request.Type, "/schema.json"), ["control"], cancellationToken) ?? invalidOperation("Required control Schema for '".concat(request.Type, "' was not found."));
-      const schema = parseObject(document.Content, "Control Schema '".concat(document.RelativePath, "' must be a JSON object."), this.Bindings.JsonDomHashContext), types2 = schema.get("control_types");
-      if (!(types2 instanceof NativeJsonDomArray) || !nativeFormSchemaTypesContain(types2, request.Type))
-        invalidData("Control Schema '".concat(document.RelativePath, "' does not declare control type '").concat(request.Type, "'."));
-      intent.set("controlSchema", schema);
-      child3 = nativeChildAgentRequest({ AgentType: agentType, UserMessage: intent.toJsonString("context"), DisplayTitle: "Create ".concat(request.Type, " control"), InitialDefinition: initial });
+      requireValue(Object.hasOwn(record3, "writeObservation") && Object.hasOwn(record3, "outcome"), "PortalIntentRecordStateMismatch", "record");
+      const expected = acceptPortalIntentWrite(execution, record3.claim, record3.writeObservation?.response ?? null);
+      const priorUnknown = expected.outcome.status === "Created" && record3.outcome?.status === "Unknown" && same26(record3.outcome, observeUnknownPortalWrite(execution.preparation, record3.claim));
+      requireValue(same26(record3.writeObservation ?? null, expected.writeObservation) && (same26(record3.outcome, expected.outcome) || priorUnknown), "PortalIntentRecordReceiptMismatch", "receipt");
     }
-    return { DirectControl: null, DirectControlId: null, ChildRequests: [{ ...child3, ResumeData: this.Placement(request, target2, parentControlId, parentControlId, displayIndex, agentType, "control", null, oneRow) }] };
   }
-};
-
-// dist/runtime/native-definition-validator.js
-var type2 = (clrType, jsonType) => ({ clrType, jsonType });
-var array3 = (name, item) => type2("System.Collections.Generic.IReadOnlyList<".concat(name, ">"), { kind: "array", element: item });
-var infoType = type2("Akmii.AIBuilder.Engine.Context.DataListInfoDefinition", nativeDataListInfoDefinitionJsonType);
-var fieldsType2 = array3("Akmii.AIBuilder.Engine.Context.DataListFieldDefinition", nativeDataListFieldDefinitionJsonType);
-var mappingsType = array3("Akmii.AIBuilder.Engine.Context.ListFlowMappingInfo", nativeListFlowMappingInfoJsonType);
-var publicFormsType = array3("Akmii.AIBuilder.Engine.Context.DataListPublicFormInfo", nativeDataListPublicFormInfoJsonType);
-var layoutsType = array3("Akmii.AIBuilder.Engine.Context.DataListLayoutDefinition", nativeDataListLayoutDefinitionJsonType);
-var reminderMetadataType = array3("DataListDefinitionValidator.ReminderMetadata", nativeListReminderMetadataJsonType);
-var triggerBindingsType = array3("DataListDefinitionValidator.TriggerBinding", nativeListTriggerBindingJsonType);
-
-// dist/runtime/native-form-context-support.js
-function invalidData2(message) {
-  throw new NativeChildRuntimeError("InvalidDataException", message);
+  return record3;
 }
-var NativeFormContextSupport = class {
-  static ReadDefinition = readNativeFormContextDefinition;
-  static Read = readNativeFormDefinitionForContext;
-  static SaveAsync(bindings, definition, cancellationToken) {
-    return bindings.AgentContext.SetDefinitionAsync(bindings.SerializeDefaultNodeToElement(definition), cancellationToken);
+var ServicePortalIntentStore = class {
+  #host;
+  #directory;
+  constructor(directory, host) {
+    this.#directory = directory;
+    this.#host = host;
   }
-  static GetSchemaResource(agentTypeOrAccessor) {
-    const agentType = typeof agentTypeOrAccessor === "string" ? agentTypeOrAccessor : agentTypeOrAccessor.Current.AgentType;
-    switch (agentType) {
-      case "WorkflowFormAgent":
-        return ["schemas/workflow/form/schema.json", ["workflow/form"]];
-      case "ListFormAgent":
-        return ["schemas/datalist/form/schema.json", ["datalist/form"]];
-      case "PublicFormFormAgent":
-        return ["schemas/datalist/publicform/form/schema.json", ["datalist/publicform/form", "datalist/form"]];
-      case "DashboardAgent":
-        return ["schemas/dashboard/form/schema.json", ["dashboard/form"]];
-      default:
-        throw new NativeChildRuntimeError("InvalidOperationException", "Agent '".concat(agentType, "' is not a supported Form Agent."));
-    }
+  async path(identity2, approvalRef) {
+    const directory = await privateDirectory(this.#directory);
+    const id2 = attemptId(identity2, approvalRef), attemptDirectory = await privateDirectory("".concat(directory, "/").concat(id2));
+    return { directory: attemptDirectory, path: "".concat(attemptDirectory, "/record.json"), id: id2 };
   }
-  static async LoadSchemaAsync(resourceCatalog, agentTypeOrAccessor, logger, hashContext, cancellationToken) {
-    const agentType = typeof agentTypeOrAccessor === "string" ? agentTypeOrAccessor : agentTypeOrAccessor.Current.AgentType;
-    const [schemaPath, scopes] = this.GetSchemaResource(agentType);
-    nativeListObject(logger).LogDebug("Loading Form schema. AgentType={AgentType} SchemaPath={SchemaPath} Scopes={Scopes}", agentType, schemaPath, scopes.join(","));
-    const document = await nativeListObject(resourceCatalog).GetAsync(schemaPath, scopes, cancellationToken);
-    if (document === null) {
-      nativeListObject(logger).LogWarning("Form schema was not found. AgentType={AgentType} SchemaPath={SchemaPath} Scopes={Scopes}", agentType, schemaPath, scopes.join(","));
-      throw new NativeChildRuntimeError("InvalidOperationException", "Form schema '".concat(schemaPath, "' was not found."));
-    }
-    nativeListObject(logger).LogDebug("Loaded Form schema. AgentType={AgentType} SchemaPath={SchemaPath} ContentLength={ContentLength}", agentType, schemaPath, nativeListObject(document.Content).length);
-    return NativeJsonDomNode.parse(document.Content, void 0, {}, hashContext)?.asObject() ?? invalidData2("Form schema '".concat(schemaPath, "' must contain a JSON object."));
-  }
-};
-var NativeFormControlMutationSupport = class {
-  static ReadForm(bindings) {
-    return NativeFormContextSupport.Read(bindings, "Form", "mutating controls");
-  }
-  static Find = findNativeFormControlLocation;
-  static FindRequired(roots, formRoot, controlId) {
-    return findNativeFormRequiredControl(roots, formRoot, controlId);
-  }
-  static ParentId = readNativeFormParentId;
-  static ReadId(control, description2) {
-    const value = nativeListObject(control).get("id");
-    if (value instanceof NativeJsonDomValue) {
-      const id2 = value.tryGetValue(nativeJsonDomTypes.string);
-      if (id2.success && typeof id2.value === "string" && !isBuilderWhitespace(id2.value))
-        return id2.value;
-    }
-    return description2;
-  }
-  static SaveAsync = NativeFormContextSupport.SaveAsync;
-};
-
-// dist/runtime/native-form-upsert-control.js
-var nativeFormUpsertControlParameters = [
-  { Name: "controlType", ClrType: "System.String", Description: "Workflow UI control type.", Optional: false },
-  { Name: "requirement", ClrType: "System.String", Description: "Complete requirement for exactly one control, including the exact requested display label.", Optional: false },
-  ...["controlId", "parentControlId", "beforeControlId", "afterControlId"].map((Name) => ({ Name, ClrType: "System.String", Description: null, Optional: true, DefaultValue: null })),
-  { Name: "dataContext", ClrType: "System.Nullable<System.Text.Json.JsonElement>", Description: null, Optional: true, DefaultValue: null },
-  { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }
-];
-
-// dist/runtime/native-designer-chat-scope.js
-var nativeDesignerDefaultMaxInputBytes = 512 * 1024;
-
-// dist/runtime/native-designer-workflow-scope.js
-var wireJson = resolveNativeJsonSerializerPolicy({ ...resolveNativeJsonSerializerPolicy("context"), propertyNamingPolicy: "camel-case", propertyNameCaseInsensitive: true });
-
-// dist/runtime/native-designer-draft-domain.js
-var emptyAffectedNodes = Object.freeze([]);
-var completedTask = Promise.resolve();
-
-// dist/runtime/native-form-property-schema.js
-var NativeFormPropertySchema = class extends NativeFormPropertySchemaCore {
-  static async LoadAsync(resourceCatalog, agentTypeOrAccessor, logger, hashContext, cancellationToken) {
-    return await NativeFormContextSupport.LoadSchemaAsync(resourceCatalog, agentTypeOrAccessor, logger, hashContext, cancellationToken);
-  }
-};
-
-// dist/runtime/native-list-child-merge.js
-var contextOptions = { maxDepth: resolveNativeJsonSerializerPolicy("context").maxDepth };
-
-// dist/runtime/native-form-set-properties.js
-function invalidData3(message) {
-  throw new NativeChildRuntimeError("InvalidDataException", message);
-}
-function argument3(message, parameter2) {
-  throw new NativeChildRuntimeError("ArgumentException", message + (parameter2 === void 0 ? "" : " (Parameter '".concat(parameter2, "')")), null, parameter2 ?? null);
-}
-function source(values) {
-  if (values === null)
-    throw new NativeChildRuntimeError("ArgumentNullException", "Value cannot be null. (Parameter 'source')", null, "source");
-  return values;
-}
-function defaultElement(value, type3) {
-  return new NativeJsonElement(serializeNativeJson(value, type3, "default"));
-}
-var codeIntentType = { kind: "object", name: "System.Object", members: [
-  { name: "codeType", type: { kind: "string" } },
-  { name: "requirement", type: { kind: "string" } },
-  { name: "propertyPath", type: { kind: "string" } }
-] };
-var formulaIntentType = { kind: "object", name: "System.Object", members: [
-  { name: "scope", type: { kind: "string" } },
-  { name: "expectedValueType", type: { kind: "string" } },
-  { name: "insertionContext", type: { kind: "object", name: "System.Object", members: [
-    { name: "targetType", type: { kind: "string" } },
-    { name: "targetPath", type: { kind: "string" } },
-    { name: "instruction", type: { kind: "string" } }
-  ] } },
-  { name: "references", type: { kind: "array", clrArray: true, element: { kind: "object", name: "System.Object", members: [] } } }
-] };
-var codeInitialType = { kind: "object", name: "System.Object", members: [
-  { name: "codeType", type: { kind: "string" } },
-  { name: "language", type: { kind: "string" } },
-  { name: "code", type: { kind: "string" } },
-  { name: "documentVersion", type: { kind: "int32" } }
-] };
-var NativeFormSetPropertiesHandler = class _NativeFormSetPropertiesHandler {
-  Bindings;
-  constructor(Bindings) {
-    this.Bindings = Bindings;
-  }
-  async SetAsync(properties2, controlId = null, cancellationToken) {
-    const changes = this.ParseChanges(properties2), normalizedControlId = controlId === null || isBuilderWhitespace(controlId) ? null : trimBuilderWhitespace(controlId);
-    if (controlId !== null && normalizedControlId === null)
-      argument3("controlId must be a non-empty control ID when provided.", "controlId");
-    const definitionElement = NativeFormContextSupport.ReadDefinition(this.Bindings, normalizedControlId === null ? "setting Form properties" : "setting properties on Form control '".concat(normalizedControlId, "'"));
-    const definition = NativeJsonDomNode.parse(definitionElement.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext)?.asObject() ?? invalidData3("Form definition must contain a JSON object.");
-    if (normalizedControlId !== null)
-      return await this.SetControlPropertiesAsync(definition, normalizedControlId, changes, cancellationToken);
-    const schema = await NativeFormPropertySchema.LoadAsync(this.Bindings.ResourceCatalog, this.Bindings.AgentType, this.Bindings.Logger, this.Bindings.JsonDomHashContext, cancellationToken);
-    const paths = /* @__PURE__ */ new Set(), agentChanges = [];
-    for (let index = 0; index < changes.length; index++) {
-      let change = changes[index];
-      if (paths.has(change.Path))
-        argument3("Duplicate form property path '".concat(change.Path ?? "", "'."));
-      paths.add(change.Path);
-      const property = NativeFormPropertySchema.GetPropertyDefinition(schema, change.Path), padding = change.Value;
-      if (this.Bindings.AgentType === "ListFormAgent" && ["/formAction/onLoad", "/formAction/onSubmit", "/formAction/onReject"].includes(change.Path ?? "") && padding != null) {
-        if (padding.valueKind !== "String")
-          return NativeToolExecutionResult.Reject("form_property_invalid", "Use a Form Action ID or an empty string to unbind.");
-        const id2 = padding.getString(), actions3 = definition.get("actions");
-        if (id2 && !(actions3 instanceof NativeJsonDomArray && [...actions3].some((action) => action instanceof NativeJsonDomObject && action.get("id")?.getValue(nativeJsonDomTypes.string) === id2)))
-          return NativeToolExecutionResult.Reject("form_property_invalid", "Bind a saved Form-level Action ID from this Form.");
-      }
-      if (change.Path === "/formdef/attrs/container/padding" && padding?.valueKind === "Array") {
-        let invalid2 = padding.getArrayLength() < 2 || padding.enumerateArray().next().value.valueKind !== "Null";
-        if (!invalid2) {
-          let slot2 = 0;
-          for (const item of padding.enumerateArray())
-            if (slot2++ > 0 && item.valueKind !== "Null" && item.valueKind !== "Object") {
-              invalid2 = true;
-              break;
-            }
-        }
-        if (invalid2)
-          return NativeToolExecutionResult.Reject("form_padding_invalid", 'Content padding uses device slots, for example [null,{"top":20,"right":20,"bottom":20,"left":20}]. Each slot must be null or an edge object, never a CSS shorthand array.');
-      }
-      if (property.get("allowDevice")?.getValue(nativeJsonDomTypes.boolean) === true && change.Value !== null && ["String", "Number", "True", "False"].includes(change.Value.valueKind)) {
-        const scalar3 = change.Value, previous = NativeFormJsonPointer.Get(definition, change.Path, this.Bindings.CurrentCulture);
-        let devices;
-        if (previous instanceof NativeJsonDomObject) {
-          const map = previous.deepClone().asObject();
-          map.set("1", NativeJsonDomNode.parse(scalar3.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext));
-          devices = map;
-        } else {
-          const array4 = previous instanceof NativeJsonDomArray ? previous.deepClone().asArray() : new NativeJsonDomArray(void 0, void 0, this.Bindings.JsonDomHashContext);
-          while (array4.count < 2)
-            array4.add(null);
-          array4.setAt(1, NativeJsonDomNode.parse(scalar3.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext));
-          devices = array4;
-        }
-        change = { ...change, Value: this.Bindings.SerializeDefaultNodeToElement(devices) };
-        changes[index] = change;
-      }
-      if (change.Value !== null && !change.IsDirectFormula) {
-        const issues = validateNativeWorkflowFormPropertyIssues(NativeJsonDomNode.parse(change.Value.getRawText(), void 0, {}, this.Bindings.JsonDomHashContext), property, change.Path, this.Bindings.PropertyValidation);
-        if (issues.length > 0)
-          return NativeToolExecutionResult.Reject("form_property_invalid", issues.map((issue3) => "".concat(issue3.Path, ": ").concat(issue3.Message)).join("; "));
-      }
-      if (change.FormulaDirectSource !== null) {
-        const agentType = NativeFormPropertySchema.GetAgentType({ ...change, Requirement: "direct formula source" }, property);
-        if (agentType !== "WorkflowFormulaAgent")
-          argument3("Form property '".concat(change.Path ?? "", "' is not a Formula property."));
-        try {
-          const resolution = await this.Bindings.DirectFormulaResolver.ResolveAsync(change.FormulaDirectSource, cancellationToken);
-          changes[index] = { ...change, Value: resolution.Expression, FormulaDirectSource: null, IsDirectFormula: true };
-          continue;
-        } catch (error2) {
-          if (!(error2 instanceof NativeDirectFormulaBuildError))
-            throw error2;
-          return NativeToolExecutionResult.Reject(error2.Code, error2.message, error2.Details);
-        }
-      }
-      if (change.Requirement !== null)
-        agentChanges.push({ ...change, AgentType: NativeFormPropertySchema.GetAgentType(change, property) });
-    }
-    if (agentChanges.length === 0) {
-      const updated = _NativeFormSetPropertiesHandler.ApplyStaticChanges(definition, changes, this.Bindings);
-      await NativeFormContextSupport.SaveAsync(this.Bindings, updated, cancellationToken);
-      return new NativeToolExecutionResult({
-        paths: changes.map((change) => change.Path),
-        controlId: null,
-        formulasApplied: changes.filter((change) => change.IsDirectFormula).length,
-        directFormulasApplied: changes.filter((change) => change.IsDirectFormula).length
-      });
-    }
-    const requests = agentChanges.map((change) => nativeChildAgentRequest({
-      AgentType: change.AgentType,
-      UserMessage: (change.AgentType === "WorkflowFormulaAgent" ? this.BuildFormulaIntent(change) : this.BuildCodeIntent(change)).getRawText(),
-      DisplayTitle: change.AgentType === "WorkflowFormulaAgent" ? "Configure form property formula" : "Build form property custom code",
-      TargetObjectKey: change.Path,
-      AdditionalContextFrames: [createNativeContextFrame(change.AgentType === "WorkflowFormulaAgent" ? "formula" : "custom-code", change.Path)],
-      InitialDefinition: this.BuildInitialDefinition(change, definition)
-    }));
-    const sequence = await createNativeChildAgentSequence(this.Bindings.ChildFactory, requests, cancellationToken);
-    const state2 = { Changes: changes.map((change) => agentChanges.find((agent) => agent.Path === change.Path) ?? change) };
-    return NativeToolExecutionResult.WaitForChildAgents(sequence, state2, this.Bindings.ToolResultSerializer);
-  }
-  async SetControlPropertiesAsync(definition, controlId, changes, cancellationToken) {
-    const location = NativeFormControlMutationSupport.Find(definition, controlId);
-    if (location === void 0)
-      return NativeToolExecutionResult.Reject("control_not_found", "Form control '".concat(controlId, "' was not found."), { controlId });
-    const requirementChanges = changes.filter((change) => change.Requirement !== null || change.FormulaDirectSource !== null);
-    if (requirementChanges.length > 0)
-      return NativeToolExecutionResult.Reject("control_property_requirement_unsupported", "Control properties accept only value. Use the dedicated control formula or code Tool for Agent-backed control behavior.", { controlId, paths: requirementChanges.map((change) => change.Path) });
-    const control = nativeFormDomNode(location.control).asObject(), controlType = control.get("type")?.getValue(nativeJsonDomTypes.string) ?? invalidData3("Form control '".concat(controlId, "' must contain a non-empty type."));
-    const isTogglePanel = controlType === "toggle-panel";
-    if (isTogglePanel && nativeFormDomNode(location.parent)?.get("type")?.getValue(nativeJsonDomTypes.string) !== "toggle")
-      return NativeToolExecutionResult.Reject("toggle_panel_parent_invalid", "A toggle-panel must belong to a toggle control.");
-    const panelChanges = isTogglePanel ? changes.filter((change) => change.Path !== "/attrs/active-default") : [...changes];
-    const parentChanges = isTogglePanel ? changes.filter((change) => change.Path === "/attrs/active-default") : [];
-    const support = new NativeFormControlBuildSupport(this.Bindings), contract3 = isTogglePanel ? await support.LoadTogglePanelControlToolContractAsync(cancellationToken) : await support.LoadControlToolContractAsync(controlType, cancellationToken, true);
-    const structuralPaths = [...new Set(changes.map((change) => change.Path).filter((path) => ["/id", "/type", "/children"].includes(path) || nativeListObject(path).startsWith("/children/")))];
-    if (structuralPaths.length > 0)
-      return NativeToolExecutionResult.Reject("control_property_structural", "Control identity and children must be changed with the dedicated structural Tools.", { controlId, paths: structuralPaths });
-    const updatedDefinition = definition.deepClone().asObject(), found = NativeFormControlMutationSupport.Find(updatedDefinition, controlId);
-    const updatedControl = nativeFormDomNode(found?.control)?.asObject() ?? invalidData3("Form control '".concat(controlId, "' was not found after cloning the Form definition."));
+  async load(path, id2, identity2, approvalRef) {
     try {
-      if (controlType === "table")
-        updatedControl.set("attrs", prepareNativeLegacyFormControlForEdit(updatedControl, this.Bindings.Legacy).get("attrs")?.deepClone() ?? null);
-      if (panelChanges.length > 0)
-        this.ApplyControlChanges(updatedControl, panelChanges, contract3);
-      const lookupAttrs = nativeLookupControlAttrs(updatedControl);
-      if (lookupAttrs !== null) {
-        const changed = /* @__PURE__ */ new Set(), lists = this.Bindings.HostServices?.DataLists ?? null;
-        for (const change of panelChanges) {
-          const parts = NativeFormJsonPointer.Parse(nativeListObject(change.Path));
-          if (parts[0] !== "attrs")
-            continue;
-          if (parts.length === 1) {
-            for (const [key2] of lookupAttrs)
-              changed.add(key2);
-            break;
-          }
-          changed.add(parts[1]);
-        }
-        await resolveNativeLookupControlSourceFields(lists, lookupAttrs, changed, cancellationToken);
-        const current = this.Bindings.AgentContext.Current;
-        if (controlType === "lookup-list" && ["addition-list", "addition", "listid"].some((key2) => changed.has(key2)) && current instanceof NativeWorkflowFormAgentContext) {
-          const frame2 = [...current.Requirements.ContextScope?.Frames ?? []].reverse().find((item) => item?.Kind === "workflow");
-          const variables = frame2 ? this.Bindings.ContextOperations.GetWorkflowFrameData(frame2)?.Variables ?? null : null;
-          const issues = await validateNativeLookupListBindings([updatedControl], variables, lists, cancellationToken);
-          if (issues.length > 0)
-            return NativeToolExecutionResult.Reject("control_property_invalid", issues.map((issue3) => issue3.Message).join(" | "), { controlId, issues });
-        }
-      }
-      if (parentChanges.length > 0) {
-        const updatedLocation = NativeFormControlMutationSupport.Find(updatedDefinition, controlId) ?? invalidData3("Form control '".concat(controlId, "' was not found after cloning the Form definition."));
-        const updatedParent = nativeFormDomNode(updatedLocation.parent)?.asObject() ?? invalidData3("A toggle-panel must belong to a toggle control.");
-        const toggleContract = await support.LoadControlToolContractAsync("toggle", cancellationToken, true);
-        this.ApplyControlChanges(updatedParent, parentChanges, toggleContract);
-      }
+      const envelope = exact(JSON.parse(await readPrivate(path)), ["record", "recordHash"], [], "portal store");
+      requireValue(envelope.recordHash === contentHash(asJson3(envelope.record)), "PortalIntentRecordHashMismatch", "recordHash");
+      return deepFreeze(validateRecord(envelope.record, id2, identity2, approvalRef));
     } catch (error2) {
-      if (!(error2 instanceof NativeLookupControlFieldError) && !this.Bindings.IsArgumentException(error2) && !this.Bindings.IsInvalidDataException(error2))
-        throw error2;
-      return NativeToolExecutionResult.Reject("control_property_invalid", error2.message, { controlId, controlType });
-    }
-    await NativeFormContextSupport.SaveAsync(this.Bindings, updatedDefinition, cancellationToken);
-    return new NativeToolExecutionResult({ paths: changes.map((change) => change.Path), controlId, formulasApplied: 0 });
-  }
-  ApplyControlChanges(control, changes, contract3) {
-    const entryType = { kind: "object", name: "System.Object", members: [
-      { name: "path", type: { kind: "string" } },
-      { name: "value", type: { kind: "json-element" } }
-    ] };
-    const values = changes.map((change) => {
-      if (change.Value === null)
-        throw new NativeChildRuntimeError("InvalidOperationException", "Nullable object must have a value.");
-      return { path: change.Path, value: change.Value };
-    });
-    const overrides = new NativeJsonElement(serializeNativeJson(values, { kind: "array", element: entryType, collection: "System.Collections.Generic.IEnumerable`1" }, "default"));
-    applyNativeControlToolOverrides(control, overrides, contract3, false, false, this.Bindings.CurrentCulture, this.Bindings.ControlNormalization, this.Bindings.JsonDomHashContext);
-  }
-  static ApplyStaticChanges(definition, changes, bindings) {
-    const updated = nativeListObject(definition).deepClone().asObject();
-    for (const change of source(changes))
-      if (nativeListObject(change).Value !== null)
-        this.ApplyStaticChange(updated, change, bindings);
-    return updated;
-  }
-  static ApplyStaticChange(definition, change, bindings) {
-    const value = change.Value;
-    if (value === null)
-      throw new NativeChildRuntimeError("InvalidOperationException", "Static Form property '".concat(change.Path ?? "", "' has no value."));
-    if (change.Path === "/title") {
-      const title = value.getString();
-      definition.set("title", NativeJsonDomValue.create(title, nativeJsonDomTypes.string, void 0, bindings.JsonDomHashContext));
-      resolveNativeFormRoot(definition).set("title", NativeJsonDomValue.create(title, nativeJsonDomTypes.string, void 0, bindings.JsonDomHashContext));
-    } else
-      NativeFormJsonPointer.SetElement(definition, change.Path, value, bindings.JsonDomHashContext);
-  }
-  BuildFormulaIntent(change) {
-    const intent = defaultElement({
-      scope: "form",
-      expectedValueType: "inferred-from-requirement",
-      insertionContext: { targetType: "workflowFormProperty", targetPath: change.Path, instruction: change.Requirement },
-      references: []
-    }, formulaIntentType);
-    parseNativeWorkflowFormulaIntent(intent);
-    return intent;
-  }
-  BuildCodeIntent(change) {
-    return defaultElement({ codeType: "component", requirement: change.Requirement, propertyPath: change.Path }, codeIntentType);
-  }
-  BuildInitialDefinition(change, definition) {
-    const existing = NativeFormJsonPointer.Get(definition, change.Path, this.Bindings.CurrentCulture);
-    if (change.AgentType === "FrontendCustomCodeAgent") {
-      const text6 = existing instanceof NativeJsonDomValue ? existing.tryGetValue(nativeJsonDomTypes.string) : null;
-      return new NativeJsonElement(serializeNativeJson({ codeType: "component", language: "typescriptreact", code: text6?.success ? text6.value ?? "" : "", documentVersion: 0 }, codeInitialType, "context"), { maxDepth: 224 });
-    }
-    if (existing === null)
-      return null;
-    const formula = new NativeJsonElement(existing.toJsonString("context"), { maxDepth: 224 });
-    return formula.valueKind === "Array" && formula.getArrayLength() > 0 ? formula : null;
-  }
-  static SaveAsync = NativeFormContextSupport.SaveAsync;
-  ParseChanges(properties2) {
-    if (properties2.valueKind !== "Array" || properties2.getArrayLength() === 0)
-      argument3("properties must be a non-empty JSON array.", "properties");
-    const changes = [];
-    for (const item of properties2.enumerateArray()) {
-      const path = item.valueKind === "Object" ? item.tryGetProperty("path") : void 0;
-      const pathText = path?.valueKind === "String" ? path.getString() : null;
-      if (pathText === null || isBuilderWhitespace(pathText))
-        argument3("Each form property must specify a non-empty path and either value or requirement.", "properties");
-      const value = item.tryGetProperty("value"), hasValue = value !== void 0;
-      const requirement = item.tryGetProperty("requirement"), hasRequirement = requirement?.valueKind === "String" && !isBuilderWhitespace(requirement.getString());
-      const direct2 = item.tryGetProperty("formulaDirectSource"), hasDirect = direct2?.valueKind === "Object";
-      if (Number(hasValue) + Number(hasRequirement) + Number(hasDirect) !== 1)
-        argument3("Each form property must specify exactly one of value, a non-empty requirement, or formulaDirectSource.", "properties");
-      changes.push({
-        Path: path.getString(),
-        Value: hasValue ? value.clone() : null,
-        Requirement: hasRequirement ? trimBuilderWhitespace(requirement.getString()) : null,
-        AgentType: null,
-        FormulaDirectSource: hasDirect ? direct2.clone() : null,
-        IsDirectFormula: false
-      });
-    }
-    return changes;
-  }
-};
-
-// dist/runtime/native-form-control-styles.js
-function applicationStyleOptions(layout, includeFonts, includeColors) {
-  const attrs = isObject(layout) && isObject(layout.attrs) ? layout.attrs : {};
-  function read3(section, color) {
-    const entries = attrs[section];
-    if (entries == null)
-      return [];
-    if (!Array.isArray(entries))
-      throw new Error("".concat(section, " must be an array."));
-    const options = [];
-    for (const entry of entries) {
-      if (entry == null)
-        continue;
-      if (!isObject(entry) || entry.label != null && typeof entry.label !== "string")
-        throw new Error("Invalid ".concat(section, " label."));
-      if (typeof entry.label !== "string" || entry.label.trim().length === 0)
-        continue;
-      const normalized = entry.label.replace(/\s+/g, "_");
-      const key2 = color ? entry.id === "extra-color-1" || entry.id === "extra-color-2" ? "var(--c--".concat(entry.id, ")") : "var(--cus-c--".concat(normalized, ")") : "cus-f--".concat(normalized);
-      options.push({ key: key2, label: entry.label });
-    }
-    const counts = /* @__PURE__ */ new Map();
-    for (const option of options)
-      counts.set(option.key, (counts.get(option.key) ?? 0) + 1);
-    return options.filter((option) => counts.get(option.key) === 1);
-  }
-  return { fonts: includeFonts ? read3("CustomFonts", false) : [], colors: includeColors ? read3("CustomColors", true) : [] };
-}
-function mergeNativeColorOptions(defaults, custom) {
-  return [...new Map([...defaults, ...custom].map((option) => [option.key, option])).values()];
-}
-function colorPaths(schema, path = "") {
-  const paths = new Set(schema.$comment === "global-color" ? [path] : []);
-  if (isObject(schema.properties)) {
-    for (const [name, child3] of Object.entries(schema.properties))
-      if (isObject(child3))
-        for (const member3 of colorPaths(child3, "".concat(path, "/").concat(name.replaceAll("~", "~0").replaceAll("/", "~1"))))
-          paths.add(member3);
-  }
-  for (const keyword of ["oneOf", "anyOf", "allOf"])
-    if (Array.isArray(schema[keyword])) {
-      for (const child3 of schema[keyword])
-        if (isObject(child3))
-          for (const member3 of colorPaths(child3, path))
-            paths.add(member3);
-    }
-  return [...paths];
-}
-function prepareColorChanges(fields, changes, control, options) {
-  const appliedColors = {};
-  const custom = /* @__PURE__ */ new Set();
-  let allowed;
-  for (const { path, value } of changes) {
-    const members = fields.get(path)?.colorPaths;
-    if (!members?.length)
-      continue;
-    const previous = readPointer(control, path);
-    for (const member3 of members) {
-      const color = member3 === "" ? value : readPointer(value, member3);
-      const oldColor = member3 === "" ? previous : readPointer(previous ?? null, member3);
-      if (typeof color !== "string" || color === oldColor)
-        continue;
-      appliedColors[path + member3] = color;
-      const isCustom = color.startsWith("var(--cus-c--");
-      if (!isCustom && !color.startsWith("var(--c--"))
-        continue;
-      allowed ??= new Set(options.map((option) => option.key));
-      if (!allowed.has(color))
-        throw new Error("Unknown global color reference. Use an available color option.");
-      if (isCustom)
-        custom.add(color);
-    }
-  }
-  return { appliedColors, colorReferences: [...custom] };
-}
-function bindNativeCustomTypographyOptions(fields, options) {
-  return fields.map((field) => field.path === field.typographyPath ? {
-    ...field,
-    typographyOptions: options,
-    schema: { ...field.schema, enum: [...field.schema.enum, ...options.map((option) => option.key)] }
-  } : field);
-}
-function isObject(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-function readPointer(root, path) {
-  let current = root;
-  for (const part of NativeFormJsonPointer.Parse(path)) {
-    if (!isObject(current) || !Object.hasOwn(current, part))
-      return void 0;
-    current = current[part];
-  }
-  return current;
-}
-async function readNativeControlStyleCatalog(catalog, scopes, type3, target2, mode, state2, signal, parentType) {
-  async function load(path) {
-    const document = await catalog.GetAsync(path, scopes, signal);
-    if (document === null)
-      throw new Error("Style resource '".concat(path, "' is unavailable."));
-    return document.Content;
-  }
-  async function loadSchema(path) {
-    if (!path.startsWith("schemas/control/shared/") || path.includes("..") || path.includes("\\"))
-      throw new Error("Invalid shared control schema reference '".concat(path, "'."));
-    return JSON.parse(await load(path));
-  }
-  const directory = JSON.parse(await load("schemas/control/styles/catalog.json"));
-  let fontFamilySchema;
-  if (directory.version !== 1)
-    throw new Error("Unsupported control style catalog version.");
-  const seen = /* @__PURE__ */ new Set(), fields = [];
-  const unavailable = [];
-  const ids = Object.hasOwn(directory.index, type3) ? directory.index[type3] : [];
-  for (const id2 of ids) {
-    for (const rule2 of directory.groups[id2].configurations) {
-      const location = { path: rule2.path, target: rule2.target, mode: rule2.mode ?? null, state: rule2.state ?? null };
-      if (seen.has(rule2.path))
-        throw new Error("Duplicate style path '".concat(rule2.path, "' for '").concat(type3, "'."));
-      seen.add(rule2.path);
-      if (target2 != null && target2 !== location.target || mode != null && location.mode != null && mode !== location.mode || state2 != null && state2 !== location.state)
-        continue;
-      if (rule2.review != null || !matchesParent(rule2.condition, parentType)) {
-        unavailable.push({ ...location, availability: "unsupported", reason: rule2.review ?? rule2.condition ?? null });
-        continue;
-      }
-      let schema = rule2.enum === void 0 ? { type: rule2.valueType } : { type: "string", enum: Object.keys(rule2.enum) };
-      const schemaRef = rule2.schemaRefByControl?.[type3] ?? rule2.schemaRef;
-      if (schemaRef !== void 0) {
-        schema = await loadSchema(schemaRef);
-      }
-      if (schemaRef === "schemas/control/shared/typography.json") {
-        const definitions = schema.$defs;
-        const referenceSchema = definitions?.globalTypography;
-        if (referenceSchema)
-          fields.push({
-            ...location,
-            description: referenceSchema.description,
-            device: true,
-            schema: structuredClone(referenceSchema),
-            condition: rule2.condition ?? null,
-            typographyPath: rule2.path
-          });
-        const properties2 = schema.properties;
-        for (const [name, member3] of Object.entries(properties2 ?? {})) {
-          if (!member3)
-            throw new Error("Missing nested style field '".concat(rule2.path, "/").concat(name, "'."));
-          const child3 = name === "fam" && directory.fontFamilySchemaRef !== void 0 ? fontFamilySchema ??= await loadSchema(directory.fontFamilySchemaRef) : member3;
-          const alternatives = child3.oneOf;
-          const device = alternatives?.some((candidate3) => candidate3.type === "array") ?? false;
-          fields.push(withSpacingVariables({
-            ...location,
-            path: "".concat(rule2.path, "/").concat(name),
-            description: child3.description,
-            device,
-            schema: deviceSchema(child3, device),
-            condition: rule2.condition ?? null,
-            typographyPath: rule2.path
-          }, directory.systemSpacingVariables));
-        }
-      } else {
-        const spacingVariables = rule2.useSystemSpacingVariables ? directory.systemSpacingVariables : rule2.spacingVariables ?? directory.systemSpacingVariables;
-        if (rule2.useSystemSpacingVariables && spacingVariables === void 0)
-          throw new Error("Missing system spacing variables in the control style catalog.");
-        const fieldSchema = deviceSchema(schema, rule2.allowDevice === true);
-        const colors = rule2.isColor ? [""] : colorPaths(fieldSchema);
-        fields.push(withSpacingVariables({
-          ...location,
-          description: rule2.description,
-          device: rule2.allowDevice === true,
-          schema: fieldSchema,
-          colorPaths: colors.length > 0 ? colors : null,
-          condition: rule2.condition ?? null,
-          requiredStringMembers: null,
-          ...rule2.enum === void 0 ? {} : { enumLabels: rule2.enum }
-        }, spacingVariables));
-      }
-    }
-  }
-  let colorOptions = [];
-  if (fields.some((field) => (field.colorPaths?.length ?? 0) > 0) && directory.globalColorOptionsRef !== void 0) {
-    const schema = await loadSchema(directory.globalColorOptionsRef);
-    colorOptions = schema.oneOf.map((option) => ({ key: option.const, label: option.title }));
-  }
-  return { fields, unavailable, colorOptions };
-}
-function fieldsForLayout(control, fields) {
-  if (control.type !== "list")
-    return fields;
-  const attrs = isObject(control.attrs) ? control.attrs : {};
-  const pattern = attrs["list-pattern"], layout = attrs["list-display-preference"];
-  const dynamic = pattern === "dynamic" || !pattern && layout === "dynamic";
-  const table = layout !== "card", card = layout !== "list";
-  const summary2 = Array.isArray(attrs["list-fields-summary"]) && attrs["list-fields-summary"].length > 0;
-  return fields.filter(({ target: target2, path }) => {
-    switch (target2) {
-      case "body":
-        return dynamic && table;
-      case "items":
-        return dynamic && card;
-      case "footer":
-        return dynamic;
-      case "card":
-        return !dynamic && card;
-      case "add":
-      case "delete":
-      case "fallback":
-        return !dynamic;
-      case "header":
-        return table && (dynamic || !path.endsWith("/iconColor") && !path.endsWith("/sortingColor"));
-      case "table":
-        if (!table)
-          return false;
-        switch (path.split("/")[3]) {
-          case "tw":
-          case "twu":
-          case "ta":
-          case "cwt":
-            return true;
-          case "border":
-          case "row":
-            return !dynamic;
-          case "summary":
-          case "title":
-          case "value":
-            return !dynamic && summary2;
-          default:
-            return dynamic;
-        }
-      default:
-        return true;
-    }
-  });
-}
-function matchesParent(condition, parentType) {
-  return condition == null || condition === "parent-grid" && parentType === "flex_grid" || condition === "parent-container" && parentType === "container";
-}
-function deviceSchema(schema, device) {
-  const alternatives = schema.oneOf;
-  if (!device || !alternatives?.some((candidate3) => candidate3.type === "array"))
-    return schema;
-  const scalar3 = alternatives.filter((candidate3) => candidate3.type !== "array");
-  if (scalar3.length !== 1)
-    throw new Error("The device style has no unique single-device schema.");
-  return scalar3[0];
-}
-function withSpacingVariables(field, variables) {
-  if (!variables?.length)
-    return field;
-  const keys2 = variables.map((variable) => variable.key);
-  return allowVariables(field.schema) ? { ...field, spacingVariables: variables } : field;
-  function allowVariables(child3) {
-    const types2 = Array.isArray(child3.type) ? child3.type : [child3.type];
-    if (types2.includes("number") || types2.includes("integer")) {
-      if (!types2.includes("string")) {
-        const numeric = { ...child3 };
-        for (const key2 of Object.keys(child3))
-          delete child3[key2];
-        child3.anyOf = [numeric, { enum: keys2 }];
-      }
-      return true;
-    }
-    const properties2 = isObject(child3.properties) ? Object.values(child3.properties) : [];
-    const alternatives = [child3.oneOf, child3.anyOf].flatMap((value) => Array.isArray(value) ? value : []);
-    let supportsVariables = false;
-    for (const member3 of [...properties2, child3.items, ...alternatives]) {
-      if (isObject(member3) && allowVariables(member3))
-        supportsVariables = true;
-    }
-    return supportsVariables;
-  }
-}
-function merge3(previous, next, path, schema) {
-  if (!Array.isArray(next) && schema !== void 0) {
-    const singleDeviceSchema = deviceSchema(schema, true);
-    if (singleDeviceSchema !== schema)
-      return mergeSlot(previous, 1, next, path, singleDeviceSchema);
-  }
-  if (!isObject(next))
-    return structuredClone(next);
-  if (previous != null && !isObject(previous))
-    throw new Error("Cannot merge the existing style object at '".concat(path, "'."));
-  const result = Object.assign(/* @__PURE__ */ Object.create(null), structuredClone(previous ?? {}));
-  const properties2 = schema?.properties;
-  for (const [key2, value] of Object.entries(next))
-    result[key2] = value === null ? null : merge3(result[key2], value, "".concat(path, "/").concat(key2), properties2?.[key2]);
-  return result;
-}
-function readDeviceSlots(current, path) {
-  let slots;
-  if (Array.isArray(current)) {
-    if (current.length < 2 || current.length > 4 || current[0] !== null)
-      throw new Error("Cannot merge the existing device values at '".concat(path, "'."));
-    slots = structuredClone(current);
-  } else if (isObject(current) && Object.keys(current).length > 0 && Object.keys(current).every((key2) => ["1", "2", "3"].includes(key2))) {
-    slots = [null, current["1"] ?? null, current["2"] ?? null, current["3"] ?? null].map((value) => structuredClone(value));
-  } else {
-    slots = [null, structuredClone(current ?? null), null, null];
-  }
-  while (slots.length < 4)
-    slots.push(null);
-  return slots;
-}
-function mergeSlot(current, slot2, value, path, schema) {
-  const slots = readDeviceSlots(current, path);
-  slots[slot2] = merge3(slots[slot2], value, path, schema);
-  return slots;
-}
-var typographyDeviceFields = /* @__PURE__ */ new Set(["size", "sizeu", "lh", "lhu", "ls", "lsu"]);
-function mergeTypographySlot(current, slot2, value, path) {
-  const slots = mergeSlot(current, slot2, value, path);
-  if (path.startsWith("/attrs/heads/ty/"))
-    while (slots.length > 2 && slots.at(-1) === null)
-      slots.pop();
-  return slots;
-}
-function readTypography(previous, editedFields, path) {
-  function readLocal(value) {
-    if (value == null)
-      return {};
-    if (isObject(value))
-      return structuredClone(value);
-    throw new Error("The typography is not a local object.");
-  }
-  if (typeof previous === "string")
-    return {};
-  if (isObject(previous) && Object.keys(previous).length > 0 && Object.keys(previous).every((key2) => ["1", "2", "3"].includes(key2)))
-    return readTypography(readDeviceSlots(previous, path), editedFields, path);
-  if (!Array.isArray(previous))
-    return readLocal(previous);
-  const slots = readDeviceSlots(previous, path);
-  if (slots.some((value) => typeof value === "string"))
-    return {};
-  const desktop = readLocal(slots[1]);
-  const local = structuredClone(desktop);
-  for (const slot2 of [2, 3]) {
-    if (slots[slot2] == null)
-      continue;
-    const device = readLocal(slots[slot2]);
-    for (const field of /* @__PURE__ */ new Set([...Object.keys(desktop), ...Object.keys(device)])) {
-      if (!typographyDeviceFields.has(field)) {
-        if (!editedFields.has(field) && JSON.stringify(desktop[field]) !== JSON.stringify(device[field]))
-          throw new Error("Cannot convert legacy typography with different device values for '".concat(field, "'."));
-        continue;
-      }
-      const values = readDeviceSlots(device[field], "".concat(path, "/").concat(field));
-      const value = values[slot2] ?? values[1];
-      if (value != null)
-        local[field] = mergeTypographySlot(local[field], slot2, value, "".concat(path, "/").concat(field));
-      else if (desktop[field] != null)
-        throw new Error("Cannot preserve a legacy typography device default for '".concat(field, "'."));
-    }
-  }
-  return local;
-}
-function mergeTypography(previous, edits, path) {
-  const editedFields = new Set(edits.map((edit) => edit.field));
-  const local = readTypography(previous, editedFields, path);
-  for (const slot2 of [1, 2, 3]) {
-    const device = edits.filter((edit) => edit.slot === slot2);
-    if (device.length === 0)
-      continue;
-    for (const { field, value } of device.sort((first, second) => first.field.localeCompare(second.field))) {
-      local[field] = typographyDeviceFields.has(field) ? mergeTypographySlot(local[field], slot2, value, "".concat(path, "/").concat(field)) : structuredClone(value);
-    }
-    if (device.some((edit) => edit.field === "size" || edit.field === "sizeu")) {
-      const sizes = readDeviceSlots(local.size, "".concat(path, "/size"));
-      const units3 = readDeviceSlots(local.sizeu, "".concat(path, "/sizeu"));
-      const size = sizes[slot2] ?? sizes[1], usesCalc = (units3[slot2] ?? units3[1]) === "calc";
-      const requiredUnit = typeof size === "number" && usesCalc ? "px" : typeof size === "string" && !usesCalc && size.includes("(") ? "calc" : null;
-      if (requiredUnit !== null) {
-        if (device.some((edit) => edit.field === "sizeu"))
-          throw new Error("The font size is incompatible with its CSS unit.");
-        local.sizeu = mergeTypographySlot(local.sizeu, slot2, requiredUnit, "".concat(path, "/sizeu"));
-      }
-    }
-  }
-  return local;
-}
-function normalizeNativeControlStyleProposal(fields, changes) {
-  if (!Array.isArray(changes) || changes.length === 0 || changes.length > 30)
-    throw new Error("Provide between 1 and 30 style changes.");
-  const rules = new Map(fields.map((field) => [field.path, field]));
-  const entries = [];
-  for (const change of changes) {
-    if (!isObject(change) || Object.keys(change).some((key2) => !["path", "value", "device"].includes(key2)) || typeof change.path !== "string" || change.value == null)
-      throw new Error("The proposal contains an unsupported style path or value.");
-    if (change.device != null && typeof change.device !== "string")
-      throw new Error("Invalid device at '".concat(change.path, "'."));
-    const device = typeof change.device === "string" ? change.device : null;
-    const direct2 = rules.get(change.path);
-    if (direct2 !== void 0) {
-      entries.push({ change: { path: change.path, value: structuredClone(change.value), device }, source: change.path, field: direct2, device, alias: false });
-      continue;
-    }
-    const source3 = change.path;
-    const parents = fields.filter((field) => field.colorPaths?.some((member3) => member3.length > 0 && field.path + member3 === source3) && colorPaths(field.schema).some((member3) => member3.length > 0 && field.path + member3 === source3));
-    if (parents.length !== 1) {
-      const suggestions = fields.filter((field) => source3.startsWith(field.path + "/")).map((field) => field.path);
-      throw new Error("Unsupported style path '".concat(source3, "': expected one declared color member. Authorized parent fields: ").concat(suggestions.join(", "), "."));
-    }
-    const parent = parents[0];
-    if (device !== null || parent.device || typeof change.value !== "string")
-      throw new Error("Invalid color member '".concat(source3, "': use a string with no device override. Authorized parent: '").concat(parent.path, "'."));
-    let patch = {};
-    const value = patch;
-    const segments = NativeFormJsonPointer.Parse(source3.slice(parent.path.length));
-    for (const segment of segments.slice(0, -1)) {
-      const child3 = {};
-      Object.defineProperty(patch, segment, { value: child3, enumerable: true, configurable: true, writable: true });
-      patch = child3;
-    }
-    Object.defineProperty(patch, segments.at(-1), { value: change.value, enumerable: true, configurable: true, writable: true });
-    entries.push({ change: { path: parent.path, value }, source: source3, field: parent, device: null, alias: true });
-  }
-  const groups = /* @__PURE__ */ new Map();
-  const keyOf = (entry) => JSON.stringify([entry.field.path, entry.device ?? "desktop"]);
-  for (const entry of entries) {
-    const key2 = keyOf(entry), group = groups.get(key2) ?? [];
-    group.push(entry);
-    groups.set(key2, group);
-  }
-  function combine(first, next, path, source3) {
-    if (!isObject(first) || !isObject(next)) {
-      if (evaluateEquality(first, next))
-        return first;
-      throw new Error("Conflicting style values at '".concat(path, "' from '").concat(source3, "'."));
-    }
-    for (const [name, value] of Object.entries(next)) {
-      const merged = Object.hasOwn(first, name) ? combine(first[name], value, "".concat(path, "/").concat(name), source3) : structuredClone(value);
-      Object.defineProperty(first, name, { value: merged, enumerable: true, configurable: true, writable: true });
-    }
-    return first;
-  }
-  function evaluateEquality(first, next) {
-    if (Array.isArray(first) && Array.isArray(next))
-      return first.length === next.length && first.every((value, index) => evaluateEquality(value, next[index]));
-    return first === next;
-  }
-  function constants5(patch, schema) {
-    if (!isObject(schema.properties))
-      return;
-    for (const name of Array.isArray(schema.required) ? schema.required : []) {
-      if (typeof name !== "string")
-        continue;
-      const member3 = schema.properties[name];
-      if (!Object.hasOwn(patch, name) && isObject(member3) && Object.hasOwn(member3, "const"))
-        Object.defineProperty(patch, name, { value: structuredClone(member3.const), enumerable: true, configurable: true, writable: true });
-    }
-    for (const [name, value] of Object.entries(patch)) {
-      const member3 = schema.properties[name];
-      if (isObject(value) && isObject(member3))
-        constants5(value, member3);
-    }
-  }
-  const emitted = /* @__PURE__ */ new Set(), result = [];
-  for (const entry of entries) {
-    const key2 = keyOf(entry), group = groups.get(key2);
-    if (!group.some((candidate3) => candidate3.alias)) {
-      result.push(entry.change);
-      continue;
-    }
-    if (emitted.has(key2))
-      continue;
-    emitted.add(key2);
-    if (group.some((candidate3) => candidate3.device !== null))
-      throw new Error("Invalid device selection at '".concat(entry.field.path, "': colors are shared across devices."));
-    if (group.filter((candidate3) => !candidate3.alias).length > 1)
-      throw new Error("Duplicate style parent '".concat(entry.field.path, "'."));
-    let merged = structuredClone(group[0].change.value);
-    for (const candidate3 of group.slice(1))
-      merged = combine(merged, candidate3.change.value, entry.field.path, candidate3.source);
-    if (isObject(merged))
-      constants5(merged, entry.field.schema);
-    result.push({ path: entry.field.path, value: merged });
-  }
-  return result;
-}
-function prepareNativeControlStyleChanges(control, fields, changes, parentType, colorOptions = []) {
-  return prepareStyleProposal(control, fields, changes, parentType, colorOptions).changes;
-}
-function prepareStyleProposal(control, fields, rawChanges, parentType, colorOptions = []) {
-  fields = fieldsForLayout(control, fields);
-  const changes = normalizeNativeControlStyleProposal(fields, rawChanges);
-  const rules = new Map(fields.map((field) => [field.path, field]));
-  const seen = /* @__PURE__ */ new Set(), proposed = /* @__PURE__ */ new Map();
-  const headingTypography = "/attrs/heads/ty";
-  const typographyEdits = /* @__PURE__ */ new Map();
-  const referencePaths = /* @__PURE__ */ new Set();
-  const fontReferences = /* @__PURE__ */ new Set();
-  for (const change of changes) {
-    const rule2 = rules.get(change.path);
-    if (!matchesParent(rule2.condition, parentType))
-      throw new Error("Style '".concat(rule2.path, "' requires '").concat(rule2.condition, "'."));
-    const slot2 = change.device == null ? rule2.device ? 1 : 0 : change.device === "desktop" ? 1 : change.device === "tablet" ? 2 : change.device === "mobile" ? 3 : -1;
-    const key2 = "".concat(rule2.path, ":").concat(slot2);
-    if (slot2 < 0 || change.device != null && !rule2.device || seen.has(key2))
-      throw new Error("Invalid or duplicate device selection at '".concat(rule2.path, "'."));
-    seen.add(key2);
-    if (rule2.device && Array.isArray(change.value) || evaluateEmbeddedSchema(JSON.stringify(rule2.schema), change.value).length > 0)
-      throw new Error("Invalid style value at '".concat(rule2.path, "'."));
-    const typographyPath = rule2.typographyPath ?? (rule2.path.startsWith(headingTypography + "/") ? headingTypography : null);
-    if (typographyPath !== null) {
-      if (typographyPath === rule2.path) {
-        if (typographyEdits.has(rule2.path))
-          throw new Error("Choose global or local typography for one region in a batch.");
-        referencePaths.add(rule2.path);
-        const previous = proposed.get(rule2.path) ?? readPointer(control, rule2.path);
-        const slots = isObject(previous) && !["1", "2", "3"].some((key3) => Object.hasOwn(previous, key3)) ? [null, null, null, null] : readDeviceSlots(previous, rule2.path);
-        if (typeof change.value === "string" && change.value.startsWith("cus-f--") && slots[slot2] !== change.value)
-          fontReferences.add(change.value);
-        slots[slot2] = structuredClone(change.value);
-        while (slots.length > 2 && slots.at(-1) === null)
-          slots.pop();
-        proposed.set(rule2.path, slots);
-        continue;
-      }
-      if (referencePaths.has(typographyPath))
-        throw new Error("Choose global or local typography for one region in a batch.");
-      const edits = typographyEdits.get(typographyPath) ?? [];
-      edits.push({ field: rule2.path.slice(typographyPath.length + 1), slot: Math.max(1, slot2), value: change.value });
-      typographyEdits.set(typographyPath, edits);
-      continue;
-    }
-    let current = proposed.get(rule2.path) ?? readPointer(control, rule2.path);
-    if (rule2.path === "/attrs/content/bdr" && Array.isArray(current)) {
-      const radiusSlots = readDeviceSlots(current, rule2.path);
-      if (radiusSlots[2] === null && radiusSlots[3] === null)
-        current = radiusSlots[1];
-    }
-    const merged = slot2 === 0 ? merge3(current, change.value, rule2.path, rule2.schema) : mergeSlot(current, slot2, change.value, rule2.path, rule2.schema);
-    if ((rule2.path === "/attrs/common/background/normal" || rule2.path === "/attrs/common/background/hover") && isObject(merged) && merged.type == null && isObject(change.value)) {
-      const classic = isObject(change.value.classic) && Object.keys(change.value.classic).length > 0;
-      const gradient = isObject(change.value.gradient) && Object.keys(change.value.gradient).length > 0;
-      if (classic !== gradient)
-        merged.type = classic ? "classic" : "gradient";
-    }
-    proposed.set(rule2.path, merged);
-  }
-  for (const [path, edits] of typographyEdits)
-    proposed.set(path, mergeTypography(readPointer(control, path), edits, path));
-  const result = [];
-  for (const [path, value] of proposed) {
-    if (JSON.stringify(readPointer(control, path)) === JSON.stringify(value))
-      continue;
-    for (const name of rules.get(path)?.requiredStringMembers ?? []) {
-      const member3 = isObject(value) ? value[name] : null;
-      if (typeof member3 !== "string" || !member3.trim())
-        throw new Error("Style '".concat(path, "' requires '").concat(name, "'."));
-    }
-    result.push({ path, value });
-  }
-  return { changes: result, fontReferences: [...fontReferences], ...prepareColorChanges(rules, result, control, colorOptions) };
-}
-function describeStyleFields(control, fields) {
-  const readonly = control.readonly === true || readPointer(control, "/attrs/readonly") === true;
-  return fields.map((field) => ({
-    ...field,
-    currentValue: readPointer(control, field.path) ?? null,
-    availability: field.state === "focus" || field.mode === "readonly" && !readonly || field.mode === "editable" && readonly ? "configurable-inactive" : "effective"
-  }));
-}
-var parameters = [
-  { Name: "controlId", ClrType: "System.String", Description: "The control ID from the current state.", Optional: false },
-  ...["requirement", "target", "mode", "state"].map((Name) => ({
-    Name,
-    ClrType: "System.String",
-    Description: Name === "requirement" ? "Optional style requirement. Omit to inspect coverage only." : null,
-    Optional: true,
-    DefaultValue: null
-  })),
-  { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }
-];
-
-// dist/runtime/control-styles.js
-async function runControlStyles(catalog, raw2, signal) {
-  const input2 = exact(raw2, ["control"], ["requirement", "parentType", "target", "mode", "state", "applicationLayout", "proposal"], "controlStyle");
-  const control = object(input2.control, "control");
-  const controlId = text(control.id, "control.id"), controlType = text(control.type, "control.type");
-  const requirement = input2.requirement == null ? null : text(input2.requirement, "requirement");
-  const target2 = input2.target == null ? null : text(input2.target, "target");
-  const mode = input2.mode == null ? null : text(input2.mode, "mode");
-  const state2 = input2.state == null ? null : text(input2.state, "state");
-  requireValue(mode == null || mode === "editable" || mode === "readonly", "InvalidStyleMode", "mode");
-  const parentType = input2.parentType == null ? null : text(input2.parentType, "parentType");
-  const owner = await catalog.resolveInstruction("FormControlAgent", signal);
-  const styles = await readNativeControlStyleCatalog({
-    async GetAsync(path, scopes, token) {
-      return { Content: (await catalog.get(path, scopes, token)).content };
-    }
-  }, owner.allowedScopes, controlType, target2, mode, state2, signal, parentType);
-  styles.fields = fieldsForLayout(control, styles.fields);
-  const options = applicationStyleOptions(input2.applicationLayout, styles.fields.some((field) => field.typographyPath === field.path), styles.fields.some((field) => field.colorPaths?.length));
-  const fields = bindNativeCustomTypographyOptions(styles.fields, options.fonts);
-  const colorOptions = mergeNativeColorOptions(styles.colorOptions, options.colors);
-  const task = { controlId, controlType, parentType, requirement, fields: describeStyleFields(control, fields), colorOptions };
-  if (requirement === null && input2.proposal === void 0)
-    return { status: "Ready", ...task, unavailable: styles.unavailable };
-  const snapshot = await catalog.resolveBuilderSnapshot("ControlStyleAgent", signal);
-  requireValue(snapshot.resultSchemaJson, "ControlStyleResultSchemaUnavailable", "ControlStyleAgent");
-  if (input2.proposal === void 0)
-    return {
-      status: "AwaitingProposal",
-      agentType: snapshot.agentType,
-      instructions: snapshot.instructions,
-      resultSchema: JSON.parse(snapshot.resultSchemaJson),
-      task,
-      unavailable: styles.unavailable
-    };
-  const proposal = object(input2.proposal, "proposal");
-  const diagnostics = evaluateEmbeddedSchema(snapshot.resultSchemaJson, proposal);
-  if (diagnostics.length)
-    return { status: "InvalidProposal", diagnostics };
-  requireValue(proposal.controlId === controlId, "ControlStyleTargetMismatch", "proposal.controlId");
-  if (proposal.clarification)
-    return { status: "Clarification", clarification: proposal.clarification };
-  try {
-    const changes = prepareNativeControlStyleChanges(control, fields, proposal.changes, parentType, colorOptions);
-    const updated = structuredClone(control);
-    for (const change of changes)
-      formPointerSet(updated, change.path, change.value);
-    return { status: "Prepared", control: updated, changedPaths: changes.map((change) => change.path) };
-  } catch (error2) {
-    if (!(error2 instanceof Error))
+      if (errorCode(error2) === "ENOENT")
+        return null;
       throw error2;
-    return { status: "InvalidProposal", reason: error2.message };
-  }
-}
-
-// dist/runtime/native-expression-context.js
-var ns7 = "Akmii.AIBuilder.Engine.Context.";
-var string9 = { kind: "string" };
-var raw = { kind: "json-element", nullable: true };
-var requirementsType3 = { kind: "object", name: ns7 + "WorkflowExpressionAgentRequirements", constructorParameters: true, members: [
-  { name: "ExpressionIntent", type: { kind: "json-element" } },
-  { name: "ContextScope", type: nativeContextScopeChainJsonType, defaultValue: { Frames: [] }, constructorParameter: false },
-  { name: "InitialDefinition", type: raw, constructorParameter: false }
-] };
-var requirementsWriteType2 = { ...requirementsType3, members: [...requirementsType3.members, { name: "Operation", type: string9 }, { name: "Scope", type: string9 }] };
-var stateType4 = { kind: "object", name: ns7 + "WorkflowExpressionAgentState", members: [
-  { name: "Definition", type: raw },
-  { name: "IsSubmitted", type: { kind: "boolean" } },
-  { name: "LoadedSamples", type: { kind: "array", element: string9 }, defaultValue: [] }
-] };
-
-// dist/runtime/native-expression-submit-tool.js
-var text4 = { kind: "string" };
-var fieldReferenceType = { kind: "object", name: "System.Object", members: ["type", "prop", "label"].map((name) => ({ name, type: text4 })) };
-
-// dist/runtime/native-workflow-node-expression-tools.js
-var string10 = { kind: "string" };
-var continuationType2 = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.WorkflowNodesDelegateExpressionTool+ContinuationState", constructorParameters: true, members: [
-  ...["Alias", "Path", "TargetKey", "ExpectedArtifactType", "ChildRunId", "ExpressionMode", "CacheKey"].map((name) => ({ name, type: string10 })),
-  { name: "ReplaceExisting", type: { kind: "boolean" } }
-] };
-var delegateParameters = [
-  ...["alias", "path", "task"].map((Name) => ({ Name, ClrType: "System.String", Description: null, Optional: false })),
-  { Name: "cacheKey", ClrType: "System.String", Description: null, Optional: true, DefaultValue: null },
-  { Name: "replaceExisting", ClrType: "System.Boolean", Description: null, Optional: true, DefaultValue: false },
-  { Name: "title", ClrType: "System.String", Description: null, Optional: true, DefaultValue: null },
-  { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }
-];
-var applyParameters = [...["alias", "path", "expressionArtifactRunId"].map((Name) => ({ Name, ClrType: "System.String", Description: null, Optional: false })), { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }];
-
-// dist/runtime/native-notification-add.js
-var emptyReceiver = new NativeJsonElement('{"Identities":[],"ListDefs":[]}');
-var parameter = (Name, ClrType, Description) => ({ Name, ClrType, Description, Optional: true, ...Name !== "cancellationToken" ? { DefaultValue: null } : {} });
-var nativeNotificationAddParameters = [
-  parameter("rules", "System.Nullable<System.Text.Json.JsonElement>", "Legacy Rules: use Rules.Rules and Rules.Conditions; condition rows belong to add_condition."),
-  parameter("receiver", "System.Nullable<System.Text.Json.JsonElement>", "Legacy normal-reminder Receiver. Type 2 requires explicit Identities and empty ListDefs; omit for workflow triggers."),
-  parameter("name", "System.String", "Legacy reminder title."),
-  parameter("sendType", "System.Nullable<System.Int32>", "Legacy delivery channel."),
-  parameter("type", "System.Nullable<System.Int32>", "Legacy trigger type."),
-  parameter("from", "System.String", "Legacy sender: empty/default, 0/system default, or an exact MailSetting ID confirmed through get_mail_settings in this execution chain."),
-  parameter("subject", "System.String", "Legacy subject expression HTML."),
-  parameter("content", "System.String", "Legacy email expression HTML."),
-  parameter("status", "System.Nullable<System.Int32>", "Legacy status: 0 disabled, 1 enabled."),
-  parameter("categoryId", "System.String", "Reserved workflow mapping ID as the exact decimal string returned by list_add_workflow_mapping; omit for normal reminders."),
-  parameter("notification", "System.Nullable<System.Text.Json.JsonElement>", "Preferred native reminder object. Omit ID; do not combine with legacy parameters."),
-  parameter("notifications", "System.Nullable<System.Text.Json.JsonElement>", "Complete native reminder objects to create atomically. Omit IDs; each item may be a normal reminder or workflow trigger."),
-  parameter("reminders", "System.Nullable<System.Text.Json.JsonElement>", "Compact reminder specs: title/name (optional), type (defaults to 1), subject and content (required for normal reminders), receiver (required for normal reminders), categoryId (reserved workflow mapping ID as a decimal string; omit for normal reminders), and ruleSettings (only the type-specific settings object, not the outer Rules wrapper). The tool generates IDs, default title, Conditions, RunAsUser, and fixed delivery/status properties."),
-  parameter("cancellationToken", "System.Threading.CancellationToken", null)
-];
-
-// dist/runtime/native-notification-tools.js
-var description = (Name, ClrType, Description, Optional) => ({ Name, ClrType, Description, Optional, ...Optional && Name !== "cancellationToken" ? { DefaultValue: null } : {} });
-var nativeNotificationUpdateParameters = [
-  description("notificationId", "System.String", "Trusted existing reminder ID.", false),
-  description("name", "System.String", "Optional replacement reminder name.", true),
-  description("sendType", "System.Nullable<System.Int32>", "Optional replacement delivery channel. Workflow triggers always retain SendType 16.", true),
-  description("receiver", "System.Nullable<System.Text.Json.JsonElement>", "Optional complete replacement Receiver object for a normal reminder.", true),
-  description("ruleSettings", "System.Nullable<System.Text.Json.JsonElement>", "Optional complete replacement for Rules.Rules. Use ruleSettingsChanges for a partial edit.", true),
-  description("from", "System.String", "Optional sender: empty for the default, 0 for the system default, or the exact MailSetting ID confirmed by get_mail_settings in this execution chain. Omit to preserve the existing sender; never pass a name or Connection ID.", true),
-  description("status", "System.Nullable<System.Int32>", "Optional replacement status: 0 disabled or 1 enabled.", true),
-  description("runAsUser", "System.String", "Workflow triggers only: CreatedBy, ModifiedBy, or the exact InternalName of an identity-picker field in this List.", true),
-  description("ruleSettingsChanges", "System.Nullable<System.Text.Json.JsonElement>", "Optional changes to top-level properties in Rules.Rules. Omitted settings are preserved.", true),
-  description("cancellationToken", "System.Threading.CancellationToken", null, true)
-];
-var intentType2 = { kind: "object", name: "System.Object", members: ["expressionMode", "requirement"].map((name) => ({ name, type: { kind: "string" } })) };
-var nativeNotificationDelegateParameters = [
-  description("notificationId", "System.String", null, false),
-  description("path", "System.String", null, false),
-  description("task", "System.String", "One precise expression-editor requirement.", false),
-  description("cancellationToken", "System.Threading.CancellationToken", null, true)
-];
-
-// dist/runtime/native-design-plan-baseline-context.js
-var invalid = (message) => {
-  throw new NativeChildRuntimeError("InvalidDataException", message);
-};
-var NativeDesignPlanBaselineContext = class {
-  Baselines;
-  Primitives;
-  static FrameKind = NativeDesignPlanBaselineContextCore.FrameKind;
-  constructor(Baselines, Primitives) {
-    this.Baselines = Baselines;
-    this.Primitives = Primitives;
-  }
-  async BuildAsync(context2, tree, node, ct) {
-    const baseline = await this.Baselines.ResolveAsync(context2, tree, node, ct);
-    if (baseline === null)
-      return emptyNativeContextScope;
-    return this.CreateScope(nativeListObject(node.Contract).Baseline, baseline.Definition);
-  }
-  CreateScope(reference2, definition) {
-    const p = this.Primitives;
-    let agentDirectory = null;
-    if (nativeListObject(nativeListObject(reference2).ResourceRef).Kind === "akagent") {
-      const agent = p.Deserialize(definition, p.AgentType, "context") ?? invalid("The Agent planning baseline is invalid.");
-      const id2 = p.FormatInt64Invariant(agent.ID), name = agent.Name, type3 = agent.Type;
-      let index = 0;
-      const components = Array.from(mapNativeListSequence(agent.Components, (value) => {
-        const currentIndex = index++;
-        return new NativeAkAgentBaselineComponent("/Components/" + p.FormatCurrentCultureInt32(currentIndex), p.FormatInt64Invariant(nativeListObject(value).ID), value.Name, value.Type, value.SubType);
-      }));
-      agentDirectory = new NativeAkAgentBaselineDirectory(id2, name, type3, components);
     }
-    const objectKey = nativeListObject(reference2.ResourceRef).Id, frame2 = new NativeDesignPlanBaselineFrame(reference2, NativeDesignPlanBaselineContextCore.Members(definition, ""), agentDirectory);
-    let scope2 = appendNativeContextFrame(emptyNativeContextScope, createNativeContextFrame(NativeDesignPlanBaselineContextCore.FrameKind, objectKey, { value: frame2, type: p.FrameJsonType }));
-    if (nativeListObject(reference2.ResourceRef).Kind === "workflow") {
-      const workflow = p.Deserialize(definition, p.WorkflowType, nativeDesignPlanJsonPolicy) ?? invalid("The Workflow planning baseline is invalid.");
-      const objectKey2 = workflow.Key, key2 = workflow.Key, name = workflow.Name, description2 = workflow.Description, type3 = workflow.WorkflowType, variables = nativeListObject(workflow.DefinitionJson).Variables, id2 = workflow.Id;
-      const pages = Array.from(mapNativeListSequence(nativeListObject(workflow.DefinitionJson).PageUrls, (page) => ({
-        Id: NativeDesignPlanBaselineContextCore.Text(page, "id") ?? invalid("The baseline form ID is missing."),
-        Type: NativeDesignPlanBaselineContextCore.Number(page, "type", p),
-        Name: NativeDesignPlanBaselineContextCore.Text(page, "name"),
-        Title: NativeDesignPlanBaselineContextCore.Text(page, "title") ?? "",
-        PageType: NativeDesignPlanBaselineContextCore.Number(page, "pagetype", p)
-      })));
-      const nodes = Array.from(mapNativeListSequence(nativeListObject(workflow.DefinitionJson).Nodes, (node) => {
-        const id3 = NativeDesignPlanBaselineContextCore.Text(node, "id") ?? NativeDesignPlanBaselineContextCore.Text(node, "resourceid") ?? invalid("The baseline node ID is missing.");
-        const stencil = node.tryGetProperty("stencil"), type4 = stencil === void 0 ? "" : NativeDesignPlanBaselineContextCore.Text(stencil, "id") ?? "";
-        const properties2 = node.tryGetProperty("properties"), name2 = properties2 === void 0 ? null : NativeDesignPlanBaselineContextCore.NodeName(properties2);
-        return withNativeWorkflowConnectionEndpoints({ Id: id3, Type: type4, Name: name2, SourceNodeId: null, TargetNodeId: null }, node);
-      }));
-      const value = {
-        Key: key2,
-        Name: name,
-        Description: description2,
-        WorkflowType: type3,
-        Variables: variables,
-        Id: id2,
-        Pages: pages,
-        Nodes: nodes
-      };
-      scope2 = appendNativeContextFrame(scope2, createNativeContextFrame("workflow", objectKey2, nativeFormulaWorkflowFrameValue(value)));
-    } else if (nativeListObject(reference2.ResourceRef).Kind === "datalist") {
-      const list = p.Deserialize(definition, p.ListType, nativeDesignPlanJsonPolicy) ?? invalid("The Data List planning baseline is invalid.");
-      scope2 = appendNativeContextFrame(scope2, createNativeListFrame(list));
-    }
-    return scope2;
   }
-};
-
-// dist/runtime/native-workflow-node-formula-tools.js
-var string11 = { kind: "string" };
-var continuationType3 = {
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.WorkflowNodesDelegateFormulaTool+FormulaContinuationState",
-  constructorParameters: true,
-  members: ["Alias", "Path", "TargetKey", "ExpectedArtifactType", "ChildRunId", "ExpectedValueType", "CacheKey"].map((name) => ({ name, type: string11 }))
-};
-var delegateParameters2 = [
-  ...["alias", "path"].map((Name) => ({ Name, ClrType: "System.String", Description: null, Optional: false })),
-  ...["formulaIntent", "task", "formulaDirectSource", "cacheKey", "title", "taskOutcomeConstant"].map((Name) => ({ Name, ClrType: Name === "formulaIntent" || Name === "formulaDirectSource" ? "System.Nullable<System.Text.Json.JsonElement>" : "System.String", Description: null, Optional: true, DefaultValue: null })),
-  { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }
-];
-var applyParameters2 = [...["alias", "path", "formulaArtifactRunId"].map((Name) => ({ Name, ClrType: "System.String", Description: null, Optional: false })), { Name: "cancellationToken", ClrType: "System.Threading.CancellationToken", Description: null, Optional: true }];
-
-// dist/runtime/native-workflow-node-property-tools.js
-var string12 = { kind: "string" };
-var continuationType4 = {
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.WorkflowNodePropertyDelegateExpressionTool+ContinuationState",
-  constructorParameters: true,
-  members: ["RunId", "Path", "Target", "ArtifactType"].map((name) => ({ name, type: string12 }))
-};
-
-// dist/runtime/native-workflow-designer-context.js
-var requirementsType4 = { kind: "object", name: "Akmii.AIBuilder.Engine.Context.WorkflowDesignerChatRequirements", members: [
-  ...["Context", "ChatContext"].map((name) => ({ name, type: { kind: "dictionary", value: { kind: "json-element" }, collection: "System.Collections.Generic.IReadOnlyDictionary`2", comparer: "ordinal" }, defaultValue: new NativeJsonDictionary({ kind: "json-element" }) })),
-  { name: "ContextScope", type: nativeContextScopeChainJsonType, defaultValue: { Frames: [] } }
-] };
-
-// dist/runtime/native-workflow-designer-chat-tools.js
-var text5 = { kind: "string" };
-var strings2 = { kind: "array", element: text5, clrArray: true };
-var searchType = { kind: "object", name: "System.Object", members: [
-  ...["kinds", "formIDs", "variableGroups"].map((name) => ({ name, type: strings2 })),
-  { name: "keyword", type: text5 },
-  { name: "fields", type: strings2 },
-  ...["match", "sourceID", "targetID"].map((name) => ({ name, type: text5 })),
-  { name: "limit", type: { kind: "int32" } },
-  { name: "cursor", type: text5 }
-] };
-function listFieldSearch(context2, keyword, formIDs) {
-  if (keyword === null || isBuilderWhitespace(keyword))
-    return NativeToolExecutionResult.Reject("invalid_designer_search", "Supply one exact Data List FieldName in keyword.");
-  if (!context2)
-    return NativeToolExecutionResult.Reject("invalid_designer_search", "Data List field lookup is available for List Forms, Public Forms and List Workflow forms.");
-  const { owner, scope: scope2 } = context2;
-  if (owner.kind === "form") {
-    if (formIDs !== null && (formIDs.length !== 1 || formIDs[0] !== owner.formId))
-      return NativeToolExecutionResult.Reject("invalid_designer_search", "Use the current form ID for Data List field lookup.");
-    formIDs = [owner.formId];
-  } else {
-    const frame2 = scope2.Frames.find((item) => item.Kind === "workflow");
-    const workflow = frame2 && readNativeFormulaWorkflowFrame(frame2);
-    if (workflow?.WorkflowType !== 1 || !formIDs?.length || formIDs.some((id2) => !workflow.Pages.some((page) => page.Id === id2)))
-      return NativeToolExecutionResult.Reject("invalid_designer_search", "Use formIDs from the current List Workflow's pages.");
+  async persist(path, record3) {
+    const envelope = { record: record3, recordHash: contentHash(asJson3(record3)) };
+    await atomicReplace(path, JSON.stringify(envelope));
   }
-  const frames = scope2.Frames.filter((frame2) => frame2.Kind === "datalist");
-  const data3 = frames.length === 1 ? frames[0]?.Data : null;
-  const fields = data3?.valueKind === "Object" ? data3.tryGetProperty("fields") : void 0;
-  const matches = fields?.valueKind === "Array" ? [...fields.enumerateArray()].filter((field) => {
-    const name = field.valueKind === "Object" ? field.tryGetProperty("FieldName") : void 0;
-    return name?.valueKind === "String" && name.getString() === keyword;
-  }) : [];
-  if (matches.length !== 1)
-    return NativeToolExecutionResult.Reject("designer_list_field_mapping_missing", "The current datalist frame must contain a unique mapping for FieldName '".concat(keyword, "'."));
-  if (owner.kind === "form")
-    return { formIDs, keyword };
-  const internalName = matches[0].tryGetProperty("InternalName");
-  const binding = internalName?.valueKind === "String" ? internalName.getString() : null;
-  if (binding === null || isBuilderWhitespace(binding))
-    return NativeToolExecutionResult.Reject("designer_list_field_mapping_missing", "The current datalist frame is missing InternalName for FieldName '".concat(keyword, "'."));
-  return { formIDs, keyword: "____customListFields_" + binding };
-}
-var searchNativeDesignerObjects = createNativeDesignerSearchHandler(false);
-function createNativeDesignerSearchHandler(includeControlCapabilities, getFieldContext) {
-  return function search(kinds2 = null, formIDs = null, variableGroups2 = null, keyword = null, fields = null, match = "contains", sourceID = null, targetID = null, limit = 50, cursor = null, resolveListFieldBinding = false) {
-    if (fields?.some((field) => !["id", "label", "nv_label", "type", "name", "binding", "title", "variableGroup"].includes(field)))
-      return NativeToolExecutionResult.Reject("invalid_designer_search", "fields must contain searchable object property names such as binding. Supply one search value in keyword.");
-    if (!["contains", "exact"].includes(match) || limit < 1 || limit > 100 || kinds2?.some((kind) => !["dataReport", "form", "control", "flow", "node", "sequenceFlow", "variable"].includes(kind)) || variableGroups2?.some((group) => !["basic", "listref", "tempVars", "filter"].includes(group)))
-      return NativeToolExecutionResult.Reject("invalid_designer_search", "Search filters or pagination are invalid.");
-    let value = { kinds: kinds2, formIDs, variableGroups: variableGroups2, keyword, fields, match, sourceID, targetID, limit, cursor };
-    if (resolveListFieldBinding) {
-      const resolved = listFieldSearch(getFieldContext?.(), keyword, formIDs);
-      if (resolved instanceof NativeToolExecutionResult)
-        return resolved;
-      value = {
-        ...resolved,
-        kinds: ["control"],
-        fields: ["binding"],
-        match: "exact",
-        limit,
-        cursor,
-        variableGroups: null,
-        sourceID: null,
-        targetID: null
-      };
-    }
-    const args = new NativeJsonElement(serializeNativeJson(value, searchType, "wire"));
-    const state2 = includeControlCapabilities && (!value.kinds?.length || value.kinds.includes("control")) ? new NativeJsonElement("{}") : null;
-    return new NativeToolExecutionResult(null, new NativeDesignerClientToolInvocation("searchDesignerObjects", args, state2), NativeToolExecutionStatus.AwaitingExternalJob);
-  };
-}
-
-// dist/runtime/native-data-report-node-property-context.js
-var nativeDataReportNodePropertyRequirementsJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Context.DataReportNodePropertyRequirements", constructorParameters: true, members: [
-  { name: "TargetNodeId", type: { kind: "string" } },
-  { name: "FilterFields", type: { kind: "array", element: nativeDataListMetadataJsonTypes.DataListFieldMetadata, collection: "System.Collections.Generic.IReadOnlyList`1" }, defaultValue: [], constructorParameter: false }
-] };
-
-// dist/runtime/native-data-report-node-filter-tool.js
-var nativeDataReportNodeFilterStateJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.DataReport.DataReportNodeFilterTool+FilterState", constructorParameters: true, members: [
-  { name: "Current", type: { kind: "json-element" } },
-  { name: "Mode", type: { kind: "string" } },
-  { name: "LiteralOnly", type: { kind: "boolean" } },
-  { name: "Fields", type: { kind: "array", element: nativeDataListMetadataJsonTypes.DataListFieldMetadata, collection: "System.Collections.Generic.IReadOnlyList`1" } }
-] };
-
-// dist/runtime/native-designer-client-tool-bridge.js
-var nativeDesignerClientActionJsonType = { kind: "object", name: "DesignerClientToolBridge.Action", members: [
-  { name: "type", type: { kind: "string" } },
-  { name: "cardId", type: { kind: "string" } },
-  { name: "toolName", type: { kind: "string" } },
-  { name: "toolCallID", type: { kind: "string" } },
-  { name: "rootRunID", type: { kind: "string" } },
-  { name: "runID", type: { kind: "string" } },
-  { name: "expiresAt", type: { kind: "date-time-offset" } },
-  { name: "arguments", type: { kind: "json-element" } },
-  { name: "limits", type: { kind: "object", name: "DesignerClientToolBridge.Action.Limits", members: [{ name: "maxResultBytes", type: { kind: "int32" } }] } }
-] };
-function state(message) {
-  throw new NativeChildRuntimeError("AIExecutionStateException", message, "AI_EXECUTION_INVALID_STATE");
-}
-function nullableLongValue(value) {
-  if (value === null)
-    throw new NativeChildRuntimeError("InvalidOperationException", "Nullable object must have a value.");
-  return value;
-}
-var NativeDesignerClientToolBridge = class _NativeDesignerClientToolBridge {
-  Services;
-  Executions;
-  Ids;
-  Core;
-  Primitives;
-  static MaxActionBytes = NativeDesignerClientToolBridgeCore.MaxActionBytes;
-  static MaxResultBytes = nativeDesignerClientToolBridgeMaxResultBytes;
-  static MaxCalls = NativeDesignerClientToolBridgeCore.MaxCalls;
-  constructor(Services, Executions, Ids, Core, Primitives) {
-    this.Services = Services;
-    this.Executions = Executions;
-    this.Ids = Ids;
-    this.Core = Core;
-    this.Primitives = Primitives;
-  }
-  static Hash(value) {
-    return designerReceiptHash(value);
-  }
-  static IsTerminal(status) {
-    return NativeDesignerClientToolBridgeCore.IsTerminal(status);
-  }
-  CreateAction(call) {
-    return {
-      type: "designer.tool",
-      cardId: this.Primitives.FormatInt64Invariant(nativeListObject(call).CardId),
-      toolName: call.ToolName,
-      toolCallID: call.ToolCallId,
-      rootRunID: this.Primitives.FormatInt64Invariant(call.RootRunId),
-      runID: this.Primitives.FormatInt64Invariant(call.RunId),
-      expiresAt: call.ExpiresAt,
-      arguments: call.Arguments,
-      limits: { maxResultBytes: NativeDesignerClientToolOptions.GetResultLimit(call) }
+  async prepare(input2, signal) {
+    var _this = this;
+    signal?.throwIfAborted();
+    const fixed = {
+      identity: deepFreeze(structuredClone(input2.identity)),
+      approvalRef: text(input2.approvalRef, "approvalRef"),
+      catalog: input2.catalog,
+      allowedScopes: deepFreeze([...input2.allowedScopes]),
+      intent: deepFreeze(structuredClone(input2.intent))
     };
-  }
-  ValidateInvocation(invocation) {
-    this.Core.ValidateInvocation(invocation);
-  }
-  async PrepareAsync(task, toolCallId, invocation, cancellationToken) {
-    this.ValidateInvocation(invocation);
-    nativeListObject(nativeListObject(this.Services).Options).Validate();
-    if (nativeListObject(task).ChatId === null || nullableLongValue(task.ChatId) <= 0n || toolCallId === null || isBuilderWhitespace(toolCallId))
-      state("Designer tools require a Chat and a real tool call identity.");
-    const plan2 = await nativeListObject(this.Executions).GetPlanAsync(task.TenantId, task.PlanId, cancellationToken) ?? state("Designer execution plan was not found.");
-    const root = await this.Executions.GetCurrentChatRootAsync(task.TenantId, nullableLongValue(task.ChatId), cancellationToken);
-    if ((root?.RunId ?? null) !== plan2.RootRunId || NativeDesignerClientToolBridgeCore.IsTerminal(nativeListObject(root).Status))
-      state("Designer execution is no longer current.");
-    const existing = await nativeListObject(this.Services.Store).ListByPlanAsync(task.TenantId, task.PlanId, cancellationToken);
-    const previous = this.Primitives.Query.SingleOrDefault(existing, (call) => nativeListObject(call).RunId === task.RunId && call.ToolCallId === toolCallId);
-    if (previous !== null) {
-      if (previous.ToolName !== invocation.ToolName || _NativeDesignerClientToolBridge.Hash(previous.Arguments) !== _NativeDesignerClientToolBridge.Hash(invocation.Arguments))
-        throw new NativeChildRuntimeError("AIExecutionConflictException", "The Designer tool call identity already has different arguments.", "AI_EXECUTION_CONFLICT", null, true);
-      return previous;
-    }
-    if (((nativeListObject(existing).length + 1 | 0) + invocation.RequiredFollowupCalls | 0) > _NativeDesignerClientToolBridge.MaxCalls)
-      throw new NativeChildRuntimeError("AIBuilderValidationException", "LIMIT_EXCEEDED: Designer tool budget cannot cover this call and its required context refresh.", "AI_INVALID_REQUEST");
-    const now = this.Primitives.UtcNow;
-    const prepared2 = new NativeDesignerClientToolCall({
-      TenantId: task.TenantId,
-      PlanId: task.PlanId,
-      ChatId: nullableLongValue(task.ChatId),
-      RootRunId: plan2.RootRunId,
-      RunId: task.RunId,
-      RootMessageId: task.RootMessageId,
-      MessageId: task.RootMessageId,
-      UserId: task.RunAsUserId,
-      CardId: nativeListObject(this.Ids).NextId(),
-      ToolCallId: toolCallId,
-      ToolName: invocation.ToolName,
-      Arguments: invocation.Arguments.clone(),
-      IsInternal: invocation.ContinuationState !== null,
-      CreatedAt: now,
-      ExpiresAt: this.Primitives.AddHours(now, 24),
-      MaxResultBytes: Math.min(_NativeDesignerClientToolBridge.MaxResultBytes, nativeListObject(this.Services.Options).MaxResultBytes),
-      EnvelopeAllowanceBytes: nativeListObject(this.Services.Options).EnvelopeAllowanceBytes
+    const execution = await prepareApprovedPortalIntent(this.#host, fixed, signal);
+    const { directory, path, id: id2 } = await this.path(fixed.identity, fixed.approvalRef);
+    return new LocalWriter(directory).withWriter(async function() {
+      const current = await _this.load(path, id2, fixed.identity, fixed.approvalRef);
+      if (current) {
+        requireValue(current.status === "Prepared" && same26(current.execution, execution), "PortalIntentAttemptAlreadyExists", "approvalRef");
+        return current;
+      }
+      const record3 = {
+        formatVersion: "1.0",
+        attemptId: id2,
+        identity: fixed.identity,
+        approvalRef: fixed.approvalRef,
+        status: "Prepared",
+        execution
+      };
+      await _this.persist(path, record3);
+      return deepFreeze(record3);
     });
-    if (BigInt(this.Primitives.GetSerializedUtf8ByteCount(this.CreateAction(prepared2), nativeDesignerClientActionJsonType, nativeDesignerJsonPayloadWireOptions)) + BigInt(nativeListObject(this.Services.Options).EnvelopeAllowanceBytes) > BigInt(nativeListObject(this.Services.Options).MaxActionBytes))
-      throw new NativeChildRuntimeError("AIBuilderValidationException", "LIMIT_EXCEEDED: Designer action exceeds the complete-message limit.", "AI_INVALID_REQUEST");
-    return await nativeListObject(this.Services.Store).CreateOrGetAsync(prepared2, cancellationToken);
   }
-  async DispatchAsync(call, cancellationToken) {
-    const task = await nativeListObject(this.Executions).GetTaskAsync(nativeListObject(call).TenantId, call.RunId, cancellationToken);
-    const root = await this.Executions.GetCurrentChatRootAsync(call.TenantId, call.ChatId, cancellationToken);
-    const checkpoint = await this.Executions.GetCheckpointAsync(call.TenantId, call.RunId, cancellationToken);
-    const current = await nativeListObject(nativeListObject(this.Services).Store).GetAsync(call.TenantId, call.CardId, cancellationToken);
-    if ((current?.Status ?? null) !== NativeDesignerClientToolStatus.Pending || this.Primitives.DateTimeOffsetLessThanOrEqual(nativeListObject(current).ExpiresAt, this.Primitives.UtcNow) || (root?.RunId ?? null) !== call.RootRunId || NativeDesignerClientToolBridgeCore.IsTerminal(nativeListObject(root).Status) || (task?.Status ?? null) !== NativeTaskStatus.AwaitingQueue || nativeListObject(task).SuspendReason !== NativeSuspendReason.ExternalJob || (checkpoint?.ExternalJobId ?? null) !== this.Primitives.FormatInt64Invariant(call.CardId) || nativeListObject(checkpoint).PendingToolCall !== call.ToolCallId && NativeTaskRuntimeStateAccessor.Create(nativeListObject(checkpoint).StateData, this.Primitives.RuntimeStateSerializer).GetPendingToolContinuation()?.ExternalToolCallId !== call.ToolCallId)
-      return;
-    await nativeListObject(this.Services.Dispatcher).DispatchAsync(nativeListObject(current), cancellationToken);
+  async status(identity2, approvalRef) {
+    const { path, id: id2 } = await this.path(identity2, approvalRef);
+    return this.load(path, id2, identity2, approvalRef);
+  }
+  async claim(input2, signal) {
+    var _this = this;
+    signal?.throwIfAborted();
+    const fixed = {
+      identity: deepFreeze(structuredClone(input2.identity)),
+      approvalRef: text(input2.approvalRef, "approvalRef"),
+      allowedScopes: normalizedScopes(input2.allowedScopes)
+    };
+    const { directory, path, id: id2 } = await this.path(fixed.identity, fixed.approvalRef);
+    return new LocalWriter(directory).withWriter(async function() {
+      const record3 = await _this.load(path, id2, fixed.identity, fixed.approvalRef);
+      requireValue(record3?.status === "Prepared", "PortalIntentNotClaimable", "attempt");
+      requireValue(same26(fixed.allowedScopes, record3.execution.scope.resourceScopes), "PortalIntentResourceScopeMismatch", "allowedScopes");
+      const { execution } = record3;
+      await _this.#host.authorizePreparation(execution.scope, signal);
+      const claim = await claimApprovedPortalIntent(_this.#host, execution, signal);
+      const next = { ...record3, status: "Claimed", claim };
+      await _this.persist(path, next);
+      return deepFreeze({ record: next, request: execution.preparation.request, claim });
+    });
+  }
+  async accept(identity2, approvalRef, response3) {
+    var _this = this;
+    const { directory, path, id: id2 } = await this.path(identity2, approvalRef);
+    return new LocalWriter(directory).withWriter(async function() {
+      const record3 = await _this.load(path, id2, identity2, approvalRef);
+      requireValue(record3?.status === "Claimed" && record3.claim, "PortalIntentReceiptNotExpected", "attempt");
+      const accepted = acceptPortalIntentWrite(record3.execution, record3.claim, response3 === null ? null : structuredClone(response3));
+      const next = { ...record3, status: "Accepted", ...accepted };
+      await _this.persist(path, next);
+      return deepFreeze(next);
+    });
+  }
+  async readback(identity2, approvalRef, signal) {
+    var _this = this;
+    signal?.throwIfAborted();
+    const { directory, path, id: id2 } = await this.path(identity2, approvalRef);
+    return new LocalWriter(directory).withWriter(async function() {
+      const record3 = await _this.load(path, id2, identity2, approvalRef);
+      requireValue(record3?.status === "Accepted" && (record3.outcome?.status === "Unknown" || record3.outcome?.status === "Saved"), "PortalIntentReadbackUnavailable", "attempt");
+      const result = record3.outcome.status === "Saved" ? await verifySavedPortalSection(_this.#host, record3.execution, record3.outcome, signal) : await readBackUnknownPortalWrite(_this.#host, record3.execution.scope, record3.execution.preparation, record3.outcome, signal);
+      const next = { ...record3, readback: asJson3(result) };
+      await _this.persist(path, next);
+      return deepFreeze(next);
+    });
   }
 };
 
-// dist/runtime/native-collection-configure-tool.js
-function collectionArgument(message, parameter2 = null) {
-  throw new NativeChildRuntimeError("ArgumentException", message + (parameter2 === null ? "" : " (Parameter '".concat(parameter2, "')")), null, parameter2);
-}
-function collectionInvalid(message) {
-  throw new NativeChildRuntimeError("InvalidDataException", message);
-}
-var collectionText = (node) => node?.getValue(nativeJsonDomTypes.string) ?? null;
-var collectionBlank = (value) => value === null || isBuilderWhitespace(value);
-var collectionOrdinal = (a, b) => a < b ? -1 : a > b ? 1 : 0;
-function collectionObject(hash2, initializer) {
-  const result = new NativeJsonDomObject(void 0, void 0, hash2);
-  if (initializer !== void 0)
-    for (const [key2, value] of initializer())
-      result.set(key2, value());
-  return result;
-}
-
-// dist/runtime/native-collection-configure-children-tool.js
-var displayTypes = /* @__PURE__ */ new Set([
-  "container",
-  "table-v2",
-  "table",
-  "flex_grid",
-  "heading",
-  "text-editor",
-  "picture",
-  "line",
-  "gap",
-  "action_button",
-  "aktabs",
-  "ak-tabs-tab",
-  "toggle",
-  "toggle-panel",
-  "icon",
-  "icon_list",
-  "dropbar",
-  "steps-bar",
-  "progress",
-  "progress-circle",
-  "timer",
-  "alert",
-  "qrcode",
-  "barcode",
-  "list-qrcode",
-  "dynamic-field",
-  "video-player",
-  "dynamic-image",
-  "dynamic-user",
-  "dynamic-file",
-  "embed",
-  "document-embed"
-]);
-var dataTypes = /* @__PURE__ */ new Set([
-  "collection",
-  "timeline-h",
-  "timeline-v",
-  "news",
-  "gallery",
-  "data-list",
-  "gantt",
-  "document-library",
-  "pie-chart",
-  "bar-chart",
-  "line-chart",
-  "dashboard-chart",
-  "funnel-chart",
-  "colorblock-chart",
-  "summary",
-  "pivot-table"
-]);
-var supportedTypes = /* @__PURE__ */ new Set([...displayTypes, ...dataTypes]);
-var emptyProperties = new NativeJsonDocument("[]").rootElement.clone();
-
-// dist/runtime/native-collection-sample-tools.js
-function operation2(message) {
-  throw new NativeChildRuntimeError("InvalidOperationException", message);
-}
-var NativeCollectionSelectSampleHandler = class {
-  Bindings;
-  constructor(Bindings) {
-    this.Bindings = Bindings;
-  }
-  async SelectAsync(requirement = null, cancellationToken) {
-    const b = this.Bindings, accessor = b.AgentContext;
-    if (b.Support.ReadOperation(accessor.Current).Kind !== NativeControlOperationKind.Create)
-      return NativeToolExecutionResult.Reject("collection_sample_selection_create_only", "Sample selection is only valid when creating a Collection scene; updates preserve the trusted existing scene.");
-    const request = this.ParseRequest(requirement), document = await this.GetRequiredAsync(NativeCollectionSelectSampleTool.SampleIndexPath, cancellationToken), index = NativeJsonDomNode.parse(document.Content, void 0, {}, b.Support.Bindings.JsonDomHashContext)?.asObject() ?? collectionInvalid("Collection Sample index must be a JSON object."), candidates = this.ParseCandidates(index), selected2 = this.Select(candidates, request), fallback = selected2.IsDefault;
-    await accessor.UpdateStateAsync(b.ContextType, (current) => b.WithRecord(current.State, () => ({ SelectedSample: b.ConstructRecord("WorkflowCollectionSampleSelection", [
-      selected2.Id,
-      selected2.File,
-      selected2.RootType,
-      selected2.PrimaryCollectionNodeId,
-      fallback
-    ], () => ({
-      RequestedCapabilities: [...request.RequiredCapabilities].sort(collectionOrdinal),
-      SceneSlots: new Map([...selected2.SceneSlots].map(([key2, value]) => [key2, b.ConstructRecord("WorkflowCollectionSceneSlot", [value.NvLabel, value.Type], () => ({}))]))
-    })) })), cancellationToken);
-    const sample = await this.GetRequiredAsync("samples/control/collection/".concat(selected2.File), cancellationToken), root = NativeJsonDomNode.parse(sample.Content, void 0, {}, b.Support.Bindings.JsonDomHashContext)?.asObject() ?? collectionInvalid("Collection Sample '".concat(selected2.File, "' must be a JSON object."));
-    return new NativeToolExecutionResult({
-      sampleId: selected2.Id,
-      sampleFile: selected2.File,
-      rootType: selected2.RootType,
-      primaryCollectionNodeId: selected2.PrimaryCollectionNodeId,
-      fallbackUsed: fallback,
-      matchedCapabilities: [...selected2.Capabilities].filter((cap) => request.RequiredCapabilities.has(cap)).sort((a, c) => b.CompareCurrentCultureStrings(a, c)),
-      sceneSlots: [...selected2.SceneSlots].map(([role, slot2]) => ({
-        role,
-        type: slot2.Type
-      })),
-      templateFields: NativeCollectionSceneToolSupport.FindDynamicFields(root),
-      templateVariables: NativeCollectionSceneToolSupport.FindTemplateVariables(root)
-    });
-  }
-  async GetRequiredAsync(path, cancellationToken) {
-    return await this.Bindings.Support.Bindings.ResourceCatalog.GetAsync(path, ["control"], cancellationToken) ?? operation2("Required Collection Sample resource '".concat(path, "' was not found."));
-  }
-  Select(candidates, request) {
-    let fallback = null;
-    for (const candidate3 of candidates)
-      if (candidate3.IsDefault) {
-        if (fallback !== null)
-          operation2("Sequence contains more than one matching element");
-        fallback = candidate3;
-      }
-    fallback ??= collectionInvalid("Collection Sample index must declare exactly one default Sample.");
-    if ([...request.RequiredCapabilities].every((cap) => cap === "list"))
-      return fallback;
-    const selected2 = candidates.filter((candidate3) => !candidate3.IsDefault && [...request.RequiredCapabilities].every((cap) => candidate3.Capabilities.has(cap))).sort((a, b) => a.Capabilities.size - b.Capabilities.size || b.Priority - a.Priority || collectionOrdinal(a.Id, b.Id))[0];
-    return selected2 ?? fallback;
-  }
-  ParseRequest(value) {
-    const required3 = /* @__PURE__ */ new Set();
-    if (value === null || value.valueKind === "Null" || value.valueKind === "Undefined")
-      return { RequiredCapabilities: required3 };
-    if (value.valueKind !== "Object")
-      collectionArgument("Collection sample requirement must be an object.", "value");
-    const view = value.tryGetProperty("view");
-    if (view?.valueKind === "String") {
-      const item = view.getString();
-      if (item === "list" || item === "card")
-        required3.add(item);
-    }
-    if (value.tryGetProperty("responsive")?.valueKind === "True")
-      required3.add("responsive");
-    const selection = value.tryGetProperty("selectionMode");
-    if (selection?.valueKind === "String" && selection.getString() === "multiple")
-      required3.add("multi-select");
-    const features = value.tryGetProperty("features");
-    if (features !== void 0) {
-      if (features.valueKind !== "Array")
-        collectionArgument("features must be an array.", "value");
-      for (const item of features.enumerateArray()) {
-        if (item.valueKind !== "String" || collectionBlank(item.getString()))
-          collectionArgument("Each feature must be a non-empty string.", "value");
-        required3.add(trimBuilderWhitespace(nativeListObject(item.getString())));
-      }
-    }
-    return { RequiredCapabilities: required3 };
-  }
-  ParseCandidates(index) {
-    const samples = index.get("samples")?.asArray() ?? collectionInvalid("Collection Sample index must contain a samples array."), result = [];
-    for (const sample of samples)
-      if (sample instanceof NativeJsonDomObject) {
-        const id2 = this.Required(sample, "id"), file = this.Required(sample, "file"), rootType = this.Optional(sample, "rootType") ?? "collection", primary = this.Optional(sample, "primaryCollectionNodeId"), isDefault = sample.get("isDefault")?.getValue(nativeJsonDomTypes.boolean) === true, priority = sample.get("priority")?.getValue(nativeJsonDomTypes.int32) ?? 0, capabilities = /* @__PURE__ */ new Set();
-        const array4 = sample.get("capabilities")?.asArray();
-        if (array4 !== void 0) {
-          for (const value of array4)
-            if (value instanceof NativeJsonDomValue)
-              capabilities.add(value.getValue(nativeJsonDomTypes.string));
-        }
-        const slots = this.ParseSceneSlots(sample);
-        result.push({
-          Id: id2,
-          File: file,
-          RootType: rootType,
-          PrimaryCollectionNodeId: primary,
-          IsDefault: isDefault,
-          Priority: priority,
-          Capabilities: capabilities,
-          SceneSlots: slots
-        });
-      }
-    return result;
-  }
-  ParseSceneSlots(sample) {
-    const result = /* @__PURE__ */ new Map(), slots = sample.get("sceneSlots");
-    if (!(slots instanceof NativeJsonDomObject))
-      return result;
-    for (const [role, node] of slots) {
-      const slot2 = node?.asObject() ?? collectionInvalid("Collection Sample scene slot '".concat(role, "' must be an object.")), nvLabel = this.Required(slot2, "nvLabel"), type3 = this.Required(slot2, "type");
-      result.set(role, {
-        NvLabel: nvLabel,
-        Type: type3
-      });
-    }
-    return result;
-  }
-  Required(value, name) {
-    return this.Optional(value, name) ?? collectionInvalid("Collection Sample index entry requires '".concat(name, "'."));
-  }
-  Optional(value, name) {
-    const raw2 = collectionText(value.get(name)), trimmed = raw2 === null ? null : trimBuilderWhitespace(raw2);
-    return trimmed !== null && trimmed.length > 0 ? trimmed : null;
-  }
-};
-var nativeCollectionSelectSampleParameters = [{
-  Name: "requirement",
-  ClrType: "System.Nullable`1[System.Text.Json.JsonElement]",
-  Description: "Normalized visual and behavioral requirements for the Collection scene.",
-  Optional: true,
-  DefaultValue: null
-}, {
-  Name: "cancellationToken",
-  ClrType: "System.Threading.CancellationToken",
-  Description: null,
-  Optional: true
-}];
-var nativeCollectionBindTemplateParameters = ["source", "fieldBindings", "variableBindings"].map((Name) => ({
-  Name,
-  ClrType: "System.Text.Json.JsonElement",
-  Description: null,
-  Optional: false
-})).concat({
-  Name: "cancellationToken",
-  ClrType: "System.Threading.CancellationToken",
-  Description: null,
-  Optional: true
+// dist/runtime/service-portal-cli.js
+var SERVICE_PORTAL_COMMANDS = deepFreeze({
+  prepare: "service-portal host-prepare",
+  claim: "service-portal host-claim",
+  accept: "service-portal host-accept",
+  status: "service-portal host-status",
+  readback: "service-portal host-readback"
 });
-var NativeCollectionSelectSampleTool = class _NativeCollectionSelectSampleTool extends NativeAIBuilderTool {
-  Operations;
-  static ToolName = "collection_select_sample";
-  static SampleIndexPath = "samples/control/collection/index.json";
-  constructor(platform, Operations) {
-    super(platform);
-    this.Operations = Operations;
+var SERVICE_PORTAL_COMMAND_INPUTS = deepFreeze({
+  [SERVICE_PORTAL_COMMANDS.prepare]: ["identity", "approvalRef", "intent"],
+  [SERVICE_PORTAL_COMMANDS.claim]: ["identity", "approvalRef"],
+  [SERVICE_PORTAL_COMMANDS.accept]: ["identity", "approvalRef", "response"],
+  [SERVICE_PORTAL_COMMANDS.status]: ["identity", "approvalRef"],
+  [SERVICE_PORTAL_COMMANDS.readback]: ["identity", "approvalRef"]
+});
+var SERVICE_PORTAL_HOST_ACTIONS = deepFreeze([
+  "ServicePortal/Create",
+  "ServicePortal/Info/Update",
+  "ServicePortal/Groups/Update",
+  "ServicePortal/Resources/Update",
+  "ServicePortal/Permissions/Update",
+  "ServicePortal/LoginAuths/Update"
+]);
+var ServicePortalCliAdapter = class {
+  #store;
+  #catalog;
+  #allowedScopes;
+  constructor(directory, host, catalog, allowedScopes) {
+    this.#store = new ServicePortalIntentStore(directory, host);
+    this.#catalog = catalog;
+    this.#allowedScopes = normalizedScopes(allowedScopes);
   }
-  get Name() {
-    return _NativeCollectionSelectSampleTool.ToolName;
-  }
-  get EventDisplayName() {
-    return "Select Collection Sample";
-  }
-  get AgentContextType() {
-    return this.Operations.GetCollectionContextType();
-  }
-  get Description() {
-    return "Select the best approved Collection Sample for a normalized scene requirement. Use this before initializing a new Collection; if no specialized Sample covers every requested capability, it selects Default Collection.";
-  }
-  get InputSchemaJson() {
-    return nativeCollectionSelectSampleInputSchema;
-  }
-  CreateEventDescription(call) {
-    return this.DescribeEvent(call, ["view", "selectionMode"]);
-  }
-  CreateHandler(context2) {
-    return this.Operations.BindHandler(new NativeCollectionSelectSampleHandler(this.Operations.GetExecutionBindings(context2)), nativeCollectionSelectSampleParameters);
+  async execute(command, raw2, signal) {
+    const fields = SERVICE_PORTAL_COMMAND_INPUTS[command];
+    requireValue(fields, "ServicePortalCommandUnavailable", "command");
+    assertJson(raw2);
+    const input2 = deepFreeze(structuredClone(exact(raw2, fields, [], "input")));
+    const identity2 = input2.identity;
+    checkIdentity(identity2);
+    const approvalRef = text(input2.approvalRef, "approvalRef");
+    const fixed = { identity: identity2, approvalRef };
+    switch (command) {
+      case SERVICE_PORTAL_COMMANDS.prepare:
+        return this.#store.prepare({
+          ...fixed,
+          catalog: this.#catalog,
+          allowedScopes: this.#allowedScopes,
+          intent: input2.intent
+        }, signal);
+      case SERVICE_PORTAL_COMMANDS.claim:
+        return this.#store.claim({ ...fixed, catalog: this.#catalog, allowedScopes: this.#allowedScopes }, signal);
+      case SERVICE_PORTAL_COMMANDS.accept: {
+        const response3 = input2.response;
+        requireValue(response3 === null || typeof response3 === "object" && !Array.isArray(response3), "InvalidPortalMcpResponse", "response");
+        return this.#store.accept(identity2, approvalRef, response3);
+      }
+      case SERVICE_PORTAL_COMMANDS.status:
+        return this.#store.status(identity2, approvalRef);
+      case SERVICE_PORTAL_COMMANDS.readback:
+        return this.#store.readback(identity2, approvalRef, signal);
+      default:
+        throw new Error("ServicePortalCommandUnavailable");
+    }
   }
 };
-var nativeCollectionSelectSampleInputSchema = '{\n  "type": "object", "additionalProperties": false,\n  "required": ["requirement"],\n  "properties": {\n    "requirement": {\n      "type": "object", "additionalProperties": false,\n      "properties": {\n        "view": { "type": "string", "enum": ["list", "card", "default"] },\n        "responsive": { "type": "boolean" },\n        "selectionMode": { "type": "string", "enum": ["none", "multiple"] },\n        "features": {\n          "type": "array", "maxItems": 20, "uniqueItems": true,\n          "items": { "type": "string", "enum": ["search", "create", "pagination", "row-edit", "row-delete", "batch-actions", "image", "user", "attachment", "progress", "status"] }\n        }\n      }\n    }\n  }\n}';
 
-// dist/runtime/native-collection-scene-tools.js
-function operation3(message) {
-  throw new NativeChildRuntimeError("InvalidOperationException", message);
+// dist/runtime/app-component-routing.js
+var routes = /* @__PURE__ */ new Map([
+  [NativeDesignPlanAgentTypes.ApprovalWorkflow, ["workflow-plan", "workflow", "delegate_to_workflow_agent"]],
+  [NativeDesignPlanAgentTypes.ScheduledWorkflow, ["workflow-plan", "workflow", "delegate_to_workflow_agent"]],
+  [NativeDesignPlanAgentTypes.Dashboard, ["dashboard-plan", "dashboard", "delegate_to_dashboard_agent"]],
+  [NativeDesignPlanAgentTypes.DataList, ["datalist-plan", "datalist", "delegate_to_list_agent"]],
+  [NativeDesignPlanAgentTypes.DocumentLibrary, ["datalist-plan", "datalist", "delegate_to_list_agent"]],
+  [NativeDesignPlanAgentTypes.FormReport, ["formreport-plan", "formreport", "delegate_to_formreport_agent"]],
+  [NativeDesignPlanAgentTypes.DataReport, ["datareport-plan", "datareport", "delegate_to_datareport_agent"]],
+  [NativeDesignPlanAgentTypes.AkAgent, ["akagent-plan", "akagent", "delegate_to_akagent"]],
+  [NativeDesignPlanAgentTypes.Knowledge, ["app-knowledge-plan", "knowledge", "delegate_to_knowledge_agent"]],
+  [NativeDesignPlanAgentTypes.Connection, ["app-connection-plan", "connection", "apply_app_connection"]],
+  [NativeDesignPlanAgentTypes.CustomService, ["app-custom-service-plan", "custom-service", "delegate_to_custom_service_agent"]],
+  [NativeDesignPlanAgentTypes.ServicePortal, ["app-service-portal-plan", "service-portal", "delegate_to_service_portal_agent"]]
+]);
+
+// dist/runtime/app-reminder-routing.js
+var appListReminderTool = "manage_list_reminders";
+function fixedQuery(input2) {
+  exact(input2, ["workflowKey"], ["listId"], "query");
+  const workflowKey = text(input2.workflowKey, "workflowKey");
+  requireValue(workflowKey.trim() === workflowKey, "InvalidAppReminderWorkflowKey", "workflowKey");
+  return deepFreeze({ workflowKey, ...Object.hasOwn(input2, "listId") ? { listId: int64(input2.listId, "listId") } : {} });
 }
-var NativeCollectionSceneConfigureHandler = class {
-  Bindings;
-  constructor(Bindings) {
-    this.Bindings = Bindings;
-  }
-  scalar(value) {
-    return NativeJsonDomValue.create(value, typeof value === "number" ? nativeJsonDomTypes.int32 : typeof value === "boolean" ? nativeJsonDomTypes.boolean : nativeJsonDomTypes.string, void 0, this.Bindings.Support.Bindings.JsonDomHashContext);
-  }
-  async ConfigureAsync(configuration2 = null, cancellationToken) {
-    if (configuration2 === null || configuration2.valueKind !== "Object")
-      collectionArgument("collection_scene_configure requires a configuration object.", "configuration");
-    const b = this.Bindings, accessor = b.AgentContext, root = b.Support.GetCurrentDefinition(accessor.Current), slots = await this.LoadSlotsAsync(cancellationToken), changed = [];
-    const title = configuration2.tryGetProperty("title");
-    if (title !== void 0) {
-      const node = this.ResolveSlot(root, slots, "title"), attrs = this.EnsureObject(node, "attrs"), headc = this.EnsureObject(attrs, "headc"), content = this.EnsureObject(headc, "title");
-      content.set("value", this.scalar(this.ReadText(title, "title")));
-      content.set("variable", null);
-      changed.push("title");
-    }
-    const search = configuration2.tryGetProperty("search");
-    if (search !== void 0) {
-      if (search.valueKind !== "Object")
-        collectionArgument("search must be an object.", "configuration");
-      const node = this.ResolveSlot(root, slots, "search"), label2 = search.tryGetProperty("label");
-      if (label2 !== void 0)
-        node.set("label", this.scalar(this.ReadText(label2, "search.label")));
-      const placeholder = search.tryGetProperty("placeholder");
-      if (placeholder !== void 0)
-        this.EnsureObject(node, "attrs").set("placeholder", this.scalar(this.ReadText(placeholder, "search.placeholder")));
-      changed.push("search");
-    }
-    const primary = configuration2.tryGetProperty("primaryAction");
-    if (primary !== void 0) {
-      const label2 = primary.valueKind === "Object" ? primary.tryGetProperty("label") : void 0;
-      if (primary.valueKind !== "Object" || label2 === void 0)
-        collectionArgument("primaryAction.label is required.", "configuration");
-      this.ResolveSlot(root, slots, "primaryAction").set("label", this.scalar(this.ReadText(label2, "primaryAction.label")));
-      changed.push("primaryAction");
-    }
-    const batch = configuration2.tryGetProperty("batchActions");
-    if (batch !== void 0) {
-      if (batch.valueKind !== "Object")
-        collectionArgument("batchActions must be an object.", "configuration");
-      const complete = batch.tryGetProperty("completeLabel");
-      if (complete !== void 0) {
-        this.ResolveSlot(root, slots, "batchCompleteAction").set("label", this.scalar(this.ReadText(complete, "batchActions.completeLabel")));
-        changed.push("batchCompleteAction");
-      }
-      const remove = batch.tryGetProperty("deleteLabel");
-      if (remove !== void 0) {
-        this.ResolveSlot(root, slots, "batchDeleteAction").set("label", this.scalar(this.ReadText(remove, "batchActions.deleteLabel")));
-        changed.push("batchDeleteAction");
-      }
-    }
-    const pagination = configuration2.tryGetProperty("pagination");
-    if (pagination !== void 0) {
-      this.ConfigurePagination(root, pagination);
-      changed.push("pagination");
-    }
-    if (changed.length === 0)
-      collectionArgument("collection_scene_configure requires at least one supported scene change.", "configuration");
-    await accessor.UpdateStateAsync(b.ContextType, (current) => b.WithRecord(current.State, () => ({ Definition: b.Support.Bindings.SerializeDefaultNodeToElement(root) })), cancellationToken);
-    return new NativeToolExecutionResult({
-      configured: true,
-      changedSlots: [...new Set(changed)],
-      availableSlots: this.GetAvailableSlots(root, slots).sort(collectionOrdinal)
-    });
-  }
-  async LoadSlotsAsync(cancellationToken) {
-    const b = this.Bindings, document = await b.Support.Bindings.ResourceCatalog.GetAsync(NativeCollectionSceneConfigureTool.SampleIndexPath, ["control"], cancellationToken) ?? operation3("Collection Sample index was not found."), samples = NativeJsonDomNode.parse(document.Content, void 0, {}, b.Support.Bindings.JsonDomHashContext)?.get("samples")?.asArray() ?? collectionInvalid("Collection Sample index must contain a samples array."), result = /* @__PURE__ */ new Map();
-    for (const sample of samples)
-      if (sample instanceof NativeJsonDomObject) {
-        const slots = sample.get("sceneSlots");
-        if (!(slots instanceof NativeJsonDomObject))
-          continue;
-        for (const [role, node] of slots) {
-          const slot2 = node?.asObject() ?? collectionInvalid("Collection scene slot '".concat(role, "' must be an object.")), candidate3 = {
-            NvLabel: this.ReadRequiredString(slot2, "nvLabel"),
-            Type: this.ReadRequiredString(slot2, "type")
-          }, existing = result.get(role);
-          if (existing !== void 0 && (existing.NvLabel !== candidate3.NvLabel || existing.Type !== candidate3.Type))
-            collectionInvalid("Collection scene slot '".concat(role, "' has inconsistent selectors."));
-          result.set(role, candidate3);
-        }
-      }
-    return result;
-  }
-  ResolveSlot(root, slots, role) {
-    const slot2 = slots.get(role) ?? operation3("Collection Samples do not declare scene slot '".concat(role, "'."));
-    return NativeCollectionSceneToolSupport.FindRequiredNode(root, slot2.NvLabel, slot2.Type);
-  }
-  GetAvailableSlots(root, slots) {
-    return [...slots].filter(([, slot2]) => NativeCollectionSceneToolSupport.FindNodes(root, slot2.NvLabel, slot2.Type).length === 1).map(([role]) => role);
-  }
-  ConfigurePagination(root, pagination) {
-    if (pagination.valueKind !== "Object")
-      collectionArgument("pagination must be an object.", "pagination");
-    const mode = pagination.tryGetProperty("mode"), semantic = mode !== void 0, enabled = pagination.tryGetProperty("enabled");
-    if (semantic === (enabled !== void 0) || semantic && pagination.tryGetProperty("pageSize") !== void 0 || !semantic && pagination.tryGetProperty("count") !== void 0)
-      collectionArgument("Use pagination.mode/count or legacy enabled/pageSize, never both.", "pagination");
-    let paged, size;
-    if (semantic) {
-      const name = mode.valueKind === "String" ? mode.getString() : null;
-      if (name !== "topN" && name !== "paged")
-        collectionArgument("pagination.mode must be topN or paged and requires count.", "pagination");
-      size = pagination.tryGetProperty("count") ?? collectionArgument("pagination.mode must be topN or paged and requires count.", "pagination");
-      paged = name === "paged";
-    } else {
-      if (enabled?.valueKind !== "True" && enabled?.valueKind !== "False")
-        collectionArgument("pagination.enabled must be a boolean.", "pagination");
-      paged = enabled.getBoolean();
-      size = pagination.tryGetProperty("pageSize") ?? new NativeJsonElement();
-    }
-    if (size.valueKind !== "Undefined") {
-      const count = this.Bindings.TryGetInt32(size);
-      if (!count.success || count.value < 1 || count.value > 1e3)
-        collectionArgument("pagination.count or pageSize must be an integer from 1 through 1000.", "pagination");
-    }
-    const collection = NativeCollectionSceneToolSupport.GetPrimaryCollection(root, null), attrs = this.EnsureObject(collection, "attrs"), data3 = this.EnsureObject(attrs, "data");
-    data3.set("limit", this.scalar(!paged));
-    if (size.valueKind !== "Undefined")
-      data3.set("ps", this.scalar(this.Bindings.GetInt32(size)));
-  }
-  EnsureObject(parent, property) {
-    const value = parent.get(property);
-    if (value instanceof NativeJsonDomObject)
-      return value;
-    const created = collectionObject(this.Bindings.Support.Bindings.JsonDomHashContext);
-    parent.set(property, created);
-    return created;
-  }
-  ReadText(value, property) {
-    if (value.valueKind !== "String" || collectionBlank(value.getString()))
-      collectionArgument("".concat(property, " must be a non-empty string."));
-    return trimBuilderWhitespace(value.getString());
-  }
-  ReadRequiredString(value, property) {
-    const raw2 = collectionText(value.get(property)), trimmed = raw2 === null ? null : trimBuilderWhitespace(raw2);
-    return trimmed !== null && trimmed.length > 0 ? trimmed : collectionInvalid("Collection scene slot requires '".concat(property, "'."));
-  }
-};
-var nativeCollectionSceneConfigureParameters = [{
-  Name: "configuration",
-  ClrType: "System.Nullable`1[System.Text.Json.JsonElement]",
-  Description: "Requested changes to declared non-Collection scene slots.",
-  Optional: true,
-  DefaultValue: null
-}, {
-  Name: "cancellationToken",
-  ClrType: "System.Threading.CancellationToken",
-  Description: null,
-  Optional: true
-}];
-var NativeCollectionSceneConfigureTool = class _NativeCollectionSceneConfigureTool extends NativeAIBuilderTool {
-  Operations;
-  static ToolName = "collection_scene_configure";
-  static SampleIndexPath = NativeCollectionSelectSampleTool.SampleIndexPath;
-  constructor(platform, Operations) {
-    super(platform);
-    this.Operations = Operations;
-  }
-  get Name() {
-    return _NativeCollectionSceneConfigureTool.ToolName;
-  }
-  get EventDisplayName() {
-    return "Configure Collection Scene";
-  }
-  get AgentContextType() {
-    return this.Operations.GetCollectionContextType();
-  }
-  get Description() {
-    return "Update declared non-Collection slots in a Collection scene: title, search text, primary action text, batch-action text, and legacy pagination or Top N. Pagination is retained for existing calls; new default data ordering, Top N, and page-size requests are applied by the parent Control Agent. It can modify only slots declared by the selected Collection Samples; never provide node IDs, paths, raw control JSON, or Action bindings.";
-  }
-  get InputSchemaJson() {
-    return nativeCollectionSceneConfigureInputSchema;
-  }
-  CreateEventDescription(call) {
-    return this.DescribeEvent(call, ["title"]);
-  }
-  CreateHandler(context2) {
-    return this.Operations.BindHandler(new NativeCollectionSceneConfigureHandler(this.Operations.GetExecutionBindings(context2)), nativeCollectionSceneConfigureParameters);
-  }
-};
-var nativeCollectionSceneConfigureInputSchema = '{\n  "type": "object", "additionalProperties": false, "required": ["configuration"],\n  "properties": {\n    "configuration": {\n      "type": "object", "additionalProperties": false, "minProperties": 1,\n      "properties": {\n        "title": { "type": "string", "minLength": 1, "maxLength": 200 },\n        "search": {\n          "type": "object", "additionalProperties": false, "minProperties": 1,\n          "properties": {\n            "label": { "type": "string", "minLength": 1, "maxLength": 200 },\n            "placeholder": { "type": "string", "minLength": 1, "maxLength": 200 }\n          }\n        },\n        "primaryAction": {\n          "type": "object", "additionalProperties": false, "required": ["label"],\n          "properties": { "label": { "type": "string", "minLength": 1, "maxLength": 200 } }\n        },\n        "batchActions": {\n          "type": "object", "additionalProperties": false, "minProperties": 1,\n          "properties": {\n            "completeLabel": { "type": "string", "minLength": 1, "maxLength": 200 },\n            "deleteLabel": { "type": "string", "minLength": 1, "maxLength": 200 }\n          }\n        },\n        "pagination": {\n          "type": "object", "additionalProperties": false,\n          "oneOf": [\n            { "required": ["mode", "count"], "not": { "anyOf": [{ "required": ["enabled"] }, { "required": ["pageSize"] }] } },\n            { "required": ["enabled"], "not": { "anyOf": [{ "required": ["mode"] }, { "required": ["count"] }] } }\n          ],\n          "properties": {\n            "mode": { "type": "string", "enum": ["topN", "paged"], "description": "topN fixes the total number returned; paged sets records per page." },\n            "count": { "type": "integer", "minimum": 1, "maximum": 1000 },\n            "enabled": { "type": "boolean" },\n            "pageSize": { "type": "integer", "minimum": 1, "maximum": 1000 }\n          }\n        }\n      }\n    }\n  }\n}';
-
-// dist/runtime/native-sublist-table-child-builder.js
-var emptyProperties2 = new NativeJsonElement("[]");
-
-// dist/runtime/native-sublist-card-tools.js
-var emptyProperties3 = new NativeJsonElement("[]");
-
-// dist/runtime/dashboard-layout.js
-import { randomUUID as randomUUID20 } from "node:crypto";
-function slot(root, name) {
-  const matches = controlTreeEntries(root).filter(({ control }) => control.nv_label === name);
-  requireValue(matches.length === 1, "DashboardTemplateSlotInvalid", name);
-  return matches[0].control;
+function hash(value) {
+  assertJson(value);
+  return contentHash(value);
 }
-function heading(root, name, value) {
-  const head = object(slot(root, name).attrs.headc, name);
-  object(head.title, name).value = value;
+async function queryAppListReminders(host, app, input2, signal) {
+  const scope2 = fixedAppEngineScope(app), target2 = fixedQuery(input2), { workflowKey, listId: expectedListId } = target2;
+  const declaration = host.declarationHash(appListReminderTool);
+  requireValue(declaration, "AppReminderHostToolUnavailable", appListReminderTool);
+  const declarationHash = sha256(declaration), bindingHash = hash({ scope: scope2, target: target2, declarationHash, tool: appListReminderTool });
+  signal?.throwIfAborted();
+  const resolved = await host.resolveListWorkflow(deepFreeze({ scope: scope2, target: target2, bindingHash }), signal);
+  signal?.throwIfAborted();
+  requireValue(resolved && same26(resolved.scope, scope2) && resolved.bindingHash === bindingHash, "AppReminderWorkflowUnconfirmed", "scope");
+  exact(resolved.target, ["listId", "workflowKey"], [], "target");
+  const listId = int64(resolved.target.listId, "listId");
+  requireValue(resolved.target.workflowKey === workflowKey && (expectedListId === void 0 || listId === expectedListId), "AppReminderWorkflowMismatch", "target");
+  requireValue(host.declarationHash(appListReminderTool), "AppReminderDeclarationChanged", appListReminderTool);
+  const material2 = { scope: scope2, target: { workflowKey, listId }, bindingHash };
+  const requestHash = hash(material2), request = deepFreeze({ ...material2, requestHash });
+  const receipt = await host.queryListReminders(request, signal);
+  signal?.throwIfAborted();
+  requireValue(receipt.requestHash === requestHash, "AppReminderReadMismatch", "receipt");
+  if (receipt.status === "PermissionDenied")
+    return deepFreeze({ status: "PermissionDenied" });
+  requireValue(receipt.status === "Completed", "AppReminderQueryUnconfirmed", appListReminderTool);
+  const data3 = structuredClone(receipt.data);
+  assertJson(data3);
+  return deepFreeze({ status: "Completed", target: request.target, data: data3 });
 }
-async function composeDashboardLayout(catalog, design, signal) {
-  const title = text(design.title, "title");
-  const { allowedScopes } = await catalog.resolveInstruction("DashboardAgent", signal);
-  const layoutDir = "samples/dashboard/layout/";
-  const [form, index] = await Promise.all(["samples/dashboard/form/default.json", layoutDir + "index.json"].map((path) => catalog.get(path, allowedScopes, signal)));
-  const { relativePath, kind, contentHash: contentHash2, content } = form;
-  const page = initializeCompleteDashboardForm(title, design.description ?? null, [{ relativePath, kind, contentHash: contentHash2, content }], randomUUID20);
-  page.actions ??= [];
-  const body = slot(page, "content");
-  if (design.showHeading === false) {
-    body.children = body.children.filter((c) => c.nv_label !== "page_title_section");
-    page.attrs.hideHeaderAll = false;
-  }
-  const templates = JSON.parse(index.content).samples;
-  const ids = /* @__PURE__ */ new Set();
-  if (design.metrics?.length) {
-    ids.add("kpi_container");
-    ids.add("kpi_card");
-  }
-  for (const group of design.groups ?? []) {
-    if (group.split === "input-grid")
-      ids.add("section-1-column-w-grid");
-    else if (group.split === "6/4")
-      ids.add("section-6-4-columns");
-    else {
-      ids.add("card-container");
-      ids.add("content_card");
+var workflowRead = registeredTool("appbuilder_workflow_metadata_get");
+var listIndex = registeredTool("appbuilder_list_objects_list");
+var bundleRead2 = registeredTool("appbuilder_list_object_get");
+var NATIVE_APP_REMINDER_READ_CONTRACTS = deepFreeze({
+  [workflowRead]: native_workflow_generated_default.tools[pinnedTool("appbuilder_workflow_metadata_get")].declarationHash,
+  [listIndex]: native_bundle_generated_default.tools[pinnedTool("appbuilder_list_objects_list")].declarationHash,
+  [bundleRead2]: native_bundle_generated_default.tools[pinnedTool("appbuilder_list_object_get")].declarationHash
+});
+function nativeListData(body, path) {
+  const envelope = object(body, path);
+  requireValue(envelope.Status === 0, "AppReminderNativeReadFailed", path);
+  return object(envelope.Data, "".concat(path, ".Data"));
+}
+async function queryNativeAppListReminders(host, app, input2, signal) {
+  const scope2 = fixedAppEngineScope(app), query = fixedQuery(input2), { workflowKey } = query;
+  const connection3 = connectionOf(scope2.identity), { appId: appId2, applicationId } = scope2;
+  requireValue(/^[a-zA-Z0-9_-]{1,200}$/.test(workflowKey), "InvalidAppReminderWorkflowKey", "workflowKey");
+  const checkReadAuthority = function() {
+    signal?.throwIfAborted();
+    requireValue(matchesMcpEndpoint(connection3) && isNativeHost(connection3.host) && same26(host.currentConnection(), connection3), "AppReminderConnectionMismatch", "scope");
+    for (const tool2 of [workflowRead, listIndex, bundleRead2]) {
+      requireValue(host.declarationHash(tool2), "AppReminderDeclarationChanged", tool2);
     }
-  }
-  const samples = new Map(await Promise.all([...ids].map(async (id2) => {
-    const template = templates.find((t) => t.id === id2);
-    requireValue(template, "DashboardTemplateMissing", id2);
-    const doc = await catalog.get(layoutDir + template.file, allowedScopes, signal);
-    return [id2, doc.content];
-  })));
-  const instantiate = (id2) => {
-    const root = JSON.parse(samples.get(id2));
-    regenerateInsertedControlIds(root, randomUUID20);
-    return root;
   };
-  const planned = /* @__PURE__ */ new Map();
-  if (design.metrics?.length) {
-    const row = instantiate("kpi_container");
-    row.children = design.metrics.map((metric) => {
-      const card = instantiate("kpi_card");
-      heading(card, "kpi_card_summary_title", text(metric.title, "metric.title"));
-      if (metric.icon)
-        object(slot(card, "kpi_card_icon").attrs.icon, "icon").icon = metric.icon;
-      const parent = slot(card, "kpi_card_summary_content");
-      const value = slot(parent, "kpi_card_summary_value");
-      parent.children = parent.children.map((c) => c === value ? { ...metric.value, nv_label: value.nv_label } : c);
-      if (metric.sourceText)
-        planned.set(card.id, { sourceText: metric.sourceText, design: metric.title });
-      return card;
-    });
-    body.children.push(row);
-  }
-  for (const group of design.groups ?? []) {
-    const split = group.split === "6/4";
-    const grid2 = group.split === "input-grid";
-    requireValue(Array.isArray(group.cards) && group.cards.length > 0 && (!split || group.cards.length === 2) && (!grid2 || group.cards.length === 1), "DashboardLayoutCardsInvalid", "groups/cards");
-    const section = instantiate(group.split === "input-grid" ? "section-1-column-w-grid" : split ? "section-6-4-columns" : "card-container");
-    group.cards.forEach((spec, index2) => {
-      let card = section;
-      if (split)
-        card = slot(section, index2 === 0 ? "content_card_60_wrapper" : "content_card_40_wrapper");
-      else if (!grid2)
-        card = instantiate("content_card");
-      heading(card, "section_title_text", text(spec.title, "card.title"));
-      heading(card, "section_title_description", spec.description ?? "");
-      slot(card, grid2 ? "section_content_grid" : "section_content_area").children = spec.controls;
-      if (spec.sourceText)
-        planned.set(card.id, { sourceText: spec.sourceText, design: spec.title });
-      if (!split && !grid2)
-        (section.children ??= []).push(card);
-    });
-    body.children.push(section);
-  }
-  body.children.push(...design.contentControls ?? []);
-  validateControlIds(page);
-  const entries = controlTreeEntries(page);
-  const requirements2 = entries.flatMap(({ control, path }) => {
-    const item = planned.get(String(control.id));
-    return item ? [{ ...item, inputPaths: ["/dashboardSaveInput/intent/create/page" + path + "/id"] }] : [];
+  checkReadAuthority();
+  await host.authorizeRead(scope2, query, signal);
+  const read3 = async function(call) {
+    checkReadAuthority();
+    const request = deepFreeze(call), declarationHash = NATIVE_APP_REMINDER_READ_CONTRACTS[call.tool];
+    const requestHash = hash({ scope: scope2, query, request, declarationHash });
+    const receipt = await host.read(scope2, request, requestHash, signal);
+    checkReadAuthority();
+    requireValue(receipt.requestHash === requestHash, "AppReminderReadMismatch", request.tool);
+    return isMcpPermissionDenied(receipt.response) ? null : { data: parseMcpBody(receipt.response) };
+  };
+  const denied = { status: "PermissionDenied" };
+  const metadataRead = await read3({ tool: workflowRead, arguments: { applicationId, key: workflowKey } });
+  if (metadataRead === null)
+    return denied;
+  requireValue(metadataRead.data !== null, "AppReminderWorkflowUnconfirmed", "workflow");
+  const workflow = object(metadataRead.data, "workflow");
+  requireValue(workflow.AppId === appId2 && workflow.ListSetId === applicationId && workflow.Key === workflowKey && workflow.WorkflowType === 1, "AppReminderWorkflowMismatch", "workflow");
+  const listId = int64(workflow.ListId, "workflow.ListId"), workflowId = int64(workflow.ProcessModelId, "workflow.ProcessModelId");
+  requireValue((/* @__PURE__ */ new Set([applicationId, listId, workflowId])).size === 3 && (query.listId === void 0 || query.listId === listId), "AppReminderWorkflowMismatch", "listId");
+  const indexRead = await read3({ tool: listIndex, arguments: { applicationId, listId } });
+  if (indexRead === null)
+    return denied;
+  const index = object(indexRead.data, "index"), { Items: items2 } = nativeListData(indexRead.data, "index");
+  requireValue(Array.isArray(items2) && (index.TotalCount == null || index.TotalCount === 0 || index.TotalCount === items2.length), "AppReminderMappingUnconfirmed", "index");
+  const entries = items2.map(function(item) {
+    return object(item, "index.Item");
   });
-  return { status: "Ready", page, controlIds: entries.map(({ control }) => control.id), requirements: requirements2 };
+  const matches = entries.filter(function(row) {
+    return row.Kind === "WorkflowBundle" && (row.WorkflowKey === workflowKey || row.WorkflowID === workflowId);
+  });
+  requireValue(matches.length === 1 && matches[0]?.WorkflowKey === workflowKey && matches[0].WorkflowID === workflowId, "AppReminderMappingUnconfirmed", "index");
+  const mappingId = int64(matches[0].ObjectID, "index.ObjectID");
+  requireValue(![applicationId, listId, workflowId].includes(mappingId) && (matches[0].MappingID == null || matches[0].MappingID === mappingId) && entries.filter(function(row) {
+    return row.ObjectID === mappingId;
+  }).length === 1, "AppReminderMappingUnconfirmed", "index.MappingID");
+  const result = await read3({ tool: bundleRead2, arguments: { applicationId, listId, kind: "WorkflowBundle", objectId: mappingId } });
+  if (result === null)
+    return denied;
+  const bundle = object(nativeListData(result.data, "bundle").WorkflowBundle, "bundle.WorkflowBundle");
+  const saved = object(bundle.Workflow, "bundle.Workflow"), mapping = object(bundle.Mapping, "bundle.Mapping");
+  requireValue(saved.AppID === appId2 && saved.ListID === listId && saved.ProcModelID === workflowId && saved.Key === workflowKey && saved.WorkflowType === 1 && mapping.ListID === listId && mapping.ID === mappingId && typeof mapping.DefKey === "string" && mapping.DefKey.toUpperCase() === workflowKey.toUpperCase(), "AppReminderBundleMismatch", "bundle");
+  requireValue(Array.isArray(bundle.Triggers), "AppReminderTriggerUnconfirmed", "bundle.Triggers");
+  const identities2 = /* @__PURE__ */ new Set([applicationId, listId, workflowId, mappingId]);
+  const triggers = bundle.Triggers.map(function(value) {
+    const row = object(value, "trigger"), id2 = int64(row.ID, "trigger.ID");
+    const { Type: type3, Status: status } = row, title = row.Title ?? null, rules = row.Rules ?? null;
+    requireValue(!identities2.has(id2) && row.ListID === listId && row.CategoryID === mappingId && row.SendType === 16 && (type3 === 1 || type3 === 3 || type3 === 4) && (status === 0 || status === 1) && (title === null || typeof title === "string") && (rules === null || typeof rules === "string"), "AppReminderTriggerMismatch", "trigger");
+    identities2.add(id2);
+    return { id: id2, listId, mappingId, type: type3, status, title, rules };
+  });
+  return deepFreeze({ status: "Completed", target: { workflowKey, listId, workflowId, mappingId }, triggers });
 }
 
-// dist/cli/main.js
-import { readFile as readFile3 } from "node:fs/promises";
-import { join as join21, relative as relative3, resolve as resolve9 } from "node:path";
-import { randomUUID as randomUUID23 } from "node:crypto";
-import { pathToFileURL, fileURLToPath } from "node:url";
-
-// dist/cli/workflow-diagnostic.js
-function workflowFormDiagnostic(command, error2) {
-  if (command === "plan prepare" && error2 instanceof ProtocolError) {
-    if (error2.code === "UnknownField" && /^definition\.[a-zA-Z]\w{0,48}$/.test(error2.path))
-      return { field: error2.path, reason: "Unsupported workflow definition field." };
-    if (error2.code === "workflow_variable_invalid") {
-      const issue3 = /^(\/(?:basic|listref|filter|tempVars)(?:\/(?:\d+|value|type|id|name|fields))*) \[[^\]]*\] (\w+):/.exec(error2.path);
-      return { field: "variables" + (issue3?.[1] ?? ""), reason: "Variable schema validation failed" + (issue3 ? " (" + issue3[2] + ")" : "") + "." };
-    }
-    if (error2 instanceof WorkflowGraphValidationError) {
-      const first = error2.details[0];
-      return {
-        field: first && /^\/childshapes(?:\/[\w-]+)*$/.test(first.path) ? first.path : "/childshapes",
-        reason: first?.hint.includes("taskOutcome") ? "Invalid task outcome expression or route." : error2.summary
-      };
-    }
+// dist/runtime/app-chat-copilot.js
+function nativeContext(context2) {
+  const { identity: identity2, appId: appId2, applicationId } = fixedAppEngineScope(context2.scope);
+  const actionKey = text(context2.actionKey, "actionKey");
+  requireValue(Number.isSafeInteger(context2.attempt) && context2.attempt > 0, "BusinessComponentInvalidAttempt", "attempt");
+  requireValue(appId2 === 30 || appId2 === 41, "AppChatCopilotUnsupportedApplication", "scope.appId");
+  return deepFreeze({ run: identity2, scope: { appId: appId2, applicationId, listSetId: applicationId }, actionKey, attempt: context2.attempt });
+}
+function nativeTarget(application) {
+  exact(application, ["AppID", "ListSetID"], [], "TargetApplication");
+  const { AppID: appId2, ListSetID: listSetId } = application;
+  requireValue(appId2 === 30 || appId2 === 41, "AppChatCopilotUnsupportedApplication", "TargetApplication.AppID");
+  return { appId: appId2, listSetId: int64(listSetId, "TargetApplication.ListSetID"), applicationId: listSetId };
+}
+function stageContext(context2, stage) {
+  return { ...context2, actionKey: "app-chat-copilot:".concat(contentHash([context2.actionKey, stage])) };
+}
+async function readAppChatResourceDefinition(host, context2, input2, signal) {
+  exact(input2, ["resourceType", "resourceId"], [], "resourceDefinition");
+  const { resourceType } = input2, resourceId = int64(input2.resourceId, "resourceId");
+  requireValue(resourceType === "agent" || resourceType === "copilot", "AppChatResourceTypeUnsupported", "resourceType");
+  const definition = await host.readComponent(nativeContext(context2), resourceType === "agent" ? "AIAgent" : "Copilot", resourceId, signal);
+  return deepFreeze({ resourceType, resourceId, definition });
+}
+async function queryAppChatCopilotDeployments(host, context2, input2, signal) {
+  exact(input2, [], ["SourceAgentID", "TargetApplication"], "query");
+  const source3 = input2.SourceAgentID == null ? void 0 : int64(input2.SourceAgentID, "SourceAgentID");
+  requireValue(input2.TargetApplication != null, source3 === void 0 ? "AppChatDeploymentQueryTargetRequired" : "AppChatCrossApplicationDeploymentInventoryUnavailable", "TargetApplication");
+  const target2 = nativeTarget(input2.TargetApplication);
+  const result = await host.queryAppChatDeployments(nativeContext(context2), target2, source3, signal);
+  return deepFreeze({ targetApplicationId: target2.applicationId, ...result });
+}
+function deploymentAccess(input2, target2) {
+  exact(input2, ["Mode", "Read"], [], "Access");
+  requireValue(Array.isArray(input2.Read), "AppChatDeploymentAccessRequired", "Access.Read");
+  for (const principal of input2.Read) {
+    exact(principal, ["Kind"], ["ID", "GroupScope", "GroupApplication", "Name"], "Access.Read");
+    if (principal.GroupApplication != null)
+      exact(principal.GroupApplication, ["AppID", "ListSetID"], [], "Access.Read.GroupApplication");
+    requireValue(principal.Name == null || typeof principal.Name === "string", "AppChatDeploymentPrincipalInvalid", "Access.Read.Name");
   }
-  if (command === "workflow initialize-definition" && error2 instanceof ProtocolError && error2.code === "workflow_initialization_invalid" && ["workflow.key", "workflow.name", "workflow.description", "workflow.workflowType"].includes(error2.path))
-    return { reason: "Invalid ".concat(error2.path) };
-  if (command !== "workflow prepare" || !(error2 instanceof ProtocolError) || !["workflow_form_build_failed", "WorkflowFormConstructionFailed"].includes(error2.code))
-    return void 0;
-  if (error2.path === "Control type 'datepicker' must include requirement when it uses a dedicated control Agent or requests properties outside its control Schema.")
-    return { reason: error2.path };
-  return void 0;
+  const access2 = { Type: "DeploymentAccess", Mode: input2.Mode, Read: input2.Read };
+  assertJson(access2);
+  assertAkAgentSecretFree(access2);
+  validatePermissionConfiguration({ Component: "CopilotDeployment", AppID: target2.appId, ListSetID: target2.listSetId, ID: "1" }, access2);
+  return access2;
 }
-
-// dist/cli/business-components.js
-var BUSINESS_COMPONENT_COMMANDS = Object.freeze({
-  prepareDefinition: "business-component prepare-definition",
-  hostSaveArtifact: "business-component host-save-agent-artifact",
-  preparePublish: "business-component prepare-publish",
-  reconcileSave: "business-component reconcile-save",
-  prepareDeploymentDisabled: "business-component prepare-deployment-disabled",
-  prepareDeploymentAccess: "business-component prepare-deployment-access",
-  prepareDeploymentEnable: "business-component prepare-deployment-enable",
-  claim: "business-component claim",
-  accept: "business-component accept",
-  status: "business-component status"
-});
-var BUSINESS_COMPONENT_COMMAND_INPUTS = Object.freeze({
-  [BUSINESS_COMPONENT_COMMANDS.hostSaveArtifact]: ["identity", "scope", "stepKey", "attempt", "revision", "agentArtifactIntent", "agentArtifactTemplate"],
-  [BUSINESS_COMPONENT_COMMANDS.prepareDefinition]: [
-    "identity",
-    "scope",
-    "stepKey",
-    "attempt",
-    "revision",
-    "componentType",
-    "operation",
-    "resourceId",
-    "contractResponse",
-    "allocationResponse",
-    "baselineResponse",
-    "allowedScopes",
-    "definitionInput"
-  ],
-  [BUSINESS_COMPONENT_COMMANDS.preparePublish]: ["identity", "scope", "stepKey", "attempt", "componentType", "resourceId", "baselineResponse", "afterSave"],
-  [BUSINESS_COMPONENT_COMMANDS.reconcileSave]: ["identity", "stepKey", "requestHash", "freshBaselineResponse"],
-  [BUSINESS_COMPONENT_COMMANDS.prepareDeploymentDisabled]: ["identity", "scope", "stepKey", "attempt", "resourceId", "target", "sourceRead", "availableHostTools"],
-  [BUSINESS_COMPONENT_COMMANDS.prepareDeploymentAccess]: [
-    "identity",
-    "scope",
-    "stepKey",
-    "attempt",
-    "resourceId",
-    "target",
-    "disabledAction",
-    "disabledResponse",
-    "permissionInput",
-    "sourceRead"
-  ],
-  [BUSINESS_COMPONENT_COMMANDS.prepareDeploymentEnable]: [
-    "identity",
-    "scope",
-    "stepKey",
-    "attempt",
-    "resourceId",
-    "target",
-    "disabledAction",
-    "disabledResponse",
-    "accessAction",
-    "accessReadback",
-    "preserveAccess",
-    "permissionPreparation",
-    "sourceRead",
-    "availableHostTools"
-  ],
-  [BUSINESS_COMPONENT_COMMANDS.claim]: ["identity", "stepKey", "requestHash", "freshBaselineResponse", "freshModelContractResponse", "availableHostTools"],
-  [BUSINESS_COMPONENT_COMMANDS.accept]: ["identity", "stepKey", "requestHash", "response"],
-  [BUSINESS_COMPONENT_COMMANDS.status]: ["identity", "stepKey", "requestHash"]
-});
-var copilotDeploymentWireHash = contentHash({
-  toolName: currentCopilotDeploymentTool,
-  required: {
-    sourceApplicationId: "int64-string",
-    sourceCopilotId: "int64-string",
-    targetApplicationId: "int64-string",
-    status: ["Disabled", "Enabled"]
-  },
-  optional: { deploymentId: "int64-string" }
-});
-function deploymentToolInventory(value) {
-  if (value === void 0)
-    return void 0;
-  requireValue(Array.isArray(value) && value.every((name) => typeof name === "string" && name.length > 0), "InvalidHostToolInventory", "availableHostTools");
-  return new Set(value.map(logicalTool));
-}
-function need(value, key2) {
-  requireValue(value !== void 0 && value !== null, "MissingInput", key2);
-  return value;
-}
-function response2(value, key2) {
-  return object(value, key2);
-}
-function context(input2, catalog) {
-  const run = object(input2.identity, "identity");
-  const scope2 = object(input2.scope, "scope");
-  return {
-    run,
-    scope: scope2,
-    actionKey: String(input2.stepKey),
-    attempt: Number(input2.attempt),
-    catalog,
-    allowedScopes: Array.isArray(input2.allowedScopes) ? input2.allowedScopes : []
+async function deployAppChatCopilot(host, context2, input2, options = {}, signal) {
+  exact(input2, ["SourceAgentID", "TargetApplication", "Status", "Access"], [], "deploy");
+  exact(options, [], ["existingDeploymentId"], "options");
+  const native = nativeContext(context2), resourceId = int64(input2.SourceAgentID, "SourceAgentID");
+  const target2 = nativeTarget(input2.TargetApplication), status = input2.Status;
+  requireValue(status === "Disabled" || status === "Enabled", "AppChatDeploymentStatusRequired", "Status");
+  const access2 = deepFreeze(structuredClone(deploymentAccess(input2.Access, target2)));
+  const management2 = Object.hasOwn(options, "existingDeploymentId") ? { existingDeploymentId: int64(options.existingDeploymentId, "deploymentId") } : void 0;
+  const receipts = [];
+  let deploymentId;
+  let stage = "disabled";
+  const result = function(resultStatus, code) {
+    return deepFreeze({
+      status: resultStatus,
+      ...deploymentId ? { deploymentId } : {},
+      ...code ? { code } : {},
+      receipts: [...receipts],
+      automaticReplay: false
+    });
   };
-}
-function scopedRead2(ctx, kind, id2, raw2) {
-  return deepFreeze({ run: ctx.run, arguments: { applicationId: ctx.scope.applicationId, componentType: kind, componentId: int64(id2) }, response: response2(raw2, "baselineResponse") });
-}
-function contractResponse(ctx, kind, raw2) {
-  return { run: ctx.run, componentType: kind, response: response2(raw2, "contractResponse") };
-}
-function allocatedIds(raw2, expected) {
-  if (expected === 0 && raw2 === void 0)
-    return [];
-  requireValue(raw2 !== void 0, "MissingInput", "allocationResponse");
-  return decodeBusinessIdAllocation(response2(raw2, "allocationResponse"), expected);
-}
-function deploymentContext(raw2, catalog) {
-  return context(raw2, catalog);
-}
-function deploymentSource(raw2, ctx) {
-  const source3 = object(raw2.sourceRead, "sourceRead");
-  requireValue(same26(source3.run, ctx.run), "BusinessComponentBaselineRunMismatch", "sourceRead");
-  return source3;
-}
-function knowledgeInput(raw2) {
-  const selectable = raw2.knowledge.selectable.map((source3) => ({ ...source3, fields: source3.fields.map((field) => {
-    const value = field;
-    const rules = value.rules ?? value.Rules ?? "{}";
-    const rulesText = typeof rules === "string" ? rules : JSON.stringify(rules);
-    return { ...value, rules: new NativeJsonElement(rulesText) };
-  }) }));
-  return { ...raw2.knowledge, selectable, configuredFilters: new Map(Object.entries(raw2.knowledge.configuredFilters ?? {})) };
-}
-function requireCliSourceFree(call) {
-  if (call.action.operation !== "Create" && call.action.operation !== "Update" || !["AIAgent", "Copilot"].includes(call.action.arguments.componentType))
-    return;
-  const components = call.action.arguments.detail.Components;
-  requireValue(Array.isArray(components) && components.length === 0, "BusinessAgentTrustedHostRequired", "Components");
-}
-function containsSubmitted(actual, expected) {
-  if (Array.isArray(expected))
-    return Array.isArray(actual) && actual.length === expected.length && expected.every((value, index) => containsSubmitted(actual[index], value));
-  if (expected !== null && typeof expected === "object") {
-    if (actual === null || typeof actual !== "object" || Array.isArray(actual))
-      return false;
-    return Object.entries(expected).every(([key2, value]) => Object.hasOwn(actual, key2) && containsSubmitted(actual[key2], value));
+  function record3(call, outcome) {
+    receipts.push({ stage, actionKey: call.actionKey, attempt: call.attempt, requestHash: call.requestHash, outcome: outcome.status });
   }
-  return actual === expected;
+  try {
+    await host.authorizeStandaloneDeployment(native, {
+      resourceId,
+      target: target2,
+      status,
+      access: access2,
+      ...management2 ? { deploymentId: management2.existingDeploymentId } : {}
+    }, signal);
+    const disabled = await host.prepareDeployment(stageContext(native, stage), resourceId, target2, management2, signal);
+    const placed = await host.submit(disabled, signal);
+    record3(disabled, placed);
+    if (placed.status !== "Deployed")
+      return result(placed.status === "PermissionDenied" ? "Rejected" : "Unknown", "AppChatDeploymentNotConfirmed");
+    deploymentId = placed.deploymentId;
+    stage = "access";
+    const permissions = await host.prepareDeploymentAccess(stageContext(native, stage), resourceId, target2, disabled, access2, signal);
+    const applied = await host.submit(permissions, signal);
+    record3(permissions, applied);
+    if (applied.status !== "Applied")
+      return result("Unknown", "AppChatDeploymentAccessNotConfirmed");
+    if (status === "Disabled")
+      return result("Deployed");
+    stage = "enable";
+    const enable = await host.prepareEnableDeployment(stageContext(native, stage), resourceId, target2, disabled, permissions, signal);
+    const enabled = await host.submit(enable, signal);
+    record3(enable, enabled);
+    return enabled.status === "Deployed" ? result("Deployed") : result("Unknown", "AppChatDeploymentEnableNotConfirmed");
+  } catch (error2) {
+    if (receipts.length !== 0)
+      return result("Unknown", "AppChatDeploymentPartiallyCompleted");
+    signal?.throwIfAborted();
+    if (error2 instanceof ProtocolError) {
+      if (error2.code === "BusinessComponentAlreadyClaimed" || error2.code === "BusinessComponentClaimMismatch")
+        throw error2;
+      const failed = ["BusinessComponentHostReadFailed", "BusinessComponentToolUnavailable", "BusinessComponentRegisteredContractMismatch", "BusinessComponentConnectionMismatch"].includes(error2.code);
+      return result(failed ? "Failed" : "Rejected", error2.code);
+    }
+    throw error2;
+  }
 }
-var BusinessComponentCliAdapter = class {
-  store;
-  catalog;
-  deploymentRegistry;
-  constructor(store, catalog, deploymentRegistry) {
-    this.store = store;
-    this.catalog = catalog;
-    this.deploymentRegistry = deploymentRegistry;
-  }
-  deploymentBinding(run, tools) {
-    if (this.deploymentRegistry)
-      return resolveCopilotDeploymentBinding(this.deploymentRegistry, run);
-    const inventory = deploymentToolInventory(tools);
-    requireValue(inventory?.has(currentCopilotDeploymentTool), "BusinessComponentRegisteredContractMismatch", currentCopilotDeploymentTool);
-    return { toolName: currentCopilotDeploymentTool, contractHash: copilotDeploymentWireHash, evidence: "WireContract" };
-  }
-  async prepareDefinition(raw2, signal, plan2) {
-    const ctx = context(raw2, this.catalog), kind = raw2.componentType, operation4 = raw2.operation;
-    requireValue(["AIAgent", "Copilot", "Knowledge", "CustomService"].includes(kind) && ["Create", "Update"].includes(operation4), "BusinessComponentKindUnsupported", "componentType");
-    const id2 = int64(raw2.resourceId, "resourceId"), spec = object(raw2.definitionInput, "definitionInput");
-    requireValue(spec.componentType === kind && spec.operation === operation4, "BusinessComponentSaveIntentMismatch", "definitionInput");
-    const contract3 = contractResponse(ctx, kind, need(raw2.contractResponse, "contractResponse"));
-    const baseline = operation4 === "Update" ? scopedRead2(ctx, kind, id2, need(raw2.baselineResponse, "baselineResponse")) : void 0;
-    const createChildCount = kind === "Knowledge" && spec.componentType === "Knowledge" ? spec.knowledge.edit.Sources?.filter((source3) => source3.ID === void 0).length ?? 0 : (spec.componentType === "AIAgent" || spec.componentType === "Copilot") && spec.operation === "Create" ? (() => {
-      const bindings = object(spec.definition, "definition").bindings;
-      requireValue(Array.isArray(bindings), "BusinessComponentSaveIntentMismatch", "bindings");
-      return bindings.length;
-    })() : (spec.componentType === "AIAgent" || spec.componentType === "Copilot") && spec.operation === "Update" ? spec.edits.filter((edit) => edit.kind === "AddQueryItems").length : 0;
-    const ids = allocatedIds(raw2.allocationResponse, (operation4 === "Create" ? 1 : 0) + createChildCount);
-    const resourceId = operation4 === "Create" ? ids.shift() : id2;
-    requireValue(resourceId === id2, "BusinessComponentAllocationMismatch", "resourceId");
-    let call;
-    if (kind === "AIAgent" || kind === "Copilot") {
-      if (operation4 === "Create") {
-        requireValue(spec.componentType === kind && "definition" in spec, "BusinessComponentSaveIntentMismatch", "definitionInput");
-        let definition = object(spec.definition, "definition");
-        const { bindings, modelSelection: selection } = definition;
-        if (selection !== void 0) {
-          requireValue(kind === "Copilot" && Array.isArray(bindings) && bindings.length === 0, "AkAgentNativeBindingOutsideScope", "bindings");
-          const supplied = object(selection, "modelSelection");
-          const contractBody = parseMcpBody(contract3.response);
-          requireValue(object(contractBody, "contract").Type === "Copilot" && object(supplied.contract, "modelSelection.contract").Type === "Copilot", "AkAgentSaveContractMismatch", "contract");
-          definition = { ...definition, modelSelection: { ...supplied, contract: contractBody } };
-        }
-        requireValue(Array.isArray(bindings) && same26(bindings.map((binding) => object(binding, "binding").componentId), ids) && !ids.includes(resourceId) && !ids.includes(ctx.scope.applicationId), "BusinessComponentAllocationMismatch", "Components");
-        call = await prepareScopedAkAgentSave(ctx, {
-          operation: operation4,
-          resourceId,
-          definition,
-          ...spec.listMetadataReads === void 0 ? {} : { listMetadataReads: spec.listMetadataReads },
-          ...spec.knowledgeReads === void 0 ? {} : { knowledgeReads: spec.knowledgeReads }
-        }, contract3, signal);
-      } else {
-        requireValue(spec.componentType === kind && "edits" in spec && baseline, "BusinessComponentSaveIntentMismatch", "definitionInput");
-        const added = spec.edits.flatMap((edit) => edit.kind === "AddQueryItems" ? [edit.binding.componentId] : []);
-        requireValue(same26(added, ids) && !ids.includes(resourceId) && !ids.includes(ctx.scope.applicationId), "BusinessComponentAllocationMismatch", "Components");
-        call = await prepareScopedAkAgentSave(ctx, {
-          operation: operation4,
-          kind,
-          resourceId,
-          baseline,
-          edits: spec.edits,
-          ...spec.listMetadataReads === void 0 ? {} : { listMetadataReads: spec.listMetadataReads }
-        }, contract3, signal);
+async function readBackAppChatCopilotDeploymentAccess(host, context2, accessRequestHash, signal) {
+  const native = nativeContext(context2);
+  const call = await host.restoreClaimedAction(native.run, stageContext(native, "access").actionKey, accessRequestHash);
+  requireValue(call?.action.operation === "ConfigureDeploymentAccess" && call.attempt === native.attempt, "AppChatDeploymentAccessClaimMissing", "requestHash");
+  return host.reconcileDeploymentAccess(stageContext(native, "manual-access-readback"), call, signal);
+}
+
+// dist/runtime/app-chat-direct-routing.js
+async function dispatchAppChatDirectRoute(hosts, context2, input2, signal) {
+  switch (input2.route) {
+    case "standaloneCopilotDeploy": {
+      exact(input2, ["route", "request"], ["existingDeploymentId"], "route");
+      requireValue(hosts.businessComponents, "TrustedHostUnavailable", input2.route);
+      const options = Object.hasOwn(input2, "existingDeploymentId") ? { existingDeploymentId: int64(input2.existingDeploymentId, "existingDeploymentId") } : {};
+      return deepFreeze({ route: input2.route, ...await deployAppChatCopilot(hosts.businessComponents, context2, input2.request, options, signal) });
+    }
+    case "copilotDeploymentAccessReadback": {
+      exact(input2, ["route", "requestHash"], [], "route");
+      requireValue(hosts.businessComponents, "TrustedHostUnavailable", input2.route);
+      return deepFreeze({ route: input2.route, ...await readBackAppChatCopilotDeploymentAccess(hosts.businessComponents, context2, sha256(input2.requestHash), signal) });
+    }
+    case "listReminderWrite":
+      throw new ProtocolError("AppChatListReminderWriteUnavailable", input2.route);
+    case "directPortalGrant": {
+      exact(input2, ["route", "request"], [], "route");
+      requireValue(hosts.portal, "TrustedHostUnavailable", input2.route);
+      const request = deepFreeze(structuredClone(input2.request));
+      const scope2 = fixedAppEngineScope(context2.scope);
+      if (request?.operation !== "ReduceExistingOperationBits")
+        validateNativePortalGrantMutation(request);
+      signal?.throwIfAborted();
+      const approval = await hosts.portal.grantApproval({ ...context2, scope: scope2 }, request, signal);
+      const result = request.operation === "ReduceExistingOperationBits" ? await executeApprovedAppPortalGrantReduction(hosts.portal.execution, scope2, request, approval, signal) : await executeApprovedAppPortalGrantMutation(hosts.portal.execution, scope2, request, approval, signal);
+      return deepFreeze({ route: input2.route, status: result.outcome.status, ...result });
+    }
+    case "portalIntent": {
+      exact(input2, ["route", "intent"], [], "route");
+      requireValue(hosts.portal?.intentApproval, "TrustedHostUnavailable", input2.route);
+      const scope2 = fixedAppEngineScope(context2.scope), intent = deepFreeze(structuredClone(input2.intent));
+      const applicationId = intent.kind === "Initialize" ? intent.input.applicationId : intent.applicationId;
+      requireValue(applicationId === scope2.applicationId, "PortalIntentApplicationScopeMismatch", "applicationId");
+      signal?.throwIfAborted();
+      const approval = await hosts.portal.intentApproval(context2, intent, signal);
+      const result = await executeApprovedPortalIntent(hosts.portal.execution, { ...approval, identity: scope2.identity, intent }, signal);
+      return deepFreeze({ route: input2.route, status: result.outcome.status, ...result });
+    }
+    case "portalIntentReadback": {
+      exact(input2, ["route", "scope", "preparation", "unknown"], [], "route");
+      requireValue(hosts.portal, "TrustedHostUnavailable", input2.route);
+      const appScope = fixedAppEngineScope(context2.scope), scope2 = deepFreeze(structuredClone(input2.scope));
+      requireValue(same26(scope2.identity, appScope.identity) && scope2.applicationId === appScope.applicationId, "PortalUnknownReadbackApplicationScopeMismatch", "scope");
+      const result = await readBackUnknownPortalWrite(hosts.portal.execution, scope2, input2.preparation, input2.unknown, signal);
+      return deepFreeze({ route: input2.route, ...result });
+    }
+    case "listReminderQuery": {
+      exact(input2, ["route", "query"], [], "route");
+      if (hosts.nativeReminders)
+        return deepFreeze({ route: input2.route, ...await queryNativeAppListReminders(hosts.nativeReminders, context2.scope, input2.query, signal) });
+      requireValue(hosts.reminders, "AppReminderHostToolUnavailable", input2.route);
+      const route2 = input2.route;
+      const reminders = await queryAppListReminders(hosts.reminders, context2.scope, input2.query, signal);
+      return deepFreeze({ route: route2, ...reminders });
+    }
+    case "resourceDefinition": {
+      exact(input2, ["route", "resourceType", "resourceId"], [], "route");
+      requireValue(hosts.businessComponents, "TrustedHostUnavailable", input2.route);
+      return deepFreeze({ route: input2.route, ...await readAppChatResourceDefinition(hosts.businessComponents, context2, { resourceType: input2.resourceType, resourceId: input2.resourceId }, signal) });
+    }
+    case "copilotDeploymentQuery": {
+      requireValue(hosts.businessComponents, "TrustedHostUnavailable", input2.route);
+      if ("query" in input2) {
+        exact(input2, ["route", "query"], [], "route");
+        return deepFreeze({ route: input2.route, ...await queryAppChatCopilotDeployments(hosts.businessComponents, context2, input2.query, signal) });
       }
-    } else if (kind === "Knowledge") {
-      requireValue(spec.componentType === kind && "knowledge" in spec, "BusinessComponentSaveIntentMismatch", "definitionInput");
-      const sourceIds = ids;
-      call = await prepareScopedKnowledgeSave(ctx, {
-        ...knowledgeInput(spec),
-        operation: operation4,
-        resourceId,
-        ...baseline ? { baseline } : {},
-        allocatedSourceIds: sourceIds,
-        contract: contract3
-      }, signal);
-    } else {
-      requireValue(spec.componentType === kind, "BusinessComponentSaveIntentMismatch", "definitionInput");
-      const direct2 = "definition" in spec;
-      if (direct2)
-        exact(spec, ["componentType", "operation", "definition"], [], "definitionInput");
-      else
-        requireValue("artifact" in spec && "editor" in spec, "BusinessComponentSaveIntentMismatch", "definitionInput");
-      const authority = await openCurrentResourceAuthority(this.catalog, signal);
-      const compilerFiles = await Promise.all(["custom-code-compiler/babel.min.js", "custom-code-compiler/babel-manifest.json"].map((path) => authority.read(path, ["custom-code-compiler"], signal)));
-      const compiler = createSnapshotCustomCodeCompiler(compilerFiles.map((item) => ({
-        relativePath: item.relativePath,
-        kind: item.kind,
-        content: item.content,
-        contentHash: item.contentHash
-      })));
-      const input2 = direct2 ? { definition: spec.definition } : {
-        artifact: spec.artifact,
-        expectedArtifactRunId: spec.expectedArtifactRunId,
-        editor: spec.editor
+      const scope2 = fixedAppEngineScope(context2.scope);
+      const native = {
+        run: scope2.identity,
+        scope: { applicationId: scope2.applicationId, listSetId: scope2.applicationId, appId: scope2.appId },
+        actionKey: context2.actionKey,
+        attempt: context2.attempt
       };
-      call = await prepareScopedCustomServiceSave(ctx, {
-        ...input2,
-        resourceId,
-        contract: contract3,
-        compiler,
-        ...operation4 === "Update" ? { operation: operation4, baseline: need(baseline, "baselineResponse") } : { operation: operation4 }
-      }, signal);
+      exact(input2, ["route", "targetApplicationId"], ["sourceCopilotId"], "route");
+      const route2 = input2.route, targetApplicationId = int64(input2.targetApplicationId, "targetApplicationId");
+      requireValue(targetApplicationId === scope2.applicationId, "AppChatDeploymentTargetScopeMismatch", "targetApplicationId");
+      const sourceCopilotId = Object.hasOwn(input2, "sourceCopilotId") ? int64(input2.sourceCopilotId, "sourceCopilotId") : void 0;
+      const deployments = await hosts.businessComponents.listDeployments(native, sourceCopilotId, signal);
+      return deepFreeze({ route: route2, targetApplicationId, ...deployments });
     }
-    checkPlannedUpdate(plan2, asJson3(object(call.action.arguments, "arguments").detail));
-    return this.store.prepare(call);
+    default:
+      throw new ProtocolError("AppChatDirectRouteUnsupported", "route");
   }
-  async preparePublish(raw2) {
-    const ctx = deploymentContext(raw2, this.catalog), kind = raw2.componentType;
-    const id2 = int64(raw2.resourceId, "resourceId");
-    if (raw2.afterSave !== void 0) {
-      const source3 = exact(raw2.afterSave, ["actionKey", "requestHash"], [], "afterSave");
-      requireValue(typeof source3.actionKey === "string", "BusinessComponentSaveDependencyMismatch", "afterSave");
-      const save = await this.confirmedSave(ctx.run, source3.actionKey, sha256(source3.requestHash));
-      return this.store.prepare(prepareBusinessComponentPublishAfterSave(ctx, kind, id2, save));
+}
+
+// dist/runtime/native-business-agent-artifact.js
+var metadata = /* @__PURE__ */ new Set(["Name", "Description", "IconUrl", "Status", "Draft", "Settings", "Attr", "Components"]);
+var componentMetadata = /* @__PURE__ */ new Set(["Name", "Description", "IconUrl", "NameDescType", "Status", "Settings", "Attr"]);
+var protectedFields = function(value, editable) {
+  return Object.fromEntries(Object.entries(value).filter(function([key]) {
+    return !editable.has(key);
+  }));
+};
+function nativeDefinition(carrier2, kind, schema) {
+  const definition = akAgentDefinitionFromCarrier(carrier2, kind, schema);
+  const jsonText = function(value, raw2, components) {
+    return "{" + Object.entries(value).map(function([key, value2]) {
+      const original = raw2[key];
+      const content = key === "Components" && components !== void 0 ? components : ["Draft", "Settings", "IconUrl", "Attr"].includes(key) && typeof original === "string" ? original : JSON.stringify(value2);
+      return "".concat(JSON.stringify(key), ":").concat(content);
+    }).join(",") + "}";
+  };
+  return readNativeAkAgentDefinition(jsonText(definition, carrier2, "[" + definition.Components.map(function(item, index) {
+    return jsonText(item, carrier2.Components[index]);
+  }).join(",") + "]"));
+}
+async function validateNativeBusinessAgentArtifact(context2, kind, resourceId, artifact, schema, prior, plan2, authority, host, signal) {
+  const carrier2 = decodeAkAgentCarrier(artifact, kind, schema);
+  const detail = object(carrier2, "artifact");
+  assertJson(detail);
+  const originalCarrier = prior && decodeAkAgentCarrier(prior, kind, schema);
+  requireValue(carrier2.ID === int64(resourceId) && (carrier2.AppID === void 0 || carrier2.AppID === context2.scope.appId) && (carrier2.ListSetID === void 0 || carrier2.ListSetID === context2.scope.listSetId), "BusinessComponentSaveIdentityMismatch", "artifact");
+  const definition = nativeDefinition(carrier2, kind, schema);
+  const baseline = originalCarrier ? nativeDefinition(originalCarrier, kind, schema) : null;
+  requireValue(definition && Boolean(plan2) === Boolean(baseline), "BusinessAgentUpdatePlanMismatch", "plan");
+  const rootProperties = object(schema.Properties, "schema.Properties");
+  const componentProperties = object(object(object(rootProperties.Components, "Components").Items, "Items").Properties, "Items.Properties");
+  const known = function(value, properties2) {
+    return Object.keys(value).every(function(key) {
+      return Object.hasOwn(properties2, key);
+    });
+  };
+  const newComponent = function(value) {
+    return known(value, componentProperties) && !Object.hasOwn(value, "Errors");
+  };
+  if (baseline && prior && plan2 && originalCarrier) {
+    requireValue(same26(protectedFields(detail, metadata), protectedFields(prior, metadata)), "BusinessAgentProtectedCarrierChanged", "artifact");
+    exact(plan2, ["UpdatedPaths", "EditedComponentIds", "AddedComponents"], [], "plan");
+    new NativeAkAgentUpdatePlan(host.updatePlanPrimitives, { ...plan2, RemovedComponentIds: [] }).ValidateResult(baseline, definition);
+    const originals = new Map(originalCarrier.Components.map(function(component) {
+      return [component.ID, component];
+    }));
+    const edited = new Set(plan2.EditedComponentIds);
+    for (const component of carrier2.Components) {
+      const original = originals.get(component.ID);
+      if (!original)
+        requireValue(newComponent(component), "BusinessAgentNewCarrierMetadata", "Components");
+      else
+        requireValue(same26(protectedFields(original, componentMetadata), protectedFields(component, componentMetadata)) && (edited.has(component.ID) || same26(original, component)), "BusinessAgentProtectedCarrierChanged", "Components");
     }
-    const read3 = scopedRead2(ctx, kind, id2, need(raw2.baselineResponse, "baselineResponse"));
-    return this.store.prepare(prepareScopedBusinessComponentPublish(ctx, kind, id2, read3));
+  } else {
+    requireValue(!definition.IsPublished && definition.Status === 0 && !Object.hasOwn(detail, "Publisher") && !Object.hasOwn(detail, "PublishDate") && known(detail, rootProperties) && carrier2.Components.every(newComponent), "BusinessAgentNewCarrierMetadata", "artifact");
   }
-  async confirmedSave(run, actionKey, requestHash) {
-    const save = await this.store.restoreClaimed(run, actionKey, requestHash);
-    const receipt = save && await this.store.lookup(save);
-    requireValue(save && (receipt?.status === "Acknowledged" || receipt?.status === "ReadVerified"), "BusinessComponentSaveDependencyUnverified", "afterSave");
-    return save;
+  const validation = validateCompleteNativeAkAgentArtifact(definition, kind === "Copilot", baseline);
+  let compiled;
+  let step = validation.next();
+  while (!step.done) {
+    signal?.throwIfAborted();
+    const request = step.value;
+    if (request.kind === "ReadSchema")
+      step = validation.next(await authority.read(request.relativePath, context2.allowedScopes, signal));
+    else if (request.kind === "CompileVariableValueSchema") {
+      compiled = compileNativeJsonSchemaRaw(request.document.content, { assertFormats: false });
+      step = validation.next();
+    } else if (request.kind === "EvaluateVariableValue") {
+      requireValue(compiled, "BusinessAgentValueSchemaUnavailable", "artifact");
+      step = validation.next(compiled.evaluateListText(request.value.getRawText()).valid);
+    } else
+      step = validation.next();
   }
-  async prepareDeploymentDisabled(raw2) {
-    const ctx = deploymentContext(raw2, this.catalog), id2 = int64(raw2.resourceId, "resourceId");
-    const source3 = deploymentSource(raw2, ctx);
-    const target2 = object(raw2.target, "target");
-    const binding = this.deploymentBinding(ctx.run, raw2.availableHostTools);
-    return this.store.prepare(prepareScopedCopilotDeployment(ctx, id2, source3, target2, { status: "Disabled" }, binding));
+  requireValue(step.value === null, "BusinessAgentArtifactInvalid", step.value?.code ?? "artifact");
+  const { scope: scope2, run, actionKey, attempt } = context2;
+  await host.validateBindings({ scope: scope2, run, actionKey, attempt }, definition, baseline, signal);
+  signal?.throwIfAborted();
+  return deepFreeze(detail);
+}
+
+// dist/runtime/scoped-business-components.js
+var currentCopilotDeploymentTool = "appbuilder_copilot_deployment_save";
+var legacyCopilotDeploymentTool = "appbuilder_copilot_deploy";
+function checkContext(context2) {
+  checkBusinessComponentScope(context2.scope);
+  checkIdentity(context2.run);
+  requireValue(isNativeHost(context2.run.host) && matchesMcpEndpoint(context2.run), "BusinessComponentHostUnsupported", "run");
+  text(context2.actionKey, "actionKey");
+  requireValue(Number.isSafeInteger(context2.attempt) && context2.attempt > 0, "BusinessComponentInvalidAttempt", "attempt");
+}
+var json24 = function(value) {
+  assertJson(value);
+  return value;
+};
+var preparedActions = /* @__PURE__ */ new WeakSet();
+function isPreparedScopedBusinessAction(call) {
+  return preparedActions.has(call);
+}
+function scopedRead(context2, kind, resourceId, read3) {
+  requireValue(same26(read3.run, context2.run), "BusinessComponentBaselineRunMismatch", "baseline");
+  return readBusinessComponentDetail(context2.scope, kind, resourceId, read3);
+}
+function scopedContract(context2, kind, contract3) {
+  requireValue(same26(contract3.run, context2.run) && contract3.componentType === kind, "BusinessComponentContractRunMismatch", "contract");
+  return readBusinessComponentContract(contract3.response, kind);
+}
+function baselineFor(context2, kind, resourceId, input2) {
+  requireValue(input2.operation === "Create" && input2.baseline === void 0 || input2.operation === "Update" && input2.baseline, "BusinessComponentBaselineRequiredForUpdate", "operation");
+  return input2.baseline && scopedRead(context2, kind, resourceId, input2.baseline);
+}
+function bindAction(context2, action, deploymentBinding) {
+  checkContext(context2);
+  int64(action.resourceId);
+  const applicationId = action.operation === "Deploy" ? action.arguments.sourceApplicationId : action.arguments.applicationId;
+  requireValue((action.operation === "ConfigureDeploymentAccess" || applicationId === context2.scope.applicationId) && action.resourceId !== context2.scope.applicationId, "BusinessComponentScopeMismatch", "arguments");
+  const { run, scope: scope2, actionKey, attempt } = context2;
+  const toolName = action.operation === "Deploy" ? deploymentBinding?.toolName ?? currentCopilotDeploymentTool : action.operation === "ConfigureDeploymentAccess" ? "appbuilder_component_permissions_apply" : action.operation === "Publish" ? "appbuilder_component_publish" : "appbuilder_component_save";
+  const call = { toolName, run, scope: scope2, actionKey, attempt, action };
+  assertAkAgentSecretFree(call);
+  const prepared2 = deepFreeze({ ...structuredClone(call), requestHash: contentHash(json24(call)) });
+  preparedActions.add(prepared2);
+  return prepared2;
+}
+function bindCopilotDeploymentAccess(context2, action) {
+  return bindAction(context2, {
+    ...action,
+    operation: "ConfigureDeploymentAccess",
+    contractHash: sha256(native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_permissions_apply")].declarationHash)
+  });
+}
+function bindSave(context2, componentType, resourceId, detail, schema, resourceManifestHash, prior, agentUpdatePlanHash) {
+  requireValue(detail.ID === resourceId && (!prior || !same26(prior, detail)), "BusinessComponentSaveUnchangedOrMismatched", "detail");
+  return bindAction(context2, {
+    resourceId,
+    operation: prior ? "Update" : "Create",
+    schemaHash: contentHash(schema),
+    resourceManifestHash: sha256(resourceManifestHash),
+    contractHash: sha256(native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_save")].declarationHash),
+    ...prior ? { baselineHash: contentHash(prior) } : {},
+    ...agentUpdatePlanHash ? { agentUpdatePlanHash } : {},
+    arguments: { applicationId: context2.scope.applicationId, componentType, deleteMissing: false, detail }
+  });
+}
+async function prepareScopedKnowledgeSave(context2, input2, signal) {
+  checkContext(context2);
+  const { baseline: _baseline, operation: _operation, contract: contract3, formulaHost, ...preparation } = input2;
+  const schema = scopedContract(context2, "Knowledge", contract3);
+  const prior = baselineFor(context2, "Knowledge", preparation.resourceId, input2);
+  const authority = await openCurrentResourceAuthority(context2.catalog, signal);
+  const [knowledge, filter] = await Promise.all(["schemas/app/knowledge/schema.json", "schemas/data-filter/schema.json"].map(function(path) {
+    return authority.read(path, context2.allowedScopes, signal);
+  }));
+  const baseline = prior && decodeKnowledgeDetail(prior, schema);
+  const definition = prepareKnowledgeDefinition({ ...preparation, ...baseline ? { baseline } : {} }, json24(JSON.parse(knowledge.content)), compileNativeFilterOutputSchema(filter.content));
+  for (const source3 of definition.Datas) {
+    const conditions = new NativeJsonElement(JSON.stringify(source3.Settings.Conditions));
+    if (!collectNativeFilterFormulaExpressions(conditions).length)
+      continue;
+    const scopes = normalizedScopes(context2.allowedScopes);
+    requireValue(formulaHost && ["schemas/workflow/formula/schema.json", "schemas/workflow/function/index.json", "schemas/workflow/formula/expression/schema.json"].every(function(path) {
+      return scopeAllows(path, scopes);
+    }), "KnowledgeFormulaValidationUnavailable", "Conditions");
+    await validateNativeFilterFormulas(formulaHost, conditions, signal);
   }
-  async confirmedDisabled(disabled, value) {
-    const raw2 = need(value, "disabledResponse");
-    const disabledOutcome = await this.store.lookup(disabled);
-    requireValue(disabledOutcome?.status === "Deployed" && disabledOutcome.deploymentStatus === "Disabled", "CopilotDeploymentDisabledReceiptMismatch", "disabledResponse");
-    const disabledResponse = Object.hasOwn(object(raw2, "disabledResponse"), "originalResponse") ? this.store.deploymentReceipt(disabled, raw2, disabledOutcome) : response2(raw2, "disabledResponse");
-    requireValue(disabledOutcome.responseHash === contentHash(parseMcpBody(disabledResponse)), "CopilotDeploymentDisabledReceiptMismatch", "disabledResponse");
-    return { disabledResponse, disabledOutcome };
+  signal?.throwIfAborted();
+  return bindSave(context2, "Knowledge", input2.resourceId, encodeKnowledgeDetail(definition, schema, prior), schema, authority.release.manifestSha256, prior);
+}
+async function prepareScopedCustomServiceSave(context2, input2, signal) {
+  checkContext(context2);
+  if ("artifact" in input2)
+    requireValue(input2.artifact.runId === input2.expectedArtifactRunId, "CustomServiceArtifactRunMismatch", "artifact");
+  assertAkAgentSecretFree("artifact" in input2 ? input2.artifact : input2.definition);
+  const schema = scopedContract(context2, "CustomService", input2.contract);
+  const prior = baselineFor(context2, "CustomService", input2.resourceId, input2);
+  const authority = await openCurrentResourceAuthority(context2.catalog, signal);
+  const resource = await authority.read("schemas/app/custom-service/schema.json", context2.allowedScopes, signal);
+  const applicationCategory = "".concat(context2.scope.appId, "_").concat(context2.scope.listSetId);
+  const baseline = prior && decodeCustomServiceDetail(prior, schema);
+  const saveContext = {
+    applicationCategory,
+    targetServiceIds: [int64(input2.resourceId)],
+    resultSchema: json24(JSON.parse(resource.content)),
+    ...baseline ? { baseline } : { allocatedCreateId: input2.resourceId }
+  };
+  const definition = "artifact" in input2 ? prepareCompleteCustomServiceSave(input2.artifact, { ...saveContext, executor: input2.editor }) : prepareCustomServiceDefinitionSave(input2.definition, saveContext);
+  if (baseline) {
+    const existing = customServiceFromHost(baseline, applicationCategory).DraftConfig.connections;
+    const updated = customServiceFromHost(definition, applicationCategory).DraftConfig.connections;
+    requireValue(existing.every(function(current) {
+      return updated.some(function(candidate3) {
+        return candidate3.id === current.id && candidate3.type === current.type;
+      });
+    }), "CustomServiceConnectionReferenceChanged", "DraftConfig.connections");
   }
-  async prepareDeploymentAccess(raw2) {
-    const ctx = deploymentContext(raw2, this.catalog), id2 = int64(raw2.resourceId, "resourceId");
-    const disabled = object(raw2.disabledAction, "disabledAction");
-    requireValue(disabled.action.operation === "Deploy" && disabled.action.arguments.status === "Disabled", "CopilotDeploymentStageMismatch", "disabledAction");
-    const { disabledResponse } = await this.confirmedDisabled(disabled, raw2.disabledResponse);
-    const receipt = observeScopedBusinessComponentResponse(disabled, ctx.run, disabled.requestHash, disabledResponse);
-    requireValue(receipt.status === "Deployed" && receipt.deploymentStatus === "Disabled", "CopilotDeploymentNotConfirmed", "disabledResponse");
-    const prepared2 = prepareNativeComponentPermissions(object(raw2.permissionInput, "permissionInput"));
-    requireValue(prepared2.target.Component === "CopilotDeployment" && prepared2.target.ID === receipt.deploymentId, "CopilotDeploymentAccessUnconfirmed", "permissionInput.target");
-    const target2 = object(raw2.target, "target");
-    requireValue(prepared2.target.AppID === target2.appId && prepared2.target.ListSetID === target2.listSetId, "CopilotDeploymentTargetMismatch", "permissionInput");
-    const source3 = deploymentSource(raw2, ctx);
-    const detail = readBusinessComponentDetail(ctx.scope, "Copilot", id2, source3);
-    assertJson(prepared2.baseline);
-    const configuration2 = prepared2.configuration;
-    requireValue(configuration2.Type === "DeploymentAccess", "CopilotDeploymentAccessUnconfirmed", "permissionInput.configuration");
-    const call = await this.store.prepare(bindCopilotDeploymentAccess(ctx, {
-      resourceId: id2,
-      targetAppId: target2.appId,
-      baselineHash: contentHash(detail),
-      disabledRequestHash: disabled.requestHash,
-      permissionBaselineHash: contentHash(prepared2.baseline),
-      arguments: {
+  requireValue((await validateCustomCode("service", definition.DraftCode, input2.compiler)).valid, "CustomServiceCodeInvalid", "DraftCode");
+  signal?.throwIfAborted();
+  return bindSave(context2, "CustomService", input2.resourceId, encodeCustomServiceDetail(definition, schema, prior), schema, authority.release.manifestSha256, prior);
+}
+async function prepareScopedAkAgentSave(context2, input2, contract3, signal) {
+  checkContext(context2);
+  const kind = input2.operation === "Create" ? input2.definition.kind : input2.kind;
+  const schema = scopedContract(context2, kind, contract3);
+  const catalogEntry = captureAkAgentCatalogEntry(context2.catalog, signal);
+  const resources = await akAgentResources(context2.catalog, context2.allowedScopes, signal);
+  catalogEntry.check();
+  const target2 = { ...context2.scope, agentId: int64(input2.resourceId) };
+  const prior = baselineFor(context2, kind, input2.resourceId, input2);
+  const references = { lists: [], knowledge: [] };
+  if (input2.listMetadataReads !== void 0) {
+    requireValue(Array.isArray(input2.listMetadataReads), "AkAgentSourceProofUnconfirmed", "listMetadataReads");
+    references.lists = input2.listMetadataReads.map(function(read3) {
+      requireValue(same26(read3.run, context2.run) && read3.toolName === "appbuilder_list_metadata_get" && read3.arguments?.applicationId === target2.applicationId, "AkAgentSourceProofUnconfirmed", "listMetadataReads");
+      const body = object(parseMcpBody(read3.response), "metadata"), data3 = object(body.Data, "metadata.Data");
+      requireValue(body.Status === 0 && data3.Type === 1 && data3.ListSetId === target2.listSetId && data3.AppId === target2.appId && data3.ListId === read3.arguments.listId && Array.isArray(data3.Fields), "AkAgentSourceProofUnconfirmed", "listMetadataReads");
+      const listId = int64(data3.ListId);
+      const fields = data3.Fields.map(function(value) {
+        return object(object(value, "field").Definition, "field.Definition");
+      }).filter(function(field) {
+        return field.ListID === listId && field.Status === 1;
+      }).map(function(field) {
+        return { FieldName: text(field.FieldName, "FieldName"), DisplayName: text(field.DisplayName, "DisplayName"), Type: text(field.Type, "Type") };
+      });
+      return {
+        kind: "AkAgentListSource",
+        proof: "McpListMetadata",
         applicationId: target2.applicationId,
+        listSetId: target2.listSetId,
+        appId: target2.appId,
+        listId,
+        listType: 1,
+        fields
+      };
+    });
+  }
+  if (input2.operation === "Create") {
+    const knowledge = input2.definition.references.knowledge;
+    const reads = input2.knowledgeReads ?? [];
+    requireValue(Array.isArray(reads) && reads.length === knowledge.length && same26(input2.definition.references.lists, references.lists), "AkAgentSourceProofUnconfirmed", "references");
+    for (const [index, reference2] of knowledge.entries()) {
+      const read3 = reads[index];
+      requireValue(read3.toolName === "appbuilder_component_get", "AkAgentSourceProofUnconfirmed", "knowledgeReads");
+      const detail2 = scopedRead(context2, "Knowledge", reference2.id, read3);
+      let icon;
+      try {
+        icon = typeof detail2.IconUrl === "string" ? JSON.parse(detail2.IconUrl) : detail2.IconUrl;
+      } catch {
+        requireValue(false, "AkAgentSourceProofUnconfirmed", "knowledgeReads.IconUrl");
+      }
+      requireValue(reference2.proof === "McpKnowledgeMetadata" && detail2.Name === reference2.name && (detail2.Description ?? "") === reference2.description && same26(icon ?? {}, reference2.icon) && (["Enabled", 1, "1"].includes(detail2.Status) ? 1 : ["Disabled", 0, "0"].includes(detail2.Status) ? 0 : -1) === reference2.status, "AkAgentSourceProofUnconfirmed", "knowledgeReads");
+    }
+  }
+  const prepared2 = input2.operation === "Create" ? prepareAkAgentCreate({ ...input2.definition, target: target2, resources }) : (function() {
+    const carrier2 = decodeAkAgentCarrier(prior, kind, schema);
+    return prepareAkAgentUpdate({
+      kind,
+      target: target2,
+      resources,
+      edits: input2.edits,
+      references,
+      requiredBindings: { tools: false, knowledge: false },
+      baseline: { carrier: carrier2, definition: akAgentDefinitionFromCarrier(carrier2, kind, schema), proof: "McpOwnBaseline", complete: true }
+    });
+  })();
+  requireValue(prepared2.unresolvedDependencies.every(function(item) {
+    return item === "HistoricalBindingsNotRevalidated";
+  }) && prepared2.payloadRemoved.length === 0, "AkAgentSaveReferencesUnresolved", "preparation");
+  const detail = object(encodeAkAgentCandidate(prepared2, schema), "carrier");
+  assertJson(detail);
+  signal?.throwIfAborted();
+  return bindSave(context2, kind, input2.resourceId, detail, schema, catalogEntry.release.manifestSha256, prior);
+}
+async function prepareScopedNativeAgentArtifact(context2, input2, host, signal) {
+  checkContext(context2);
+  const schema = scopedContract(context2, input2.kind, input2.contract);
+  const prior = baselineFor(context2, input2.kind, input2.resourceId, input2);
+  const authority = await openCurrentResourceAuthority(context2.catalog, signal);
+  const plan2 = input2.plan && deepFreeze(structuredClone(input2.plan));
+  const detail = await validateNativeBusinessAgentArtifact(context2, input2.kind, input2.resourceId, input2.artifact, schema, prior, plan2, authority, host, signal);
+  return bindSave(context2, input2.kind, input2.resourceId, detail, schema, authority.release.manifestSha256, prior, plan2 && contentHash(json24(plan2)));
+}
+function prepareScopedBusinessComponentPublish(context2, kind, resourceId, saved) {
+  requireValue(["AIAgent", "Copilot", "CustomService"].includes(kind), "BusinessComponentNotPublishable", "kind");
+  const detail = scopedRead(context2, kind, resourceId, saved);
+  if (kind !== "CustomService")
+    requireValue((kind === "AIAgent" ? ["Agent", 0, "0"] : ["Copilot", 1, "1"]).includes(detail.Type), "BusinessComponentBaselineTypeMismatch", "baseline");
+  return bindAction(context2, {
+    operation: "Publish",
+    resourceId,
+    contractHash: sha256(native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_publish")].declarationHash),
+    baselineHash: contentHash(detail),
+    arguments: { applicationId: context2.scope.applicationId, kind, resourceId }
+  });
+}
+function prepareBusinessComponentPublishAfterSave(context2, kind, resourceId, save) {
+  checkScopedBusinessAction(save, context2.run, save.requestHash);
+  const action = save.action;
+  requireValue(["AIAgent", "Copilot", "CustomService"].includes(kind) && same26(save.scope, context2.scope) && save.actionKey !== context2.actionKey && (action.operation === "Create" || action.operation === "Update") && action.resourceId === resourceId && action.arguments.componentType === kind, "BusinessComponentSaveDependencyMismatch", "afterSave");
+  return bindAction(context2, {
+    operation: "Publish",
+    resourceId,
+    contractHash: sha256(native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_publish")].declarationHash),
+    baselineHash: contentHash(action.arguments.detail),
+    saveSource: { actionKey: save.actionKey, requestHash: save.requestHash },
+    arguments: { applicationId: context2.scope.applicationId, kind, resourceId }
+  });
+}
+function prepareScopedCopilotDeployment(context2, resourceId, source3, target2, stage, binding) {
+  checkBusinessComponentScope(target2);
+  const args = { sourceApplicationId: context2.scope.applicationId, sourceCopilotId: resourceId, targetApplicationId: target2.applicationId };
+  if (stage.status === "Disabled")
+    return bindCopilotDeployment(context2, resourceId, source3, target2, void 0, binding);
+  requireValue(stage.status === "Enabled" && same26(stage.access.run, context2.run) && stage.disabled.call.actionKey !== context2.actionKey, "CopilotDeploymentStageMismatch", "stage");
+  const disabled = stage.disabled.call.action;
+  requireValue(disabled.operation === "Deploy" && same26(stage.disabled.call.scope, context2.scope) && disabled.targetAppId === target2.appId && same26(disabled.arguments, { ...args, status: "Disabled" }), "CopilotDeploymentStageMismatch", "disabled");
+  const receipt = observeScopedBusinessComponentResponse(stage.disabled.call, context2.run, stage.disabled.claimedRequestHash, stage.disabled.response);
+  requireValue(receipt.status === "Deployed", "CopilotDeploymentNotConfirmed", "disabled");
+  if ("preserveAccess" in stage.access) {
+    const body = object(parseMcpBody(stage.disabled.response), "disabledResponse");
+    const snapshot = object(body.Permissions, "Permissions");
+    const expected = stage.access.preserveAccess;
+    requireValue(disabled.baselineHash === contentHash(scopedRead(context2, "Copilot", resourceId, source3)) && same26(snapshot.Configuration, expected) && comparePermissionSnapshot(snapshot.Target, expected, stage.access.readback).matched, "CopilotDeploymentAccessUnconfirmed", "preserveAccess");
+    return bindCopilotDeployment(context2, resourceId, source3, target2, { deploymentId: receipt.deploymentId, access: expected }, binding);
+  }
+  const access2 = compareNativeComponentPermissionReadback(stage.access.prepared, stage.access.readback);
+  requireValue(access2.matched && access2.target.Component === "CopilotDeployment" && access2.target.ID === receipt.deploymentId && access2.target.AppID === target2.appId && access2.target.ListSetID === target2.listSetId && access2.expected.Type === "DeploymentAccess", "CopilotDeploymentAccessUnconfirmed", "access");
+  return bindCopilotDeployment(context2, resourceId, source3, target2, { deploymentId: receipt.deploymentId, access: access2.expected }, binding);
+}
+function bindCopilotDeployment(context2, resourceId, source3, target2, update, binding) {
+  checkBusinessComponentScope(target2);
+  validatePermissionApplication({ AppID: context2.scope.appId, ListSetID: context2.scope.listSetId });
+  validatePermissionApplication({ AppID: target2.appId, ListSetID: target2.listSetId });
+  const detail = scopedRead(context2, "Copilot", resourceId, source3);
+  requireValue(["Copilot", 1, "1"].includes(detail.Type) && detail.IsPublished === true, "CopilotDeploymentSourceNotPublished", "source");
+  return bindAction(context2, {
+    operation: "Deploy",
+    resourceId,
+    targetAppId: target2.appId,
+    contractHash: binding?.contractHash ?? sha256(copilotDeploymentSaveToolHash),
+    baselineHash: contentHash(detail),
+    ...binding?.evidence ? { bindingEvidence: binding.evidence } : {},
+    ...update?.access ? { expectedAccess: update.access } : {},
+    arguments: {
+      sourceApplicationId: context2.scope.applicationId,
+      sourceCopilotId: resourceId,
+      targetApplicationId: target2.applicationId,
+      status: update?.access ? "Enabled" : "Disabled",
+      ...update ? { deploymentId: int64(update.deploymentId) } : {}
+    }
+  }, binding);
+}
+function checkScopedBusinessAction(call, run, claimedRequestHash) {
+  checkContext(call);
+  const { requestHash, ...request } = call;
+  if (call.action.operation === "Deploy") {
+    requireValue(call.toolName === currentCopilotDeploymentTool ? call.action.bindingEvidence === void 0 || call.action.bindingEvidence === "WireContract" : call.toolName === legacyCopilotDeploymentTool && call.action.bindingEvidence === void 0, "BusinessComponentRegisteredContractMismatch", call.toolName);
+  }
+  requireValue(same26(call.run, run) && requestHash === sha256(claimedRequestHash) && requestHash === contentHash(json24(request)), "BusinessComponentClaimMismatch", "request");
+}
+function observeScopedBusinessComponentResponse(call, claimedRun, claimedRequestHash, response3) {
+  checkScopedBusinessAction(call, claimedRun, claimedRequestHash);
+  const { requestHash } = call;
+  try {
+    if (response3 && isMcpPermissionDenied(response3))
+      return deepFreeze({ status: "PermissionDenied", requestHash, responseHash: contentHash(json24(response3)) });
+    const body = object(parseMcpBody(response3 ?? {}), "response");
+    assertAkAgentSecretFree(body);
+    const responseHash = contentHash(json24(body));
+    if (call.action.operation === "ConfigureDeploymentAccess") {
+      const result = decodePermissionApply(body);
+      if (result.status === "Succeeded")
+        return deepFreeze({ status: "Applied", requestHash, responseHash });
+      if (result.status === "Failed")
+        return deepFreeze({ status: "Failed", requestHash, responseHash });
+    } else if (call.action.operation === "Publish") {
+      requireValue((body.ResourceId === call.action.resourceId || body.Status === "Failed" && body.ResourceId === null) && (body.ApplicationId === void 0 || body.ApplicationId === call.scope.applicationId) && (body.Kind === void 0 || body.Kind === call.action.arguments.kind), "BusinessComponentPublicationTargetMismatch", "ResourceId");
+      if (body.Status === "Published" || body.Status === "Failed")
+        return deepFreeze({ status: body.Status, requestHash, responseHash });
+    } else if (call.action.operation === "Deploy") {
+      const { action } = call, expected = action.arguments;
+      const deploymentId = int64(body.DeploymentId);
+      if (body.Status === "Unknown" && (!expected.deploymentId || expected.deploymentId === deploymentId))
+        return deepFreeze({ status: "Unknown", requestHash, pendingDeploymentId: deploymentId });
+      const deployment = object(body.Deployment, "Deployment");
+      requireValue(body.Status === "Deployed" && deployment.Id === deploymentId && deployment.SourceCopilotId === expected.sourceCopilotId && (deployment.SourceApplicationId === void 0 || deployment.SourceApplicationId === expected.sourceApplicationId) && deployment.TargetApplicationId === expected.targetApplicationId && deployment.Status === expected.status && (expected.deploymentId === void 0 || expected.deploymentId === deploymentId), "CopilotDeploymentReceiptMismatch", "Deployment");
+      const permissions = object(body.Permissions, "Permissions");
+      validateComponentPermissionSnapshot({
+        Component: "CopilotDeployment",
+        ID: deploymentId,
+        AppID: action.targetAppId,
+        ListSetID: expected.targetApplicationId
+      }, permissions, false);
+      const configuration2 = permissions.Configuration;
+      requireValue(configuration2.Type === "DeploymentAccess" && (!action.expectedAccess || configuration2.Mode === action.expectedAccess.Mode && same26(configuration2.Read.map(permissionPrincipalKey).sort(), action.expectedAccess.Read.map(permissionPrincipalKey).sort())), "CopilotDeploymentAccessUnconfirmed", "Permissions");
+      return deepFreeze({ status: "Deployed", deploymentId, deploymentStatus: expected.status, requestHash, responseHash });
+    } else {
+      exact(body, ["Status", "Data"], ["Message", "TotalCount"], "response");
+      if (response3?.isError !== true && body.Status === 0 && body.Data === true)
+        return deepFreeze({ status: "Acknowledged", identityConfirmed: true, requestHash, responseHash });
+    }
+  } catch {
+  }
+  return deepFreeze({ status: "Unknown", requestHash });
+}
+
+// dist/runtime/native-business-components.js
+var hashes = {
+  appbuilder_component_contract: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_contract")].declarationHash,
+  appbuilder_component_get: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_get")].declarationHash,
+  appbuilder_component_list: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_list")].declarationHash,
+  appbuilder_component_permissions_get: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_permissions_get")].declarationHash,
+  appbuilder_list_metadata_get: native_data_report_generated_default.tools.appbuilder_list_metadata_get.declarationHash,
+  appbuilder_component_permissions_apply: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_permissions_apply")].declarationHash,
+  appbuilder_component_save: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_save")].declarationHash,
+  appbuilder_component_publish: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_publish")].declarationHash,
+  appbuilder_copilot_deploy: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_copilot_deploy")].declarationHash,
+  appbuilder_copilot_deployments_list: native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_copilot_deployments_list")].declarationHash,
+  utils_generate_ids: native_fields_generated_default.tools.utils_generate_ids.declarationHash
+};
+var connection2 = function({ host, environment, endpoint: endpoint2, connectionIdentity }) {
+  return { host, environment, endpoint: endpoint2, connectionIdentity };
+};
+var digest2 = function(value) {
+  assertJson(value);
+  return contentHash(value);
+};
+var targetOf = function(intent) {
+  return "target" in intent ? intent.target : void 0;
+};
+var readScope = function(scope2) {
+  return { AppID: scope2.appId, ListSetID: scope2.listSetId };
+};
+var accessTarget = function(intent) {
+  return { Component: "CopilotDeployment", ID: intent.deploymentId, ...readScope(intent.target) };
+};
+var requireKind = function(kind) {
+  return requireValue(["AIAgent", "Copilot", "Knowledge", "CustomService"].includes(kind), "BusinessComponentKindUnsupported", "componentType");
+};
+var accessMatches = function(current, expected) {
+  return expected.Type === "DeploymentAccess" && Array.isArray(expected.Read) && current.Mode === expected.Mode && same26(current.Read.map(permissionPrincipalKey).sort(), expected.Read.map(permissionPrincipalKey).sort());
+};
+function checkBusinessComponentConnection(host, run, signal) {
+  signal?.throwIfAborted();
+  checkIdentity(run);
+  requireValue(isNativeHost(run.host) && matchesMcpEndpoint(run) && same26(host.currentConnection(), connection2(run)), "BusinessComponentConnectionMismatch", "run");
+}
+function resolveCopilotDeploymentBinding(host, run, signal) {
+  checkBusinessComponentConnection(host, run, signal);
+  const currentHash = host.declarationHash(registeredTool(currentCopilotDeploymentTool));
+  requireValue(currentHash !== void 0, "BusinessComponentRegisteredContractMismatch", currentCopilotDeploymentTool);
+  return { toolName: currentCopilotDeploymentTool, contractHash: sha256(currentHash, currentCopilotDeploymentTool) };
+}
+function checkCopilotDeploymentBinding(host, run, binding, signal) {
+  const { toolName, contractHash } = binding;
+  const registered = registeredTool(toolName);
+  requireValue(toolName === currentCopilotDeploymentTool && host !== void 0 || toolName === legacyCopilotDeploymentTool && contractHash === hashes[legacyCopilotDeploymentTool], "BusinessComponentRegisteredContractMismatch", toolName);
+  if (host) {
+    checkBusinessComponentConnection(host, run, signal);
+    requireValue(host.declarationHash(registered), "BusinessComponentRegisteredContractMismatch", toolName);
+  }
+  return registered;
+}
+var NativeBusinessComponentExecutor = class {
+  host;
+  store;
+  prepared = /* @__PURE__ */ new WeakMap();
+  sourceRevalidation = /* @__PURE__ */ new WeakMap();
+  constructor(host, store) {
+    this.host = host;
+    this.store = store;
+  }
+  checkConnection(run, signal) {
+    checkBusinessComponentConnection(this.host, run, signal);
+  }
+  tool(name, run, signal, frozenHash) {
+    if (name === currentCopilotDeploymentTool || name === legacyCopilotDeploymentTool) {
+      requireValue(frozenHash !== void 0, "BusinessComponentRegisteredContractMismatch", name);
+      return checkCopilotDeploymentBinding(this.host, run, { toolName: name, contractHash: frozenHash }, signal);
+    }
+    this.checkConnection(run, signal);
+    const registered = registeredTool(name);
+    requireValue(this.host.declarationHash(registered), "BusinessComponentToolUnavailable", name);
+    requireValue(frozenHash === void 0 || frozenHash === hashes[name], "BusinessComponentRegisteredContractMismatch", name);
+    return registered;
+  }
+  async read(name, args, run, signal) {
+    const tool2 = this.tool(name, run, signal);
+    let response3;
+    try {
+      response3 = await this.host.read(tool2, args, run, signal);
+    } catch (error2) {
+      signal?.throwIfAborted();
+      if (error2 instanceof ProtocolError && error2.code === "PermissionDenied")
+        throw error2;
+      requireValue(false, "BusinessComponentHostReadFailed", name);
+    }
+    this.tool(name, run, signal);
+    requireValue(!isMcpPermissionDenied(response3), "PermissionDenied", name);
+    return response3;
+  }
+  async authorize(context2, intent, signal) {
+    const { run, scope: scope2, actionKey, attempt } = context2;
+    this.checkConnection(run, signal);
+    text(actionKey, "actionKey");
+    requireValue(Number.isSafeInteger(attempt) && attempt > 0, "BusinessComponentInvalidAttempt", "attempt");
+    const request = deepFreeze(structuredClone({ run, scope: scope2, actionKey, attempt, intent }));
+    assertAkAgentSecretFree(request);
+    const target2 = targetOf(request.intent);
+    checkBusinessComponentScope(request.scope);
+    if (target2)
+      checkBusinessComponentScope(target2);
+    const approval = await this.host.approveAction(request, signal);
+    requireValue(approval && same26(approval.run, run) && approval.approvalHash === digest2(request), "BusinessComponentActionNotApproved", "intent");
+    const sourceQuery = request.intent.operation === "QueryAppChatDeployments" && request.intent.sourceCopilotId !== void 0;
+    if (this.host.manageApplication && (sourceQuery || !["List", "Read", "ListDeployments", "QueryAppChatDeployments", "ReconcileSave", "ReconcileDeploymentAccess"].includes(intent.operation))) {
+      let subjectId;
+      for (const app of target2 && !sourceQuery && !same26(request.scope, target2) ? [request.scope, target2] : [request.scope]) {
+        this.checkConnection(run, signal);
+        const manage = await this.host.manageApplication(run, app, signal);
+        if (manage === void 0)
+          continue;
+        requireValue(manage && manage.role === "Manage" && same26(manage.run, run) && same26(manage.scope, app), "BusinessComponentManageUnconfirmed", "scope");
+        const subject = int64(manage.subjectId, "subjectId");
+        requireValue(subjectId === void 0 || subjectId === subject, "BusinessComponentManageSubjectMismatch", "scope");
+        subjectId = subject;
+      }
+    }
+    this.checkConnection(run, signal);
+    return request;
+  }
+  async baseline(context2, componentType, componentId, signal) {
+    const args = { applicationId: context2.scope.applicationId, componentType, componentId: int64(componentId) };
+    const read3 = { run: context2.run, arguments: args, response: await this.read("appbuilder_component_get", args, context2.run, signal) };
+    readBusinessComponentDetail(context2.scope, componentType, componentId, read3);
+    return deepFreeze(structuredClone(read3));
+  }
+  async listComponents(context2, componentType, signal) {
+    requireKind(componentType);
+    const { run, scope: scope2 } = await this.authorize(context2, { operation: "List", componentType }, signal);
+    const response3 = await this.read("appbuilder_component_list", { applicationId: scope2.applicationId, componentType }, run, signal);
+    return deepFreeze(readBusinessComponentSummaries(scope2, response3));
+  }
+  async readComponent(context2, componentType, resourceId, signal) {
+    requireKind(componentType);
+    int64(resourceId);
+    const request = await this.authorize(context2, { operation: "Read", componentType, resourceId }, signal);
+    const read3 = await this.baseline(request, componentType, resourceId, signal);
+    return deepFreeze(readBusinessComponentDetail(request.scope, componentType, resourceId, read3));
+  }
+  async listDeployments(context2, sourceCopilotId, signal) {
+    const filter = sourceCopilotId === void 0 ? {} : { sourceCopilotId: int64(sourceCopilotId) };
+    const { run, scope: scope2 } = await this.authorize(context2, { operation: "ListDeployments", ...filter }, signal);
+    const response3 = await this.read("appbuilder_copilot_deployments_list", { applicationId: scope2.applicationId, ...filter }, run, signal);
+    return deepFreeze(readBusinessCopilotDeployments(scope2, response3, filter.sourceCopilotId));
+  }
+  async queryAppChatDeployments(context2, target2, sourceCopilotId, signal) {
+    const filter = sourceCopilotId === void 0 ? {} : { sourceCopilotId: int64(sourceCopilotId) };
+    const request = await this.authorize(context2, { operation: "QueryAppChatDeployments", target: target2, ...filter }, signal);
+    requireValue(request.intent.operation === "QueryAppChatDeployments", "BusinessComponentDeploymentIntentMismatch", "intent");
+    const destination = request.intent.target;
+    if (filter.sourceCopilotId)
+      await this.baseline(request, "Copilot", filter.sourceCopilotId, signal);
+    const response3 = await this.read("appbuilder_copilot_deployments_list", { applicationId: destination.applicationId, ...filter }, request.run, signal);
+    return deepFreeze(readBusinessCopilotDeployments(destination, response3, filter.sourceCopilotId));
+  }
+  async authorizeStandaloneDeployment(context2, intent, signal) {
+    const request = await this.authorize(context2, { ...intent, operation: "StandaloneDeployment" }, signal);
+    resolveCopilotDeploymentBinding(this.host, request.run, signal);
+    for (const name of ["appbuilder_component_get", "appbuilder_component_permissions_get", "appbuilder_component_permissions_apply"])
+      this.tool(name, request.run, signal);
+    requireValue(request.intent.operation === "StandaloneDeployment", "BusinessComponentDeploymentIntentMismatch", "intent");
+    const { target: target2, deploymentId, resourceId } = request.intent;
+    if (!deploymentId) {
+      const response3 = await this.read("appbuilder_copilot_deployments_list", { applicationId: target2.applicationId, sourceCopilotId: resourceId }, request.run, signal);
+      const deployments = readBusinessCopilotDeployments(target2, response3, resourceId);
+      requireValue(deployments.items.length === 0, "AppChatExistingDeploymentIdRequired", "deploymentId");
+      requireValue(deployments.isComplete, "AppChatDeploymentInventoryIncomplete", "deploymentId");
+    }
+  }
+  async restoreClaimedAction(run, actionKey, requestHash) {
+    this.checkConnection(run);
+    return this.store.restoreClaimed(run, actionKey, requestHash);
+  }
+  async ids(run, count, signal) {
+    if (!count)
+      return [];
+    const response3 = await this.read("utils_generate_ids", { count }, run, signal);
+    try {
+      return decodeBusinessIdAllocation(response3, count);
+    } catch {
+      requireValue(false, "BusinessComponentAllocationMismatch", "allocation");
+    }
+  }
+  async prepareSave(context2, intent, build, signal) {
+    requireKind(intent.componentType);
+    const request = await this.authorize(context2, intent, signal);
+    const approved = request.intent;
+    requireValue(approved.operation === "Create" || approved.operation === "Update", "BusinessComponentSaveIntentMismatch", "operation");
+    const { componentType, childCount, operation: operation4, knowledgeSourceIds } = approved;
+    const knowledgeCreate = componentType === "Knowledge" && operation4 === "Create";
+    const childrenKey = componentType === "Knowledge" ? "Datas" : componentType === "CustomService" ? null : "Components";
+    const plan2 = operation4 === "Update" ? approved.agentUpdatePlan : void 0;
+    const maxChildren = componentType === "Knowledge" ? 50 : childrenKey && (operation4 === "Create" || plan2) ? 999 : 0;
+    requireValue((knowledgeCreate ? approved.enabledKnowledge === true : !Object.hasOwn(approved, "enabledKnowledge")) && (!plan2 || childrenKey === "Components" && plan2.AddedComponents?.length === childCount) && (knowledgeSourceIds === void 0 || componentType === "Knowledge" && Array.isArray(knowledgeSourceIds) && new Set(knowledgeSourceIds).size === knowledgeSourceIds.length && knowledgeSourceIds.every(function(id2) {
+      return int64(id2);
+    })) && Number.isInteger(childCount) && childCount >= 0 && childCount <= maxChildren, "BusinessComponentSaveIntentMismatch", "intent");
+    const { run, scope: scope2 } = request;
+    const resourceManifestHash = context2.catalog.lock?.manifestSha256;
+    const contract3 = { run, componentType, response: await this.read("appbuilder_component_contract", { componentType }, run, signal) };
+    const schemaHash2 = contentHash(readBusinessComponentContract(contract3.response, componentType));
+    const allocated = await this.ids(run, childCount + (operation4 === "Create" ? 1 : 0), signal);
+    const resourceId = operation4 === "Create" ? int64(allocated.shift()) : int64(approved.resourceId);
+    requireValue(resourceId !== scope2.applicationId && !allocated.includes(resourceId) && !allocated.includes(scope2.applicationId), "BusinessComponentAllocationMismatch", "allocation");
+    const baseline = operation4 === "Update" ? await this.baseline(request, componentType, resourceId, signal) : void 0;
+    const prior = baseline && readBusinessComponentDetail(scope2, componentType, resourceId, baseline);
+    const call = await build(deepFreeze({ resourceId, childIds: allocated, contract: contract3, ...baseline ? { baseline } : {} }));
+    const action = call.action;
+    requireValue(action.operation === operation4 && action.resourceId === resourceId && action.arguments.componentType === componentType && action.schemaHash === schemaHash2 && action.baselineHash === (prior && contentHash(prior)) && action.agentUpdatePlanHash === (plan2 && digest2(plan2)) && action.resourceManifestHash === resourceManifestHash, "BusinessComponentSaveIntentMismatch", "prepared");
+    if (childrenKey) {
+      const records = function(value) {
+        return (value?.[childrenKey] ?? []).map(function(item) {
+          return object(item, childrenKey);
+        });
+      };
+      const sources = records(action.arguments.detail), existing = records(prior);
+      const oldIds = new Set(existing.map(function(item) {
+        return item.ID;
+      }));
+      requireValue(same26(sources.map(function(item) {
+        return item.ID;
+      }).filter(function(id2) {
+        return !oldIds.has(id2);
+      }).sort(), [...allocated].sort()), "BusinessComponentAllocationMismatch", childrenKey);
+      if (componentType === "Knowledge") {
+        const effective = new Set(sources.map(function(source3) {
+          return int64(source3.Source, "source.Source");
+        }));
+        requireValue(existing.every(function(source3) {
+          return effective.has(int64(source3.Source, "baseline.Source"));
+        }), "BusinessKnowledgeSourceRemoved", childrenKey);
+        if (knowledgeSourceIds !== void 0) {
+          const expected = /* @__PURE__ */ new Set([...knowledgeSourceIds.map(function(id2) {
+            return int64(id2);
+          }), ...existing.map(function(source3) {
+            return int64(source3.Source);
+          })]);
+          requireValue(same26([...effective].sort(), [...expected].sort()), "BusinessKnowledgeSourceScopeMismatch", childrenKey);
+        }
+      }
+    }
+    return this.register(call, request);
+  }
+  async prepareAgentArtifact(context2, intent, resolveArtifact, signal) {
+    var _this = this;
+    const approved = deepFreeze(structuredClone(intent));
+    requireValue(approved.componentType === "AIAgent" || approved.componentType === "Copilot", "BusinessComponentSaveIntentMismatch", "intent");
+    const validation = this.host.agentValidation;
+    requireValue(validation, "BusinessAgentHostValidationUnavailable", "agentValidation");
+    const validateBindings = validation.validateBindings, updatePlanPrimitives = validation.updatePlanPrimitives;
+    const checkValidation = function() {
+      _this.checkConnection(context2.run, signal);
+      requireValue(_this.host.agentValidation === validation && validation.validateBindings === validateBindings && validation.updatePlanPrimitives === updatePlanPrimitives, "BusinessAgentHostValidationChanged", "agentValidation");
+    };
+    const trustedValidation = { updatePlanPrimitives, validateBindings: async function(...args) {
+      checkValidation();
+      const [, definition, baseline, bindingSignal] = args;
+      const variableTypes = function(draft) {
+        return ["InputVariables", "OutputVariables"].map(function(direction) {
+          return (draft?.[direction] ?? []).filter(function(item) {
+            return item?.Id;
+          }).map(function(item) {
+            return [item.Id, item.Type];
+          });
+        });
+      };
+      const variablesChanged = baseline !== null && !same26(variableTypes(definition.Draft), variableTypes(baseline.Draft));
+      for (const component of definition.Components ?? []) {
+        if (!component)
+          continue;
+        const original = baseline?.Components?.find(function(item) {
+          return item?.ID === component.ID;
+        });
+        if (original && original.Source === component.Source && original.Settings.getRawText() === component.Settings.getRawText() && (component.Type !== 2 || !variablesChanged))
+          continue;
+        if (component.Type === 2 && component.SubType === 1) {
+          const settings2 = nativeNodeObject(component.Settings);
+          requireValue(settings2, "BusinessAgentToolSourceValidationUnavailable", "Components.Settings");
+          const sourceData = object(JSON.parse(component.Settings.getProperty("Data").getRawText()), "Components.Settings.Data");
+          const componentId2 = int64(sourceData.Value, "Components.Settings.Data.Value");
+          requireValue(typeof sourceData.AppID === "number" && Number.isSafeInteger(sourceData.AppID) && sourceData.AppID > 0, "BusinessAgentSourceScopeInvalid", "Components.Settings.Data.AppID");
+          const scope3 = { applicationId: int64(sourceData.ListSetID), listSetId: int64(sourceData.ListSetID), appId: sourceData.AppID };
+          const readArgs2 = { applicationId: scope3.applicationId, componentType: "AIAgent", componentId: componentId2 };
+          const response4 = await _this.read("appbuilder_component_get", readArgs2, context2.run, bindingSignal);
+          const detail = readBusinessComponentDetail(scope3, "AIAgent", componentId2, { arguments: readArgs2, response: response4 });
+          const sourceSchema2 = native_agent_copilot_generated_default.nativeSchemas.AIAgent;
+          const source3 = nativeDefinition(decodeAkAgentCarrier(detail, "AIAgent", sourceSchema2), "AIAgent", sourceSchema2);
+          const initialized = completeNativeAkAgentSelectedSourceBindings(prepareCompleteNativeAkAgentSelectedSource(settings2), source3, { appId: scope3.appId, listSetId: scope3.listSetId }, /* @__PURE__ */ new Map());
+          const runType = component.Settings.tryGetProperty("runType");
+          if (runType?.valueKind === "String" && runType.getString() === "2")
+            initialized.delete("Outputs");
+          requireValue(nativeJsonNodeDeepEquals(component.Settings, initialized), "BusinessAgentSourceBindingsInvalid", "Components.Settings");
+          continue;
+        }
+        if (component.Type === 2 && [3, 4, 5, 6].includes(component.SubType)) {
+          const settings2 = nativeNodeObject(component.Settings);
+          requireValue(settings2, "BusinessAgentToolSourceValidationUnavailable", "Components.Settings");
+          const source3 = object(JSON.parse(component.Settings.getProperty("Data").getRawText()), "Components.Settings.Data");
+          const listId = int64(source3.Value, "Components.Settings.Data.Value");
+          requireValue(source3.AppID === context2.scope.appId && source3.ListSetID === context2.scope.listSetId, "BusinessAgentListSourceInvalid", "Components.Settings.Data");
+          const response4 = await _this.read("appbuilder_list_metadata_get", { applicationId: context2.scope.applicationId, listId }, context2.run, bindingSignal);
+          const body = object(parseMcpBody(response4), "metadata"), data3 = object(body.Data, "metadata.Data");
+          requireValue(body.Status === 0 && data3.ListId === listId && data3.ListSetId === context2.scope.listSetId && data3.AppId === context2.scope.appId && data3.Type === 1 && Array.isArray(data3.Fields), "BusinessAgentListSourceInvalid", "metadata");
+          const write = component.SubType !== 3;
+          requireValue(!write || data3.ReadOnly === false, "BusinessAgentListReadOnlyOrUnknown", "metadata.ReadOnly");
+          const fields = data3.Fields.map(function(item) {
+            const entry = object(item, "field"), field = object(entry.Definition, "field.Definition");
+            if (field.ListID !== listId || field.Status !== 1)
+              return null;
+            requireValue(!write || typeof entry.ReadOnly === "boolean", "BusinessAgentFieldReadOnlyUnknown", "field.ReadOnly");
+            return {
+              FieldID: null,
+              FieldName: text(field.FieldName, "FieldName"),
+              InternalName: null,
+              Type: text(field.Type, "Type"),
+              DisplayName: text(field.DisplayName, "DisplayName"),
+              IsUnique: false,
+              IsSystem: false,
+              ReadOnly: entry.ReadOnly === true,
+              Rules: new NativeJsonElement("{}"),
+              DefaultValue: null
+            };
+          }).filter(function(field) {
+            return field !== null;
+          });
+          const metadata2 = {
+            AppId: context2.scope.appId,
+            ListSetId: context2.scope.listSetId,
+            ListId: listId,
+            Title: null,
+            Type: 1,
+            TypeName: null,
+            ReadOnly: false,
+            Fields: fields,
+            ObjectIndex: null,
+            LayoutView: null,
+            IsVerRecord: false
+          };
+          const initialized = initializeCompleteNativeAkAgentListBindings(settings2, metadata2, component.SubType);
+          requireValue(nativeJsonNodeDeepEquals(component.Settings, initialized), "BusinessAgentListNotInitialized", "Components.Settings");
+          continue;
+        }
+        if (component.Type === 2 && component.SubType === 11) {
+          const settings2 = nativeNodeObject(component.Settings);
+          const mode = component.Settings.tryGetProperty("generateMode");
+          const templates = component.Settings.tryGetProperty("templateFiles");
+          requireValue(settings2 && mode?.valueKind === "String" && mode.getString() === "generate" && (templates === void 0 || templates.valueKind === "Null" || templates.valueKind === "Array" && templates.getArrayLength() === 0), "BusinessAgentToolSourceValidationUnavailable", "Components");
+          const initialized = initializeCompleteNativeAkAgentDocumentSettings(settings2, function() {
+            throw new ProtocolError("BusinessAgentToolSourceValidationUnavailable", "Components");
+          });
+          requireValue(nativeJsonNodeDeepEquals(component.Settings, initialized), "BusinessAgentDocumentNotInitialized", "Components.Settings");
+          continue;
+        }
+        requireValue(component.Type === 1, "BusinessAgentToolSourceValidationUnavailable", "Components");
+        const settings = object(JSON.parse(component.Settings.getRawText()), "Components.Settings");
+        const match = typeof settings.Category === "string" ? settings.Category.match(/^(\d+)_(\d+)$/) : null;
+        requireValue(match && Number.isSafeInteger(Number(match[1])) && Number(match[1]) > 0, "BusinessAgentKnowledgeScopeInvalid", "Components.Settings.Category");
+        const scope2 = { applicationId: int64(match[2]), listSetId: int64(match[2]), appId: Number(match[1]) };
+        const componentId = int64(component.Source, "Components.Source");
+        const readArgs = { applicationId: scope2.applicationId, componentType: "Knowledge", componentId };
+        const response3 = await _this.read("appbuilder_component_get", readArgs, context2.run, bindingSignal);
+        readBusinessComponentDetail(scope2, "Knowledge", componentId, { arguments: readArgs, response: response3 });
+      }
+      await validateBindings.apply(validation, args);
+      checkValidation();
+    } };
+    let revalidate;
+    const call = await this.prepareSave(context2, approved, async function(inputs2) {
+      const { resourceId, contract: contract3, baseline } = inputs2;
+      requireValue(approved.operation === "Create" || baseline, "BusinessComponentBaselineRequiredForUpdate", "baseline");
+      const original = approved.operation === "Update" ? { operation: "Update", baseline, plan: approved.agentUpdatePlan } : { operation: "Create" };
+      const artifact = deepFreeze(structuredClone(await resolveArtifact(inputs2, signal)));
+      checkValidation();
+      const validateModel = async function(modelSignal) {
+        if (approved.operation !== "Create")
+          return;
+        const carrier2 = object(artifact, "artifact");
+        requireValue(typeof carrier2.Draft === "string", "BusinessAgentArtifactInvalid", "Draft");
+        const draft = object(JSON.parse(carrier2.Draft), "Draft");
+        const model = object(draft.Model, "Draft.Model");
+        const response3 = await _this.read("appbuilder_component_contract", { componentType: approved.componentType, includeModelOptions: true }, context2.run, modelSignal);
+        requireValue(response3.isError !== true, "AkAgentModelOptionsUnavailable", "contract");
+        const body = parseMcpBody(response3);
+        requireValue(object(body, "contract").Type === approved.componentType, "AkAgentModelOptionsUnavailable", "contract.Type");
+        validateHostModelOptions(model, body);
+      };
+      await validateModel(signal);
+      const input2 = { ...original, kind: approved.componentType, resourceId, contract: contract3, artifact };
+      const prepared2 = await prepareScopedNativeAgentArtifact(context2, input2, trustedValidation, signal);
+      revalidate = async function(submitSignal) {
+        await validateModel(submitSignal);
+        const fresh = await prepareScopedNativeAgentArtifact(context2, input2, trustedValidation, submitSignal);
+        requireValue(fresh.requestHash === prepared2.requestHash, "BusinessAgentSourceChanged", "artifact");
+      };
+      return prepared2;
+    }, signal);
+    requireValue(revalidate, "BusinessAgentHostValidationUnavailable", "agentValidation");
+    this.sourceRevalidation.set(call, revalidate);
+    return call;
+  }
+  /** The host approves the exact template hash; allocated IDs are substituted only after approval. */
+  async prepareAgentArtifactTemplate(context2, intent, template, signal) {
+    const fixed = deepFreeze(structuredClone(template));
+    assertJson(fixed);
+    const approved = { ...intent, artifactTemplateHash: digest2(fixed) };
+    return this.prepareAgentArtifact(context2, approved, async function({ resourceId, childIds }) {
+      const artifact = structuredClone(object(fixed, "artifactTemplate"));
+      requireValue(artifact.ID === (intent.operation === "Create" ? "@allocated:root" : resourceId), "BusinessAgentTemplateIdentityMismatch", "artifactTemplate.ID");
+      artifact.ID = resourceId;
+      requireValue(Array.isArray(artifact.Components), "BusinessAgentTemplateInvalid", "artifactTemplate.Components");
+      const used = /* @__PURE__ */ new Set();
+      for (const value of artifact.Components) {
+        const component = object(value, "artifactTemplate.Components");
+        if (typeof component.ID !== "string" || !component.ID.startsWith("@allocated:"))
+          continue;
+        const indexText = component.ID.slice("@allocated:".length);
+        requireValue(/^(0|[1-9]\d*)$/.test(indexText), "BusinessAgentTemplateAllocationMismatch", "Components.ID");
+        const index = Number(indexText);
+        requireValue(Number.isSafeInteger(index) && index < childIds.length && !used.has(index), "BusinessAgentTemplateAllocationMismatch", "Components.ID");
+        component.ID = childIds[index];
+        used.add(index);
+      }
+      requireValue(used.size === childIds.length, "BusinessAgentTemplateAllocationMismatch", "Components.ID");
+      assertJson(artifact);
+      return artifact;
+    }, signal);
+  }
+  async prepareDefinition(context2, intent, resolveEditorResult, signal) {
+    return this.prepareSave(context2, intent, async function(inputs2) {
+      const { resourceId, childIds, contract: contract3, baseline } = inputs2;
+      const { kind, ...result } = await resolveEditorResult(inputs2, signal);
+      requireValue(kind === contract3.componentType, "BusinessComponentSaveIntentMismatch", "editor");
+      const original = baseline ? { operation: "Update", baseline } : { operation: "Create" };
+      if (kind === "Knowledge" && "edit" in result)
+        return prepareScopedKnowledgeSave(context2, {
+          ...result,
+          ...original,
+          resourceId,
+          allocatedSourceIds: childIds,
+          contract: contract3
+        }, signal);
+      if (kind === "CustomService" && "artifact" in result)
+        return prepareScopedCustomServiceSave(context2, {
+          ...result,
+          ...original,
+          resourceId,
+          contract: contract3
+        }, signal);
+      if ((kind === "AIAgent" || kind === "Copilot") && baseline && "edits" in result)
+        return prepareScopedAkAgentSave(context2, { operation: "Update", kind, baseline, resourceId, edits: result.edits }, contract3, signal);
+      if ((kind === "AIAgent" || kind === "Copilot") && !baseline && "definition" in result && result.definition.kind === kind) {
+        requireValue(result.definition.kind !== "Copilot" || !result.definition.modelSelection, "BusinessAgentHostArtifactRequired", "modelSelection");
+        return prepareScopedAkAgentSave(context2, { operation: "Create", resourceId, definition: result.definition }, contract3, signal);
+      }
+      requireValue(false, "BusinessComponentSaveIntentMismatch", "editor");
+    }, signal);
+  }
+  async preparePublish(context2, componentType, resourceId, afterSave, signal) {
+    requireValue(["AIAgent", "Copilot", "CustomService"].includes(componentType), "BusinessComponentNotPublishable", "componentType");
+    int64(resourceId);
+    const request = await this.authorize(context2, {
+      operation: "Publish",
+      componentType,
+      resourceId,
+      ...afterSave ? { afterSave: afterSave.requestHash } : {}
+    }, signal);
+    if (afterSave) {
+      const call2 = prepareBusinessComponentPublishAfterSave(context2, componentType, resourceId, afterSave);
+      const receipt = await this.store.lookup(afterSave);
+      requireValue(receipt?.status === "ReadVerified" || receipt?.status === "Acknowledged", "BusinessComponentSaveDependencyUnverified", "afterSave");
+      return this.register(call2, request);
+    }
+    const call = prepareScopedBusinessComponentPublish(context2, componentType, resourceId, await this.baseline(context2, componentType, resourceId, signal));
+    return this.register(call, request);
+  }
+  async confirmedDisabled(context2, resourceId, target2, disabled) {
+    const action = disabled.action;
+    requireValue(same26(disabled.run, context2.run) && same26(disabled.scope, context2.scope) && disabled.actionKey !== context2.actionKey && action.operation === "Deploy" && action.resourceId === resourceId && action.arguments.status === "Disabled" && action.arguments.sourceApplicationId === context2.scope.applicationId && action.arguments.sourceCopilotId === resourceId && action.arguments.targetApplicationId === target2.applicationId && action.targetAppId === target2.appId, "BusinessComponentDeploymentDependencyMismatch", "disabled");
+    const receipt = await this.store.lookup(disabled);
+    requireValue(receipt?.status === "Deployed" && receipt.deploymentStatus === "Disabled", "BusinessComponentDisabledUnverified", "disabled");
+    return { deploymentId: receipt.deploymentId, sourceHash: action.baselineHash };
+  }
+  async prepareDeploymentAccess(context2, resourceId, target2, disabled, access2, signal) {
+    const { deploymentId, sourceHash: sourceHash2 } = await this.confirmedDisabled(context2, resourceId, target2, disabled);
+    const request = await this.authorize(context2, {
+      operation: "ConfigureDeploymentAccess",
+      resourceId,
+      deploymentId,
+      target: target2,
+      disabledRequestHash: disabled.requestHash,
+      access: access2
+    }, signal);
+    const intent = request.intent;
+    requireValue(intent.operation === "ConfigureDeploymentAccess", "BusinessComponentDeploymentIntentMismatch", "intent");
+    const snapshot = await this.readDeploymentAccess(request.run, intent, signal);
+    const configuration2 = prepareComponentPermissionChanges(snapshot, { Mode: intent.access.Mode, Read: intent.access.Read });
+    requireValue(configuration2.Type === "DeploymentAccess" && accessMatches(configuration2, intent.access), "CopilotDeploymentAccessUnconfirmed", "access");
+    return this.register(bindCopilotDeploymentAccess(request, {
+      resourceId,
+      targetAppId: target2.appId,
+      baselineHash: sourceHash2,
+      disabledRequestHash: disabled.requestHash,
+      permissionBaselineHash: digest2(snapshot),
+      arguments: {
+        applicationId: intent.target.applicationId,
         component: "CopilotDeployment",
-        componentId: receipt.deploymentId,
+        componentId: deploymentId,
         configuration: configuration2
       }
-    }));
-    return deepFreeze({ action: call, permissionPreparation: prepared2 });
+    }), request);
   }
-  async prepareDeploymentEnable(raw2) {
-    const ctx = deploymentContext(raw2, this.catalog), id2 = int64(raw2.resourceId, "resourceId"), target2 = object(raw2.target, "target");
-    const disabled = object(raw2.disabledAction, "disabledAction");
-    const accessReadback = response2(need(raw2.accessReadback, "accessReadback"), "accessReadback");
-    const { disabledResponse, disabledOutcome } = await this.confirmedDisabled(disabled, raw2.disabledResponse);
-    const source3 = deploymentSource(raw2, ctx);
-    if (raw2.preserveAccess !== void 0) {
-      requireValue(raw2.accessAction === void 0 && raw2.permissionPreparation === void 0, "CopilotDeploymentStageMismatch", "preserveAccess");
-      const preserveAccess = exact(raw2.preserveAccess, ["Type", "Mode", "Read"], [], "preserveAccess");
-      return this.store.prepare(prepareScopedCopilotDeployment(ctx, id2, source3, target2, {
-        status: "Enabled",
-        disabled: { call: disabled, claimedRequestHash: disabled.requestHash, response: disabledResponse },
-        access: { run: ctx.run, preserveAccess, readback: accessReadback }
-      }, this.deploymentBinding(ctx.run, raw2.availableHostTools)));
+  async prepareEnableDeployment(context2, resourceId, target2, disabled, accessAction, signal) {
+    requireValue(accessAction.action.operation === "ConfigureDeploymentAccess", "BusinessComponentAccessDependencyMismatch", "access");
+    return this.prepareDeployment(context2, resourceId, target2, { disabled, accessAction }, signal);
+  }
+  async prepareDeployment(context2, resourceId, target2, option, signal) {
+    let intent;
+    let stage;
+    let disabledSourceHash;
+    if (option && "disabled" in option) {
+      const { disabled, accessAction } = option;
+      const { deploymentId, sourceHash: sourceHash2 } = await this.confirmedDisabled(context2, resourceId, target2, disabled);
+      disabledSourceHash = sourceHash2;
+      const action = accessAction?.action;
+      requireValue(action?.operation === "ConfigureDeploymentAccess" && same26(accessAction.run, context2.run) && same26(accessAction.scope, context2.scope) && accessAction.actionKey !== context2.actionKey && action.resourceId === resourceId && action.disabledRequestHash === disabled.requestHash && action.baselineHash === sourceHash2 && action.arguments.componentId === deploymentId && action.arguments.applicationId === target2.applicationId && action.targetAppId === target2.appId, "BusinessComponentAccessDependencyMismatch", "access");
+      const access2 = action.arguments.configuration;
+      const result = await this.store.lookup(accessAction);
+      requireValue(result?.status === "Applied" || result?.status === "AccessReadVerified", "BusinessComponentAccessDependencyUnverified", "access");
+      intent = {
+        operation: "EnableDeployment",
+        resourceId,
+        deploymentId,
+        target: target2,
+        disabledRequestHash: disabled.requestHash,
+        access: access2,
+        accessRequestHash: accessAction.requestHash
+      };
+    } else {
+      const published = option && "afterPublish" in option ? option.afterPublish : void 0;
+      const deploymentId = option && "existingDeploymentId" in option ? int64(option.existingDeploymentId, "deploymentId") : void 0;
+      if (published) {
+        const action = published.action;
+        requireValue(same26(published.run, context2.run) && same26(published.scope, context2.scope) && published.actionKey !== context2.actionKey && action.operation === "Publish" && action.arguments.kind === "Copilot" && action.resourceId === resourceId, "BusinessComponentPublicationDependencyMismatch", "afterPublish");
+        const receipt = await this.store.lookup(published);
+        requireValue(receipt?.status === "Published", "BusinessComponentPublicationDependencyUnverified", "afterPublish");
+      }
+      intent = {
+        operation: "DeployDisabled",
+        resourceId,
+        target: target2,
+        ...published ? { afterPublish: published.requestHash } : {},
+        ...deploymentId ? { deploymentId } : {}
+      };
     }
-    const accessAction = object(raw2.accessAction, "accessAction");
-    const prepared2 = object(raw2.permissionPreparation, "permissionPreparation");
-    const detail = readBusinessComponentDetail(ctx.scope, "Copilot", id2, source3);
-    const appliedAccess = accessAction.action;
-    const accessArguments = appliedAccess.arguments;
-    requireValue(accessAction.toolName === "appbuilder_component_permissions_apply" && appliedAccess.operation === "ConfigureDeploymentAccess" && appliedAccess.resourceId === id2 && appliedAccess.targetAppId === target2.appId && appliedAccess.disabledRequestHash === disabled.requestHash && accessArguments.applicationId === target2.applicationId && accessArguments.component === "CopilotDeployment" && accessArguments.componentId === disabledOutcome.deploymentId && appliedAccess.baselineHash === contentHash(detail) && appliedAccess.permissionBaselineHash === contentHash(prepared2.baseline) && prepared2.target.Component === "CopilotDeployment" && prepared2.target.ID === disabledOutcome.deploymentId && prepared2.target.AppID === target2.appId && prepared2.target.ListSetID === target2.listSetId && contentHash(accessArguments) === contentHash(prepared2.arguments), "BusinessComponentAccessDependencyMismatch", "accessAction");
-    const accessOutcome = await this.store.lookup(accessAction);
-    requireValue(accessOutcome?.status === "Applied" || accessOutcome?.status === "AccessReadVerified", "BusinessComponentAccessDependencyUnverified", "accessAction");
-    const compare2 = compareNativeComponentPermissionReadback(prepared2, accessReadback);
-    requireValue(compare2.matched, "CopilotDeploymentAccessUnconfirmed", "accessReadback");
-    const binding = this.deploymentBinding(ctx.run, raw2.availableHostTools);
-    const call = prepareScopedCopilotDeployment(ctx, id2, source3, target2, {
-      status: "Enabled",
-      disabled: {
-        call: disabled,
-        claimedRequestHash: disabled.requestHash,
-        response: disabledResponse
-      },
-      access: { run: ctx.run, prepared: prepared2, readback: accessReadback }
-    }, binding);
-    return this.store.prepare(call);
+    const request = await this.authorize(context2, intent, signal);
+    if (request.intent.operation === "EnableDeployment") {
+      await this.verifyAccess(request.run, request.intent, signal);
+      stage = { deploymentId: request.intent.deploymentId, access: request.intent.access };
+    }
+    requireValue(request.intent.operation === "DeployDisabled" || request.intent.operation === "EnableDeployment", "BusinessComponentDeploymentIntentMismatch", "action");
+    if (request.intent.operation === "DeployDisabled" && request.intent.deploymentId)
+      stage = { deploymentId: request.intent.deploymentId };
+    const binding = resolveCopilotDeploymentBinding(this.host, request.run, signal);
+    const call = bindCopilotDeployment(request, resourceId, await this.baseline(request, "Copilot", resourceId, signal), request.intent.target, stage, binding);
+    this.tool(call.toolName, request.run, signal, call.action.contractHash);
+    requireValue(!disabledSourceHash || call.action.baselineHash === disabledSourceHash, "BusinessComponentBaselineChanged", "source");
+    return this.register(call, request);
   }
-  claim(run, actionKey, requestHash, _freshBaselineResponse, freshModelContractResponse, availableHostTools) {
-    return this.store.claim(run, actionKey, requestHash, async (call) => {
-      requireCliSourceFree(call);
-      if (call.action.operation === "Create" && call.action.arguments.componentType === "Copilot") {
-        const draft = object(JSON.parse(String(call.action.arguments.detail.Draft)), "Draft");
-        const model = object(draft.Model, "Model");
-        if (model.Id !== "default" || model.Type !== "" || model.ConnectionId !== "" || model.Temperature != null) {
-          requireValue(freshModelContractResponse !== void 0, "AkAgentModelOptionsUnavailable", "freshModelContractResponse");
-          const fresh = response2(freshModelContractResponse, "freshModelContractResponse");
-          requireValue(fresh.isError !== true, "AkAgentModelOptionsUnavailable", "freshModelContractResponse");
-          readBusinessComponentContract(fresh, "Copilot");
-          const body = parseMcpBody(fresh);
-          requireValue(object(body, "contract").Type === "Copilot", "AkAgentSaveContractMismatch", "contract");
-          validateHostModelOptions(model, body);
-        }
-      }
-      if (call.action.operation === "Deploy") {
-        const { toolName } = call;
-        requireValue(toolName === currentCopilotDeploymentTool, "BusinessComponentRegisteredContractMismatch", toolName);
-        const inventory = this.deploymentRegistry ? void 0 : deploymentToolInventory(availableHostTools);
-        if (call.action.bindingEvidence === "WireContract") {
-          requireValue(!this.deploymentRegistry && toolName === currentCopilotDeploymentTool && inventory?.has(toolName) && call.action.contractHash === copilotDeploymentWireHash, "BusinessComponentRegisteredContractMismatch", toolName);
-          return;
-        }
-        requireValue(inventory === void 0 || inventory.has(toolName), "BusinessComponentRegisteredContractMismatch", toolName);
-        checkCopilotDeploymentBinding(this.deploymentRegistry, run, { toolName, contractHash: call.action.contractHash });
-        return;
-      }
-      if (call.action.operation !== "Publish" && call.action.operation !== "Update")
-        return;
-      if (call.action.operation === "Publish" && call.action.saveSource) {
-        const { action, scope: scope2, attempt } = call;
-        const save = await this.confirmedSave(run, action.saveSource.actionKey, action.saveSource.requestHash);
-        const expected = prepareBusinessComponentPublishAfterSave({ run, scope: scope2, actionKey, attempt }, action.arguments.kind, action.resourceId, save);
-        requireValue(same26(call, expected), "BusinessComponentSaveDependencyMismatch", "afterSave");
-        return;
-      }
+  async readDeploymentAccess(run, intent, signal) {
+    const target2 = accessTarget(intent);
+    exact(intent.access, ["Type", "Mode", "Read"], [], "access");
+    requireValue(intent.access.Type === "DeploymentAccess" && Array.isArray(intent.access.Read), "CopilotDeploymentAccessUnconfirmed", "access");
+    for (const principal of intent.access.Read)
+      exact(principal, ["Kind"], ["ID", "Ref", "GroupScope", "GroupApplication", "Name"], "access.Read");
+    validatePermissionConfiguration(target2, intent.access);
+    const response3 = await this.read("appbuilder_component_permissions_get", {
+      applicationId: intent.target.applicationId,
+      component: target2.Component,
+      componentId: target2.ID
+    }, run, signal);
+    let snapshot;
+    try {
+      snapshot = object(parseMcpBody(response3), "permissions");
+    } catch {
+      requireValue(false, "CopilotDeploymentAccessUnconfirmed", "access");
+    }
+    assertAkAgentSecretFree(snapshot);
+    validateComponentPermissionSnapshot(target2, snapshot, false);
+    exact(snapshot.Configuration, ["Type", "Mode", "Read"], [], "permissions.Configuration");
+    return snapshot;
+  }
+  async verifyAccess(run, intent, signal) {
+    const { Configuration: current } = await this.readDeploymentAccess(run, intent, signal);
+    requireValue(current.Type === "DeploymentAccess" && accessMatches(current, intent.access), "CopilotDeploymentAccessUnconfirmed", "access");
+  }
+  register(call, request) {
+    requireValue(isPreparedScopedBusinessAction(call) && same26(call.scope, request.scope) && call.actionKey === request.actionKey && call.attempt === request.attempt, "BusinessComponentNotPrepared", "action");
+    checkScopedBusinessAction(call, request.run, call.requestHash);
+    this.prepared.set(call, request);
+    return call;
+  }
+  async submit(call, signal) {
+    var _this = this;
+    const request = this.prepared.get(call);
+    requireValue(request, "BusinessComponentNotPrepared", "action");
+    const { run, intent } = request, { action } = call;
+    requireValue(action.operation !== "Deploy" || action.bindingEvidence === void 0, "BusinessComponentRegisteredContractMismatch", call.toolName);
+    requireValue(!await this.store.lookup(call), "BusinessComponentAlreadyClaimed", "action");
+    await this.authorize(request, intent, signal);
+    const toolName = this.tool(call.toolName, run, signal, action.contractHash);
+    const permit = await this.host.confirmWrite(toolName, call, signal);
+    requireValue(permit && same26(permit.run, run) && permit.requestHash === call.requestHash, "BusinessComponentPermitMismatch", "action");
+    if (intent.operation === "EnableDeployment")
+      await this.verifyAccess(run, intent, signal);
+    await this.sourceRevalidation.get(call)?.(signal);
+    this.tool(call.toolName, run, signal, action.contractHash);
+    return this.store.dispatch(call, async function() {
+      _this.tool(call.toolName, run, signal, action.contractHash);
+      const response3 = await permit.invoke(signal);
+      _this.checkConnection(run, signal);
+      return observeScopedBusinessComponentResponse(call, run, call.requestHash, response3);
     });
   }
-  async reconcileSave(run, actionKey, requestHash, freshBaselineResponse) {
-    const call = await this.store.restoreClaimed(run, actionKey, requestHash);
-    if (!call)
-      return null;
-    if (call.action.operation === "Deploy")
-      return this.store.reconcileDeployment(call, freshBaselineResponse);
-    if (call.action.operation !== "Create" && call.action.operation !== "Update")
-      requireValue(false, "BusinessComponentReadbackUnsupported", "action");
+  async reconcileSave(context2, call, signal) {
+    const { action } = call;
+    if (action.operation === "Deploy") {
+      checkScopedBusinessAction(call, context2.run, call.requestHash);
+      requireValue(same26(context2.scope, call.scope) && context2.actionKey !== call.actionKey, "BusinessComponentReadbackUnsupported", "action");
+      const { targetApplicationId: applicationId, sourceCopilotId } = action.arguments;
+      const target2 = { applicationId, listSetId: applicationId, appId: action.targetAppId };
+      const { run } = await this.authorize(context2, {
+        operation: "ReconcileDeployment",
+        resourceId: action.resourceId,
+        target: target2,
+        requestHash: call.requestHash
+      }, signal);
+      const current2 = await this.store.lookup(call);
+      requireValue(current2, "BusinessComponentClaimMissing", "action");
+      if (current2.status !== "Unknown" || !("pendingDeploymentId" in current2))
+        return current2;
+      const deploymentsResponse = await this.read("appbuilder_copilot_deployments_list", { applicationId, sourceCopilotId }, run, signal);
+      const permissionsResponse = await this.read("appbuilder_component_permissions_get", { applicationId, component: "CopilotDeployment", componentId: int64(current2.pendingDeploymentId) }, run, signal);
+      const evidence = { deploymentsResponse, permissionsResponse };
+      assertJson(evidence);
+      return this.store.reconcileDeployment(call, evidence);
+    }
+    requireValue((action.operation === "Create" || action.operation === "Update") && same26(context2.scope, call.scope) && context2.actionKey !== call.actionKey, "BusinessComponentReadbackUnsupported", "action");
+    const { componentType } = action.arguments;
+    checkScopedBusinessAction(call, context2.run, call.requestHash);
+    await this.authorize(context2, { operation: "ReconcileSave", componentType, resourceId: action.resourceId, requestHash: call.requestHash }, signal);
     const current = await this.store.lookup(call);
     requireValue(current, "BusinessComponentClaimMissing", "action");
     if (current.status !== "Unknown")
       return current;
-    const kind = call.action.arguments.componentType, resourceId = call.action.resourceId;
-    const read3 = scopedRead2({ run, scope: call.scope, actionKey, attempt: call.attempt, catalog: this.catalog, allowedScopes: [] }, kind, resourceId, freshBaselineResponse);
-    const detail = readBusinessComponentDetail(call.scope, kind, resourceId, read3);
-    const submitted = call.action.arguments.detail;
-    const definitionHash = contentHash(submitted);
-    if (kind === "AIAgent" || kind === "Copilot") {
-      const schema = native_agent_copilot_generated_default.nativeSchemas[kind];
-      const expected = akAgentDefinitionFromCarrier(decodeAkAgentCarrier(submitted, kind, schema), kind, schema);
-      const actual = akAgentDefinitionFromCarrier(decodeAkAgentCarrier(detail, kind, schema), kind, schema);
-      if (!containsSubmitted(actual, expected))
-        return current;
-    } else if (contentHash(detail) !== definitionHash)
+    let observed;
+    try {
+      observed = await this.baseline(context2, componentType, action.resourceId, signal);
+    } catch (error2) {
+      signal?.throwIfAborted();
+      if (error2 instanceof ProtocolError && error2.code === "PermissionDenied")
+        throw error2;
+      return current;
+    }
+    const detail = readBusinessComponentDetail(context2.scope, componentType, action.resourceId, observed);
+    const definitionHash = contentHash(detail);
+    if (definitionHash !== contentHash(action.arguments.detail))
       return current;
     return this.store.recordReadback(call, {
       status: "ReadVerified",
-      requestHash: call.requestHash,
-      responseHash: contentHash(parseMcpBody(read3.response)),
-      resourceId,
-      definitionHash
+      resourceId: action.resourceId,
+      definitionHash,
+      responseHash: contentHash(parseMcpBody(observed.response)),
+      requestHash: call.requestHash
     });
   }
-  accept(run, actionKey, requestHash, response3) {
-    return this.store.acceptResponse(run, actionKey, requestHash, response3);
-  }
-  status(call) {
-    return this.store.lookup(call);
-  }
-};
-function businessComponentMcpCall(call) {
-  checkScopedBusinessAction(call, call.run, call.requestHash);
-  requireCliSourceFree(call);
-  assertAkAgentSecretFree(call);
-  return deepFreeze({
-    actionKey: call.actionKey,
-    attempt: call.attempt,
-    requestHash: call.requestHash,
-    toolName: call.toolName,
-    arguments: structuredClone(call.action.arguments)
-  });
-}
-
-// dist/cli/agent-runtime.js
-var AGENT_RUNTIME_COMMANDS = Object.freeze({
-  prepare: "agent runtime-prepare",
-  claim: "agent runtime-claim",
-  accept: "agent runtime-accept",
-  status: "agent runtime-status"
-});
-var AGENT_RUNTIME_COMMAND_INPUTS = Object.freeze({
-  [AGENT_RUNTIME_COMMANDS.prepare]: ["identity", "scope", "stepKey", "attempt", "agentID", "request", "publishedListRead", "agentRead"],
-  [AGENT_RUNTIME_COMMANDS.claim]: ["identity", "stepKey", "requestHash"],
-  [AGENT_RUNTIME_COMMANDS.accept]: ["identity", "stepKey", "requestHash", "response"],
-  [AGENT_RUNTIME_COMMANDS.status]: ["identity", "stepKey", "requestHash"]
-});
-function assertAgentRunPublication(release) {
-  requireValue(release && matchesMcpEndpoint(release) && isNativeHost(release.host) && release.capabilities?.agentRuntime?.available === true && release.hostActions?.some((action) => action.id === "AIAgent/Run" && action.toolName === "agents_run" && action.path.prepare.includes(AGENT_RUNTIME_COMMANDS.prepare) && action.path.claim === AGENT_RUNTIME_COMMANDS.claim && action.path.accept === AGENT_RUNTIME_COMMANDS.accept), "AgentRunPublicationRequired", "release");
-  cliReleaseRoot(release);
-}
-function mcp(value, path) {
-  return object(value, path);
-}
-function checkPublishedMember(scope2, agentID, raw2) {
-  const evidence = object(raw2, "publishedListRead");
-  exact(evidence, ["toolName", "arguments", "response"], [], "publishedListRead");
-  requireValue(evidence.toolName === "agents_list", "AgentRunPublishedListToolMismatch", "publishedListRead.toolName");
-  const args = object(evidence.arguments, "publishedListRead.arguments");
-  exact(args, ["listID", "listScope"], ["pageIndex", "pageSize"], "publishedListRead.arguments");
-  requireValue(args.listID === scope2.applicationId && args.listScope === (scope2.appId === 30 ? "Settings" : "Flowcraft"), "AgentRunApplicationMembershipScopeMismatch", "publishedListRead.arguments");
-  requireValue(args.pageIndex === void 0 || Number.isSafeInteger(args.pageIndex) && args.pageIndex > 0, "AgentRunPublishedListArgumentsInvalid", "publishedListRead.arguments.pageIndex");
-  requireValue(args.pageSize === void 0 || Number.isSafeInteger(args.pageSize) && args.pageSize > 0 && args.pageSize <= 1e3, "AgentRunPublishedListArgumentsInvalid", "publishedListRead.arguments.pageSize");
-  const response3 = mcp(evidence.response, "publishedListRead.response");
-  const body = object(parseMcpBody(response3), "agents_list");
-  requireValue(body.Status === 0 && Array.isArray(body.Data), "AgentRunApplicationMembershipUnconfirmed", "publishedListResponse");
-  const members = body.Data.map((value, index) => object(value, "agents_list.Data[".concat(index, "]")));
-  requireValue(members.some((member3) => String(member3.Id) === agentID), "AgentRunApplicationMembershipUnconfirmed", "agentID");
-  assertJson({ arguments: args, body });
-  requireValue(scope2.appId === 30 || scope2.appId === 41, "AgentRunScopeMismatch", "scope.appId");
-  return { arguments: args, body };
-}
-function checkAgentRead(agentID, raw2) {
-  const evidence = object(raw2, "agentRead");
-  exact(evidence, ["toolName", "arguments", "response"], [], "agentRead");
-  requireValue(evidence.toolName === "agents_get", "AgentRunGetToolMismatch", "agentRead.toolName");
-  const args = object(evidence.arguments, "agentRead.arguments");
-  exact(args, ["agentID"], [], "agentRead.arguments");
-  requireValue(args.agentID === agentID, "AgentRunGetArgumentMismatch", "agentRead.arguments.agentID");
-  const body = object(parseMcpBody(mcp(evidence.response, "agentRead.response")), "agents_get");
-  requireValue(body.Status === 0, "AgentRunPublishedContractReadFailed", "agentRead.response");
-  const detail = object(body.Data, "agents_get.Data");
-  requireValue(String(detail.Id) === agentID && detail.InputVariables !== void 0 && detail.InputVariables !== null, "AgentRunPublishedContractMismatch", "agentRead.response.Data");
-  assertJson({ arguments: args, detail });
-  return { detail, material: { arguments: args, detail } };
-}
-function variableType(value, path) {
-  requireValue(["text", "number", "boolean", "date", "img", "file", "richtext"].includes(value), "AgentRunInputContractUnsupported", path);
-  return value;
-}
-function validateRequest(request, variables) {
-  const input2 = object(request, "request");
-  requireValue(Array.isArray(variables), "AgentRunInputContractUnavailable", "agentResponse.Data.InputVariables");
-  const contract3 = variables.map((item, index) => {
-    const record3 = object(item, "InputVariables[".concat(index, "]"));
-    const id2 = text(record3.Id, "InputVariables[".concat(index, "].Id")), type3 = variableType(record3.Type, "InputVariables[".concat(index, "].Type"));
-    return { id: id2, type: type3 };
-  });
-  requireValue(new Set(contract3.map((item) => item.id)).size === contract3.length, "AgentRunInputContractInvalid", "InputVariables");
-  const byId = new Map(contract3.map((item) => [item.id, item.type]));
-  for (const [key2, value] of Object.entries(input2)) {
-    const type3 = byId.get(key2);
-    requireValue(type3 !== void 0, "AgentRunInputVariableUnknown", "request.".concat(key2));
-    const valid = type3 === "number" ? typeof value === "number" : type3 === "boolean" ? typeof value === "boolean" : ["text", "richtext", "date"].includes(type3) ? typeof value === "string" : false;
-    requireValue(valid, "AgentRunInputValueTypeMismatch", "request.".concat(key2));
-  }
-}
-var AgentRuntimeCliAdapter = class {
-  store;
-  constructor(store) {
-    this.store = store;
-  }
-  async prepare(raw2) {
-    const run = object(raw2.identity, "identity");
-    const scope2 = object(raw2.scope, "scope");
-    const actionKey = text(raw2.stepKey, "stepKey"), attempt = Number(raw2.attempt), agentID = int64(raw2.agentID, "agentID");
-    requireValue(isNativeHost(run.host) && matchesMcpEndpoint(run), "AgentRunHostUnsupported", "identity");
-    requireValue(scope2.applicationId === scope2.listSetId && (scope2.appId === 30 || scope2.appId === 41), "AgentRunScopeMismatch", "scope");
-    const membership = checkPublishedMember(scope2, agentID, need2(raw2.publishedListRead, "publishedListRead"));
-    const { detail, material: agentMaterial } = checkAgentRead(agentID, need2(raw2.agentRead, "agentRead"));
-    const request = need2(raw2.request, "request");
-    assertJson(request);
-    assertAkAgentSecretFree(request);
-    validateRequest(request, detail.InputVariables);
-    const call = {
-      run,
-      scope: scope2,
-      actionKey,
-      attempt,
-      agentID,
-      request: structuredClone(request),
-      membershipHash: contentHash(membership),
-      inputContractHash: contentHash(agentMaterial)
+  async reconcileDeploymentAccess(context2, call, signal) {
+    const { action } = call;
+    requireValue(action.operation === "ConfigureDeploymentAccess" && same26(context2.scope, call.scope) && context2.actionKey !== call.actionKey, "BusinessComponentReadbackUnsupported", "action");
+    checkScopedBusinessAction(call, context2.run, call.requestHash);
+    const { applicationId, componentId, configuration: configuration2 } = action.arguments;
+    const intent = {
+      operation: "ReconcileDeploymentAccess",
+      resourceId: action.resourceId,
+      deploymentId: componentId,
+      target: { applicationId, listSetId: applicationId, appId: action.targetAppId },
+      disabledRequestHash: action.disabledRequestHash,
+      access: configuration2,
+      requestHash: call.requestHash
     };
-    return this.store.prepare(deepFreeze({ ...call, requestHash: contentHash(call) }));
-  }
-  claim(run, actionKey, requestHash) {
-    return this.store.claim(run, actionKey, requestHash);
-  }
-  accept(run, actionKey, requestHash, response3) {
-    return this.store.acceptResponse(run, actionKey, requestHash, response3);
-  }
-  status(call) {
-    return this.store.lookup(call);
+    const request = await this.authorize(context2, intent, signal);
+    const current = await this.store.lookup(call);
+    requireValue(current, "BusinessComponentClaimMissing", "action");
+    if (current.status !== "Unknown" && current.status !== "Applied")
+      return current;
+    const snapshot = await this.readDeploymentAccess(request.run, intent, signal);
+    if (snapshot.Configuration.Type !== "DeploymentAccess" || !accessMatches(snapshot.Configuration, configuration2))
+      return current;
+    return this.store.recordReadback(call, {
+      status: "AccessReadVerified",
+      requestHash: call.requestHash,
+      responseHash: digest2(snapshot),
+      deploymentId: componentId
+    });
   }
 };
-function need2(value, path) {
-  requireValue(value !== void 0 && value !== null, "MissingInput", path);
-  return value;
+
+// dist/runtime/native-business-component-store.js
+import { join as join15 } from "node:path";
+function decodeOutcome(value, call) {
+  const result = exact(value, ["status", "requestHash"], [
+    "responseHash",
+    "resourceId",
+    "definitionHash",
+    "identityConfirmed",
+    "deploymentId",
+    "deploymentStatus",
+    "pendingDeploymentId",
+    "originalResponseHash"
+  ], "outcome");
+  checkScopedBusinessAction(call, call.run, sha256(result.requestHash));
+  const { action } = call;
+  const save = action.operation === "Create" || action.operation === "Update";
+  switch (result.status) {
+    case "Unknown":
+      exact(result, ["status", "requestHash"], ["originalResponseHash", "pendingDeploymentId"], "outcome");
+      if (result.pendingDeploymentId !== void 0) {
+        const id2 = int64(result.pendingDeploymentId);
+        requireValue(action.operation === "Deploy" && (!action.arguments.deploymentId || action.arguments.deploymentId === id2), "BusinessComponentOutcomeMismatch", "outcome");
+      }
+      break;
+    case "PermissionDenied":
+      exact(result, ["status", "requestHash", "responseHash"], ["originalResponseHash"], "outcome");
+      break;
+    case "Acknowledged":
+      exact(result, ["status", "requestHash", "responseHash", "identityConfirmed"], ["originalResponseHash"], "outcome");
+      requireValue(save && typeof result.identityConfirmed === "boolean", "BusinessComponentOutcomeMismatch", "outcome");
+      break;
+    case "ReadVerified": {
+      exact(result, ["status", "requestHash", "responseHash", "resourceId", "definitionHash"], ["originalResponseHash"], "outcome");
+      requireValue(save && result.resourceId === action.resourceId && result.definitionHash === contentHash(action.arguments.detail), "BusinessComponentOutcomeMismatch", "outcome");
+      break;
+    }
+    case "Published":
+    case "Applied":
+    case "Failed":
+      exact(result, ["status", "requestHash", "responseHash"], ["originalResponseHash"], "outcome");
+      requireValue(action.operation === "Publish" && result.status !== "Applied" || action.operation === "ConfigureDeploymentAccess" && result.status !== "Published", "BusinessComponentOutcomeMismatch", "outcome");
+      break;
+    case "Deployed":
+      exact(result, ["status", "requestHash", "responseHash", "deploymentId", "deploymentStatus"], ["originalResponseHash"], "outcome");
+      int64(result.deploymentId);
+      requireValue(action.operation === "Deploy" && result.deploymentStatus === action.arguments.status && (action.arguments.deploymentId === void 0 || action.arguments.deploymentId === result.deploymentId), "BusinessComponentOutcomeMismatch", "outcome");
+      break;
+    case "AccessReadVerified":
+      exact(result, ["status", "requestHash", "responseHash", "deploymentId"], ["originalResponseHash"], "outcome");
+      requireValue(action.operation === "ConfigureDeploymentAccess" && result.deploymentId === action.arguments.componentId, "BusinessComponentOutcomeMismatch", "outcome");
+      break;
+    default:
+      requireValue(false, "BusinessComponentOutcomeMismatch", "outcome");
+  }
+  if (result.status !== "Unknown")
+    sha256(result.responseHash);
+  if (result.originalResponseHash !== void 0)
+    sha256(result.originalResponseHash);
+  return result;
 }
-function agentRunMcpCall(call) {
-  return deepFreeze({
-    actionKey: call.actionKey,
-    attempt: call.attempt,
-    requestHash: call.requestHash,
-    toolName: "agents_run",
-    arguments: { agentID: call.agentID, request: structuredClone(call.request) }
+var NativeBusinessComponentStore = class {
+  directory;
+  constructor(directory) {
+    this.directory = directory;
+  }
+  actionDirectory(call) {
+    return join15(this.directory, contentHash([call.run.runId, call.actionKey]));
+  }
+  async restoreClaimed(run, actionKey, requestHash) {
+    const directory = await privateDirectory(this.actionDirectory({ run, actionKey: text(actionKey, "actionKey") }));
+    let stored;
+    try {
+      stored = JSON.parse(await readPrivate(join15(directory, "request.json")));
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        return null;
+      throw error2;
+    }
+    assertAkAgentSecretFree(stored);
+    const call = exact(stored, ["run", "actionKey", "attempt", "scope", "action", "toolName", "requestHash"], [], "request");
+    checkScopedBusinessAction(call, run, requestHash);
+    requireValue(call.actionKey === actionKey, "BusinessComponentClaimMismatch", "actionKey");
+    return await this.lookup(call) ? deepFreeze(call) : null;
+  }
+  async lookup(call) {
+    const directory = await privateDirectory(this.actionDirectory(call));
+    try {
+      const stored = JSON.parse(await readPrivate(join15(directory, "outcome.json")));
+      return decodeOutcome(stored, call);
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        return null;
+      throw error2;
+    }
+  }
+  /** Persist a prepared, fully bound action before the host dispatches its MCP call. */
+  async prepare(call) {
+    const directory = await privateDirectory(this.actionDirectory(call));
+    checkScopedBusinessAction(call, call.run, call.requestHash);
+    assertAkAgentSecretFree(call);
+    assertJson(call);
+    return new LocalWriter(directory).withWriter(async function() {
+      let existing;
+      try {
+        existing = JSON.parse(await readPrivate(join15(directory, "prepared.json")));
+      } catch (error2) {
+        if (errorCode(error2) !== "ENOENT")
+          throw error2;
+      }
+      requireValue(existing === void 0, "BusinessComponentAlreadyPrepared", "action");
+      await atomicReplace(join15(directory, "prepared.json"), canonicalJson(call));
+      return deepFreeze(structuredClone(call));
+    });
+  }
+  /** Claim exactly once and return the MCP request. Unknown claims are never made available for replay. */
+  async claim(run, actionKey, requestHash, validatePrepared) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory({ run, actionKey: text(actionKey, "actionKey") }));
+    let raw2;
+    try {
+      raw2 = JSON.parse(await readPrivate(join15(directory, "prepared.json")));
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        requireValue(false, "BusinessComponentPreparationMissing", "action");
+      throw error2;
+    }
+    assertAkAgentSecretFree(raw2);
+    const call = exact(raw2, ["run", "actionKey", "attempt", "scope", "action", "toolName", "requestHash"], [], "prepared");
+    checkScopedBusinessAction(call, run, requestHash);
+    requireValue(call.actionKey === actionKey, "BusinessComponentClaimMismatch", "actionKey");
+    const unknown2 = decodeOutcome({ status: "Unknown", requestHash: call.requestHash }, call);
+    return new LocalWriter(directory).withWriter(async function() {
+      requireValue(!await _this.lookup(call), "BusinessComponentAlreadyClaimed", "action");
+      requireValue(call.action.operation !== "Deploy" || call.toolName === currentCopilotDeploymentTool, "BusinessComponentToolRevisionChanged", "toolName");
+      await validatePrepared?.(call);
+      assertJson(call);
+      await atomicReplace(join15(directory, "request.json"), canonicalJson(call));
+      await atomicReplace(join15(directory, "outcome.json"), canonicalJson(unknown2));
+      return deepFreeze(structuredClone(call));
+    });
+  }
+  /** Accepts only the original response for an existing claim, with no implicit retry or verification read. */
+  async acceptResponse(run, actionKey, requestHash, response3) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory({ run, actionKey: text(actionKey, "actionKey") }));
+    let raw2;
+    try {
+      raw2 = JSON.parse(await readPrivate(join15(directory, "request.json")));
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        requireValue(false, "BusinessComponentClaimMissing", "action");
+      throw error2;
+    }
+    assertAkAgentSecretFree(raw2);
+    const call = exact(raw2, ["run", "actionKey", "attempt", "scope", "action", "toolName", "requestHash"], [], "request");
+    checkScopedBusinessAction(call, run, requestHash);
+    requireValue(call.actionKey === actionKey, "BusinessComponentClaimMismatch", "actionKey");
+    const originalResponse = structuredClone(response3);
+    assertJson(originalResponse);
+    const originalResponseHash = contentHash(originalResponse);
+    const observed = decodeOutcome(observeScopedBusinessComponentResponse(call, run, requestHash, response3), call);
+    return new LocalWriter(directory).withWriter(async function() {
+      const current = await _this.lookup(call);
+      requireValue(current, "BusinessComponentClaimMissing", "action");
+      if (current.status !== "Unknown") {
+        requireValue(current.requestHash === observed.requestHash && ("originalResponseHash" in current ? current.originalResponseHash : void 0) === originalResponseHash, "BusinessComponentOriginalResponseMismatch", "response");
+        return current;
+      }
+      if ("originalResponseHash" in current) {
+        requireValue(current.originalResponseHash === originalResponseHash, "BusinessComponentOriginalResponseMismatch", "response");
+        return current;
+      }
+      const accepted = observed.status === "Unknown" ? { status: "Unknown", requestHash: observed.requestHash, originalResponseHash } : { ...observed, originalResponseHash };
+      await atomicReplace(join15(directory, "outcome.json"), canonicalJson(accepted));
+      return accepted;
+    });
+  }
+  async dispatch(call, invoke) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory(call));
+    const unknown2 = decodeOutcome({ status: "Unknown", requestHash: call.requestHash }, call);
+    return new LocalWriter(directory).withWriter(async function() {
+      requireValue(!await _this.lookup(call), "BusinessComponentAlreadyClaimed", "action");
+      assertAkAgentSecretFree(call);
+      assertJson(call);
+      await atomicReplace(join15(directory, "request.json"), canonicalJson(call));
+      assertJson(unknown2);
+      await atomicReplace(join15(directory, "outcome.json"), canonicalJson(unknown2));
+      try {
+        const observed = decodeOutcome(await invoke(), call);
+        if (observed.status !== "Unknown" || "pendingDeploymentId" in observed) {
+          assertJson(observed);
+          await atomicReplace(join15(directory, "outcome.json"), canonicalJson(observed));
+        }
+        return observed;
+      } catch {
+        return await _this.lookup(call) ?? unknown2;
+      }
+    });
+  }
+  async recoverClaimWriter(call, expectedToken) {
+    requireValue(await this.lookup(call), "BusinessComponentClaimMissing", "action");
+    await new LocalWriter(await privateDirectory(this.actionDirectory(call))).recover(expectedToken);
+  }
+  /** Rebuild the verified receipt in memory. Never persist permission principals or return them to the CLI. */
+  deploymentReceipt(call, evidence, outcome) {
+    const { action } = call;
+    requireValue(action.operation === "Deploy", "BusinessComponentReadbackUnsupported", "action");
+    const reads = exact(evidence, ["deploymentsResponse", "permissionsResponse"], ["originalResponse"], "deploymentReadback");
+    const expected = action.arguments;
+    let id2;
+    if ("originalResponseHash" in outcome) {
+      requireValue(reads.originalResponse && outcome.originalResponseHash === contentHash(reads.originalResponse), "BusinessComponentOriginalResponseMismatch", "originalResponse");
+      const original = object(parseMcpBody(reads.originalResponse), "originalResponse");
+      id2 = int64(original.DeploymentId);
+      requireValue(original.Status === "Unknown" && (!expected.deploymentId || expected.deploymentId === id2), "CopilotDeploymentReceiptMismatch", "DeploymentId");
+    } else {
+      requireValue("pendingDeploymentId" in outcome, "BusinessComponentOriginalResponseMismatch", "originalResponse");
+      id2 = int64(outcome.pendingDeploymentId);
+    }
+    const list = reads.deploymentsResponse;
+    const scope2 = { applicationId: expected.targetApplicationId, listSetId: expected.targetApplicationId, appId: action.targetAppId };
+    const deployments = readBusinessCopilotDeployments(scope2, list, expected.sourceCopilotId);
+    const index = deployments.items.findIndex(function(item) {
+      return item.id === id2 && item.status === expected.status;
+    });
+    requireValue(index >= 0, "CopilotDeploymentReceiptMismatch", "deployments");
+    const items2 = object(parseMcpBody(list), "deployments").Items;
+    return { structuredContent: {
+      Status: "Deployed",
+      DeploymentId: id2,
+      Deployment: items2[index],
+      Permissions: parseMcpBody(reads.permissionsResponse)
+    } };
+  }
+  async reconcileDeployment(call, evidence) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory(call));
+    return new LocalWriter(directory).withWriter(async function() {
+      const current = await _this.lookup(call);
+      requireValue(current, "BusinessComponentClaimMissing", "action");
+      if (current.status !== "Unknown")
+        return current;
+      const receipt = _this.deploymentReceipt(call, evidence, current);
+      const verified = observeScopedBusinessComponentResponse(call, call.run, call.requestHash, receipt);
+      requireValue(verified.status === "Deployed", "CopilotDeploymentReceiptMismatch", "deploymentReadback");
+      const accepted = "originalResponseHash" in current ? { ...verified, originalResponseHash: current.originalResponseHash } : verified;
+      await atomicReplace(join15(directory, "outcome.json"), canonicalJson(accepted));
+      return accepted;
+    });
+  }
+  async recordReadback(call, next) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory(call));
+    const outcome = decodeOutcome(next, call);
+    return new LocalWriter(directory).withWriter(async function() {
+      const current = await _this.lookup(call);
+      requireValue(current, "BusinessComponentClaimMissing", "action");
+      if (current.status !== "Unknown" && !(current.status === "Applied" && outcome.status === "AccessReadVerified"))
+        return current;
+      const accepted = "originalResponseHash" in current ? { ...outcome, originalResponseHash: current.originalResponseHash } : outcome;
+      assertJson(accepted);
+      await atomicReplace(join15(directory, "outcome.json"), canonicalJson(accepted));
+      return accepted;
+    });
+  }
+};
+
+// dist/runtime/native-agent-run-store.js
+import { join as join16 } from "node:path";
+function check(call, run, requestHash) {
+  const { requestHash: storedHash, ...request } = call;
+  requireValue(call.run.runId === run.runId && call.run.planRef === run.planRef && call.run.planHash === run.planHash && call.run.host === run.host && call.run.environment === run.environment && call.run.endpoint === run.endpoint && call.run.connectionIdentity === run.connectionIdentity && storedHash === sha256(requestHash) && storedHash === contentHash(request), "AgentRunClaimMismatch", "request");
+  int64(call.agentID, "agentID");
+  int64(call.scope.applicationId, "scope.applicationId");
+  int64(call.scope.listSetId, "scope.listSetId");
+  requireValue(call.scope.applicationId === call.scope.listSetId && Number.isSafeInteger(call.scope.appId) && (call.scope.appId === 30 || call.scope.appId === 41), "AgentRunScopeMismatch", "scope");
+  requireValue(call.actionKey.length > 0 && Number.isSafeInteger(call.attempt) && call.attempt > 0, "AgentRunAttemptInvalid", "actionKey/attempt");
+  sha256(call.membershipHash);
+  sha256(call.inputContractHash);
+  assertJson(call.request);
+  assertAkAgentSecretFree(call.request);
+}
+function decodeOutcome2(value, call) {
+  const record3 = exact(value, ["status", "requestHash"], ["responseHash", "productStatus"], "outcome");
+  requireValue(record3.requestHash === call.requestHash, "AgentRunOutcomeMismatch", "outcome.requestHash");
+  if (record3.status === "Unknown") {
+    exact(record3, ["status", "requestHash"], [], "outcome");
+    return record3;
+  }
+  requireValue(record3.status === "Accepted", "AgentRunOutcomeMismatch", "outcome.status");
+  exact(record3, ["status", "requestHash", "responseHash"], ["productStatus"], "outcome");
+  sha256(record3.responseHash);
+  requireValue(record3.productStatus === void 0 || Number.isSafeInteger(record3.productStatus), "AgentRunOutcomeMismatch", "outcome.productStatus");
+  return record3;
+}
+var NativeAgentRunStore = class {
+  directory;
+  constructor(directory) {
+    this.directory = directory;
+  }
+  actionDirectory(call) {
+    return join16(this.directory, contentHash([call.run.runId, call.actionKey]));
+  }
+  async prepare(call) {
+    const directory = await privateDirectory(this.actionDirectory(call));
+    check(call, call.run, call.requestHash);
+    assertJson(call);
+    return new LocalWriter(directory).withWriter(async function() {
+      let existing;
+      try {
+        existing = JSON.parse(await readPrivate(join16(directory, "prepared.json")));
+      } catch (error2) {
+        if (errorCode(error2) !== "ENOENT")
+          throw error2;
+      }
+      requireValue(existing === void 0, "AgentRunAlreadyPrepared", "action");
+      await atomicReplace(join16(directory, "prepared.json"), canonicalJson(call));
+      return deepFreeze(structuredClone(call));
+    });
+  }
+  async claim(run, actionKey, requestHash) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory({ run, actionKey: text(actionKey, "actionKey") }));
+    let raw2;
+    try {
+      raw2 = JSON.parse(await readPrivate(join16(directory, "prepared.json")));
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        requireValue(false, "AgentRunPreparationMissing", "action");
+      throw error2;
+    }
+    const call = exact(raw2, ["run", "scope", "actionKey", "attempt", "agentID", "request", "membershipHash", "inputContractHash", "requestHash"], [], "prepared");
+    check(call, run, requestHash);
+    requireValue(call.actionKey === actionKey, "AgentRunClaimMismatch", "actionKey");
+    const unknown2 = { status: "Unknown", requestHash: call.requestHash };
+    return new LocalWriter(directory).withWriter(async function() {
+      requireValue(!await _this.lookup(call), "AgentRunAlreadyClaimed", "action");
+      await atomicReplace(join16(directory, "request.json"), canonicalJson(call));
+      await atomicReplace(join16(directory, "outcome.json"), canonicalJson(unknown2));
+      return deepFreeze(structuredClone(call));
+    });
+  }
+  async acceptResponse(run, actionKey, requestHash, response3) {
+    var _this = this;
+    const directory = await privateDirectory(this.actionDirectory({ run, actionKey: text(actionKey, "actionKey") }));
+    let raw2;
+    try {
+      raw2 = JSON.parse(await readPrivate(join16(directory, "request.json")));
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        requireValue(false, "AgentRunClaimMissing", "action");
+      throw error2;
+    }
+    const call = exact(raw2, ["run", "scope", "actionKey", "attempt", "agentID", "request", "membershipHash", "inputContractHash", "requestHash"], [], "request");
+    check(call, run, requestHash);
+    requireValue(call.actionKey === actionKey, "AgentRunClaimMismatch", "actionKey");
+    const original = structuredClone(response3);
+    assertJson(original);
+    const responseHash = contentHash(original);
+    let productStatus;
+    const body = original.structuredContent;
+    if (body && typeof body === "object" && !Array.isArray(body) && Number.isSafeInteger(body.Status))
+      productStatus = body.Status;
+    const accepted = {
+      status: "Accepted",
+      requestHash: call.requestHash,
+      responseHash,
+      ...productStatus === void 0 ? {} : { productStatus }
+    };
+    return new LocalWriter(directory).withWriter(async function() {
+      const current = await _this.lookup(call);
+      requireValue(current, "AgentRunClaimMissing", "action");
+      if (current.status === "Accepted") {
+        requireValue(current.responseHash === responseHash, "AgentRunOriginalResponseMismatch", "response");
+        return current;
+      }
+      await atomicReplace(join16(directory, "outcome.json"), canonicalJson(accepted));
+      return accepted;
+    });
+  }
+  async lookup(call) {
+    const directory = await privateDirectory(this.actionDirectory(call));
+    try {
+      return decodeOutcome2(JSON.parse(await readPrivate(join16(directory, "outcome.json"))), call);
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        return null;
+      throw error2;
+    }
+  }
+  async restoreClaimed(run, actionKey, requestHash) {
+    const directory = await privateDirectory(this.actionDirectory({ run, actionKey: text(actionKey, "actionKey") }));
+    let raw2;
+    try {
+      raw2 = JSON.parse(await readPrivate(join16(directory, "request.json")));
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        return null;
+      throw error2;
+    }
+    const call = exact(raw2, ["run", "scope", "actionKey", "attempt", "agentID", "request", "membershipHash", "inputContractHash", "requestHash"], [], "request");
+    check(call, run, requestHash);
+    return await this.lookup(call) ? deepFreeze(call) : null;
+  }
+};
+
+// dist/adapters/list-maintenance/index.js
+function decodeSuccessfulListRead(response3, path) {
+  const body = exact(parseMcpBody(response3), ["Status", "Data"], ["Message", "TotalCount"], path);
+  requireValue(body.Status === 0, "ListReadUnavailable", path);
+  return body.Data;
+}
+function decodeMaintenanceOwner(response3, target2) {
+  const listType = target2.listType;
+  requireValue(listType === 1 || listType === 16, "UnsupportedListType", "target");
+  return decodeUatLayoutMetadataRead(decodeSuccessfulListRead(response3, "metadata"), { ...target2, listType });
+}
+function decodeListMaintenanceRoot(response3, owner) {
+  const root = object(decodeSuccessfulListRead(response3, "list"), "list.Data");
+  assertJson(root);
+  requireValue(root.ListID === owner.owner.listId && root.AppID === owner.metadataAppId && root.Type === owner.owner.listType && typeof root.Title === "string" && Number.isInteger(root.Status), "ListMaintenanceOwnerMismatch", "list.Data");
+  const metadata2 = object(owner.wire, "metadata.Data");
+  for (const key of ["Title", "LayoutView", "IsVerRecord", "HasComment"]) {
+    if (Object.hasOwn(metadata2, key))
+      requireValue(Object.hasOwn(root, key) && canonicalJson(metadata2[key]) === canonicalJson(root[key]), "ListMaintenanceBaselineMismatch", key);
+  }
+  return root;
+}
+function decodeListMaintenanceFields(response3, owner) {
+  const fields = decodeSuccessfulListRead(response3, "fields");
+  const native = owner.definitions.map(function(field) {
+    return { definition: field.Definition, readOnly: field.ReadOnly };
   });
+  assertJson(fields);
+  requireValue(Array.isArray(fields) && canonicalJson(fields) === canonicalJson(native.map(function(field) {
+    return field.definition;
+  })), "ListMaintenanceBaselineMismatch", "Fields");
+  return native;
+}
+function decodeMaintenanceFormIds(owner) {
+  const index = object(object(owner.wire, "metadata.Data").ObjectIndex, "ObjectIndex");
+  requireValue(Array.isArray(index.Items) && (index.TotalCount === void 0 || index.TotalCount === index.Items.length), "CompleteFormIndexRequired", "ObjectIndex");
+  const ids = /* @__PURE__ */ new Set();
+  for (const raw2 of index.Items) {
+    const item = object(raw2, "ObjectIndex.Item");
+    if (item.Kind !== "Form")
+      continue;
+    const id2 = int64(item.ObjectID, "ObjectID");
+    requireValue(item.Type === 1 && !ids.has(id2), "InvalidFormIndex", id2);
+    ids.add(id2);
+  }
+  return [...ids];
 }
 
-// dist/cli/scoped-report-lifecycle.js
-import { join as join18 } from "node:path";
-var commands = {
-  dashboard: "report-designer prepare-dashboard",
-  formReport: "report-designer prepare-form-report",
-  dataReport: "report-designer prepare-data-report",
-  dataReportCreate: "report-designer prepare-data-report-create",
-  claim: "report-designer claim",
-  accept: "report-designer accept",
-  verifyDataReport: "report-designer verify-data-report"
-};
-var preparationKeys = ["identity", "revision", "reportInput", "reportReads"];
-var SCOPED_REPORT_LIFECYCLE_INPUTS = {
-  [commands.dashboard]: [...preparationKeys, "stepKey"],
-  [commands.formReport]: [...preparationKeys, "stepKey"],
-  [commands.dataReport]: [...preparationKeys, "stepKey"],
-  [commands.dataReportCreate]: [...preparationKeys, "stepKey"],
-  [commands.claim]: [...preparationKeys, "binding", "objectKind", "requestHash", "stepKey", "operation"],
-  [commands.accept]: ["identity", "revision", "reportRequest", "action", "response"],
-  [commands.verifyDataReport]: ["identity", "revision", "binding", "requestHash", "reportRead"]
-};
-async function executeScopedReportLifecycle(command, raw2, openStore, release, signal, plan2) {
-  requireValue(Object.hasOwn(SCOPED_REPORT_LIFECYCLE_INPUTS, command) && release && matchesMcpEndpoint(release), "ScopedReportPublicationRequired", "release");
-  assertJson(raw2);
-  const keys2 = SCOPED_REPORT_LIFECYCLE_INPUTS[command];
-  const optional = ["stepKey", "operation"];
-  if (command === commands.claim) {
-    optional.push("binding");
-    if (Object.hasOwn(object(raw2, "input"), "binding"))
-      optional.push("reportInput", "reportReads");
+// dist/core/domains/list/maintenance.js
+var actions = ["add", "edit", "view"];
+var presentation = ["placeholder", "displayLabel", "showtime", "dateformat", "displayThousandths", "rounded-to"];
+var fieldKeys = ["ListID", "FieldID", "FieldName", "FieldType", "FieldIndex", "DisplayName", "InternalName", "Type", "Status", "Category", "IsSort", "IsSystem", "IsUnique"];
+var nullableFieldKeys = ["DefaultValue", "Rules", "Ext1", "Ext2", "Ext3"];
+function sameListValue(left, right) {
+  return left === void 0 || right === void 0 ? left === right : canonicalJson(left) === canonicalJson(right);
+}
+function patchListMetadata(before, patch, formIds) {
+  assertJson(before);
+  assertJson(patch);
+  exact(patch, [], ["Title", "Description", "IsVerRecord", "HasComment", "LayoutView"], "patch");
+  const { Title, Description, IsVerRecord, HasComment, LayoutView } = patch;
+  requireValue((Title === void 0 || typeof Title === "string") && (Description === void 0 || typeof Description === "string") && (IsVerRecord === void 0 || typeof IsVerRecord === "boolean") && (HasComment === void 0 || typeof HasComment === "boolean"), "InvalidMetadataPatch", "patch");
+  if (LayoutView !== void 0) {
+    exact(LayoutView, [], [...actions, "opentype", "modalsize"], "LayoutView");
+    if (LayoutView.opentype !== void 0)
+      for (const value of Object.values(exact(LayoutView.opentype, [], actions, "opentype")))
+        requireValue(typeof value === "string" && ["current", "modal", "slide", "new"].includes(value), "InvalidFormOpenType", "opentype");
+    if (LayoutView.modalsize !== void 0)
+      for (const value of Object.values(exact(LayoutView.modalsize, [], actions, "modalsize")))
+        requireValue(typeof value === "number" && [-1, 0, 1, 2, 3].includes(value), "InvalidFormModalSize", "modalsize");
   }
-  const input2 = deepFreeze(structuredClone(exact(raw2, keys2.filter((key2) => !optional.includes(key2)), ["directory", ...keys2.filter((key2) => optional.includes(key2))], "input")));
-  const identity2 = input2.identity, revision2 = input2.revision;
-  checkIdentity(identity2);
-  requireValue(Number.isSafeInteger(revision2) && revision2 > 0, "ScopedReportRunMismatch", "revision");
-  const runStore = await openStore(input2.directory), run = await runStore.loadRun(identity2.runId);
-  requireValue(same26(run.identity, identity2), "ScopedReportRunMismatch", "identity");
-  const store = new FileScopedReportSaveStore(join18(runStore.directory, "scoped-report-saves"));
-  if (command === commands.verifyDataReport)
-    return store.verifyDataReport(asJson3(identity2), revision2, input2.binding, sha256(input2.requestHash), input2.reportRead);
-  if (command === commands.accept) {
-    const request = object(input2.reportRequest, "reportRequest");
-    const action = asJson3(input2.action), response3 = object(input2.response, "response");
-    const outcome = observeScopedReportSaveResponse(request, action, response3);
-    return { ...await store.accept(asJson3(identity2), revision2, request.binding, request.requestHash, action, outcome) };
+  const prior = before.LayoutView;
+  requireValue((prior === void 0 || prior === null || typeof prior === "string") && (before.Type === 1 || before.Type === 16) && typeof before.Status === "number" && typeof before.Title === "string", "InvalidMetadataBaseline", "ListInfo");
+  const current = { ...before, ListID: int64(before.ListID), Type: before.Type, Status: before.Status, Title: before.Title };
+  if (typeof prior === "string" && prior !== "")
+    current.LayoutView = JSON.parse(prior);
+  else
+    delete current.LayoutView;
+  const updated = updateListMetadata(current, {
+    ...Title === void 0 ? {} : { title: Title },
+    ...Description === void 0 ? {} : { description: Description },
+    ...IsVerRecord === void 0 ? {} : { isVerRecord: IsVerRecord },
+    ...HasComment === void 0 ? {} : { hasComment: HasComment },
+    ...LayoutView === void 0 ? {} : { layoutView: LayoutView }
+  });
+  const changes = {};
+  for (const key of ["Title", "Description", "IsVerRecord", "HasComment"]) {
+    if (patch[key] !== void 0 && updated[key] !== before[key])
+      changes[key] = updated[key];
+  }
+  if (LayoutView !== void 0 && !sameListValue(updated.LayoutView, current.LayoutView)) {
+    const next = object(updated.LayoutView, "LayoutView");
+    const original = current.LayoutView === void 0 ? {} : object(current.LayoutView, "baseline.LayoutView");
+    if (actions.some(function(action) {
+      return original[action] !== next[action];
+    })) {
+      requireValue(formIds !== void 0, "CompleteFormIndexRequired", "LayoutView");
+      for (const action of actions)
+        requireValue(next[action] === "default" && original[action] === "default" || formIds.includes(int64(next[action], action)), "UnknownFormBinding", action);
+    }
+    changes.LayoutView = canonicalJson(updated.LayoutView);
+  }
+  requireValue(Object.keys(changes).length > 0, "EmptyListMaintenanceChange", "patch");
+  return changes;
+}
+function patchExistingListFields(fields, patches, resources) {
+  assertJson(patches);
+  requireValue(Array.isArray(patches) && patches.length > 0, "EmptyListMaintenanceChange", "fields");
+  const writes = /* @__PURE__ */ new Map();
+  const formulas = [];
+  for (const patch of patches) {
+    exact(patch, ["fieldId"], ["displayName", "presentation", "formula", "dateDefault", "rules", "defaultValue", "isUnique", "generatedIds"], "fieldPatch");
+    const id2 = int64(patch.fieldId);
+    const source3 = fields.find(function(field) {
+      return field.definition.FieldID === id2;
+    });
+    requireValue(!writes.has(id2) && source3 && !source3.readOnly && (source3.definition.IsSystem === false || source3.definition.IsSystem === true && source3.definition.FieldName === "Title"), "ExistingFieldNotWritable", id2);
+    const original = exact(source3.definition, fieldKeys, [...nullableFieldKeys, "IsIndex", "Created", "Modified", "CreatedBy", "ModifiedBy"], "field");
+    for (const key of ["FieldName", "FieldType", "DisplayName", "InternalName", "Type"])
+      requireValue(typeof original[key] === "string" && original[key].trim().length > 0, "IncompleteFieldCarrier", key);
+    for (const key of ["Category", "FieldIndex", "Status"])
+      requireValue(Number.isSafeInteger(original[key]), "IncompleteFieldCarrier", key);
+    const renameOnly = patch.displayName !== void 0 && Object.keys(patch).every(function(key) {
+      return key === "fieldId" || key === "displayName";
+    });
+    requireValue((original.IsIndex === void 0 || original.IsIndex === false || original.IsIndex === true && renameOnly) && typeof original.IsSort === "boolean" && typeof original.IsUnique === "boolean", "UnmappedFieldCarrier", "field");
+    for (const key of nullableFieldKeys)
+      requireValue(original[key] == null || typeof original[key] === "string", "IncompleteFieldCarrier", key);
+    const definition = Object.fromEntries([...fieldKeys, ...nullableFieldKeys].filter(function(key) {
+      return Object.hasOwn(original, key);
+    }).map(function(key) {
+      return [key, source3.definition[key]];
+    }));
+    if (patch.displayName !== void 0) {
+      requireValue(typeof patch.displayName === "string" && patch.displayName.trim().length > 0, "InvalidFieldDisplayName", id2);
+      definition.DisplayName = patch.displayName.trim();
+    }
+    if (patch.isUnique !== void 0) {
+      requireValue(!original.IsSystem && typeof patch.isUnique === "boolean", "InvalidFieldUniqueness", id2);
+      definition.IsUnique = patch.isUnique;
+    }
+    if (patch.defaultValue !== void 0) {
+      requireValue(original.Type !== "datepicker", "UseDateDefault", id2);
+      const value = patch.defaultValue === null ? null : normalizeDataListFieldDefault(String(original.Type), patch.defaultValue);
+      definition.DefaultValue = value == null || typeof value === "string" ? value : canonicalJson(value);
+    }
+    const ids = patch.generatedIds ?? [];
+    requireValue(Array.isArray(ids) && ids.every(function(id3) {
+      return typeof id3 === "string" && isNativeGuid(id3);
+    }) && new Set(ids.map(function(id3) {
+      return id3.toLowerCase();
+    })).size === ids.length, "InvalidFieldAllocation", "generatedIds");
+    if (patch.rules !== void 0 || patch.presentation !== void 0 || patch.formula !== void 0 || patch.dateDefault !== void 0) {
+      const requested = patch.presentation === void 0 ? {} : exact(patch.presentation, [], presentation, "presentation");
+      const control = String(original.Type);
+      requireValue(/^[a-z][a-z0-9_-]*$/.test(control), "InvalidFieldType", control);
+      requireValue(patch.formula === void 0 || control === "calculated-column", "ExistingFieldFormulaUnsupported", id2);
+      const schema = object(JSON.parse(requireFixedResource(resources, "schemas/datalist/field/".concat(control, "/schema.json"), "Schema").content), "schema");
+      const properties2 = object(object(object(schema.configurations, "configurations").Rules, "Rules").properties, "properties");
+      for (const key of Object.keys(requested))
+        requireValue(Object.hasOwn(properties2, key), "UnsupportedFieldPresentation", key);
+      const rules = typeof original.Rules === "string" ? object(JSON.parse(original.Rules), "Rules") : {};
+      const updates = patch.rules === void 0 ? {} : object(patch.rules, "rules");
+      for (const key of Object.keys(updates)) {
+        requireValue(Object.hasOwn(properties2, key) && !Object.hasOwn(requested, key) && key !== "calculated" && !(control === "datepicker" && key === datePickerMode), "InvalidFieldRulePatch", key);
+      }
+      const configured = patch.rules === void 0 ? rules : configureDataListFields({
+        fields: [{ ...source3.definition, Rules: rules }],
+        changes: [{ fieldName: String(original.FieldName), type: control, rules: patch.rules }],
+        allocations: [{ uuids: ids }],
+        resources
+      }).configured[0].Rules;
+      const merged = { ...object(configured, "Rules"), ...requested, ...patch.formula === void 0 ? {} : { calculated: patch.formula } };
+      if (patch.dateDefault !== void 0) {
+        requireValue(control === "datepicker", "ExistingFieldDateDefaultUnsupported", id2);
+        const { mode, value } = exact(patch.dateDefault, ["mode"], ["value"], "dateDefault");
+        requireValue(mode === "0" || mode === "1", "InvalidDateDefaultMode", "dateDefault.mode");
+        merged[datePickerMode] = mode;
+        if (mode === "1") {
+          definition.DefaultValue = validateSpecifiedDatePickerDefault(value, function(path) {
+            throw new ProtocolError("InvalidDateDefaultValue", path);
+          });
+        } else {
+          requireValue(!Object.hasOwn(patch.dateDefault, "value"), "UnexpectedDateDefaultValue", "dateDefault.value");
+          if (original.DefaultValue != null)
+            definition.DefaultValue = null;
+        }
+      }
+      if (patch.formula !== void 0) {
+        const internalName = text(original.InternalName, "InternalName");
+        if (!hasCalculatedFieldFormula({ rules: merged }))
+          throw new ListFieldFormulaError("ListFieldFormulaDefinitionRequired", internalName, "FORMULA_OR_RESULT_TYPE_MISSING");
+        if (!sameListValue(rules.calculated, patch.formula))
+          formulas.push({ fieldId: id2, internalName, expression: patch.formula });
+      }
+      validateDataListFieldRules(control, merged, resources, { baselineRules: rules, allowFormulaValues: patch.formula !== void 0 });
+      if (!sameListValue(merged, rules))
+        definition.Rules = canonicalJson(merged);
+    }
+    requireValue(Object.entries(definition).some(function([key, value]) {
+      return !sameListValue(value, source3.definition[key]);
+    }), "EmptyListMaintenanceChange", id2);
+    writes.set(id2, definition);
+  }
+  for (const key of ["FieldID", "FieldName", "InternalName"]) {
+    const values = fields.map(function(field) {
+      return ordinalIgnoreCaseKey(text(field.definition[key], key));
+    });
+    requireValue(new Set(values).size === values.length, "DuplicateFieldStorageIdentity", key);
+  }
+  const names = /* @__PURE__ */ new Map();
+  for (const field of fields) {
+    const name = writes.get(String(field.definition.FieldID))?.DisplayName ?? field.definition.DisplayName;
+    if (typeof name === "string") {
+      const key = ordinalIgnoreCaseKey(name);
+      names.set(key, (names.get(key) ?? 0) + 1);
+    }
+  }
+  for (const field of writes.values())
+    requireValue(names.get(ordinalIgnoreCaseKey(String(field.DisplayName))) === 1, "DuplicateFieldDisplayName", String(field.FieldID));
+  if (formulas.length)
+    validateCalculatedFieldFormulas(formulas, fields.map(function(field) {
+      return writes.get(String(field.definition.FieldID)) ?? field.definition;
+    }), resources);
+  return [...writes.values()];
+}
+
+// dist/runtime/native-list-maintenance.js
+var listMaintenanceContracts = deepFreeze({
+  List: { tool: "appbuilder_list_write", toolHash: "e8c4a89d54246e1a33d39105423445bed3357dab221a165664a5dccd9915bb39", operationHash: "a79e6308b05e828dbe7eea355689da96556546d467da69e47ca3fa037e613a1e" },
+  Fields: { tool: "appbuilder_list_fields_write", toolHash: "06cf00fb4e11ceb9139c92e93edd1186acc1bfb94f5ab9f16a7eef3d1c866a3f", operationHash: "523f77956ce74ef30078d09b9b1a93e1ab5f8b54ea289755bb8779bc0bc10286" }
+});
+async function prepareNativeListMaintenance(input2, reads, source3, signal) {
+  return buildNativeListMaintenance(input2, reads, source3, true, signal);
+}
+async function buildNativeListMaintenance(input2, reads, source3, current, signal) {
+  asJson3({ input: input2, reads, source: source3 });
+  const fixed = structuredClone({ input: input2, reads, source: source3 });
+  const target2 = fixed.input.target, kind = fixed.input.kind;
+  requireValue(kind === "List" || kind === "Fields", "UnsupportedListMaintenanceKind", "kind");
+  exact(fixed.input, ["kind", "target", kind === "List" ? "patch" : "patches"], [], "input");
+  exact(target2, ["applicationId", "listId", "objectId", "listType"], [], "target");
+  requireValue(int64(target2.objectId) === int64(target2.listId), "ListMaintenanceOwnerMismatch", "objectId");
+  exact(fixed.reads, ["contract", "metadata", kind === "List" ? "list" : "fields"], [], "reads");
+  const operation4 = object(parseMcpBody(fixed.reads.contract), "contract");
+  requireListOperation(asJson3(operation4), kind, "Update");
+  const operationHash = contentHash(asJson3(operation4));
+  const contract3 = { ...listMaintenanceContracts[kind], operationHash };
+  const owner = decodeMaintenanceOwner(fixed.reads.metadata, target2);
+  requireValue(!owner.readOnly, "ReadOnlyListMaintenance", "metadata");
+  requireValue(fixed.source.ref.agentType === (target2.listType === 1 ? "ListAgent" : "DocmentLibraryPlanAgent"), "ListMaintenanceSnapshotAgentMismatch", "source");
+  const snapshot = await restoreResourceSnapshot(fixed.source.ref, { releaseDirectory: fixed.source.releaseDirectory }, fixed.source.profileRoot, signal);
+  const catalog = current ? await listCurrentResources(fixed.source, snapshot, signal) : snapshot;
+  const resources = [];
+  let before, change, ids;
+  if (fixed.input.kind === "List") {
+    const root = decodeListMaintenanceRoot(fixed.reads.list, owner);
+    const patch = fixed.input.patch;
+    const actionChange = patch.LayoutView && ["add", "edit", "view"].some(function(key) {
+      return Object.hasOwn(patch.LayoutView, key);
+    });
+    const formIds = actionChange ? decodeMaintenanceFormIds(owner) : void 0;
+    change = { Metadata: patchListMetadata(root, patch, formIds) };
+    before = root;
+    ids = [target2.listId];
+  } else {
+    const fields = decodeListMaintenanceFields(fixed.reads.fields, owner);
+    requireValue(Array.isArray(fixed.input.patches), "InvalidFieldPatches", "patches");
+    const fieldTypes = /* @__PURE__ */ new Set();
+    let needsFormula = false;
+    for (const patch of fixed.input.patches) {
+      if (patch.rules === void 0 && patch.presentation === void 0 && patch.formula === void 0 && patch.dateDefault === void 0)
+        continue;
+      const fieldType = fields.find(function(field) {
+        return field.definition.FieldID === patch.fieldId && !field.readOnly;
+      })?.definition.Type;
+      fieldTypes.add(fieldType);
+      if (patch.formula !== void 0 && fieldType === "calculated-column")
+        needsFormula = true;
+    }
+    for (const fieldType of fieldTypes) {
+      requireValue(typeof fieldType === "string" && /^[a-z][a-z0-9_-]*$/.test(fieldType), "ExistingFieldNotWritable", "fieldPatch");
+      const path = "schemas/datalist/field/".concat(fieldType, "/schema.json");
+      const resource = await catalog.get(path, signal);
+      requireValue(resource?.kind === "Schema", "MissingFieldSchema", path);
+      resources.push({ relativePath: resource.relativePath, content: resource.content, contentHash: resource.contentHash, kind: resource.kind });
+    }
+    if (needsFormula)
+      resources.push(...await readListFieldFormulaResources(fixed.source, signal));
+    const upserts = patchExistingListFields(fields, fixed.input.patches, resources);
+    change = { Fields: { Upserts: upserts } };
+    before = fields.map(function(field) {
+      return field.definition;
+    });
+    ids = upserts.map(function(field) {
+      return int64(field.FieldID);
+    });
   }
   signal?.throwIfAborted();
-  requireValue(!run.cancelled && run.revision === revision2, "ScopedReportRunMismatch", "revision");
-  if (command === commands.claim && input2.binding !== void 0) {
-    const binding = exact(input2.binding, ["runId", "revision", "stepKey", "attempt"], [], "binding");
-    const step = run.steps.find((item) => item.definition.stepKey === binding.stepKey);
-    requireValue(step && step.definition.objectKind === input2.objectKind && step.definition.operation === (input2.operation ?? "Update") && (input2.stepKey === void 0 || binding.stepKey === input2.stepKey), "ScopedReportRunTargetMismatch", "stepKey");
-    const attempt = currentAttempt(step);
-    requireValue(attempt.state === "Pending" && attempt.attempt === binding.attempt, "ScopedReportStepNotPending", binding.stepKey);
-    if (step.definition.operation === "Create")
-      requireValue(input2.objectKind === "DataReport" && release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
-    const claim2 = await store.claimOnce(asJson3(identity2), revision2, binding, sha256(input2.requestHash));
-    return { status: "Ready", ...claim2, nativeInvocation: claim2.call };
-  }
-  requireValue(Array.isArray(input2.reportReads), "ScopedReportOriginalReadsRequired", "reportReads");
-  const evidence = input2.reportReads.map((entry, index) => exact(entry, ["call", "response"], [], "reportReads/" + index));
-  const scoped2 = new ScopedReportPreparation(runStore, {
-    connection: connectionOf(identity2),
-    declarations: SCOPED_REPORT_READ_CONTRACTS,
-    async read(call) {
-      const results = evidence.filter((entry) => same26(entry.call, call));
-      requireValue(results.length === 1, "ScopedReportOriginalReadMissingOrAmbiguous", call.tool);
-      return object(results[0].response, "response");
-    }
-  });
-  const approvedHash = command === commands.claim ? sha256(input2.requestHash, "requestHash") : void 0;
-  const coordinator = new ScopedReportSaveCoordinator(scoped2, {
-    async prepare(identityValue, preparedRevision, request) {
-      requireValue(input2.stepKey === void 0 || request.binding.stepKey === input2.stepKey, "ScopedReportRunTargetMismatch", "stepKey");
-      if (plan2) {
-        checkPlannedUpdate(plan2, asJson3(object(request.request, "request").detail));
-        const operation5 = request.actionId === "DataReport/CreateGraph" ? "Create" : "Update";
-        requireValue(same26(plan2.identity, identity2) && plan2.step.stepKey === request.binding.stepKey && plan2.step.objectKind === request.object && plan2.step.operation === operation5 && same26(plan2.step.target, request.target) && request.registeredToolName === registeredTool(plan2.toolName), "ObjectPlanPreparationMismatch", "step");
-      }
-      if (approvedHash) {
-        requireValue(request.requestHash === approvedHash, "ScopedReportApprovedRequestChanged", "requestHash");
-        return store.assertPrepared(identityValue, preparedRevision, request);
-      }
-      return store.prepare(identityValue, preparedRevision, request);
-    },
-    claimOnce: store.claimOnce.bind(store),
-    accept: store.accept.bind(store)
-  });
-  const kind = command === commands.claim ? input2.objectKind : command === commands.dashboard ? "Dashboard" : command === commands.formReport ? "FormReport" : "DataReport";
-  const profiles2 = { Dashboard: "DashboardDesignerChatAgent", FormReport: "FormReportAgent", DataReport: "DataReportDesignerChatAgent" };
-  requireValue(typeof kind === "string" && Object.hasOwn(profiles2, kind), "ScopedReportPreparationKindMismatch", "objectKind");
-  const operation4 = command === commands.dataReportCreate ? "Create" : input2.operation ?? "Update";
-  requireValue(operation4 === "Update" || operation4 === "Create" && kind === "DataReport", "ScopedReportPreparationKindMismatch", "operation");
-  if (operation4 === "Create")
-    requireValue(release.hostActions?.some((action) => action.id === "DataReport/CreateGraph" && action.path.prepare.includes(commands.dataReportCreate)), "ScopedReportCreateActionUnavailable", "release");
-  const catalog = currentCliResourceCatalog(release);
-  const { allowedScopes } = await catalog.resolveInstruction(profiles2[kind], signal);
-  const prepared2 = kind === "Dashboard" ? await coordinator.prepareDashboard(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : kind === "FormReport" ? await coordinator.prepareFormReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : operation4 === "Create" ? await coordinator.prepareDataReportCreate(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal) : await coordinator.prepareDataReport(identity2, revision2, catalog, input2.reportInput, allowedScopes, signal);
-  if (!approvedHash)
-    return { status: "Prepared", request: prepared2.request, requestHash: prepared2.requestHash };
-  const claim = await coordinator.claim(asJson3(identity2), revision2, prepared2, signal);
-  return { status: "Ready", ...claim, nativeInvocation: claim.call };
+  const argumentsValue = { applicationId: target2.applicationId, listId: target2.listId, input: { Mode: "Update", ...change } };
+  validateFormWire(argumentsValue, operation4.InputSchema);
+  const artifact = {
+    kind: "NativeListMaintenance",
+    contract: contract3,
+    target: target2,
+    operation: "Update",
+    arguments: argumentsValue,
+    baselineHash: contentHash(before),
+    readsHash: contentHash(asJson3(fixed.reads)),
+    approvalHash: contentHash(asJson3(fixed.input)),
+    snapshotHash: fixed.source.ref.snapshotHash,
+    resources,
+    expectedReceipt: { Kind: kind, ListId: target2.listId, ObjectIds: ids.map(function(id2) {
+      return int64(id2);
+    }) }
+  };
+  return deepFreeze({ ...artifact, requestHash: contentHash(asJson3(artifact)) });
 }
-export { SCOPED_REPORT_LIFECYCLE_INPUTS, AGENT_RUNTIME_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMAND_INPUTS, BUSINESS_COMPONENT_COMMANDS, AGENT_RUNTIME_COMMANDS, join21, BusinessComponentCliAdapter, businessComponentMcpCall, assertAgentRunPublication, AgentRuntimeCliAdapter, agentRunMcpCall, executeScopedReportLifecycle, composeDashboardLayout, runControlStyles, resolve9, relative3, randomUUID23, fileURLToPath, readFile3, workflowFormDiagnostic, pathToFileURL };
+function decodeNativeListMaintenanceReceipt(artifact, requestHash, response3) {
+  const { requestHash: expected, ...prepared2 } = artifact;
+  requireValue(sha256(requestHash) === expected && contentHash(asJson3(prepared2)) === expected, "ListMaintenanceArtifactMismatch", "requestHash");
+  try {
+    const body = object(parseMcpBody(response3), "response");
+    if (body.Receipt !== void 0) {
+      const receipt = object(body.Receipt, "Receipt");
+      requireValue(receipt.Deleted === false && (receipt.DeletedIds == null || same26(receipt.DeletedIds, [])), "UnexpectedListMaintenanceDeletion", "Receipt");
+    }
+    return decodeNumericReceipt(body, "List", { success: 0, failed: [] }, artifact.expectedReceipt);
+  } catch {
+    return validateResult({ status: "Unknown", partialReceipts: [], error: { code: "ListMaintenanceUncertain", paths: [], source: "Protocol", disposition: "manual" } });
+  }
+}
+
+// dist/runtime/list-sample-records.js
+var listSampleContract = deepFreeze({
+  tool: "appbuilder_list_sample_records_create",
+  toolHash: "a30d90b862aeb2c4f651eabb7094feafa15dd58fda4b3b997f0ea75e0ff6e4ce",
+  operationHash: "b865cb6be9b4b7171430ad9631a2851d73d0706f3add9267d2b34d69f3e98092",
+  readTool: "lists_item_get",
+  readToolHash: "a42a1e5ac24dac716c574caabb6a66734f4fc9fd5358d30ea0dc2a9b3360b2d8"
+});
+function recordCall(listId, recordId, fields) {
+  return { tool: "lists_item_get", arguments: {
+    listScope: "Flowcraft",
+    columnType: "FieldName",
+    listID: int64(listId),
+    id: int64(recordId),
+    fields: ["ListDataID", ...[...new Set(fields)].filter(function(field) {
+      return field !== "ListDataID";
+    }).sort()].join(",")
+  } };
+}
+function readExactRecord(observation, call) {
+  requireValue(same26(observation.call, call), "ListRecordReadCallMismatch", "call");
+  const record3 = object(decodeSuccessfulListRead(observation.response, "record"), "record.Data");
+  requireValue(record3.ListDataID === call.arguments.id && Object.values(record3).every(function(value) {
+    return typeof value === "string";
+  }), "ListRecordReadIdentityMismatch", "ListDataID");
+  return record3;
+}
+function scalar2(type3, value, rules) {
+  if (typeof value !== "string" || rules.required === true && !value.trim())
+    return false;
+  if (type3 === "input" || type3 === "textarea")
+    return rules.encrypt !== true;
+  if (["input_number", "currency", "percent"].includes(type3))
+    return /^[+-]?\d+(?:\.\d+)?$/.test(value);
+  if (type3 === "switch")
+    return value === "true" || value === "false";
+  if (type3 === "radio")
+    return Array.isArray(rules.choices) && rules.choices.includes(value);
+  if (type3 === "time")
+    return /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(value);
+  if (type3 === "datepicker") {
+    const date = value.slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(date).toISOString().slice(0, 10) === date && (rules.showtime !== true || value.length > 10);
+  }
+  return false;
+}
+function sampleOwner(metadata2, target2) {
+  exact(target2, ["applicationId", "listId", "objectId", "listType"], [], "target");
+  const owner = decodeMaintenanceOwner(metadata2, target2);
+  requireValue(target2.objectId === target2.listId && target2.listType === 1 && (owner.metadataAppId === 30 || owner.metadataAppId === 41), "SampleListScopeUnsupported", "target");
+  return owner;
+}
+function sampleLookupReadCall(target2, metadata2, fieldName, reference2) {
+  exact(reference2, ["listId", "recordId"], [], "lookup");
+  const destination = sampleOwner(metadata2, target2);
+  const field = destination.definitions.find(function(field2) {
+    return !field2.ReadOnly && field2.Definition.IsSystem === false && field2.Definition.FieldName === fieldName;
+  });
+  requireValue(field?.Definition.Type === "lookup" && typeof field.Definition.Rules === "string", "SampleLookupFieldUnsupported", fieldName);
+  const rule2 = object(JSON.parse(field.Definition.Rules), "lookup.Rules");
+  requireValue(rule2.appid === destination.metadataAppId && rule2.listsetid === target2.applicationId && rule2.listid === int64(reference2.listId) && rule2["max-selection"] === 1 && rule2.readonly !== true && typeof rule2.listfield === "string" && /^[A-Za-z][A-Za-z0-9_]*$/.test(rule2.listfield), "SampleLookupSourceMismatch", fieldName);
+  return deepFreeze(recordCall(reference2.listId, reference2.recordId, [rule2.listfield]));
+}
+function prepareListSampleRecords(target2, records, contract3, metadata2, lookupEvidence = [], codec) {
+  assertJson({ target: target2, records, contract: contract3, metadata: metadata2, lookupEvidence });
+  const operation4 = object(parseMcpBody(contract3), "contract");
+  requireListOperation(asJson3(operation4), "SampleRecords", "Create");
+  const owner = sampleOwner(metadata2, target2);
+  requireValue(!owner.readOnly && Array.isArray(records) && records.length > 0 && records.length <= 1e3, "InvalidSampleRecords", "records");
+  const fields = new Map(owner.definitions.map(function(field) {
+    return [field.Definition.FieldName, field];
+  }));
+  const requiredLookups = owner.definitions.filter(function(field) {
+    return !field.ReadOnly && !field.Definition.IsSystem && field.Definition.Type === "lookup" && typeof field.Definition.Rules === "string" && object(JSON.parse(field.Definition.Rules), "lookup.Rules").required === true;
+  }).map(function(field) {
+    return text(field.Definition.FieldName, "FieldName");
+  });
+  const ids = /* @__PURE__ */ new Set();
+  const lookups = [];
+  const evidenceByCall = /* @__PURE__ */ new Map();
+  const usedEvidence = /* @__PURE__ */ new Set();
+  for (const evidence of lookupEvidence) {
+    const key = contentHash(asJson3(evidence.read.call));
+    requireValue(!evidenceByCall.has(key), "AmbiguousSampleLookupEvidence", "lookupEvidence");
+    evidenceByCall.set(key, evidence);
+  }
+  const ordered = records.map(function(record3) {
+    exact(record3, ["id", "values"], [], "record");
+    const Id = int64(record3.id);
+    requireValue(!ids.has(Id), "DuplicateSampleRecord", Id);
+    ids.add(Id);
+    const values = object(record3.values, "values"), supplied = Object.entries(values);
+    requireValue(supplied.length > 0, "InvalidSampleRecords", Id);
+    for (const fieldName of requiredLookups)
+      requireValue(Object.hasOwn(values, fieldName), "RequiredSampleLookupMissing", fieldName);
+    const Values = Object.fromEntries(supplied.map(function([fieldName, value]) {
+      const field = fields.get(fieldName);
+      requireValue(field, "SampleFieldNotWritableUseFieldName", fieldName);
+      requireValue(field.Definition.ListID === target2.listId && (fieldName === "Title" && field.Definition.Type === "input" || !field.ReadOnly && field.Definition.IsSystem === false), "SampleFieldNotWritable", fieldName);
+      const definition = field.Definition;
+      requireValue(definition.Rules == null || typeof definition.Rules === "string", "InvalidSampleFieldRules", fieldName);
+      const rules = definition.Rules == null ? {} : object(JSON.parse(definition.Rules), "Rules");
+      requireValue(rules.readonly !== true, "SampleFieldNotWritable", fieldName);
+      if (definition.Type !== "lookup") {
+        requireValue(typeof definition.Type === "string" && scalar2(definition.Type, value, rules), "UnsupportedSampleValue", fieldName);
+        return [fieldName, value];
+      }
+      requireValue(codec && typeof codec.id === "string" && codec.id.trim().length > 0, "SampleLookupCodecUnavailable", fieldName);
+      const reference2 = value;
+      const call = sampleLookupReadCall(target2, metadata2, fieldName, reference2);
+      const key = contentHash(asJson3(call)), matched = evidenceByCall.get(key);
+      requireValue(matched && matched.target.applicationId === target2.applicationId && matched.target.listId === reference2.listId, "SampleLookupSourceMismatch", fieldName);
+      const source3 = sampleOwner(matched.metadata, matched.target);
+      requireValue(source3.metadataAppId === owner.metadataAppId, "SampleLookupSourceMismatch", fieldName);
+      requireValue(source3.updateFields.some(function(field2) {
+        return field2.fieldName === rules.listfield;
+      }), "SampleLookupSourceFieldMissing", fieldName);
+      const row = readExactRecord(matched.read, call);
+      requireValue(typeof row[String(rules.listfield)] === "string", "SampleLookupSourceFieldMissing", fieldName);
+      const wire = codec.encodeSingleRecord(reference2.recordId);
+      requireValue(typeof wire === "string" && wire.length > 0 && codec.decodeSingleRecord(wire) === reference2.recordId, "SampleLookupCodecMismatch", fieldName);
+      lookups.push({ recordId: Id, fieldName, sourceId: reference2.recordId, sourceListId: reference2.listId, evidenceHash: contentHash(asJson3(matched)) });
+      usedEvidence.add(key);
+      return [fieldName, wire];
+    }));
+    return { Id, Values };
+  });
+  requireValue(usedEvidence.size === lookupEvidence.length, "UnboundSampleLookupEvidence", "lookupEvidence");
+  const argumentsValue = { applicationId: target2.applicationId, listId: target2.listId, records: ordered };
+  compileJsonSchema(asJson3(operation4.InputSchema)).validate(asJson3(argumentsValue));
+  const artifact = {
+    kind: "ListSampleRecords",
+    target: structuredClone(target2),
+    contract: listSampleContract,
+    atomic: false,
+    automaticReplay: false,
+    arguments: argumentsValue,
+    readsHash: contentHash(asJson3({ contract: contract3, metadata: metadata2, lookupEvidence })),
+    approvalHash: contentHash(asJson3({ target: target2, records })),
+    lookupCodecId: lookups.length ? codec.id : null,
+    lookups
+  };
+  return deepFreeze({ ...artifact, requestHash: contentHash(asJson3(artifact)) });
+}
+function verifyArtifact(artifact, requestHash) {
+  const { requestHash: expected, ...prepared2 } = artifact;
+  requireValue(expected === requestHash && expected === contentHash(asJson3(prepared2)), "SampleRecordsArtifactMismatch", "requestHash");
+}
+function decodeSampleRecordsReceipt(artifact, requestHash, response3) {
+  verifyArtifact(artifact, requestHash);
+  try {
+    const body = exact(parseMcpBody(response3), ["Status", "Data"], ["Message", "TotalCount"], "sampleReceipt");
+    const data3 = exact(body.Data, ["ListId", "RecordIds", "Atomic"], [], "sampleReceipt.Data");
+    if (body.Status === 0 && data3.ListId === artifact.target.listId && data3.Atomic === false && same26(data3.RecordIds, artifact.arguments.records.map(function(record3) {
+      return record3.Id;
+    }))) {
+      return deepFreeze({ status: "IdentitiesConfirmed", recordIds: artifact.arguments.records.map(function(record3) {
+        return record3.Id;
+      }), valuesVerified: false, automaticReplay: false });
+    }
+  } catch {
+    return { status: "Uncertain", possiblePartialWrite: true, automaticReplay: false };
+  }
+  return { status: "Uncertain", possiblePartialWrite: true, automaticReplay: false };
+}
+
+// dist/runtime/native-list-child-draft.js
+async function prepareExistingListChildDraft(input2, reads, source3, signal) {
+  asJson3({ input: input2, reads, source: source3 });
+  const fixed = structuredClone({ input: input2, reads, source: source3 });
+  const { kind, target: target2 } = fixed.input;
+  requireValue(kind === "Notification" || kind === "PublicForm", "ListChildDraftKindUnsupported", "kind");
+  exact(fixed.input, ["kind", "target", "patch"], [], "input");
+  exact(target2, ["applicationId", "listId", "objectId", "listType"], [], "target");
+  exact(fixed.reads, ["contract", "metadata", "child"], kind === "Notification" ? ["recipients", "mailSetting"] : [], "reads");
+  const childId = int64(target2.objectId, "objectId");
+  requireValue(childId !== int64(target2.listId), "ListChildDraftTargetMismatch", "objectId");
+  const patch = object(fixed.input.patch, "patch");
+  let notificationStatus;
+  if (kind === "Notification" && Object.hasOwn(patch, "Status")) {
+    const { Status } = exact(patch, ["Status"], [], "patch");
+    requireValue(Status === 0 || Status === 1, "InvalidNotificationStatus", "patch.Status");
+    notificationStatus = Status;
+  } else {
+    exact(patch, [], kind === "Notification" ? ["Title", "Subject", "Content", "Receiver", "SendType", "From", "Rules"] : ["Name", "Desc", "Resource", "Status"], "patch");
+    requireValue(Object.keys(patch).length > 0 && Object.entries(patch).every(function([key, value]) {
+      if (["Resource", "Rules", "Receiver"].includes(key))
+        return !!object(value, key);
+      if (key === "Status")
+        return value === 0 || value === 1 || value === 2;
+      if (key === "SendType")
+        return typeof value === "number" && [1, 2, 4, 8].includes(value);
+      return typeof value === "string" && (key === "Desc" || key === "From" || value.trim().length > 0);
+    }), "InvalidListChildDraftPatch", "patch");
+  }
+  const pins8 = kind === "Notification" ? native_notification_generated_default : native_public_form_generated_default;
+  const operation4 = pins8.updateOperation;
+  const owner = decodeMaintenanceOwner(fixed.reads.metadata, target2);
+  requireValue(!owner.readOnly, "ReadOnlyListChildDraft", "metadata");
+  const index = object(object(owner.wire, "metadata").ObjectIndex, "ObjectIndex");
+  requireValue(Array.isArray(index.Items) && (index.TotalCount === void 0 || index.TotalCount === index.Items.length), "IncompleteObjectIndex", "ObjectIndex");
+  const matches = index.Items.map(function(item) {
+    return object(item, "item");
+  }).filter(function(item) {
+    return item.ObjectID === childId;
+  });
+  requireValue(matches.length === 1 && matches[0].Kind === kind, "ListChildDraftTargetMismatch", "ObjectIndex");
+  const otherMembers = ["Layout", "Notification", "WorkflowBundle", "PublicForm"].filter(function(member3) {
+    return member3 !== kind;
+  });
+  const child3 = exact(decodeSuccessfulListRead(fixed.reads.child, "child"), [kind], otherMembers, "child.Data");
+  requireValue(otherMembers.every(function(member3) {
+    return child3[member3] === void 0 || child3[member3] === null;
+  }), "ListChildDraftTargetMismatch", "child.Data");
+  const native = object(child3[kind], kind);
+  requireValue(target2.listType === 1 || target2.listType === 16 && kind === "Notification", "ListChildDraftListTypeUnsupported", "target");
+  const expectedAgent = kind === "PublicForm" ? "PublicFormFormAgent" : "ListAgent";
+  requireValue(fixed.source.ref.agentType === expectedAgent, "ListChildDraftSnapshotAgentMismatch", "source");
+  const snapshot = await restoreResourceSnapshot(fixed.source.ref, { releaseDirectory: fixed.source.releaseDirectory }, fixed.source.profileRoot, signal);
+  const keys2 = Object.keys(patch).filter(function(key) {
+    return patch[key] !== native[key];
+  });
+  requireValue(keys2.length > 0, "EmptyListChildDraftChange", "patch");
+  let args;
+  if (fixed.input.kind === "Notification") {
+    const current = await listCurrentResources(fixed.source, snapshot, signal);
+    await current.get("schemas/datalist/notification/schema.json", signal);
+    const baseline = decodeNotification(native, target2);
+    requireValue(baseline.Status === 0 || baseline.Status === 1, "InvalidNotificationStatus", "Notification.Status");
+    object(baseline.Rules, "Rules");
+    object(baseline.Receiver, "Receiver");
+    const definition = notificationStatus === void 0 ? { ...baseline, ...fixed.input.patch } : { ...baseline, Status: notificationStatus };
+    const metadata2 = evaluateListNotificationMetadata([definition]);
+    requireValue(metadata2.valid && (notificationStatus !== void 0 || typeof definition.Subject === "string" && typeof definition.Content === "string"), "NotificationMetadataInvalid", "definition");
+    const fields = formValidationFields(owner);
+    const delivery = notificationDelivery(fixed.reads, definition.From === baseline.From ? void 0 : definition.From);
+    validateNotificationDelivery(definition, { ...delivery, fields }, baseline);
+    if (Object.hasOwn(patch, "Rules"))
+      validateNotificationRules(definition, fields);
+    args = encodeNotification(definition, target2, "Update", native);
+  } else {
+    const baseline = decodePublicForm(native, target2);
+    const resources = await completeFormResources(fixed.source, snapshot, true);
+    const fields = formValidationFields(decodeUatMetadataReadV2(owner.wire, target2));
+    const definition = { ...baseline.definition, ...fixed.input.patch };
+    if (fixed.input.patch.Resource !== void 0) {
+      definition.Ext = object(definition.Resource, "Resource").ext;
+      keys2.push("Ext");
+    }
+    const candidate3 = prepareCompletePublicFormUpdate(target2, baseline.definition, definition, [], keys2.map(function(key) {
+      return "/" + key;
+    }), resources, fields);
+    args = encodePublicForm(candidate3.input.definition, target2, "Update", baseline);
+  }
+  validateFormWire(args, operation4.InputSchema);
+  signal?.throwIfAborted();
+  const artifact = {
+    kind: "ListChildDraft",
+    target: target2,
+    arguments: args,
+    contract: {
+      tool: "appbuilder_list_object_write",
+      toolHash: pins8.tools.appbuilder_list_object_write.declarationHash
+    },
+    expectedReceipt: { Kind: kind, ListId: int64(target2.listId), ObjectIds: [childId] },
+    readsHash: contentHash(asJson3(fixed.reads)),
+    approvalHash: contentHash(asJson3(fixed.input)),
+    snapshotHash: fixed.source.ref.snapshotHash,
+    ...native.Status !== 0 && !Object.hasOwn(patch, "Status") ? { preserveStatus: true } : {},
+    ...kind === "PublicForm" && Object.hasOwn(patch, "Status") ? { publicFormStatus: patch.Status } : {},
+    ...notificationStatus === void 0 ? {} : { notificationStatus }
+  };
+  return deepFreeze({ ...artifact, requestHash: contentHash(asJson3(artifact)) });
+}
+function decodeListChildDraftReceipt(artifact, response3) {
+  try {
+    return decodeNumericReceipt(parseMcpBody(response3), "List", { success: 0, failed: [] }, artifact.expectedReceipt);
+  } catch {
+    return interruptedSubmission("Transport", "ListChildDraftUncertain");
+  }
+}
+
+// dist/runtime/native-notification-delete.js
+function notificationIndex(metadata2, target2) {
+  const owner = decodeMaintenanceOwner(metadata2, target2);
+  const index = object(object(owner.wire, "metadata.Data").ObjectIndex, "ObjectIndex");
+  requireValue(Array.isArray(index.Items) && (index.TotalCount === void 0 || index.TotalCount === index.Items.length), "IncompleteNotificationObjectIndex", "ObjectIndex");
+  return { owner, items: index.Items.map(function(item) {
+    return object(item, "ObjectIndex.Items");
+  }) };
+}
+function prepareNotificationDelete(preparation) {
+  const fixed = structuredClone(preparation);
+  exact(fixed, ["kind", "target", "reads"], [], "preparation");
+  exact(fixed.target, ["applicationId", "listId", "objectId", "listType"], [], "target");
+  exact(fixed.reads, ["contract", "metadata"], [], "reads");
+  const { target: target2, reads } = fixed;
+  const applicationId = int64(target2.applicationId), listId = int64(target2.listId), id2 = int64(target2.objectId);
+  requireValue(fixed.kind === "NotificationDelete" && target2.listType === 1 && id2 !== listId, "NotificationDeleteTargetMismatch", "target");
+  const { owner, items: items2 } = notificationIndex(reads.metadata, target2);
+  const matches = items2.filter(function(item) {
+    return item.ObjectID === id2;
+  });
+  requireValue(!owner.readOnly && matches.length === 1 && matches[0].Kind === "Notification", "NotificationDeleteTargetMismatch", "ObjectIndex");
+  const contract3 = object(parseMcpBody(reads.contract), "contract");
+  const tool2 = "appbuilder_list_object_write";
+  requireValue(contract3.ToolName === tool2 && contract3.Mode === "Delete" && contract3.Target === "Notification" && contract3.DefinitionMember === "Notification", "NotificationDeleteContractMismatch", "contract");
+  const args = { applicationId, listId, kind: "Notification", input: { Mode: "Delete", DeleteIds: [id2] } };
+  assertJson(contract3.InputSchema);
+  validateFormWire(args, contract3.InputSchema);
+  assertJson(reads);
+  const artifact = {
+    kind: "NotificationDelete",
+    target: target2,
+    arguments: args,
+    readsHash: contentHash(reads),
+    contract: { tool: tool2, toolHash: native_notification_generated_default.tools.appbuilder_list_object_write.declarationHash }
+  };
+  const material2 = artifact;
+  assertJson(material2);
+  return deepFreeze({ ...artifact, requestHash: contentHash(material2) });
+}
+function decodeNotificationDelete(artifact, response3, _legacyReadback) {
+  const pending = { kind: "NotificationDelete", status: "Unknown", automaticReplay: false };
+  try {
+    const body = object(parseMcpBody(response3 ?? { isError: true }), "response");
+    const receipt = object(body.Receipt, "Receipt");
+    const { target: target2 } = artifact;
+    requireValue(body.Status === 0 && body.Data === true && receipt.Kind === "Notification" && receipt.ListId === target2.listId && (body.PartialReceipts === void 0 || Array.isArray(body.PartialReceipts) && body.PartialReceipts.length === 0) && receipt.Deleted === true && Array.isArray(receipt.DeletedIds) && receipt.DeletedIds.length === 1 && receipt.DeletedIds[0] === target2.objectId, "NotificationDeleteReceiptMismatch", "Receipt");
+    requireValue(response3?.isError !== true, "NotificationDeleteReceiptMismatch", "response");
+    return { ...pending, status: "Succeeded", deletedId: target2.objectId };
+  } catch {
+    return pending;
+  }
+}
+
+// dist/runtime/native-list-write-journal.js
+import { randomUUID as randomUUID18 } from "node:crypto";
+import { join as join17 } from "node:path";
+var NativeListWriteJournal = class _NativeListWriteJournal {
+  directory;
+  writer;
+  constructor(directory) {
+    this.directory = directory;
+    this.writer = new LocalWriter(directory);
+  }
+  static async open(directory) {
+    return new _NativeListWriteJournal(await privateDirectory(directory));
+  }
+  path(identity2, stepKey) {
+    checkIdentity(identity2);
+    return join17(this.directory, "".concat(contentHash(asJson3({ runId: identity2.runId, stepKey: text(stepKey, "stepKey") })), ".json"));
+  }
+  async read(path) {
+    try {
+      const entry = JSON.parse(await readPrivate(path));
+      requireValue(entry.claim && Object.hasOwn(entry, "outcome") && this.path(entry.claim.binding.identity, entry.claim.binding.stepKey) === path, "InvalidListWriteJournalEntry", "journal");
+      return deepFreeze(entry);
+    } catch (error2) {
+      if (errorCode(error2) === "ENOENT")
+        return null;
+      throw error2;
+    }
+  }
+  async claim(binding) {
+    var _this = this;
+    const fixed = deepFreeze(structuredClone(binding));
+    const path = this.path(fixed.identity, fixed.stepKey);
+    return this.writer.withWriter(async function() {
+      if (await _this.read(path))
+        return null;
+      const claim = deepFreeze({ binding: fixed, actionRef: randomUUID18() });
+      await atomicReplace(path, canonicalJson(asJson3({ claim, outcome: null })));
+      return claim;
+    });
+  }
+  async finish(claim, response3, result) {
+    var _this = this;
+    const fixed = deepFreeze(structuredClone({ claim, outcome: { response: response3, result } }));
+    const path = this.path(fixed.claim.binding.identity, fixed.claim.binding.stepKey);
+    await this.writer.withWriter(async function() {
+      const prior = await _this.read(path);
+      requireValue(prior && same26(prior.claim, fixed.claim), "ListWriteClaimMismatch", "journal");
+      if (prior.outcome) {
+        requireValue(same26(prior.outcome, fixed.outcome), "ListWriteJournalOutcomeMismatch", "journal");
+        return;
+      }
+      await atomicReplace(path, canonicalJson(asJson3(fixed)));
+    });
+  }
+  async inspect(claim) {
+    const fixed = deepFreeze(structuredClone(claim));
+    const entry = await this.inspectStep(fixed.binding.identity, fixed.binding.stepKey);
+    requireValue(entry && same26(entry.claim, fixed), "ListWriteClaimMismatch", "journal");
+    return entry;
+  }
+  async inspectStep(identity2, stepKey) {
+    const fixed = deepFreeze(structuredClone(identity2));
+    const entry = await this.read(this.path(fixed, stepKey));
+    requireValue(!entry || same26(entry.claim.binding.identity, fixed), "ListWriteClaimMismatch", "journal");
+    return entry;
+  }
+};
+
+// dist/runtime/native-child-agent-dispatcher.js
+function checkedSequence(parent, index) {
+  const first = parent + index;
+  if (!Number.isInteger(parent) || parent < -2147483648 || parent > 2147483647 || first < -2147483648 || first > 2147483647 || first + 1 > 2147483647)
+    throw new NativeChildRuntimeError("OverflowException", "Arithmetic operation resulted in an overflow.");
+  return first + 1;
+}
+function initialDraft(context2, mode, identity2) {
+  switch (mode) {
+    case NativeChildAgentStartMode.ResumeFromDraft:
+      return context2.RuntimeState.TakeChildAgentRetryDraft(identity2);
+    case NativeChildAgentStartMode.ExecuteApprovedPlan:
+      return null;
+    default:
+      throw new NativeChildRuntimeError("ArgumentOutOfRangeException", "Unknown child Agent start mode. (Parameter 'startMode')\nActual value was ".concat(mode, "."), null, "startMode");
+  }
+}
+function serializeResume(context2, value) {
+  if (context2.SerializeResumeDataToElement)
+    return context2.SerializeResumeDataToElement(value);
+  return nativeChildConfigurationError("The original default CLR ResumeData serializer is required for this runtime type.");
+}
+async function createNativeChildAgentSequence(context2, requests, signal) {
+  nativeChildNotNull(context2, "context");
+  nativeChildNotNull(requests, "requests");
+  if (requests.length === 0)
+    nativeChildArgument("At least one child Agent request is required.", "requests");
+  const items2 = [];
+  let previousRunId = null;
+  for (let index = 0; index < requests.length; index++) {
+    const request = requests[index];
+    if (request == null)
+      nativeChildArgument("Child Agent request at index '".concat(index, "' is null."), "requests");
+    nativeChildRequired(request.AgentType, "AgentType");
+    const agentType = trimBuilderWhitespace(request.AgentType);
+    nativeChildRequired(request.UserMessage, "UserMessage");
+    const taskInput = trimBuilderWhitespace(request.UserMessage);
+    const childDefinition = context2.AgentRegistry.GetRequired(agentType);
+    const title = request.DisplayTitle === null || isBuilderWhitespace(request.DisplayTitle) ? childDefinition.Name : trimBuilderWhitespace(request.DisplayTitle);
+    const operationKey = request.OperationKey === null ? null : trimBuilderWhitespace(request.OperationKey);
+    const retryIdentity = { ParentAgentType: context2.AgentDefinition.AgentType, ChildAgentType: agentType, Title: operationKey ?? title, TargetObjectKey: operationKey ?? (request.TargetObjectKey === null ? null : trimBuilderWhitespace(request.TargetObjectKey)) };
+    const initialDefinition = request.InitialDefinition ?? initialDraft(context2, request.StartMode, retryIdentity);
+    const childRunId = request.ReservedRunId ?? context2.IdGenerator.NextId();
+    if (childRunId <= 0n)
+      nativeChildArgument("Child run identity must be positive.");
+    const childTask = nativeTaskStep({
+      TenantId: context2.Task.TenantId,
+      PlanId: context2.Task.PlanId,
+      ChatId: context2.Task.ChatId,
+      RootMessageId: context2.Task.RootMessageId,
+      RunId: childRunId,
+      ParentRunId: context2.Task.RunId,
+      AgentType: agentType,
+      Title: title,
+      TaskInput: taskInput,
+      Status: previousRunId === null ? NativeTaskStatus.Pending : NativeTaskStatus.AwaitingDependency,
+      SuspendReason: previousRunId === null ? NativeSuspendReason.None : NativeSuspendReason.DependencyRequired,
+      RunAsUserId: context2.Task.RunAsUserId,
+      Sequence: checkedSequence(context2.Task.Sequence, index)
+    });
+    const childContext = context2.ContextRegistry.CreateChild(childTask, context2.AgentContext.Current, null, null, request.TargetObjectKey, request.AdditionalContextFrames, initialDefinition);
+    if (request.Resources !== null) {
+      const prepare2 = context2.PrepareChildResourceSnapshotAsync ?? nativeChildConfigurationError("Child resource bindings require snapshot preparation.");
+      await prepare2(childTask, { ...childDefinition, Resources: request.Resources }, signal);
+    }
+    await context2.Scheduler.CreateChildTaskAsync(childTask, context2.AgentContext.Current, previousRunId === null ? [] : [previousRunId], context2.Task.RunId, childContext.RequirementsObject, childContext, signal);
+    context2.RuntimeState.TrackChildRuns([childRunId]);
+    items2.push({ RunId: childRunId, ResumeData: request.ResumeData === null ? null : serializeResume(context2, request.ResumeData), RetryIdentity: retryIdentity });
+    previousRunId = childRunId;
+  }
+  return new NativeChildAgentSequence(items2);
+}
+
+// dist/runtime/workflow-metadata-tools.js
+var string2 = { kind: "string" };
+var dto2 = function(name, members, constructorParameters = false) {
+  return { kind: "object", name, members, constructorParameters };
+};
+var continuationType = dto2("WorkflowSetRequestTitleTool.ContinuationState", [{ name: "ExpectedArtifactType", type: string2 }], true);
+var metadataSchema = JSON.stringify({
+  type: "object",
+  additionalProperties: false,
+  anyOf: [{ required: ["name"] }, { required: ["description"] }],
+  properties: {
+    name: { type: "string", minLength: 1, maxLength: 200 },
+    description: { type: "string", maxLength: 2e3 }
+  }
+});
+var taskDescription = "Request-title generation rule from the approved plan, including the text and data references to combine.";
+var requestTitleSchema = JSON.stringify({
+  type: "object",
+  additionalProperties: false,
+  required: ["task"],
+  properties: { task: { type: "string", description: taskDescription, minLength: 1, maxLength: 2e3 } }
+});
+
+// dist/runtime/native-filter-planning-tools.js
+var fieldListType = { kind: "array", element: nativeDataListMetadataJsonTypes.DataListFieldMetadata, collection: "System.Collections.Generic.List`1" };
+
+// dist/runtime/native-data-filter-schema.js
+var _a;
+var knowledgeSchema = String.raw(_a || (_a = __template(['{"type":"object","additionalProperties":false,"required":["path","requirement"],"properties":{\n  "path":{"type":"string","description":"Exact filterTargets.path returned by app_knowledge_prepare."},\n  "mode":{"type":"string","enum":["auto","create","modify","replace","append","delete"]},\n  "requirement":{"description":"Pass the complete approved filter intent in natural language, including OR/AND and expression requirements unchanged. Use [] only to clear.","anyOf":[{"type":"string","minLength":1},{"type":"array","maxItems":0}]}\n}}'])));
+var _b;
+var baseSchema = String.raw(_b || (_b = __template(['{\n  "type": "object",\n  "additionalProperties": false,\n  "required": ["configuration"],\n  "properties": {\n    "configuration": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": ["logic", "filters"],\n      "properties": {\n        "logic": { "type": "string", "enum": ["and", "or"], "description": "Logical operator between root filters. The first persisted filter is always and." },\n        "filters": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/filter" } }\n      }\n    }\n  },\n  "$defs": {\n    "filter": {\n      "oneOf": [\n        { "$ref": "#/$defs/leaf" },\n        { "$ref": "#/$defs/group" }\n      ]\n    },\n    "leaf": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": ["field", "operator"],\n      "properties": {\n        "field": { "type": "string", "minLength": 1, "maxLength": 128, "description": "Trusted data-source FieldName." },\n        "operator": { "type": "string", "enum": ["equals", "lessThanOrEqual", "greaterThanOrEqual", "greaterThan", "lessThan", "notEqual", "empty", "notEmpty", "startsWith", "in", "contains", "isCurrentUser", "containsCurrentUser", "endsWith", "between", "notIn", "notContains"], "description": "Semantic comparison operator. Use these names, never persisted numeric op codes. Examples: greaterThanOrEqual means >=, greaterThan means >, in means IN." },\n        "staticValue": { "description": "Semantic fixed right operand. IN and NOT IN require an array; BETWEEN requires { start, end }." },\n        "formulaRequirement": { "type": "string", "minLength": 1, "maxLength": 20000, "description": "Business requirement for a Formula right operand." },\n        "aiLabel": { "type": "string", "minLength": 1, "description": "AIAgent Query Items only: label for an AI-generated right operand; pair with aiDescription." },\n        "aiDescription": { "type": "string", "minLength": 1, "description": "AIAgent Query Items only: description for an AI-generated right operand; pair with aiLabel." }\n      },\n      "allOf": [\n        {\n          "not": { "required": ["staticValue", "formulaRequirement"] }\n        }\n      ]\n    },\n    "group": {\n      "type": "object",\n      "additionalProperties": false,\n      "required": ["logic", "conditions"],\n      "properties": {\n        "logic": { "type": "string", "enum": ["and", "or"], "description": "Logical operator between this group\'s direct leaf conditions." },\n        "conditions": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "$ref": "#/$defs/leaf" } }\n      }\n    }\n  }\n}'])));
+var _c;
+var sourceSchema = String.raw(_c || (_c = __template(['{"type":"object","additionalProperties":false,"required":["listId","fields"],"description":"Trusted source identity and fields supplied by the user or task. Takes precedence over target bindings and is used without source verification or a host metadata lookup. Preserve exact FieldName and rules. Type is optional: standard TextN, DatetimeN, DecimalN, BigintN, BitN and system FieldNames determine the storage type. Preserve an explicitly supplied control type; do not ask for type when FieldName determines storage type.","properties":{"listId":{"type":"string","minLength":1},"fields":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["fieldName","rules"],"properties":{"fieldName":{"type":"string","minLength":1},"internalName":{"type":"string"},"displayName":{"type":"string"},"type":{"type":"string","minLength":1},"rules":{"type":"object"}}}}}}'])));
+var _d;
+var anyOfSchema = String.raw(_d || (_d = __template(['[{"required":["configuration"]},{"required":["path","requirement"]},{"required":["alias","requirement"]}]'])));
+
+// dist/runtime/native-form-context.js
+var ns2 = "Akmii.AIBuilder.Engine.Context.";
+var element2 = { kind: "json-element" };
+var optionalElement = { kind: "json-element", nullable: true };
+var string3 = { kind: "string" };
+var hashDictionary = { kind: "dictionary", value: string3, collection: "System.Collections.Generic.IReadOnlyDictionary`2", comparer: "ordinal" };
+var formulaDictionary = { kind: "dictionary", value: nativeControlFormulaArtifactJsonType, collection: "System.Collections.Generic.IReadOnlyDictionary`2", comparer: "ordinal" };
+var requirementsType = function(name, reserved) {
+  return { kind: "object", name: ns2 + name, constructorParameters: true, members: [
+    { name: "FormIntent", type: element2 },
+    // Preserve nested Scope/Frame deserialization through the unique SDK metadata.
+    { name: "ContextScope", type: nativeContextScopeChainJsonType, defaultValue: { Frames: [] }, constructorParameter: false },
+    ...reserved ? [{ name: "ReservedFormId", type: string3, constructorParameter: false }] : []
+  ] };
+};
+var stateType = function(name, formulas) {
+  return { kind: "object", name: ns2 + name, members: [
+    { name: "Definition", type: optionalElement },
+    { name: "AppliedChildArtifacts", type: hashDictionary, defaultValue: /* @__PURE__ */ new Map() },
+    ...formulas ? [{ name: "PendingFormulaArtifacts", type: formulaDictionary, defaultValue: /* @__PURE__ */ new Map() }] : []
+  ] };
+};
+var workflowStateType = stateType("WorkflowFormAgentState", false);
+var listStateType = stateType("ListFormAgentState", true);
+var NativeWorkflowFormAgentRequirements = class {
+  FormIntent;
+  ContextScope;
+  ReservedFormId;
+  constructor(FormIntent, ContextScope = emptyNativeContextScope, ReservedFormId = null) {
+    this.FormIntent = FormIntent;
+    this.ContextScope = ContextScope;
+    this.ReservedFormId = ReservedFormId;
+  }
+};
+var NativeListFormAgentRequirements = class {
+  FormIntent;
+  ContextScope;
+  constructor(FormIntent, ContextScope = emptyNativeContextScope) {
+    this.FormIntent = FormIntent;
+    this.ContextScope = ContextScope;
+  }
+};
+var NativeWorkflowFormAgentState = class _NativeWorkflowFormAgentState {
+  Definition;
+  AppliedChildArtifacts;
+  constructor(values = {}) {
+    this.Definition = values.Definition === void 0 ? null : values.Definition;
+    this.AppliedChildArtifacts = values.AppliedChildArtifacts === void 0 ? new NativeJsonDictionary(string3) : values.AppliedChildArtifacts;
+  }
+  WithDefinition(definition) {
+    return new _NativeWorkflowFormAgentState({ ...this, Definition: definition });
+  }
+};
+var NativeListFormAgentState = class _NativeListFormAgentState {
+  Definition;
+  AppliedChildArtifacts;
+  PendingFormulaArtifacts;
+  constructor(values = {}) {
+    this.Definition = values.Definition === void 0 ? null : values.Definition;
+    this.AppliedChildArtifacts = values.AppliedChildArtifacts === void 0 ? new NativeJsonDictionary(string3) : values.AppliedChildArtifacts;
+    this.PendingFormulaArtifacts = values.PendingFormulaArtifacts === void 0 ? new NativeJsonDictionary(nativeControlFormulaArtifactJsonType) : values.PendingFormulaArtifacts;
+  }
+  WithDefinition(definition) {
+    return new _NativeListFormAgentState({ ...this, Definition: definition.clone() });
+  }
+};
+function createNativeWorkflowFormRequirementsType() {
+  const type3 = requirementsType("WorkflowFormAgentRequirements", true);
+  return {
+    name: "WorkflowFormAgentRequirements",
+    is: function(value) {
+      return value instanceof NativeWorkflowFormAgentRequirements;
+    },
+    scopedRequirements: function(value) {
+      return value;
+    },
+    serialize: function(value) {
+      return serializeNativeJson({ FormIntent: value.FormIntent, ContextScope: value.ContextScope, ReservedFormId: value.ReservedFormId }, type3, "context");
+    },
+    deserialize(json25) {
+      const value = deserializeNativeJson(json25, type3, "context");
+      return value === null ? null : new NativeWorkflowFormAgentRequirements(value.FormIntent, value.ContextScope, value.ReservedFormId);
+    }
+  };
+}
+function createNativeListFormRequirementsType() {
+  const type3 = requirementsType("ListFormAgentRequirements", false);
+  return {
+    name: "ListFormAgentRequirements",
+    is: function(value) {
+      return value instanceof NativeListFormAgentRequirements;
+    },
+    scopedRequirements: function(value) {
+      return value;
+    },
+    serialize: function(value) {
+      return serializeNativeJson({ FormIntent: value.FormIntent, ContextScope: value.ContextScope }, type3, "context");
+    },
+    deserialize(json25) {
+      const value = deserializeNativeJson(json25, type3, "context");
+      return value === null ? null : new NativeListFormAgentRequirements(value.FormIntent, value.ContextScope);
+    }
+  };
+}
+var nativeWorkflowFormStateType = {
+  name: "WorkflowFormAgentState",
+  is: function(value) {
+    return value instanceof NativeWorkflowFormAgentState;
+  },
+  serialize: function(value) {
+    return serializeNativeJson({ Definition: value.Definition, AppliedChildArtifacts: value.AppliedChildArtifacts }, workflowStateType, "context");
+  },
+  deserialize(json25) {
+    const value = deserializeNativeJson(json25, workflowStateType, "context");
+    return value === null ? null : new NativeWorkflowFormAgentState(value);
+  }
+};
+var nativeListFormStateType = {
+  name: "ListFormAgentState",
+  is: function(value) {
+    return value instanceof NativeListFormAgentState;
+  },
+  serialize: function(value) {
+    return serializeNativeJson({
+      Definition: value.Definition,
+      AppliedChildArtifacts: value.AppliedChildArtifacts,
+      PendingFormulaArtifacts: value.PendingFormulaArtifacts
+    }, listStateType, "context");
+  },
+  deserialize(json25) {
+    const value = deserializeNativeJson(json25, listStateType, "context");
+    return value === null ? null : new NativeListFormAgentState(value);
+  }
+};
+var NativeWorkflowFormAgentContext = class _NativeWorkflowFormAgentContext extends NativeAgentContextRuntime {
+  Bindings;
+  static FrameKind = "workflow.form";
+  AgentType = "WorkflowFormAgent";
+  constructor(execution, requirements2, state2, Bindings) {
+    super(execution, requirements2, state2, createNativeWorkflowFormRequirementsType(), nativeWorkflowFormStateType, Bindings.JsonDomHashContext);
+    this.Bindings = Bindings;
+  }
+  static CreateRegistration(bindings) {
+    var _this = this;
+    return NativeAgentContextRegistrationRuntime.Create("WorkflowFormAgent", function(execution, requirements2, state2) {
+      return new _NativeWorkflowFormAgentContext(execution, requirements2, state2, bindings);
+    }, NativeWorkflowFormAgentState, {
+      requirementsType: createNativeWorkflowFormRequirementsType(),
+      stateType: nativeWorkflowFormStateType,
+      getRuntimeTypeName: function(value) {
+        return bindings.GetRuntimeTypeName(value);
+      },
+      childRequirementsFactory: function(creation) {
+        return _this.CreateChildRequirements(creation, bindings);
+      },
+      stateContextIs: function(context2) {
+        return context2 instanceof _NativeWorkflowFormAgentContext;
+      },
+      artifactSource: NativeAgentArtifactSource.ContextStateDefinition
+    });
+  }
+  static CreateChildRequirements(creation, bindings) {
+    const designer = bindings.DesignerContextType.is(creation.ParentContext);
+    const intent = designer ? new NativeJsonElement(creation.Task.TaskInput) : resolveNativeWorkflowDelegatedIntent(creation);
+    let requirements2 = this.CreateRequirements(intent, appendNativeContextFrames(bindings.Workflow.InheritScope(creation), creation.AdditionalContextFrames), creation.TargetObjectKey);
+    if (designer && intent.tryGetProperty("operation")?.getString() === "create") {
+      const reservedId = creation.TargetObjectKey ?? nativeExecutionStateError("Designer Form creation requires a reserved target identity.");
+      if (isBuilderWhitespace(reservedId) || intent.tryGetProperty("id")?.getString() !== reservedId)
+        nativeExecutionStateError("Designer Form creation intent must match the reserved target identity.");
+      requirements2 = new NativeWorkflowFormAgentRequirements(requirements2.FormIntent, requirements2.ContextScope, reservedId);
+    }
+    return requirements2;
+  }
+  static CreateRootRequirements(workflow, intent, bindings) {
+    return this.CreateRequirements(intent, bindings.CreateRootWorkflowScope(workflow));
+  }
+  static CreateRequirements(intent, parentScope, targetObjectKey = null) {
+    const value = tryCreateNativeWorkflowFormContextFrame(intent), frame2 = createNativeContextFrame(this.FrameKind, value === null ? targetObjectKey : value.Id);
+    return new NativeWorkflowFormAgentRequirements(intent, replaceOrAppendNativeContextFrame(parentScope, value === null ? frame2 : { ...frame2, Data: new NativeJsonElement(writeNativeWorkflowFormContextFrame(value), { maxDepth: 224 }) }));
+  }
+  static GetRequiredFrame(scope2) {
+    nativeChildNotNull(scope2, "scope");
+    const frame2 = lastFrame(scope2, this.FrameKind);
+    return (frame2?.Data === null || frame2 === void 0 ? null : readNativeWorkflowFormContextFrame(frame2.Data.getRawText())) ?? nativeExecutionStateError("Workflow Form Context Scope must contain a typed form Frame.");
+  }
+};
+function lastFrame(scope2, kind) {
+  const frames = scopeFrames(scope2);
+  for (let index = frames.length - 1; index >= 0; index--) {
+    const frame2 = frames[index];
+    if (frameKind(frame2) === kind)
+      return frame2;
+  }
+  return void 0;
+}
+function scopeFrames(scope2) {
+  if (scope2 === null)
+    throw new NativeChildRuntimeError("NullReferenceException", "Object reference not set to an instance of an object.");
+  nativeChildNotNull(scope2.Frames, "source");
+  return scope2.Frames;
+}
+function frameKind(frame2) {
+  if (frame2 === null)
+    throw new NativeChildRuntimeError("NullReferenceException", "Object reference not set to an instance of an object.");
+  return frame2.Kind;
+}
+function listInput(input2) {
+  if (isBuilderWhitespace(input2))
+    return new NativeJsonElement("{}");
+  try {
+    return new NativeJsonElement(input2).clone();
+  } catch (error2) {
+    if (!(error2 instanceof NativeJsonParseError))
+      throw error2;
+    const wrapped = new NativeChildRuntimeError("ArgumentException", "ListFormAgent task input must be valid JSON.");
+    Object.defineProperty(wrapped, "cause", { value: error2 });
+    throw wrapped;
+  }
+}
+function optionalString(source3, name) {
+  const property = source3.valueKind === "Object" ? source3.tryGetProperty(name) : void 0;
+  const text6 = property?.valueKind === "String" ? property.getString() : null;
+  return text6 === null || isBuilderWhitespace(text6) ? null : trimBuilderWhitespace(text6);
+}
+function idReferences(definition, name) {
+  const values = definition?.valueKind === "Object" ? definition.tryGetProperty(name) : void 0;
+  if (values?.valueKind !== "Array")
+    return [];
+  const references = [];
+  for (const value of values.enumerateArray()) {
+    const id2 = value.valueKind === "Object" ? value.tryGetProperty("id") : void 0;
+    if (id2?.valueKind === "String" && !isBuilderWhitespace(id2.getString()))
+      references.push({ Id: id2.getString() });
+  }
+  return references;
+}
+function actions2(definition) {
+  const values = definition?.valueKind === "Object" ? definition.tryGetProperty("actions") : void 0;
+  if (values?.valueKind !== "Array")
+    return [];
+  const result = [];
+  for (const value of values.enumerateArray()) {
+    const id2 = optionalString(value, "id");
+    if (id2 === null)
+      continue;
+    const name = optionalString(value, "name");
+    if (name !== null)
+      result.push({ Id: id2, Name: name });
+  }
+  return result;
+}
+function isNativeListFormUpdate(agentType, intent) {
+  const operation4 = intent.valueKind === "Object" ? intent.tryGetProperty("operation") : void 0;
+  return agentType === "ListFormAgent" && operation4?.valueKind === "String" && trimBuilderWhitespace(operation4.getString() ?? "") === "update";
+}
+var NativeListFormAgentContext = class _NativeListFormAgentContext extends NativeAgentContextRuntime {
+  Bindings;
+  AgentType;
+  static FrameKind = "datalist.form";
+  constructor(execution, requirements2, state2, Bindings, AgentType = "ListFormAgent") {
+    super(execution, requirements2, state2, createNativeListFormRequirementsType(), nativeListFormStateType, Bindings.JsonDomHashContext);
+    this.Bindings = Bindings;
+    this.AgentType = AgentType;
+  }
+  get Variables() {
+    return { TempVars: idReferences(this.State.Definition, "tempVars"), Filter: idReferences(this.State.Definition, "filterVars") };
+  }
+  get Actions() {
+    return actions2(this.State.Definition);
+  }
+  BuildModelInstructions(snapshot) {
+    const instructions = super.BuildModelInstructions(snapshot);
+    if (!isNativeListFormUpdate(this.AgentType, this.Requirements.FormIntent))
+      return instructions;
+    let root = this.State.Definition;
+    if (root?.valueKind === "Object") {
+      const wrapped = root.tryGetProperty("formDef");
+      const lower = root.tryGetProperty("formdef");
+      if (wrapped?.valueKind === "Object")
+        root = wrapped;
+      else if (lower?.valueKind === "Object")
+        root = lower;
+    }
+    const children = root?.valueKind === "Object" ? root.tryGetProperty("children") : void 0;
+    const suffix = children?.valueKind !== "Array" ? "unavailable (no loaded children array). Do not initialize or overwrite the target Form." : [...children.enumerateArray()].length === 0 ? "loaded and empty. The target Form exists and has no controls to move." : "loaded with existing controls.";
+    return instructions + "\n\nCurrent Form layout: " + suffix;
+  }
+  static CreateRegistration(bindings, agentType = "ListFormAgent") {
+    var _this = this;
+    return NativeAgentContextRegistrationRuntime.Create(agentType, function(execution, requirements2, state2) {
+      return new _NativeListFormAgentContext(execution, requirements2, state2, bindings, agentType);
+    }, NativeListFormAgentState, {
+      requirementsType: createNativeListFormRequirementsType(),
+      stateType: nativeListFormStateType,
+      getRuntimeTypeName: function(value) {
+        return bindings.GetRuntimeTypeName(value);
+      },
+      rootRequirementsFactory: function(task) {
+        return _this.CreateRootRequirements(task);
+      },
+      childRequirementsFactory: function(creation) {
+        return _this.CreateChildRequirements(creation, bindings);
+      },
+      stateContextIs: function(context2) {
+        return context2 instanceof _NativeListFormAgentContext;
+      },
+      artifactSource: NativeAgentArtifactSource.ContextStateDefinition
+    });
+  }
+  static CreatePublicFormRegistration(bindings) {
+    return this.CreateRegistration(bindings, "PublicFormFormAgent");
+  }
+  static CreateRootRequirements(task) {
+    const source3 = listInput(task.TaskInput), supplied = source3.tryGetProperty("intent");
+    const intent = supplied?.valueKind === "Object" ? supplied.clone() : source3.clone();
+    const frames = source3.tryGetProperty("Frames") ?? source3.tryGetProperty("contextFrames");
+    if (frames === void 0)
+      return new NativeListFormAgentRequirements(intent);
+    if (frames.valueKind !== "Array")
+      throw new NativeChildRuntimeError("ArgumentException", "ListFormAgent contextFrames must be an array.");
+    const values = [...frames.enumerateArray()].map(function(frame2) {
+      return readNativeContextFrame(frame2.getRawText()) ?? (function() {
+        throw new NativeChildRuntimeError("ArgumentException", "ListFormAgent context frame is invalid.");
+      })();
+    });
+    return new NativeListFormAgentRequirements(intent, { Frames: values });
+  }
+  static CreateChildRequirements(creation, bindings) {
+    const taskIntent = listInput(creation.Task.TaskInput), operation4 = taskIntent.valueKind === "Object" ? taskIntent.tryGetProperty("operation") : void 0;
+    const intent = operation4?.valueKind === "String" ? taskIntent : creation.PlanDetails !== null && creation.TaskKey !== null && !isBuilderWhitespace(creation.TaskKey) ? creation.PlanDetails.clone() : taskIntent;
+    const scoped2 = bindings.ScopedRequirements(creation.ParentContext.RequirementsObject);
+    let scope2 = scoped2 === null ? emptyNativeContextScope : scoped2.ContextScope;
+    if (bindings.List.ContextType.is(creation.ParentContext))
+      scope2 = bindings.List.InheritScope(creation);
+    else if (bindings.PortalContextType.is(creation.ParentContext)) {
+      const user = bindings.GetPortalUser(creation.ParentContext);
+      if (user?.List == null)
+        nativeExecutionStateError("PortalUser must be initialized before form delegation.");
+      scope2 = replaceOrAppendNativeContextFrame(scope2, bindings.CreatePortalUserListFrame({ ListInfo: user.List, Fields: user.Fields, Layouts: user.Layouts, Forms: user.Forms }));
+    } else if (creation.ParentContext instanceof _NativeListFormAgentContext)
+      scope2 = creation.ParentContext.CreateCurrentFrame(scope2);
+    if (scopeFrames(scope2).every(function(frame2) {
+      return frameKind(frame2) !== "datalist";
+    }))
+      nativeExecutionStateError("ListFormAgent must inherit a datalist Context Frame.");
+    return new NativeListFormAgentRequirements(intent, appendNativeContextFrames(scope2, creation.AdditionalContextFrames));
+  }
+  CreateCurrentFrame(scope2) {
+    const formId = lastFrame(this.Requirements.ContextScope, _NativeListFormAgentContext.FrameKind)?.ObjectKey ?? optionalString(this.Requirements.FormIntent, "formId");
+    const frame2 = createNativeContextFrame(_NativeListFormAgentContext.FrameKind, formId);
+    return this.AddOrReplaceCurrentFrame(scope2, { ...frame2, Data: new NativeJsonElement(this.Bindings.ListFormFrameType.serialize({ Variables: this.Variables, Actions: this.Actions }), { maxDepth: 224 }) });
+  }
+  static CreateFrameForDefinition(formId, definition, bindings) {
+    const frame2 = createNativeContextFrame(this.FrameKind, formId);
+    return { ...frame2, Data: new NativeJsonElement(bindings.ListFormFrameType.serialize({ Variables: { TempVars: idReferences(definition, "tempVars"), Filter: idReferences(definition, "filterVars") }, Actions: actions2(definition) }), { maxDepth: 224 }) };
+  }
+  AddOrReplaceCurrentFrame(scope2, frame2) {
+    const frames = [...scopeFrames(scope2)];
+    const index = frames.findIndex(function(value) {
+      return frameKind(value) === _NativeListFormAgentContext.FrameKind;
+    });
+    if (index < 0)
+      return appendNativeContextFrame(scope2, frame2);
+    frames[index] = frame2;
+    return { ...scope2, Frames: frames };
+  }
+  static GetRequiredFrame(scope2, bindings) {
+    nativeChildNotNull(scope2, "scope");
+    const frame2 = lastFrame(scope2, this.FrameKind);
+    return (frame2?.Data === null || frame2 === void 0 ? null : bindings.ListFormFrameType.deserialize(frame2.Data.getRawText())) ?? nativeExecutionStateError("Data List Form Context Scope must contain a typed datalist.form Frame.");
+  }
+  static GetRequiredDataList(scope2, bindings) {
+    return bindings.GetRequiredDataList(scope2);
+  }
+};
+export { NativeWorkflowFormAgentContext, NativeListFormAgentContext, createNativeChildAgentSequence, currentCopilotDeploymentTool, resolveCopilotDeploymentBinding, prepareScopedAkAgentSave, prepareScopedKnowledgeSave, prepareScopedCustomServiceSave, prepareBusinessComponentPublishAfterSave, prepareScopedBusinessComponentPublish, prepareScopedCopilotDeployment, observeScopedBusinessComponentResponse, bindCopilotDeploymentAccess, checkCopilotDeploymentBinding, checkScopedBusinessAction, prepareNotificationDelete, prepareListSampleRecords, prepareNativeListMaintenance, prepareExistingListChildDraft, decodeNotificationDelete, decodeSampleRecordsReceipt, decodeNativeListMaintenanceReceipt, decodeListChildDraftReceipt, NativeListWriteJournal, SERVICE_PORTAL_COMMANDS, SERVICE_PORTAL_COMMAND_INPUTS, ServicePortalCliAdapter, dispatchAppChatDirectRoute, NativeBusinessComponentStore, NativeBusinessComponentExecutor, NativeAgentRunStore };

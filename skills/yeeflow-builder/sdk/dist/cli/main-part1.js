@@ -1,6 +1,1410 @@
 import "./main-part0.js";
-import { exact, requireValue, int64, canonicalJson, parseMcpBody, object, assertJson, assertAkAgentSecretFree, text, validateReflectionCarrierShape, deepFreeze, decodeDataReportCarrier, NativeFileHostAdapter, product, toolPrefix, parseViewReadJson, sha256, checkComponentPermissionExecutionTarget, native_permission_tools_generated_default, permissionToolNames, scanNativeJson, deserializePermissionJson, serializePermissionJson, validatePermissionPreparationContext, resolveComponentPermissionToolTarget, validateComponentPermissionSnapshot, prepareComponentPermissionChanges, isMcpPermissionDenied, normalizePermissionConfiguration, permissionPrincipalKey, checkedComponentPermissionExecutionInput, matchesMcpEndpoint, isBuilderWhitespace, ordinalIgnoreCaseKey, parseProviderJson, contentDigest, serializeProviderJsonNode, scopeAllows, trimBuilderWhitespace, validateAkAgentResources, validateAkAgentReferences, validateOfflineAkAgentCandidate, pinnedTool, checkedAkAgentExecutionInput, assertResourceReleaseIdentity, isNativeHost, normalizedScopes, AKAGENT_RESOURCE_REQUIREMENTS, isAkAgentKind, prepareAkAgentNativeDomain, checkedAkAgentNativeSaveInput, prepareDashboardNativeDomain, encodeDashboardCandidate, decodeDashboardCarrier, requireDashboardCarrierSourceExtension, controlTreeEntries, validateDashboardWriteCarrier, encodeDashboardCarrier, dashboardSaveContractHash, checkedDashboardNativeSaveInput, inactiveReportSchedule, resourcePath, ProtocolError, buildBuilderInstructions } from "./main-part0.js";
+import { registeredTool, object, requireValue, int64, product, exact, matchesMcpEndpoint, deepFreeze, assertJson, canonicalJson, nativeLayoutTypes, text, resolveJsonProperty, appResourceWriteItems, validateResourceContents, requireFixedResource, DOCUMENT_LAYOUT_CARRIER_PATH, ProtocolError, hasDashboardSourceExtension, assertAkAgentSecretFree } from "./main-part0.js";
 
+
+// dist/contracts/native-permission-tools.generated.js
+var native_permission_tools_generated_default = { "formatVersion": "native-permission-tools-1.0", "get": { "name": "mcp__yeeflow_mcp__appbuilder_component_permissions_get", "description": 'Reads complete direct and inherited permissions for a target in the application. Component selects Application, DataList, DocumentLibrary, DataReport, FormReport, Dashboard, View, ApprovalForm (approval Workflow only), or CopilotDeployment. CopilotDeployment resolves the actual authorized application by deployment ID; use the returned Target for application-scoped groups. View requires parentListId; other types forbid it. Application componentId must equal applicationId. AppID and user identity come from the server. Scheduled Workflows have no Submit/ViewApplication action-permission configuration.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_permissions_get(args: { applicationId: string; component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; componentId: string; parentListId?: string; }): Promise<CallToolResult<{ Configuration: { DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Type: "ApplicationRoles"; } | { BreakInherit: boolean; DirectGrants?: unknown; Type: "ListRoles"; } | { BreakInherit: boolean; DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Export: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Disabled" | "AllViewers" | "Selected"; }; Type: "ReportRoles"; } | { DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; IsRestricted: boolean; Type: "LayoutRoles"; } | { Submit: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Unrestricted" | "Selected"; }; Type: "WorkflowActions"; ViewApplication: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Unrestricted" | "Selected"; }; } | { Mode: "Application" | "Custom"; Read: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Type: "DeploymentAccess"; }; InheritedFrom?: { AppID: number; ListSetID: string; } | null; InheritedGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Target: { AppID: number; Component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; ID: string; ListSetID: string; ParentListID?: string | null; }; }>>; };\n```' }, "apply": { "name": "mcp__yeeflow_mcp__appbuilder_component_permissions_apply", "description": 'Replaces the complete permission configuration after application-administration and identity checks. Read permissions_get first and preserve unedited settings. configuration.Type selects ApplicationRoles, ListRoles, ReportRoles, LayoutRoles, WorkflowActions or DeploymentAccess, matching component. Supply complete memberships for the selected mode. ListRoles BreakInherit=false discards supplied DirectGrants. Null does not mean preserve; empty memberships can revoke access. Application groups must include GroupScope=Application and matching GroupApplication; global groups use Global. Inspect returned Status Applied/Rejected/Failed/Unknown; Unknown must be reconciled by reading permissions before any retry. ApprovalForm supports approval Workflow only; View requires parentListId.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_permissions_apply(args: { applicationId: string; component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; componentId: string; configuration: { DirectGrants: unknown; Type: "ApplicationRoles"; } | { BreakInherit: boolean; DirectGrants?: unknown; Type: "ListRoles"; } | { BreakInherit: boolean; DirectGrants: unknown; Export: unknown; Type: "ReportRoles"; } | { DirectGrants: unknown; IsRestricted: boolean; Type: "LayoutRoles"; } | { Submit: unknown; Type: "WorkflowActions"; ViewApplication: unknown; } | { Mode: "Application" | "Custom"; Read: unknown; Type: "DeploymentAccess"; }; parentListId?: string; }): Promise<CallToolResult<{ Error?: { Code: string; Message: string; } | null; Status: "Applied" | "Rejected" | "Failed" | "Unknown"; }>>; };\n```' } };
+
+// dist/contracts/permission-tool-names.js
+var permissionToolNames = Object.freeze({
+  get: registeredTool("appbuilder_component_permissions_get"),
+  apply: registeredTool("appbuilder_component_permissions_apply")
+});
+
+// dist/adapters/native-carrier.js
+function validateReflectionCarrierShape(value, raw2, path, prefix2 = "Report") {
+  const s = object(raw2, "schema"), type3 = String(s.Type).toLowerCase();
+  requireValue(value !== null && (type3 === "object" ? typeof value === "object" && !Array.isArray(value) : type3 === "array" ? Array.isArray(value) : typeof value === type3), prefix2 + "CarrierType", path);
+  if (s.Format === "Int64")
+    int64(value, path);
+  if (s.Format === "Int32")
+    requireValue(Number.isInteger(value) && Number(value) >= -2147483648 && Number(value) <= 2147483647, prefix2 + "CarrierType", path);
+  if (Array.isArray(value))
+    value.forEach(function(v, i) {
+      return validateReflectionCarrierShape(v, s.Items, path + "/" + i, prefix2);
+    });
+  else if (type3 === "object") {
+    const props = s.Properties ? object(s.Properties, "Properties") : {};
+    for (const key of s.Required ?? [])
+      requireValue(Object.hasOwn(value, key), prefix2 + "CarrierRequired", path + "/" + key);
+    for (const [key, child3] of Object.entries(object(value, path))) {
+      const childSchema = props[key] ?? s.AdditionalProperties;
+      requireValue(childSchema !== void 0, prefix2 + "CarrierExtensionNotExpressible", path + "/" + key);
+      validateReflectionCarrierShape(child3, childSchema, path + "/" + key, prefix2);
+    }
+  }
+}
+
+// dist/adapters/native-file-host.js
+var NativeFileHostAdapter = class {
+  evidence;
+  pluginIdentity;
+  constructor(host, evidence) {
+    this.pluginIdentity = product.plugins[host];
+    if (evidence) {
+      exact(evidence, ["mode", "pluginIdentity", "connector", "connection", "binding", "capabilities"], [], "host");
+      requireValue(evidence.mode === "offline-simulation" && evidence.pluginIdentity === this.pluginIdentity && evidence.connector === product.connector && matchesMcpEndpoint(evidence.connection) && evidence.binding.environment === evidence.connection.environment && evidence.connection.host === host && evidence.binding.host === host, "UntrustedHostEvidence", "host");
+      exact(evidence.capabilities, ["fileRead", "fileWrite", "execution", "confirmation", "cancellation"], [], "capabilities");
+      requireValue(Object.values(evidence.capabilities).every(function(value) {
+        return typeof value === "boolean";
+      }), "InvalidHostCapabilities", "host");
+      this.evidence = deepFreeze(structuredClone(evidence));
+    }
+  }
+  capabilities() {
+    return {
+      pluginIdentity: this.pluginIdentity,
+      connector: product.connector,
+      authentication: "host-managed",
+      liveAdapter: "unsupported",
+      namespace: "unavailable",
+      connectionSelection: "unavailable",
+      hostTools: this.evidence?.capabilities ?? "unavailable",
+      execution: this.evidence ? "offline-simulation" : "unsupported"
+    };
+  }
+  requireHandoff(write) {
+    const evidence = this.evidence;
+    requireValue(evidence, "TrustedHostUnavailable", "host");
+    requireValue(evidence.capabilities.fileRead && evidence.capabilities.fileWrite && evidence.capabilities.execution && (!write || evidence.capabilities.confirmation && evidence.capabilities.cancellation), "RequiredHostCapabilityUnavailable", "host");
+    return evidence;
+  }
+};
+
+// dist/adapters/codex.js
+var CodexHostAdapter = class extends NativeFileHostAdapter {
+  constructor(evidence) {
+    super("codex", evidence);
+  }
+};
+
+// dist/adapters/view-read-json.js
+function parseViewReadJson(raw2) {
+  const result = JSON.parse(raw2, function(key, value, context2) {
+    if (typeof value === "number" && Number.isInteger(value) && !Number.isSafeInteger(value))
+      return int64(context2?.source, key);
+    return value;
+  });
+  assertJson(result);
+  return result;
+}
+
+// dist/adapters/uat-view-contract.generated.js
+var uat_view_contract_generated_default = { "environment": "uat", "endpoint": "disabled:test-endpoint", "checkedOn": "2026-11-05", "tools": { "appbuilder_list_object_get": { "inputSchemaHash": "65d68a10d007ae91642e66df8f3f9381baa479de0d01161e5b0ac039e500b028", "outputSchemaHash": "b74731e60c46fbc8a2d663d2bc37b11e7dc21610e8ca599d649837d032488a7c", "safeContentHash": "3f8c9d1d5b9e2fd0fe1474cd27af6a832fdab17e77584d6e31259832bd70c1f4" }, "appbuilder_list_metadata_get": { "inputSchemaHash": "2ec658f406a3a30c9234134b326f18e78d571da2879abedb77c52062b9aa4236", "outputSchemaHash": "2171dc250a28b27f6eab190274e6e720c2003079cc866fe0a8d07152b514aac6", "safeContentHash": "1f705e74b9a4e6324fa10a6576c1ddbd5f8789256c919d1c87911ac349b44dba" }, "appbuilder_list_contract": { "inputSchemaHash": "9341cf788da84a66a747bffe9c57b920105b460e0148ccd7f5cf5e4b1cf7b90e", "outputSchemaHash": "22f9e06b58606fabcd0411113875d6494ae24ef5f4d1e5763f1a82e3daab8785", "safeContentHash": "a776260f294a7795461a05083fb4f52215dc4248e7c1526d94a0f998a63c72bc" }, "appbuilder_list_object_write": { "inputSchemaHash": "2d43cef616c75c3ed89bb21587d214098cff8651e264b0196abf7cf75cf81779", "outputSchemaHash": "ac5355f716453c49a71028e762f0088bbd03f0398654606baf72f86d6f19ce67", "safeContentHash": "575350e0faa88f2d760955008b4591d399371cfa31232421898a3e142b23a058" } }, "operationHash": "813b43bd49e84fa290c6b316a8b28f1b1661aa145700109e762528d531246424", "layoutReadSchema": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "layoutWriteSchema": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "fieldReadSchema": { "type": ["object", "null"], "properties": { "FieldID": { "type": "string", "format": "int64" }, "FieldName": { "type": ["string", "null"] }, "FieldType": { "type": ["string", "null"] }, "FieldIndex": { "type": "integer" }, "ListID": { "type": "string", "format": "int64" }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "DisplayName": { "type": ["string", "null"] }, "InternalName": { "type": ["string", "null"] }, "Type": { "type": ["string", "null"] }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsIndex": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Created": { "type": "string", "format": "date-time" }, "Modified": { "type": "string", "format": "date-time" }, "CreatedBy": { "type": ["string", "null"] }, "ModifiedBy": { "type": ["string", "null"] } } } };
+
+// dist/contracts/view-create-source.generated.js
+var view_create_source_generated_default = { "operationHash": "bd4bf13ee4039b8a80161845211d2d3bf5973da9f11a28000fb8e7cb91beb9e9", "layoutWriteSchema": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "rules": "input.Definition.Layout must match listId and ObjectId (LayoutID). Form Type must be 1; View Type must not be 1. Update replaces the complete layout including its permissions. Setting a default View retires the previous default. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions.", "sources": [{ "path": "src/Akmii.AIBuilder.Engine/Context/Agents/DataList/Definitions/DataListViewDescriptors.cs", "sha256": "8d41c678768b5257f03e38df696f30d979a85a6b06a7b616a17f99b3383af939" }, { "path": "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListLayoutConfigureTool.cs", "sha256": "1a84cd3f05890fb921569c1d2e85de4b7f404e265aea48ea9ee637ffe73357c5" }, { "path": "src/Akmii.AIBuilder.Engine/Context/Agents/DataList/Definitions/DataListLayoutDefinitionValidator.cs", "sha256": "558e4b7d0df788bf3906746d07f981707006e3ddbceb15a9aa5b8e75433cdcd9" }, { "path": "resources/schemas/datalist/layout/list/schema.json", "sha256": "b0d0712a4c65bddb80fa1a95e56cb0b0b5b946a41328ebd8de29400e9e05ee4a" }], "rulesHash": "4a6ba82c9d31c472ee2f0ee63c17f747d2eaf22f38d5924b066d46a676a5bcb4" };
+
+// dist/adapters/uat-list-view.js
+var UAT_VIEW_CONTRACT = deepFreeze(uat_view_contract_generated_default);
+var UAT_VIEW_CREATE_CONTRACT = deepFreeze(view_create_source_generated_default);
+var json = function(value) {
+  assertJson(value);
+  return value;
+};
+var equal = function(a, b) {
+  return canonicalJson(json(a)) === canonicalJson(json(b));
+};
+function schemaTypes(value, schema, path) {
+  const s = object(schema, path + ".schema");
+  const types2 = Array.isArray(s.type) ? s.type : [s.type];
+  const actual = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+  requireValue(types2.includes(actual) || actual === "number" && types2.includes("integer") && Number.isSafeInteger(value), "WireSchemaType", path);
+  if (s.format === "int64")
+    int64(value, path);
+  if (s.enum)
+    requireValue(s.enum.includes(value), "WireSchemaEnum", path);
+  if (value !== null && typeof value === "object") {
+    if (Array.isArray(value))
+      for (const [i, child3] of value.entries())
+        schemaTypes(child3, s.items, path + "/" + i);
+    else
+      for (const [key, child3] of Object.entries(value)) {
+        const properties2 = s.properties;
+        if (properties2 && Object.hasOwn(properties2, key))
+          schemaTypes(child3, properties2[key], path + "/" + key);
+      }
+  }
+}
+function parseMcpText(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    requireValue(false, "InvalidMcpEvidenceJson", "content");
+  }
+}
+function parseMcpBody(response3) {
+  requireValue(response3.isError === void 0 || response3.isError === false, "McpIsError", "isError");
+  let body;
+  if (response3.structuredContent !== void 0)
+    body = response3.structuredContent;
+  const texts = response3.content?.filter(function(c) {
+    return c.type === "text";
+  }) ?? [];
+  if (body === void 0) {
+    requireValue(texts.length === 1 && typeof texts[0]?.text === "string", "InvalidMcpContent", "content");
+    body = parseMcpText(texts[0].text);
+  } else if (texts.length) {
+    requireValue(texts.length === 1 && typeof texts[0]?.text === "string" && equal(parseMcpText(texts[0].text), body), "ConflictingMcpContent", "content");
+  }
+  return json(body);
+}
+function decodeUatView(value, target2) {
+  const layout = object(value, "Data.Layout");
+  json(layout);
+  schemaTypes(layout, uat_view_contract_generated_default.layoutReadSchema, "Data.Layout");
+  for (const key of ["ListID", "LayoutID", "Type", "Title", "LayoutView", "IsDefault", "IsItemPerm"])
+    requireValue(Object.hasOwn(layout, key), "IncompleteView", key);
+  requireValue(int64(layout.ListID) === target2.listId && int64(layout.LayoutID) === target2.objectId, "ViewOwnerMismatch", "ListID/LayoutID");
+  int64(target2.applicationId);
+  requireValue(nativeLayoutTypes(target2.listType).includes(Number(layout.Type)), "ViewScopeUnsupported", "Type");
+  requireValue(typeof layout.Title === "string" && typeof layout.LayoutView === "string" && !Object.hasOwn(layout, "Read"), "ViewCodecUnsupported", "Title/LayoutView/Read");
+  const definition = structuredClone(layout);
+  definition.LayoutView = json(parseViewReadJson(layout.LayoutView));
+  object(definition.LayoutView, "LayoutView");
+  if (layout.Ext1 !== void 0 && layout.Ext1 !== null) {
+    requireValue(typeof layout.Ext1 === "string", "ViewCodecUnsupported", "Ext1");
+    definition.Ext1 = json(parseViewReadJson(layout.Ext1));
+    object(definition.Ext1, "Ext1");
+  }
+  const perms = layout.Perms;
+  requireValue(perms === void 0 || perms === null || Array.isArray(perms), "PermissionCodecUnsupported", "Perms");
+  const read3 = (Array.isArray(perms) ? perms : []).map(function(value2, i) {
+    const p = object(value2, "Perms/" + i);
+    requireValue(p.Perm === 1 && [1, 2, 3].includes(Number(p.PermType)), "PermissionCodecUnsupported", "Perms/" + i);
+    return { ID: int64(p.PermObjID), Type: p.PermType };
+  });
+  requireValue(new Set(read3.map(function(p) {
+    return p.Type + ":" + p.ID;
+  })).size === read3.length, "DuplicatePermissionSubject", "Perms");
+  requireValue(layout.IsItemPerm === true || read3.length === 0, "PermissionCodecUnsupported", "IsItemPerm");
+  delete definition.Perms;
+  definition.Read = read3;
+  if (Array.isArray(layout.LayoutInResources)) {
+    const ids = layout.LayoutInResources.map(function(r) {
+      return int64(object(r, "LayoutInResources").ID);
+    });
+    requireValue(new Set(ids).size === ids.length, "DuplicateResourceId", "LayoutInResources");
+  }
+  return deepFreeze({ target: structuredClone(target2), wire: structuredClone(layout), definition });
+}
+function encodeUatView(decoded, definition, path = "/LayoutView/filter", layoutViewText) {
+  requireValue(path.startsWith("/LayoutView/"), "CodecChangeOutsideFilter", "path");
+  return encodeUatViewPart(decoded, definition, path, layoutViewText);
+}
+function encodeUatViewColumns(decoded, definition) {
+  return encodeUatViewPart(decoded, definition, "/LayoutView/layout");
+}
+function validateGalleryFieldDescriptors(ext2, previousExt) {
+  const settings = object(ext2 ?? {}, "Ext1");
+  const previous = object(previousExt ?? {}, "Ext1");
+  for (const key of ["TitleField", "CoverField"]) {
+    const value = settings[key];
+    if (value == null || equal(value, previous[key] ?? null))
+      continue;
+    const path = "Ext1." + key;
+    const descriptor = object(value, path);
+    text(descriptor.DisplayName, path + ".DisplayName");
+    text(descriptor.FieldName, path + ".FieldName");
+    int64(descriptor.FieldID, path + ".FieldID");
+  }
+}
+function encodeUatViewLayoutUpdate(decoded, definition) {
+  const original = decodeUatView(decoded.wire, decoded.target);
+  requireValue(equal(decoded.definition, original.definition), "BaselineCodecMismatch", "definition");
+  const next = structuredClone(definition), prior = structuredClone(original.definition);
+  const keys2 = ["LayoutView", "Ext1", "Title", "IsDefault"];
+  for (const key of keys2) {
+    delete next[key];
+    delete prior[key];
+  }
+  requireValue(equal(next, prior), "CodecChangeOutsideLayoutSettings", "definition");
+  if (definition.Type === 999)
+    validateGalleryFieldDescriptors(definition.Ext1, original.definition.Ext1);
+  const wire = structuredClone(original.wire);
+  for (const key of keys2)
+    if (!equal(definition[key] ?? null, original.definition[key] ?? null)) {
+      requireValue(definition[key] !== void 0, "IncompleteView", key);
+      if ((key === "LayoutView" || key === "Ext1") && typeof wire[key] === "string")
+        assertJson(JSON.parse(wire[key]));
+      wire[key] = key === "LayoutView" || key === "Ext1" ? canonicalJson(definition[key]) : definition[key];
+    }
+  schemaTypes(wire, uat_view_contract_generated_default.layoutWriteSchema, "input.Definition.Layout");
+  requireValue(equal(decodeUatView(wire, decoded.target).definition, definition), "LayoutUpdateCodecMismatch", "definition");
+  return wire;
+}
+function encodeUatViewPart(decoded, definition, path, layoutViewText) {
+  const original = decodeUatView(decoded.wire, decoded.target);
+  requireValue(equal(decoded.definition, original.definition), "BaselineCodecMismatch", "definition");
+  const restored = resolveJsonProperty(definition, path), prior = resolveJsonProperty(original.definition, path);
+  delete restored.parent[restored.property];
+  delete prior.parent[prior.property];
+  requireValue(equal(restored.root, prior.root), path !== "/LayoutView/layout" ? "CodecChangeOutsideFilter" : "CodecChangeOutsideColumns", "definition");
+  const wire = structuredClone(decoded.wire);
+  if (layoutViewText !== void 0 || !equal(definition.LayoutView, original.definition.LayoutView))
+    assertJson(JSON.parse(wire.LayoutView));
+  if (layoutViewText !== void 0) {
+    requireValue(equal(JSON.parse(layoutViewText), definition.LayoutView), "CodecCandidateMismatch", "LayoutView");
+    wire.LayoutView = layoutViewText;
+  } else if (!equal(definition.LayoutView, original.definition.LayoutView))
+    wire.LayoutView = canonicalJson(definition.LayoutView);
+  schemaTypes(wire, uat_view_contract_generated_default.layoutWriteSchema, "input.Definition.Layout");
+  return wire;
+}
+function encodeUatViewCreate(definition, target2, isDefault = false) {
+  const dto3 = exact(definition, ["LayoutID", "Type", "Title", "LayoutView", "Ext1", "IsDefault", "IsItemPerm", "Read"], [], "create.definition");
+  requireValue(int64(dto3.LayoutID) === target2.objectId && nativeLayoutTypes(target2.listType).includes(Number(dto3.Type)) && dto3.IsDefault === isDefault, "ViewScopeUnsupported", "Create");
+  text(dto3.Title, "Title");
+  object(dto3.LayoutView, "LayoutView");
+  text(object(dto3.Ext1, "Ext1").Url, "Url");
+  if (dto3.Type === 999)
+    validateGalleryFieldDescriptors(dto3.Ext1);
+  requireValue(Array.isArray(dto3.Read) && typeof dto3.IsItemPerm === "boolean" && (dto3.IsItemPerm || dto3.Read.length === 0), "PermissionCodecUnsupported", "Read");
+  const perms = dto3.Read.map(function(p) {
+    const principal = exact(p, ["ID", "Type"], [], "Read");
+    int64(principal.ID);
+    requireValue([1, 2, 3].includes(Number(principal.Type)) && Number.isInteger(principal.Type), "PermissionCodecUnsupported", "Read.Type");
+    return { Perm: 1, PermType: principal.Type, PermObjID: principal.ID };
+  });
+  requireValue(new Set(perms.map(function(p) {
+    return p.PermType + ":" + p.PermObjID;
+  })).size === perms.length, "DuplicatePermissionSubject", "Read");
+  const { Read, ...rest } = definition;
+  const wire = { ...rest, ListID: target2.listId, LayoutView: canonicalJson(definition.LayoutView), Ext1: canonicalJson(definition.Ext1), Perms: perms };
+  schemaTypes(wire, view_create_source_generated_default.layoutWriteSchema, "input.Definition.Layout");
+  const { ListID, ...roundTrip } = decodeUatView(wire, target2).definition;
+  requireValue(equal(roundTrip, definition), "CreateCodecMismatch", "definition");
+  return json(wire);
+}
+
+// dist/adapters/mcp-permission-denial.js
+function denialCode(value) {
+  return value === 403 || typeof value === "string" && ["403", "forbidden", "permissiondenied", "accessdenied", "nopermission", "无权限", "没有权限", "权限不足"].includes(value.trim().toLowerCase().replace(/[.。]$/, "").replace(/[_ -]/g, ""));
+}
+function isMcpPermissionDenied(response3) {
+  try {
+    const body = object(parseMcpBody({ ...response3, isError: false }), "response");
+    const statuses = [body.Status, body.status];
+    if (body.Data === true || body.Success === true || body.success === true || statuses.some(function(value) {
+      return [0, "0", 200, "200", "Succeeded", "Published", "Deployed", "Applied", "Unknown"].some(function(status) {
+        return status === value;
+      });
+    }))
+      return false;
+    const error2 = body.Error ?? body.error;
+    const nested = error2 && typeof error2 === "object" && !Array.isArray(error2) ? object(error2, "error") : {};
+    return [...statuses, body.Code, body.code, body.Message, body.message, error2, nested.Code, nested.code, nested.Message, nested.message].some(denialCode);
+  } catch {
+    const texts = response3.content?.filter(function(part) {
+      return part.type === "text";
+    });
+    return response3.isError === true && response3.structuredContent === void 0 && texts?.length === 1 && denialCode(texts[0]?.text);
+  }
+}
+
+// dist/contracts/uat-view-read-extension.generated.js
+var uat_view_read_extension_generated_default = { "formatVersion": "uat-view-read-extension-1.0", "environment": "uat", "endpoint": "disabled:test-endpoint", "origin": { "baselinePath": "docs/plugins/shared-builder/Mcp-contract-baseline.uat.json", "baselineSha256": "ab3cc4b72c9604547f6836f6046b7531d5c86bbdaa5d122d1b05fb841a61054c", "registrationInputPath": "clients/shared-builder-plugin/config/registration-audit-inputs.json", "registrationInputSha256": "7c05d9d620164149a727bc7bfcea169d744f3a054360d58fe504a143c7acf42b", "historicalRawAuditAvailable": false, "scope": "Frozen registered read metadata; status semantics require the actual host policy." }, "tools": { "appbuilder_list_objects_list": { "inputSchemaHash": "2ec658f406a3a30c9234134b326f18e78d571da2879abedb77c52062b9aa4236", "outputSchemaHash": "2ba01c471cddcd04b1952877926ab1071bae191aa7c27102d0b04ad8b393cc6b", "safeContentHash": "27465adf592cc442e9668ba1ac0537982cae332cc383eccfde5ebf6a61f19fee" } } };
+
+// dist/adapters/uat-view-read-extension.js
+var UAT_VIEW_READ_EXTENSION = deepFreeze(uat_view_read_extension_generated_default);
+
+// dist/adapters/uat-metadata-read-v2.js
+var UAT_METADATA_READ_VERSION = "2.0";
+var systemNames = { "-1": "ListDataID", "-2": "CreatedBy", "-3": "ModifiedBy", "-4": "Created", "-5": "Modified" };
+function viewCreateFields(metadata2) {
+  const system = metadata2.systemFields.flatMap(function({ fieldId, fieldName }) {
+    const definition = metadata2.definitions.find(function({ Definition }) {
+      return Definition.FieldID === fieldId;
+    }).Definition;
+    const field = metadata2.updateFields.find(function(value) {
+      return value.fieldName === fieldName;
+    });
+    return typeof definition.DisplayName === "string" && definition.DisplayName.length > 0 ? [{ ...field, fieldId, displayName: definition.DisplayName }] : [];
+  });
+  return [...metadata2.listFields, ...system];
+}
+function decodeUatMetadataReadV2(value, expected) {
+  const decoded = decodeMetadata(value, { ...expected, listType: 1 });
+  return deepFreeze({ ...decoded, version: UAT_METADATA_READ_VERSION, owner: { ...decoded.owner, listType: 1 } });
+}
+function decodeUatLayoutMetadataRead(value, expected) {
+  requireValue(expected.listType === 1 || expected.listType === 16, "MetadataOwnerMismatch", "listType");
+  return deepFreeze({ ...decodeMetadata(value, expected), version: "layout-1.0" });
+}
+function decodeMetadata(value, expected) {
+  assertJson(value);
+  const data3 = object(value, "Data"), applicationId = int64(expected.applicationId), listId = int64(expected.listId);
+  requireValue(data3.ListSetId === applicationId && data3.ListId === listId && data3.Type === expected.listType, "MetadataOwnerMismatch", "Data");
+  requireValue(Number.isSafeInteger(data3.AppId) && Number(data3.AppId) > 0, "InvalidMetadataAppId", "AppId");
+  requireValue(typeof data3.ReadOnly === "boolean" && Array.isArray(data3.Fields), "IncompleteMetadata", "ReadOnly/Fields");
+  const listFields = [], updateFields = [], systemFields = [];
+  const ids = /* @__PURE__ */ new Set(), names = /* @__PURE__ */ new Set();
+  for (const [index, raw2] of data3.Fields.entries()) {
+    const wrapper = object(raw2, "Fields/" + index), f = object(wrapper.Definition, "Fields/" + index + "/Definition");
+    requireValue(typeof wrapper.ReadOnly === "boolean" && typeof f.IsSystem === "boolean", "IncompleteField", "ReadOnly/IsSystem");
+    const id2 = text(f.FieldID, "FieldID"), name = text(f.FieldName, "FieldName"), type3 = text(f.Type, "Type");
+    requireValue(!ids.has(id2) && !names.has(name), "DuplicateField", "Fields");
+    ids.add(id2);
+    names.add(name);
+    let rules = null;
+    if (f.Rules !== void 0 && f.Rules !== null) {
+      requireValue(typeof f.Rules === "string", "FieldCodecUnsupported", "Rules");
+      rules = parseViewReadJson(f.Rules);
+      assertJson(rules);
+    }
+    const field = { fieldName: name, type: type3, rules };
+    updateFields.push(field);
+    if (id2.startsWith("-")) {
+      requireValue(Object.hasOwn(systemNames, id2) && systemNames[id2] === name && f.ListID === "0" && wrapper.ReadOnly === true && f.IsSystem === true, "UnsupportedSystemFieldBinding", "Fields/" + index);
+      systemFields.push({ fieldId: id2, fieldName: name, contextualOwnerId: listId });
+    } else {
+      requireValue(f.ListID === listId, "FieldOwnerMismatch", "ListID");
+      listFields.push({ ...field, fieldId: int64(id2), displayName: text(f.DisplayName, "DisplayName") });
+    }
+  }
+  return {
+    owner: { applicationId, listSetId: applicationId, listId, listType: expected.listType, scope: "Application" },
+    metadataAppId: Number(data3.AppId),
+    readOnly: data3.ReadOnly,
+    listFields,
+    updateFields,
+    systemFields,
+    definitions: structuredClone(data3.Fields),
+    wire: structuredClone(value)
+  };
+}
+
+// dist/adapters/uat-fields.js
+function decodeFieldsReads(metadata2, fields, target2) {
+  const m = exact(parseMcpBody(metadata2), ["Status", "Data"], ["Message", "TotalCount"], "metadata");
+  const f = exact(parseMcpBody(fields), ["Status", "Data"], ["Message", "TotalCount"], "fields");
+  requireValue(m.Status === 0 && f.Status === 0 && Array.isArray(f.Data), "FieldsReadUnavailable", "Status/Data");
+  const decoded = decodeUatMetadataReadV2(m.Data, target2);
+  requireValue(!decoded.readOnly, "ReadOnlyFields", "metadata");
+  const definitions = decoded.definitions.map(function(w) {
+    return w.Definition;
+  });
+  assertJson(definitions);
+  assertJson(f.Data);
+  requireValue(canonicalJson(definitions) === canonicalJson(f.Data), "FieldsMetadataMismatch", "Fields");
+  assertJson(f.Data);
+  return deepFreeze({ definitions: structuredClone(f.Data) });
+}
+function decodeFieldLookupSources(responses) {
+  requireValue(Array.isArray(responses), "InvalidLookupSourceReads", "lookupSources");
+  const ids = /* @__PURE__ */ new Set();
+  return responses.map(function(response3) {
+    const envelope = exact(parseMcpBody(response3), ["Status", "Data"], ["Message", "TotalCount"], "lookupSource");
+    requireValue(envelope.Status === 0, "LookupSourceReadUnavailable", "lookupSource.Status");
+    const data3 = object(envelope.Data, "lookupSource.Data");
+    const ListId = int64(data3.ListId, "ListId"), ListSetId = int64(data3.ListSetId, "ListSetId");
+    requireValue(!ids.has(ListId), "DuplicateLookupSourceRead", "lookupSource.ListId");
+    ids.add(ListId);
+    requireValue(data3.Type === 1 || data3.Type === 16, "UnsupportedLookupSourceReadType", "lookupSource.Type");
+    const checked = decodeUatLayoutMetadataRead(data3, { applicationId: ListSetId, listId: ListId, listType: data3.Type });
+    return {
+      AppId: checked.metadataAppId,
+      ListId,
+      ListSetId,
+      Fields: checked.definitions.map(function({ Definition }) {
+        return { FieldName: text(Definition.FieldName, "FieldName"), InternalName: text(Definition.InternalName, "InternalName") };
+      })
+    };
+  });
+}
+function encodeFields(fields, target2) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  int64(target2.objectId, "objectId");
+  requireValue((target2.listType === 1 || target2.listType === 16) && target2.objectId === target2.listId, "FieldsOwnerMismatch", "target");
+  requireValue(Array.isArray(fields) && fields.length > 0, "EmptyFieldUpserts", "Fields.Upserts");
+  const ids = /* @__PURE__ */ new Set(), names = /* @__PURE__ */ new Set(), internalNames = /* @__PURE__ */ new Set(), indexes = /* @__PURE__ */ new Set();
+  for (const field of fields) {
+    int64(field.FieldID, "FieldID");
+    text(field.FieldName, "FieldName");
+    text(field.InternalName, "InternalName");
+    requireValue(field.IsSystem === false && typeof field.IsUnique === "boolean" && Number.isInteger(field.Status) && Number.isSafeInteger(field.FieldIndex) && field.FieldIndex > 0 && typeof field.FieldType === "string" && field.FieldType.length > 0 && typeof field.Type === "string" && field.Type.length > 0, "InvalidFieldUpsert", "Fields.Upserts");
+    assertJson(field.Rules);
+    if (field.DefaultValue !== void 0)
+      assertJson(field.DefaultValue);
+    const indexKey = field.FieldType + ":" + field.FieldIndex;
+    requireValue(!ids.has(field.FieldID) && !names.has(field.FieldName) && !internalNames.has(field.InternalName) && !indexes.has(indexKey), "DuplicateFieldUpsertIdentity", "Fields.Upserts");
+    ids.add(field.FieldID);
+    names.add(field.FieldName);
+    internalNames.add(field.InternalName);
+    indexes.add(indexKey);
+  }
+  return { applicationId: target2.applicationId, listId: target2.listId, input: { Mode: "Create", Fields: { Upserts: fields.map(function(f) {
+    return {
+      Type: f.Type,
+      DisplayName: f.DisplayName,
+      FieldID: f.FieldID,
+      FieldName: f.FieldName,
+      FieldType: f.FieldType,
+      FieldIndex: f.FieldIndex,
+      InternalName: f.InternalName,
+      IsSystem: false,
+      IsUnique: f.IsUnique,
+      Status: f.Status,
+      ListID: target2.listId,
+      DefaultValue: f.DefaultValue ?? null,
+      Rules: JSON.stringify(f.Rules)
+    };
+  }) } } };
+}
+
+// dist/contracts/native-form.generated.js
+var native_form_generated_default = { "version": "codex-native-form-v1", "adapterBinding": "codex-native-form-display-v1", "endpoint": "disabled:test-endpoint", "sourceRevision": "e6ada5fe2353f08fa01ce4c1f2ed96a70402c03f", "sources": { "resources/samples/datalist/form/default.json": "1e85378b44a1fd4296662ea089ef2d5320776022e4a03f7005fe50e8a150e47b", "resources/schemas/datalist/form/schema.json": "2750f5f357aa96fbb9ddd40472a479f2d07cf847e4b5c6fb47cb774222e6249c", "resources/samples/dashboard/layout/section-template-1-column-w-grid.json": "1e2d3a8482da4279fa7fe407c136914b93c179a8ac513ba81c55e06a5ada757d", "resources/samples/control/input/default.json": "e292308680ccdc0549a90656e9ca2f687435ece22c000051f515eb3843e0a80f", "resources/samples/control/input_number/default.json": "119e9e9ad8bb20d09a5e27454cd309565ea1f9f853a4a5f5ddba18d8369c0311", "resources/schemas/control/input/schema.json": "8a9f4cb03bff47d51cb9bf596b780a72b17b75dc740934e5aadd6c3634ba3a4e", "resources/schemas/control/input_number/schema.json": "b86d6f3003cddf1f58069a4ce71ccaa6fe38f8397d899d40a27e9bb145ea9df5", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/Form/DataListFormSupport.cs": "2bbe1269263a32e0c9696ab5018488da8b7f00236b3490cbd36cdf84e6a8bdaa", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/Form/DataListFormInitTool.cs": "5dbb1b7a6a911a4cf6d71e14035720c32032470546fe496c1e7d68625f5ef266", "src/Akmii.AIBuilder.Engine/Context/Agents/DataList/Definitions/DataListFormBindings.cs": "47b9156dbbda54f9fb7f93273df5da9d209300db8258f14c67cace44e4f4d6f5" }, "tools": { "appbuilder_list_object_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_write", "description": 'Creates, updates or explicitly deletes child objects. Data Lists and Document Libraries use their supported kinds; bound Portal user lists support only View/Form. Reports are read-only on this surface. Call appbuilder_list_contract for the target kind/mode first. Update replaces the complete target object: read it first and preserve unedited properties. Other objects remain unchanged except that setting a default View retires the previous default. WorkflowBundle commits Workflow, Mapping and the complete Triggers array atomically; omitted prior triggers are removed. Publishing is separate. DeleteIds explicitly selects objects; deleting a WorkflowBundle also removes its workflow and triggers.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_object_write(args: { applicationId: string; input: { Definition?: { Layout?: { Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; IsDefault?: boolean; IsItemPerm?: boolean; LayoutID?: string; LayoutInResources?: Array<{ ID?: string; RefId?: string; Resource?: string | null; }> | null; LayoutView?: string | null; ListID?: string; Perms?: Array<{ Perm?: number; PermObjID?: string; PermType?: number; }> | null; Title?: string | null; Type?: number; } | null; Notification?: { CategoryID?: string | null; Content?: string | null; From?: string | null; ID?: string; ListID?: string; Receiver?: string | null; Rules?: string | null; SendType?: number; Status?: number; Subject?: string | null; Title?: string | null; Type?: number; } | null; PublicForm?: { Code?: string | null; Desc?: string | null; Ext?: string | null; ID?: string; ListID?: string; Name?: string | null; RefId?: string; Resource?: string | null; Status?: number; Type?: number; } | null; WorkflowBundle?: { Mapping?: { DefKey?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldName?: string | null; ID?: string; ListID?: string; Method?: number; Setting?: string | null; Title?: string | null; } | null; Triggers?: Array<{ CategoryID?: string | null; Content?: string | null; From?: string | null; ID?: string; ListID?: string; Receiver?: string | null; Rules?: string | null; SendType?: number; Status?: number; Subject?: string | null; Title?: string | null; Type?: number; }> | null; Workflow?: { AppID?: number; Category?: string | null; DefResource?: string | null; DefResourceID?: string; Deployed?: boolean; DeployedDefID?: string; Description?: string | null; Ext?: string | null; IsItemPerm?: boolean; Key?: string | null; ListID?: string; Name?: string | null; NoRule?: { AutoIncrement?: number; CustomLength?: number; Prefix?: string | null; StartIndex?: number; } | null; Perms?: Array<{ Perm?: number; PermObjID?: string; PermType?: number; }> | null; ProcModelID?: string; Settings?: string | null; Status?: number; WorkflowType?: number; } | null; } | null; } | null; DeleteIds?: Array<string> | null; Mode: "Create" | "Update" | "Delete"; ObjectId?: string | null; }; kind: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; listId: string; }): Promise<CallToolResult<{\n  Data?: boolean;\n  Message?: string | null;\n  // Only populated after a successful save and identity/existence read-back. Does not assert full definition equivalence.\n  Receipt?: { Deleted: boolean; DeletedIds?: Array<string> | null; Kind: string | null; ListId: string | null; ObjectIds: Array<string> | null; } | null;\n  Status?: number;\n  TotalCount?: number | null;\n}>>; };\n```', "declarationHash": "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5" }, "appbuilder_list_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_write", "description": 'Creates or updates a Data List or Document Library. Call appbuilder_list_contract with target List first. Supply a generated listId on Create. Update merges non-null metadata properties into the current server definition; optional field changes commit atomically. Type is immutable. Unmentioned fields and child objects are retained. Read with lists_get/lists_fields_get before updating. Whole-list deletion uses appbuilder_component_delete.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_write(args: { applicationId: string; input: {\n  // Optional field changes committed atomically with metadata. Create permits additions only. Upserts are complete field definitions; omitted fields are retained.\n  Fields?: { Deletes?: Array<string> | null; Upserts?: Array<{\n  Category?: number;\n  DefaultValue?: string | null;\n  // Unique user-facing field name within the list.\n  DisplayName?: string | null;\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  // ID generated using the Snowflake algorithm.\n  FieldID?: string;\n  // Storage-type-specific index used with FieldType to form FieldName, such as Text1.\n  FieldIndex?: number;\n  // Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.\n  FieldName?: string | null;\n  // Storage type: Bigint, Text, Bit, Decimal, or Datetime.\n  FieldType?: string | null;\n  // Unique field identifier within the list, used by APIs, queries, and mappings.\n  InternalName?: string | null;\n  IsSort?: boolean;\n  IsSystem?: boolean;\n  IsUnique?: boolean;\n  ListID?: string;\n  Rules?: string | null;\n  Status?: number;\n  // Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.\n  Type?: string | null;\n}> | null; } | null;\n  // Metadata patch. Null properties preserve existing values. Status, flags, extensions and permissions are retained on Update.\n  Metadata?: {\n  // Omit or null to retain; empty string clears the description.\n  Description?: string | null;\n  HasComment?: boolean | null;\n  IconUrl?: string | null;\n  IsItemPerm?: boolean | null;\n  IsVerRecord?: boolean | null;\n  // Complete LayoutView JSON string. Omit or null to retain. This property is replaced, not deep merged.\n  LayoutView?: string | null;\n  // Required on Create. Omit or null on Update to retain the current title.\n  Title?: string | null;\n  // Create only: 1 = Data List, 16 = Document Library. Default 1; immutable on Update.\n  Type?: number | null;\n} | null;\n  Mode: "Create" | "Update";\n}; listId: string; }): Promise<CallToolResult<{\n  Data?: boolean;\n  Message?: string | null;\n  // Only populated after a successful save and identity/existence read-back. Does not assert full definition equivalence.\n  Receipt?: { Deleted: boolean; DeletedIds?: Array<string> | null; Kind: string | null; ListId: string | null; ObjectIds: Array<string> | null; } | null;\n  Status?: number;\n  TotalCount?: number | null;\n}>>; };\n```', "declarationHash": "24080fe2b0d532d13f7e5d2f3567de5f93506c3f983868aeea29528d69963ee7" }, "appbuilder_list_metadata_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_metadata_get", "description": 'Reads Builder metadata, complete field definitions and child object summaries; verifies the list belongs to applicationId. ReadOnly describes definition mutability, not the user\'s effective permission. Does not load child definition bodies.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_metadata_get(args: { applicationId: string; listId: string; }): Promise<CallToolResult<{ Data?: {\n  AppId?: number;\n  Fields?: Array<{ Definition?: { Category?: number; Created?: string; CreatedBy?: string | null; DefaultValue?: string | null; DisplayName?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldID?: string; FieldIndex?: number; FieldName?: string | null; FieldType?: string | null; InternalName?: string | null; IsIndex?: boolean; IsSort?: boolean; IsSystem?: boolean; IsUnique?: boolean; ListID?: string; Modified?: string; ModifiedBy?: string | null; Rules?: string | null; Status?: number; Type?: string | null; } | null; ReadOnly?: boolean; }> | null;\n  IsVerRecord?: boolean;\n  LayoutView?: string | null;\n  ListId?: string | null;\n  ListSetId?: string | null;\n  ObjectIndex?: { Items?: Array<{ IsDefault?: boolean; Kind?: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; MappingID?: string | null; ObjectID?: string; Title?: string | null; Type?: number; Url?: string | null; WorkflowID?: string | null; WorkflowKey?: string | null; }> | null; } | null;\n  // Definition mutability, matching Builder HostService; not a substitute for user permission checks.\n  ReadOnly?: boolean;\n  Title?: string | null;\n  Type?: number;\n  TypeName?: string | null;\n} | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```', "declarationHash": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe" } }, "formOperation": { "ToolName": "appbuilder_list_object_write", "Target": "Form", "Mode": "Create", "DefinitionMember": "Layout", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "kind": { "type": "string", "enum": ["View", "Form", "Notification", "WorkflowBundle", "PublicForm"] }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "ObjectId": { "description": "Required for Create/Update. ID must match the definition. Omit on Delete.", "type": ["string", "null"] }, "Definition": { "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.", "type": ["object", "null"], "properties": { "Layout": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "Notification": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } }, "WorkflowBundle": { "type": ["object", "null"], "properties": { "Workflow": { "type": ["object", "null"], "properties": { "Category": { "type": ["string", "null"] }, "Name": { "type": ["string", "null"] }, "Key": { "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.", "type": ["string", "null"] }, "IsItemPerm": { "type": "boolean" }, "AppID": { "type": "integer" }, "ListID": { "type": "string", "format": "int64" }, "ProcModelID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Description": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "DefResourceID": { "type": "string", "format": "int64" }, "DefResource": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "DeployedDefID": { "type": "string", "format": "int64" }, "WorkflowType": { "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.", "type": "integer" }, "Settings": { "type": ["string", "null"] }, "Deployed": { "type": "boolean" }, "NoRule": { "type": ["object", "null"], "properties": { "Prefix": { "type": ["string", "null"] }, "StartIndex": { "type": "integer" }, "CustomLength": { "type": "integer" }, "AutoIncrement": { "type": "integer" } } }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } } } }, "Mapping": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "ListID": { "type": "string", "format": "int64" }, "Method": { "type": "integer" }, "Setting": { "type": ["string", "null"] }, "Title": { "type": ["string", "null"] }, "DefKey": { "type": ["string", "null"] }, "FieldName": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } }, "Triggers": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } } } } }, "PublicForm": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Name": { "type": ["string", "null"] }, "Desc": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "Code": { "type": ["string", "null"] }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } }, "DeleteIds": { "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.", "type": ["array", "null"], "items": { "type": "string" } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "kind", "input"] }, "Rules": "input.Definition.Layout must match listId and ObjectId (LayoutID). Form Type must be 1; View Type must not be 1. Update replaces the complete layout including its permissions. Setting a default View retires the previous default. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "listOperation": { "ToolName": "appbuilder_list_write", "Target": "List", "Mode": "Update", "DefinitionMember": "Metadata", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update"] }, "Metadata": { "description": "Metadata patch. Null properties preserve existing values. Status, flags, extensions and permissions are retained on Update.", "type": ["object", "null"], "properties": { "Title": { "description": "Required on Create. Omit or null on Update to retain the current title.", "type": ["string", "null"] }, "Description": { "description": "Omit or null to retain; empty string clears the description.", "type": ["string", "null"] }, "Type": { "description": "Create only: 1 = Data List, 16 = Document Library. Default 1; immutable on Update.", "type": ["integer", "null"] }, "IsVerRecord": { "type": ["boolean", "null"] }, "HasComment": { "type": ["boolean", "null"] }, "IsItemPerm": { "type": ["boolean", "null"] }, "LayoutView": { "description": "Complete LayoutView JSON string. Omit or null to retain. This property is replaced, not deep merged.", "type": ["string", "null"] }, "IconUrl": { "type": ["string", "null"] } }, "additionalProperties": false }, "Fields": { "description": "Optional field changes committed atomically with metadata. Create permits additions only. Upserts are complete field definitions; omitted fields are retained.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Metadata is required. Create requires Title; Type defaults to 1 (16 for Document Library). Update: null/omitted properties retain current values; empty Description/IconUrl clears. LayoutView is a complete JSON object string, replaced as a unit. Type is immutable. Status, flags, extensions and permissions are preserved. Optional Fields commit atomically; Create only adds. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "resourceCarrier": { "provenance": "Yeeflow data-list-generator custom Form export shape; native LayoutInResources contract", "LayoutView": null, "Ext2": '{"src":true}', "ID": "LayoutID", "RefId": "LayoutID", "Resource": "JSON string", "sourcePath": "skills/yeeflow-data-list-generator/SKILL.md", "sourceSha256": "24b4b0af63c13587eca6ce1ae1496b14cd15b47c8af08556e39904cd0e41bbaa" }, "bindingPaths": ["add", "edit", "view"], "confirmedFields": { "runId": "t12-fields-e43a398d-a9e7-4477-8e24-bb9e02a15e6d", "actionRef": "5a45e60f-1ffc-4197-b362-90deaf8d1544", "bindingsPath": ".ai-builder/test-runs/shared-builder/t12/20261106-fields/t13-bindings.json", "bindingsSha256": "dcc9f757aa44b42205999d8c685eef06e4ac15434fff05d6158040385a0a6d1a", "identities": [{ "fieldId": "2118594465856741376", "fieldName": "Text10", "internalName": "T12UATText" }, { "fieldId": "2118594465856741377", "fieldName": "Decimal1", "internalName": "T12UATAmount" }] } };
+
+// dist/adapters/uat-form.js
+var asJson = function(value) {
+  assertJson(value);
+  return value;
+};
+var same = function(a, b) {
+  return canonicalJson(asJson(a)) === canonicalJson(asJson(b));
+};
+function encodeForm(definition, target2) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  int64(target2.objectId, "objectId");
+  requireValue((target2.listType === 1 || target2.listType === 16) && definition.LayoutID === target2.objectId && definition.Type === 1 && definition.IsDefault === false, "FormOwnerMismatch", "target/definition");
+  requireValue(definition.Ext2 != null && object(definition.Ext2, "Ext2").src === true, "UnsupportedFormCarrier", "Ext2/src");
+  return { applicationId: target2.applicationId, listId: target2.listId, kind: "Form", input: {
+    Mode: "Create",
+    ObjectId: target2.objectId,
+    Definition: { Layout: {
+      ListID: target2.listId,
+      LayoutID: target2.objectId,
+      Type: 1,
+      Title: definition.Title,
+      LayoutView: null,
+      Ext2: JSON.stringify(definition.Ext2),
+      IsDefault: false,
+      IsItemPerm: false,
+      LayoutInResources: [{ ID: target2.objectId, RefId: target2.objectId, Resource: JSON.stringify(definition.LayoutView) }]
+    } }
+  } };
+}
+function encodeFormDisplay(definition, target2) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  requireValue((target2.listType === 1 || target2.listType === 16) && target2.objectId === target2.listId && definition.ListID === target2.listId && definition.Type === target2.listType, "FormDisplayOwnerMismatch", "target/definition");
+  object(definition.LayoutView, "LayoutView");
+  return { applicationId: target2.applicationId, listId: target2.listId, input: { Mode: "Update", Metadata: { LayoutView: JSON.stringify(definition.LayoutView) } } };
+}
+function decodeFormUpdateLayout(value, target2) {
+  const wire = object(value, "Layout");
+  asJson(wire);
+  const args = { applicationId: target2.applicationId, listId: target2.listId, kind: "Form", input: { Mode: "Update", ObjectId: target2.objectId, Definition: { Layout: wire } } };
+  validateFormWire(args, native_form_generated_default.formOperation.InputSchema);
+  requireValue((target2.listType === 1 || target2.listType === 16) && wire.ListID === target2.listId && wire.LayoutID === target2.objectId && wire.Type === 1, "FormOwnerMismatch", "Layout");
+  requireValue(typeof wire.Title === "string" && wire.IsDefault === false && typeof wire.IsItemPerm === "boolean" && typeof wire.Ext2 === "string" && Array.isArray(wire.LayoutInResources), "IncompleteFormBaseline", "Layout");
+  const ext2 = object(JSON.parse(wire.Ext2), "Ext2");
+  requireValue(ext2.src === true, "UnsupportedFormCarrier", "Ext2/src");
+  const indexes = wire.LayoutInResources.flatMap(function(v, i) {
+    const r = object(v, "LayoutInResources");
+    return r.ID === target2.objectId && r.RefId === target2.objectId ? [i] : [];
+  });
+  requireValue(indexes.length === 1, "AmbiguousFormResource", "LayoutInResources");
+  const resourceIndex = indexes[0], resource = object(wire.LayoutInResources[resourceIndex], "Resource");
+  requireValue(typeof resource.Resource === "string", "IncompleteFormBaseline", "Resource");
+  const tree = object(JSON.parse(resource.Resource), "Resource");
+  asJson(tree);
+  const definition = { ...structuredClone(wire), LayoutView: tree, Ext2: ext2 };
+  return deepFreeze({ target: structuredClone(target2), wire: structuredClone(wire), definition, resourceIndex });
+}
+function encodeFormUpdate(decoded, definition) {
+  int64(decoded.target.applicationId, "applicationId");
+  int64(decoded.target.listId, "listId");
+  int64(decoded.target.objectId, "objectId");
+  requireValue((decoded.target.listType === 1 || decoded.target.listType === 16) && definition.LayoutID === decoded.target.objectId && definition.Type === 1, "FormOwnerMismatch", "target/definition");
+  const original = decodeFormUpdateLayout(decoded.wire, decoded.target);
+  requireValue(same(original.definition, decoded.definition) && decoded.resourceIndex === original.resourceIndex, "BaselineCodecMismatch", "Form");
+  const restored = { ...structuredClone(definition), Title: original.definition.Title, LayoutView: original.definition.LayoutView };
+  requireValue(same(restored, original.definition), "FormCodecChangeOutsideTree", "definition");
+  const wire = structuredClone(decoded.wire);
+  if (definition.Title !== original.definition.Title) {
+    requireValue(typeof definition.Title === "string" && definition.Title.trim().length > 0, "InvalidFormTitle", "Title");
+    wire.Title = definition.Title;
+  }
+  if (!same(definition.LayoutView, original.definition.LayoutView)) {
+    const resource = object(wire.LayoutInResources[decoded.resourceIndex], "Resource");
+    resource.Resource = canonicalJson(asJson(definition.LayoutView));
+    if (typeof wire.LayoutView === "string")
+      wire.LayoutView = null;
+  }
+  const args = {
+    applicationId: decoded.target.applicationId,
+    listId: decoded.target.listId,
+    kind: "Form",
+    input: { Mode: "Update", ObjectId: decoded.target.objectId, Definition: { Layout: wire } }
+  };
+  validateFormWire(args, native_form_generated_default.formOperation.InputSchema);
+  return args;
+}
+function validateFormWire(value, schemaValue, path = "arguments", compatibility) {
+  const schema = object(schemaValue, "schema");
+  const types2 = Array.isArray(schema.type) ? schema.type : [schema.type];
+  const actual = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+  requireValue(types2.includes(actual) || actual === "number" && types2.includes("integer") && Number.isSafeInteger(value), "FormWireType", path);
+  if (schema.enum)
+    requireValue(Array.isArray(schema.enum) && schema.enum.includes(value), "FormWireEnum", path);
+  if (schema.format === "int64") {
+    const retainedZero = compatibility?.unchangedWorkflowDeploymentZero === true && value === "0" && path === "arguments/input/Definition/WorkflowBundle/Workflow/DeployedDefID";
+    if (!retainedZero)
+      int64(value, path);
+  }
+  if (Array.isArray(value))
+    for (const [i, child3] of value.entries())
+      validateFormWire(child3, schema.items, path + "/" + i, compatibility);
+  else if (value && typeof value === "object") {
+    const record3 = object(value, path), properties2 = object(schema.properties, "properties");
+    for (const key of schema.required ?? [])
+      requireValue(Object.hasOwn(record3, key), "FormWireRequired", path + "/" + key);
+    for (const [key, child3] of Object.entries(record3)) {
+      requireValue(Object.hasOwn(properties2, key), "FormWireUnknownMember", path + "/" + key);
+      validateFormWire(child3, properties2[key], path + "/" + key, compatibility);
+    }
+  }
+}
+
+// dist/adapters/notification-rules.js
+function decodeNotificationRules(value) {
+  const rules = object(JSON.parse(value), "Rules");
+  assertJson(rules);
+  if (rules.Conditions !== void 0) {
+    const conditions = object(rules.Conditions, "Conditions");
+    if (typeof conditions.Data === "string" && conditions.Data !== "") {
+      const data3 = JSON.parse(conditions.Data);
+      requireValue(data3 !== null && typeof data3 === "object", "NotificationConditionDataInvalid", "Conditions.Data");
+      assertJson(data3);
+      conditions.Data = data3;
+    }
+  }
+  return rules;
+}
+
+// dist/adapters/uat-notification.js
+function encodeNotification(definition, target2, mode, baselineWire) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  int64(target2.objectId, "objectId");
+  requireValue((target2.listType === 1 || target2.listType === 16) && definition.ListID === target2.listId && definition.ID === target2.objectId && typeof definition.Title === "string" && definition.Title.trim().length > 0, "NotificationOwnerMismatch", "target/definition");
+  requireValue(mode === "Update" || baselineWire === void 0, "NotificationBaselineOperationMismatch", "baseline");
+  if (baselineWire)
+    decodeNotification(baselineWire, target2);
+  const wire = { ...structuredClone(definition) };
+  for (const key of ["Rules", "Receiver"]) {
+    const original = baselineWire?.[key];
+    const decode2 = key === "Rules" ? decodeNotificationRules : JSON.parse;
+    wire[key] = typeof original === "string" && JSON.stringify(decode2(original)) === JSON.stringify(definition[key]) ? original : JSON.stringify(definition[key]);
+  }
+  return { applicationId: target2.applicationId, listId: target2.listId, kind: "Notification", input: {
+    Mode: mode,
+    ObjectId: target2.objectId,
+    Definition: { Notification: wire }
+  } };
+}
+function decodeNotification(value, target2) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  int64(target2.objectId, "objectId");
+  requireValue(target2.listType === 1 || target2.listType === 16, "NotificationOwnerMismatch", "target");
+  const raw2 = object(value, "Notification");
+  for (const key of ["ID", "ListID", "Title", "SendType", "Type", "From", "Subject", "Content", "Rules", "Receiver", "Status"])
+    requireValue(Object.hasOwn(raw2, key), "IncompleteNotificationBaseline", key);
+  requireValue(int64(raw2.ID) === target2.objectId && int64(raw2.ListID) === target2.listId, "NotificationBaselineIdentityMismatch", "ID/ListID");
+  requireValue(typeof raw2.Rules === "string" && typeof raw2.Receiver === "string", "IncompleteNotificationBaseline", "Rules/Receiver");
+  return { ...structuredClone(raw2), Rules: decodeNotificationRules(raw2.Rules), Receiver: JSON.parse(raw2.Receiver) };
+}
+
+// dist/contracts/workflow-native-codec.generated.js
+var workflow_native_codec_generated_default = {
+  "formatVersion": "T20-NativeCodec-1.0",
+  "environment": "uat",
+  "workflowType": 2,
+  "coverage": "One unassociated Type2, Start-MultiAssignment-End, Request/Task input/text pages. Diagnostic identity is not a save Receipt.",
+  "marker": "::brotli::",
+  "rootTemplate": {
+    "flowPage": [],
+    "ProcModelListID": null,
+    "ProcModelListSetID": null,
+    "iconURL": "",
+    "lineType": "rounded",
+    "graphposition": {
+      "x": 100,
+      "y": 400,
+      "width": 910,
+      "height": 60
+    },
+    "graphzoom": 1,
+    "ext": {},
+    "workflowType": 2,
+    "graphver": 2,
+    "properties": {}
+  },
+  "nullableDefaults": [
+    "Category",
+    "Ext",
+    "Settings"
+  ],
+  "evidence": [
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/inputs.safe.json",
+      "sha256": "eb5dafbf255c1ed5de9f056aeefeed8985139dc2119832cba14afe783749b9ae"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/native.definition.json",
+      "sha256": "8c11004b87dac4dd5525ed75d720d43ccfc4571b667a2a84b2a5538c28bd69df"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/save.request.json",
+      "sha256": "e757744fff34ae60b25091f8a264408b7e7caf4d8f3637956b766c72d66b54cb"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/save.response.json",
+      "sha256": "6d569afc2d1ccc24f58c1a81431c9ce11ff1d135f1e57093836876b4cf174db4"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/saved-component.response.json",
+      "sha256": "b631cb1ed03c754164d0a0a2950d35fd06b14a8b9f8fa97dd3c57459fc9041a5"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/published-component.response.json",
+      "sha256": "51117d80dc408c95380b424b7df6cc0dad74bd63d90fe5ea8cb094af0b2909a3"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/name-update.request.json",
+      "sha256": "1c45b6ea50ad1ba44491dc09472445a0086520a980ea2bea31aaac72b54241c6"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/updated-component.response.json",
+      "sha256": "5b4d2c791fc06191a0faa743fc5100c40d04ad9d9bf96dd5ba7ec197f10f377e"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/name-update-no-publish.request.json",
+      "sha256": "56358f47cc8d049f81f633892c96cb6a39b66f84110172f0e78c820d1c927a58"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/name-update-no-publish-component.response.json",
+      "sha256": "b867d3307df4a16e703d7e4dbe3f4ad7b30169bdc69ccf6f257a2bca635f9c90"
+    },
+    {
+      "path": ".ai-builder/test-runs/shared-builder/t20/live-mcp-20261109/verification.safe.json",
+      "sha256": "a7b3e3871f2b58121c2b83681c642fcb43fc4507729d5b03ac3bb7cdc4866e10"
+    }
+  ],
+  "fixture": {
+    "path": ".ai-builder/test-runs/shared-builder/t20/native-codec-20261109/native-fixture.safe.json",
+    "sha256": "c4dbfe091296804fa9d6e2ab509862465d8107c62111637b51e25fb21212839a"
+  }
+};
+
+// dist/adapters/uat-workflow.js
+function validateCarrierShape(value, schemaValue, path) {
+  assertJson(value);
+  const schema = object(schemaValue, "schema"), type3 = String(schema.Type).toLowerCase();
+  requireValue(value === null ? false : type3 === "object" ? typeof value === "object" && !Array.isArray(value) : type3 === "array" ? Array.isArray(value) : typeof value === type3, "WorkflowCarrierType", path);
+  if (schema.Format === "Int64")
+    requireValue(typeof value === "string" && /^(?:0|-?[1-9]\d*)$/.test(value) && BigInt(value) >= -9223372036854775808n && BigInt(value) <= 9223372036854775807n, "WorkflowCarrierType", path);
+  if (schema.Format === "Int32")
+    requireValue(Number.isInteger(value) && Number(value) >= -2147483648 && Number(value) <= 2147483647, "WorkflowCarrierType", path);
+  if (schema.ContentEncoding === "base64")
+    requireValue(typeof value === "string" && /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value), "WorkflowCarrierEncoding", path);
+  if (type3 === "object") {
+    const properties2 = object(schema.Properties, "Properties");
+    for (const [key, child3] of Object.entries(object(value, path))) {
+      requireValue(Object.hasOwn(properties2, key), "WorkflowCarrierExtensionNotExpressible", path + "/" + key);
+      validateCarrierShape(child3, properties2[key], path + "/" + key);
+    }
+  } else if (Array.isArray(value))
+    value.forEach(function(child3, i) {
+      return validateCarrierShape(child3, schema.Items, path + "/" + i);
+    });
+}
+function validateWorkflowComponentCarrier(value, schemaValue, workflowType, path = "detail") {
+  validateCarrierShape(value, schemaValue, path);
+  if (path === "detail") {
+    const detail = object(value, path);
+    requireValue(detail.WorkflowType === workflowType, "WorkflowCarrierTypeMismatch", "WorkflowType");
+    if (detail.ListID !== void 0) {
+      if (workflowType === 2)
+        requireValue(detail.ListID === "0", "ApprovalWorkflowListIdMustBeZero", "ListID");
+      else
+        int64(detail.ListID, "ListID");
+    }
+    if (detail.ProcModelID !== void 0)
+      int64(detail.ProcModelID, "ProcModelID");
+    if (detail.Key !== void 0)
+      requireValue(typeof detail.Key === "string" && /^[a-zA-Z0-9_-]{1,200}$/.test(detail.Key), "WorkflowCarrierKey", "Key");
+  }
+}
+function validateApprovalComponentCarrier(value, schemaValue, path = "detail") {
+  validateWorkflowComponentCarrier(value, schemaValue, 2, path);
+}
+function normalizeApprovalComponentRead(value, schema) {
+  assertJson(value);
+  const result = structuredClone(value);
+  for (const key of workflow_native_codec_generated_default.nullableDefaults)
+    if (result[key] === null)
+      delete result[key];
+  const integer2 = function(record3, key) {
+    if (typeof record3[key] !== "string")
+      return;
+    requireValue(/^(?:0|-?[1-9]\d*)$/.test(record3[key]), "WorkflowReadInteger", key);
+    const parsed = Number(record3[key]);
+    requireValue(Number.isInteger(parsed) && parsed >= -2147483648 && parsed <= 2147483647, "WorkflowReadInteger", key);
+    record3[key] = parsed;
+  };
+  for (const key of ["AppID", "Status", "WorkflowType"])
+    integer2(result, key);
+  if (result.NoRule !== void 0) {
+    const rule2 = object(result.NoRule, "NoRule");
+    for (const key of ["StartIndex", "CustomLength", "AutoIncrement"])
+      integer2(rule2, key);
+  }
+  validateApprovalComponentCarrier(result, schema);
+  for (const key of ["Name", "Key", "ProcModelID", "DefResource", "Deployed"])
+    requireValue(Object.hasOwn(result, key), "IncompleteWorkflowCarrier", key);
+  requireValue(typeof result.Name === "string" && result.Name.length > 0, "WorkflowCarrierNameMissing", "Name");
+  return deepFreeze(result);
+}
+function prepareApprovalComponentRename(baseline, name, schema) {
+  requireValue(typeof name === "string" && name.trim().length > 0, "WorkflowCarrierNameMissing", "Name");
+  const normalized = normalizeApprovalComponentRead(baseline, schema);
+  const detail = { ...structuredClone(normalized), Name: name, Deployed: false };
+  validateApprovalComponentCarrier(detail, schema);
+  return deepFreeze({
+    kind: "ApprovalSaveOnlyRename",
+    baseline: structuredClone(baseline),
+    detail,
+    publicationCommand: "SaveOnly",
+    formalIdentity: null,
+    nativeSubmit: false
+  });
+}
+
+// dist/adapters/uat-scheduled-workflow.js
+function decodeScheduledWorkflowSettings(raw2) {
+  text(raw2, "Settings");
+  const value = object(JSON.parse(raw2), "Settings");
+  assertJson(value);
+  return structuredClone(value);
+}
+function encodeScheduledWorkflowSettings(settings, original) {
+  assertJson(settings);
+  if (original !== void 0) {
+    const prior = decodeScheduledWorkflowSettings(original);
+    if (canonicalJson(prior) === canonicalJson(settings))
+      return original;
+  }
+  return canonicalJson(settings);
+}
+function validateScheduledComponentCarrier(value, schema) {
+  validateWorkflowComponentCarrier(value, schema, 3);
+  const detail = object(value, "detail");
+  requireValue(typeof detail.Settings === "string", "ScheduledSettingsWireStringRequired", "Settings");
+  const settings = object(JSON.parse(detail.Settings), "Settings");
+  assertJson(settings);
+}
+function renameScheduledComponentCarrier(baseline, name, schema) {
+  validateScheduledComponentCarrier(baseline, schema);
+  text(name, "Name");
+  text(baseline.Name, "Name");
+  for (const key of ["ListID", "ProcModelID", "Key", "DefResource", "WorkflowType", "Settings"])
+    requireValue(Object.hasOwn(baseline, key), "IncompleteScheduledCarrier", key);
+  return { ...structuredClone(baseline), Name: name };
+}
+
+// dist/adapters/uat-workflow-bundle.js
+function validateWorkflowBundleCarrier(value, target2, mode, schema, baseline) {
+  requireValue(["Create", "Update"].includes(mode), "WorkflowBundleCarrierModeUnsupported", "Mode");
+  int64(target2.applicationId);
+  int64(target2.listId);
+  requireValue([1, 16].includes(target2.listType) && target2.applicationId !== target2.listId && target2.workflowId !== target2.objectId, "WorkflowBundleCarrierOutsideScope", "target");
+  assertJson(value);
+  const args = exact(value, ["applicationId", "listId", "kind", "input"], [], "arguments");
+  const input2 = exact(args.input, ["Mode", "ObjectId", "Definition"], [], "input");
+  const definition = exact(input2.Definition, ["WorkflowBundle"], [], "Definition");
+  const bundle = exact(definition.WorkflowBundle, ["Workflow", "Mapping", "Triggers"], [], "WorkflowBundle");
+  const workflow = object(bundle.Workflow, "Workflow"), mapping = object(bundle.Mapping, "Mapping");
+  let compatibility;
+  if (workflow.DeployedDefID === "0") {
+    requireValue(mode === "Update" && workflow.Deployed === false, "WorkflowBundleDeploymentSentinelInvalid", "DeployedDefID");
+    requireValue(baseline?.Workflow.Deployed === false && baseline.Workflow.DeployedDefID === "0" && baseline.Workflow.WorkflowType === 1 && baseline.Workflow.ProcModelID === target2.workflowId && baseline.Workflow.ListID === target2.listId && baseline.Workflow.Key === target2.key && baseline.Workflow.AppID === workflow.AppID && baseline.Mapping.ID === target2.objectId && baseline.Mapping.ListID === target2.listId && baseline.Mapping.DefKey.toUpperCase() === target2.key.toUpperCase(), "WorkflowBundleDeploymentBaselineMismatch", "baseline");
+    compatibility = { unchangedWorkflowDeploymentZero: true };
+  }
+  validateFormWire(value, schema, "arguments", compatibility);
+  requireValue(args.applicationId === target2.applicationId && args.listId === target2.listId && args.kind === "WorkflowBundle" && input2.Mode === mode && input2.ObjectId === target2.objectId && mapping.ID === target2.objectId && mapping.ListID === target2.listId && workflow.ListID === target2.listId && workflow.ProcModelID === target2.workflowId && workflow.WorkflowType === 1 && workflow.Key === target2.key && typeof mapping.DefKey === "string" && mapping.DefKey.toUpperCase() === target2.key.toUpperCase(), "WorkflowBundleCarrierIdentityMismatch", "Workflow/Mapping");
+  requireValue(typeof workflow.DefResource === "string" && workflow.DefResource.length > 0 && typeof mapping.Setting === "string", "WorkflowBundleCarrierIncomplete", "DefResource/Setting");
+  requireValue(Array.isArray(bundle.Triggers), "WorkflowBundleCarrierIncomplete", "Triggers");
+  const ids = /* @__PURE__ */ new Set([target2.objectId, target2.workflowId]);
+  for (const value2 of bundle.Triggers) {
+    const trigger = object(value2, "Trigger");
+    int64(trigger.ID);
+    requireValue(!ids.has(trigger.ID) && trigger.ListID === target2.listId && trigger.CategoryID === target2.objectId && trigger.SendType === 16 && [1, 3, 4].includes(Number(trigger.Type)) && [0, 1].includes(Number(trigger.Status)) && trigger.From === "" && trigger.Subject === "" && trigger.Content === "" && !Object.hasOwn(trigger, "Receiver") && typeof trigger.Rules === "string", "WorkflowBundleCarrierTriggerMismatch", "Trigger");
+    ids.add(trigger.ID);
+    object(JSON.parse(trigger.Rules), "Rules");
+  }
+}
+function encodeWorkflowTriggerCandidate(trigger, originalRules) {
+  assertJson(trigger);
+  if (originalRules !== void 0)
+    requireValue(canonicalJson(decodeNotificationRules(originalRules)) === canonicalJson(trigger.Rules), "WorkflowTriggerOriginalRulesMismatch", "Rules");
+  return deepFreeze({ ...structuredClone(object(trigger, "trigger")), Rules: originalRules ?? JSON.stringify(trigger.Rules) });
+}
+
+// dist/adapters/uat-public-form.js
+function decodePublicForm(value, target2) {
+  requireValue(target2.listType === 1, "PublicFormScopeUnsupported", "target.listType");
+  const wire = structuredClone(object(value, "PublicForm"));
+  requireValue(wire.ID === target2.objectId && wire.ListID === target2.listId && wire.Type === 0 && typeof wire.Status === "number" && [0, 1, 2].includes(wire.Status) && typeof wire.Name === "string" && wire.Name.length > 0 && typeof wire.Desc === "string" && typeof wire.Resource === "string" && typeof wire.Ext === "string", "IncompletePublicFormBaseline", "PublicForm");
+  int64(wire.ID);
+  int64(wire.ListID);
+  const Resource = object(JSON.parse(wire.Resource), "Resource"), Ext = object(JSON.parse(wire.Ext), "Ext");
+  requireValue(Array.isArray(Resource.children), "IncompletePublicFormResource", "Resource");
+  return { wire, definition: { ...wire, ID: target2.objectId, ListID: target2.listId, Type: 0, Status: wire.Status, Name: wire.Name, Desc: wire.Desc, Resource, Ext } };
+}
+function encodePublicForm(definition, target2, operation4, baseline) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  int64(target2.objectId, "objectId");
+  requireValue(target2.listType === 1 && definition.RefId === target2.listId, "PublicFormScopeOrReferenceMismatch", "target/RefId");
+  requireValue(definition.ID === target2.objectId && definition.ListID === target2.listId && definition.Type === 0 && [0, 1, 2].includes(definition.Status), "PublicFormIdentityOrStatusMismatch", "PublicForm");
+  requireValue(operation4 === "Create" ? !baseline : !!baseline && baseline.definition.ID === target2.objectId && baseline.definition.ListID === target2.listId, "MissingPublicFormBaseline", "baseline");
+  const wire = { ...baseline?.wire ?? {}, ...structuredClone(definition) };
+  for (const key of ["Resource", "Ext"])
+    wire[key] = baseline && canonicalJson(definition[key]) === canonicalJson(baseline.definition[key]) ? baseline.wire[key] : JSON.stringify(definition[key]);
+  return { applicationId: target2.applicationId, listId: target2.listId, kind: "PublicForm", input: { Mode: operation4, ObjectId: target2.objectId, Definition: { PublicForm: wire } } };
+}
+
+// dist/adapters/uat-basic-list.js
+function encodeBasicList(definition, target2) {
+  int64(target2.applicationId, "applicationId");
+  int64(target2.listId, "listId");
+  int64(target2.objectId, "objectId");
+  requireValue(target2.listType === 1 && target2.objectId === target2.listId && definition.ListID === target2.listId && definition.Type === 1, "IdentityMismatch", "BasicList");
+  if (definition.Fields !== void 0) {
+    requireValue(Array.isArray(definition.Fields) && definition.Fields.length > 0, "EmptyBasicListFields", "Fields");
+    const ids = /* @__PURE__ */ new Set(), names = /* @__PURE__ */ new Set(), internalNames = /* @__PURE__ */ new Set(), indexes = /* @__PURE__ */ new Set();
+    for (const field of definition.Fields) {
+      int64(field.FieldID, "FieldID");
+      text(field.FieldName, "FieldName");
+      text(field.InternalName, "InternalName");
+      requireValue(field.ListID === void 0 || field.ListID === target2.listId, "FieldOwnerMismatch", "ListID");
+      requireValue(Number.isSafeInteger(field.FieldIndex) && field.FieldIndex > 0 && typeof field.FieldType === "string" && field.FieldType.length > 0 && typeof field.Type === "string" && field.Type.length > 0 && Number.isInteger(field.Status) && typeof field.IsSystem === "boolean" && typeof field.IsUnique === "boolean", "InvalidBasicListField", "Fields");
+      const indexKey = field.FieldType + ":" + field.FieldIndex;
+      requireValue(!ids.has(field.FieldID) && !names.has(field.FieldName) && !internalNames.has(field.InternalName) && !indexes.has(indexKey), "DuplicateBasicListFieldIdentity", "Fields");
+      ids.add(field.FieldID);
+      names.add(field.FieldName);
+      internalNames.add(field.InternalName);
+      indexes.add(indexKey);
+    }
+  }
+  return { applicationId: target2.applicationId, listId: target2.listId, input: {
+    Mode: "Create",
+    Metadata: { Type: 1, Title: definition.Title, Description: definition.Description },
+    ...definition.Fields ? { Fields: { Upserts: definition.Fields.map(function(f) {
+      return {
+        ListID: target2.listId,
+        FieldID: f.FieldID,
+        FieldName: f.FieldName,
+        FieldType: f.FieldType,
+        FieldIndex: f.FieldIndex,
+        DisplayName: f.DisplayName,
+        InternalName: f.InternalName,
+        Type: f.Type,
+        Status: f.Status,
+        IsSystem: f.IsSystem,
+        IsUnique: f.IsUnique,
+        DefaultValue: f.DefaultValue ?? null,
+        Rules: JSON.stringify(f.Rules)
+      };
+    }) } } : {}
+  } };
+}
+
+// dist/contracts/app-native-read-shapes.generated.js
+var app_native_read_shapes_generated_default = { "formatVersion": "T18-AppNativeReadShapes-1.0", "nullableTextPaths": { "Group": ["Code", "Description"], "Metadata": ["Code", "Description", "Metadatas/*/Code", "Metadatas/*/Description"], "Tag": ["Description"] }, "nullableJsonPaths": { "Metadata": ["Ext", "Metadatas/*/Ext"], "Tag": ["Ext", "Tags/*/Ext"] }, "int32ReadStrings": "Canonical signed Int32 only; decode by reflected Format=Int32, preserve raw wire; never decode Int64 IDs or dynamic JSON" };
+
+// dist/contracts/native-app.generated.js
+var native_app_generated_default = { "formatVersion": "1.0", "task": "T18", "endpoint": "disabled:test-endpoint", "adapterBinding": "codex-native-app-t18-v1", "tools": [{ "name": "mcp__yeeflow_mcp__appbuilder_application_get", "description": "Gets an App Builder application by ID.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_application_get(args: { applicationId: string; }): Promise<CallToolResult<{ Data?: {\n  // Application description.\n  Description?: string | null;\n  // Application ID.\n  ID?: string;\n  // Application icon URL.\n  IconUrl?: string | null;\n  // Serialized application layout configuration.\n  LayoutView?: string | null;\n  // Application permissions.\n  Perms?: Array<{\n  // Permission flags: 1 = Read, 2 = Write, 4 = Manage.\n  Perm?: number;\n  // ID of the permission subject identified by PermType.\n  PermObjID?: string;\n  // Permission subject type: 1 = User, 2 = Organization, 3 = Group.\n  PermType?: number;\n}> | null;\n  // Themes available to the application.\n  Themes?: Array<{\n  Config?: string | null;\n  Description?: string | null;\n  Ext?: string | null;\n  // Theme ID. Use GlobalStyle_bd3334deb556 when Type is 0; otherwise, use a GUID in xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx format.\n  ID?: string | null;\n  Name?: string | null;\n  // Theme type: 0 = Master, 1 = Control.\n  Type?: number;\n}> | null;\n  // Application title.\n  Title?: string | null;\n  // Workspace ID containing the application.\n  WorkspaceID?: string | null;\n} | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```" }, { "name": "mcp__yeeflow_mcp__appbuilder_resource_contract", "description": 'Returns the static JSON array item contract required by appbuilder_resource_save for a resource type. It does not depend on application data, so it is available when the application has no resources.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_resource_contract(args: { resourceType: "Theme" | "Component" | "Group" | "Credential" | "Tag" | "Metadata" | "Connection"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };\n```' }, { "name": "mcp__yeeflow_mcp__appbuilder_resource_get", "description": 'Gets all resources of one type in an App Builder application. The response data is a JSON array.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_resource_get(args: { applicationId: string; resourceType: "Theme" | "Component" | "Group" | "Credential" | "Tag" | "Metadata" | "Connection"; }): Promise<CallToolResult<{ Data?: Array<unknown> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```' }, { "name": "mcp__yeeflow_mcp__appbuilder_resource_save", "description": 'Creates or saves a batch of App Builder resources. items must be a JSON array. For creation, first call appbuilder_resource_contract; it is available even when no resource exists. For updates, first call appbuilder_resource_get and preserve fields not being changed. When deleteMissing is true, existing resources missing from items are deleted; the default is false.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_resource_save(args: { applicationId: string; deleteMissing?: boolean; items: Array<{ [key: string]: unknown; }>; resourceType: "Theme" | "Component" | "Group" | "Credential" | "Tag" | "Metadata" | "Connection"; }): Promise<CallToolResult<{ Data?: boolean; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```' }, { "name": "mcp__yeeflow_mcp__appbuilder_workspace_application_create", "description": "Creates or updates an application by application.ID. A missing ID is generated, and the final ID is returned. Existing themes are kept unless DeleteMissing is true.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_workspace_application_create(args: {\n  // Application definition. Title is required; an existing ID updates the application, while an omitted ID creates it.\n  application: {\n  DeleteMissing?: boolean;\n  // Application description.\n  Description?: string | null;\n  // Application ID.\n  ID?: string;\n  // Application icon URL.\n  IconUrl?: string | null;\n  // Serialized application layout configuration.\n  LayoutView?: string | null;\n  // Application permissions.\n  Perms?: Array<{\n  // Permission flags: 1 = Read, 2 = Write, 4 = Manage.\n  Perm?: number;\n  // ID of the permission subject identified by PermType.\n  PermObjID?: string;\n  // Permission subject type: 1 = User, 2 = Organization, 3 = Group.\n  PermType?: number;\n}> | null;\n  // Themes available to the application.\n  Themes?: Array<{\n  Config?: string | null;\n  Description?: string | null;\n  Ext?: string | null;\n  // Theme ID. Use GlobalStyle_bd3334deb556 when Type is 0; otherwise, use a GUID in xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx format.\n  ID?: string | null;\n  Name?: string | null;\n  // Theme type: 0 = Master, 1 = Control.\n  Type?: number;\n}> | null;\n  // Application title.\n  Title?: string | null;\n  // Workspace ID containing the application.\n  WorkspaceID?: string | null;\n};\n  // Target workspace ID.\n  workspaceId: string;\n}): Promise<CallToolResult<{ Data?: string | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```" }, { "name": "mcp__yeeflow_mcp__appbuilder_workspace_application_list", "description": "Lists applications in one App Builder workspace. keywords is optional.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_workspace_application_list(args: { keywords?: string; workspaceId: string; }): Promise<CallToolResult<{ Data?: Array<{ Description?: string | null; ID?: string | null; IconUrl?: string | null; Status?: number; Title?: string | null; }> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```" }, { "name": "mcp__yeeflow_mcp__workspace_list", "description": "Lists the current user's workspaces.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__workspace_list(args: { [key: string]: unknown; }): Promise<CallToolResult<{ Data?: Array<{ Category?: string | null; Created?: string; CreatedBy?: string; Description?: string | null; ID?: string | null; IsItemPerm?: boolean; Modified?: string; ModifiedBy?: string; Owners?: Array<unknown> | null; Perm?: number; Settings?: string | null; SortIndex?: number; Status?: number; TenantID?: string; Title?: string | null; }> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```" }], "staticContracts": { "Theme": { "Type": "Theme", "PayloadProperty": "items", "PayloadType": "AppThemeInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "String", "Description": "Theme ID. Use GlobalStyle_bd3334deb556 when Type is 0; otherwise, use a GUID in xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx format." }, "Type": { "Type": "number", "Format": "Int32", "Description": "Theme type: 0 = Master, 1 = Control." }, "Name": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Config": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" } } } } }, "Group": { "Type": "Group", "PayloadProperty": "items", "PayloadType": "ListGroupInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Code": { "Type": "string", "Format": "String" }, "Name": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" } } } } }, "Metadata": { "Type": "Metadata", "PayloadProperty": "items", "PayloadType": "MetadataCategoryInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "CategoryID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Name": { "Type": "string", "Format": "String" }, "Code": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" }, "Metadatas": { "Type": "array", "Items": { "Type": "object", "Properties": { "Order": { "Type": "number", "Format": "Int32" }, "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "ParentID": { "Type": "string", "Format": "Int64" }, "Name": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Code": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" } } } } } } } }, "Tag": { "Type": "Tag", "PayloadProperty": "items", "PayloadType": "TagCategoryInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Name": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" }, "Tags": { "Type": "array", "Items": { "Type": "object", "Properties": { "TagID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "TagName": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" }, "TargetTagIDs": { "Type": "array", "Items": { "Type": "string", "Format": "Int64" } } } } } } } } }, "Component": { "Type": "Component", "PayloadProperty": "items", "PayloadType": "AppComponentInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "String", "Description": "Component ID as a GUID in xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx format." }, "Type": { "Type": "string", "Format": "String", "Description": 'Component type: "0" = List, "1" = Form.' }, "Name": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" }, "Config": { "Type": "string", "Format": "String" } } } } }, "Connection": { "Type": "Connection", "PayloadProperty": "items", "PayloadType": "ConnectionInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Type": { "Type": "number", "Format": "Int32", "Description": "Connection type: 0 Akmii; 1 AzureAIDocRecognition; 2 Outlook; 3 Teams; 4 AdobeSign; 5 ChatGPT; 6 OpenAI; 7 DocuSign; 8 PandaDoc; 9 AzureOpenAI; 10 HTTPAPI; 11 OAuth2_0_API; 12 GoogleGeminiAI; 13 AnthropicClaudeAI; 14 ByteDanceDoubaoAI; 15 AliyunQwenAI; 16 DeepSeekAI; 17 CustomAI; 99 Yeeflow; 100 YeeOffice." }, "Name": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Config": { "Type": "any", "Description": "Dynamic JSON; follow the product contract for its value shape." }, "Status": { "Type": "number", "Format": "Int32", "Description": "Connection status: 0 UnConnected; 1 Connected; 2 Failed; 4 Disabled; 5 Expired." } } } } }, "Credential": { "Type": "Credential", "PayloadProperty": "items", "PayloadType": "AppCredentialInfo", "Schema": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "OAuthUserID": { "Type": "string", "Format": "Int64" }, "Name": { "Type": "string", "Format": "String" }, "OwnerName": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "AppType": { "Type": "number", "Format": "Int32" }, "ClientID": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" }, "AccessTokenLifetime": { "Type": "number", "Format": "Int32" }, "ExpiresAt": { "Type": "string", "Format": "DateTime" }, "IconUrl": { "Type": "string", "Format": "String" }, "RedirectUris": { "Type": "array", "Items": { "Type": "string", "Format": "String" } }, "Scopes": { "Type": "string", "Format": "String" }, "ExtData": { "Type": "string", "Format": "String" }, "Ver": { "Type": "number", "Format": "Int32" } } } } } }, "safety": { "formalAppIdentity": "unconfirmed-appID-listSetID", "nativeSubmit": false, "issueId": "AUTO-008", "groupMembers": "not-provided", "permissionGrants": false, "secrets": "host-owned", "themeMasterId": "GlobalStyle_bd3334deb556" }, "sources": { "resources/schemas/app/app-info/schema.json": "a7996f2290a768108ead7403006d6182d26c65974610f88b1c9aec4740066141", "resources/schemas/app/appearance/schema.json": "70dfdb9b68855512619ca4284fafd580357b6785ebe6b44bc708215e0d996ccb", "resources/schemas/app/menus/schema.json": "4ed6492e281d74547016e350cb6647cd4eb0e56b377cc7d6a1c84f7dfb1eeffb", "resources/schemas/app/styles/schema.json": "4a15ccbe9adbd0d078f7633040952b9cd2ef19af2ba54627a8483b9460712f6a", "resources/schemas/app/user-groups/schema.json": "48bee858f02ae9f6d6548ee67d580dbe3c17dba13cd06f637adcb8321c16f492", "resources/schemas/app/metadata/schema.json": "a484c1be7cbb0630d0e410d32a2488710bd805efdd5f6c69655b40e9cb2f6769", "resources/schemas/app/tags/schema.json": "62dd28be123c43b26bb0903ca7bb437d9fe081aee1d112792a1ecc7ce1f5562a", "src/Akmii.AIBuilder.Engine/HostServices/AppDefinition.cs": "7bbe454a4bb4492e06aac0235d6e5003d2a64622692f588d04dd4473f24e5a39", "src/Akmii.AIBuilder.Engine/Context/Agents/App/Definitions/AppMenusDefinition.cs": "e1689fa3b7abca361dc4f24d8ee7dcf6f5f09e5b3892bc6726e90f638b090013", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/App/AppSettingsBatchPersistence.Layout.cs": "11d3eda17e2f0cf62e6dd155b12b9e0265a048e044a7b9f0f1a2fe6f93e32c0c", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/App/AppSharedSettingsBatch.cs": "d7dd656d75d21ebf039ad055b15bdad48d9b468d2f0500f018234915cc2b4bb2", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/App/AppSharedResources.cs": "9a7264587f76057af2da302efe0d8232a4ef210af3b68c401b808e2798f1e100", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/App/AppAppearanceAssembly.cs": "9dd9f2422a760ce5f86172caa60d68c54555f3ef16608322ddbb9daa60e325fd", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/App/AppMenusAssembly.cs": "f0be4600333833a4c17d11edd716f6d2e35c4aea63b75784f4a2fef86f52979a" }, "resourceHashes": { "schemas/app/app-info/schema.json": "a7996f2290a768108ead7403006d6182d26c65974610f88b1c9aec4740066141", "schemas/app/appearance/schema.json": "70dfdb9b68855512619ca4284fafd580357b6785ebe6b44bc708215e0d996ccb", "schemas/app/menus/schema.json": "4ed6492e281d74547016e350cb6647cd4eb0e56b377cc7d6a1c84f7dfb1eeffb", "schemas/app/styles/schema.json": "4a15ccbe9adbd0d078f7633040952b9cd2ef19af2ba54627a8483b9460712f6a", "schemas/app/user-groups/schema.json": "48bee858f02ae9f6d6548ee67d580dbe3c17dba13cd06f637adcb8321c16f492", "schemas/app/metadata/schema.json": "a484c1be7cbb0630d0e410d32a2488710bd805efdd5f6c69655b40e9cb2f6769", "schemas/app/tags/schema.json": "62dd28be123c43b26bb0903ca7bb437d9fe081aee1d112792a1ecc7ce1f5562a" } };
+
+// dist/adapters/uat-app.js
+var json2 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same2 = function(a, b) {
+  return a === b || a !== void 0 && b !== void 0 && canonicalJson(json2(a)) === canonicalJson(json2(b));
+};
+function carrier(value, rawSchema, path, category2) {
+  const schema = object(rawSchema, "schema"), type3 = String(schema.Type);
+  const memberPath = path.replace(/^(?:items|baseline)\/\d+\//, "").replace(/\/\d+(?=\/|$)/g, "/*");
+  const nullable2 = app_native_read_shapes_generated_default.nullableTextPaths[category2];
+  if (value === null && type3 === "string" && schema.Format === "String" && nullable2?.includes(memberPath))
+    return;
+  const nullableJson = app_native_read_shapes_generated_default.nullableJsonPaths[category2];
+  if (value === null && type3 === "string" && schema.Format === "String" && nullableJson?.includes(memberPath))
+    return;
+  requireValue(type3 === "any" || (type3 === "array" ? Array.isArray(value) : type3 === "object" ? value !== null && typeof value === "object" && !Array.isArray(value) : typeof value === type3), "AppWireType", path);
+  if (schema.Format === "Int64")
+    int64(value, path);
+  if (schema.Format === "Int32")
+    requireValue(Number.isInteger(value) && Number(value) >= -2147483648 && Number(value) <= 2147483647, "AppWireInt32", path);
+  if (Array.isArray(value))
+    value.forEach(function(v, i) {
+      return carrier(v, schema.Items, path + "/" + i, category2);
+    });
+  else if (type3 === "object") {
+    const properties2 = object(schema.Properties, "properties");
+    for (const [key, v] of Object.entries(object(value, path))) {
+      requireValue(Object.hasOwn(properties2, key), "AppWireUnknownMember", path + "/" + key);
+      carrier(json2(v), properties2[key], path + "/" + key, category2);
+    }
+  }
+}
+function decodeAppBaseline(wireValue, identity2, responseHash) {
+  const wire = structuredClone(object(wireValue, "Data"));
+  requireValue(wire.ID === identity2.applicationId && wire.WorkspaceID === identity2.workspaceId && typeof wire.Title === "string", "AppBaselineOwnerMismatch", "Data");
+  const definition = { ...wire };
+  if (typeof wire.LayoutView === "string")
+    definition.LayoutView = json2(object(JSON.parse(wire.LayoutView), "LayoutView"));
+  else
+    requireValue(wire.LayoutView === void 0 || wire.LayoutView === null, "AppLayoutEncodingMismatch", "LayoutView");
+  return { identity: structuredClone(identity2), definition, wire, responseHash, complete: true, source: "IndependentMcpRead" };
+}
+function encodeApp(prepared2, baseline) {
+  requireValue(!Array.isArray(prepared2.definition) && ["Info", "Appearance", "Menus", "Css"].includes(prepared2.category), "WrongAppCodecCategory", "category");
+  const definition = prepared2.definition;
+  requireValue(prepared2.operation === "Create" ? !baseline && !prepared2.identity && !Object.hasOwn(definition, "ID") : !!baseline && !!prepared2.identity && same2(prepared2.identity, baseline.identity) && same2(prepared2.baseline, baseline.definition) && definition.ID === prepared2.identity.applicationId, "AppCodecIdentityMismatch", "baseline");
+  const wire = { ...structuredClone(baseline?.wire ?? {}), ...structuredClone(definition) };
+  if (Object.hasOwn(definition, "LayoutView"))
+    wire.LayoutView = baseline && same2(definition.LayoutView, baseline.definition.LayoutView) ? baseline.wire.LayoutView : definition.LayoutView === null ? null : JSON.stringify(definition.LayoutView);
+  exact(wire, ["Title", "WorkspaceID"], ["ID", "Description", "IconUrl", "LayoutView", "Perms", "Themes"], "application");
+  requireValue(wire.WorkspaceID === prepared2.workspaceId && typeof wire.Title === "string" && wire.Title.trim().length > 0, "AppCodecWorkspaceMismatch", "WorkspaceID");
+  for (const key of ["Description", "IconUrl", "LayoutView"])
+    requireValue(wire[key] === void 0 || wire[key] === null || typeof wire[key] === "string", "AppWireType", key);
+  if (Object.hasOwn(wire, "ID"))
+    int64(wire.ID);
+  if (wire.Perms !== void 0 && wire.Perms !== null) {
+    requireValue(Array.isArray(wire.Perms), "AppWireType", "Perms");
+    for (const raw2 of wire.Perms) {
+      const perm = exact(raw2, ["Perm", "PermType", "PermObjID"], [], "Perms");
+      int64(perm.PermObjID);
+      requireValue(typeof perm.Perm === "number" && [1, 2, 4].includes(perm.Perm) && typeof perm.PermType === "number" && [1, 2, 3].includes(perm.PermType), "AppWirePermissionLevel", "Perms");
+    }
+  }
+  if (wire.Themes !== void 0 && wire.Themes !== null) {
+    requireValue(Array.isArray(wire.Themes), "AppWireType", "Themes");
+    for (const raw2 of wire.Themes) {
+      const theme = exact(raw2, [], ["ID", "Type", "Name", "Description", "Config", "Ext"], "Themes");
+      for (const key of ["ID", "Name", "Description", "Config", "Ext"])
+        requireValue(theme[key] === void 0 || theme[key] === null || typeof theme[key] === "string", "AppWireType", "Themes/" + key);
+      requireValue(theme.Type === void 0 || theme.Type === 0 || theme.Type === 1, "AppWireThemeType", "Themes/Type");
+    }
+  }
+  if (baseline)
+    for (const key of ["Perms", "Themes"])
+      requireValue(same2(wire[key] ?? null, baseline.wire[key] ?? null), "AppUnapprovedPermissionOrThemeChange", key);
+  else
+    requireValue(!Object.hasOwn(wire, "Perms") && !Object.hasOwn(wire, "Themes") && !Object.hasOwn(wire, "LayoutView"), "AppCreateShellOnly", "application");
+  return json2({ workspaceId: prepared2.workspaceId, application: wire });
+}
+function strings(record3, properties2, baseline, domain) {
+  for (const key of ["Config", "Ext"])
+    if (Object.hasOwn(record3, key) && properties2[key] && object(properties2[key], key).Type === "string")
+      record3[key] = baseline && domain && same2(record3[key], domain[key]) ? baseline[key] : typeof record3[key] === "string" || record3[key] === null ? record3[key] : JSON.stringify(record3[key]);
+}
+function nativeReadScalars(value, rawSchema, path) {
+  const schema = object(rawSchema, "schema");
+  if (schema.Format === "Int32") {
+    let numeric = value;
+    if (typeof value === "string") {
+      requireValue(/^(?:0|[1-9][0-9]*|-[1-9][0-9]*)$/.test(value) && value.length <= 11, "AppNativeInt32Read", path);
+      numeric = Number(value);
+    }
+    requireValue(typeof numeric === "number" && Number.isInteger(numeric) && numeric >= -2147483648 && numeric <= 2147483647, "AppNativeInt32Read", path);
+    return numeric;
+  }
+  if (schema.Type === "array" && Array.isArray(value))
+    return value.map(function(v, index) {
+      return nativeReadScalars(v, schema.Items, path + "/" + index);
+    });
+  if (schema.Type === "object" && value !== null && typeof value === "object" && !Array.isArray(value)) {
+    const properties2 = object(schema.Properties, "properties"), result = structuredClone(value);
+    for (const [key, v] of Object.entries(result))
+      if (properties2[key])
+        result[key] = nativeReadScalars(v, properties2[key], path + "/" + key);
+    return result;
+  }
+  return structuredClone(value);
+}
+function decodeAppResourceBaseline(category2, value) {
+  requireValue(["Theme", "Group", "Metadata", "Tag"].includes(category2) && Array.isArray(value), "IncompleteAppResourceBaseline", "Data");
+  const wire = structuredClone(value).map(function(v) {
+    assertJson(v);
+    return object(v, "item");
+  });
+  const definition = nativeReadScalars(json2(wire), native_app_generated_default.staticContracts[category2].Schema, "baseline");
+  if (category2 === "Theme")
+    for (const item of definition.filter(function(v) {
+      return v.Type === 0;
+    }))
+      for (const key of ["Config", "Ext"]) {
+        requireValue(typeof item[key] === "string", "AppThemeEncodingMismatch", key);
+        item[key] = json2(object(JSON.parse(item[key]), key));
+      }
+  return { category: category2, wire, definition };
+}
+function encodeAppResources(prepared2, baseline, mode = "FullBatch") {
+  requireValue(prepared2.operation === "Update" && prepared2.identity && Array.isArray(prepared2.definition) && prepared2.category === baseline.category && same2(prepared2.baseline, baseline.definition), "AppResourceCodecMismatch", "baseline");
+  requireValue(same2(decodeAppResourceBaseline(baseline.category, baseline.wire).definition, baseline.definition), "AppResourceBaselineDefinitionMismatch", "baseline");
+  requireValue(mode === "FullBatch" || mode === "ChangedOnly", "AppResourceWriteMode", "mode");
+  if (mode === "FullBatch")
+    carrier(nativeReadScalars(json2(baseline.wire), native_app_generated_default.staticContracts[baseline.category].Schema, "baseline"), native_app_generated_default.staticContracts[baseline.category].Schema, "baseline", baseline.category);
+  const category2 = baseline.category, idKey = category2 === "Metadata" ? "CategoryID" : "ID", items2 = structuredClone(mode === "ChangedOnly" ? appResourceWriteItems(prepared2) : prepared2.definition);
+  for (const record3 of items2) {
+    const index = baseline.wire.findIndex(function(v) {
+      return v[idKey] === record3[idKey];
+    });
+    const properties2 = object(native_app_generated_default.staticContracts[category2].Schema.Items.Properties, "properties");
+    strings(record3, properties2, baseline.wire[index], baseline.definition[index]);
+    const nested = category2 === "Metadata" ? "Metadatas" : category2 === "Tag" ? "Tags" : void 0;
+    if (nested) {
+      const childProperties = object(object(object(properties2[nested], nested).Items, "items").Properties, "properties");
+      for (const raw2 of record3[nested])
+        strings(object(raw2, "item"), childProperties);
+    }
+  }
+  carrier(json2(items2), native_app_generated_default.staticContracts[category2].Schema, "items", category2);
+  return json2({ applicationId: prepared2.identity.applicationId, resourceType: category2, items: items2, deleteMissing: false });
+}
+
+// dist/contracts/native-document-library.generated.js
+var native_document_library_generated_default = { "version": "1.0", "task": "T19", "endpoint": "disabled:test-endpoint", "adapterBinding": "codex-native-document-library-v1", "createOperation": { "ToolName": "appbuilder_list_write", "Target": "List", "Mode": "Create", "DefinitionMember": "Metadata", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update"] }, "Metadata": { "description": "Metadata patch. Null properties preserve existing values. Status, flags, extensions and permissions are retained on Update.", "type": ["object", "null"], "properties": { "Title": { "description": "Required on Create. Omit or null on Update to retain the current title.", "type": ["string", "null"] }, "Description": { "description": "Omit or null to retain; empty string clears the description.", "type": ["string", "null"] }, "Type": { "description": "Create only: 1 = Data List, 16 = Document Library. Default 1; immutable on Update.", "type": ["integer", "null"] }, "IsVerRecord": { "type": ["boolean", "null"] }, "HasComment": { "type": ["boolean", "null"] }, "IsItemPerm": { "type": ["boolean", "null"] }, "LayoutView": { "description": "Complete LayoutView JSON string. Omit or null to retain. This property is replaced, not deep merged.", "type": ["string", "null"] }, "IconUrl": { "type": ["string", "null"] } }, "additionalProperties": false }, "Fields": { "description": "Optional field changes committed atomically with metadata. Create permits additions only. Upserts are complete field definitions; omitted fields are retained.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Metadata is required. Create requires Title; Type defaults to 1 (16 for Document Library). Update: null/omitted properties retain current values; empty Description/IconUrl clears. LayoutView is a complete JSON object string, replaced as a unit. Type is immutable. Status, flags, extensions and permissions are preserved. Optional Fields commit atomically; Create only adds. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "updateOperation": { "ToolName": "appbuilder_list_write", "Target": "List", "Mode": "Update", "DefinitionMember": "Metadata", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update"] }, "Metadata": { "description": "Metadata patch. Null properties preserve existing values. Status, flags, extensions and permissions are retained on Update.", "type": ["object", "null"], "properties": { "Title": { "description": "Required on Create. Omit or null on Update to retain the current title.", "type": ["string", "null"] }, "Description": { "description": "Omit or null to retain; empty string clears the description.", "type": ["string", "null"] }, "Type": { "description": "Create only: 1 = Data List, 16 = Document Library. Default 1; immutable on Update.", "type": ["integer", "null"] }, "IsVerRecord": { "type": ["boolean", "null"] }, "HasComment": { "type": ["boolean", "null"] }, "IsItemPerm": { "type": ["boolean", "null"] }, "LayoutView": { "description": "Complete LayoutView JSON string. Omit or null to retain. This property is replaced, not deep merged.", "type": ["string", "null"] }, "IconUrl": { "type": ["string", "null"] } }, "additionalProperties": false }, "Fields": { "description": "Optional field changes committed atomically with metadata. Create permits additions only. Upserts are complete field definitions; omitted fields are retained.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Metadata is required. Create requires Title; Type defaults to 1 (16 for Document Library). Update: null/omitted properties retain current values; empty Description/IconUrl clears. LayoutView is a complete JSON object string, replaced as a unit. Type is immutable. Status, flags, extensions and permissions are preserved. Optional Fields commit atomically; Create only adds. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "operations": { "Fields": { "ToolName": "appbuilder_list_fields_write", "Target": "Fields", "Mode": "Create", "DefinitionMember": "Fields", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "Fields": { "description": "Explicit Upserts and Deletes. Create only adds; Update allows mixed changes; Delete accepts only Deletes. Upserts contain complete field definitions.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Fields must contain changes. Upserts are complete fields with matching ListID, FieldID, FieldName, FieldType, FieldIndex, InternalName, DisplayName and Type. Read existing fields first. Unmentioned fields are retained. System fields cannot be edited. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "View": { "ToolName": "appbuilder_list_object_write", "Target": "View", "Mode": "Update", "DefinitionMember": "Layout", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "kind": { "type": "string", "enum": ["View", "Form", "Notification", "WorkflowBundle", "PublicForm"] }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "ObjectId": { "description": "Required for Create/Update. ID must match the definition. Omit on Delete.", "type": ["string", "null"] }, "Definition": { "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.", "type": ["object", "null"], "properties": { "Layout": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "Notification": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } }, "WorkflowBundle": { "type": ["object", "null"], "properties": { "Workflow": { "type": ["object", "null"], "properties": { "Category": { "type": ["string", "null"] }, "Name": { "type": ["string", "null"] }, "Key": { "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.", "type": ["string", "null"] }, "IsItemPerm": { "type": "boolean" }, "AppID": { "type": "integer" }, "ListID": { "type": "string", "format": "int64" }, "ProcModelID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Description": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "DefResourceID": { "type": "string", "format": "int64" }, "DefResource": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "DeployedDefID": { "type": "string", "format": "int64" }, "WorkflowType": { "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.", "type": "integer" }, "Settings": { "type": ["string", "null"] }, "Deployed": { "type": "boolean" }, "NoRule": { "type": ["object", "null"], "properties": { "Prefix": { "type": ["string", "null"] }, "StartIndex": { "type": "integer" }, "CustomLength": { "type": "integer" }, "AutoIncrement": { "type": "integer" } } }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } } } }, "Mapping": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "ListID": { "type": "string", "format": "int64" }, "Method": { "type": "integer" }, "Setting": { "type": ["string", "null"] }, "Title": { "type": ["string", "null"] }, "DefKey": { "type": ["string", "null"] }, "FieldName": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } }, "Triggers": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } } } } }, "PublicForm": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Name": { "type": ["string", "null"] }, "Desc": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "Code": { "type": ["string", "null"] }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } }, "DeleteIds": { "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.", "type": ["array", "null"], "items": { "type": "string" } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "kind", "input"] }, "Rules": "input.Definition.Layout must match listId and ObjectId (LayoutID). Form Type must be 1; View Type must not be 1. Update replaces the complete layout including its permissions. Setting a default View retires the previous default. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "Form": { "ToolName": "appbuilder_list_object_write", "Target": "Form", "Mode": "Update", "DefinitionMember": "Layout", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "kind": { "type": "string", "enum": ["View", "Form", "Notification", "WorkflowBundle", "PublicForm"] }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "ObjectId": { "description": "Required for Create/Update. ID must match the definition. Omit on Delete.", "type": ["string", "null"] }, "Definition": { "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.", "type": ["object", "null"], "properties": { "Layout": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "Notification": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } }, "WorkflowBundle": { "type": ["object", "null"], "properties": { "Workflow": { "type": ["object", "null"], "properties": { "Category": { "type": ["string", "null"] }, "Name": { "type": ["string", "null"] }, "Key": { "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.", "type": ["string", "null"] }, "IsItemPerm": { "type": "boolean" }, "AppID": { "type": "integer" }, "ListID": { "type": "string", "format": "int64" }, "ProcModelID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Description": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "DefResourceID": { "type": "string", "format": "int64" }, "DefResource": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "DeployedDefID": { "type": "string", "format": "int64" }, "WorkflowType": { "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.", "type": "integer" }, "Settings": { "type": ["string", "null"] }, "Deployed": { "type": "boolean" }, "NoRule": { "type": ["object", "null"], "properties": { "Prefix": { "type": ["string", "null"] }, "StartIndex": { "type": "integer" }, "CustomLength": { "type": "integer" }, "AutoIncrement": { "type": "integer" } } }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } } } }, "Mapping": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "ListID": { "type": "string", "format": "int64" }, "Method": { "type": "integer" }, "Setting": { "type": ["string", "null"] }, "Title": { "type": ["string", "null"] }, "DefKey": { "type": ["string", "null"] }, "FieldName": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } }, "Triggers": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } } } } }, "PublicForm": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Name": { "type": ["string", "null"] }, "Desc": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "Code": { "type": ["string", "null"] }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } }, "DeleteIds": { "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.", "type": ["array", "null"], "items": { "type": "string" } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "kind", "input"] }, "Rules": "input.Definition.Layout must match listId and ObjectId (LayoutID). Form Type must be 1; View Type must not be 1. Update replaces the complete layout including its permissions. Setting a default View retires the previous default. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "Notification": { "ToolName": "appbuilder_list_object_write", "Target": "Notification", "Mode": "Create", "DefinitionMember": "Notification", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "kind": { "type": "string", "enum": ["View", "Form", "Notification", "WorkflowBundle", "PublicForm"] }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "ObjectId": { "description": "Required for Create/Update. ID must match the definition. Omit on Delete.", "type": ["string", "null"] }, "Definition": { "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.", "type": ["object", "null"], "properties": { "Layout": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "Notification": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } }, "WorkflowBundle": { "type": ["object", "null"], "properties": { "Workflow": { "type": ["object", "null"], "properties": { "Category": { "type": ["string", "null"] }, "Name": { "type": ["string", "null"] }, "Key": { "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.", "type": ["string", "null"] }, "IsItemPerm": { "type": "boolean" }, "AppID": { "type": "integer" }, "ListID": { "type": "string", "format": "int64" }, "ProcModelID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Description": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "DefResourceID": { "type": "string", "format": "int64" }, "DefResource": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "DeployedDefID": { "type": "string", "format": "int64" }, "WorkflowType": { "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.", "type": "integer" }, "Settings": { "type": ["string", "null"] }, "Deployed": { "type": "boolean" }, "NoRule": { "type": ["object", "null"], "properties": { "Prefix": { "type": ["string", "null"] }, "StartIndex": { "type": "integer" }, "CustomLength": { "type": "integer" }, "AutoIncrement": { "type": "integer" } } }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } } } }, "Mapping": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "ListID": { "type": "string", "format": "int64" }, "Method": { "type": "integer" }, "Setting": { "type": ["string", "null"] }, "Title": { "type": ["string", "null"] }, "DefKey": { "type": ["string", "null"] }, "FieldName": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } }, "Triggers": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } } } } }, "PublicForm": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Name": { "type": ["string", "null"] }, "Desc": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "Code": { "type": ["string", "null"] }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } }, "DeleteIds": { "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.", "type": ["array", "null"], "items": { "type": "string" } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "kind", "input"] }, "Rules": "input.Definition.Notification must match listId and ObjectId (ID). Update replaces the complete object. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "NotificationUpdate": { "ToolName": "appbuilder_list_object_write", "Target": "Notification", "Mode": "Update", "DefinitionMember": "Notification", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "kind": { "type": "string", "enum": ["View", "Form", "Notification", "WorkflowBundle", "PublicForm"] }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "ObjectId": { "description": "Required for Create/Update. ID must match the definition. Omit on Delete.", "type": ["string", "null"] }, "Definition": { "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.", "type": ["object", "null"], "properties": { "Layout": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "LayoutID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Title": { "type": ["string", "null"] }, "LayoutView": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] }, "IsDefault": { "type": "boolean" }, "IsItemPerm": { "type": "boolean" }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } }, "LayoutInResources": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } } }, "Notification": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } }, "WorkflowBundle": { "type": ["object", "null"], "properties": { "Workflow": { "type": ["object", "null"], "properties": { "Category": { "type": ["string", "null"] }, "Name": { "type": ["string", "null"] }, "Key": { "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.", "type": ["string", "null"] }, "IsItemPerm": { "type": "boolean" }, "AppID": { "type": "integer" }, "ListID": { "type": "string", "format": "int64" }, "ProcModelID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Description": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "DefResourceID": { "type": "string", "format": "int64" }, "DefResource": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "DeployedDefID": { "type": "string", "format": "int64" }, "WorkflowType": { "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.", "type": "integer" }, "Settings": { "type": ["string", "null"] }, "Deployed": { "type": "boolean" }, "NoRule": { "type": ["object", "null"], "properties": { "Prefix": { "type": ["string", "null"] }, "StartIndex": { "type": "integer" }, "CustomLength": { "type": "integer" }, "AutoIncrement": { "type": "integer" } } }, "Perms": { "type": ["array", "null"], "items": { "type": "object", "properties": { "Perm": { "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.", "type": "integer" }, "PermType": { "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.", "type": "integer" }, "PermObjID": { "description": "ID of the permission subject identified by PermType.", "type": "string", "format": "int64" } } } } } }, "Mapping": { "type": ["object", "null"], "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "ListID": { "type": "string", "format": "int64" }, "Method": { "type": "integer" }, "Setting": { "type": ["string", "null"] }, "Title": { "type": ["string", "null"] }, "DefKey": { "type": ["string", "null"] }, "FieldName": { "type": ["string", "null"] }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } }, "Triggers": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "CategoryID": { "type": ["string", "null"] }, "ListID": { "type": "string", "format": "int64" }, "Title": { "type": ["string", "null"] }, "SendType": { "type": "integer" }, "Type": { "type": "integer" }, "From": { "type": ["string", "null"] }, "Subject": { "type": ["string", "null"] }, "Content": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "Receiver": { "type": ["string", "null"] }, "Status": { "type": "integer" } } } } } }, "PublicForm": { "type": ["object", "null"], "properties": { "ListID": { "type": "string", "format": "int64" }, "ID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "Type": { "type": "integer" }, "Name": { "type": ["string", "null"] }, "Desc": { "type": ["string", "null"] }, "Ext": { "type": ["string", "null"] }, "Status": { "type": "integer" }, "Code": { "type": ["string", "null"] }, "RefId": { "type": "string", "format": "int64" }, "Resource": { "type": ["string", "null"] } } } } }, "DeleteIds": { "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.", "type": ["array", "null"], "items": { "type": "string" } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "kind", "input"] }, "Rules": "input.Definition.Notification must match listId and ObjectId (ID). Update replaces the complete object. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." } }, "documentContract": { "Type": "Document", "PayloadProperty": "detail", "PayloadType": "DocumentPackageInfo", "Schema": { "Type": "object", "Properties": { "List": { "Type": "object", "Properties": { "ListID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Title": { "Type": "string", "Format": "String" }, "Description": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" }, "IsItemPerm": { "Type": "boolean" }, "IsVerRecord": { "Type": "boolean" }, "HasComment": { "Type": "boolean" }, "IconUrl": { "Type": "string", "Format": "String" }, "TableCode": { "Type": "string", "Format": "String" }, "Ext1": { "Type": "string", "Format": "String" }, "Ext2": { "Type": "string", "Format": "String" }, "Ext3": { "Type": "string", "Format": "String" }, "Type": { "Type": "number", "Format": "Int32" }, "Flags": { "Type": "number", "Format": "Int32" }, "LayoutView": { "Type": "string", "Format": "String" }, "Perms": { "Type": "array", "Items": { "Type": "object", "Properties": { "Perm": { "Type": "number", "Format": "Int32", "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage." }, "PermType": { "Type": "number", "Format": "Int32", "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group." }, "PermObjID": { "Type": "string", "Format": "Int64", "Description": "ID of the permission subject identified by PermType." } } } }, "AdvancePerms": { "Type": "array", "Items": { "Type": "object", "Properties": { "Perm": { "Type": "number", "Format": "Int32", "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage, 8 = Create, 16 = Edit, 32 = Delete, 64 = Export, 128 = Import." }, "PermType": { "Type": "number", "Format": "Int32", "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group, 999 = Custom field." }, "PermObjID": { "Type": "string", "Format": "String", "Description": "ID of the permission subject; use the custom field identifier when PermType is 999." } } } }, "Items": { "Type": "object", "AdditionalProperties": { "Type": "object", "AdditionalProperties": { "Type": "string", "Format": "String" } }, "Description": 'Initial list data in the format { "itemId": { "fieldName": "fieldValue" } }; complex field values may be JSON strings.' } }, "Description": "Document library definition and settings." }, "Fields": { "Type": "array", "Items": { "Type": "object", "Properties": { "ListID": { "Type": "string", "Format": "Int64" }, "FieldID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "FieldName": { "Type": "string", "Format": "String", "Description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1." }, "FieldType": { "Type": "string", "Format": "String", "Description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime." }, "FieldIndex": { "Type": "number", "Format": "Int32", "Description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1." }, "DisplayName": { "Type": "string", "Format": "String", "Description": "Unique user-facing field name within the list." }, "InternalName": { "Type": "string", "Format": "String", "Description": "Unique field identifier within the list, used by APIs, queries, and mappings." }, "Type": { "Type": "string", "Format": "String", "Description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number." }, "Status": { "Type": "number", "Format": "Int32" }, "Category": { "Type": "number", "Format": "Int32" }, "DefaultValue": { "Type": "string", "Format": "String" }, "Rules": { "Type": "string", "Format": "String" }, "IsSort": { "Type": "boolean" }, "IsSystem": { "Type": "boolean" }, "IsUnique": { "Type": "boolean" }, "Ext1": { "Type": "string", "Format": "String" }, "Ext2": { "Type": "string", "Format": "String" }, "Ext3": { "Type": "string", "Format": "String" } } }, "Description": "Field definitions belonging to the document library." }, "Layouts": { "Type": "array", "Items": { "Type": "object", "Properties": { "ListID": { "Type": "string", "Format": "Int64" }, "LayoutID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Type": { "Type": "number", "Format": "Int32" }, "Title": { "Type": "string", "Format": "String" }, "LayoutView": { "Type": "string", "Format": "String" }, "Ext1": { "Type": "string", "Format": "String" }, "Ext2": { "Type": "string", "Format": "String" }, "Ext3": { "Type": "string", "Format": "String" }, "IsDefault": { "Type": "boolean" }, "IsItemPerm": { "Type": "boolean" }, "Perms": { "Type": "array", "Items": { "Type": "object", "Properties": { "Perm": { "Type": "number", "Format": "Int32", "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage." }, "PermType": { "Type": "number", "Format": "Int32", "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group." }, "PermObjID": { "Type": "string", "Format": "Int64", "Description": "ID of the permission subject identified by PermType." } } } }, "LayoutInResources": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "RefId": { "Type": "string", "Format": "Int64" }, "Resource": { "Type": "string", "Format": "String" } } } } } }, "Description": "Layout definitions belonging to the document library." }, "RemindRules": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "CategoryID": { "Type": "string", "Format": "String" }, "ListID": { "Type": "string", "Format": "Int64" }, "Title": { "Type": "string", "Format": "String" }, "SendType": { "Type": "number", "Format": "Int32" }, "Type": { "Type": "number", "Format": "Int32" }, "From": { "Type": "string", "Format": "String" }, "Subject": { "Type": "string", "Format": "String" }, "Content": { "Type": "string", "Format": "String" }, "Rules": { "Type": "string", "Format": "String" }, "Receiver": { "Type": "string", "Format": "String" }, "Status": { "Type": "number", "Format": "Int32" } } }, "Description": "Reminder rules belonging to the document library." }, "FlowMappings": { "Type": "array", "Items": { "Type": "object", "Properties": { "ID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "ListID": { "Type": "string", "Format": "Int64" }, "Method": { "Type": "number", "Format": "Int32" }, "Setting": { "Type": "string", "Format": "String" }, "Title": { "Type": "string", "Format": "String" }, "DefKey": { "Type": "string", "Format": "String" }, "FieldName": { "Type": "string", "Format": "String" }, "Ext1": { "Type": "string", "Format": "String" }, "Ext2": { "Type": "string", "Format": "String" }, "Ext3": { "Type": "string", "Format": "String" } } }, "Description": "Workflow field mappings belonging to the document library." }, "Workflows": { "Type": "array", "Items": { "Type": "object", "Properties": { "Category": { "Type": "string", "Format": "String" }, "Name": { "Type": "string", "Format": "String" }, "Key": { "Type": "string", "Format": "String", "Description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}." }, "IsItemPerm": { "Type": "boolean" }, "AppID": { "Type": "number", "Format": "Int32" }, "ListID": { "Type": "string", "Format": "Int64" }, "ProcModelID": { "Type": "string", "Format": "Int64", "Description": "ID generated using the Snowflake algorithm." }, "Description": { "Type": "string", "Format": "String" }, "Ext": { "Type": "string", "Format": "String" }, "DefResourceID": { "Type": "string", "Format": "Int64" }, "DefResource": { "Type": "string", "Format": "byte", "ContentEncoding": "base64", "ContentMediaType": "application/octet-stream", "Description": "Base64-encoded Brotli definition. Use 'utils_compress_resource' to create it and 'utils_decompress_resource' to read it." }, "Status": { "Type": "number", "Format": "Int32" }, "DeployedDefID": { "Type": "string", "Format": "Int64" }, "WorkflowType": { "Type": "number", "Format": "Int32", "Description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow." }, "Settings": { "Type": "string", "Format": "String" }, "Deployed": { "Type": "boolean" }, "NoRule": { "Type": "object", "Properties": { "Prefix": { "Type": "string", "Format": "String" }, "StartIndex": { "Type": "number", "Format": "Int32" }, "CustomLength": { "Type": "number", "Format": "Int32" }, "AutoIncrement": { "Type": "number", "Format": "Int32" } } }, "Perms": { "Type": "array", "Items": { "Type": "object", "Properties": { "Perm": { "Type": "number", "Format": "Int32", "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage." }, "PermType": { "Type": "number", "Format": "Int32", "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group." }, "PermObjID": { "Type": "string", "Format": "Int64", "Description": "ID of the permission subject identified by PermType." } } } } } }, "Description": "Workflows associated with the document library." } }, "Required": ["Fields"] } }, "safety": { "nativeDefaults": "unconfirmed", "intermediateState": "unconfirmed", "issueId": "AUTO-010" }, "tools": { "appbuilder_list_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_write", "declarationHash": "24080fe2b0d532d13f7e5d2f3567de5f93506c3f983868aeea29528d69963ee7" }, "appbuilder_list_fields_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_fields_write", "declarationHash": "1920893fd389bcd48fe13947a3c3662520f975e23ed22554d4b9386cc82b164b" }, "appbuilder_list_object_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_write", "declarationHash": "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5" }, "appbuilder_list_metadata_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_metadata_get", "declarationHash": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe" }, "appbuilder_list_object_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_get", "declarationHash": "0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0" }, "lists_get": { "registeredName": "mcp__yeeflow_mcp__lists_get", "declarationHash": "aefbf063daa85e90bee259cd6caa74fe90019d7b5bc7a5c4969208af4a0aabb1" }, "lists_fields_get": { "registeredName": "mcp__yeeflow_mcp__lists_fields_get", "declarationHash": "f0a9f257ad3a132cd7ed5df0827da3e7f66384171f7966d11e4c536b2dd652f7" }, "appbuilder_component_list": { "registeredName": "mcp__yeeflow_mcp__appbuilder_component_list", "declarationHash": "2404f23a112f14d7fa91acc73d487d9fb1b39feeaede65943c2d5534d1ff657d" }, "appbuilder_component_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_component_contract", "declarationHash": "5bf64011cb8f07e4979317824ca22098baa3fe00f085aee99e3a0d22be2aae15" }, "lists_library_file_add": { "registeredName": "mcp__yeeflow_mcp__lists_library_file_add", "declarationHash": "f4a8a5e4d3ea0e96ecfe7509812c6c0c80645676a1599e8856994d8072709773" }, "lists_library_file_content_get": { "registeredName": "mcp__yeeflow_mcp__lists_library_file_content_get", "declarationHash": "7fdc6d7fba3fbdf31f2ee9148afec425fecab4a46a464a2ede2dd262f08677a2" } }, "sources": { "resources/samples/datalist/listinfo/library-list-system-fields.json": "13d8bf582e1c4fbfa470c8024c413268d2b9211af083eb27873402b62ea609d8", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListDefinitionValidator.cs": "9c302da72a4025e5b653c3533a77f2e1e33c21c51fccf82061b8391af97b077d", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListDefaultViewFields.cs": "b457c3e4efdd9d0e437fee6f11786aca386ed51dc0874712b60ec3981ef205cd", "resources/samples/datalist/field/input/default.json": "e7e6e75dff5082c2fb3f91e584755af3440079e8ab202c056874f4f0a03b8066", "resources/schemas/datalist/field/input/schema.json": "b9790b2a97c2ef94b0d7c5ffd3342fc6d906333416fe1e82af99369eea62192e", "resources/samples/datalist/field/input_number/default.json": "867cc975e48489d22c3ed7d27aea358c7b7592a690ab01548bcb75afb0e51fa7", "resources/schemas/datalist/field/input_number/schema.json": "c523250842f66cc7f5b6676831c8877f9dd131e3732afcbdd743b1e2d5b23aac", "resources/samples/datalist/notification/item-added.json": "b9417c95551c2ed3c61308f5917c1946c9ca7a112c5b005f665131fd79449d02", "resources/schemas/datalist/notification/schema.json": "dd200955e11c0d24b9c6987d7b6c2c62e6eb73456eb58a38e3bd71a049e1c42f", "resources/agents/design-plans/DocmentLibraryPlanAgent/definition.json": "8c04f108461d9a3bd8ab1b4a9c18d7f5ff5e8fc1f2a5f75e814cb2293ab174eb", "resources/samples/datalist/listinfo/library-list.json": "caf72cd6cf1f66c4a406ffc79b6c260edfa63f96d75f34e5f76886af72b55201" }, "resourceHashes": { "samples/datalist/listinfo/library-list-system-fields.json": "13d8bf582e1c4fbfa470c8024c413268d2b9211af083eb27873402b62ea609d8", "samples/datalist/field/input/default.json": "e7e6e75dff5082c2fb3f91e584755af3440079e8ab202c056874f4f0a03b8066", "schemas/datalist/field/input/schema.json": "b9790b2a97c2ef94b0d7c5ffd3342fc6d906333416fe1e82af99369eea62192e", "samples/datalist/field/input_number/default.json": "867cc975e48489d22c3ed7d27aea358c7b7592a690ab01548bcb75afb0e51fa7", "schemas/datalist/field/input_number/schema.json": "c523250842f66cc7f5b6676831c8877f9dd131e3732afcbdd743b1e2d5b23aac", "samples/datalist/notification/item-added.json": "b9417c95551c2ed3c61308f5917c1946c9ca7a112c5b005f665131fd79449d02", "schemas/datalist/notification/schema.json": "dd200955e11c0d24b9c6987d7b6c2c62e6eb73456eb58a38e3bd71a049e1c42f" }, "referenceNotes": { "agent": "DocmentLibraryPlanAgent remains planning.mode=disabled; not enabled or delegated", "libraryList": "Offline native sample includes add=default; sample list/form IDs and permission flags are not target defaults or safe Create authority" } };
+
+// dist/adapters/uat-document-library.js
+function documentReadBody(response3) {
+  const body = object(parseMcpBody(response3), "response");
+  requireValue(body.Status === 0, "DocumentReadUnavailable", "Status");
+  return object(body.Data, "Data");
+}
+function decodeDocumentList(response3, target2) {
+  requireValue(target2.listType === 16 && target2.objectId === target2.listId, "DocumentIdentityMismatch", "target");
+  const value = documentReadBody(response3);
+  assertJson(value);
+  requireValue(value.ListID === target2.listId && value.Type === 16 && typeof value.Title === "string" && (value.Description === null || typeof value.Description === "string") && Number.isInteger(value.Status) && Number.isInteger(value.Flags) && (value.LayoutView === null || typeof value.LayoutView === "string"), "DocumentListBaselineIncomplete", "List");
+  return deepFreeze(structuredClone(value));
+}
+function decodeDocumentLayout(response3, target2, kind) {
+  requireValue(target2.listType === 16, "DocumentIdentityMismatch", "target");
+  const layout = object(documentReadBody(response3).Layout, "Layout");
+  assertJson(layout);
+  requireValue(layout.LayoutID === target2.objectId && layout.ListID === target2.listId && Number.isInteger(layout.Type) && (kind === "Form" ? layout.Type === 1 : nativeLayoutTypes(16).includes(Number(layout.Type))) && typeof layout.Title === "string" && Object.hasOwn(layout, "LayoutView") && typeof layout.IsDefault === "boolean" && typeof layout.IsItemPerm === "boolean", "DocumentLayoutBaselineIncomplete", "Layout");
+  return deepFreeze(structuredClone(layout));
+}
+function encodeDocument(candidate3) {
+  const input2 = candidate3.input, target2 = input2.target;
+  requireValue(target2.listType === 16, "DocumentIdentityMismatch", "target");
+  validateResourceContents(input2.resources);
+  let args, schema;
+  if (input2.objectKind === "DocumentLibrary") {
+    requireValue(target2.objectId === target2.listId && input2.definition.ListID === target2.listId && input2.definition.Type === 16, "DocumentIdentityMismatch", "definition");
+    const d = input2.definition;
+    requireValue(input2.operation === "Create" || input2.operation === "Update", "DocumentOperationUnsupported", "operation");
+    if (input2.operation === "Update")
+      requireValue(Array.isArray(input2.changedPaths) && input2.changedPaths.length > 0 && input2.changedPaths.every(function(path) {
+        return ["/Title", "/Description", "/IsVerRecord", "/HasComment", "/IsItemPerm", "/LayoutView"].includes(path);
+      }), "DocumentMetadataChangeOutsideScope", "changedPaths");
+    const metadata2 = input2.operation === "Create" ? { Type: 16, Title: d.Title, Description: d.Description } : Object.fromEntries(input2.changedPaths.map(function(p) {
+      return [p.slice(1), d[p.slice(1)]];
+    }));
+    args = { applicationId: target2.applicationId, listId: target2.listId, input: { Mode: input2.operation, Metadata: metadata2 } };
+    schema = input2.operation === "Create" ? native_document_library_generated_default.createOperation.InputSchema : native_document_library_generated_default.updateOperation.InputSchema;
+  } else if (input2.objectKind === "View" || input2.objectKind === "Form") {
+    requireValue(input2.operation === "Update", "DocumentNativeLayoutCreateUnconfirmed", "operation");
+    requireValue(input2.definition.LayoutID === target2.objectId && (input2.objectKind === "Form" ? input2.definition.Type === 1 : nativeLayoutTypes(16).includes(input2.definition.Type)) && Array.isArray(input2.changedPaths) && input2.changedPaths.length > 0, "DocumentLayoutIdentityOrTypeMismatch", "definition");
+    let layout = input2.definition;
+    if (!input2.changedPaths.every(function(p) {
+      return p === "/Title";
+    })) {
+      const carrier2 = JSON.parse(requireFixedResource(input2.resources, DOCUMENT_LAYOUT_CARRIER_PATH, "Default").content);
+      if (input2.objectKind === "Form") {
+        requireValue(input2.changedPaths.every(function(p) {
+          return p.startsWith("/LayoutView/children/");
+        }), "DocumentLayoutOutsideScope", "changedPaths");
+        const decoded2 = decodeFormUpdateLayout(carrier2, target2);
+        requireValue(canonicalJson(input2.baseline) === canonicalJson(decoded2.definition), "DocumentLayoutBaselineMismatch", "baseline");
+        args = encodeFormUpdate(decoded2, input2.definition);
+        validateFormWire(args, native_document_library_generated_default.operations.Form.InputSchema);
+        return args;
+      }
+      requireValue(input2.changedPaths.every(function(p) {
+        return ["/Title", "/IsDefault", "/LayoutView", "/Ext1"].includes(p) || p.startsWith("/LayoutView/");
+      }), "DocumentLayoutOutsideScope", "changedPaths");
+      const decoded = decodeUatView(carrier2, target2);
+      requireValue(canonicalJson(input2.baseline) === canonicalJson(decoded.definition), "DocumentLayoutBaselineMismatch", "baseline");
+      const settingsUpdate = input2.changedPaths.some(function(p) {
+        return ["/IsDefault", "/LayoutView", "/Ext1"].includes(p);
+      });
+      requireValue(settingsUpdate || input2.changedPaths.length === 1, "DocumentLayoutOutsideScope", "changedPaths");
+      layout = settingsUpdate ? encodeUatViewLayoutUpdate(decoded, input2.definition) : input2.changedPaths[0] === "/LayoutView/layout" ? encodeUatViewColumns(decoded, input2.definition) : encodeUatView(decoded, input2.definition, input2.changedPaths[0]);
+    }
+    args = {
+      applicationId: target2.applicationId,
+      listId: target2.listId,
+      kind: input2.objectKind,
+      input: { Mode: "Update", ObjectId: target2.objectId, Definition: { Layout: layout } }
+    };
+    schema = native_document_library_generated_default.operations[input2.objectKind].InputSchema;
+  } else if (input2.objectKind === "Fields") {
+    requireValue(input2.operation === "Create", "DocumentFieldOperationUnsupported", "operation");
+    args = encodeFields(input2.definition.Upserts, target2);
+    schema = native_document_library_generated_default.operations.Fields.InputSchema;
+  } else if (input2.objectKind === "Notification") {
+    requireValue(input2.operation === "Create" || input2.operation === "Update", "DocumentNotificationOperationUnsupported", "operation");
+    args = encodeNotification(input2.definition, target2, input2.operation);
+    schema = (input2.operation === "Create" ? native_document_library_generated_default.operations.Notification : native_document_library_generated_default.operations.NotificationUpdate).InputSchema;
+  } else {
+    requireValue(false, "DocumentNativeOperationNotMigrated", input2.objectKind);
+  }
+  validateFormWire(args, schema);
+  return args;
+}
+
+// dist/adapters/uat-form-report.js
+function decodeFormReportCarrier(value, schema) {
+  assertJson(value);
+  const d = object(structuredClone(value), "detail");
+  const list = object(d.List, "List");
+  const validationCopy = function(value2, rawSchema) {
+    const s = object(rawSchema, "schema");
+    if (s.Format === "Int32" && typeof value2 === "string" && /^-?(0|[1-9]\d*)$/.test(value2))
+      return Number(value2);
+    if (Array.isArray(value2))
+      return value2.map(function(item) {
+        return validationCopy(item, s.Items);
+      });
+    if (value2 !== null && typeof value2 === "object") {
+      const props = s.Properties ? object(s.Properties, "Properties") : {};
+      const required3 = Array.isArray(s.Required) ? s.Required : [];
+      return Object.fromEntries(Object.entries(value2).filter(function([key, child3]) {
+        const property = props[key] ?? s.AdditionalProperties;
+        if (child3 !== null || required3.includes(key) || !property)
+          return true;
+        return !["string", "object", "array"].includes(String(object(property, "schema").Type).toLowerCase());
+      }).map(function([key, child3]) {
+        return [key, props[key] || s.AdditionalProperties ? validationCopy(child3, props[key] ?? s.AdditionalProperties) : child3];
+      }));
+    }
+    return value2;
+  };
+  validateReflectionCarrierShape(validationCopy(d, schema), schema, "detail");
+  const model = object(d.Model, "Model");
+  int64(model.ID, "Model/ID");
+  int64(list.ListID, "List/ListID");
+  text(model.DefKey, "DefKey");
+  text(model.Name, "Name");
+  requireValue(model.ID === list.ListID && Number(list.Type) === 32 && Array.isArray(d.Fields) && d.Fields.length > 0 && Array.isArray(d.Layouts), "FormReportCarrierIdentityMismatch", "Model/List/Fields/Layouts");
+  for (const key of ["Attr", "Settings"])
+    object(JSON.parse(text(model[key], "Model/" + key)), key);
+  const settings = object(JSON.parse(model.Settings), "Settings");
+  requireValue(Array.isArray(settings.Fields) && settings.Fields.length > 0 && typeof settings.SubListID === "string", "ReportCarrierSettingsIncomplete", "Settings");
+  const ids = /* @__PURE__ */ new Set([model.ID]);
+  for (const [kind, entries] of [["Fields", d.Fields], ["Layouts", d.Layouts]]) {
+    for (const item of entries) {
+      const entry = object(item, kind), id2 = int64(entry[kind === "Fields" ? "FieldID" : "LayoutID"], kind + "/ID");
+      requireValue(entry.ListID === model.ID && !ids.has(id2), "ReportCarrierChildIdentityMismatch", kind);
+      ids.add(id2);
+    }
+  }
+  return d;
+}
+function encodeFormReportCarrier(value, schema) {
+  return decodeFormReportCarrier(value, schema);
+}
+
+// dist/adapters/uat-data-report.js
+function decodeDataReportCarrier(value, schema) {
+  assertJson(value);
+  validateReflectionCarrierShape(value, schema, "detail", "DataReport");
+  const d = object(value, "detail"), m = object(d.Model, "Model"), l = object(d.List, "List");
+  int64(m.ID, "Model/ID");
+  int64(l.ListID, "List/ListID");
+  text(m.Name, "Model/Name");
+  requireValue(m.ID === l.ListID && l.Type === 64 && m.Name === l.Title && Array.isArray(d.Fields) && d.Fields.length > 0 && Array.isArray(d.Layouts), "DataReportCarrierIdentityMismatch", "Model/List");
+  const graph = object(JSON.parse(text(m.ResourceDraft, "Model/ResourceDraft")), "ResourceDraft");
+  requireValue(Array.isArray(graph.childshapes) && typeof graph.lineType === "string", "DataReportCarrierGraphInvalid", "ResourceDraft");
+  for (const k of ["Attr", "Settings", "Schedules"])
+    if (m[k] !== void 0)
+      object(JSON.parse(text(m[k], "Model/" + k)), k);
+  if (m.ScheduleTimes !== void 0)
+    requireValue(Array.isArray(JSON.parse(text(m.ScheduleTimes, "ScheduleTimes"))), "DataReportCarrierScheduleInvalid", "ScheduleTimes");
+  const ids = /* @__PURE__ */ new Set([m.ID]);
+  for (const [kind, entries] of [["Fields", d.Fields], ["Layouts", d.Layouts]]) {
+    for (const raw2 of entries) {
+      const item = object(raw2, kind), id2 = int64(item[kind === "Fields" ? "FieldID" : "LayoutID"], kind + "/id");
+      requireValue(item.ListID === m.ID && !ids.has(id2), "DataReportCarrierChildMismatch", kind);
+      ids.add(id2);
+    }
+  }
+  return structuredClone(value);
+}
+var encodeDataReportCarrier = function(value, schema) {
+  return decodeDataReportCarrier(value, schema);
+};
+
+// dist/adapters/uat-dashboard-page.js
+function carrierJson(value, path) {
+  try {
+    const parsed = JSON.parse(value);
+    assertJson(parsed);
+    return parsed;
+  } catch (error2) {
+    if (error2 instanceof ProtocolError)
+      throw error2;
+    throw new ProtocolError("DashboardJsonInvalid", path);
+  }
+}
+function pageJson(value, path) {
+  return object(carrierJson(value, path), path);
+}
+function requireDashboardCarrierSourceExtension(carrier2) {
+  requireValue(typeof carrier2.Ext2 === "string", "DashboardSourceExtensionRequired", "Ext2");
+  const extension = carrierJson(carrier2.Ext2, "Ext2");
+  requireValue(typeof extension === "object" && hasDashboardSourceExtension(extension), "DashboardSourceExtensionRequired", "Ext2");
+}
+function validateDashboardCarrier(carrier2, schema) {
+  assertJson(carrier2);
+  object(carrier2, "carrier");
+  int64(carrier2.ListID);
+  int64(carrier2.LayoutID);
+  requireValue([103, "103"].includes(carrier2.Type) && typeof carrier2.Title === "string" && typeof carrier2.IsDefault === "boolean" && typeof carrier2.IsItemPerm === "boolean" && Array.isArray(carrier2.LayoutInResources), "DashboardCarrierInvalid", "carrier");
+  const projection2 = structuredClone(carrier2), ignored = [];
+  if (projection2.Type === "103") {
+    projection2.Type = 103;
+    ignored.push("/Type");
+  }
+  for (const k of ["LayoutView", "Ext1", "Ext2", "Ext3", "Perms"])
+    if (projection2[k] === null) {
+      delete projection2[k];
+      ignored.push("/" + k);
+    }
+  validateReflectionCarrierShape(projection2, schema, "", "Dashboard");
+  const ids = /* @__PURE__ */ new Set();
+  for (const r of carrier2.LayoutInResources) {
+    object(r, "LayoutInResources");
+    int64(r.ID);
+    requireValue(r.RefId === carrier2.LayoutID && !ids.has(r.ID) && typeof r.Resource === "string", "DashboardResourceOwnershipInvalid", "LayoutInResources");
+    ids.add(r.ID);
+    const page = pageJson(r.Resource, "Resource");
+    requireValue(page.ver === 2 && Array.isArray(page.children) && typeof page.title === "string", "DashboardResourceRootInvalid", "Resource");
+    requireValue(page.pagetype === void 0 && page.childshapes === void 0 && page.listInfo === void 0, "DashboardResourceRootMixed", "Resource");
+  }
+  const primary = carrier2.LayoutInResources.filter(function(r) {
+    return r.ID === carrier2.LayoutID;
+  });
+  requireValue(primary.length === 1 || typeof carrier2.LayoutView === "string", "DashboardPrimaryResourceMissing", "carrier");
+  if (typeof carrier2.LayoutView === "string") {
+    const page = pageJson(carrier2.LayoutView, "LayoutView");
+    requireValue(page.ver === 2 && Array.isArray(page.children) && page.pagetype === void 0 && page.childshapes === void 0, "DashboardResourceRootMixed", "LayoutView");
+    requireValue(primary.length === 0 || canonicalJson(pageJson(primary[0].Resource, "Resource")) === canonicalJson(page), "DashboardAmbiguousRoot", "LayoutView");
+  }
+  return ignored;
+}
+function decodeDashboardCarrier(value, schema) {
+  const carrier2 = object(value, "carrier");
+  validateDashboardCarrier(carrier2, schema);
+  return deepFreeze(structuredClone(carrier2));
+}
+function encodeDashboardCarrier(carrier2, schema) {
+  validateDashboardCarrier(carrier2, schema);
+  return deepFreeze(structuredClone(carrier2));
+}
+function validateDashboardWriteCarrier(carrier2, schema) {
+  validateDashboardCarrier(carrier2, schema);
+  requireDashboardCarrierSourceExtension(carrier2);
+  requireValue(carrier2.LayoutView === null && carrier2.LayoutInResources.some(function(r) {
+    return r.ID === carrier2.LayoutID;
+  }), "DashboardWriteResourceRequired", "LayoutInResources");
+}
+var same3 = function(a, b) {
+  if (a === b)
+    return true;
+  if (a === void 0 || b === void 0)
+    return false;
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+function encodeDashboardCandidate(candidate3, schema, baseline) {
+  requireValue(candidate3.kind === "DashboardPageCandidate" && ["Create", "Update"].includes(candidate3.operation) && candidate3.definition.Type === 103, "DashboardCandidateInvalid", "candidate");
+  const d = candidate3.definition;
+  assertJson(d);
+  const resource = JSON.stringify(d.LayoutView);
+  if (candidate3.operation === "Create") {
+    const resources = structuredClone(d.LayoutInResources), primary2 = resources.find(function(item) {
+      return item.ID === d.LayoutID;
+    });
+    if (primary2)
+      requireValue(same3(pageJson(primary2.Resource, "Resource"), d.LayoutView), "DashboardAmbiguousRoot", "Resource");
+    else
+      resources.unshift({ ID: d.LayoutID, RefId: d.LayoutID, Resource: resource });
+    const carrier3 = { ...structuredClone(d), LayoutView: null, Ext2: JSON.stringify(d.Ext2), LayoutInResources: resources };
+    validateDashboardWriteCarrier(carrier3, schema);
+    return encodeDashboardCarrier(carrier3, schema);
+  }
+  requireValue(baseline && candidate3.baseline, "DashboardUpdateBaselineRequired", "candidate");
+  const carrier2 = structuredClone(decodeDashboardCarrier(baseline, schema)), before = candidate3.baseline.definition;
+  requireDashboardCarrierSourceExtension(carrier2);
+  const primary = carrier2.LayoutInResources.filter(function(item) {
+    return item.ID === carrier2.LayoutID;
+  });
+  const page = pageJson(typeof carrier2.LayoutView === "string" ? carrier2.LayoutView : primary[0].Resource, "LayoutView");
+  requireValue(d.ListID === before.ListID && d.LayoutID === before.LayoutID && d.Type === before.Type, "DashboardIdentityChanged", "definition");
+  for (const [key, value] of Object.entries(before)) {
+    let native = carrier2[key];
+    if (key === "Type")
+      native = Number(carrier2.Type);
+    else if (key === "LayoutView")
+      native = page;
+    else if (key === "Ext2" && typeof value !== "string")
+      native = carrierJson(carrier2.Ext2, "Ext2");
+    else if (key === "LayoutInResources" && !before.LayoutInResources.some(function(item) {
+      return item.ID === carrier2.LayoutID;
+    }))
+      native = carrier2.LayoutInResources.filter(function(item) {
+        return item.ID !== carrier2.LayoutID;
+      });
+    requireValue(native !== void 0 && same3(native, value), "DashboardNativeBaselineMismatch", "/" + key);
+    requireValue(Object.hasOwn(d, key), "DashboardPropertyRemovalNotExpressible", "/" + key);
+  }
+  for (const [key, value] of Object.entries(d)) {
+    if (key === "LayoutView" || key === "LayoutInResources" || same3(before[key], value))
+      continue;
+    carrier2[key] = key === "Ext2" && !(typeof before.Ext2 === "string" && typeof value === "string") ? JSON.stringify(value) : structuredClone(value);
+  }
+  if (!same3(before.LayoutInResources, d.LayoutInResources)) {
+    carrier2.LayoutInResources = structuredClone(d.LayoutInResources);
+    const replacement = carrier2.LayoutInResources.find(function(item) {
+      return item.ID === carrier2.LayoutID;
+    });
+    if (replacement)
+      requireValue(same3(pageJson(replacement.Resource, "Resource"), d.LayoutView), "DashboardAmbiguousRoot", "Resource");
+    else
+      carrier2.LayoutInResources.unshift(...primary);
+  }
+  if (!same3(before.LayoutView, d.LayoutView)) {
+    for (const item of carrier2.LayoutInResources)
+      if (item.ID === carrier2.LayoutID)
+        item.Resource = resource;
+  }
+  carrier2.LayoutView = null;
+  validateDashboardWriteCarrier(carrier2, schema);
+  return encodeDashboardCarrier(carrier2, schema);
+}
 
 // dist/contracts/scoped-business-components.js
 function checkBusinessComponentScope(scope2) {
@@ -14,18 +1418,26 @@ var knownProperties = {
   Knowledge: ["ID", "Name", "Description", "IconUrl", "Attr", "Status", "Datas"],
   CustomService: ["ID", "Name", "Description", "ImplType", "Status", "DraftCode", "DraftConfig", "ExtData", "IsPublished", "Publisher", "PublishDate"]
 };
-var equals = (before, after) => canonicalJson(before) === canonicalJson(after);
+var equals = function(before, after) {
+  return canonicalJson(before) === canonicalJson(after);
+};
 function decodeBusinessIdAllocation(response3, count) {
-  const unwrap = (body) => Array.isArray(body) ? body : exact(body, ["result"], [], "allocation").result;
+  const unwrap = function(body) {
+    return Array.isArray(body) ? body : exact(body, ["result"], [], "allocation").result;
+  };
   const { structuredContent, content, ...transport } = response3;
-  const hasText = content?.some((block) => block.type === "text");
+  const hasText = content?.some(function(block) {
+    return block.type === "text";
+  });
   const structured = structuredContent === void 0 ? void 0 : unwrap(parseMcpBody({ ...transport, structuredContent }));
   const values = hasText || structuredContent === void 0 ? unwrap(parseMcpBody({ ...transport, ...content ? { content } : {} })) : structured;
   requireValue(Array.isArray(values) && values.length === count, "BusinessComponentAllocationMismatch", "allocationResponse");
   if (hasText && structuredContent !== void 0) {
     requireValue(Array.isArray(structured) && equals(values, structured), "ConflictingMcpContent", "allocationResponse");
   }
-  const ids = values.map((value, index) => int64(value, "allocationResponse[".concat(index, "]")));
+  const ids = values.map(function(value, index) {
+    return int64(value, "allocationResponse[".concat(index, "]"));
+  });
   requireValue(new Set(ids).size === ids.length, "BusinessComponentAllocationMismatch", "allocationResponse");
   return ids;
 }
@@ -64,32 +1476,40 @@ function readBusinessComponentDetail(scope2, kind, resourceId, read3) {
 function readBusinessComponentSummaries(scope2, response3) {
   const result = readBody(response3, "components");
   requireValue(result.Status === 0 && Array.isArray(result.Data), "BusinessComponentListMalformed", "components");
-  const items2 = result.Data.map((value) => {
+  const items2 = result.Data.map(function(value) {
     const item = object(value, "component");
     requireValue((item.AppID === void 0 || item.AppID === scope2.appId) && (item.ListSetID === void 0 || item.ListSetID === scope2.listSetId), "BusinessComponentScopeMismatch", "component");
     const summary2 = { id: int64(item.ID), name: text(item.Name ?? item.Title, "component.Name") };
     assertAkAgentSecretFree(summary2);
     return summary2;
   });
-  requireValue(new Set(items2.map((item) => item.id)).size === items2.length, "BusinessComponentListMalformed", "components");
+  requireValue(new Set(items2.map(function(item) {
+    return item.id;
+  })).size === items2.length, "BusinessComponentListMalformed", "components");
   return items2;
 }
 function readBusinessCopilotDeployments(scope2, response3, sourceCopilotId) {
   const result = readBody(response3, "deployments");
   requireValue(typeof result.IsComplete === "boolean" && Array.isArray(result.Items), "BusinessDeploymentListMalformed", "deployments");
-  const items2 = result.Items.map((value) => {
+  const items2 = result.Items.map(function(value) {
     const item = object(value, "deployment");
     const source3 = int64(item.SourceCopilotId);
     requireValue((sourceCopilotId === void 0 || source3 === sourceCopilotId) && item.TargetApplicationId === scope2.applicationId && (item.Status === "Disabled" || item.Status === "Enabled"), "BusinessDeploymentListIdentityMismatch", "deployment");
     return { id: int64(item.Id), sourceCopilotId: source3, targetApplicationId: scope2.applicationId, status: item.Status };
   });
-  requireValue(new Set(items2.map((item) => item.id)).size === items2.length, "BusinessDeploymentListMalformed", "deployments");
+  requireValue(new Set(items2.map(function(item) {
+    return item.id;
+  })).size === items2.length, "BusinessDeploymentListMalformed", "deployments");
   return { items: items2, isComplete: result.IsComplete };
 }
 function validateDetail(detail, schema, kind) {
   assertAkAgentSecretFree(detail);
-  requireValue(Object.keys(detail).every((key2) => knownProperties[kind].includes(key2)), "BusinessComponentBaselineExtensionNotExpressible", "detail");
-  const projection2 = Object.fromEntries(Object.entries(detail).filter(([key2, value]) => value !== null && !(key2 === "Publisher" && value === "0")));
+  requireValue(Object.keys(detail).every(function(key) {
+    return knownProperties[kind].includes(key);
+  }), "BusinessComponentBaselineExtensionNotExpressible", "detail");
+  const projection2 = Object.fromEntries(Object.entries(detail).filter(function([key, value]) {
+    return value !== null && !(key === "Publisher" && value === "0");
+  }));
   if (kind === "Knowledge") {
     requireValue(Array.isArray(detail.Datas), "KnowledgeSourcesMissing", "detail.Datas");
     requireValue(["Disabled", "Enabled", 0, 1, "0", "1"].includes(detail.Status), "KnowledgeStatusInvalid", "detail.Status");
@@ -110,16 +1530,18 @@ function parseJsonString(value, path) {
 }
 function decodeKnowledgeDetail(detail, schema) {
   if (Array.isArray(detail.Datas))
-    detail = { ...detail, Datas: detail.Datas.map((raw2) => {
+    detail = { ...detail, Datas: detail.Datas.map(function(raw2) {
       const source3 = object(raw2, "Datas");
       return typeof source3.Type === "string" && /^(1|8|16|32)$/.test(source3.Type) ? { ...source3, Type: Number(source3.Type) } : source3;
     }) };
   validateDetail(detail, schema, "Knowledge");
-  const sources = detail.Datas.map((raw2) => {
+  const sources = detail.Datas.map(function(raw2) {
     const source3 = object(raw2, "Datas");
     const settings = parseJsonString(source3.Settings, "Datas.Settings");
     const fields = object(settings, "Datas.Settings");
-    requireValue(Object.keys(fields).length === 5 && typeof fields.AppID === "number" && Number.isSafeInteger(fields.AppID) && Array.isArray(fields.Fields) && fields.Fields.every((field) => typeof field === "string") && Array.isArray(fields.Conditions) && typeof source3.Name === "string" && typeof source3.Type === "number" && Number.isInteger(source3.Type) && typeof source3.IsAuto === "boolean", "KnowledgeSourceSettingsNotExpressible", "Datas.Settings");
+    requireValue(Object.keys(fields).length === 5 && typeof fields.AppID === "number" && Number.isSafeInteger(fields.AppID) && Array.isArray(fields.Fields) && fields.Fields.every(function(field) {
+      return typeof field === "string";
+    }) && Array.isArray(fields.Conditions) && typeof source3.Name === "string" && typeof source3.Type === "number" && Number.isInteger(source3.Type) && typeof source3.IsAuto === "boolean", "KnowledgeSourceSettingsNotExpressible", "Datas.Settings");
     return {
       ID: int64(source3.ID),
       Name: source3.Name,
@@ -155,8 +1577,10 @@ function encodeKnowledgeDetail(definition, schema, baseline) {
   const detail = {
     ...metadata2,
     Status: baseline ? baseline.Status : status === 0 ? "Disabled" : "Enabled",
-    Datas: sources.map((source3) => {
-      const index = original?.Datas.findIndex((item) => item.ID === source3.ID) ?? -1;
+    Datas: sources.map(function(source3) {
+      const index = original?.Datas.findIndex(function(item) {
+        return item.ID === source3.ID;
+      }) ?? -1;
       const unchangedSettings = index >= 0 && equals(original.Datas[index].Settings, source3.Settings);
       const prior = unchangedSettings && object(baseline.Datas[index], "Datas");
       return { ...source3, Settings: prior ? prior.Settings : JSON.stringify(source3.Settings) };
@@ -205,3651 +1629,4 @@ function encodeCustomServiceDetail(definition, schema, baseline) {
   requireValue(equals(decoded, definition), "CustomServiceCarrierMappingLoss", "detail");
   return detail;
 }
-
-// dist/adapters/uat-agent-copilot.js
-var subtypes = ["Default", "RunAgent", "StartWorkflow", "QueryItems", "AddItem", "EditItem", "DeleteItem", "CallAPI", "CallRestAPI", "InvokeService", "AccessAppResources", "GenerateDocument"];
-function enumValue(value, names, first = 0) {
-  const index = typeof value === "string" ? names.indexOf(value) : -1;
-  const numeric = index >= 0 ? index + first : Number(value);
-  requireValue((typeof value === "string" || typeof value === "number") && Number.isInteger(numeric) && names[numeric - first] !== void 0 && (index >= 0 || String(numeric) === String(value)), "AkAgentCarrierEnumInvalid", "enum");
-  return numeric;
-}
-function jsonObject(value, path) {
-  requireValue(typeof value === "string", "AkAgentCarrierJsonInvalid", path);
-  try {
-    return object(JSON.parse(value), path);
-  } catch {
-    requireValue(false, "AkAgentCarrierJsonInvalid", path);
-  }
-}
-function validateAkAgentCarrier(carrier2, kind, schema) {
-  assertAkAgentSecretFree(carrier2);
-  int64(carrier2.ID);
-  requireValue(["AIAgent", "Copilot"].includes(kind) && enumValue(carrier2.Type, ["Agent", "Copilot"]) === (kind === "AIAgent" ? 0 : 1) && Array.isArray(carrier2.Components) && typeof carrier2.IsPublished === "boolean", "AkAgentCarrierKindInvalid", "carrier");
-  enumValue(carrier2.Status, ["Disabled", "Enabled"]);
-  for (const key2 of ["IconUrl", "Settings", "Draft"])
-    jsonObject(carrier2[key2], key2);
-  const ignored = [];
-  const project = (raw2, spec, path) => {
-    const s = object(spec, "schema");
-    if (s.Type === "array")
-      return raw2.map((v, i) => project(v, s.Items, path + "/" + i));
-    if (s.Type !== "object")
-      return raw2;
-    const props = object(s.Properties, "Properties"), result = {};
-    for (const [key2, v] of Object.entries(object(raw2, path))) {
-      if (path === "" && key2 === "Publisher" && v === "0")
-        continue;
-      if (!Object.hasOwn(props, key2) || v === null) {
-        ignored.push(path + "/" + key2);
-        continue;
-      }
-      const property = object(props[key2], "property");
-      if (Array.isArray(property.Enum)) {
-        const first = key2 === "Type" && path !== "" || key2 === "NameDescType" ? 1 : 0;
-        result[key2] = String(property.Enum[enumValue(v, property.Enum, first) - first]);
-      } else
-        result[key2] = project(v, property, path + "/" + key2);
-    }
-    return result;
-  };
-  validateReflectionCarrierShape(project(carrier2, schema, ""), schema, "", "AkAgent");
-  const ids = /* @__PURE__ */ new Set();
-  for (const c of carrier2.Components) {
-    int64(c.ID);
-    requireValue(c.ID !== carrier2.ID && !ids.has(c.ID) && (c.AgentID === void 0 || c.AgentID === carrier2.ID), "AkAgentComponentIdentityInvalid", "Components");
-    ids.add(c.ID);
-    jsonObject(c.Settings, "Components/Settings");
-    if (c.IconUrl != null)
-      jsonObject(c.IconUrl, "Components/IconUrl");
-  }
-  return ignored;
-}
-function decodeAkAgentCarrier(value, kind, schema) {
-  const carrier2 = object(value, "carrier");
-  validateAkAgentCarrier(carrier2, kind, schema);
-  return deepFreeze(structuredClone(carrier2));
-}
-function akAgentDefinitionFromCarrier(carrier2, kind, schema) {
-  validateAkAgentCarrier(carrier2, kind, schema);
-  return deepFreeze({
-    ...structuredClone(carrier2),
-    Type: enumValue(carrier2.Type, ["Agent", "Copilot"]),
-    Status: enumValue(carrier2.Status, ["Disabled", "Enabled"]),
-    IconUrl: jsonObject(carrier2.IconUrl, "IconUrl"),
-    Settings: jsonObject(carrier2.Settings, "Settings"),
-    Draft: jsonObject(carrier2.Draft, "Draft"),
-    ...carrier2.Attr == null ? {} : { Attr: jsonObject(carrier2.Attr, "Attr") },
-    Components: carrier2.Components.map((c) => ({
-      ...structuredClone(c),
-      Type: enumValue(c.Type, ["Knowledge", "Tool"], 1),
-      SubType: enumValue(c.SubType, subtypes),
-      NameDescType: enumValue(c.NameDescType, ["Custom", "UseSourceSync"], 1),
-      Status: enumValue(c.Status, ["Disabled", "Enabled"]),
-      Settings: jsonObject(c.Settings, "Settings"),
-      ...c.IconUrl == null ? {} : { IconUrl: jsonObject(c.IconUrl, "IconUrl") },
-      ...c.Attr == null ? {} : { Attr: jsonObject(c.Attr, "Attr") }
-    }))
-  });
-}
-function encodeComponent(c) {
-  return {
-    ID: c.ID,
-    Type: c.Type === 1 ? "Knowledge" : "Tool",
-    SubType: subtypes[c.SubType],
-    NameDescType: c.NameDescType === 1 ? "Custom" : "UseSourceSync",
-    Name: c.Name,
-    Description: c.Description,
-    Status: c.Status === 0 ? "Disabled" : "Enabled",
-    Settings: JSON.stringify(c.Settings),
-    ...c.Source === void 0 ? {} : { Source: c.Source },
-    ...c.IconUrl === void 0 ? {} : { IconUrl: JSON.stringify(c.IconUrl) }
-  };
-}
-function encodeAkAgentCandidate(candidate3, schema) {
-  assertAkAgentSecretFree(candidate3);
-  const d = candidate3.definition;
-  let carrier2;
-  if (candidate3.operation === "Create") {
-    carrier2 = {
-      ID: d.ID,
-      Type: candidate3.agentKind === "AIAgent" ? "Agent" : "Copilot",
-      Name: d.Name,
-      Description: d.Description,
-      IconUrl: JSON.stringify(d.IconUrl),
-      Settings: JSON.stringify(d.Settings),
-      Draft: JSON.stringify(d.Draft),
-      Status: "Disabled",
-      IsPublished: false,
-      Components: d.Components.map(encodeComponent)
-    };
-  } else {
-    const input2 = candidate3.input;
-    requireValue("baseline" in input2, "AkAgentBaselineInvalid", "input");
-    const original = akAgentDefinitionFromCarrier(input2.baseline.carrier, candidate3.agentKind, schema);
-    assertJson(original);
-    assertJson(input2.baseline.definition);
-    requireValue(canonicalJson(original) === canonicalJson(input2.baseline.definition), "AkAgentBaselineProjectionMismatch", "baseline");
-    carrier2 = structuredClone(input2.baseline.carrier);
-    for (const key2 of ["Name", "Description"])
-      if (d[key2] !== original[key2])
-        carrier2[key2] = d[key2];
-    assertJson(d.Draft);
-    assertJson(original.Draft);
-    if (canonicalJson(d.Draft) !== canonicalJson(original.Draft))
-      carrier2.Draft = JSON.stringify(d.Draft);
-    carrier2.Components = d.Components.map((component, index) => {
-      const before = original.Components[index], retained3 = carrier2.Components[index];
-      if (!before || !retained3)
-        return encodeComponent(component);
-      requireValue(before.ID === component.ID, "AkAgentCarrierMappingLoss", "components");
-      const result = { ...retained3 };
-      for (const key2 of ["Name", "Description"])
-        if (component[key2] !== before[key2])
-          result[key2] = component[key2];
-      if (component.Status !== before.Status)
-        result.Status = component.Status === 1 ? "Enabled" : "Disabled";
-      if (canonicalJson(component.Settings) !== canonicalJson(before.Settings))
-        result.Settings = JSON.stringify(component.Settings);
-      return result;
-    });
-  }
-  const decoded = akAgentDefinitionFromCarrier(carrier2, candidate3.agentKind, schema);
-  assertJson(decoded);
-  assertJson(d);
-  requireValue(canonicalJson(decoded) === canonicalJson(d), "AkAgentCarrierMappingLoss", "definition");
-  return deepFreeze(carrier2);
-}
-
-// dist/adapters/form-report-draft-carrier.js
-function formReportDraftWireProjection(value, schema, operation4) {
-  assertJson(value);
-  object(value, "parent");
-  const detail = structuredClone(value), omissions = [];
-  for (const [kind, key2] of [["Fields", "IsFilter"], ["Layouts", "Read"]]) {
-    requireValue(Array.isArray(detail[kind]), "ReportDraftChildrenRequired", kind);
-    detail[kind].forEach((child3, index) => {
-      object(child3, kind);
-      if (Object.hasOwn(child3, key2)) {
-        omissions.push({ path: "/" + kind + "/" + index + "/" + key2, original: structuredClone(child3[key2]) });
-        delete child3[key2];
-      }
-    });
-  }
-  if (operation4 === "Create")
-    validateReflectionCarrierShape(detail, schema, "detail");
-  else
-    checkHistoricalShape(detail, schema, "detail");
-  return deepFreeze({ detail, omissions });
-}
-function checkHistoricalShape(value, schema, path) {
-  const s = object(schema, "schema"), type3 = String(s.Type).toLowerCase();
-  if (value === null)
-    return;
-  if (type3 === "array") {
-    requireValue(Array.isArray(value), "ReportCarrierType", path);
-    value.forEach((v, i) => checkHistoricalShape(v, s.Items, path + "/" + i));
-  } else if (type3 === "object") {
-    const props = s.Properties ? object(s.Properties, "properties") : {};
-    for (const key2 of s.Required ?? [])
-      requireValue(Object.hasOwn(object(value, path), key2), "ReportCarrierRequired", path + "/" + key2);
-    for (const [key2, child3] of Object.entries(object(value, path))) {
-      const childSchema = props[key2] ?? s.AdditionalProperties;
-      requireValue(childSchema !== void 0, "ReportCarrierExtensionNotExpressible", path + "/" + key2);
-      checkHistoricalShape(child3, childSchema, path + "/" + key2);
-    }
-  } else if (s.Format === "Int32" && typeof value === "string" && /^-?\d+$/.test(value)) {
-    requireValue(Number.isInteger(Number(value)) && Number(value) >= -2147483648 && Number(value) <= 2147483647, "ReportCarrierType", path);
-  } else
-    validateReflectionCarrierShape(value, schema, path);
-}
-
-// dist/adapters/uat-data-report-draft-baseline.js
-function projection(value, raw2, path) {
-  const schema = object(raw2, "schema"), type3 = String(schema.Type).toLowerCase();
-  if (type3 === "object") {
-    const data3 = object(value, path), props = object(schema.Properties ?? {}, "Properties"), required3 = schema.Required ?? [], out = {};
-    for (const key2 of required3)
-      requireValue(Object.hasOwn(data3, key2), "DataReportCarrierRequired", path + "/" + key2);
-    for (const [key2, child3] of Object.entries(data3)) {
-      const next = props[key2] ?? schema.AdditionalProperties;
-      requireValue(next !== void 0, "DataReportCarrierExtensionNotExpressible", path + "/" + key2);
-      if (child3 === null) {
-        requireValue(!required3.includes(key2), "DataReportCarrierRequired", path + "/" + key2);
-        continue;
-      }
-      out[key2] = projection(child3, next, path + "/" + key2);
-    }
-    return out;
-  }
-  if (type3 === "array") {
-    requireValue(Array.isArray(value), "DataReportCarrierType", path);
-    return value.map((v, i) => projection(v, schema.Items, path + "/" + i));
-  }
-  if (type3 === "number" && schema.Format === "Int32" && typeof value === "string") {
-    requireValue(/^-?(0|[1-9]\d*)$/.test(value), "DataReportCarrierType", path);
-    const number = Number(value);
-    requireValue(Number.isInteger(number) && number >= -2147483648 && number <= 2147483647, "DataReportCarrierType", path);
-    return number;
-  }
-  return value;
-}
-function inspectDataReportDraftBaseline(value, schema) {
-  assertJson(value);
-  return decodeDataReportCarrier(projection(value, schema, "detail"), schema);
-}
-
-// dist/adapters/claude-code.js
-var ClaudeCodeHostAdapter = class extends NativeFileHostAdapter {
-  constructor(evidence) {
-    super("claude", evidence);
-  }
-  projectHandoff(result, command, pluginIdentity = product.plugins.claude, host = pluginIdentity === product.plugins.workbuddy ? "workbuddy" : "claude") {
-    requireValue(product.plugins[host] === pluginIdentity, "ReleaseConnectionMismatch", "pluginIdentity");
-    const call = (value) => {
-      const original = object(value, "call");
-      const prefix2 = toolPrefix;
-      const registeredName = original.registeredToolName;
-      requireValue(registeredName === void 0 || typeof registeredName === "string" && registeredName.startsWith(prefix2), "UnregisteredTool", "call.registeredToolName");
-      const registeredLogical = typeof registeredName === "string" ? registeredName.slice(prefix2.length) : void 0;
-      const logicalName = original.toolName ?? registeredLogical;
-      requireValue(typeof logicalName === "string" && /^[a-z][a-z0-9_]+$/.test(logicalName), "UnregisteredTool", "call.toolName");
-      requireValue(registeredLogical === void 0 || logicalName === registeredLogical, "UnregisteredTool", "call.toolName");
-      return {
-        toolName: logicalName,
-        arguments: original.arguments,
-        toolResolution: { connector: product.connector, pluginIdentity, logicalName, required: "LoadedToolInventory" }
-      };
-    };
-    if (command === "plan execute" && result.status === "NeedsMcpCall") {
-      const { calls, ...pending } = result;
-      requireValue(Array.isArray(calls), "InvalidMcpContinuation", "calls");
-      return { ...pending, nativeInvocations: calls.map((entry) => ({ id: entry.id, ...call(entry) })) };
-    }
-    const continuation2 = command === "list continuation" && result.continuation ? object(result.continuation, "continuation") : void 0;
-    const next = command === "plan next" && result.next ? object(result.next, "next") : void 0;
-    const namedCalls = continuation2?.calls ?? next?.calls ?? (["fields reconcile", "list reconcile-create", "list reconcile-fields", "list reconcile-default", "list verify-create"].includes(command ?? "") ? result.calls : void 0);
-    const namedInvocations = namedCalls ? Object.fromEntries(Object.entries(object(namedCalls, "calls")).map(([key2, value]) => [key2, Array.isArray(value) ? value.map(call) : call(value)])) : void 0;
-    const agentClaim = command === "agent runtime-claim" ? object(result.nativeInvocation, "nativeInvocation") : void 0;
-    const wireCall = agentClaim ?? (command === "agent runtime-prepare" ? void 0 : result.call);
-    return {
-      ...result,
-      ...wireCall ? { nativeInvocation: { ...agentClaim, ...call(wireCall) } } : result.registeredToolName ? { nativeInvocation: call(result) } : {},
-      ...Array.isArray(result.calls) ? { nativeInvocations: result.calls.map(call) } : {},
-      ...namedInvocations ? { nativeInvocations: namedInvocations } : {},
-      ...result.execution === "native-host-handoff" || result.execution === "codex-native-host-handoff" ? { execution: host === "claude" ? "claude-code-native-host-handoff" : "workbuddy-native-host-handoff" } : {}
-    };
-  }
-};
-
-// dist/adapters/uat-layout-context.js
-function decodeUatLayoutContext(target2, definitions, indexValue, layouts) {
-  const index = object(indexValue, "objects.Data");
-  requireValue(Array.isArray(index.Items), "IncompleteViewIndex", "Items");
-  const entries = index.Items.filter((value) => object(value, "object").Kind === "View").map((value) => object(value, "View"));
-  const ids = layouts.map((layout) => layout.definition.LayoutID), expected = entries.map((entry) => text(entry.ObjectID, "ObjectID"));
-  requireValue(new Set(ids).size === ids.length && new Set(expected).size === expected.length && canonicalJson([...ids].sort()) === canonicalJson([...expected].sort()), "IncompleteLayoutContext", "views/index");
-  for (const layout of layouts) {
-    requireValue(layout.target.applicationId === target2.applicationId && layout.target.listId === target2.listId, "ViewOwnerMismatch", "layouts");
-    const entry = entries.find((value) => value.ObjectID === layout.definition.LayoutID);
-    for (const key2 of ["Type", "Title", "IsDefault"])
-      requireValue(entry[key2] === void 0 || entry[key2] === layout.definition[key2], "ViewIndexMismatch", key2);
-    requireValue(entry.Url === void 0 || entry.Url === object(layout.definition.Ext1 ?? {}, "Ext1").Url, "ViewIndexMismatch", "Url");
-  }
-  return { layouts: layouts.map((layout) => structuredClone(layout.definition)), viewIndex: entries.map((entry) => {
-    requireValue(entry.Url == null || typeof entry.Url === "string", "IncompleteViewIndex", "Url");
-    return { LayoutID: entry.ObjectID, ...entry.Url === void 0 ? {} : { Url: entry.Url } };
-  }), fields: definitions.map(({ Definition: field }) => {
-    const rules = typeof field.Rules === "string" ? parseViewReadJson(field.Rules) : field.Rules ?? null;
-    assertJson(rules);
-    return {
-      FieldID: text(field.FieldID, "FieldID"),
-      FieldName: text(field.FieldName, "FieldName"),
-      InternalName: text(field.InternalName, "InternalName"),
-      DisplayName: text(field.DisplayName, "DisplayName"),
-      Type: text(field.Type, "Type"),
-      Rules: rules,
-      IsSystem: field.IsSystem === true
-    };
-  }) };
-}
-
-// dist/runtime/content-hash.js
-import { createHash } from "node:crypto";
-function contentHash(value) {
-  return sha256(createHash("sha256").update(canonicalJson(value)).digest("hex"));
-}
-function bytesHash(value) {
-  return sha256(createHash("sha256").update(value).digest("hex"));
-}
-
-// dist/runtime/operation-result.js
-function validateResult(value) {
-  const result = exact(value, ["status", "partialReceipts"], ["receipt", "actualStatus", "error", "serverRequestId"], "result");
-  requireValue(["Succeeded", "Failed", "Unknown", "Cancelled"].includes(String(result.status)), "InvalidResultStatus", "result.status");
-  requireValue(Array.isArray(result.partialReceipts), "InvalidReceipts", "partialReceipts");
-  assertJson(result);
-  if (result.actualStatus !== void 0)
-    requireValue(typeof result.actualStatus === "string" || typeof result.actualStatus === "number", "InvalidActualStatus", "actualStatus");
-  if (result.serverRequestId !== void 0)
-    text(result.serverRequestId, "serverRequestId");
-  if (result.error !== void 0) {
-    const error2 = exact(result.error, ["code", "paths", "source", "disposition"], [], "error");
-    text(error2.code, "error.code");
-    requireValue(typeof error2.code === "string" && /^[A-Za-z][A-Za-z0-9_.-]{0,127}$/.test(error2.code), "InvalidErrorCode", "error.code");
-    requireValue(Array.isArray(error2.paths) && error2.paths.every((p) => typeof p === "string"), "InvalidPaths", "error.paths");
-    requireValue(["Protocol", "Host", "User", "Transport"].includes(String(error2.source)) && ["manual", "none"].includes(String(error2.disposition)), "InvalidError", "error");
-  }
-  requireValue(result.status !== "Succeeded" || result.receipt !== void 0, "MissingReceipt", "receipt");
-  requireValue(result.status === "Succeeded" || result.receipt === void 0, "UnexpectedSuccessReceipt", "receipt");
-  requireValue(result.status !== "Unknown" || result.error?.disposition === "manual", "UnknownRequiresManual", "error");
-  for (const receipt of [...result.partialReceipts, ...result.receipt ? [result.receipt] : []])
-    validateReceipt(receipt);
-  return deepFreeze(structuredClone(result));
-}
-function validateReceipt(value) {
-  const record3 = object(value, "receipt");
-  const keys2 = {
-    ComponentPermissionAcknowledgement: ["kind", "source", "target", "requestHash", "responseHash", "toolHash"],
-    AkAgentSaveAcknowledgement: ["kind", "source", "agentKind", "applicationId", "listSetId", "appId", "workspaceId", "agentId", "componentIds", "requestHash", "responseHash", "saveContractHash"],
-    DashboardSaveAcknowledgement: ["kind", "source", "applicationId", "listSetId", "appId", "workspaceId", "pageId", "layoutType", "requestHash", "responseHash", "saveContractHash"],
-    DataReportSaveAcknowledgement: ["kind", "source", "applicationId", "listSetId", "appId", "workspaceId", "reportId", "listType", "requestHash", "responseHash", "saveContractHash"],
-    FormReportSaveAcknowledgement: ["kind", "source", "applicationId", "listSetId", "appId", "workspaceId", "reportId", "listType", "requestHash", "responseHash", "saveContractHash"],
-    ScheduledWorkflowSaveAcknowledgement: ["kind", "source", "applicationId", "appId", "workspaceId", "workflowId", "key", "workflowType", "definitionResourceId", "requestHash", "responseHash", "saveContractHash"],
-    WorkflowSaveAcknowledgement: ["kind", "source", "applicationId", "appId", "workspaceId", "workflowId", "key", "workflowType", "definitionResourceId", "requestHash", "responseHash", "saveContractHash"],
-    AppAcknowledgement: ["kind", "applicationId", "workspaceId", "appId", "category", "requestHash", "responseHash", "submittedIds", "data"],
-    HostAcknowledged: ["kind"],
-    HostObject: ["kind", "ListId", "ObjectId"],
-    HostDefinition: ["kind", "definition"],
-    McpList: ["kind", "ListId", "Kind", "ObjectIds", "Deleted"],
-    McpBoolean: ["kind", "acknowledged"],
-    Published: ["kind", "ResourceId"],
-    Applied: ["kind"],
-    Deployed: ["kind", "DeploymentId", "deployment", "permissions"],
-    Created: ["kind", "PortalId", "value"]
-  };
-  const required3 = keys2[String(record3.kind)];
-  requireValue(Array.isArray(required3), "UnknownReceiptKind", "receipt.kind");
-  exact(record3, required3, record3.kind === "McpList" ? ["DeletedIds", "source"] : record3.kind === "WorkflowSaveAcknowledgement" ? ["readbackHash"] : [], "receipt");
-  for (const key2 of ["ListId", "ObjectId", "ResourceId", "DeploymentId"])
-    if (record3[key2] !== void 0) {
-      int64(record3[key2], key2);
-    }
-  if (record3.kind === "ComponentPermissionAcknowledgement") {
-    checkComponentPermissionExecutionTarget(record3.target, "Update");
-    sha256(record3.requestHash);
-    sha256(record3.responseHash);
-    sha256(record3.toolHash);
-    requireValue(["AppliedResponse", "VerifiedReadback"].includes(String(record3.source)), "InvalidPermissionReceipt", "receipt");
-  }
-  if (record3.kind === "AppAcknowledgement") {
-    int64(record3.applicationId);
-    text(record3.workspaceId, "workspaceId");
-    sha256(record3.requestHash);
-    sha256(record3.responseHash);
-    requireValue(Number.isInteger(record3.appId) && Number(record3.appId) > 0 && Number(record3.appId) <= 999 && ["Info", "Appearance", "Menus", "Css", "Group", "Metadata", "Tag", "Theme"].includes(String(record3.category)) && (record3.data === true || record3.data === record3.applicationId) && Array.isArray(record3.submittedIds) && record3.submittedIds.every((id2) => typeof id2 === "string" && id2.length > 0) && new Set(record3.submittedIds).size === record3.submittedIds.length, "InvalidAppReceipt", "receipt");
-  }
-  if (record3.kind === "WorkflowSaveAcknowledgement" || record3.kind === "ScheduledWorkflowSaveAcknowledgement") {
-    int64(record3.applicationId);
-    int64(record3.workflowId);
-    int64(record3.definitionResourceId);
-    text(record3.workspaceId, "workspaceId");
-    text(record3.key, "key");
-    sha256(record3.requestHash);
-    sha256(record3.responseHash);
-    sha256(record3.saveContractHash);
-    if (record3.readbackHash !== void 0)
-      sha256(record3.readbackHash);
-    requireValue((record3.kind === "WorkflowSaveAcknowledgement" ? record3.source === "CompletedSaveAndPreservedRequest" && record3.workflowType === 2 : record3.source === "CompletedScheduledDraftSaveAndPreservedRequest" && record3.workflowType === 3) && Number.isInteger(record3.appId) && Number(record3.appId) > 0 && Number(record3.appId) <= 999, "InvalidWorkflowReceipt", "receipt");
-  }
-  if (record3.kind === "AkAgentSaveAcknowledgement") {
-    int64(record3.applicationId);
-    int64(record3.listSetId);
-    int64(record3.agentId);
-    text(record3.workspaceId, "workspaceId");
-    sha256(record3.requestHash);
-    sha256(record3.responseHash);
-    sha256(record3.saveContractHash);
-    requireValue(record3.source === "CompletedAkAgentSaveAndPreservedRequest" && ["AIAgent", "Copilot"].includes(String(record3.agentKind)) && Number.isInteger(record3.appId) && Number(record3.appId) > 0 && Number(record3.appId) <= 999 && Array.isArray(record3.componentIds), "InvalidAkAgentReceipt", "receipt");
-    for (const id2 of record3.componentIds)
-      int64(id2);
-    requireValue(new Set(record3.componentIds).size === record3.componentIds.length && !record3.componentIds.includes(record3.agentId), "InvalidAkAgentReceipt", "componentIds");
-  }
-  if (record3.kind === "DashboardSaveAcknowledgement") {
-    int64(record3.applicationId);
-    int64(record3.listSetId);
-    int64(record3.pageId);
-    text(record3.workspaceId, "workspaceId");
-    sha256(record3.requestHash);
-    sha256(record3.responseHash);
-    sha256(record3.saveContractHash);
-    requireValue(record3.source === "CompletedDashboardSaveAndPreservedRequest" && record3.layoutType === 103 && Number.isInteger(record3.appId) && Number(record3.appId) > 0 && Number(record3.appId) <= 999, "InvalidDashboardReceipt", "receipt");
-  }
-  if (record3.kind === "FormReportSaveAcknowledgement" || record3.kind === "DataReportSaveAcknowledgement") {
-    int64(record3.applicationId);
-    int64(record3.listSetId);
-    int64(record3.reportId);
-    text(record3.workspaceId, "workspaceId");
-    sha256(record3.requestHash);
-    sha256(record3.responseHash);
-    sha256(record3.saveContractHash);
-    requireValue((record3.kind === "FormReportSaveAcknowledgement" ? record3.source === "CompletedFormReportSaveAndPreservedRequest" && record3.listType === 32 : record3.source === "CompletedDataReportSaveAndPreservedRequest" && record3.listType === 64) && Number.isInteger(record3.appId) && Number(record3.appId) > 0 && Number(record3.appId) <= 999, "InvalidReportReceipt", "receipt");
-  }
-  if (record3.kind === "McpList") {
-    requireValue(record3.source === void 0 || record3.source === "VerifiedReadback" && ["List", "Fields", "Form", "View"].includes(String(record3.Kind)), "InvalidReceiptSource", "source");
-    text(record3.Kind, "Kind");
-    requireValue(record3.Deleted === false && Array.isArray(record3.ObjectIds) && record3.ObjectIds.length > 0, "InvalidReceipt", "McpList");
-    for (const id2 of record3.ObjectIds)
-      int64(id2, "ObjectIds");
-    requireValue(new Set(record3.ObjectIds).size === record3.ObjectIds.length, "DuplicateReceiptId", "ObjectIds");
-    requireValue(record3.DeletedIds === void 0 || record3.DeletedIds === null || Array.isArray(record3.DeletedIds) && record3.DeletedIds.length === 0, "UnexpectedDeletion", "DeletedIds");
-  }
-  if (record3.kind === "McpBoolean")
-    requireValue(record3.acknowledged === true, "InvalidReceipt", "acknowledged");
-  if (record3.kind === "HostDefinition")
-    object(record3.definition, "receipt.definition");
-  if (record3.kind === "Deployed") {
-    const deployment = object(record3.deployment, "receipt.deployment");
-    requireValue(deployment.Id === record3.DeploymentId, "IdentityMismatch", "receipt.deployment.Id");
-  }
-  if (record3.kind === "Created") {
-    object(record3.value, "receipt.value");
-    requireValue(Number.isInteger(record3.PortalId) && Number(record3.PortalId) > 0 && Number(record3.PortalId) <= 2147483647, "InvalidPortalId", "PortalId");
-  }
-}
-
-// dist/runtime/receipts.js
-function unknown(code, status) {
-  return validateResult({
-    status: "Unknown",
-    partialReceipts: [],
-    ...status === void 0 ? {} : { actualStatus: status },
-    error: { code, paths: [], source: "Protocol", disposition: "manual" }
-  });
-}
-function success(receipt, status) {
-  return validateResult({ status: "Succeeded", receipt, partialReceipts: [], ...status === void 0 ? {} : { actualStatus: status } });
-}
-function decode(value, parser) {
-  let status;
-  try {
-    const record3 = object(value, "response");
-    if (typeof record3.Status === "string" || typeof record3.Status === "number" && Number.isSafeInteger(record3.Status))
-      status = record3.Status;
-    assertJson(record3);
-    for (const key2 of ["Message", "Code"])
-      if (record3[key2] !== void 0)
-        requireValue(record3[key2] === null || typeof record3[key2] === "string", "InvalidResponseField", key2);
-    if (record3.TotalCount !== void 0)
-      requireValue(record3.TotalCount === null || Number.isSafeInteger(record3.TotalCount), "InvalidResponseField", "TotalCount");
-    return parser(record3);
-  } catch {
-    return unknown("InvalidReceiptEnvelope", status);
-  }
-}
-function confirmListReceipt(value, expected, status) {
-  const receipt = exact(value, ["ListId", "Kind", "ObjectIds", "Deleted"], ["DeletedIds"], "Receipt");
-  requireValue(expected && receipt.ListId === expected.ListId && receipt.Kind === expected.Kind, "IdentityMismatch", "Receipt");
-  requireValue(Array.isArray(receipt.ObjectIds) && receipt.ObjectIds.length === expected.ObjectIds.length && receipt.ObjectIds.every((id2, i) => id2 === expected.ObjectIds[i]), "IdentityMismatch", "ObjectIds");
-  return success({
-    kind: "McpList",
-    ListId: int64(receipt.ListId),
-    Kind: expected.Kind,
-    ObjectIds: receipt.ObjectIds.map((id2) => int64(id2)),
-    Deleted: receipt.Deleted,
-    ...receipt.DeletedIds === void 0 ? {} : { DeletedIds: receipt.DeletedIds }
-  }, status);
-}
-function decodeStatusReceipt(value, expected, isError = false) {
-  return decode(value, (record3) => {
-    exact(record3, ["Status"], ["Data", "Message", "TotalCount", "Receipt"], "response");
-    requireValue(Number.isSafeInteger(record3.Status), "InvalidNumericEnvelope", "Status");
-    const status = record3.Status;
-    if (isError || status !== 0)
-      return unknown(isError ? "McpIsError" : "UncertainNumericResult", status);
-    return confirmListReceipt(record3.Receipt, expected, status);
-  });
-}
-function decodeNumericReceipt(value, kind, policy2, expected, isError = false) {
-  return decode(value, (record3) => {
-    exact(record3, ["Status", "Data"], ["Message", "TotalCount", "Receipt"], "response");
-    requireValue(Number.isSafeInteger(record3.Status) && typeof record3.Data === "boolean", "InvalidNumericEnvelope", "Status/Data");
-    const status = record3.Status;
-    if (isError || !policy2)
-      return unknown(isError ? "McpIsError" : "NumericStatusUnverified", status);
-    if (policy2.failed.includes(status))
-      return validateResult({ status: "Failed", actualStatus: status, partialReceipts: [], error: { code: "RemoteFailed", paths: [], source: "Host", disposition: "none" } });
-    if (status !== policy2.success || record3.Data !== true)
-      return unknown("UncertainNumericResult", status);
-    if (kind === "Boolean")
-      return success({ kind: "McpBoolean", acknowledged: true }, status);
-    return confirmListReceipt(record3.Receipt, expected, status);
-  });
-}
-function decodePermissionApply(value, isError = false) {
-  return decode(value, (record3) => {
-    exact(record3, ["Status"], ["Error"], "permissions");
-    if (isError)
-      return unknown("McpIsError", String(record3.Status));
-    if (record3.Status === "Applied")
-      return success({ kind: "Applied" }, "Applied");
-    if (record3.Status === "Rejected" || record3.Status === "Failed")
-      return validateResult({ status: "Failed", actualStatus: record3.Status, partialReceipts: [], error: { code: "PermissionsFailed", paths: [], source: "Host", disposition: "none" } });
-    return unknown("PermissionsUncertain", typeof record3.Status === "string" ? record3.Status : void 0);
-  });
-}
-
-// dist/runtime/native-component-permissions.js
-var nativeComponentPermissionTools = deepFreeze({
-  ...native_permission_tools_generated_default,
-  get: { ...native_permission_tools_generated_default.get, name: permissionToolNames.get },
-  apply: { ...native_permission_tools_generated_default.apply, name: permissionToolNames.apply }
-});
-var same4 = (a, b) => {
-  assertJson(a);
-  assertJson(b);
-  return canonicalJson(a) === canonicalJson(b);
-};
-var json3 = (value) => {
-  assertJson(value);
-  return value;
-};
-var toolHash = contentHash(native_permission_tools_generated_default);
-function validateNativeComponentPermissionTools(observed) {
-  requireValue(observed.get?.name === permissionToolNames.get && observed.apply?.name === permissionToolNames.apply, "PermissionToolDeclarationChanged", "tools");
-}
-function argumentsFor(target2) {
-  return {
-    applicationId: target2.ListSetID,
-    component: target2.Component,
-    componentId: target2.ID,
-    ...target2.ParentListID == null ? {} : { parentListId: target2.ParentListID }
-  };
-}
-function permissionResponseJson(response3) {
-  requireValue(response3.isError === void 0 || response3.isError === false, "McpIsError", "isError");
-  const texts = response3.content?.filter((part) => part.type === "text") ?? [];
-  if (response3.structuredContent === void 0) {
-    requireValue(texts.length === 1 && typeof texts[0]?.text === "string", "InvalidMcpContent", "content");
-    return texts[0].text;
-  }
-  const body = parseMcpBody(response3);
-  return texts[0]?.text ?? JSON.stringify(body);
-}
-function permissionSnapshotJson(text6) {
-  let inConfiguration = false, configurations = 0;
-  const members = [];
-  scanNativeJson(text6, (token) => {
-    if (token.depth === 1 && token.type === "PropertyName") {
-      inConfiguration = String(token.value).toLowerCase() === "configuration";
-      if (inConfiguration)
-        configurations++;
-    }
-    if (inConfiguration && token.depth === 2)
-      members.push(token);
-  });
-  const tags = members.filter((token) => token.type === "PropertyName" && token.value === "Type");
-  if (configurations !== 1 || tags.length !== 1)
-    return text6;
-  const tag = tags[0], index = members.indexOf(tag), first = members[0];
-  const tagValue = members[index + 1];
-  if (index === 0 || first.type !== "PropertyName" || tagValue?.type !== "String")
-    return text6;
-  return text6.slice(0, first.start) + text6.slice(tag.start, tagValue.end) + "," + text6.slice(first.start, members[index - 1].end) + text6.slice(tagValue.end);
-}
-function permissionDto(value, type3, options) {
-  assertJson(value);
-  return deserializePermissionJson(JSON.stringify(value), type3, options);
-}
-function permissionWire(value, type3) {
-  return JSON.parse(serializePermissionJson(value, type3, "wire"));
-}
-function permissionSnapshot(response3) {
-  const dto3 = deserializePermissionJson(permissionSnapshotJson(permissionResponseJson(response3)), "ComponentPermissionSnapshot", "web");
-  return permissionWire(dto3, "ComponentPermissionSnapshot");
-}
-function normalizedPermissionInput(value) {
-  return {
-    ...value,
-    scope: permissionWire(permissionDto(value.scope, "ApplicationRef", "default"), "ApplicationRef"),
-    target: permissionWire(permissionDto(value.target, "ComponentPermissionToolTarget", "tool"), "ComponentPermissionToolTarget"),
-    changes: permissionWire(permissionDto(value.changes, "ComponentPermissionChanges", "tool"), "ComponentPermissionChanges")
-  };
-}
-function nativeComponentPermissionRead(scope2, target2, task, metadata2) {
-  assertJson({ scope: scope2, target: target2, task, ...metadata2 ? { metadata: metadata2 } : {} });
-  validatePermissionPreparationContext(task, false);
-  const resolved = resolveComponentPermissionToolTarget(scope2, target2, metadata2);
-  return deepFreeze({ toolName: permissionToolNames.get, arguments: argumentsFor(resolved), target: resolved, toolHash });
-}
-function prepareNativeComponentPermissions(value, allowApprovedPlan = false) {
-  assertJson(value);
-  exact(value, ["scope", "target", "changes", "baseline", "context"], ["metadata"], "input");
-  const input2 = deepFreeze(normalizedPermissionInput(deepFreeze(structuredClone(value))));
-  validatePermissionPreparationContext(input2.context, true);
-  requireValue(!("source" in input2.context) || allowApprovedPlan, "PermissionObjectPlanBindingRequired", "context");
-  const requested = resolveComponentPermissionToolTarget(input2.scope, input2.target, input2.metadata);
-  const baseline = permissionSnapshot(input2.baseline);
-  validateComponentPermissionSnapshot(requested, baseline);
-  const target2 = structuredClone(baseline.Target), configuration2 = prepareComponentPermissionChanges(baseline, input2.changes);
-  const material2 = {
-    formatVersion: "native-component-permissions-2.0",
-    input: input2,
-    target: target2,
-    baseline,
-    configuration: configuration2,
-    arguments: { ...argumentsFor(target2), configuration: configuration2 },
-    toolHash
-  };
-  return deepFreeze({ ...material2, contentHash: contentHash(json3(material2)) });
-}
-function restoreNativeComponentPermissions(value, allowApprovedPlan = false) {
-  assertJson(value);
-  exact(value, ["formatVersion", "input", "target", "baseline", "configuration", "arguments", "toolHash", "contentHash"], [], "prepared");
-  requireValue(value.formatVersion === "native-component-permissions-2.0", "PermissionPreparedRequestChanged", "formatVersion");
-  const expected = prepareNativeComponentPermissions(value.input, allowApprovedPlan);
-  requireValue(same4(expected, value), "PermissionPreparedRequestChanged", "prepared");
-  return expected;
-}
-function observeNativeComponentPermissions(prepared2, response3, allowApprovedPlan = false) {
-  restoreNativeComponentPermissions(prepared2, allowApprovedPlan);
-  json3(response3);
-  const rawResponse = deepFreeze(structuredClone(response3));
-  let body;
-  try {
-    const readable = { ...rawResponse, isError: false };
-    deserializePermissionJson(permissionResponseJson(readable), "ApplyComponentPermissionsResult", "default");
-    body = parseMcpBody(readable);
-  } catch {
-    body = null;
-  }
-  const result = isMcpPermissionDenied(rawResponse) ? {
-    status: "Failed",
-    partialReceipts: [],
-    error: { code: "PermissionDenied", paths: [], source: "Host", disposition: "none" }
-  } : decodePermissionApply(body, rawResponse.isError === true);
-  return deepFreeze({ result, rawResponse, readbackRequired: result.status === "Unknown", automaticReplay: false });
-}
-function comparablePermissionConfiguration(configuration2) {
-  const normalized = normalizePermissionConfiguration(configuration2);
-  if (normalized.Type !== "ListRoles" || !normalized.DirectGrants)
-    return normalized;
-  return { ...normalized, DirectGrants: [...normalized.DirectGrants].sort((a, b) => permissionPrincipalKey(a.Principal).localeCompare(permissionPrincipalKey(b.Principal))) };
-}
-function compareNativeComponentPermissionReadback(prepared2, response3, allowApprovedPlan = false) {
-  const expected = restoreNativeComponentPermissions(prepared2, allowApprovedPlan);
-  return comparePermissionSnapshot(expected.target, expected.configuration, response3);
-}
-function comparePermissionSnapshot(target2, configuration2, response3) {
-  const rawResponse = deepFreeze(structuredClone(response3));
-  const observed = permissionSnapshot(rawResponse);
-  validateComponentPermissionSnapshot(target2, observed, false);
-  return deepFreeze({
-    matched: same4(comparablePermissionConfiguration(observed.Configuration), comparablePermissionConfiguration(configuration2)),
-    target: target2,
-    expected: configuration2,
-    observed,
-    rawResponse,
-    automaticReplay: false
-  });
-}
-
-// dist/runtime/component-permission-execution.js
-var COMPONENT_PERMISSION_BINDING = "native-component-permissions-v1";
-var componentPermissionToolHash = contentHash(native_permission_tools_generated_default);
-var json4 = (v) => {
-  assertJson(v);
-  return v;
-};
-var same5 = (a, b) => canonicalJson(json4(a)) === canonicalJson(json4(b));
-function isComponentPermissionInput(input2) {
-  return input2?.objectKind === "ComponentPermissions";
-}
-function componentPermissionExecutionArguments(value) {
-  const input2 = checkedComponentPermissionExecutionInput(value);
-  validateNativeComponentPermissionTools(input2.declarations);
-  const p = restoreNativeComponentPermissions(input2.definition, true), pub = input2.publication;
-  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
-  exact(pub.parameters, ["appId"], [], "parameters");
-  sha256(pub.manifestHash);
-  sha256(pub.configurationHash);
-  text(pub.pluginVersion, "pluginVersion");
-  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && matchesMcpEndpoint(pub) && ["codex", "claude", "workbuddy", "product"].includes(pub.host) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && pub.parameters.appId === p.input.scope.AppID && p.toolHash === componentPermissionToolHash, "PermissionPublicationMismatch", "publication");
-  return json4(p.arguments);
-}
-function componentPermissionResponse(input2, requestHash, rawResponse, source3 = "Apply", readActionHash) {
-  componentPermissionExecutionArguments(input2);
-  sha256(requestHash);
-  assertJson(rawResponse);
-  let result;
-  if (source3 === "Apply")
-    result = structuredClone(observeNativeComponentPermissions(input2.definition, rawResponse, true).result);
-  else {
-    sha256(readActionHash, "readActionHash");
-    result = { status: "Unknown", partialReceipts: [], error: { code: "PermissionReadbackUnconfirmed", paths: [], source: "Host", disposition: "manual" } };
-    try {
-      if (compareNativeComponentPermissionReadback(input2.definition, rawResponse, true).matched)
-        result = { status: "Succeeded", partialReceipts: [], actualStatus: "Applied", receipt: { kind: "Applied" } };
-    } catch {
-    }
-  }
-  const responseHash = contentHash(rawResponse);
-  if (result.status === "Succeeded")
-    result.receipt = { kind: "ComponentPermissionAcknowledgement", source: source3 === "Apply" ? "AppliedResponse" : "VerifiedReadback", target: structuredClone(input2.target), requestHash, responseHash, toolHash: componentPermissionToolHash };
-  const permissionResponse = { kind: "ComponentPermissionResponse", source: source3, rawResponse: structuredClone(rawResponse), responseHash, ...source3 === "Readback" ? { readActionHash } : {} };
-  return deepFreeze({ result, permissionResponse });
-}
-function validateComponentPermissionResult(input2, requestHash, result) {
-  componentPermissionExecutionArguments(input2);
-  requireValue(result.partialReceipts.length === 0 && (!result.receipt || result.receipt.kind === "ComponentPermissionAcknowledgement"), "PermissionReceiptMismatch", "receipt");
-  if (result.receipt?.kind === "ComponentPermissionAcknowledgement") {
-    const r = result.receipt;
-    requireValue(same5(r.target, input2.target) && r.requestHash === requestHash && r.toolHash === componentPermissionToolHash && ["AppliedResponse", "VerifiedReadback"].includes(r.source), "PermissionReceiptMismatch", "receipt");
-  }
-  requireValue(result.status !== "Succeeded" || result.actualStatus === "Applied" && result.receipt?.kind === "ComponentPermissionAcknowledgement", "PermissionReceiptRequired", "result");
-}
-function validateComponentPermissionResponse(input2, requestHash, result, response3, readActionHash) {
-  requireValue(response3, "PermissionResponseRequired", "response");
-  exact(response3, ["kind", "source", "rawResponse", "responseHash"], ["readActionHash"], "response");
-  requireValue(response3.kind === "ComponentPermissionResponse" && ["Apply", "Readback"].includes(response3.source), "PermissionResponseMismatch", "response");
-  requireValue(response3.source === "Readback" ? response3.readActionHash === readActionHash && readActionHash !== void 0 : response3.readActionHash === void 0, "PermissionReadbackActionMismatch", "response");
-  const rebuilt = componentPermissionResponse(input2, requestHash, response3.rawResponse, response3.source, response3.readActionHash);
-  requireValue(same5(result, rebuilt.result) && same5(response3, rebuilt.permissionResponse), "PermissionResponseMismatch", "response");
-  validateComponentPermissionResult(input2, requestHash, result);
-}
-function componentPermissionReadbackCall(input2) {
-  componentPermissionExecutionArguments(input2);
-  const target2 = input2.definition.target;
-  return nativeComponentPermissionRead({ AppID: target2.AppID, ListSetID: target2.ListSetID }, { Component: target2.Component, ID: target2.ID, ...target2.ParentListID == null ? {} : { ParentListID: target2.ParentListID } }, input2.definition.input.context);
-}
-function validatePermissionReadbackAction(input2, requestHash, action) {
-  const call = componentPermissionReadbackCall(input2), pub = input2.publication;
-  requireValue(action.kind === "Read" && same5(action.target, input2.target) && same5(action.binding, { environment: pub.environment, host: pub.host, objectId: "component.permissions", operation: "read", toolName: call.toolName, contractHash: componentPermissionToolHash, adapterBinding: COMPONENT_PERMISSION_BINDING }) && action.artifactHash === requestHash && action.payloadHash === contentHash(json4(call.arguments)) && action.snapshots.length === 0, "PermissionReadbackActionMismatch", "action");
-}
-
-// dist/contracts/production-atomic-create.generated.js
-var productionAppCreateHash = sha256("sha256:799f208303f57761048df96245019d31d748bac9e8b5978b480df989ce63a123".slice("sha256:".length));
-var productionListObjectWriteHash = sha256("sha256:45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5".slice("sha256:".length));
-var productionViewToolHashes = {
-  "appbuilder_list_contract": sha256("sha256:8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8".slice("sha256:".length)),
-  "appbuilder_list_metadata_get": sha256("sha256:64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe".slice("sha256:".length)),
-  "appbuilder_list_object_get": sha256("sha256:0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0".slice("sha256:".length)),
-  "appbuilder_list_object_write": sha256("sha256:45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5".slice("sha256:".length)),
-  "appbuilder_list_objects_list": sha256("sha256:9e8516d22473d879a40c936c9033c53c20ac13f86ab0c44aa2b0a46a2875920f".slice("sha256:".length))
-};
-
-// dist/contracts/akagent-save.generated.js
-var akAgentSaveContractHash = sha256("f06abc54b9f9c31d51408d767b029c07f54cf88c1ad792edba35c62ffd88d98c");
-
-// dist/contracts/native-agent-copilot.generated.js
-var pins = {
-  "task": "T25",
-  "endpoint": "disabled:test-endpoint",
-  "applicationId": "2115949048789471233",
-  "appId": 41,
-  "sourceListId": "2115956900214738944",
-  "sourceSchemaHash": "b7d78f260a4fccbe23c3e192ee4a33038337ba49f45ff25104cdc23768520c79",
-  "metadataEvidence": {
-    "path": ".ai-builder/test-runs/shared-builder/t23/20261107-data-report/reads.safe.json",
-    "contentHash": "2adc92d0933fb4aa66e1c37a4e43c4a17123363fef506be1af7c93e2b38411fc"
-  },
-  "release": {
-    "formatVersion": "1.0",
-    "resourceVersion": "historical-752fc8469785f581f9b73ac13dbc9112a0f1fc6c8aa80a23ed5e0d6f92c84458",
-    "packageSha256": "31b3dd3870eed6ea6518e8c2927631de2fe850a658ebabd9d7b2362a00b0b58a",
-    "manifestSha256": "ca42f28fca2e82907a3c89d4f718983e86fd4b8f25dc902f468f391fbc8dc0b6",
-    "sourceRevision": "7baf5e2006455c2d3e3e568ba9cad6d383d00140",
-    "sdkVersion": "0.1.0",
-    "protocolVersion": "1.0"
-  },
-  "resourceHashes": {
-    "samples/akagent/components/subtype-3.json": "a137b004002ff0406da65a2897d5f66492e2082078c3d64dcb87921ddf77c2e9",
-    "schemas/akagent/components/subtype-3.schema.json": "7e326ae15db9b20f2f24180693933d21ac4e76c2e4754c47e86bd289e27ab862",
-    "schemas/akagent/components/variable-value.schema.json": "dee63650e144881c467b15ce07008aa8e4fc05b7544f2c0b9b1da72a2dea2882",
-    "schemas/akagent/schema.json": "87957d279bd4c232d1ad308b2be002282afa85674fc913113d619d300c991df5"
-  },
-  "evidenceHashes": {
-    "reads.json": "36767e94d649fac37b931e9b7e2d0e0931cc573c113e3e49634867eff613bb89",
-    "tool-declarations.json": "aa5a6b10bed6ea8baca986f1442560eff719295929bdc42be249c16707889d19",
-    "selected-list.json": "def6aa6c1f133c5b2906b9e50f16747259576d1fcc9a5765dfefa0140d500063",
-    "policy.json": "8538f43f97cc4387a7698efe88be1357ec1ca443ad32caf83602cd2489d6eea9"
-  },
-  "tools": {
-    "mcp__yeeflow_mcp__appbuilder_component_contract": {
-      "declaration": 'Returns the static JSON payload contract required by appbuilder_component_save for a component type. It does not depend on application data, so it is available when the application has no components.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_contract(args: { componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };\n```',
-      "declarationHash": "5bf64011cb8f07e4979317824ca22098baa3fe00f085aee99e3a0d22be2aae15"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_get": {
-      "declaration": 'Gets the complete definition of one App Builder component. The response data is a JSON object.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_get(args: { applicationId: string; componentId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: unknown; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_list": {
-      "declaration": 'Lists components in an application for one component type.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_list(args: { applicationId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: Array<{\n  // Component ID.\n  ID?: string;\n  // Component name.\n  Name?: string | null;\n}> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "2404f23a112f14d7fa91acc73d487d9fb1b39feeaede65943c2d5534d1ff657d"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_permissions_apply": {
-      "declaration": 'Replaces the complete permission configuration after application-administration and identity checks. Read permissions_get first and preserve unedited settings. configuration.Type selects ApplicationRoles, ListRoles, ReportRoles, LayoutRoles, WorkflowActions or DeploymentAccess, matching component. Supply complete memberships for the selected mode. ListRoles BreakInherit=false discards supplied DirectGrants. Null does not mean preserve; empty memberships can revoke access. Application groups must include GroupScope=Application and matching GroupApplication; global groups use Global. Inspect returned Status Applied/Rejected/Failed/Unknown; Unknown must be reconciled by reading permissions before any retry. ApprovalForm supports approval Workflow only; View requires parentListId.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_permissions_apply(args: { applicationId: string; component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; componentId: string; configuration: { DirectGrants: unknown; Type: "ApplicationRoles"; } | { BreakInherit: boolean; DirectGrants?: unknown; Type: "ListRoles"; } | { BreakInherit: boolean; DirectGrants: unknown; Export: unknown; Type: "ReportRoles"; } | { DirectGrants: unknown; IsRestricted: boolean; Type: "LayoutRoles"; } | { Submit: unknown; Type: "WorkflowActions"; ViewApplication: unknown; } | { Mode: "Application" | "Custom"; Read: unknown; Type: "DeploymentAccess"; }; parentListId?: string; }): Promise<CallToolResult<{ Error?: { Code: string; Message: string; } | null; Status: "Applied" | "Rejected" | "Failed" | "Unknown"; }>>; };\n```',
-      "declarationHash": "36129d11506a49a10d853ead39198e82d7668a39e5b44b42d13bc32c587e88dd"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_permissions_get": {
-      "declaration": 'Reads complete direct and inherited permissions for a target in the application. Component selects Application, DataList, DocumentLibrary, DataReport, FormReport, Dashboard, View, ApprovalForm (approval Workflow only), or CopilotDeployment. CopilotDeployment resolves the actual authorized application by deployment ID; use the returned Target for application-scoped groups. View requires parentListId; other types forbid it. Application componentId must equal applicationId. AppID and user identity come from the server. Scheduled Workflows have no Submit/ViewApplication action-permission configuration.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_permissions_get(args: { applicationId: string; component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; componentId: string; parentListId?: string; }): Promise<CallToolResult<{ Configuration: { DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Type: "ApplicationRoles"; } | { BreakInherit: boolean; DirectGrants?: unknown; Type: "ListRoles"; } | { BreakInherit: boolean; DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Export: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Disabled" | "AllViewers" | "Selected"; }; Type: "ReportRoles"; } | { DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; IsRestricted: boolean; Type: "LayoutRoles"; } | { Submit: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Unrestricted" | "Selected"; }; Type: "WorkflowActions"; ViewApplication: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Unrestricted" | "Selected"; }; } | { Mode: "Application" | "Custom"; Read: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Type: "DeploymentAccess"; }; InheritedFrom?: { AppID: number; ListSetID: string; } | null; InheritedGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Target: { AppID: number; Component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; ID: string; ListSetID: string; ParentListID?: string | null; }; }>>; };\n```',
-      "declarationHash": "2e3dd51c94b6830e0695ee5ac6e7c08b21831c29eab4e9b0e7379b1690801385"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_publish": {
-      "declaration": 'Publishes the current saved Workflow, DataReport, AIAgent, Copilot or CustomService in an application after administration/ownership checks. Workflow subtype is read from storage; types 1/2/3 are supported. Inspect Status: Published confirms definition publication; Failed is a known failure; Unknown requires state reconciliation before retrying. Publishing does not run workflows, refresh report data or deploy a Copilot to another app. CopilotDeployment publishing is not supported here.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_publish(args: { applicationId: string; kind: "Workflow" | "DataReport" | "AIAgent" | "Copilot" | "CustomService"; resourceId: string; }): Promise<CallToolResult<{ Code?: string | null; Message?: string | null; ResourceId: string | null; Status: "Published" | "Failed" | "Unknown"; }>>; };\n```',
-      "declarationHash": "e552953cf80a49010231a628bdf984800240d56da0d1705ba8d5fe4f845dcd26"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_save": {
-      "declaration": 'Creates or saves an App Builder component. detail must be a JSON object. For creation, first call appbuilder_component_contract to obtain the type contract; it is available even when no component exists. For updates, first call appbuilder_component_get and preserve fields not being changed. When deleteMissing is true, existing data missing from the submitted component is deleted; the default is false.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_save(args: {\n  applicationId: string;\n  componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService";\n  deleteMissing?: boolean;\n  // Component definition. Fields must be a non-empty array for DataList, Document, FormNewReport, and DataReport.\n  detail: { [key: string]: unknown; };\n}): Promise<CallToolResult<{ Data?: boolean; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "59c84c2f73195266bc71b9a458ec762050b3d7a85571ebd980c217fe04f3dc1a"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_types": {
-      "declaration": "Lists the supported App Builder component types. Call this before managing an unfamiliar component.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_types(args: { [key: string]: unknown; }): Promise<CallToolResult<{ result: Array<string>; }>>; };\n```",
-      "declarationHash": "5958ad0e1f4c156d071d35bbf79d34f46ad63ed6e44a5f7c69e39c5b16216e8c"
-    },
-    "mcp__yeeflow_mcp__appbuilder_copilot_deploy": {
-      "declaration": 'Requires management of source and target applications and a published source Copilot. Omit deploymentId only for creation, which requires Disabled and never updates an existing deployment. Configure access with component_permissions_get/apply (CopilotDeployment), then enable using the returned deploymentId. Every update requires deploymentId, read exactly and checked against source/target before writing; capped lists are never used to decide existence. Updates retain complete permissions and settings; only status changes. Deployment uses the source published definition, not a pinned release version. Deployed confirms ID/source/target/status and permission read-back; Unknown requires reconciliation before retry. Creation and enabling are separate operations; this is not atomic or idempotent.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_copilot_deploy(args: { deploymentId?: string; sourceApplicationId: string; sourceCopilotId: string; status: "Disabled" | "Enabled"; targetApplicationId: string; }): Promise<CallToolResult<{ Deployment?: { Id: string | null; Name: string | null; SourceCopilotId: string | null; Status: "Disabled" | "Enabled"; TargetApplicationId: string | null; } | null; DeploymentId: string | null; Message?: string | null; Permissions?: { Configuration: { DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Type: "ApplicationRoles"; } | { BreakInherit: boolean; DirectGrants?: unknown; Type: "ListRoles"; } | { BreakInherit: boolean; DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Export: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Disabled" | "AllViewers" | "Selected"; }; Type: "ReportRoles"; } | { DirectGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; IsRestricted: boolean; Type: "LayoutRoles"; } | { Submit: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Unrestricted" | "Selected"; }; Type: "WorkflowActions"; ViewApplication: { Members: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Mode: "Unrestricted" | "Selected"; }; } | { Mode: "Application" | "Custom"; Read: Array<{ GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }>; Type: "DeploymentAccess"; }; InheritedFrom?: { AppID: number; ListSetID: string; } | null; InheritedGrants: Array<{ Principal: { GroupApplication?: { AppID: number; ListSetID: string; } | null; GroupScope?: "Application" | "Global" | null; ID?: string | null; Kind: "User" | "Organization" | "Group" | "Everyone"; Name?: string | null; }; Role: "Read" | "Write" | "Manage"; }>; Target: { AppID: number; Component: "ApprovalForm" | "DataList" | "DocumentLibrary" | "DataReport" | "FormReport" | "Dashboard" | "View" | "CopilotDeployment" | "Application"; ID: string; ListSetID: string; ParentListID?: string | null; }; } | null; Status: "Deployed" | "Unknown"; }>>; };\n```',
-      "declarationHash": "914aad48ccfa5959fb68dfdc8a73e9e4ef41cd59a0e6a7e97935421d85d56181"
-    },
-    "mcp__yeeflow_mcp__appbuilder_copilot_deployments_list": {
-      "declaration": 'Lists deployments in the authorized target application, optionally filtering sourceCopilotId. Native results are limited without pagination/count; IsComplete=false means absence does not prove no deployment exists. IDs are strings. No Copilot prompt/settings are returned.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_copilot_deployments_list(args: { applicationId: string; sourceCopilotId?: string; }): Promise<CallToolResult<{ IsComplete?: boolean; Items: Array<{ Id: string | null; Name: string | null; SourceCopilotId: string | null; Status: "Disabled" | "Enabled"; TargetApplicationId: string | null; }> | null; }>>; };\n```',
-      "declarationHash": "922b8e724946bc71efc6de0d0408f5bd88d8f75cc62a3b1c8376df6031bf4c3c"
-    },
-    "mcp__yeeflow_mcp__appbuilder_resource_contract": {
-      "declaration": 'Returns the static JSON array item contract required by appbuilder_resource_save for a resource type. It does not depend on application data, so it is available when the application has no resources.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_resource_contract(args: { resourceType: "Theme" | "Component" | "Group" | "Credential" | "Tag" | "Metadata" | "Connection"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };\n```',
-      "declarationHash": "2d09ee2934123cab6a05e955a0f1c73ba7c58a06d50c8110ce9ef84fa10424f9"
-    }
-  },
-  "nativeSchemas": {
-    "AIAgent": {
-      "Type": "object",
-      "Properties": {
-        "ID": {
-          "Type": "string",
-          "Format": "Int64",
-          "Description": "ID generated using the Snowflake algorithm."
-        },
-        "Name": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Description": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Type": {
-          "Type": "string",
-          "Enum": [
-            "Agent",
-            "Copilot"
-          ]
-        },
-        "IconUrl": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Settings": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Draft": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Attr": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Status": {
-          "Type": "string",
-          "Enum": [
-            "Disabled",
-            "Enabled"
-          ]
-        },
-        "IsPublished": {
-          "Type": "boolean"
-        },
-        "Publisher": {
-          "Type": "string",
-          "Format": "Int64"
-        },
-        "PublishDate": {
-          "Type": "string",
-          "Format": "DateTime"
-        },
-        "Components": {
-          "Type": "array",
-          "Items": {
-            "Type": "object",
-            "Properties": {
-              "ID": {
-                "Type": "string",
-                "Format": "Int64",
-                "Description": "ID generated using the Snowflake algorithm."
-              },
-              "Type": {
-                "Type": "string",
-                "Enum": [
-                  "Knowledge",
-                  "Tool"
-                ]
-              },
-              "SubType": {
-                "Type": "string",
-                "Enum": [
-                  "Default",
-                  "RunAgent",
-                  "StartWorkflow",
-                  "QueryItems",
-                  "AddItem",
-                  "EditItem",
-                  "DeleteItem",
-                  "CallAPI",
-                  "CallRestAPI",
-                  "InvokeService",
-                  "AccessAppResources",
-                  "GenerateDocument"
-                ]
-              },
-              "NameDescType": {
-                "Type": "string",
-                "Enum": [
-                  "Custom",
-                  "UseSourceSync"
-                ]
-              },
-              "IconUrl": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Name": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Description": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Status": {
-                "Type": "string",
-                "Enum": [
-                  "Disabled",
-                  "Enabled"
-                ]
-              },
-              "Settings": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Source": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Attr": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Errors": {
-                "Type": "string",
-                "Format": "String"
-              }
-            }
-          }
-        }
-      }
-    },
-    "Copilot": {
-      "Type": "object",
-      "Properties": {
-        "ID": {
-          "Type": "string",
-          "Format": "Int64",
-          "Description": "ID generated using the Snowflake algorithm."
-        },
-        "Name": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Description": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Type": {
-          "Type": "string",
-          "Enum": [
-            "Agent",
-            "Copilot"
-          ]
-        },
-        "IconUrl": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Settings": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Draft": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Attr": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Status": {
-          "Type": "string",
-          "Enum": [
-            "Disabled",
-            "Enabled"
-          ]
-        },
-        "IsPublished": {
-          "Type": "boolean"
-        },
-        "Publisher": {
-          "Type": "string",
-          "Format": "Int64"
-        },
-        "PublishDate": {
-          "Type": "string",
-          "Format": "DateTime"
-        },
-        "Components": {
-          "Type": "array",
-          "Items": {
-            "Type": "object",
-            "Properties": {
-              "ID": {
-                "Type": "string",
-                "Format": "Int64",
-                "Description": "ID generated using the Snowflake algorithm."
-              },
-              "Type": {
-                "Type": "string",
-                "Enum": [
-                  "Knowledge",
-                  "Tool"
-                ]
-              },
-              "SubType": {
-                "Type": "string",
-                "Enum": [
-                  "Default",
-                  "RunAgent",
-                  "StartWorkflow",
-                  "QueryItems",
-                  "AddItem",
-                  "EditItem",
-                  "DeleteItem",
-                  "CallAPI",
-                  "CallRestAPI",
-                  "InvokeService",
-                  "AccessAppResources",
-                  "GenerateDocument"
-                ]
-              },
-              "NameDescType": {
-                "Type": "string",
-                "Enum": [
-                  "Custom",
-                  "UseSourceSync"
-                ]
-              },
-              "IconUrl": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Name": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Description": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Status": {
-                "Type": "string",
-                "Enum": [
-                  "Disabled",
-                  "Enabled"
-                ]
-              },
-              "Settings": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Source": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Attr": {
-                "Type": "string",
-                "Format": "String"
-              },
-              "Errors": {
-                "Type": "string",
-                "Format": "String"
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "saveSemantics": {
-    "nativeSubmit": false,
-    "safeDraftProven": false,
-    "formalIdentityConfirmed": false,
-    "actualReceipt": "Boolean",
-    "noReadback": true
-  },
-  "knowledgeIds": []
-};
-var native_agent_copilot_generated_default = pins;
-
-// dist/resources/provider-model.js
-function visit(node, action) {
-  if (node instanceof Map) {
-    if (action(node) === false)
-      return;
-    for (const child3 of [...node.values()])
-      visit(child3, action);
-  } else if (Array.isArray(node))
-    for (const child3 of node)
-      visit(child3, action);
-}
-function object2(node, path) {
-  if (node === null)
-    throw new Error("Schema '".concat(path, "' is empty."));
-  if (!(node instanceof Map))
-    throw new Error("The node must be of type 'JsonObject'.");
-  return node;
-}
-function pathFrom(source3, reference2) {
-  if (/^[a-z][a-z\d+.-]*:/i.test(reference2) || reference2.startsWith("/") || reference2.startsWith("\\\\"))
-    throw new Error("Schema '".concat(source3, "' references unsupported absolute URI '").concat(reference2, "'."));
-  const parts = source3.split("/").slice(0, -1);
-  for (const part of reference2.split("/")) {
-    if (part === "..") {
-      if (!parts.length || parts.at(-1) === "..")
-        parts.push("..");
-      else
-        parts.pop();
-    } else if (part !== "." && part !== "")
-      parts.push(part);
-  }
-  const path = parts.join("/").replace(/\\/g, "/");
-  if (path.split("/").some((part) => part === ".." || part === "." || part === ""))
-    throw new Error("Resource path '".concat(path, "' is invalid."));
-  return path;
-}
-function projectProviderSchema(sourcePath, documents) {
-  const requestedPath = sourcePath;
-  if (isBuilderWhitespace(sourcePath))
-    throw new Error("The value cannot be an empty string or composed entirely of whitespace. (Parameter 'path')");
-  sourcePath = sourcePath.replace(/\\/g, "/").replace(/^\/+/, "");
-  if (sourcePath.split("/").some((part) => part === "" || part === "." || part === ".."))
-    throw new Error("Resource path '".concat(requestedPath, "' is invalid."));
-  const sources = new Map(documents.map((document) => [ordinalIgnoreCaseKey(document.relativePath), document.content]));
-  const paths = /* @__PURE__ */ new Map();
-  const read3 = (path) => {
-    const content = sources.get(ordinalIgnoreCaseKey(path));
-    if (content === void 0)
-      throw new Error("AI Builder resource '".concat(path, "' was not found."));
-    paths.set(ordinalIgnoreCaseKey(path), path);
-    return object2(parseProviderJson(content), path);
-  };
-  const root = read3(sourcePath), bundled = /* @__PURE__ */ new Map();
-  const expand = (node, source3) => {
-    if (node instanceof Map)
-      for (const [key2, value] of [...node]) {
-        if (key2 === "$ref" && typeof value === "string" && !isBuilderWhitespace(value) && !value.startsWith("#")) {
-          const index = value.indexOf("#"), path = index < 0 ? value : value.slice(0, index), fragment = index < 0 ? "" : value.slice(index);
-          if (isBuilderWhitespace(path) || fragment !== "" && fragment !== "#" && !fragment.startsWith("#/"))
-            throw new Error("Schema reference '".concat(value, "' is not supported."));
-          const resolved = pathFrom(source3, path), identity2 = ordinalIgnoreCaseKey(resolved);
-          let bundleKey = bundled.get(identity2);
-          if (!bundleKey) {
-            bundleKey = "external_" + contentDigest(resolved).slice(0, 12);
-            bundled.set(identity2, bundleKey);
-            const external = read3(resolved);
-            external.delete("$schema");
-            external.delete("$id");
-            visit(external, (obj2) => {
-              const ref = obj2.get("$ref");
-              if (typeof ref !== "string" || isBuilderWhitespace(ref) || !ref.startsWith("#"))
-                return;
-              if (ref !== "#" && !ref.startsWith("#/"))
-                throw new Error("Schema reference '".concat(ref, "' uses an unsupported local anchor."));
-              obj2.set("$ref", "#/$defs/" + bundleKey + (ref === "#" ? "" : ref.slice(1)));
-            });
-            expand(external, resolved);
-            let definitions = root.get("$defs");
-            if (!(definitions instanceof Map)) {
-              definitions = /* @__PURE__ */ new Map();
-              root.set("$defs", definitions);
-            }
-            definitions.set(bundleKey, external);
-          }
-          node.set(key2, "#/$defs/" + bundleKey + (fragment.length > 1 ? fragment.slice(1) : ""));
-        } else
-          expand(value, source3);
-      }
-    else if (Array.isArray(node))
-      for (const child3 of node)
-        expand(child3, source3);
-  };
-  expand(root, sourcePath);
-  root.delete("$schema");
-  root.delete("$id");
-  visit(root, (obj2) => {
-    if (!obj2.has("$ref"))
-      return;
-    for (const keyword of ["$schema", "$id", "$comment", "title", "description", "default", "examples", "deprecated", "readOnly", "writeOnly"])
-      obj2.delete(keyword);
-    const siblings = [...obj2.keys()].filter((key2) => key2 !== "$ref");
-    if (siblings.length)
-      throw new Error("A response-format $ref cannot have validation siblings: " + siblings.join(", "));
-    return false;
-  });
-  return { schemaJson: serializeProviderJsonNode(root), resourcePaths: [...paths.values()] };
-}
-
-// dist/resources/catalog.js
-function catalogKind(path) {
-  if (ordinalIgnoreCaseKey(path) === "PROMPTS/ACTION/HOST-CAPABILITIES.JSON")
-    return "Prompt";
-  const kinds2 = {
-    schemas: "Schema",
-    samples: "Sample",
-    skills: "Skill",
-    "best-practices": "BestPractice",
-    "custom-code-compiler": "Sdk",
-    defaults: "Default",
-    timezone: "Timezone",
-    sdk: "Sdk"
-  };
-  return kinds2[path.split("/")[0].toLowerCase()];
-}
-function builderResourcePath(path) {
-  requireValue(typeof path === "string" && !!path.trim(), "InvalidResourcePath", "resource");
-  const normalized = path.replace(/\\/g, "/").replace(/^\/+/, "");
-  requireValue(normalized.split("/").every((part) => part && part !== "." && part !== ".."), "InvalidResourcePath", path);
-  return normalized;
-}
-function builderScopeAllows(path, scopes) {
-  if (path.split("/").length < 2)
-    return false;
-  return scopeAllows(path, scopes.map((scope2) => scope2.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "")));
-}
-
-// dist/resources/search.js
-var wellFormed = (value) => value.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "�");
-function rankBuilderResourceDocuments(query, documents) {
-  requireValue(typeof query === "string" && !isBuilderWhitespace(query), "InvalidQuery", "catalog");
-  const fullQuery = ordinalIgnoreCaseKey(query), tokens = query.split(/[ \t\r\n/\-_]+/).map(trimBuilderWhitespace).filter(Boolean).map(ordinalIgnoreCaseKey);
-  const result = [];
-  for (const document of documents) {
-    const searchable = ordinalIgnoreCaseKey(document.relativePath + "\n" + document.content);
-    const matches = tokens.filter((token) => searchable.includes(token)).length;
-    if (matches === 0 && !searchable.includes(fullQuery))
-      continue;
-    result.push({
-      relativePath: document.relativePath,
-      kind: document.kind,
-      snippet: wellFormed(document.content.slice(0, 1e3)),
-      score: matches + (ordinalIgnoreCaseKey(document.relativePath).includes(fullQuery) ? 2 : 0)
-    });
-  }
-  return result.sort((a, b) => b.score - a.score || (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
-}
-
-// dist/runtime/akagent-execution.js
-deepFreeze(native_agent_copilot_generated_default);
-var same6 = (a, b) => {
-  assertJson(a);
-  assertJson(b);
-  return canonicalJson(a) === canonicalJson(b);
-};
-var json5 = (v) => {
-  assertJson(v);
-  return v;
-};
-function validateFixedAkAgentResources(resources) {
-  validateAkAgentResources(resources);
-}
-function validateFixedAkAgentInput(input2, kind) {
-  object(input2, "input");
-  object(input2.target, "target");
-  validateAkAgentReferences(input2.references, input2.target);
-  requireValue(input2.references.knowledge.every((k) => k.proof === "OfflineFixture"), "AkAgentKnowledgeProofUnconfirmed", "references/knowledge");
-  requireValue(input2.kind === kind && input2.target.applicationId === input2.target.listSetId, "AkAgentAdapterTargetMismatch", "input");
-}
-function encodeValidatedAkAgentCandidate(candidate3, agentKind) {
-  validateOfflineAkAgentCandidate(candidate3);
-  const kind = agentKind ?? candidate3.agentKind;
-  validateFixedAkAgentInput(candidate3.input, kind);
-  validateFixedAkAgentResources(candidate3.input.resources);
-  const schema = native_agent_copilot_generated_default.nativeSchemas[kind], carrier2 = encodeAkAgentCandidate(candidate3, schema);
-  return deepFreeze({ prepared: candidate3, carrier: carrier2, projectionIgnored: validateAkAgentCarrier(carrier2, kind, schema), status: "OfflineHardValidatedCandidateAndCodec" });
-}
-var AKAGENT_EXECUTION_BINDINGS = deepFreeze({ AIAgent: "codex-local-agent-t25-v1", Copilot: "codex-local-copilot-t25-v1" });
-function isAkAgentBinding(binding) {
-  return Object.values(AKAGENT_EXECUTION_BINDINGS).some((b) => b === binding);
-}
-var akAgentObjectId = (kind) => kind === "AIAgent" ? "agent.definition" : "copilot.definition";
-var akAgentSaveToolHash = sha256(native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_component_save")].declarationHash);
-var akAgentNativeFactsHash = contentHash(json5(native_agent_copilot_generated_default.nativeSchemas));
-function prepareNativeAkAgentUpdate(prepared2) {
-  const encoded = encodeValidatedAkAgentCandidate(prepared2);
-  requireValue(prepared2.operation === "Update" && "baseline" in prepared2.input, "AkAgentUpdateBaselineRequired", "prepared");
-  const request = { applicationId: prepared2.input.target.applicationId, componentType: prepared2.agentKind, deleteMissing: false, detail: encoded.carrier };
-  return deepFreeze({
-    kind: "NativeAkAgentUpdateCandidate",
-    agentKind: prepared2.agentKind,
-    operation: "Update",
-    target: structuredClone(prepared2.input.target),
-    baseline: structuredClone(prepared2.input.baseline.carrier),
-    request,
-    requestHash: contentHash(json5(request)),
-    saveSemantics: "Unconfirmed",
-    formalIdentity: null,
-    nativeSubmit: false
-  });
-}
-function akAgentExecutionArguments(value) {
-  const input2 = checkedAkAgentExecutionInput(value), pub = input2.publication;
-  assertResourceReleaseIdentity(input2.resourceRelease);
-  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
-  exact(pub.parameters, ["appId"], [], "parameters");
-  text(pub.pluginVersion, "pluginVersion");
-  sha256(pub.manifestHash);
-  sha256(pub.configurationHash);
-  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && input2.nativeFactsHash === akAgentNativeFactsHash, "AkAgentExecutionPublicationMismatch", "publication/release/facts");
-  const scopes = normalizedScopes(input2.allowedScopes);
-  for (const [path] of AKAGENT_RESOURCE_REQUIREMENTS)
-    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
-  const rebuilt = prepareNativeAkAgentUpdate(input2.preparation);
-  requireValue(same6(rebuilt, input2.definition), "AkAgentNativeCandidateMismatch", "definition");
-  return json5(rebuilt.request);
-}
-function akAgentSimulationResponse(rawResponse, kind) {
-  requireValue(isAkAgentKind(kind), "AkAgentKindInvalid", "kind");
-  assertAkAgentSecretFree(rawResponse);
-  const b = object(rawResponse, "response");
-  const result = {
-    status: "Unknown",
-    partialReceipts: [],
-    error: { code: "AkAgentIdentityReceiptUnconfirmed", paths: [], source: "Transport", disposition: "manual" },
-    ...typeof b.Status === "number" || typeof b.Status === "string" ? { actualStatus: b.Status } : {}
-  };
-  return deepFreeze({ result, akAgentResponse: { kind: "AkAgentSimulationResponse", agentKind: kind, rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) } });
-}
-function validateAkAgentResult(result) {
-  requireValue(result.status !== "Succeeded" && result.receipt === void 0 && result.partialReceipts.length === 0, "AkAgentIdentityReceiptUnconfirmed", "result");
-}
-function validateAkAgentSimulationResponse(result, response3, kind) {
-  requireValue(response3, "AkAgentSimulationResponseRequired", "response");
-  exact(response3, ["kind", "agentKind", "rawResponse", "responseHash"], [], "response");
-  const rebuilt = akAgentSimulationResponse(response3.rawResponse, kind);
-  requireValue(same6(rebuilt.result, result) && same6(rebuilt.akAgentResponse, response3), "AkAgentSimulationResponseMismatch", "response");
-}
-
-// dist/runtime/akagent-save.js
-deepFreeze(native_agent_copilot_generated_default);
-var json6 = (v) => {
-  assertJson(v);
-  return v;
-};
-var same7 = (a, b) => canonicalJson(json6(a)) === canonicalJson(json6(b));
-var AKAGENT_SAVE_BINDINGS = deepFreeze({ AIAgent: "codex-native-agent-t25-save-v1", Copilot: "codex-native-copilot-t25-save-v1" });
-var isAkAgentSaveBinding = (binding) => Object.values(AKAGENT_SAVE_BINDINGS).some((b) => b === binding);
-var akAgentExecutionBinding = (input2) => isNativeAkAgentSaveInput(input2) ? AKAGENT_SAVE_BINDINGS[input2.objectKind] : AKAGENT_EXECUTION_BINDINGS[input2.objectKind];
-var anyAkAgentExecutionArguments = (input2) => isNativeAkAgentSaveInput(input2) ? akAgentSaveExecutionArguments(input2) : akAgentExecutionArguments(input2);
-function isNativeAkAgentSaveInput(v) {
-  return !!v && ["AIAgent", "Copilot"].includes(v.objectKind) && "definition" in v && v.definition?.kind === "NativeAkAgentSaveCandidate";
-}
-function prepareAkAgentSave(p, resources) {
-  requireValue(!(p.kind === "AkAgentSaveCreate" && p.create.kind === "Copilot" && p.create.modelSelection), "AkAgentModelUseScopedDefinition", "modelSelection");
-  const domain = prepareAkAgentNativeDomain(p, resources), base3 = domain.base, t = base3.input.target, kind = base3.agentKind;
-  validateFixedAkAgentInput(base3.input, kind);
-  validateFixedAkAgentResources(resources);
-  requireValue(base3.input.references.knowledge.length === 0 && base3.input.references.lists.every((list) => list.proof === "McpListMetadata"), "AkAgentNativeBindingOutsideScope", "references");
-  if (p.kind === "AkAgentSaveCreate")
-    requireValue(p.create.bindings.every((binding) => binding.kind === "QueryItems") && domain.definition.Components.every((component) => component.Type === 2 && component.SubType === 3), "AkAgentNativeBindingOutsideScope", "bindings");
-  else {
-    requireValue(p.update.edits.every((edit) => !["AddVariable", "Suggestions", "Capabilities", "AddQueryItems", "ConfigureQueryItems"].includes(edit.kind)), "AkAgentNativeBindingOutsideScope", "edits");
-    requireValue(same7(base3.definition.Components, p.update.baseline.definition.Components), "AkAgentNativeComponentInitializationRequired", "components");
-  }
-  const schema = native_agent_copilot_generated_default.nativeSchemas[kind];
-  let detail = structuredClone(encodeAkAgentCandidate(base3, schema));
-  if (p.kind === "AkAgentSaveCreate") {
-    const alloc = p.allocation, list = p.components, contract3 = p.contract;
-    const ids = [t.agentId, ...domain.definition.Components.map((c) => c.ID)], returned = parseMcpBody({ content: alloc.content ?? [] });
-    requireValue(ids.every((id2) => id2.length >= 16) && new Set(ids).size === ids.length && alloc.isError !== true && same7(returned, ids) && same7(alloc.structuredContent, { result: ids }), "AkAgentSaveAllocationMismatch", "allocation");
-    const b = object(parseMcpBody(list), "components"), shape = object(parseMcpBody(contract3), "contract");
-    requireValue(list.isError !== true && b.Status === 0 && Array.isArray(b.Data) && typeof b.TotalCount === "number" && b.TotalCount === b.Data.length && !b.Data.some((e) => object(e, "entry").ID === t.agentId || String(object(e, "entry").Name).trim().toLowerCase() === base3.definition.Name.trim().toLowerCase()), "AkAgentSaveAlreadyExists", "components");
-    requireValue(contract3.isError !== true && shape.Type === kind && shape.PayloadProperty === "detail" && shape.PayloadType === "AppAgentInfo", "AkAgentSaveContractMismatch", "contract");
-  } else {
-    requireValue(p.update.baseline.proof === "McpOwnBaseline", "AkAgentSaveNativeBaselineRequired", "baseline");
-    const raw2 = p.baselineRead, b = object(parseMcpBody(raw2), "baselineRead");
-    requireValue(raw2.isError !== true && b.Status === 0 && same7(decodeAkAgentCarrier(b.Data, kind, schema), p.update.baseline.carrier), "AkAgentSaveBaselineReadMismatch", "baselineRead");
-    requireValue(base3.diff.length > 0, "AkAgentSaveUpdateUnchanged", "edits");
-    if (p.activateQueryItems) {
-      detail.Status = "Enabled";
-      detail.Components[0].Status = "Enabled";
-    }
-  }
-  validateAkAgentCarrier(detail, kind, schema);
-  requireValue(same7(akAgentDefinitionFromCarrier(detail, kind, schema), domain.definition), "AkAgentSaveMappingLoss", "carrier");
-  const request = { applicationId: t.applicationId, componentType: kind, deleteMissing: false, detail };
-  return deepFreeze({
-    kind: "NativeAkAgentSaveCandidate",
-    agentKind: kind,
-    operation: base3.operation,
-    target: structuredClone(t),
-    construction: structuredClone(p),
-    domain,
-    request,
-    requestHash: contentHash(json6(request)),
-    saveContractHash: akAgentSaveContractHash,
-    nativeSubmit: true
-  });
-}
-function akAgentSaveExecutionArguments(value) {
-  const input2 = checkedAkAgentNativeSaveInput(value), pub = input2.publication;
-  assertResourceReleaseIdentity(input2.resourceRelease);
-  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
-  exact(pub.parameters, ["appId"], [], "parameters");
-  text(pub.pluginVersion, "pluginVersion");
-  sha256(pub.manifestHash);
-  sha256(pub.configurationHash);
-  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && input2.nativeFactsHash === akAgentNativeFactsHash, "AkAgentSavePublicationMismatch", "publication/release");
-  const scopes = normalizedScopes(input2.allowedScopes);
-  for (const r of input2.resources)
-    requireValue(scopeAllows(r.relativePath, scopes), "ResourceScopeDenied", r.relativePath);
-  const rebuilt = prepareAkAgentSave(input2.definition.construction, input2.resources);
-  requireValue(same7(rebuilt, input2.definition), "AkAgentSaveCandidateMismatch", "candidate");
-  return json6(rebuilt.request);
-}
-function akAgentSaveResponse(input2, requestHash, rawResponse) {
-  akAgentSaveExecutionArguments(input2);
-  const result = { status: "Unknown", partialReceipts: [], error: { code: "AkAgentSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" } };
-  try {
-    const raw2 = rawResponse, b = object(parseMcpBody(raw2), "response");
-    if (typeof b.Status === "number" || typeof b.Status === "string")
-      result.actualStatus = b.Status;
-    exact(b, ["Status", "Data"], ["Message", "TotalCount"], "response");
-    if (raw2.isError !== true && b.Status === 0 && b.Data === true) {
-      result.status = "Succeeded";
-      delete result.error;
-      const t = input2.target;
-      result.receipt = {
-        kind: "AkAgentSaveAcknowledgement",
-        source: "CompletedAkAgentSaveAndPreservedRequest",
-        agentKind: t.kind,
-        applicationId: int64(t.applicationId),
-        listSetId: int64(t.listSetId),
-        appId: t.appId,
-        workspaceId: t.workspaceId,
-        agentId: int64(t.agentId),
-        componentIds: input2.definition.request.detail.Components.map((c) => int64(c.ID)),
-        requestHash: sha256(requestHash),
-        responseHash: contentHash(rawResponse),
-        saveContractHash: akAgentSaveContractHash
-      };
-    }
-  } catch {
-  }
-  return deepFreeze({ result, akAgentSaveResponse: {
-    kind: "AkAgentSaveResponse",
-    agentKind: input2.objectKind,
-    rawResponse: structuredClone(rawResponse),
-    responseHash: contentHash(rawResponse)
-  } });
-}
-function validateAkAgentSaveResult(input2, requestHash, result) {
-  akAgentSaveExecutionArguments(input2);
-  const r = result.receipt, t = input2.target;
-  requireValue(result.partialReceipts.length === 0 && (!r || r.kind === "AkAgentSaveAcknowledgement"), "AkAgentSaveReceiptMismatch", "receipt");
-  if (r?.kind === "AkAgentSaveAcknowledgement")
-    requireValue(r.source === "CompletedAkAgentSaveAndPreservedRequest" && r.agentKind === input2.objectKind && r.applicationId === t.applicationId && r.listSetId === t.listSetId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.agentId === t.agentId && same7(r.componentIds, input2.definition.request.detail.Components.map((c) => c.ID)) && r.requestHash === requestHash && r.saveContractHash === akAgentSaveContractHash, "AkAgentSaveReceiptMismatch", "receipt");
-  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && r?.kind === "AkAgentSaveAcknowledgement", "AkAgentSaveReceiptRequired", "result");
-}
-function validateAkAgentSaveResponse(input2, requestHash, result, response3) {
-  requireValue(response3, "AkAgentSaveResponseRequired", "response");
-  exact(response3, ["kind", "agentKind", "rawResponse", "responseHash"], [], "response");
-  const rebuilt = akAgentSaveResponse(input2, requestHash, response3.rawResponse);
-  requireValue(same7(rebuilt.result, result) && same7(rebuilt.akAgentSaveResponse, response3), "AkAgentSaveResponseMismatch", "response");
-  validateAkAgentSaveResult(input2, requestHash, result);
-}
-function preserved(actual, expected, path = "") {
-  if (same7(actual, expected))
-    return;
-  requireValue(actual !== null && expected !== null && typeof actual === "object" && typeof expected === "object" && Array.isArray(actual) === Array.isArray(expected), "AkAgentSavedBaselineChanged", path);
-  if (Array.isArray(expected))
-    requireValue(actual.length === expected.length, "AkAgentSavedBaselineChanged", path);
-  for (const [key2, v] of Object.entries(expected)) {
-    requireValue(Object.hasOwn(actual, key2), "AkAgentSavedBaselineChanged", path + "/" + key2);
-    preserved(actual[key2], v, path + "/" + key2);
-  }
-}
-function validateAkAgentSaveParent(input2, own, baseline) {
-  if (input2.operation === "Create")
-    return;
-  const p = input2.definition.construction;
-  requireValue(p.kind === "AkAgentSaveUpdate", "AkAgentSaveOwnCreateRequired", "construction");
-  const check2 = (saved, ref, operation4) => {
-    exact(ref, ["stepKey", "attempt", "requestHash"], [], "savedStep");
-    requireValue(saved && saved.definition.operation === operation4 && saved.definition.objectKind === input2.objectKind && saved.definition.stepKey === ref.stepKey && saved.attempt === ref.attempt && saved.requestHash === ref.requestHash && same7(saved.definition.target, input2.target) && same7(saved.confirmedIds, [input2.target.agentId, ...input2.definition.request.detail.Components.map((c) => c.ID)]), "AkAgentSaveOwnParentMismatch", "parent");
-  };
-  check2(own, p.confirmedCreate, "Create");
-  if (p.baselineParent)
-    check2(baseline, p.baselineParent, "Update");
-  const prior = (p.baselineParent ? baseline : own).sourceSchema;
-  requireValue(prior.kind === "NativeAkAgentSaveCandidate" && prior.saveContractHash === akAgentSaveContractHash, "AkAgentSaveOwnParentMismatch", "prior");
-  const expected = akAgentDefinitionFromCarrier(prior.request.detail, input2.objectKind, native_agent_copilot_generated_default.nativeSchemas[input2.objectKind]);
-  preserved(p.update.baseline.definition, expected);
-}
-
-// dist/contracts/native-dashboard.generated.js
-var pins2 = {
-  "task": "T24",
-  "endpoint": "disabled:test-endpoint",
-  "applicationId": "2115949048789471233",
-  "sourceListId": "2115956900214738944",
-  "sourceFieldIds": [
-    "2118594465856741376",
-    "2118594465856741377"
-  ],
-  "sourceSchemaHash": "b7d78f260a4fccbe23c3e192ee4a33038337ba49f45ff25104cdc23768520c79",
-  "metadataEvidence": {
-    "path": ".ai-builder/test-runs/shared-builder/t23/20261107-data-report/reads.safe.json",
-    "contentHash": "2adc92d0933fb4aa66e1c37a4e43c4a17123363fef506be1af7c93e2b38411fc"
-  },
-  "release": {
-    "formatVersion": "1.0",
-    "sdkVersion": "0.1.0",
-    "protocolVersion": "1.0",
-    "resourceVersion": "historical-a1bdd2e886cf3b2fd64ec7e3920e966fd1d92b5468ce6f0358ef77ba70f8c2bc",
-    "sourceRevision": "ee7fa56e6fd6268abc13cd59dee96c00c80a63a2",
-    "packageSha256": "b98dca340072457d9f3b63c98a0cad802ce389e3f84d59594457dab2362733ff",
-    "manifestSha256": "90e8818c702bbdb4eb9db7c29afee6e9965caac11e0c45721f499bb0b5c596f8"
-  },
-  "resourceHashes": {
-    "schemas/dashboard/form/schema.json": "f0dbc32826d1870b9d59f992b89b458b26d25fcf98d316847f3de97ed3f4345e",
-    "schemas/data-filter/schema.json": "9129392d238b0e87fe47b2cafdb409e927b694ec4584d07584dfca7538517d50",
-    "schemas/control/collection/schema.json": "857f57a2fc238e25ff7ad36e536fc544308978d9cb2c69d04805c57cbe82f79b",
-    "schemas/control/dynamic-field/schema.json": "a826bd736063bcefadfae5bc98d2c6b449a14fd09ca008a8c79e9bdd15a4d331",
-    "schemas/control/summary/schema.json": "4841e1db73d7abba11dceee6e11385abac72b318d9222cf363a9b7f819a6cf54",
-    "schemas/control/dashboard-chart/schema.json": "6a47a4cc748ab90c834daf329abe905ca8ad6c93dd7a4aae7e1e302e494e0791",
-    "schemas/control/container/schema.json": "e86e6de030308a5a449f6c91884a11a23974c0e07e8867bc3ee429d5846fb3d3",
-    "schemas/control/heading/schema.json": "83c848efdc23f96aea7c0318f7297f35aa95642085556d21ffe14ff6b2dc51e5",
-    "schemas/action/step/setvar/schema.json": "80acbfa3fae470fb972982b9e591d16ed8d7ad0a4e7156f7d8d669e311668394",
-    "samples/dashboard/layout/section-template-1-column.json": "6129f5645d5d3657690483f508010c2dd6a291dbc263af98f1b193b08cd53589",
-    "samples/control/collection/default.json": "2f7ced2edb0de6b03adc6db604de1f35ed149b1a1bbee3590013677fa8af98a5",
-    "samples/control/summary/default.json": "19ae503587f224cb3291be53415d0d1edc46d2b93b79d71f85df06103b6dffd9",
-    "samples/control/dashboard-chart/default.json": "e5755b36cb17bbfe638ce948d6b584cb9da111ebfda790721cbf4e4ff3dd6ec4",
-    "schemas/control/shared/preconditions-4ae9c342.json": "d69bb1e4bb0559abf1e7cda1ef45f6fe33566de5c11d75480ccad1a8b6cbbbed"
-  },
-  "schema": {
-    "Type": "object",
-    "Properties": {
-      "ListID": {
-        "Type": "string",
-        "Format": "Int64"
-      },
-      "LayoutID": {
-        "Type": "string",
-        "Format": "Int64",
-        "Description": "ID generated using the Snowflake algorithm."
-      },
-      "Type": {
-        "Type": "number",
-        "Format": "Int32"
-      },
-      "Title": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "LayoutView": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "Ext1": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "Ext2": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "Ext3": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "IsDefault": {
-        "Type": "boolean"
-      },
-      "IsItemPerm": {
-        "Type": "boolean"
-      },
-      "Perms": {
-        "Type": "array",
-        "Items": {
-          "Type": "object",
-          "Properties": {
-            "Perm": {
-              "Type": "number",
-              "Format": "Int32",
-              "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage."
-            },
-            "PermType": {
-              "Type": "number",
-              "Format": "Int32",
-              "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group."
-            },
-            "PermObjID": {
-              "Type": "string",
-              "Format": "Int64",
-              "Description": "ID of the permission subject identified by PermType."
-            }
-          }
-        }
-      },
-      "LayoutInResources": {
-        "Type": "array",
-        "Items": {
-          "Type": "object",
-          "Properties": {
-            "ID": {
-              "Type": "string",
-              "Format": "Int64",
-              "Description": "ID generated using the Snowflake algorithm."
-            },
-            "RefId": {
-              "Type": "string",
-              "Format": "Int64"
-            },
-            "Resource": {
-              "Type": "string",
-              "Format": "String"
-            }
-          }
-        }
-      }
-    }
-  },
-  "contract": {
-    "Type": "Dashboard",
-    "PayloadProperty": "detail",
-    "PayloadType": "ListLayoutInfo",
-    "Schema": {
-      "Type": "object",
-      "Properties": {
-        "ListID": {
-          "Type": "string",
-          "Format": "Int64"
-        },
-        "LayoutID": {
-          "Type": "string",
-          "Format": "Int64",
-          "Description": "ID generated using the Snowflake algorithm."
-        },
-        "Type": {
-          "Type": "number",
-          "Format": "Int32"
-        },
-        "Title": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "LayoutView": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Ext1": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Ext2": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "Ext3": {
-          "Type": "string",
-          "Format": "String"
-        },
-        "IsDefault": {
-          "Type": "boolean"
-        },
-        "IsItemPerm": {
-          "Type": "boolean"
-        },
-        "Perms": {
-          "Type": "array",
-          "Items": {
-            "Type": "object",
-            "Properties": {
-              "Perm": {
-                "Type": "number",
-                "Format": "Int32",
-                "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage."
-              },
-              "PermType": {
-                "Type": "number",
-                "Format": "Int32",
-                "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group."
-              },
-              "PermObjID": {
-                "Type": "string",
-                "Format": "Int64",
-                "Description": "ID of the permission subject identified by PermType."
-              }
-            }
-          }
-        },
-        "LayoutInResources": {
-          "Type": "array",
-          "Items": {
-            "Type": "object",
-            "Properties": {
-              "ID": {
-                "Type": "string",
-                "Format": "Int64",
-                "Description": "ID generated using the Snowflake algorithm."
-              },
-              "RefId": {
-                "Type": "string",
-                "Format": "Int64"
-              },
-              "Resource": {
-                "Type": "string",
-                "Format": "String"
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "tools": {
-    "mcp__yeeflow_mcp__appbuilder_component_contract": {
-      "declaration": 'Returns the static JSON payload contract required by appbuilder_component_save for a component type. It does not depend on application data, so it is available when the application has no components.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_contract(args: { componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };\n```',
-      "declarationHash": "5bf64011cb8f07e4979317824ca22098baa3fe00f085aee99e3a0d22be2aae15"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_get": {
-      "declaration": 'Gets the complete definition of one App Builder component. The response data is a JSON object.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_get(args: { applicationId: string; componentId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: unknown; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_list": {
-      "declaration": 'Lists components in an application for one component type.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_list(args: { applicationId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: Array<{\n  // Component ID.\n  ID?: string;\n  // Component name.\n  Name?: string | null;\n}> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "2404f23a112f14d7fa91acc73d487d9fb1b39feeaede65943c2d5534d1ff657d"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_save": {
-      "declaration": 'Creates or saves an App Builder component. detail must be a JSON object. For creation, first call appbuilder_component_contract to obtain the type contract; it is available even when no component exists. For updates, first call appbuilder_component_get and preserve fields not being changed. When deleteMissing is true, existing data missing from the submitted component is deleted; the default is false.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_save(args: {\n  applicationId: string;\n  componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService";\n  deleteMissing?: boolean;\n  // Component definition. Fields must be a non-empty array for DataList, Document, FormNewReport, and DataReport.\n  detail: { [key: string]: unknown; };\n}): Promise<CallToolResult<{ Data?: boolean; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "59c84c2f73195266bc71b9a458ec762050b3d7a85571ebd980c217fe04f3dc1a"
-    },
-    "mcp__yeeflow_mcp__appbuilder_component_types": {
-      "declaration": "Lists the supported App Builder component types. Call this before managing an unfamiliar component.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_types(args: { [key: string]: unknown; }): Promise<CallToolResult<{ result: Array<string>; }>>; };\n```",
-      "declarationHash": "5958ad0e1f4c156d071d35bbf79d34f46ad63ed6e44a5f7c69e39c5b16216e8c"
-    }
-  },
-  "saveSemantics": {
-    "payload": "ListLayoutInfo",
-    "granularity": "complete Dashboard page",
-    "deleteMissing": false,
-    "identity": "unconfirmed Boolean response",
-    "draft": "unconfirmed",
-    "version": "not declared",
-    "publish": "no Dashboard selector",
-    "automaticReadback": false
-  },
-  "evidenceHashes": {
-    "contracts.json": "a39e99e82b9639764b3d6d3a6ea6ee3e5a00a28601363ff3cd896202780f6a67",
-    "reads.json": "7f3a42814ebf66df3af643db2c67f18fd043bd7331c6ed2b1176d574731a7ec0",
-    "selected-source.json": "def6aa6c1f133c5b2906b9e50f16747259576d1fcc9a5765dfefa0140d500063",
-    "source.json": "40ff623bc7a5d7fbdadef9c0466dc7fd7a297e23da70d5d7ce87b627f349a7d5",
-    "policy.json": "3047a591d1aeed957d69fa1f2a295f3f6fc5b4127ef90c23867afc5370635765"
-  }
-};
-var native_dashboard_generated_default = pins2;
-
-// dist/contracts/dashboard-native-schema.generated.js
-var contract = {
-  "Schema": {
-    "Type": "object",
-    "Properties": {
-      "ListID": {
-        "Type": "string",
-        "Format": "Int64"
-      },
-      "LayoutID": {
-        "Type": "string",
-        "Format": "Int64",
-        "Description": "ID generated using the Snowflake algorithm."
-      },
-      "Type": {
-        "Type": "number",
-        "Format": "Int32"
-      },
-      "Title": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "LayoutView": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "Ext1": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "Ext2": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "Ext3": {
-        "Type": "string",
-        "Format": "String"
-      },
-      "IsDefault": {
-        "Type": "boolean"
-      },
-      "IsItemPerm": {
-        "Type": "boolean"
-      },
-      "Perms": {
-        "Type": "array",
-        "Items": {
-          "Type": "object",
-          "Properties": {
-            "Perm": {
-              "Type": "number",
-              "Format": "Int32",
-              "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage."
-            },
-            "PermType": {
-              "Type": "number",
-              "Format": "Int32",
-              "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group."
-            },
-            "PermObjID": {
-              "Type": "string",
-              "Format": "Int64",
-              "Description": "ID of the permission subject identified by PermType."
-            }
-          }
-        }
-      },
-      "LayoutInResources": {
-        "Type": "array",
-        "Items": {
-          "Type": "object",
-          "Properties": {
-            "ID": {
-              "Type": "string",
-              "Format": "Int64",
-              "Description": "ID generated using the Snowflake algorithm."
-            },
-            "RefId": {
-              "Type": "string",
-              "Format": "Int64"
-            },
-            "Resource": {
-              "Type": "string",
-              "Format": "String"
-            }
-          }
-        }
-      }
-    }
-  }
-};
-var dashboard_native_schema_generated_default = contract;
-
-// dist/runtime/dashboard-save.js
-deepFreeze(native_dashboard_generated_default);
-deepFreeze(dashboard_native_schema_generated_default);
-var asJson2 = (value) => {
-  assertJson(value);
-  return value;
-};
-var same8 = (a, b) => canonicalJson(asJson2(a)) === canonicalJson(asJson2(b));
-var dashboardNativeFactsHash = contentHash(native_dashboard_generated_default.contract);
-var DASHBOARD_SAVE_BINDING = "codex-native-dashboard-t24-save-v1";
-function isNativeDashboardSaveInput(v) {
-  return v?.objectKind === "Dashboard" && "definition" in v && v.definition?.kind === "NativeDashboardSaveCandidate";
-}
-function prepareDashboardSave(p, resources) {
-  const domain = prepareDashboardNativeDomain(p, resources), t = domain.base.target;
-  requireValue(t.applicationId === t.listSetId, "DashboardSaveSourceMismatch", "source");
-  int64(t.pageId);
-  requireValue(t.pageId.length >= 16 && t.pageId !== t.applicationId && t.pageId !== domain.base.source?.listId, "DashboardSaveIdentityInvalid", "pageId");
-  let detail;
-  if (p.kind === "DashboardSaveCreate") {
-    const alloc = p.allocation, listed = p.components, c = p.contract;
-    let ids;
-    try {
-      ids = decodeBusinessIdAllocation(alloc, 1);
-    } catch {
-      requireValue(false, "DashboardSaveAllocationMismatch", "allocation");
-    }
-    requireValue(ids[0] === t.pageId, "DashboardSaveAllocationMismatch", "allocation");
-    const b = object(parseMcpBody(listed), "components");
-    requireValue(listed.isError !== true && b.Status === 0 && Array.isArray(b.Data) && !b.Data.some((e) => object(e, "entry").ID === t.pageId || String(object(e, "entry").Name).trim().toLowerCase() === p.intent.create.title.trim().toLowerCase()), "DashboardSaveAlreadyExists", "components");
-    const shape = object(parseMcpBody(c), "contract");
-    requireValue(c.isError !== true && shape.Type === "Dashboard" && shape.PayloadProperty === "detail" && shape.PayloadType === "ListLayoutInfo", "DashboardSaveContractMismatch", "contract");
-    detail = structuredClone(encodeDashboardCandidate(domain.base, dashboard_native_schema_generated_default.Schema));
-    detail.LayoutInResources.find((item) => item.ID === t.pageId).Resource = JSON.stringify(domain.page);
-  } else {
-    const raw2 = p.baselineRead, b = object(parseMcpBody(raw2), "baselineRead");
-    requireValue(raw2.isError !== true && b.Status === 0, "DashboardSaveBaselineReadInvalid", "read");
-    detail = structuredClone(decodeDashboardCarrier(b.Data, dashboard_native_schema_generated_default.Schema));
-    requireValue(detail.ListID === t.listSetId && detail.LayoutID === t.pageId, "DashboardSaveBaselineOwnerMismatch", "baseline");
-    requireDashboardCarrierSourceExtension(detail);
-    text(p.title, "title");
-    requireValue(p.edits !== void 0 || p.title !== detail.Title, "DashboardSaveUpdateUnchanged", "title");
-    if (p.edits !== void 0) {
-      const primary = detail.LayoutInResources.find((item) => item.ID === t.pageId);
-      const before = domain.base.definition;
-      requireValue(primary && detail.Title === before.Title && same8(JSON.parse(primary.Resource), before.LayoutView), "DashboardSaveEditBaselineMismatch", "baseline");
-      primary.Resource = JSON.stringify(domain.page);
-    }
-    detail.Title = p.title;
-    if (p.intent.filterPositive || p.intent.nativeActionStep || p.intent.stateExpression) {
-      const primary = detail.LayoutInResources.find((e) => e.ID === t.pageId);
-      requireValue(primary, "DashboardSavePrimaryMissing", "baseline");
-      const page = JSON.parse(primary.Resource), coll = controlTreeEntries(page).find((e) => e.control.type === "collection")?.control;
-      requireValue(coll, "DashboardSaveCollectionMissing", "baseline");
-      if (p.intent.filterPositive) {
-        const wanted = controlTreeEntries(domain.page).find((e) => e.control.type === "collection").control;
-        object(object(coll.attrs, "attrs").data, "data").filter = structuredClone(object(object(wanted.attrs, "attrs").data, "data").filter);
-      }
-      if (p.intent.nativeActionStep)
-        page.actions = structuredClone(domain.page.actions);
-      if (p.intent.stateExpression) {
-        const wanted = controlTreeEntries(domain.page).find((e) => e.control.nv_label === "section_title_text").control;
-        const current = controlTreeEntries(page).find((e) => e.control.id === wanted.id).control;
-        object(object(object(current.attrs, "attrs").headc, "headc").title, "title").variable = structuredClone(object(object(object(wanted.attrs, "attrs").headc, "headc").title, "title").variable);
-      }
-      primary.Resource = JSON.stringify(page);
-    }
-    detail.LayoutView = null;
-  }
-  validateDashboardWriteCarrier(detail, dashboard_native_schema_generated_default.Schema);
-  detail = encodeDashboardCarrier(detail, dashboard_native_schema_generated_default.Schema);
-  const request = { applicationId: t.applicationId, componentType: "Dashboard", deleteMissing: false, detail };
-  return deepFreeze({
-    kind: "NativeDashboardSaveCandidate",
-    operation: p.kind === "DashboardSaveCreate" ? "Create" : "Update",
-    target: structuredClone(t),
-    construction: structuredClone(p),
-    domain,
-    request,
-    requestHash: contentHash(asJson2(request)),
-    saveContractHash: dashboardSaveContractHash,
-    nativeSubmit: p.kind === "DashboardSaveCreate" || p.edits === void 0
-  });
-}
-function dashboardSaveExecutionArguments(value) {
-  const input2 = checkedDashboardNativeSaveInput(value), pub = input2.publication;
-  assertResourceReleaseIdentity(input2.resourceRelease);
-  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
-  exact(pub.parameters, ["appId"], [], "parameters");
-  text(pub.pluginVersion, "pluginVersion");
-  sha256(pub.manifestHash);
-  sha256(pub.configurationHash);
-  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && input2.nativeFactsHash === dashboardNativeFactsHash, "DashboardSavePublicationMismatch", "publication");
-  const scopes = normalizedScopes(input2.allowedScopes);
-  for (const r of input2.resources)
-    requireValue(scopeAllows(r.relativePath, scopes), "ResourceScopeDenied", r.relativePath);
-  const rebuilt = prepareDashboardSave(input2.definition.construction, input2.resources);
-  requireValue(same8(rebuilt, input2.definition), "DashboardSaveCandidateMismatch", "candidate");
-  return asJson2(rebuilt.request);
-}
-function dashboardSaveResponse(input2, requestHash, rawResponse) {
-  dashboardSaveExecutionArguments(input2);
-  const result = {
-    status: "Unknown",
-    partialReceipts: [],
-    error: {
-      code: "DashboardSaveSaveNotConfirmed",
-      paths: [],
-      source: "Transport",
-      disposition: "manual"
-    }
-  };
-  try {
-    const raw2 = rawResponse, b = object(parseMcpBody(raw2), "response");
-    if (typeof b.Status === "number" || typeof b.Status === "string")
-      result.actualStatus = b.Status;
-    exact(b, ["Status", "Data"], ["Message", "TotalCount"], "response");
-    if (input2.definition.nativeSubmit && raw2.isError !== true && b.Status === 0 && b.Data === true) {
-      const t = input2.target;
-      result.status = "Succeeded";
-      delete result.error;
-      result.receipt = {
-        kind: "DashboardSaveAcknowledgement",
-        source: "CompletedDashboardSaveAndPreservedRequest",
-        applicationId: int64(t.applicationId),
-        listSetId: int64(t.listSetId),
-        appId: t.appId,
-        workspaceId: t.workspaceId,
-        pageId: int64(t.pageId),
-        layoutType: 103,
-        requestHash: sha256(requestHash),
-        responseHash: contentHash(rawResponse),
-        saveContractHash: dashboardSaveContractHash
-      };
-    }
-  } catch {
-  }
-  return deepFreeze({
-    result,
-    dashboardSaveResponse: {
-      kind: "DashboardSaveResponse",
-      rawResponse: structuredClone(rawResponse),
-      responseHash: contentHash(rawResponse)
-    }
-  });
-}
-function validateDashboardSaveResult(input2, requestHash, result) {
-  dashboardSaveExecutionArguments(input2);
-  const r = result.receipt, t = input2.target;
-  requireValue(result.partialReceipts.length === 0 && (!r || r.kind === "DashboardSaveAcknowledgement"), "DashboardSaveReceiptMismatch", "receipt");
-  if (r?.kind === "DashboardSaveAcknowledgement")
-    requireValue(r.source === "CompletedDashboardSaveAndPreservedRequest" && r.layoutType === 103 && r.applicationId === t.applicationId && r.listSetId === t.listSetId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.pageId === t.pageId && r.requestHash === requestHash && r.saveContractHash === dashboardSaveContractHash, "DashboardSaveReceiptMismatch", "receipt");
-  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && r?.kind === "DashboardSaveAcknowledgement", "DashboardSaveReceiptRequired", "result");
-}
-function validateDashboardSaveResponse(input2, requestHash, result, response3) {
-  requireValue(response3, "DashboardSaveResponseRequired", "response");
-  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
-  const rebuilt = dashboardSaveResponse(input2, requestHash, response3.rawResponse);
-  requireValue(same8(result, rebuilt.result) && same8(response3, rebuilt.dashboardSaveResponse), "DashboardSaveResponseMismatch", "response");
-  validateDashboardSaveResult(input2, requestHash, result);
-}
-function validateDashboardSaveParent(input2, own, baseline) {
-  if (input2.operation === "Create")
-    return;
-  const p = input2.definition.construction;
-  requireValue(p.kind === "DashboardSaveUpdate", "DashboardSaveOwnCreateRequired", "construction");
-  exact(p.confirmedCreate, ["stepKey", "attempt", "requestHash"], [], "confirmedCreate");
-  const c = p.confirmedCreate;
-  requireValue(own && own.definition.operation === "Create" && own.definition.objectKind === "Dashboard" && own.definition.stepKey === c.stepKey && own.attempt === c.attempt && own.requestHash === c.requestHash && same8(own.definition.target, input2.target) && same8(own.confirmedIds, [input2.target.pageId]), "DashboardSaveOwnCreateRequired", "parent");
-  if (p.baselineParent) {
-    const b2 = p.baselineParent;
-    exact(b2, ["stepKey", "attempt", "requestHash"], [], "baselineParent");
-    requireValue(baseline && baseline.definition.operation === "Update" && baseline.definition.objectKind === "Dashboard" && baseline.definition.stepKey === b2.stepKey && baseline.attempt === b2.attempt && baseline.requestHash === b2.requestHash && same8(baseline.definition.target, input2.target) && same8(baseline.confirmedIds, [input2.target.pageId]), "DashboardSaveOwnBaselineMismatch", "saved baseline");
-  }
-  const prior = (p.baselineParent ? baseline : own).sourceSchema;
-  requireValue(prior.kind === "NativeDashboardSaveCandidate" && prior.saveContractHash === dashboardSaveContractHash, "DashboardSaveOwnBaselineMismatch", "prior");
-  const b = object(parseMcpBody(p.baselineRead), "baseline"), carrier2 = decodeDashboardCarrier(b.Data, dashboard_native_schema_generated_default.Schema);
-  const projected = structuredClone(carrier2), expected = structuredClone(prior.request.detail);
-  projected.Type = 103;
-  expected.Type = 103;
-  projected.LayoutView ??= null;
-  for (const k of ["Ext1", "Ext3", "Perms"])
-    if (projected[k] === null && expected[k] === void 0)
-      delete projected[k];
-  requireValue(same8(projected, expected), "DashboardSaveOwnBaselineMismatch", "complete baseline");
-}
-function validateDashboardSaveDispatch(input2) {
-  dashboardSaveExecutionArguments(input2);
-  requireValue(input2.definition.nativeSubmit, "DashboardStructuralSaveReceiptUnsupported", "native receipt");
-  const intent = input2.definition.construction.intent;
-  if (intent.create.source !== null && intent.create.page === void 0)
-    requireValue(intent.nativeActionStep === true && intent.stateExpression === "SingleVariable", "DashboardSaveRuntimeShapeUnproven", "intent");
-}
-
-// dist/runtime/data-report-codec.js
-var same9 = (a, b) => {
-  assertJson(a);
-  assertJson(b);
-  return canonicalJson(a) === canonicalJson(b);
-};
-function scheduleProjection(model) {
-  const projected = inactiveReportSchedule();
-  for (const key2 of ["Schedules", "ScheduleTimes"])
-    if (model[key2] !== void 0)
-      projected[key2] = JSON.parse(model[key2]);
-  return projected;
-}
-function projectDataReportBaselineDefinition(carrier2) {
-  const { Model: m, List: l } = carrier2;
-  const parse = (value, path) => JSON.parse(text(value, path));
-  return {
-    datareport: {
-      ID: m.ID,
-      Name: m.Name,
-      Description: m.Description,
-      Status: m.Status,
-      Resource: m.ResourceDraft,
-      Attr: parse(m.Attr, "Model/Attr"),
-      ...scheduleProjection(m)
-    },
-    listInfo: {
-      ListID: l.ListID,
-      Title: l.Title,
-      Description: l.Description,
-      Status: l.Status,
-      Flags: l.Flags,
-      Type: l.Type,
-      IsVerRecord: l.IsVerRecord,
-      HasComment: l.HasComment,
-      IsItemPerm: l.IsItemPerm,
-      LayoutView: parse(l.LayoutView, "List/LayoutView")
-    },
-    fields: carrier2.Fields.map((f) => ({
-      Type: f.Type,
-      DisplayName: f.DisplayName,
-      FieldID: f.FieldID,
-      FieldName: f.FieldName,
-      FieldType: f.FieldType,
-      FieldIndex: f.FieldIndex,
-      InternalName: f.InternalName,
-      IsFilter: f.IsFilter ?? false,
-      IsSystem: f.IsSystem,
-      IsUnique: f.IsUnique,
-      Status: f.Status,
-      Rules: parse(f.Rules, "Fields/Rules")
-    })),
-    views: carrier2.Layouts.map((v) => ({
-      LayoutID: v.LayoutID,
-      Type: v.Type,
-      Title: v.Title,
-      LayoutView: parse(v.LayoutView, "Layouts/LayoutView"),
-      Ext1: parse(v.Ext1, "Layouts/Ext1"),
-      IsDefault: v.IsDefault,
-      IsItemPerm: v.IsItemPerm
-    }))
-  };
-}
-function bindDataReportNativeBaseline(prior, baseline, schema, checkLayoutExtensions = false, optionalSchedule = false) {
-  const d = decodeDataReportCarrier(baseline, schema);
-  const model = { ...d.Model, Resource: d.Model.ResourceDraft };
-  for (const key2 of ["Attr", "Schedules", "ScheduleTimes"])
-    if (d.Model[key2] !== void 0)
-      model[key2] = JSON.parse(text(d.Model[key2], "Model/" + key2));
-  if (optionalSchedule)
-    Object.assign(model, scheduleProjection(d.Model));
-  for (const [key2, value] of Object.entries(prior.datareport))
-    requireValue(Object.hasOwn(model, key2) && same9(model[key2], value), "DataReportNativeBaselineMismatch", "Model/" + key2);
-  for (const [key2, value] of Object.entries(prior.listInfo)) {
-    const nativeValue = key2 === "LayoutView" && typeof d.List[key2] === "string" ? JSON.parse(d.List[key2]) : d.List[key2];
-    requireValue(nativeValue !== void 0 && same9(nativeValue, value), "DataReportNativeBaselineMismatch", "List/" + key2);
-  }
-  requireValue(d.Fields.length === prior.fields.length, "DataReportNativeChildMismatch", "Fields");
-  for (const original of prior.fields) {
-    const matches = d.Fields.filter((f) => f.FieldID === original.FieldID);
-    requireValue(matches.length === 1, "DataReportNativeChildMismatch", "Fields/FieldID");
-    const field = matches[0];
-    for (const key2 of ["FieldName", "FieldType", "FieldIndex", "InternalName", "Type", "DisplayName", "Status", "IsSystem", "IsUnique"])
-      requireValue(field[key2] === original[key2], "DataReportNativeBaselineMismatch", "Fields/" + original.FieldID + "/" + key2);
-    requireValue(same9(JSON.parse(text(field.Rules, "Fields/Rules")), original.Rules), "DataReportNativeBaselineMismatch", "Fields/Rules");
-  }
-  for (const original of prior.views) {
-    const matches = d.Layouts.filter((v) => v.LayoutID === original.LayoutID);
-    requireValue(matches.length === 1, "DataReportNativeChildMismatch", "Layouts/ID");
-    const layout = matches[0];
-    for (const key2 of ["Type", "Title", "IsDefault", "IsItemPerm"])
-      requireValue(layout[key2] === original[key2], "DataReportNativeBaselineMismatch", "Layouts/" + original.LayoutID + "/" + key2);
-    requireValue(same9(JSON.parse(text(layout.LayoutView, "Layouts/LayoutView")), original.LayoutView), "DataReportNativeBaselineMismatch", "Layouts/LayoutView");
-    if (checkLayoutExtensions) {
-      for (const key2 of ["Ext1", "Ext2", "Ext3"])
-        if (original[key2] !== void 0)
-          requireValue(same9(JSON.parse(text(layout[key2], key2)), original[key2]), "DataReportNativeBaselineMismatch", "Layouts/" + key2);
-    }
-  }
-  return d;
-}
-function projectDataReportParent(domain) {
-  const { datareport: model, listInfo: list, fields, views } = domain.definition;
-  return {
-    Model: {
-      ID: model.ID,
-      Name: model.Name,
-      Description: model.Description,
-      Status: model.Status,
-      ResourceDraft: model.Resource,
-      Attr: canonicalJson(model.Attr),
-      Schedules: canonicalJson(model.Schedules),
-      ScheduleTimes: canonicalJson(model.ScheduleTimes),
-      Settings: "{}",
-      Ver: 1
-    },
-    List: { ...list, LayoutView: canonicalJson(list.LayoutView) },
-    Fields: fields.map((f) => ({
-      ListID: list.ListID,
-      FieldID: f.FieldID,
-      FieldName: f.FieldName,
-      FieldType: f.FieldType,
-      FieldIndex: f.FieldIndex,
-      InternalName: f.InternalName,
-      DisplayName: f.DisplayName,
-      Type: f.Type,
-      Status: f.Status,
-      IsSystem: f.IsSystem,
-      IsUnique: f.IsUnique,
-      Rules: canonicalJson(f.Rules)
-    })),
-    Layouts: views.map((v) => ({
-      ListID: list.ListID,
-      LayoutID: v.LayoutID,
-      Type: v.Type,
-      Title: v.Title,
-      IsDefault: v.IsDefault,
-      IsItemPerm: v.IsItemPerm,
-      LayoutView: canonicalJson(v.LayoutView),
-      Ext1: canonicalJson(v.Ext1)
-    }))
-  };
-}
-function projectDataReportGraphUpdate(definition, prior, baseline, schema, scheduleEdited = false) {
-  const detail = bindDataReportNativeBaseline(prior, baseline, schema, true, true);
-  requireValue(detail.Layouts.length === prior.views.length, "DataReportNativeChildMismatch", "Layouts");
-  const next = projectDataReportParent({ definition });
-  for (const key2 of ["Name", "Description"])
-    detail.Model[key2] = next.Model[key2];
-  detail.List.Title = next.List.Title;
-  detail.List.Description = definition.listInfo.Description;
-  detail.List.IsItemPerm = definition.listInfo.IsItemPerm;
-  if (!same9(JSON.parse(prior.datareport.Resource), JSON.parse(definition.datareport.Resource)))
-    detail.Model.ResourceDraft = next.Model.ResourceDraft;
-  for (const key2 of ["Schedules", "ScheduleTimes"]) {
-    if (scheduleEdited && (baseline.Model[key2] === void 0 || !same9(prior.datareport[key2], definition.datareport[key2])))
-      detail.Model[key2] = next.Model[key2];
-  }
-  for (const view of next.Layouts) {
-    const retained3 = detail.Layouts.find((layout) => layout.LayoutID === view.LayoutID);
-    if (!retained3)
-      detail.Layouts.push(view);
-    else {
-      retained3.Title = view.Title;
-      if (!same9(JSON.parse(text(retained3.LayoutView, "LayoutView")), JSON.parse(text(view.LayoutView, "LayoutView"))))
-        retained3.LayoutView = view.LayoutView;
-    }
-  }
-  const remaining = new Map(next.Fields.map((field) => [field.FieldID, field]));
-  for (const field of detail.Fields) {
-    const replacement = remaining.get(field.FieldID);
-    requireValue(replacement, "DataReportGraphBackingFieldChangeUnsupported", field.FieldID);
-    field.DisplayName = replacement.DisplayName;
-    if (!same9(JSON.parse(field.Rules), JSON.parse(replacement.Rules)))
-      field.Rules = replacement.Rules;
-    remaining.delete(field.FieldID);
-  }
-  detail.Fields.push(...remaining.values());
-  return detail;
-}
-function dataReportDraftBaselineDefinition(priorCandidate, baseline, schema) {
-  const prior = priorCandidate.definition;
-  const normalized = inspectDataReportDraftBaseline(baseline, schema), original = object(prior.listInfo.LayoutView, "prior/List/LayoutView"), current = object(JSON.parse(text(normalized.List.LayoutView, "List/LayoutView")), "List/LayoutView");
-  for (const [key2, value] of Object.entries(original))
-    requireValue(Object.hasOwn(current, key2) && same9(value, current[key2]), "DataReportNativeBaselineMismatch", "List/LayoutView/" + key2);
-  for (const [key2, value] of Object.entries(current))
-    if (!Object.hasOwn(original, key2))
-      requireValue(key2 === "IsPublish" && value === true, "DataReportNativeBaselineExtensionUnconfirmed", "List/LayoutView/" + key2);
-  const definition = structuredClone(prior);
-  assertJson(current);
-  definition.listInfo.LayoutView = current;
-  for (const field of definition.fields) {
-    const native = normalized.Fields.find((f) => f.FieldID === field.FieldID);
-    requireValue(native, "DataReportNativeChildMismatch", "Fields");
-    const rules = JSON.parse(text(native.Rules, "Fields/Rules"));
-    if (!same9(rules, field.Rules)) {
-      const row = priorCandidate.matrix.find((m) => m.targetFieldId === field.FieldID), source3 = priorCandidate.source.fields.find((f) => f.FieldID === row?.sourceFieldId);
-      requireValue(field.FieldType === "Decimal" && same9(field.Rules, {}) && source3?.FieldType === "Decimal" && same9(rules, JSON.parse(source3.Rules)) && same9(rules, { displayThousandths: "0", "rounded-to": "0" }), "DataReportNativeBaselineExtensionUnconfirmed", "Fields/Rules");
-      field.Rules = rules;
-    }
-  }
-  bindDataReportNativeBaseline(definition, normalized, schema, true);
-  return definition;
-}
-
-// dist/contracts/native-data-report.generated.js
-var pins3 = {
-  "applicationId": "2115949048789471233",
-  "sourceListId": "2115956900214738944",
-  "sourceFieldIds": [
-    "2118594465856741376",
-    "2118594465856741377"
-  ],
-  "endpoint": "disabled:test-endpoint",
-  "release": {
-    "formatVersion": "1.0",
-    "resourceVersion": "historical-905a892d1a71634a87a69e68bb715c5aca8d165346134973932dcc6597e55f93",
-    "packageSha256": "59c290593dc7aec795b57fe7815aaacacf931c470f4b9bcfd5e4b0fc48e496ea",
-    "manifestSha256": "ab979e1afd6160dc1148098bab61e411daefde3854497ab7f20be60a718d61ea",
-    "sourceRevision": "fe19c4071f1b1bd3623106b7cc61370fb746c2f3",
-    "sdkVersion": "0.1.0",
-    "protocolVersion": "1.0"
-  },
-  "resourceHashes": {
-    "schemas/datareport/schema.json": "b25f5dffcfed5b1cedad516cd6c44516d2b1c245008fe4a03620389db85c1e6f",
-    "schemas/datareport/resource.schema.json": "60cf5979bbe1e70f75d931bb7ca54653148aa95855f5cfae9e46e2f7b0ad8bab",
-    "schemas/datareport/components/datasource.schema.json": "eca56982997a95080bded522ce24c7326538318d04b2822d10c0042a25d8aa6a",
-    "schemas/datareport/components/field-settings.schema.json": "18d68efffd3eef61b79a2ee9e959118c7585adb4714f98a9341e241dff56fe4f",
-    "schemas/datareport/components/data-output.schema.json": "88eceff9ecd79add94d0804aab25fc93bb25ceadb2959c043d763ff1dbc257c2",
-    "schemas/datareport/components/sequence-flow.schema.json": "da2ba52bab4d523da8ff6f66780ffd5f78b7bead476502a8d6f407a424550a12",
-    "schemas/data-filter/schema.json": "9129392d238b0e87fe47b2cafdb409e927b694ec4584d07584dfca7538517d50",
-    "samples/datareport/components/field-settings/select-and-calculate.json": "20a95922130cd8da30cd4f8abe29dee92c9468f4cbbb632a1bbd25f23471507e"
-  },
-  "tools": {
-    "appbuilder_component_contract": {
-      "name": "mcp__yeeflow_mcp__appbuilder_component_contract",
-      "declaration": 'Returns the static JSON payload contract required by appbuilder_component_save for a component type. It does not depend on application data, so it is available when the application has no components.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_contract(args: { componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };\n```',
-      "declarationHash": "5bf64011cb8f07e4979317824ca22098baa3fe00f085aee99e3a0d22be2aae15"
-    },
-    "appbuilder_component_list": {
-      "name": "mcp__yeeflow_mcp__appbuilder_component_list",
-      "declaration": 'Lists components in an application for one component type.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_list(args: { applicationId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: Array<{\n  // Component ID.\n  ID?: string;\n  // Component name.\n  Name?: string | null;\n}> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "2404f23a112f14d7fa91acc73d487d9fb1b39feeaede65943c2d5534d1ff657d"
-    },
-    "appbuilder_list_metadata_get": {
-      "name": "mcp__yeeflow_mcp__appbuilder_list_metadata_get",
-      "declaration": 'Reads Builder metadata, complete field definitions and child object summaries; verifies the list belongs to applicationId. ReadOnly describes definition mutability, not the user\'s effective permission. Does not load child definition bodies.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_metadata_get(args: { applicationId: string; listId: string; }): Promise<CallToolResult<{ Data?: {\n  AppId?: number;\n  Fields?: Array<{ Definition?: { Category?: number; Created?: string; CreatedBy?: string | null; DefaultValue?: string | null; DisplayName?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldID?: string; FieldIndex?: number; FieldName?: string | null; FieldType?: string | null; InternalName?: string | null; IsIndex?: boolean; IsSort?: boolean; IsSystem?: boolean; IsUnique?: boolean; ListID?: string; Modified?: string; ModifiedBy?: string | null; Rules?: string | null; Status?: number; Type?: string | null; } | null; ReadOnly?: boolean; }> | null;\n  IsVerRecord?: boolean;\n  LayoutView?: string | null;\n  ListId?: string | null;\n  ListSetId?: string | null;\n  ObjectIndex?: { Items?: Array<{ IsDefault?: boolean; Kind?: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; MappingID?: string | null; ObjectID?: string; Title?: string | null; Type?: number; Url?: string | null; WorkflowID?: string | null; WorkflowKey?: string | null; }> | null; } | null;\n  // Definition mutability, matching Builder HostService; not a substitute for user permission checks.\n  ReadOnly?: boolean;\n  Title?: string | null;\n  Type?: number;\n  TypeName?: string | null;\n} | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe"
-    },
-    "appbuilder_component_get": {
-      "name": "mcp__yeeflow_mcp__appbuilder_component_get",
-      "declaration": 'Gets the complete definition of one App Builder component. The response data is a JSON object.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_get(args: { applicationId: string; componentId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: unknown; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6"
-    },
-    "appbuilder_component_save": {
-      "name": "mcp__yeeflow_mcp__appbuilder_component_save",
-      "declaration": 'Creates or saves an App Builder component. detail must be a JSON object. For creation, first call appbuilder_component_contract to obtain the type contract; it is available even when no component exists. For updates, first call appbuilder_component_get and preserve fields not being changed. When deleteMissing is true, existing data missing from the submitted component is deleted; the default is false.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_save(args: {\n  applicationId: string;\n  componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService";\n  deleteMissing?: boolean;\n  // Component definition. Fields must be a non-empty array for DataList, Document, FormNewReport, and DataReport.\n  detail: { [key: string]: unknown; };\n}): Promise<CallToolResult<{ Data?: boolean; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "59c84c2f73195266bc71b9a458ec762050b3d7a85571ebd980c217fe04f3dc1a"
-    }
-  },
-  "nativeContractHash": "18be143cf252de2dc70190fb67881349f4ebb835755c5c28fd0d02d36e0853b8",
-  "saveSemantics": {
-    "safeUnpublishedParent": false,
-    "formalIdentityReceipt": false,
-    "refreshObserved": false,
-    "domainToNativeMapping": false,
-    "layoutContent": false
-  }
-};
-var native_data_report_generated_default = pins3;
-
-// dist/contracts/data-report-native-schema.generated.js
-var contract2 = {
-  "Type": "DataReport",
-  "PayloadProperty": "detail",
-  "PayloadType": "DataReportPackageInfo",
-  "Schema": {
-    "Type": "object",
-    "Properties": {
-      "Model": {
-        "Type": "object",
-        "Properties": {
-          "ID": {
-            "Type": "string",
-            "Format": "Int64",
-            "Description": "ID generated using the Snowflake algorithm."
-          },
-          "Name": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Description": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Status": {
-            "Type": "number",
-            "Format": "Int32"
-          },
-          "Attr": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Ver": {
-            "Type": "number",
-            "Format": "Int32"
-          },
-          "Settings": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Schedules": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "ScheduleTimes": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "ResourceDraft": {
-            "Type": "string",
-            "Format": "String"
-          }
-        },
-        "Description": "Data report definition and settings."
-      },
-      "List": {
-        "Type": "object",
-        "Properties": {
-          "ListID": {
-            "Type": "string",
-            "Format": "Int64",
-            "Description": "ID generated using the Snowflake algorithm."
-          },
-          "Title": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Description": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Status": {
-            "Type": "number",
-            "Format": "Int32"
-          },
-          "IsItemPerm": {
-            "Type": "boolean"
-          },
-          "IsVerRecord": {
-            "Type": "boolean"
-          },
-          "HasComment": {
-            "Type": "boolean"
-          },
-          "IconUrl": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "TableCode": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Ext1": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Ext2": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Ext3": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Type": {
-            "Type": "number",
-            "Format": "Int32"
-          },
-          "Flags": {
-            "Type": "number",
-            "Format": "Int32"
-          },
-          "LayoutView": {
-            "Type": "string",
-            "Format": "String"
-          },
-          "Perms": {
-            "Type": "array",
-            "Items": {
-              "Type": "object",
-              "Properties": {
-                "Perm": {
-                  "Type": "number",
-                  "Format": "Int32",
-                  "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage."
-                },
-                "PermType": {
-                  "Type": "number",
-                  "Format": "Int32",
-                  "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group."
-                },
-                "PermObjID": {
-                  "Type": "string",
-                  "Format": "Int64",
-                  "Description": "ID of the permission subject identified by PermType."
-                }
-              }
-            }
-          },
-          "AdvancePerms": {
-            "Type": "array",
-            "Items": {
-              "Type": "object",
-              "Properties": {
-                "Perm": {
-                  "Type": "number",
-                  "Format": "Int32",
-                  "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage, 8 = Create, 16 = Edit, 32 = Delete, 64 = Export, 128 = Import."
-                },
-                "PermType": {
-                  "Type": "number",
-                  "Format": "Int32",
-                  "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group, 999 = Custom field."
-                },
-                "PermObjID": {
-                  "Type": "string",
-                  "Format": "String",
-                  "Description": "ID of the permission subject; use the custom field identifier when PermType is 999."
-                }
-              }
-            }
-          },
-          "Items": {
-            "Type": "object",
-            "AdditionalProperties": {
-              "Type": "object",
-              "AdditionalProperties": {
-                "Type": "string",
-                "Format": "String"
-              }
-            },
-            "Description": 'Initial list data in the format { "itemId": { "fieldName": "fieldValue" } }; complex field values may be JSON strings.'
-          }
-        },
-        "Description": "List definition and settings."
-      },
-      "Fields": {
-        "Type": "array",
-        "Items": {
-          "Type": "object",
-          "Properties": {
-            "ListID": {
-              "Type": "string",
-              "Format": "Int64"
-            },
-            "FieldID": {
-              "Type": "string",
-              "Format": "Int64",
-              "Description": "ID generated using the Snowflake algorithm."
-            },
-            "FieldName": {
-              "Type": "string",
-              "Format": "String",
-              "Description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1."
-            },
-            "FieldType": {
-              "Type": "string",
-              "Format": "String",
-              "Description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime."
-            },
-            "FieldIndex": {
-              "Type": "number",
-              "Format": "Int32",
-              "Description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1."
-            },
-            "DisplayName": {
-              "Type": "string",
-              "Format": "String",
-              "Description": "Unique user-facing field name within the list."
-            },
-            "InternalName": {
-              "Type": "string",
-              "Format": "String",
-              "Description": "Unique field identifier within the list, used by APIs, queries, and mappings."
-            },
-            "Type": {
-              "Type": "string",
-              "Format": "String",
-              "Description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number."
-            },
-            "Status": {
-              "Type": "number",
-              "Format": "Int32"
-            },
-            "Category": {
-              "Type": "number",
-              "Format": "Int32"
-            },
-            "DefaultValue": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "Rules": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "IsSort": {
-              "Type": "boolean"
-            },
-            "IsSystem": {
-              "Type": "boolean"
-            },
-            "IsUnique": {
-              "Type": "boolean"
-            },
-            "Ext1": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "Ext2": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "Ext3": {
-              "Type": "string",
-              "Format": "String"
-            }
-          }
-        },
-        "Description": "Field definitions belonging to the list."
-      },
-      "Layouts": {
-        "Type": "array",
-        "Items": {
-          "Type": "object",
-          "Properties": {
-            "ListID": {
-              "Type": "string",
-              "Format": "Int64"
-            },
-            "LayoutID": {
-              "Type": "string",
-              "Format": "Int64",
-              "Description": "ID generated using the Snowflake algorithm."
-            },
-            "Type": {
-              "Type": "number",
-              "Format": "Int32"
-            },
-            "Title": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "LayoutView": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "Ext1": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "Ext2": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "Ext3": {
-              "Type": "string",
-              "Format": "String"
-            },
-            "IsDefault": {
-              "Type": "boolean"
-            },
-            "IsItemPerm": {
-              "Type": "boolean"
-            },
-            "Perms": {
-              "Type": "array",
-              "Items": {
-                "Type": "object",
-                "Properties": {
-                  "Perm": {
-                    "Type": "number",
-                    "Format": "Int32",
-                    "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage."
-                  },
-                  "PermType": {
-                    "Type": "number",
-                    "Format": "Int32",
-                    "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group."
-                  },
-                  "PermObjID": {
-                    "Type": "string",
-                    "Format": "Int64",
-                    "Description": "ID of the permission subject identified by PermType."
-                  }
-                }
-              }
-            },
-            "LayoutInResources": {
-              "Type": "array",
-              "Items": {
-                "Type": "object",
-                "Properties": {
-                  "ID": {
-                    "Type": "string",
-                    "Format": "Int64",
-                    "Description": "ID generated using the Snowflake algorithm."
-                  },
-                  "RefId": {
-                    "Type": "string",
-                    "Format": "Int64"
-                  },
-                  "Resource": {
-                    "Type": "string",
-                    "Format": "String"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "Description": "Layout definitions belonging to the list."
-      }
-    },
-    "Required": [
-      "Fields"
-    ]
-  }
-};
-var data_report_native_schema_generated_default = contract2;
-
-// dist/runtime/resource-release.js
-import { gunzipSync } from "node:zlib";
-import { createHash as createHash2 } from "node:crypto";
-var resourceDigest = (bytes) => sha256(createHash2("sha256").update(bytes).digest("hex"));
-var canonicalReleaseJson = (value) => canonicalJson(value) + "\n";
-function parseReleaseBytes(packageText, manifestText, lockText) {
-  const pkg = JSON.parse(packageText), manifest = JSON.parse(manifestText), lock = JSON.parse(lockText);
-  requireValue((pkg.formatVersion === "1.0" || pkg.formatVersion === "2.0") && lock.formatVersion === "1.0" && manifest.formatVersion === "1.0", "ReleaseFormatMismatch", "release");
-  requireValue(resourceDigest(packageText) === sha256(lock.packageSha256), "PackageHashMismatch", "release");
-  requireValue(resourceDigest(manifestText) === sha256(lock.manifestSha256), "ManifestHashMismatch", "release");
-  if (pkg.formatVersion === "1.0") {
-    requireValue(canonicalReleaseJson(pkg.manifest) === manifestText, "MixedManifest", "release");
-  } else {
-    requireValue(pkg.manifestSha256 === lock.manifestSha256 && Array.isArray(pkg.blocks) && pkg.blocks.length > 0 && pkg.blocks.length <= 16, "MixedManifest", "release");
-    const files = [];
-    for (const block of pkg.blocks) {
-      requireValue(typeof block === "string", "InvalidResourceBlock", "release");
-      const bytes = Buffer.from(block, "base64");
-      requireValue(bytes.toString("base64") === block, "NonCanonicalBase64", "release");
-      const content = JSON.parse(gunzipSync(bytes, { maxOutputLength: 4 * 1024 * 1024 }).toString("utf8"));
-      requireValue(Array.isArray(content) && content.length > 0, "InvalidResourceBlock", "release");
-      for (const text6 of content) {
-        const file = manifest.files[files.length];
-        requireValue(file && typeof text6 === "string", "PackageFileSetMismatch", "release");
-        files.push({ path: file.path, base64: Buffer.from(text6).toString("base64") });
-      }
-    }
-    pkg.files = files;
-  }
-  requireValue((manifest.environment === "uat" || manifest.environment === "production") && manifest.sdkVersion === "0.1.0" && manifest.protocolVersion === "1.0" && lock.sdkVersion === manifest.sdkVersion && lock.protocolVersion === manifest.protocolVersion, "ReleaseVersionMismatch", "release");
-  requireValue(pkg.formatVersion === (manifest.environment === "production" ? "2.0" : "1.0"), "ReleaseEnvironmentMismatch", "package");
-  requireValue(lock.sourceRevision === manifest.source.revision && /^[a-f0-9]{40}$/.test(lock.sourceRevision), "MixedSourceRevision", "release");
-  requireValue(lock.resourceVersion === manifest.resourceVersion, "MixedResourceVersion", "release");
-  const { resourceVersion, ...material2 } = manifest;
-  requireValue(resourceVersion === manifest.environment + "-" + resourceDigest(canonicalReleaseJson(material2)), "ResourceVersionMismatch", "release");
-  const paths = manifest.files.map((file) => resourcePath(file.path));
-  requireValue(canonicalReleaseJson(paths) === canonicalReleaseJson([...new Set(paths)].sort()), "UnsortedOrDuplicateFiles", "release");
-  requireValue(new Set(paths.map((path) => path.toLowerCase())).size === paths.length, "CaseAlias", "release");
-  requireValue(canonicalReleaseJson(pkg.files.map((file) => file.path)) === canonicalReleaseJson(paths), "PackageFileSetMismatch", "release");
-  const included = new Set(paths);
-  const generatedPaths = /* @__PURE__ */ new Set();
-  const agentDeclarations = /* @__PURE__ */ new Map();
-  for (let i = 0; i < paths.length; i++) {
-    const file = manifest.files[i], encoded = pkg.files[i].base64;
-    requireValue(typeof encoded === "string", "InvalidBase64", file.path);
-    const bytes = Buffer.from(encoded, "base64");
-    requireValue(bytes.toString("base64") === encoded, "NonCanonicalBase64", file.path);
-    requireValue(Number.isSafeInteger(file.length) && bytes.length === file.length, "FileLengthMismatch", file.path);
-    requireValue(resourceDigest(bytes) === sha256(file.sha256), "FileHashMismatch", file.path);
-    for (const ref of file.references)
-      requireValue(included.has(resourcePath(ref.path)), "MissingDependency", ref.path);
-    if (manifest.sourceInventory && file.path.startsWith("agents/") && file.path.endsWith("/definition.json")) {
-      const text6 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-      agentDeclarations.set(file.path, object(JSON.parse(text6), file.path));
-    }
-  }
-  requireValue(manifest.license?.mode === "local-uat-only" && manifest.license.distributionApproved === false, "UnsupportedLicenseMode", "release");
-  for (const agent of manifest.agents) {
-    requireValue(included.has(resourcePath(agent.path)), "MissingAgent", agent.path);
-    for (const schema of agent.modelSchemas) {
-      requireValue(included.has(resourcePath(schema.sourcePath)) && included.has(resourcePath(schema.projectionPath)), "MissingModelSchema", agent.path);
-      generatedPaths.add(schema.projectionPath);
-    }
-  }
-  if (manifest.sourceInventory) {
-    const inventory = manifest.sourceInventory;
-    const resources = inventory.resources;
-    requireValue(Array.isArray(resources) && inventory.files > 0 && resources.length === inventory.files && inventory.agents === manifest.agents.length, "IncompleteSourceInventory", "release");
-    const sourcePaths = resources.map((file) => resourcePath(file.path)), sourceSet = new Set(sourcePaths);
-    requireValue(canonicalReleaseJson(sourcePaths) === canonicalReleaseJson([...sourceSet].sort()), "IncompleteSourceInventory", "release");
-    const filesByPath = new Map(manifest.files.map((file) => [file.path, file]));
-    for (const file of resources) {
-      const packed = filesByPath.get(file.path);
-      requireValue(packed && packed.length === file.length && packed.sha256 === file.sha256, "SourceInventoryMismatch", file.path);
-    }
-    requireValue(resourceDigest(canonicalReleaseJson(resources)) === manifest.source.selectedContentSha256, "SourceInventoryHashMismatch", "release");
-    requireValue(canonicalReleaseJson(sourcePaths.filter((path) => path.startsWith("agents/") && path.endsWith("/definition.json"))) === canonicalReleaseJson(manifest.agents.map((agent) => agent.path).sort()) && new Set(manifest.agents.map((agent) => agent.agentType)).size === manifest.agents.length, "IncompleteAgentInventory", "release");
-    for (const agent of manifest.agents) {
-      const declaration = agentDeclarations.get(agent.path);
-      const resources2 = object(declaration?.resources, agent.path);
-      const scopes = Object.hasOwn(resources2, "allowedResourceScopes") ? resources2.allowedResourceScopes : [];
-      requireValue(declaration?.agentType === agent.agentType && canonicalReleaseJson(scopes) === canonicalReleaseJson(agent.allowedResourceScopes), "AgentSourceMismatch", agent.path);
-    }
-    const summary2 = "prompts/capabilities/control-behavior.generated.md";
-    if (manifest.agents.some((agent) => filesByPath.get(agent.path)?.references.some((ref) => ref.path === summary2 && ref.relation === "provider-control-behavior-summary")))
-      generatedPaths.add(summary2);
-    requireValue(paths.every((path) => sourceSet.has(path) !== generatedPaths.has(path)), "SourceInventoryMismatch", "release files");
-  }
-  return deepFreeze({ manifest, lock, files: pkg.files });
-}
-
-// dist/runtime/compact-resources.js
-async function readReleaseText(name, read3, expectedHash) {
-  const index = await read3(name);
-  if (!index.startsWith('{"resourceParts":')) {
-    requireValue(!expectedHash || resourceDigest(index) === expectedHash, "FileHashMismatch", name);
-    return index;
-  }
-  const { resourceParts, sha256: sha2562, ...published } = JSON.parse(index);
-  requireValue(Number.isInteger(resourceParts) && resourceParts >= 2 && resourceParts <= 128, "InvalidResourceParts", name);
-  const parts = await Promise.all(Array.from({ length: resourceParts }, (_, i) => read3(name + "." + String(i + 1).padStart(3, "0") + ".txt")));
-  const text6 = parts.join("");
-  requireValue((!expectedHash || expectedHash === sha2562) && resourceDigest(text6) === sha2562, "FileHashMismatch", name);
-  if (name.endsWith("release.manifest.json")) {
-    const { source: _source, ...expected } = JSON.parse(text6);
-    requireValue(JSON.stringify(published) === JSON.stringify(expected), "ReleaseIndexMismatch", name);
-  }
-  return text6;
-}
-
-// dist/runtime/resource-catalog.js
-import { performance as performance4 } from "node:perf_hooks";
-
-// dist/runtime/resource-file-cache.js
-import { constants } from "node:fs";
-import { lstat, open, readdir, realpath } from "node:fs/promises";
-import { isAbsolute, resolve, sep } from "node:path";
-import { performance as performance3 } from "node:perf_hooks";
-
-// dist/runtime/observation.js
-import { performance as performance2 } from "node:perf_hooks";
-var ExecutionObservation = class {
-  now;
-  started;
-  stages = [];
-  counters = {};
-  activeStages = 0;
-  constructor(now = () => performance2.now()) {
-    this.now = now;
-    this.started = now();
-  }
-  stage(phase, source3 = "runtime-direct") {
-    const start = this.now();
-    let finished = false;
-    this.activeStages++;
-    return (status, counters = {}) => {
-      requireValue(!finished, "StageAlreadyFinished", phase);
-      for (const [key2, value] of Object.entries(counters))
-        requireValue(Number.isSafeInteger(value) && value >= 0, "InvalidCounter", key2);
-      finished = true;
-      this.activeStages--;
-      const result = { phase, source: source3, status, counters: { ...counters }, durationMs: this.now() - start };
-      this.stages.push(result);
-      for (const [key2, value] of Object.entries(counters))
-        this.counters[key2] = (this.counters[key2] ?? 0) + value;
-      return result;
-    };
-  }
-  summary(status, workload = {}, complete = true) {
-    return structuredClone({
-      durationMs: this.now() - this.started,
-      stages: this.stages,
-      counters: this.counters,
-      workload,
-      complete: complete && this.activeStages === 0,
-      observationSource: "runtime-direct",
-      status
-    });
-  }
-};
-
-// dist/runtime/resource-file-cache.js
-var CatalogTelemetry = class {
-  logger;
-  context;
-  samples = [];
-  observation = new ExecutionObservation();
-  constructor(logger, context2) {
-    this.logger = logger;
-    this.context = context2;
-  }
-  stage(phase) {
-    this.logger?.log({ level: "DEBUG", event: "stage.started", component: "Catalog", ...this.context ? { context: this.context } : {}, phase });
-    return this.observation.stage(phase);
-  }
-  record(sample, counters = {}, finish3) {
-    (finish3 ?? this.observation.stage(sample.phase))("Succeeded", counters);
-    this.samples.push({ ...sample });
-    if (this.samples.length > 128)
-      this.samples.shift();
-    this.logger?.log({
-      level: "DEBUG",
-      event: "stage.finished",
-      component: "Catalog",
-      ...this.context ? { context: this.context } : {},
-      phase: sample.phase,
-      status: "Succeeded",
-      durationMs: sample.durationMs,
-      counters,
-      workload: { records: sample.entries, inputBytes: sample.bytes },
-      details: { cacheSource: sample.cache, bytes: sample.bytes }
-    });
-  }
-  failed(phase, finish3, code = "CatalogReadFailed", counters = {}) {
-    finish3("Failed", counters);
-    this.logger?.log({ level: "ERROR", event: "runtime.error", component: "Catalog", ...this.context ? { context: this.context } : {}, phase, status: "Failed", counters, errorCode: code, retryDisposition: "none" });
-  }
-  measurements() {
-    return structuredClone(this.samples);
-  }
-};
-var fingerprint = (stat2) => [stat2.dev, stat2.ino, stat2.size, stat2.mtimeMs, stat2.ctimeMs, stat2.mode].join(":");
-async function checkedPath(root, path) {
-  requireValue(isAbsolute(root), "AbsoluteRootRequired", "resource");
-  const absolute = resolve(root);
-  requireValue(await realpath(absolute) === absolute && !(await lstat(absolute)).isSymbolicLink(), "ReleaseSymlinkEscape", "resource");
-  let current = absolute;
-  if (path !== void 0) {
-    resourcePath(path);
-    for (const part of path.split("/")) {
-      current = resolve(current, part);
-      requireValue(!(await lstat(current)).isSymbolicLink(), "SymlinkRejected", path);
-    }
-    requireValue((await realpath(current)).startsWith(absolute + sep), "PathEscape", path);
-  }
-  return current;
-}
-var ResourceFileCache = class {
-  telemetry;
-  maxEntries;
-  maxBytes;
-  entries = /* @__PURE__ */ new Map();
-  inFlight = /* @__PURE__ */ new Map();
-  bytes = 0;
-  // Keep a complete resource publication and its manifest resident during scoped batch reads.
-  constructor(telemetry = new CatalogTelemetry(), maxEntries = 128, maxBytes = 32 * 1024 * 1024) {
-    this.telemetry = telemetry;
-    this.maxEntries = maxEntries;
-    this.maxBytes = maxBytes;
-    requireValue(Number.isSafeInteger(maxEntries) && maxEntries >= 0 && Number.isSafeInteger(maxBytes) && maxBytes >= 0, "InvalidCacheBounds", "resource");
-  }
-  evict(key2) {
-    const entry = this.entries.get(key2);
-    if (entry)
-      this.bytes -= entry.length;
-    this.entries.delete(key2);
-  }
-  occupancy() {
-    return { entries: this.entries.size, bytes: this.bytes };
-  }
-  async read(request) {
-    const { root, relativePath, namespace, authorize, signal, expectedHash, expectedLength } = request;
-    authorize();
-    signal?.throwIfAborted();
-    resourcePath(relativePath);
-    const key2 = JSON.stringify([resolve(root), namespace, relativePath]);
-    const started = performance3.now(), finish3 = this.telemetry.stage("read");
-    let cache = "miss", physicalReads = 0;
-    let ownedFlight;
-    try {
-      const path = await checkedPath(root, relativePath), before = await lstat(path), signature = fingerprint(before);
-      requireValue(before.isFile() && (before.mode & 292) !== 0, "UnreadableResource", relativePath);
-      const previous = this.entries.get(key2);
-      let value;
-      if (previous?.signature === signature) {
-        cache = "hit";
-        value = previous;
-        this.entries.delete(key2);
-        this.entries.set(key2, previous);
-      } else {
-        cache = previous ? "refresh" : "miss";
-        this.evict(key2);
-        const flightKey = key2 + signature;
-        let flight = this.inFlight.get(flightKey);
-        if (flight)
-          cache = "reuse";
-        else {
-          flight = (async () => {
-            const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
-            try {
-              requireValue(fingerprint(await handle.stat()) === signature, "FileChangedDuringRead", relativePath);
-              physicalReads++;
-              const bytes = await handle.readFile();
-              requireValue(fingerprint(await handle.stat()) === signature && fingerprint(await lstat(await checkedPath(root, relativePath))) === signature, "FileChangedDuringRead", relativePath);
-              const content = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
-              return { content, contentHash: resourceDigest(bytes), length: bytes.length, signature };
-            } finally {
-              await handle.close();
-            }
-          })();
-          this.inFlight.set(flightKey, flight);
-          ownedFlight = { key: flightKey, value: flight };
-        }
-        value = await flight;
-      }
-      signal?.throwIfAborted();
-      requireValue(fingerprint(await lstat(await checkedPath(root, relativePath))) === value.signature, "FileChangedDuringRead", relativePath);
-      requireValue(expectedHash === void 0 || value.contentHash === expectedHash, "FileHashMismatch", relativePath);
-      requireValue(expectedLength === void 0 || value.length === expectedLength, "FileLengthMismatch", relativePath);
-      if (!this.entries.has(key2) && value.length <= this.maxBytes && this.maxEntries > 0) {
-        requireValue(fingerprint(await lstat(await checkedPath(root, relativePath))) === value.signature, "FileChangedDuringRead", relativePath);
-        if (!this.entries.has(key2)) {
-          while (this.entries.size >= this.maxEntries || this.bytes + value.length > this.maxBytes)
-            this.evict(this.entries.keys().next().value);
-          this.entries.set(key2, value);
-          this.bytes += value.length;
-        }
-      }
-      const durationMs = performance3.now() - started;
-      this.telemetry.record({ phase: "read", durationMs, entries: 1, bytes: value.length, cache }, {
-        fileReads: physicalReads,
-        cacheHits: cache === "hit" ? 1 : 0,
-        cacheMisses: cache === "miss" || cache === "refresh" ? 1 : 0,
-        cacheRefreshes: cache === "refresh" ? 1 : 0,
-        reuses: cache === "reuse" ? 1 : 0
-      }, finish3);
-      return { content: value.content, contentHash: value.contentHash, length: value.length, cache, durationMs };
-    } catch (error2) {
-      this.evict(key2);
-      this.telemetry.failed("read", finish3, "CatalogReadFailed", { fileReads: physicalReads });
-      throw error2;
-    } finally {
-      if (ownedFlight && this.inFlight.get(ownedFlight.key) === ownedFlight.value)
-        this.inFlight.delete(ownedFlight.key);
-    }
-  }
-  /** Fresh directory inventory; no cached listing masks additions/deletions. No file contents are read. */
-  async list(root, prefix2, authorize, signal) {
-    authorize();
-    signal?.throwIfAborted();
-    if (prefix2)
-      resourcePath(prefix2);
-    const start = await checkedPath(root, prefix2 || void 0), paths = [];
-    const walk = async (directory, path) => {
-      for (const entry of await readdir(directory, { withFileTypes: true })) {
-        signal?.throwIfAborted();
-        requireValue(!entry.isSymbolicLink(), "SymlinkRejected", path);
-        const child3 = path ? path + "/" + entry.name : entry.name;
-        if (entry.isDirectory())
-          await walk(await checkedPath(root, child3), child3);
-        else {
-          requireValue(entry.isFile(), "UnsupportedResourceFile", child3);
-          paths.push(resourcePath(child3));
-        }
-      }
-    };
-    await walk(start, prefix2);
-    return paths.sort();
-  }
-};
-
-// dist/runtime/resource-catalog.js
-var parseDocumentJson = (text6) => JSON.parse(text6.charCodeAt(0) === 65279 ? text6.slice(1) : text6);
-var BoundedCache = class {
-  maxEntries;
-  maxBytes;
-  values = /* @__PURE__ */ new Map();
-  bytes = 0;
-  constructor(maxEntries = 32, maxBytes = 4 * 1024 * 1024) {
-    this.maxEntries = maxEntries;
-    this.maxBytes = maxBytes;
-  }
-  get(key2) {
-    const entry = this.values.get(key2);
-    if (!entry)
-      return void 0;
-    this.values.delete(key2);
-    this.values.set(key2, entry);
-    return entry.value;
-  }
-  set(key2, value, bytes) {
-    if (bytes > this.maxBytes)
-      return;
-    const previous = this.values.get(key2);
-    if (previous) {
-      this.bytes -= previous.bytes;
-      this.values.delete(key2);
-    }
-    while (this.values.size >= this.maxEntries || this.bytes + bytes > this.maxBytes) {
-      const first = this.values.keys().next().value, entry = this.values.get(first);
-      this.values.delete(first);
-      this.bytes -= entry.bytes;
-    }
-    this.values.set(key2, { value, bytes });
-    this.bytes += bytes;
-  }
-};
-var LocalResourceCatalog = class {
-  lock;
-  fileCache;
-  release;
-  // Only the two immutable release payloads use this index. Every hit rechecks each
-  // file through the authorized cache, without rebuilding multi-MiB JSON strings.
-  verifiedParts = /* @__PURE__ */ new Map();
-  documents = new BoundedCache(64);
-  parsed = new BoundedCache();
-  compiled = new BoundedCache();
-  compiling = /* @__PURE__ */ new Map();
-  compilerIds = /* @__PURE__ */ new WeakMap();
-  compilerCount = 0;
-  releaseDirectory;
-  constructor(options) {
-    requireValue(options.lock.formatVersion === "1.0" && options.lock.sdkVersion === "0.1.0" && options.lock.protocolVersion === "1.0" && /^(?:uat|production)-[a-f0-9]{64}$/.test(options.lock.resourceVersion), "ReleaseVersionMismatch", "lock");
-    sha256(options.lock.packageSha256);
-    sha256(options.lock.manifestSha256);
-    this.releaseDirectory = options.releaseDirectory;
-    this.lock = deepFreeze(structuredClone(options.lock));
-    this.fileCache = options.fileCache ?? new ResourceFileCache();
-  }
-  /** Integrity check only; returns no scoped resource content. */
-  async verifyRelease(signal) {
-    await this.#verified(() => {
-    }, signal);
-    signal?.throwIfAborted();
-  }
-  /** Fixed publication metadata for trusted service preparation; this does not grant searchable scopes. */
-  async getReleaseManifest(signal) {
-    const release = await this.#verified(() => {
-    }, signal);
-    signal?.throwIfAborted();
-    return release.manifest;
-  }
-  /** New preparation against a local Builder root must match all current source bytes.
-   * Restore paths deliberately use only the original immutable publication. */
-  async verifyCurrentSource(resourceRoot, signal) {
-    const manifest = await this.getReleaseManifest(signal), inventory = manifest.sourceInventory?.resources;
-    requireValue(inventory, "CompleteCurrentResourcePublicationRequired", "resources");
-    const list = async () => (await this.fileCache.list(resourceRoot, "", () => {
-    }, signal)).filter((path) => ![".gitkeep", ".ds_store"].includes(path.split("/").at(-1).toLowerCase()));
-    const expected = inventory.map((file) => file.path);
-    requireValue(canonicalReleaseJson(await list()) === canonicalReleaseJson(expected), "ResourceSourceOutOfDate", "resources inventory");
-    for (const file of inventory) {
-      const current = await this.fileCache.read({
-        root: resourceRoot,
-        relativePath: file.path,
-        namespace: "current-source",
-        authorize: () => {
-        },
-        ...signal ? { signal } : {}
-      });
-      requireValue(current.length === file.length && current.contentHash === file.sha256, "ResourceSourceOutOfDate", file.path);
-    }
-    requireValue(canonicalReleaseJson(await list()) === canonicalReleaseJson(expected), "ResourceSourceChangedDuringCheck", "resources inventory");
-  }
-  async #verified(authorize, signal) {
-    authorize();
-    signal?.throwIfAborted();
-    const root = this.releaseDirectory, namespace = this.lock.resourceVersion;
-    try {
-      const lock = await this.fileCache.read({
-        root,
-        namespace,
-        relativePath: "lock.json",
-        authorize,
-        expectedHash: resourceDigest(canonicalReleaseJson(this.lock)),
-        ...signal ? { signal } : {}
-      });
-      const readFile4 = (relativePath) => this.fileCache.read({ root, namespace, relativePath, authorize, ...signal ? { signal } : {} });
-      const readReleaseFile = async (name, hash2) => {
-        const file = await readFile4(name);
-        if (file.contentHash === hash2)
-          return file;
-        const previous = this.release && this.verifiedParts.get(name);
-        if (previous && previous.indexHash === file.contentHash) {
-          await Promise.all([...previous.parts].map(async ([path, digest3]) => {
-            requireValue((await readFile4(path)).contentHash === digest3, "FileHashMismatch", path);
-          }));
-          return void 0;
-        }
-        const parts = /* @__PURE__ */ new Map();
-        const content = await readReleaseText(name, async (path) => {
-          if (path === name)
-            return file.content;
-          const part = await readFile4(path);
-          parts.set(path, part.contentHash);
-          return part.content;
-        }, hash2);
-        this.verifiedParts.set(name, { indexHash: file.contentHash, parts });
-        return { content, length: Buffer.byteLength(content) };
-      };
-      const manifest = await readReleaseFile("manifest.json", this.lock.manifestSha256);
-      const pkg = await readReleaseFile("package.json", this.lock.packageSha256);
-      if (!this.release) {
-        const start = performance4.now(), finish3 = this.fileCache.telemetry.stage("build");
-        try {
-          requireValue(pkg && manifest, "FileChangedDuringRead", "release");
-          this.release = parseReleaseBytes(pkg.content, manifest.content, lock.content);
-          this.fileCache.telemetry.record({
-            phase: "build",
-            durationMs: performance4.now() - start,
-            entries: this.release.files.length,
-            bytes: pkg.length,
-            cache: "verified-release-miss"
-          }, { initializations: 1 }, finish3);
-        } catch (error2) {
-          this.fileCache.telemetry.failed("build", finish3, "ReleaseVerificationFailed");
-          throw error2;
-        }
-      }
-      return this.release;
-    } catch (error2) {
-      this.release = void 0;
-      throw error2;
-    }
-  }
-  permission(path, scopes) {
-    resourcePath(path);
-    const normalized = normalizedScopes(scopes);
-    return () => requireValue(catalogKind(path) && scopeAllows(path, normalized), "ResourceScopeDenied", path);
-  }
-  file(release, path) {
-    const file = release.manifest.files.find((file2) => file2.path === resourcePath(path));
-    requireValue(file, "MissingResource", path);
-    return file;
-  }
-  index(file) {
-    return deepFreeze({
-      relativePath: file.path,
-      kind: catalogKind(file.path) ?? (file.path.startsWith("prompts/") ? "Prompt" : "Schema"),
-      contentHash: sha256(file.sha256),
-      length: file.length,
-      domain: file.domain
-    });
-  }
-  document(release, path) {
-    const file = this.file(release, path), key2 = file.path + ":" + file.sha256;
-    const start = performance4.now(), finish3 = this.fileCache.telemetry.stage("read");
-    const existing = this.documents.get(key2);
-    if (existing) {
-      this.fileCache.telemetry.record({ phase: "read", durationMs: performance4.now() - start, entries: 1, bytes: existing.length, cache: "document-hit" }, { cacheHits: 1 }, finish3);
-      return existing;
-    }
-    try {
-      const encoded = release.files.find((entry) => entry.path === path);
-      const bytes = Buffer.from(encoded.base64, "base64");
-      requireValue(bytes.length === file.length && resourceDigest(bytes) === file.sha256, "FileHashMismatch", path);
-      const content = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
-      const decoded = content.charCodeAt(0) === 65279 ? content.slice(1) : content;
-      requireValue(!isBuilderWhitespace(decoded), "EmptyResource", path);
-      const document = deepFreeze({ ...this.index(file), content });
-      this.documents.set(key2, document, bytes.length);
-      this.fileCache.telemetry.record({ phase: "read", durationMs: performance4.now() - start, entries: 1, bytes: document.length, cache: "document-miss" }, { cacheMisses: 1 }, finish3);
-      return document;
-    } catch (error2) {
-      this.fileCache.telemetry.failed("read", finish3, "ResourceDecodeFailed");
-      throw error2;
-    }
-  }
-  page(entries, page) {
-    const offset = page.offset ?? 0, limit = page.limit ?? entries.length;
-    requireValue(Number.isSafeInteger(offset) && offset >= 0 && Number.isSafeInteger(limit) && limit >= 0 && (limit > 0 || entries.length === 0), "InvalidIndexPage", "catalog");
-    const end = Math.min(entries.length, offset + limit);
-    const start = performance4.now(), finish3 = this.fileCache.telemetry.stage("build");
-    const result = deepFreeze({ entries: entries.slice(offset, end), total: entries.length, ...end < entries.length ? { nextOffset: end } : {} });
-    this.fileCache.telemetry.record({
-      phase: "build",
-      durationMs: performance4.now() - start,
-      entries: result.entries.length,
-      bytes: Buffer.byteLength(canonicalReleaseJson(result)),
-      cache: "manifest-index"
-    }, {}, finish3);
-    return result;
-  }
-  async get(path, scopes, signal) {
-    const release = await this.#verified(this.permission(path, scopes), signal);
-    return this.document(release, path);
-  }
-  /** Exact Provider preload binding. Does not grant access to adjacent Catalog paths. */
-  async getAgentPreload(agentType, pathInput, signal) {
-    const path = resourcePath(pathInput);
-    const release = await this.#verified(() => {
-    }, signal);
-    const agent = this.agent(release, agentType);
-    if (!catalogKind(path) || !this.file(release, agent.path).references.some((ref) => ref.relation === "preload" && ref.path === path))
-      return void 0;
-    return this.document(release, path);
-  }
-  builderDocument(release, path, validateSchema = true, allowEmpty = false) {
-    let document;
-    try {
-      document = this.document(release, path);
-    } catch (error2) {
-      if (!(error2 instanceof ProtocolError) || error2.code !== "EmptyResource")
-        throw error2;
-      if (!allowEmpty)
-        throw new Error("AI Builder resource '".concat(path, "' is empty."));
-      const file = this.file(release, path), encoded = release.files.find((file2) => file2.path === path);
-      document = { ...this.index(file), content: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.from(encoded.base64, "base64")) };
-    }
-    const content = document.content.charCodeAt(0) === 65279 ? document.content.slice(1) : document.content;
-    if (!allowEmpty && isBuilderWhitespace(content))
-      throw new Error("AI Builder resource '".concat(path, "' is empty."));
-    if (validateSchema && document.kind === "Schema" && JSON.parse(content) === null)
-      throw new Error("Schema '".concat(path, "' is empty."));
-    return deepFreeze({
-      kind: document.kind,
-      relativePath: path,
-      mediaType: document.kind === "Schema" ? "application/schema+json" : path.toLowerCase().endsWith(".json") ? "application/json" : "text/markdown",
-      content,
-      contentHash: resourceDigest(content)
-    });
-  }
-  /** Native nullable content contract, with authorization before cache/package I/O. */
-  async getBuilderResource(pathInput, scopesInput, signal) {
-    const path = builderResourcePath(pathInput), scopes = [...scopesInput];
-    if (!catalogKind(path) || !builderScopeAllows(path, scopes))
-      return null;
-    const release = await this.#verified(() => requireValue(builderScopeAllows(path, scopes), "ResourceScopeDenied", path), signal);
-    const file = release.manifest.files.find((file2) => ordinalIgnoreCaseKey(file2.path) === ordinalIgnoreCaseKey(path));
-    if (!file)
-      return null;
-    const document = this.builderDocument(release, file.path);
-    return deepFreeze({ ...document, relativePath: path });
-  }
-  /** Native list returns authorized document contents below a directory, rather than index paging. */
-  async listBuilderResources(prefixInput, scopesInput, signal) {
-    const prefix2 = builderResourcePath(prefixInput), scopes = [...scopesInput];
-    if (!scopes.length)
-      return [];
-    const release = await this.#verified(() => {
-    }, signal), normalized = ordinalIgnoreCaseKey(prefix2 + "/");
-    const documents = release.manifest.files.filter((file) => ordinalIgnoreCaseKey(file.path).startsWith(normalized) && catalogKind(file.path) && builderScopeAllows(file.path, scopes) && (catalogKind(file.path) !== "Schema" || file.path.toLowerCase().endsWith(".json"))).map((file) => {
-      signal?.throwIfAborted();
-      return this.builderDocument(release, file.path);
-    });
-    return deepFreeze(documents);
-  }
-  /** Native search retains Source scoring, decoded text and the 1..10 clamp. */
-  async searchBuilderResources(query, scopesInput, maxResults = 5, signal) {
-    requireValue(typeof query === "string", "InvalidQuery", "catalog");
-    if (isBuilderWhitespace(query))
-      throw new Error("The value cannot be an empty string or composed entirely of whitespace. (Parameter 'query')");
-    requireValue(Number.isInteger(maxResults) && maxResults >= -2147483648 && maxResults <= 2147483647, "InvalidSearchResultLimit", "maxResults");
-    const scopes = [...scopesInput];
-    if (!scopes.length)
-      return [];
-    const release = await this.#verified(() => {
-    }, signal);
-    const documents = release.manifest.files.filter((file) => catalogKind(file.path) && builderScopeAllows(file.path, scopes)).map((file) => {
-      signal?.throwIfAborted();
-      return { ...this.builderDocument(release, file.path, false, true), length: file.length, domain: file.domain };
-    });
-    return deepFreeze(rankBuilderResourceDocuments(query, documents).slice(0, Math.max(1, Math.min(10, maxResults))));
-  }
-  async list(prefix2, scopes, signal, page = {}) {
-    page = { ...page };
-    if (prefix2 !== "")
-      resourcePath(prefix2);
-    const allowed = normalizedScopes(scopes);
-    const release = await this.#verified(() => requireValue(allowed.length > 0, "ResourceScopeDenied", prefix2), signal);
-    const entries = release.manifest.files.filter((file) => (prefix2 === "" || file.path === prefix2 || file.path.startsWith(prefix2 + "/")) && catalogKind(file.path) && scopeAllows(file.path, allowed) && (catalogKind(file.path) !== "Schema" || file.path.endsWith(".json"))).map((file) => this.index(file));
-    return this.page(entries, page);
-  }
-  /** Search authorized verified content with Builder's ranking; index paging remains available. */
-  async search(query, scopes, signal, page = {}) {
-    requireValue(typeof query === "string" && query.trim(), "InvalidQuery", "catalog");
-    page = { ...page };
-    const allowed = normalizedScopes(scopes);
-    const release = await this.#verified(() => requireValue(allowed.length > 0, "ResourceScopeDenied", "search"), signal);
-    const documents = release.manifest.files.filter((file) => catalogKind(file.path) && scopeAllows(file.path, allowed)).map((file) => {
-      signal?.throwIfAborted();
-      return this.document(release, file.path);
-    });
-    const results = rankBuilderResourceDocuments(query, documents).map((result) => ({
-      ...this.index(this.file(release, result.relativePath)),
-      snippet: result.snippet,
-      score: result.score
-    }));
-    signal?.throwIfAborted();
-    return this.page(results, page);
-  }
-  /** Unicode code-point offsets permit complete reconstruction without splitting a character. */
-  async getSegment(path, scopes, offset = 0, characters = 4096, signal) {
-    requireValue(Number.isSafeInteger(offset) && offset >= 0 && Number.isSafeInteger(characters) && characters > 0, "InvalidSegment", path);
-    const document = await this.get(path, scopes, signal), text6 = Array.from(document.content), end = Math.min(text6.length, offset + characters);
-    const index = { relativePath: document.relativePath, contentHash: document.contentHash, length: document.length, kind: document.kind, domain: document.domain };
-    return {
-      ...index,
-      content: text6.slice(offset, end).join(""),
-      totalCharacters: text6.length,
-      ...end < text6.length ? { nextOffset: end } : {}
-    };
-  }
-  agent(release, agentType) {
-    const agent = release.manifest.agents.find((agent2) => agent2.agentType === agentType);
-    requireValue(agent, "MissingAgentBinding", agentType);
-    return agent;
-  }
-  async resolveInstruction(agentType, signal) {
-    requireValue(typeof agentType === "string" && agentType.length > 0, "MissingAgentBinding", "agent");
-    const release = await this.#verified(() => {
-      if (this.release)
-        this.agent(this.release, agentType);
-    }, signal), agent = this.agent(release, agentType);
-    const definition = object(parseDocumentJson(this.document(release, agent.path).content), agent.path);
-    const binding = object(definition.resources, agent.path + ".resources");
-    const refs = this.file(release, agent.path).references;
-    const paths = refs.filter((ref) => ref.relation === "provider-common-injection" || ref.relation === "provider-todos");
-    paths.push({ path: String(binding.instructionPath), relation: "instruction" });
-    for (const path of binding.instructionResourcePaths ?? [])
-      paths.push({ path, relation: "instructionResourcePaths" });
-    for (const ref of refs.filter((ref2) => ref2.relation === "provider-control-behavior-summary"))
-      paths.push({ path: ref.path, relation: ref.relation });
-    const seen = /* @__PURE__ */ new Set();
-    const fragments = paths.filter((item) => {
-      if (seen.has(item.path))
-        return false;
-      seen.add(item.path);
-      return true;
-    }).map((item) => {
-      requireValue(refs.some((ref) => ref.path === item.path && ref.relation === item.relation), "UnboundInstruction", item.path);
-      return { relation: item.relation, document: this.document(release, item.path) };
-    });
-    const preloads = (binding.preloadedResourcePaths ?? []).map((path) => {
-      requireValue(refs.some((ref) => ref.path === path && ref.relation === "preload"), "UnboundPreload", path);
-      return this.index(this.file(release, path));
-    });
-    const exposure = definition.toolExposure;
-    let toolExposure;
-    if (exposure && exposure.enabled !== false) {
-      const path = builderResourcePath(exposure.inputSchemaPath);
-      requireValue(refs.some((ref) => ref.path === path && ref.relation === "tool-input-schema"), "UnboundToolInputSchema", path);
-      const document = this.document(release, path), inputSchemaJson = document.content.charCodeAt(0) === 65279 ? document.content.slice(1) : document.content;
-      const schema = object(parseDocumentJson(inputSchemaJson), path);
-      requireValue(schema.type === "object", "AgentToolInputSchemaMustBeObject", path);
-      toolExposure = {
-        enabled: true,
-        name: exposure.name,
-        displayName: exposure.displayName,
-        description: exposure.description,
-        inputSchemaPath: path,
-        inputSchemaJson,
-        inputSchemaHash: resourceDigest(inputSchemaJson)
-      };
-    }
-    return deepFreeze({
-      agentType,
-      role: String(binding.role),
-      allowedScopes: agent.allowedResourceScopes,
-      fragments,
-      preloads,
-      binding: {
-        source: this.index(this.file(release, agent.path)),
-        outputMode: String(definition.outputMode),
-        artifactType: String(definition.outputArtifactType),
-        schemaVersion: String(definition.outputSchemaVersion),
-        toolNames: definition.toolNames ?? [],
-        ...toolExposure ? { exposedTool: toolExposure.name, toolExposure } : {},
-        children: (definition.childAgents ?? []).filter((child3) => child3.enabled !== false).map((child3) => child3.agentType),
-        modelRoles: agent.modelSchemas.map((schema) => schema.role)
-      }
-    });
-  }
-  /** Native rendering, separate from Host routing/profile adaptation. Schema projection text retains this publication's identity. */
-  async resolveBuilderInstructions(agentType, signal) {
-    const snapshot = await this.resolveBuilderSnapshot(agentType, signal);
-    return { instructions: snapshot.instructions, stateBackedInstructions: snapshot.stateBackedInstructions };
-  }
-  /** Native Provider snapshot from one fixed publication; independent of Host profile adaptation. */
-  async resolveBuilderSnapshot(agentType, signal) {
-    const release = await this.#verified(() => {
-      if (this.release)
-        this.agent(this.release, agentType);
-    }, signal);
-    const agent = this.agent(release, agentType), declaration = this.document(release, agent.path);
-    const definition = object(parseDocumentJson(declaration.content), agent.path), binding = object(definition.resources, "resources");
-    requireValue(binding.instructionResourceProjection == null, "UnsupportedInstructionProjection", agent.path);
-    const refs = this.file(release, agent.path).references;
-    const paths = /* @__PURE__ */ new Map();
-    const add = (path, kind) => {
-      resourcePath(path);
-      paths.set(ordinalIgnoreCaseKey(path), { path, kind });
-    };
-    for (const ref of refs.filter((ref2) => ["provider-common-injection", "provider-todos"].includes(ref2.relation)))
-      add(ref.path, "Prompt");
-    add(binding.instructionPath, "Prompt");
-    for (const role of ["outcome", "plan", "result"]) {
-      const model = agent.modelSchemas.find((schema) => schema.role === role);
-      if (model)
-        add(model.sourcePath, "Schema");
-    }
-    for (const path of binding.preloadedResourcePaths ?? []) {
-      const kind = catalogKind(path);
-      requireValue(kind, "UnsupportedPreload", path);
-      add(path, kind);
-    }
-    const preloads = new Set((binding.preloadedResourcePaths ?? []).map(ordinalIgnoreCaseKey));
-    for (const path of binding.instructionResourcePaths ?? [])
-      if (!preloads.has(ordinalIgnoreCaseKey(path))) {
-        add(path, "Prompt");
-        preloads.add(ordinalIgnoreCaseKey(path));
-      }
-    for (const ref of refs.filter((ref2) => ref2.relation === "provider-control-behavior-summary"))
-      add(ref.path, "Prompt");
-    const schemaJson = /* @__PURE__ */ new Map();
-    for (const role of ["plan", "result", "outcome"]) {
-      const model = agent.modelSchemas.find((schema) => schema.role === role);
-      if (!model)
-        continue;
-      const dependencies = /* @__PURE__ */ new Set();
-      const collect = (path) => {
-        if (dependencies.has(path))
-          return;
-        dependencies.add(path);
-        for (const ref of this.file(release, path).references)
-          if (ref.relation === "$ref")
-            collect(ref.path);
-      };
-      collect(model.sourcePath);
-      const available = [...dependencies].map((path) => ({ relativePath: path, content: this.document(release, path).content }));
-      const projected = projectProviderSchema(model.sourcePath, available);
-      for (const path of projected.resourcePaths)
-        if (!paths.has(ordinalIgnoreCaseKey(path)))
-          add(path, "Schema");
-      schemaJson.set(role, projected.schemaJson);
-    }
-    const documents = [...paths.values()].map(({ path, kind }) => {
-      const document = this.document(release, path);
-      const content = document.content.charCodeAt(0) === 65279 ? document.content.slice(1) : document.content;
-      requireValue(!isBuilderWhitespace(content), "EmptyResource", path);
-      return { ...document, kind, content };
-    });
-    const instructions = buildBuilderInstructions({
-      role: binding.role,
-      instructionPath: binding.instructionPath,
-      instructionResourcePaths: binding.instructionResourcePaths ?? [],
-      preloadedResourcePaths: binding.preloadedResourcePaths ?? [],
-      toolNames: definition.toolNames ?? [],
-      includeSharedExecutionInstructions: binding.includeSharedExecutionInstructions !== false
-    }, documents, schemaJson.get("outcome") ?? null);
-    const resources = documents.sort((a, b) => a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0).map((document) => ({
-      kind: document.kind,
-      relativePath: document.relativePath,
-      mediaType: document.kind === "Schema" ? "application/schema+json" : document.relativePath.toLowerCase().endsWith(".json") ? "application/json" : "text/markdown",
-      content: document.content.charCodeAt(0) === 65279 ? document.content.slice(1) : document.content,
-      contentHash: resourceDigest(document.content.charCodeAt(0) === 65279 ? document.content.slice(1) : document.content)
-    }));
-    signal?.throwIfAborted();
-    return deepFreeze({
-      snapshotId: resourceDigest(resources.map((document) => document.relativePath + "|" + document.contentHash).join("\n")),
-      agentType,
-      ...instructions,
-      planSchemaJson: schemaJson.get("plan") ?? null,
-      outputSchemaJson: schemaJson.get("outcome") ?? null,
-      resultSchemaJson: schemaJson.get("result") ?? null,
-      resources
-    });
-  }
-  async resolveSchema(requestInput, scopes, signal) {
-    const request = { ...requestInput };
-    let release, path, sourcePath;
-    if (request.usage === "original") {
-      path = sourcePath = resourcePath(request.relativePath);
-      release = await this.#verified(this.permission(path, scopes), signal);
-      requireValue(catalogKind(path) === "Schema", "NotSchema", path);
-    } else if (request.usage === "filter-output") {
-      requireValue(["ListLayoutAgent", "FilterPlanningAgent"].includes(request.agentType), "UnboundHardValidator", "agentType");
-      release = await this.#verified(() => {
-      }, signal);
-      this.agent(release, request.agentType);
-      const binding = release.manifest.filterEmbedding;
-      requireValue(binding.sourcePath === "schemas/data-filter/schema.json" && binding.consumerPath === "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/Filter/FilterMutationEngine.cs" && binding.logicalName === "Akmii.AIBuilder.Engine.Resources.DataFilterSchema.json" && release.manifest.schemaUsage.hardValidator.some((entry) => entry.sourcePath === binding.sourcePath && entry.consumerPath === binding.consumerPath), "UnboundHardValidator", "filter-output");
-      path = sourcePath = binding.sourcePath;
-    } else {
-      requireValue(request.usage === "model", "InvalidSchemaUsage", "schema");
-      normalizedScopes(scopes);
-      release = await this.#verified(() => {
-        if (this.release)
-          this.agent(this.release, request.agentType);
-      }, signal);
-      const model = this.agent(release, request.agentType).modelSchemas.find((schema) => schema.role === request.role);
-      requireValue(model, "MissingModelSchema", request.agentType);
-      path = model.projectionPath;
-      sourcePath = model.sourcePath;
-    }
-    const document = this.document(release, path), key2 = document.contentHash;
-    let json25 = this.parsed.get(key2);
-    if (json25 === void 0) {
-      json25 = deepFreeze(parseDocumentJson(document.content));
-      this.parsed.set(key2, json25, document.length);
-    }
-    const embedded = release.manifest.schemaUsage.hardValidator.find((schema) => schema.sourcePath === sourcePath);
-    return deepFreeze({
-      usage: request.usage === "original" && path.startsWith("schemas/datalist/layout/") ? "layout-metadata" : request.usage,
-      document,
-      json: json25,
-      sourcePath,
-      sourceHash: sha256(this.file(release, sourcePath).sha256),
-      ...embedded ? { embeddedSource: { consumerPath: embedded.consumerPath, lifecycle: embedded.lifecycle } } : {}
-    });
-  }
-  async compileSchema(request, scopes, compiler, signal) {
-    const schema = await this.resolveSchema(request, scopes, signal);
-    requireValue(schema.usage !== "layout-metadata", "LayoutMetadataIsNotJsonSchema", schema.document.relativePath);
-    let compilerId = this.compilerIds.get(compiler);
-    if (compilerId === void 0) {
-      compilerId = ++this.compilerCount;
-      this.compilerIds.set(compiler, compilerId);
-    }
-    const key2 = [this.lock.resourceVersion, schema.document.contentHash, schema.usage, compilerId, compiler.id].join(":");
-    const start = performance4.now(), finish3 = this.fileCache.telemetry.stage("compile");
-    try {
-      const previous = this.compiled.get(key2);
-      let value = previous, cache = "compiled-hit";
-      if (previous === void 0) {
-        let flight = this.compiling.get(key2);
-        cache = flight ? "compiled-reuse" : "compiled-miss";
-        if (!flight) {
-          flight = Promise.resolve().then(() => compiler.compile(schema));
-          this.compiling.set(key2, flight);
-          void flight.finally(() => this.compiling.delete(key2)).catch(() => {
-          });
-        }
-        value = await flight;
-        requireValue(value !== void 0, "CompilerReturnedNoArtifact", compiler.id);
-        this.compiled.set(key2, value, schema.document.length);
-      }
-      signal?.throwIfAborted();
-      this.fileCache.telemetry.record({ phase: "compile", durationMs: performance4.now() - start, entries: 1, bytes: schema.document.length, cache }, { initializations: cache === "compiled-miss" ? 1 : 0, reuses: cache === "compiled-miss" ? 0 : 1 }, finish3);
-      return value;
-    } catch (error2) {
-      this.fileCache.telemetry.failed("compile", finish3, "SchemaCompilationFailed");
-      throw error2;
-    }
-  }
-};
-export { LocalResourceCatalog, resourceDigest, canonicalReleaseJson, catalogKind, data_report_native_schema_generated_default, projectDataReportGraphUpdate, projectDataReportParent, contentHash, native_data_report_generated_default, inspectDataReportDraftBaseline, bindDataReportNativeBaseline, dataReportDraftBaselineDefinition, formReportDraftWireProjection, bytesHash, dashboard_native_schema_generated_default, native_dashboard_generated_default, isNativeDashboardSaveInput, dashboardSaveExecutionArguments, DASHBOARD_SAVE_BINDING, native_agent_copilot_generated_default, readReleaseText, productionListObjectWriteHash, productionViewToolHashes, COMPONENT_PERMISSION_BINDING, componentPermissionToolHash, isAkAgentSaveBinding, AKAGENT_SAVE_BINDINGS, akAgentObjectId, akAgentSaveToolHash, isAkAgentBinding, AKAGENT_EXECUTION_BINDINGS, componentPermissionExecutionArguments, akAgentExecutionBinding, anyAkAgentExecutionArguments, isNativeAkAgentSaveInput, validateResult, validateAkAgentSaveResponse, validateDashboardSaveResponse, isComponentPermissionInput, validateComponentPermissionResult, validateAkAgentSaveResult, validateAkAgentResult, validateDashboardSaveResult, validatePermissionReadbackAction, validateComponentPermissionResponse, validateAkAgentSimulationResponse, ExecutionObservation, validateAkAgentSaveParent, validateDashboardSaveDispatch, validateDashboardSaveParent, componentPermissionReadbackCall, validateReceipt, decodeUatLayoutContext, decodeNumericReceipt, decodeStatusReceipt, nativeComponentPermissionTools, validateNativeComponentPermissionTools, prepareNativeComponentPermissions, componentPermissionResponse, compareNativeComponentPermissionReadback, validateFixedAkAgentResources, validateFixedAkAgentInput, encodeValidatedAkAgentCandidate, decodeBusinessIdAllocation, prepareDashboardSave, dashboardSaveResponse, prepareAkAgentSave, akAgentNativeFactsHash, akAgentSaveResponse, prepareNativeAkAgentUpdate, akAgentExecutionArguments, akAgentSimulationResponse, projectDataReportBaselineDefinition, akAgentDefinitionFromCarrier, decodeAkAgentCarrier, checkBusinessComponentScope, readBusinessComponentDetail, readBusinessComponentContract, decodeKnowledgeDetail, encodeKnowledgeDetail, decodeCustomServiceDetail, encodeCustomServiceDetail, encodeAkAgentCandidate, comparePermissionSnapshot, decodePermissionApply, readBusinessComponentSummaries, readBusinessCopilotDeployments, ClaudeCodeHostAdapter };
+export { validateReflectionCarrierShape, decodeDataReportCarrier, NativeFileHostAdapter, parseViewReadJson, native_permission_tools_generated_default, permissionToolNames, parseMcpBody, isMcpPermissionDenied, decodeBusinessIdAllocation, encodeDashboardCandidate, decodeDashboardCarrier, requireDashboardCarrierSourceExtension, validateDashboardWriteCarrier, encodeDashboardCarrier, decodeFormReportCarrier, encodeFormReportCarrier, renameScheduledComponentCarrier, validateScheduledComponentCarrier, encodeScheduledWorkflowSettings, decodeScheduledWorkflowSettings, encodeDataReportCarrier, workflow_native_codec_generated_default, validateApprovalComponentCarrier, normalizeApprovalComponentRead, prepareApprovalComponentRename, decodeNotificationRules, validateWorkflowBundleCarrier, encodeWorkflowTriggerCandidate, native_app_generated_default, native_form_generated_default, encodeAppResources, encodeApp, native_document_library_generated_default, decodeUatMetadataReadV2, decodeFormUpdateLayout, decodeUatView, decodeFieldsReads, encodeFields, UAT_VIEW_CONTRACT, encodeBasicList, view_create_source_generated_default, encodeUatViewCreate, encodeUatView, validateFormWire, viewCreateFields, decodeUatLayoutMetadataRead, encodeUatViewLayoutUpdate, encodeUatViewColumns, decodeFieldLookupSources, encodeFormUpdate, encodeForm, encodeFormDisplay, decodeNotification, encodeNotification, decodePublicForm, encodePublicForm, documentReadBody, decodeDocumentList, decodeDocumentLayout, encodeDocument, decodeAppBaseline, checkBusinessComponentScope, readBusinessComponentDetail, readBusinessComponentContract, decodeKnowledgeDetail, encodeKnowledgeDetail, decodeCustomServiceDetail, encodeCustomServiceDetail, readBusinessComponentSummaries, readBusinessCopilotDeployments, CodexHostAdapter };

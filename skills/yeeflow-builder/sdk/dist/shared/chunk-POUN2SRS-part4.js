@@ -1,1273 +1,29 @@
-import "./chunk-DRNITYI6-part3.js";
-import { requireFixedResource, int64, deepFreeze, requireFixedResources, requireValue, assertJson, canonicalJson, text, exact, object, sha256, contentDigest, validateDirectedAcyclicGraph, ProtocolError, isBuilderWhitespace, NativeJsonElement, NativeJsonValueError, nativeJsonRethrowableExceptionSource, serializeNativeJsonString, nativeJsonRawStringsEqual, NativeJsonDocument, assertAkAgentSecretFree, serializeProviderJsonNode, APP_SCHEMA_PATHS, appResourceWriteItems, isAkAgentKind, parseNativeGuid } from "./chunk-DRNITYI6-part2.js";
-import { compileJsonSchema, nextFieldIndex, dataReportControlType, DataReportValidationError, DATA_REPORT_GRAPH_REQUIREMENTS, validateCompleteDataReportGraph } from "./chunk-DRNITYI6-part3.js";
+import "./chunk-POUN2SRS-part3.js";
+import { isBuilderWhitespace, NativeJsonValueError, nativeJsonRethrowableExceptionSource, serializeNativeJsonString, nativeJsonRawStringsEqual, requireValue, object, deepFreeze, assertJson, canonicalJson, exact, int64, text, assertAkAgentSecretFree, serializeProviderJsonNode, ProtocolError, APP_SCHEMA_PATHS, appResourceWriteItems, isAkAgentKind, sha256, parseNativeGuid, dashboardControlTypes, dashboardActionSteps, dashboardStepTypes, dashboardCollectionStepTypes, hasDashboardSourceExtension } from "./chunk-POUN2SRS-part1.js";
+import { validateCompleteAkAgentDefinition, sameAkAgentValue, validateAkAgentComponentValues, akAgentSettingsContractIssues, akAgentToolSettingsIssues, validateDataReportSource, diffViewPaths, compileJsonSchema, validateDashboardTableSource, validateDashboardChartSource, compileViewFilterSchema } from "./chunk-POUN2SRS-part3.js";
+import { requireFixedResource, NativeJsonElement, NativeJsonDocument, requireFixedResources, contentDigest } from "./chunk-POUN2SRS-part2.js";
 
-
-// dist/core/domains/form-report/errors.js
-var FormReportValidationError = class extends Error {
-};
-
-// dist/core/domains/form-report/settings.js
-var object3 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-function normalizeReportRoundedTo(rules2) {
-  const value = rules2["rounded-to"];
-  if (value == null)
-    return;
-  const number = typeof value === "number" && Number.isInteger(value) ? value : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : NaN;
-  if (!Number.isInteger(number) || number < 0 || number > 10)
-    throw new FormReportValidationError("rules.rounded-to must be a string or number from 0 to 10. (Parameter 'rules.rounded-to')");
-  rules2["rounded-to"] = String(number);
-}
-function formReportBackingRules(field3, fieldType2) {
-  if (!object3(field3.Rules) || fieldType2 === "textarea" && field3.Type === "list")
-    return {};
-  const rules2 = structuredClone(field3.Rules);
-  if (fieldType2 && ["input_number", "currency", "percent"].includes(fieldType2))
-    normalizeReportRoundedTo(rules2);
-  if (fieldType2 === "currency" && Object.hasOwn(rules2, "")) {
-    delete rules2[""];
-    rules2.displayFormat = "symbol";
-  }
-  if (fieldType2 === "organization-picker" && Object.hasOwn(rules2, "treeselect")) {
-    rules2["metadata-treeselect"] = rules2.treeselect;
-    delete rules2.treeselect;
-  }
-  return rules2;
-}
-function validateCompleteFormReportSettings(settings3, resources3) {
-  const schema3 = JSON.parse(requireFixedResource(resources3, "schemas/workflow/formreport/schema.json", "Schema").content);
-  const fields2 = JSON.parse(requireFixedResource(resources3, "schemas/workflow/formreport/fields/schema.json", "Schema").content);
-  const filters = JSON.parse(requireFixedResource(resources3, "schemas/workflow/formreport/filters/schema.json", "Schema").content);
-  const root = { ...schema3, $ref: "#/$defs/formReportSettings" };
-  delete root.properties;
-  delete root.required;
-  delete root.additionalProperties;
-  return compileJsonSchema(root, { references: { "fields/schema.json": fields2, "filters/schema.json": filters } }).evaluate(settings3);
-}
-function guidHex(value) {
-  value = value.trim();
-  if (/^[a-f0-9]{32}$/i.test(value))
-    return value.toLowerCase();
-  const dashed2 = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-  if (dashed2.test(value))
-    return value.replace(/-/g, "").toLowerCase();
-  if ((value.startsWith("{") && value.endsWith("}") || value.startsWith("(") && value.endsWith(")")) && dashed2.test(value.slice(1, -1)))
-    return value.slice(1, -1).replace(/-/g, "").toLowerCase();
-  const parts2 = /^\{0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+),\{0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+),0x([a-f0-9]+)\}\}$/i.exec(value.replace(/\s/g, ""));
-  if (!parts2)
-    return void 0;
-  const widths = [8, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2], result2 = [];
-  for (const [index2, part2] of parts2.slice(1).entries()) {
-    const canonical = BigInt("0x" + part2).toString(16);
-    if (canonical.length > widths[index2])
-      return void 0;
-    result2.push(canonical.padStart(widths[index2], "0"));
-  }
-  return result2.join("");
-}
-function normalizeFormReportFilterKeys(settings3, nextGuid) {
-  const result2 = structuredClone(settings3), used = /* @__PURE__ */ new Set();
-  const visit = (conditions) => {
-    for (const condition of conditions)
-      if (object3(condition)) {
-        if (condition.key == null || typeof condition.key === "string") {
-          let id10 = typeof condition.key === "string" ? guidHex(condition.key) : void 0;
-          if (!id10 || used.has(id10)) {
-            do {
-              id10 = guidHex(nextGuid());
-              if (!id10)
-                throw new Error("The ID allocator must return a valid GUID.");
-            } while (used.has(id10));
-          }
-          used.add(id10);
-          condition.key = "".concat(id10.slice(0, 8), "-").concat(id10.slice(8, 12), "-").concat(id10.slice(12, 16), "-").concat(id10.slice(16, 20), "-").concat(id10.slice(20));
-        }
-        if (Array.isArray(condition.conditions))
-          visit(condition.conditions);
-      }
-  };
-  if (Array.isArray(result2.Filters))
-    visit(result2.Filters);
-  return result2;
-}
-
-// dist/core/domains/report/backing-list.js
-function createReportListInfo(reportId, name, description, reportType, allowViewDetails = true, existing) {
-  return existing ? { ...structuredClone(existing), Title: name.trim(), Description: description.trim(), IsVerRecord: false, HasComment: false, IsItemPerm: true } : {
-    ListID: reportId,
-    Title: name.trim(),
-    Description: description.trim(),
-    Status: 1,
-    Flags: 1,
-    Type: reportType,
-    LayoutView: { isViewDetail: allowViewDetails, isExport: true },
-    IsVerRecord: false,
-    HasComment: false,
-    IsItemPerm: true
-  };
-}
-function createReportTitle(nextId, internalName, displayName, rules2) {
-  return {
-    Type: "input",
-    DisplayName: displayName,
-    FieldID: int64(nextId()),
-    FieldName: "Title",
-    FieldType: "Text",
-    FieldIndex: 0,
-    InternalName: internalName,
-    IsFilter: false,
-    IsSystem: true,
-    IsUnique: false,
-    Status: 1,
-    Rules: structuredClone(rules2 ?? {})
-  };
-}
-function createReportBackingFields(nextId, title, outputs, existingFields) {
-  const created = [structuredClone(title)];
-  for (const output2 of outputs) {
-    if (output2.internalName === title.InternalName) {
-      created[0] = { ...created[0], Type: output2.type, DisplayName: output2.displayName, Rules: structuredClone(output2.rules ?? {}) };
-      continue;
-    }
-    const existing = existingFields?.find((f) => f.InternalName === output2.internalName);
-    if (existing) {
-      created.push({
-        ...structuredClone(existing),
-        Type: output2.type,
-        DisplayName: output2.displayName,
-        FieldType: output2.fieldType,
-        IsFilter: false,
-        IsSystem: false,
-        IsUnique: false,
-        Status: 1,
-        Rules: structuredClone(output2.rules ?? {})
-      });
-      continue;
-    }
-    const allocated = [...created, ...existingFields ?? []].filter((field3, i, all) => all.findIndex((f) => f.FieldID === field3.FieldID) === i);
-    created.push(allocateReportBackingField(nextId, output2, allocated));
-  }
-  return created;
-}
-function allocateReportBackingField(nextId, output2, allocated) {
-  const index2 = nextFieldIndex(allocated, output2.fieldType);
-  return {
-    Type: output2.type,
-    DisplayName: output2.displayName,
-    FieldID: int64(nextId()),
-    FieldName: output2.fieldType + index2,
-    FieldType: output2.fieldType,
-    FieldIndex: index2,
-    InternalName: output2.internalName,
-    IsFilter: false,
-    IsSystem: false,
-    IsUnique: false,
-    Status: 1,
-    Rules: structuredClone(output2.rules ?? {})
-  };
-}
-function reportStorageType(type2, dataReport = true) {
-  return ["input_number", "currency", "percent"].includes(type2) ? "Decimal" : ["datepicker", "time", ...dataReport ? ["datetime"] : []].includes(type2) ? "Datetime" : ["switch", ...dataReport ? ["boolean"] : []].includes(type2) ? "Bit" : type2 === "metadata" ? "Bigint" : "Text";
-}
-function createCompleteFormReportFields(nextId, settings3, existingFields) {
-  const requestTitle = settings3.Fields.find((f) => f.Key === "RequestTitle"), existingTitle = existingFields?.find((f) => f.FieldName === "Title");
-  const title = existingTitle ? {
-    ...structuredClone(existingTitle),
-    DisplayName: requestTitle?.Label ?? existingTitle.DisplayName,
-    Rules: requestTitle ? formReportBackingRules(requestTitle) : existingTitle.Rules
-  } : createReportTitle(nextId, "RequestTitle", requestTitle?.Label ?? "Request title", requestTitle ? formReportBackingRules(requestTitle) : {});
-  return createReportBackingFields(nextId, title, settings3.Fields.filter((f) => f.Key !== "RequestTitle").map((f) => ({
-    internalName: f.Key,
-    displayName: f.Label,
-    type: f.L_Type,
-    fieldType: reportStorageType(f.L_Type, false),
-    rules: formReportBackingRules(f, f.L_Type)
-  })), existingFields);
-}
-function dataReportRules(controlType2, rules2) {
-  if (!rules2 || typeof rules2 !== "object" || Array.isArray(rules2))
-    return {};
-  const normalized2 = structuredClone(rules2);
-  if (controlType2 === "datepicker" && Object.hasOwn(normalized2, "showTime")) {
-    normalized2.showtime = normalized2.showTime;
-    delete normalized2.showTime;
-  }
-  return normalized2;
-}
-function createCompleteDataReportFields(nextId, outputFields, existingFields) {
-  const existingTitle = existingFields?.find((f) => f.FieldName === "Title");
-  const titleOutput = existingTitle ? outputFields.find((f) => f.id === existingTitle.InternalName) : outputFields.find((f) => dataReportControlType(f) === "input");
-  const title = existingTitle ?? createReportTitle(nextId, titleOutput?.id ?? "RequestTitle", titleOutput?.name ?? "Request title", titleOutput ? dataReportRules("input", titleOutput.rules) : {});
-  const created = createReportBackingFields(nextId, title, outputFields.map((output2) => ({
-    internalName: output2.id,
-    displayName: output2.name,
-    type: dataReportControlType(output2),
-    fieldType: reportStorageType(dataReportControlType(output2)),
-    rules: dataReportRules(dataReportControlType(output2), output2.rules)
-  })), existingFields);
-  return titleOutput ? outputFields.map((output2) => created.find((f) => f.InternalName === output2.id)) : created;
-}
-function validateCompleteDataReportBackingFields(fields2, output2, isCreate) {
-  const fail7 = (message) => {
-    throw new DataReportValidationError(message);
-  };
-  const titles = fields2.filter((f) => f.FieldName === "Title");
-  if (titles.length > 1)
-    fail7("Sequence contains more than one matching element");
-  const title = titles[0];
-  if (!title)
-    return fail7("Data Report backing fields must include Title.");
-  const expected = [...output2.map((f) => f.id), ...title.InternalName === "RequestTitle" ? ["RequestTitle"] : []].sort(), actual = fields2.map((f) => f.InternalName).sort();
-  if (expected.length !== actual.length || expected.some((id10, i) => id10 !== actual[i]))
-    fail7("Data Report output fields do not match the backing List fields.");
-  if (!title.IsSystem || title.Type !== "input" || title.FieldType !== "Text")
-    fail7("Data Report Title must be a system single-line text field.");
-  if (isCreate && title.InternalName !== (output2.find((f) => dataReportControlType(f) === "input")?.id ?? "RequestTitle"))
-    fail7("Data Report Title must bind to the first single-line output, or remain separate when none exists.");
-  const allocated = [{ FieldType: "Text", FieldIndex: 0, IsSystem: true, FieldName: "Title" }];
-  for (const column of output2) {
-    const field3 = fields2.find((f) => f.InternalName === column.id), storage = reportStorageType(dataReportControlType(column));
-    if (field3.Type !== dataReportControlType(column) || field3.FieldType !== storage || field3.DisplayName !== column.name)
-      fail7("Data Report backing field '".concat(column.id, "' has a different name or type from its graph output."));
-    if (!isCreate || field3.FieldName === "Title")
-      continue;
-    const index2 = nextFieldIndex(allocated, storage), name = storage + index2;
-    if (field3.FieldName !== name || field3.FieldIndex !== index2 || field3.IsSystem)
-      fail7("Data Report backing field '".concat(column.id, "' must bind to '").concat(name, "' in graph output order."));
-    allocated.push({ FieldType: storage, FieldIndex: index2, IsSystem: false, FieldName: name });
-  }
-}
-
-// dist/core/domains/data-report/data-report.js
-var DATA_REPORT_RESOURCE_PATHS = ["schemas/datareport/schema.json", ...DATA_REPORT_GRAPH_REQUIREMENTS];
-deepFreeze(DATA_REPORT_RESOURCE_PATHS);
-var DATA_REPORT_RESOURCE_REQUIREMENTS = deepFreeze(DATA_REPORT_RESOURCE_PATHS.map((path) => [path, "Schema"]));
-function validateDataReportResources(resources3) {
-  requireFixedResources(resources3, DATA_REPORT_RESOURCE_REQUIREMENTS);
-  requireValue(resources3.length === DATA_REPORT_RESOURCE_REQUIREMENTS.length, "DataReportResourceSetMismatch", "resources");
-}
-var equal = (a, b) => {
-  assertJson(a);
-  assertJson(b);
-  return canonicalJson(a) === canonicalJson(b);
-};
-function identifier(id10, prefix4, legacy) {
-  const value = text(id10, "graph/id");
-  requireValue(value.startsWith(prefix4) && value.length > 2, "DataReportIdentityInvalid", "graph/id");
-  if (!legacy)
-    int64(value.slice(2), "graph/id");
-}
-function binding(target6) {
-  exact(target6, ["applicationId", "listSetId", "reportId"], [], "target");
-  Object.values(target6).forEach((id10) => int64(id10));
-}
-var graphStorageTypes = /* @__PURE__ */ new Map([
-  ["input", "Text"],
-  ["input_number", "Decimal"],
-  ["lookup", "Text"],
-  ["radio", "Text"],
-  ["datepicker", "Datetime"]
-]);
-function dataReportGraphStorageType(type2) {
-  return graphStorageTypes.get(type2);
-}
-function validateDataReportSource(source2, target6) {
-  validateSource(source2, target6, "report");
-}
-function validateDataReportGraphSource(source2, target6) {
-  validateSource(source2, target6, "graph");
-}
-var dashboardChartFieldTypes = /* @__PURE__ */ new Map([
-  ["currency", "Decimal"],
-  ["percent", "Decimal"],
-  ["rate", "Decimal"],
-  ["organization-picker", "Text"],
-  ["identity-picker", "Text"],
-  ["textarea", "Text"],
-  ["switch", "Bit"]
-]);
-var calculatedFieldTypes = /* @__PURE__ */ new Map([
-  ["input", { controlType: "input", storageType: "Text" }],
-  ["text", { controlType: "input", storageType: "Text" }],
-  ["number", { controlType: "input_number", storageType: "Decimal" }],
-  ["currency", { controlType: "currency", storageType: "Decimal" }],
-  ["datetime", { controlType: "datepicker", storageType: "Datetime" }],
-  ["boolean", { controlType: "switch", storageType: "Bit" }]
-]);
-function dataReportCalculatedSourceType(field3) {
-  if (field3.Type !== "calculated-column" || typeof field3.Rules !== "string")
-    return void 0;
-  try {
-    return calculatedFieldTypes.get(JSON.parse(field3.Rules)?.calculated_result?.type);
-  } catch {
-    return void 0;
-  }
-}
-function isActiveDataReportSourceField(field3) {
-  return field3.Status === 1 || field3.Type === "calculated-column" && field3.Status === 3;
-}
-var dashboardSystemFields = /* @__PURE__ */ new Map([
-  ["-1", ["ListDataID", "input", "Bigint"]],
-  ["-2", ["CreatedBy", "identity-picker", "Bigint"]],
-  ["-3", ["ModifiedBy", "identity-picker", "Bigint"]],
-  ["-4", ["Created", "datepicker", "Datetime"]],
-  ["-5", ["Modified", "datepicker", "Datetime"]]
-]);
-function isDashboardSystemField(field3) {
-  const spec = typeof field3.FieldID === "string" && dashboardSystemFields.get(field3.FieldID);
-  return !!spec && field3.ListID === "0" && field3.FieldIndex === 0 && field3.Status === 2 && field3.FieldName === spec[0] && field3.InternalName === spec[0] && field3.Type === spec[1] && field3.FieldType === spec[2];
-}
-function dashboardStorageType(field3) {
-  return dataReportGraphStorageType(field3.Type) ?? dataReportCalculatedSourceType(field3)?.storageType ?? dashboardChartFieldTypes.get(String(field3.Type));
-}
-function validateDashboardChartSource(source2, target6) {
-  validateSource(source2, target6, "dashboard-chart");
-}
-function validateDashboardTableSource(source2, target6) {
-  validateSource(source2, target6, "dashboard-table");
-}
-function validateSource(source2, target6, mode) {
-  assertJson(source2);
-  object(source2, "source");
-  exact(target6, ["applicationId", "listSetId"], ["reportId"], "target");
-  Object.values(target6).forEach((id10) => int64(id10));
-  exact(source2, ["kind", "applicationId", "listSetId", "appId", "listId", "listType", "proof", "schemaHash", "fields"], ["conditionFieldNames"], "source");
-  int64(source2.listId);
-  sha256(source2.schemaHash);
-  requireValue(source2.kind === "DataReportSource" && source2.applicationId === target6.applicationId && source2.listSetId === target6.listSetId && source2.listId !== target6.reportId && Number.isInteger(source2.listType) && source2.listType >= -2147483648 && source2.listType <= 2147483647 && Number.isInteger(source2.appId) && source2.appId > 0 && source2.appId <= 999 && ["OfflineFixture", "McpListMetadata"].includes(source2.proof) && Array.isArray(source2.fields) && source2.fields.length > 0, "DataReportSourceMismatch", "source");
-  const schemaHash = source2.schemaHash;
-  if (source2.conditionFieldNames !== void 0)
-    requireValue(mode === "graph" && Array.isArray(source2.conditionFieldNames) && source2.conditionFieldNames.every((name) => typeof name === "string" && name.length > 0) && new Set(source2.conditionFieldNames).size === source2.conditionFieldNames.length && source2.fields.every((field3) => source2.conditionFieldNames.includes(field3.FieldName)), "DataReportSourceMismatch", "source/conditionFieldNames");
-  const material = {
-    applicationId: source2.applicationId,
-    listSetId: source2.listSetId,
-    appId: source2.appId,
-    listId: source2.listId,
-    listType: source2.listType,
-    fields: source2.fields,
-    ...source2.conditionFieldNames === void 0 ? {} : { conditionFieldNames: source2.conditionFieldNames }
-  };
-  requireValue(contentDigest(canonicalJson(material)) === schemaHash, "DataReportSourceHashMismatch", "source/schemaHash");
-  const ids = /* @__PURE__ */ new Set(), names3 = /* @__PURE__ */ new Set(), internal = /* @__PURE__ */ new Set();
-  for (const f of source2.fields) {
-    exact(f, ["FieldID", "ListID", "FieldName", "FieldType", "FieldIndex", "InternalName", "DisplayName", "Type", "Rules", "Status"], [], "source/field");
-    text(f.InternalName, "InternalName");
-    text(f.DisplayName, "DisplayName");
-    object(JSON.parse(f.Rules), "Rules");
-    const system = (mode === "dashboard-table" || mode === "dashboard-chart" || mode === "graph" && f.FieldID === "-1") && isDashboardSystemField(f);
-    if (!system)
-      int64(f.FieldID);
-    const fieldType2 = mode === "dashboard-chart" || mode === "dashboard-table" ? dashboardStorageType(f) : mode === "graph" ? dataReportGraphStorageType(f.Type) ?? dataReportCalculatedSourceType(f)?.storageType : f.Type === "input" ? "Text" : f.Type === "input_number" ? "Decimal" : void 0;
-    const title = mode !== "report" && f.FieldName === "Title" && f.InternalName === "Title" && f.Type === "input";
-    const active = mode === "report" ? f.Status === 1 : isActiveDataReportSourceField(f);
-    const physical = f.ListID === source2.listId && active && fieldType2 !== void 0 && f.FieldType === fieldType2 && Number.isInteger(f.FieldIndex) && (f.FieldIndex > 0 || mode === "dashboard-table" && title && f.FieldIndex === 0) && (title || f.FieldName === f.FieldType + f.FieldIndex);
-    requireValue((system || physical) && !ids.has(f.FieldID) && !names3.has(f.FieldName) && !internal.has(f.InternalName), "DataReportSourceFieldInvalid", "source/field");
-    ids.add(f.FieldID);
-    names3.add(f.FieldName);
-    internal.add(f.InternalName);
-  }
-}
-function validateDataReportGraph(graph, source2, legacy = false) {
-  object(source2, "source");
-  validateDataReportSource(source2, { applicationId: source2.applicationId, listSetId: source2.listSetId });
-  assertJson(graph);
-  object(graph, "graph");
-  requireValue(Array.isArray(graph.childshapes) && ["normal", "rounded", "smooth"].includes(graph.lineType), "DataReportGraphInvalid", "graph");
-  if (!legacy)
-    exact(graph, ["childshapes", "lineType"], [], "graph");
-  const ids = /* @__PURE__ */ new Map();
-  for (const n of graph.childshapes) {
-    object(n, "node");
-    object(n.stencil, "stencil");
-    object(n.properties, "properties");
-    identifier(n.id, "s_", legacy);
-    requireValue(!ids.has(n.id), "DuplicateDataReportNode", n.id);
-    if (!legacy)
-      exact(n.stencil, ["id"], [], "stencil");
-    requireValue(["input", "map", "output", "SequenceFlow"].includes(n.stencil.id), "DataReportOperationNotMigrated", n.id);
-    ids.set(n.id, n);
-    if (!legacy)
-      exact(n, n.stencil.id === "SequenceFlow" ? ["id", "stencil", "properties", "source", "target"] : ["id", "stencil", "properties", "position", "incoming", "outgoing"], n.stencil.id === "SequenceFlow" ? ["vertices"] : [], "node");
-    text(n.properties.name, "name");
-    requireValue(typeof n.properties.desc === "string", "DataReportGraphInvalid", "desc");
-  }
-  const nodes2 = graph.childshapes.filter((n) => n.stencil.id !== "SequenceFlow");
-  const flows = graph.childshapes.filter((n) => n.stencil.id === "SequenceFlow");
-  const inputs = nodes2.filter((n) => n.stencil.id === "input");
-  requireValue(inputs.length === 1 && nodes2.filter((n) => n.stencil.id === "output").length === 1 && nodes2.some((n) => n.stencil.id === "map"), "DataReportTerminalsInvalid", "graph");
-  const nodeReference2 = (ref) => {
-    object(ref, "reference");
-    if (!legacy)
-      exact(ref, ["id"], [], "reference");
-    const n = ids.get(ref.id);
-    requireValue(n && n.stencil.id !== "SequenceFlow", "DanglingDataReportFlow", "reference");
-    return n;
-  };
-  const pairs = /* @__PURE__ */ new Set();
-  for (const f of flows) {
-    const from = nodeReference2(f.source), to = nodeReference2(f.target), pair = JSON.stringify([from.id, to.id]);
-    requireValue(from.id !== to.id && from.stencil.id !== "output" && to.stencil.id !== "input" && !pairs.has(pair) && !(from.stencil.id === "input" && to.stencil.id === "output") && f.properties.linetype === graph.lineType, "IllegalDataReportFlow", f.id);
-    pairs.add(pair);
-    if (!legacy)
-      exact(f.properties, ["name", "desc", "linetype"], [], "flow/properties");
-    for (const v of f.vertices ?? []) {
-      exact(v, ["x", "y"], [], "vertex");
-      requireValue(typeof v.x === "number" && typeof v.y === "number", "DataReportPositionInvalid", "vertex");
-    }
-  }
-  for (const n of nodes2) {
-    requireValue(typeof n.position?.x === "number" && typeof n.position.y === "number", "DataReportPositionInvalid", n.id);
-    if (!legacy)
-      exact(n.position, ["x", "y"], [], "position");
-    for (const direction of ["incoming", "outgoing"]) {
-      const refs2 = n[direction];
-      requireValue(Array.isArray(refs2), "DataReportReferencesInvalid", n.id);
-      refs2.forEach((r) => object(r, "reference"));
-      if (!legacy)
-        refs2.forEach((r) => exact(r, ["id"], [], "reference"));
-      const actual = refs2.map((r) => r.id), expected = flows.filter((f) => (direction === "incoming" ? f.target : f.source).id === n.id).map((f) => f.id);
-      requireValue(new Set(actual).size === actual.length && actual.length === expected.length && expected.every((id10) => actual.includes(id10)), "NonReciprocalDataReportFlow", n.id);
-    }
-    requireValue(n.stencil.id === "input" ? !n.incoming.length && n.outgoing.length > 0 : n.stencil.id === "output" ? n.incoming.length === 1 && !n.outgoing.length : n.incoming.length === 1 && n.outgoing.length > 0, "DataReportDependenciesInvalid", n.id);
-  }
-  validateDirectedAcyclicGraph({ nodes: nodes2.map((n) => n.id), roots: [inputs[0].id], edges: flows.map((f) => ({ source: f.source.id, target: f.target.id })) }, { cycle: "DataReportCycle", unreachable: "DataReportDisconnected", path: "graph" });
-  const resolved = /* @__PURE__ */ new Map(), created = /* @__PURE__ */ new Set();
-  const resolve2 = (node2) => {
-    if (resolved.has(node2.id))
-      return resolved.get(node2.id);
-    let fields2;
-    if (node2.stencil.id === "input") {
-      const p = node2.properties;
-      if (!legacy)
-        exact(p, ["name", "desc", "appId", "listSetId", "listId", "fields", "conditions"], [], "input/properties");
-      requireValue(p.appId === source2.appId && p.listSetId === source2.listSetId && p.listId === source2.listId && Array.isArray(p.conditions) && p.conditions.length === 0 && Array.isArray(p.fields) && p.fields.length > 0, "DataReportSourceBindingInvalid", node2.id);
-      fields2 = p.fields.map((f) => {
-        object(f, "input/field");
-        if (!legacy)
-          exact(f, ["id", "fieldName", "name", "type", "source"], [], "input/field");
-        identifier(f.id, "f_", legacy);
-        const found = source2.fields.filter((s) => s.FieldName === f.fieldName);
-        requireValue(found.length === 1 && found[0].Type === f.type && found[0].DisplayName === f.name && f.source === node2.id + "#" + f.id && !created.has(f.id), "DataReportSourceFieldMismatch", f.id);
-        created.add(f.id);
-        return { id: f.id, name: f.name, controlType: f.type, rules: {}, sourceFieldId: found[0].FieldID };
-      });
-    } else {
-      const upstreamNode = nodeReference2(flows.find((f) => f.target.id === node2.id).source), upstream = resolve2(upstreamNode);
-      if (node2.stencil.id === "output") {
-        if (!legacy)
-          exact(node2.properties, ["name", "desc"], [], "output/properties");
-        fields2 = upstream;
-      } else {
-        const p = node2.properties;
-        if (!legacy)
-          exact(p, ["name", "desc", "fields"], [], "map/properties");
-        requireValue(Array.isArray(p.fields), "DataReportMapRequiresCalculation", node2.id);
-        p.fields.forEach((f) => object(f, "map/field"));
-        requireValue(Array.isArray(p.fields) && p.fields.length > 0 && (upstreamNode.stencil.id !== "input" || p.fields.some((f) => f.type === "calculated")), "DataReportMapRequiresCalculation", node2.id);
-        fields2 = p.fields.map((f) => {
-          identifier(f.id, "f_", legacy);
-          text(f.name, "field/name");
-          if (f.type === "calculated") {
-            const c = f;
-            object(c.rules, "rules");
-            object(c.rules.calculated_result, "result");
-            if (!legacy)
-              exact(c, ["id", "name", "type", "source", "rules"], [], "calculated");
-            if (!legacy) {
-              exact(c.rules, ["calculated_result", "calculated"], [], "rules");
-              exact(c.rules.calculated_result, ["type", "attrs"], [], "result");
-            }
-            requireValue(Array.isArray(c.rules.calculated) && c.rules.calculated.length === 1 && equal(c.rules.calculated_result.attrs, {}), "DataReportExpressionNotMigrated", c.id);
-            const expr = c.rules.calculated[0];
-            object(expr, "expression");
-            if (!legacy)
-              exact(expr, ["id", "exprType", "type", "name"], [], "expression");
-            const origin2 = upstream.find((u) => u.id === expr.id);
-            requireValue(origin2 && expr.exprType === "list_field" && expr.type === "expr" && expr.name === origin2.name && c.rules.calculated_result.type === (origin2.controlType === "input" ? "input" : "number") && c.source === node2.id + "#" + c.id && !created.has(c.id), "DataReportExpressionReferenceInvalid", c.id);
-            created.add(c.id);
-            return { ...origin2, id: c.id, name: c.name, rules: {} };
-          }
-          if (!legacy)
-            exact(f, ["id", "name", "type", "source"], ["fieldName"], "inherited");
-          const origin = upstream.find((u) => u.id === f.id), prior = upstreamNode.properties.fields.find((u) => u.id === f.id);
-          requireValue(origin && prior && f.type === origin.controlType && f.source === prior.source && (f.fieldName === void 0 || f.fieldName === prior.fieldName), "DataReportInheritedFieldInvalid", f.id);
-          return { ...origin, name: f.name };
-        });
-      }
-    }
-    requireValue(new Set(fields2.map((f) => f.id)).size === fields2.length && new Set(fields2.map((f) => f.name.toLowerCase())).size === fields2.length, "DuplicateDataReportOutput", node2.id);
-    resolved.set(node2.id, fields2);
-    return fields2;
-  };
-  const result2 = resolve2(nodes2.find((n) => n.stencil.id === "output"));
-  requireValue(resolved.size === nodes2.length, "DataReportDisconnected", "graph");
-  return result2;
-}
-function matrix(definition, source2, outputs) {
-  const graph = JSON.parse(definition.datareport.Resource), input2 = graph.childshapes.find((n) => n.stencil.id === "input");
-  return outputs.map((o) => {
-    const s = source2.fields.find((f) => f.FieldID === o.sourceFieldId), component3 = input2.properties.fields.find((f) => f.fieldName === s.FieldName), target6 = definition.fields.find((f) => f.InternalName === o.id);
-    return {
-      sourceListId: source2.listId,
-      sourceFieldId: s.FieldID,
-      sourceFieldName: s.FieldName,
-      componentFieldId: component3.id,
-      outputFieldId: o.id,
-      targetReportId: definition.datareport.ID,
-      targetFieldId: target6.FieldID,
-      targetFieldName: target6.FieldName,
-      operation: component3.id === o.id ? "Inherited" : "IdentityExpression"
-    };
-  });
-}
-function validateDataReport(definition, target6, source2, resources3, baseline) {
-  assertJson(definition);
-  object(definition, "definition");
-  validateDataReportSource(source2, target6);
-  validateDataReportResources(resources3);
-  const schema3 = JSON.parse(requireFixedResource(resources3, DATA_REPORT_RESOURCE_PATHS[0], "Schema").content);
-  const previous = baseline;
-  if (previous !== void 0)
-    assertJson(previous);
-  compileJsonSchema(schema3).validate(definition, previous);
-  binding(target6);
-  const d = definition.datareport, l = definition.listInfo;
-  object(d, "datareport");
-  object(l, "listInfo");
-  requireValue(Number.isInteger(d.Status) && Number.isInteger(l.Status) && Number.isInteger(l.Flags) && typeof l.IsVerRecord === "boolean" && typeof l.HasComment === "boolean" && l.IsItemPerm === true && Object.hasOwn(l, "LayoutView"), "DataReportIncomplete", "datareport/listInfo");
-  object(d.Attr, "Attr");
-  requireValue(typeof d.Attr.isExport === "boolean", "DataReportIncomplete", "Attr/isExport");
-  const schedule = d.Schedules;
-  object(schedule, "Schedules");
-  object(schedule.Frequency, "Frequency");
-  object(schedule.Notify, "Notify");
-  const strings8 = (value) => Array.isArray(value) && value.every((item3) => typeof item3 === "string");
-  requireValue(typeof schedule.Refresh === "boolean" && typeof schedule.TimeZone === "string" && strings8(schedule.Times) && [1, 2].includes(schedule.Frequency.Type) && strings8(schedule.Frequency.Value) && typeof schedule.Notify.Admin === "boolean" && typeof schedule.Notify.EnableOther === "boolean" && strings8(schedule.Notify.Others) && (d.ScheduleTimes === void 0 || Array.isArray(d.ScheduleTimes)), "DataReportIncomplete", "Schedules");
-  requireValue(d.ID === target6.reportId && l.ListID === target6.reportId && l.Type === 64 && d.Name === l.Title && d.Description === l.Description, "DataReportIdentityMismatch", "definition");
-  text(d.Name, "Name");
-  requireValue(typeof d.Description === "string", "DataReportIncomplete", "Description");
-  if (!baseline) {
-    exact(definition, ["listInfo", "fields", "views", "datareport"], [], "definition");
-    exact(l, ["ListID", "Type", "Title", "Description", "Status", "Flags", "LayoutView", "IsVerRecord", "HasComment", "IsItemPerm"], [], "listInfo");
-    exact(d, ["ID", "Name", "Description", "Status", "Attr", "Schedules", "ScheduleTimes", "Resource"], [], "datareport");
-    requireValue(l.Status === 1 && l.Flags === 1 && l.IsVerRecord === false && l.HasComment === false && equal(l.LayoutView, { isViewDetail: true, isExport: true }) && d.Status === 1 && equal(d.Attr, { isExport: true }) && equal(d.Schedules, { Refresh: false, TimeZone: "China Standard Time", Times: ["12:00AM"], Frequency: { Type: 1, Value: [] }, Notify: { Admin: false, EnableOther: false, Others: [] } }) && equal(d.ScheduleTimes, ["00:00:00"]), "DataReportOfflineDefaultsInvalid", "definition");
-  }
-  const graph = JSON.parse(d.Resource), outputs = validateDataReportGraph(graph, source2, !!baseline);
-  if (!baseline || d.Resource !== baseline.datareport.Resource)
-    validateCompleteDataReportGraph(graph, resources3);
-  requireValue(Array.isArray(definition.fields) && Array.isArray(definition.views), "DataReportIncomplete", "definition");
-  const seen = /* @__PURE__ */ new Set(), names3 = /* @__PURE__ */ new Set();
-  for (const field3 of definition.fields) {
-    object(field3, "field");
-    requireValue(Number.isInteger(field3.Status) && Number.isInteger(field3.FieldIndex) && ["IsFilter", "IsSystem", "IsUnique"].every((key2) => typeof field3[key2] === "boolean") && Object.hasOwn(field3, "Rules"), "DataReportIncomplete", "field");
-    text(field3.InternalName, "field/InternalName");
-    text(field3.DisplayName, "field/DisplayName");
-    int64(field3.FieldID);
-    requireValue(field3.FieldID !== target6.reportId && field3.FieldID !== source2.listId && !source2.fields.some((s) => s.FieldID === field3.FieldID) && (field3.ListID === void 0 || field3.ListID === target6.reportId) && !seen.has(field3.FieldID) && !names3.has(field3.FieldName), "DataReportBackingIdentityInvalid", "fields");
-    seen.add(field3.FieldID);
-    names3.add(field3.FieldName);
-    if (!baseline) {
-      exact(field3, ["FieldID", "Type", "DisplayName", "FieldName", "FieldType", "FieldIndex", "InternalName", "IsFilter", "IsSystem", "IsUnique", "Status", "Rules"], [], "field");
-      requireValue(field3.Status === 1 && field3.IsFilter === false && field3.IsUnique === false && Number.isInteger(field3.FieldIndex) && (field3.FieldName === "Title" ? field3.FieldIndex === 0 : field3.FieldIndex > 0 && field3.FieldName === field3.FieldType + field3.FieldIndex && field3.IsSystem === false), "DataReportBackingFieldInvalid", "field");
-    }
-  }
-  const title = definition.fields.filter((f) => f.FieldName === "Title");
-  requireValue(title.length === 1 && title[0].Type === "input" && title[0].FieldType === "Text" && title[0].IsSystem && (baseline ? title[0].InternalName === "RequestTitle" || outputs.some((f) => f.id === title[0].InternalName && f.controlType === "input") : title[0].InternalName === (outputs.find((f) => f.controlType === "input")?.id ?? "RequestTitle")), "DataReportTitleBindingInvalid", "fields");
-  requireValue(definition.fields.length === outputs.length + (title[0].InternalName === "RequestTitle" ? 1 : 0), "DataReportOutputMappingInvalid", "fields");
-  for (const o of outputs) {
-    const fs = definition.fields.filter((f2) => f2.InternalName === o.id), f = fs[0];
-    requireValue(fs.length === 1 && f && f.DisplayName === o.name && f.Type === o.controlType && f.FieldType === (o.controlType === "input" ? "Text" : "Decimal"), "DataReportOutputMappingInvalid", o.id);
-    if (!baseline)
-      requireValue(equal(f.Rules, o.rules), "DataReportBackingRulesInvalid", o.id);
-  }
-  requireValue(definition.views.length > 0, "DataReportViewMissing", "views");
-  for (const v of definition.views) {
-    object(v, "view");
-    requireValue(Number.isInteger(v.Type) && typeof v.Title === "string" && Object.hasOwn(v, "LayoutView") && typeof v.IsDefault === "boolean" && typeof v.IsItemPerm === "boolean", "DataReportIncomplete", "view");
-    int64(v.LayoutID);
-    requireValue(!seen.has(v.LayoutID) && v.LayoutID !== target6.reportId && v.LayoutID !== source2.listId && !source2.fields.some((f) => f.FieldID === v.LayoutID) && (v.ListID === void 0 || v.ListID === target6.reportId), "DataReportViewIdentityInvalid", "views");
-    seen.add(v.LayoutID);
-    if (!baseline) {
-      exact(v, ["LayoutID", "Type", "Title", "LayoutView", "Ext1", "IsDefault", "IsItemPerm", "Read"], [], "view");
-      requireValue(v.Type === 0 && v.Title === "All Items" && equal(v.LayoutView, {}) && equal(v.Ext1, { Url: "all-items" }) && v.IsDefault === true && v.IsItemPerm === false && equal(v.Read, []) && definition.views.length === 1, "DataReportDefaultViewMismatch", "views");
-    }
-  }
-  return outputs;
-}
-function prepareDataReport(input2) {
-  exact(input2, ["target", "source", "name", "description", "nodeIds", "flowIds", "selections", "fieldIds", "viewId", "resources"], [], "input");
-  assertJson(input2);
-  validateDataReportSource(input2.source, input2.target);
-  validateDataReportResources(input2.resources);
-  requireValue(input2.nodeIds.length === 3 && input2.flowIds.length === 2 && input2.selections.length > 0, "DataReportInputInvalid", "input");
-  const [inputId, mapId, outputId] = input2.nodeIds, [first, second] = input2.flowIds;
-  const inherited = [], selected = [];
-  for (const s of input2.selections) {
-    exact(s, ["sourceFieldId", "componentFieldId", "outputFieldId", "kind"], [], "selection");
-    const f = input2.source.fields.find((f2) => f2.FieldID === s.sourceFieldId);
-    requireValue(f, "DataReportSourceFieldMissing", "selection");
-    const origin = { id: s.componentFieldId, fieldName: f.FieldName, name: f.DisplayName, type: f.Type, source: inputId + "#" + s.componentFieldId };
-    inherited.push(origin);
-    if (s.kind === "Inherited") {
-      requireValue(s.outputFieldId === s.componentFieldId, "DataReportInheritedIdentityChanged", "selection");
-      selected.push(structuredClone(origin));
-    } else {
-      requireValue(s.kind === "IdentityExpression", "DataReportSelectionNotMigrated", "selection");
-      selected.push({
-        id: s.outputFieldId,
-        name: f.DisplayName,
-        type: "calculated",
-        source: mapId + "#" + s.outputFieldId,
-        rules: { calculated_result: { type: f.Type === "input" ? "input" : "number", attrs: {} }, calculated: [{ id: s.componentFieldId, exprType: "list_field", type: "expr", name: f.DisplayName }] }
-      });
-    }
-  }
-  const sourceNode = { id: inputId, stencil: { id: "input" }, properties: { name: "Source", desc: "", appId: input2.source.appId, listSetId: input2.source.listSetId, listId: input2.source.listId, fields: inherited, conditions: [] }, position: { x: 100, y: 200 }, incoming: [], outgoing: [{ id: first }] };
-  const mapNode = { id: mapId, stencil: { id: "map" }, properties: { name: "Projection", desc: "", fields: selected }, position: { x: 400, y: 200 }, incoming: [{ id: first }], outgoing: [{ id: second }] };
-  const outputNode = { id: outputId, stencil: { id: "output" }, properties: { name: "Output", desc: "" }, position: { x: 700, y: 200 }, incoming: [{ id: second }], outgoing: [] };
-  const flow = (id10, source2, target6) => ({ id: id10, stencil: { id: "SequenceFlow" }, properties: { name: "Flow", desc: "", linetype: "normal" }, source: { id: source2 }, target: { id: target6 } });
-  const graph = { childshapes: [sourceNode, mapNode, outputNode, flow(first, inputId, mapId), flow(second, mapId, outputId)], lineType: "normal" };
-  const outputs = input2.selections.map((s, i) => ({
-    id: s.outputFieldId,
-    name: inherited[i].name,
-    controlType: inherited[i].type,
-    rules: {},
-    sourceFieldId: s.sourceFieldId
-  }));
-  const count2 = outputs.length + (outputs.some((f) => f.controlType === "input") ? 0 : 1);
-  requireValue(input2.fieldIds.length === count2, "DataReportFieldIdsInvalid", "fieldIds");
-  let nextId = 0;
-  const { outputFields } = validateCompleteDataReportGraph(graph, input2.resources);
-  const fields2 = createCompleteDataReportFields(() => int64(input2.fieldIds[nextId++]), outputFields);
-  const listInfo = createReportListInfo(input2.target.reportId, text(input2.name, "name"), input2.description, 64);
-  const definition = {
-    listInfo,
-    fields: fields2,
-    views: [{ LayoutID: int64(input2.viewId), Type: 0, Title: "All Items", LayoutView: {}, Ext1: { Url: "all-items" }, IsDefault: true, IsItemPerm: false, Read: [] }],
-    datareport: {
-      ID: input2.target.reportId,
-      Name: listInfo.Title,
-      Description: listInfo.Description,
-      Status: 1,
-      Attr: { isExport: true },
-      Schedules: { Refresh: false, TimeZone: "China Standard Time", Times: ["12:00AM"], Frequency: { Type: 1, Value: [] }, Notify: { Admin: false, EnableOther: false, Others: [] } },
-      ScheduleTimes: ["00:00:00"],
-      Resource: canonicalJson(graph)
-    }
-  };
-  validateDataReport(definition, input2.target, input2.source, input2.resources);
-  return deepFreeze({
-    kind: "DataReportCandidate",
-    operation: "Create",
-    target: structuredClone(input2.target),
-    source: structuredClone(input2.source),
-    definition,
-    matrix: matrix(definition, input2.source, outputs),
-    resources: structuredClone(input2.resources),
-    diff: [{ path: "/DataReport", after: definition }]
-  });
-}
-function prepareDataReportUpdate(input2) {
-  exact(input2, ["target", "source", "baseline", "edits", "resources"], [], "input");
-  assertJson(input2);
-  exact(input2.baseline, ["definition", "sourceSchemaHash", "proof"], [], "baseline");
-  requireValue(input2.baseline.proof === "OfflineFixture" && input2.baseline.sourceSchemaHash === input2.source.schemaHash, "DataReportSourceSchemaChanged", "baseline");
-  const d = structuredClone(input2.baseline.definition);
-  const diff = [];
-  if (d.listInfo?.IsItemPerm === false) {
-    d.listInfo.IsItemPerm = true;
-    diff.push({ path: "/listInfo/IsItemPerm", before: false, after: true });
-  }
-  validateDataReport(d, input2.target, input2.source, input2.resources, input2.baseline.definition);
-  const paths2 = /* @__PURE__ */ new Set(), graph = JSON.parse(d.datareport.Resource);
-  requireValue(Array.isArray(input2.edits) && input2.edits.length > 0, "EmptyDataReportUpdate", "edits");
-  const change = (obj5, key2, value, path) => {
-    requireValue(typeof value === "string" && !paths2.has(path) && obj5[key2] !== value, "DataReportEditInvalid", path);
-    diff.push({ path, before: obj5[key2], after: value });
-    paths2.add(path);
-    obj5[key2] = value;
-  };
-  for (const e of input2.edits) {
-    exact(e, ["kind", "value"], e.kind === "NodeDescription" ? ["nodeId"] : [], "edit");
-    if (e.kind === "Name" || e.kind === "Description") {
-      requireValue(typeof e.value === "string", "DataReportEditInvalid", e.kind);
-      const normalized2 = e.kind === "Name" ? text(e.value, "Name").trim() : e.value.trim();
-      change(d.datareport, e.kind, normalized2, "/datareport/" + e.kind);
-      change(d.listInfo, e.kind === "Name" ? "Title" : "Description", normalized2, "/listInfo/" + (e.kind === "Name" ? "Title" : "Description"));
-    } else {
-      requireValue(e.kind === "NodeDescription", "DataReportEditNotMigrated", "kind");
-      const i = graph.childshapes.findIndex((n) => n.id === e.nodeId);
-      requireValue(i >= 0, "DataReportEditNodeMissing", "nodeId");
-      change(graph.childshapes[i].properties, "desc", e.value, "/datareport/Resource/childshapes/" + i + "/properties/desc");
-    }
-  }
-  if (input2.edits.some((e) => e.kind === "NodeDescription"))
-    d.datareport.Resource = JSON.stringify(graph);
-  const outputs = validateDataReport(d, input2.target, input2.source, input2.resources, input2.baseline.definition);
-  return deepFreeze({
-    kind: "DataReportCandidate",
-    operation: "Update",
-    target: structuredClone(input2.target),
-    source: structuredClone(input2.source),
-    definition: d,
-    matrix: matrix(d, input2.source, outputs),
-    resources: structuredClone(input2.resources),
-    baseline: structuredClone(input2.baseline),
-    diff
-  });
-}
-function validateOfflineDataReportCandidate(p) {
-  assertJson(p);
-  exact(p, ["kind", "operation", "target", "source", "definition", "matrix", "resources", "diff"], ["baseline"], "candidate");
-  object(p.target, "target");
-  object(p.source, "source");
-  requireValue(p.kind === "DataReportCandidate" && ["Create", "Update"].includes(p.operation) && p.target.applicationId === p.target.listSetId, "DataReportCandidateInvalid", "candidate");
-  validateDataReportSource(p.source, p.target);
-  object(p.definition, "definition");
-  object(p.definition.datareport, "datareport");
-  requireValue(Array.isArray(p.matrix) && Array.isArray(p.diff), "DataReportCandidateInvalid", "matrix/diff");
-  validateDataReportResources(p.resources);
-  let expected;
-  if (p.operation === "Create") {
-    requireValue(p.baseline === void 0, "DataReportCandidateInvalid", "baseline");
-    validateDataReport(p.definition, p.target, p.source, p.resources);
-    const graph = object(JSON.parse(p.definition.datareport.Resource), "graph"), nodes2 = graph.childshapes;
-    const fieldIds = [p.definition.fields.find((f) => f.FieldName === "Title"), ...p.definition.fields.filter((f) => f.FieldName !== "Title")].map((f) => f.FieldID);
-    expected = prepareDataReport({
-      target: p.target,
-      source: p.source,
-      name: p.definition.datareport.Name,
-      description: p.definition.datareport.Description,
-      nodeIds: ["input", "map", "output"].map((t) => nodes2.find((n) => n.stencil.id === t).id),
-      flowIds: nodes2.filter((n) => n.stencil.id === "SequenceFlow").map((n) => n.id),
-      selections: p.matrix.map((r) => {
-        object(r, "matrix/row");
-        return { sourceFieldId: r.sourceFieldId, componentFieldId: r.componentFieldId, outputFieldId: r.outputFieldId, kind: r.operation };
-      }),
-      fieldIds,
-      viewId: p.definition.views[0].LayoutID,
-      resources: p.resources
-    });
-  } else {
-    requireValue(p.baseline?.proof === "OfflineFixture", "DataReportCandidateInvalid", "baseline");
-    object(p.baseline.definition, "baseline/definition");
-    object(p.baseline.definition.datareport, "baseline/datareport");
-    const edits = [];
-    const graph = object(JSON.parse(p.baseline.definition.datareport.Resource), "baseline/graph");
-    for (const d of p.diff) {
-      object(d, "diff");
-      if (d.path === "/datareport/Name" || d.path === "/datareport/Description")
-        edits.push({ kind: d.path.endsWith("Name") ? "Name" : "Description", value: d.after });
-      const m = /^\/datareport\/Resource\/childshapes\/(\d+)\/properties\/desc$/.exec(d.path);
-      if (m) {
-        requireValue(Array.isArray(graph.childshapes) && graph.childshapes[Number(m[1])], "DataReportCandidateInvalid", "diff/node");
-        edits.push({ kind: "NodeDescription", nodeId: object(graph.childshapes[Number(m[1])], "baseline/node").id, value: d.after });
-      }
-    }
-    expected = prepareDataReportUpdate({ target: p.target, source: p.source, baseline: p.baseline, edits, resources: p.resources });
-  }
-  requireValue(equal(expected, p), "DataReportCandidateDiffMismatch", "candidate");
-}
-
-// dist/core/domains/list/view-structure.js
-var compiledFilterSchemas = /* @__PURE__ */ new WeakMap();
-function compileViewFilterSchema(schema3) {
-  const compiled = compileJsonSchema(schema3, { assertFormats: false });
-  const validator2 = { validate(value) {
-    const result2 = compiled.evaluate(value);
-    if (result2.valid)
-      return;
-    const issue3 = result2.issues.find((i) => i.keyword === "enum") ?? result2.issues.find((i) => i.keyword === "required") ?? result2.issues[0];
-    const code = issue3.keyword === "enum" ? "FilterSchemaEnum" : issue3.keyword === "required" ? "FilterSchemaRequired" : issue3.keyword === "type" ? "FilterSchemaType" : "FilterSchemaInvalid";
-    throw new ProtocolError(code, "/filter" + issue3.path);
-  } };
-  compiledFilterSchemas.set(validator2, validator2.validate);
-  return validator2;
-}
-function diffViewPaths(prior, next, path = "") {
-  if (canonicalJson(prior) === canonicalJson(next))
-    return [];
-  if (prior === null || next === null || typeof prior !== "object" || typeof next !== "object" || Array.isArray(prior) !== Array.isArray(next))
-    return [path];
-  const a = prior, b = next;
-  return [.../* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((key2) => {
-    const child2 = path + "/" + key2.replace(/~/g, "~0").replace(/\//g, "~1");
-    return !Object.hasOwn(a, key2) || !Object.hasOwn(b, key2) ? [child2] : diffViewPaths(a[key2], b[key2], child2);
-  });
-}
-
-// dist/core/domains/agent-copilot/component-kinds.js
-var isAkAgentToolSubtype = (subtype) => Number.isInteger(subtype) && subtype >= 1 && subtype <= 11;
-function isAkAgentComponentKind(type2, subtype) {
-  return type2 === 1 ? subtype === 0 : type2 === 2 && isAkAgentToolSubtype(subtype);
-}
-
-// dist/core/domains/agent-copilot/definition-validation.js
-var AkAgentDefinitionError = class extends Error {
-  path;
-  detail;
-  constructor(path, detail) {
-    super("".concat(path, ": ").concat(detail));
-    this.path = path;
-    this.detail = detail;
-  }
-};
-function assertDefinition(valid, path, detail) {
-  if (!valid)
-    throw new AkAgentDefinitionError(path, detail);
-}
-var nonempty = (v) => typeof v === "string" && !isBuilderWhitespace(v);
-var isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-var positive = (v) => typeof v === "string" && /^\d+$/.test(v) && BigInt(v) > 0 && BigInt(v) <= 9223372036854775807n;
-var sameId = (a, b) => positive(a) && positive(b) && BigInt(a) === BigInt(b);
-var sameAkAgentValue = (a, b) => a === b || a !== void 0 && b !== void 0 && canonicalJson(a) === canonicalJson(b);
-var changed = (a, b) => !sameAkAgentValue(a, b);
-var types = ["text", "number", "boolean", "date", "img", "file", "richtext"];
-function attributes(v, path) {
-  assertDefinition(v == null || isObject(v), path, "must be an object when supplied.");
-}
-function validateCompleteAkAgentModel(model4) {
-  assertDefinition(model4 != null, "/Draft/Model", "is required.");
-  assertDefinition(nonempty(model4.Id) && typeof model4.Type === "string" && typeof model4.ConnectionId === "string", "/Draft/Model", "must contain string settings.");
-  if (model4.Type === "connection") {
-    assertDefinition(nonempty(model4.ConnectionId), "/Draft/Model/ConnectionId", "is required for a connection model.");
-    assertDefinition(model4.Reasoning == null, "/Draft/Model/Reasoning", "must be omitted for a connection model.");
-  } else {
-    assertDefinition(model4.ConnectionId === "", "/Draft/Model/ConnectionId", "must be empty for a platform or default model.");
-    assertDefinition(model4.Type !== "" || model4.Id === "default", "/Draft/Model/Id", "must be default when Type is empty.");
-  }
-}
-function variables(vars, path, before) {
-  assertDefinition(Array.isArray(vars), path, "must be an array.");
-  const ids = /* @__PURE__ */ new Set();
-  for (const v of vars) {
-    assertDefinition(v != null, path, "must contain variable objects.");
-    const original = before?.find((p) => p != null && p.id === v.id);
-    if (before)
-      assertDefinition(vars.filter((p) => p?.id === v.id).length <= Math.max(1, before.filter((p) => p?.id === v.id).length), path + "/id", "must not introduce duplicate identities.");
-    if (!original) {
-      assertDefinition(nonempty(v.id) && !ids.has(v.id), path + "/id", "must be non-empty and unique.");
-      ids.add(v.id);
-    }
-    if (!original || changed(original.type, v.type))
-      assertDefinition(types.includes(v.type), path + "/type", "is unsupported.");
-    if (!original || changed(original.description, v.description))
-      assertDefinition(typeof v.description === "string", path + "/description", "must be a string.");
-  }
-}
-function skills(draft2, copilot) {
-  assertDefinition(Array.isArray(draft2.Skills) && draft2.Skills.every((s) => s === "image" || copilot && s === "canvas") && new Set(draft2.Skills).size === draft2.Skills.length, "/Draft/Skills", "must contain unique supported skills.");
-}
-function validateCompleteAkAgentDefinition(value, copilot, baseline) {
-  if (baseline) {
-    validateUpdate(value, baseline, copilot);
-    return;
-  }
-  assertDefinition(positive(value.ID), "/ID", "must be positive.");
-  assertDefinition(nonempty(value.Name), "/Name", "is required.");
-  assertDefinition(typeof value.Description === "string", "/Description", "must be a string.");
-  assertDefinition([0, 1].includes(value.Type) && (!copilot || value.Type === 1), "/Type", "does not match the Agent/Copilot entry.");
-  assertDefinition([0, 1].includes(value.Status), "/Status", "must be 0 or 1.");
-  assertDefinition(isObject(value.Settings), "/Settings", "must be an object.");
-  attributes(value.Attr, "/Attr");
-  assertDefinition(value.IconUrl != null, "/IconUrl", "is required.");
-  assertDefinition(nonempty(value.IconUrl.i) && typeof value.IconUrl.b === "string" && typeof value.IconUrl.c === "string", "/IconUrl", "must include i, b and c strings.");
-  assertDefinition(value.Draft != null, "/Draft", "is required.");
-  const draft2 = value.Draft;
-  variables(draft2.InputVariables, "/Draft/InputVariables");
-  variables(draft2.OutputVariables, "/Draft/OutputVariables");
-  if (copilot) {
-    assertDefinition(nonempty(draft2.Instructions), "/Draft/Instructions", "is required.");
-    assertDefinition(draft2.Prompt == null && draft2.InputVariables.length === 0 && draft2.OutputVariables.length === 0, "/Draft", "Copilot requires a null Prompt and empty InputVariables/OutputVariables.");
-    assertDefinition(Array.isArray(draft2.Suggestions) && draft2.Suggestions.every((v) => typeof v === "string"), "/Draft/Suggestions", "must be an array of strings.");
-  } else
-    assertDefinition(nonempty(draft2.Prompt), "/Draft/Prompt", "is required.");
-  validateCompleteAkAgentModel(draft2.Model);
-  skills(draft2, copilot);
-  assertDefinition(Array.isArray(value.Components), "/Components", "must be an array.");
-  const ids = /* @__PURE__ */ new Set(), sources2 = /* @__PURE__ */ new Set();
-  for (const c of value.Components) {
-    assertDefinition(c != null, "/Components", "must contain component objects.");
-    assertDefinition(positive(c.ID) && !ids.has(BigInt(c.ID).toString()), "/Components/ID", "must be positive and unique.");
-    ids.add(BigInt(c.ID).toString());
-    assertDefinition([1, 2].includes(c.Type), "/Components/Type", "must be 1 or 2.");
-    assertDefinition([1, 2].includes(c.NameDescType), "/Components/NameDescType", "must be 1 or 2.");
-    if (c.Type === 1) {
-      assertDefinition(c.SubType === 0, "/Components/SubType", "Knowledge requires SubType 0.");
-      assertDefinition(typeof c.Source === "string", "/Components/Source", "Knowledge requires a source string.");
-      assertDefinition(!sources2.has(c.Source), "/Components/Source", "Knowledge sources must be unique.");
-      sources2.add(c.Source);
-    } else {
-      assertDefinition(isAkAgentToolSubtype(c.SubType), "/Components/SubType", "Tool requires SubType 1 through 11.");
-      assertDefinition(c.NameDescType === 1, "/Components/NameDescType", "Tool requires NameDescType 1.");
-    }
-    assertDefinition(nonempty(c.Name) && typeof c.Description === "string", "/Components/Name", "must include Name and Description strings.");
-    assertDefinition([0, 1].includes(c.Status), "/Components/Status", "must be 0 or 1.");
-    attributes(c.Attr, "/Components/Attr");
-    assertDefinition(isObject(c.Settings), "/Components/Settings", "must be an object.");
-  }
-}
-function validateUpdate(v, b, copilot) {
-  assertDefinition(positive(v.ID) && sameId(v.ID, b.ID) && v.Type === b.Type && v.IsPublished === b.IsPublished && (!copilot || v.Type === 1), "/ID", "preserve the existing identity, type and publication state.");
-  if (changed(b.Name, v.Name))
-    assertDefinition(nonempty(v.Name), "/Name", "must be non-empty.");
-  if (changed(b.Description, v.Description))
-    assertDefinition(typeof v.Description === "string", "/Description", "must be a string.");
-  if (changed(b.Status, v.Status))
-    assertDefinition([0, 1].includes(v.Status), "/Status", "must be 0 or 1.");
-  if (changed(b.Settings, v.Settings))
-    assertDefinition(isObject(v.Settings), "/Settings", "must be an object.");
-  if (changed(b.Attr, v.Attr))
-    attributes(v.Attr, "/Attr");
-  if (changed(b.IconUrl, v.IconUrl)) {
-    assertDefinition(v.IconUrl != null, "/IconUrl", "must be an object.");
-    if (changed(b.IconUrl?.i, v.IconUrl.i))
-      assertDefinition(nonempty(v.IconUrl.i), "/IconUrl/i", "must be non-empty.");
-    for (const key2 of ["b", "c"])
-      if (changed(b.IconUrl?.[key2], v.IconUrl[key2]))
-        assertDefinition(typeof v.IconUrl[key2] === "string", "/IconUrl/" + key2, "must be a string.");
-  }
-  if (changed(b.Draft, v.Draft)) {
-    assertDefinition(v.Draft != null, "/Draft", "must be an object.");
-    const d = v.Draft, old = b.Draft;
-    if (changed(old?.Prompt, d.Prompt))
-      assertDefinition(copilot ? d.Prompt == null : nonempty(d.Prompt), "/Draft/Prompt", "does not match the Agent kind.");
-    if (copilot && changed(old?.Instructions, d.Instructions))
-      assertDefinition(nonempty(d.Instructions), "/Draft/Instructions", "must be non-empty.");
-    if (changed(old?.Suggestions, d.Suggestions))
-      assertDefinition(Array.isArray(d.Suggestions) && d.Suggestions.every((s) => typeof s === "string"), "/Draft/Suggestions", "must be an array of strings.");
-    for (const direction of ["InputVariables", "OutputVariables"])
-      if (changed(old?.[direction], d[direction])) {
-        variables(d[direction], "/Draft/" + direction, old?.[direction]);
-        assertDefinition(!copilot || d[direction].length === 0, "/Draft/" + direction, "Copilot has no variables.");
-      }
-    if (changed(old?.Model, d.Model)) {
-      assertDefinition(d.Model != null, "/Draft/Model", "must be an object.");
-      const original = old?.Model;
-      if (!original || ["Id", "Type", "ConnectionId"].some((k) => changed(original[k], d.Model[k])))
-        validateCompleteAkAgentModel(d.Model);
-      if (d.Model.Temperature != null && changed(original?.Temperature, d.Model.Temperature))
-        assertDefinition(typeof d.Model.Temperature === "number" && Number.isFinite(d.Model.Temperature) && d.Model.Temperature >= 0 && d.Model.Temperature <= 2, "/Draft/Model/Temperature", "must be between 0 and 2.");
-    }
-    if (changed(old?.Skills, d.Skills))
-      skills(d, copilot);
-  }
-  if (v.Components == null) {
-    assertDefinition(b.Components == null, "/Components", "must be an array when changed.");
-    return;
-  }
-  const ids = /* @__PURE__ */ new Set();
-  for (const c of v.Components) {
-    assertDefinition(c != null && positive(c.ID) && !ids.has(BigInt(c.ID).toString()), "/Components/ID", "must be positive and unique.");
-    ids.add(BigInt(c.ID).toString());
-    const old = b.Components?.find((p) => sameId(p.ID, c.ID));
-    if (!old) {
-      assertDefinition(isAkAgentComponentKind(c.Type, c.SubType), "/Components/Type", "invalid component kind.");
-      assertDefinition([1, 2].includes(c.NameDescType) && (c.Type !== 2 || c.NameDescType === 1), "/Components/NameDescType", "invalid component naming mode.");
-    } else
-      assertDefinition(c.Type === old.Type && c.SubType === old.SubType && c.Source === old.Source && c.Published === old.Published, "/Components/ID", "preserve the existing component identity and publication state.");
-    if (old && changed(old.NameDescType, c.NameDescType))
-      assertDefinition([1, 2].includes(c.NameDescType) && (c.Type !== 2 || c.NameDescType === 1), "/Components/NameDescType", "invalid component naming mode.");
-    if (!old || changed(old.Name, c.Name))
-      assertDefinition(nonempty(c.Name), "/Components/Name", "must be non-empty.");
-    if (!old || changed(old.Description, c.Description))
-      assertDefinition(typeof c.Description === "string", "/Components/Description", "must be a string.");
-    if (!old || changed(old.Status, c.Status))
-      assertDefinition([0, 1].includes(c.Status), "/Components/Status", "must be 0 or 1.");
-    if (!old || changed(old.Settings, c.Settings))
-      assertDefinition(isObject(c.Settings), "/Components/Settings", "must be an object.");
-    if (!old || changed(old.Attr, c.Attr))
-      attributes(c.Attr, "/Components/Attr");
-    if (c.Type === 1 && !old)
-      assertDefinition(nonempty(c.Source) && v.Components.filter((p) => p.Type === 1 && p.Source === c.Source).length === 1, "/Components/Source", "Knowledge requires a unique source.");
-  }
-}
-
-// dist/core/domains/agent-copilot/component-value-types.js
-function akAgentListFieldValueType(type2) {
-  if (type2 === null)
-    return null;
-  if (["input_number", "currency", "percent", "number"].includes(type2))
-    return "number";
-  if (["switch", "boolean"].includes(type2))
-    return "boolean";
-  if (["datepicker", "time", "date"].includes(type2))
-    return "date";
-  for (const [values3, value] of [
-    [["identity-picker", "user"], "user"],
-    [["cost-center-picker", "costcenter"], "costcenter"],
-    [["organization-picker", "groupselect"], "groupselect"],
-    [["location-picker", "location"], "location"],
-    [["file-upload", "file-upload-merge", "file"], "file"],
-    [["icon-upload", "img"], "img"],
-    [["signer", "signature"], "signature"]
-  ])
-    if (values3.includes(type2))
-      return value;
-  return ["metadata", "mutiple-metadata", "lookup"].includes(type2) ? type2 : "text";
-}
-function normalizeAkAgentValueType(type2) {
-  return type2 === "input" ? "text" : type2 === "input_number" ? "number" : type2 === "datepicker" ? "date" : type2 === "switch" ? "boolean" : type2 === "file-upload" ? "file" : type2;
-}
-
-// dist/core/domains/agent-copilot/component-values.js
-var object4 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-function validateAkAgentComponentValues(schema3, settings3, inputVariables, outputVariables, isEditorValue, useListFieldTypes = false) {
-  const issues = [], validator2 = compileJsonSchema(schema3);
-  const formula = (value, path) => {
-    if (Array.isArray(value))
-      for (const item3 of value)
-        formula(item3, path);
-    else if (object4(value)) {
-      if (value.type === "expr" && value.exprType === "agent_ctx") {
-        if (!(typeof value.id === "string" && typeof value.valueType === "string" && value.ctx === "agent_input" && inputVariables.some((v) => v.id === value.id && v.type === value.valueType)))
-          issues.push("".concat(path, " formula must reference an existing current Agent input variable with matching valueType."));
-        return;
-      }
-      for (const item3 of Object.values(value))
-        formula(item3, path);
-    }
-  };
-  for (const [direction, agentVariables] of [["Inputs", inputVariables], ["Outputs", outputVariables]]) {
-    const variables6 = settings3[direction];
-    if (!Array.isArray(variables6))
-      continue;
-    const byId = new Map(agentVariables.map((v) => [v.id, v])), ids = /* @__PURE__ */ new Set();
-    for (const variable5 of variables6) {
-      if (!object4(variable5))
-        continue;
-      const id10 = variable5.Id == null ? "" : String(variable5.Id), path = "Settings.".concat(direction, ".").concat(id10, ".Value");
-      if (ids.has(id10))
-        issues.push("Settings.".concat(direction, " contains duplicate variable ID '").concat(id10, "'."));
-      ids.add(id10);
-      if (String(variable5.FillType) !== "2")
-        continue;
-      if (!Object.hasOwn(variable5, "Value")) {
-        issues.push("".concat(path, " is required when FillType is '2'."));
-        continue;
-      }
-      const value = variable5.Value;
-      if (isEditorValue(direction, id10)) {
-        formula(value, path);
-        continue;
-      }
-      if (!validator2.evaluate(value).valid) {
-        issues.push("".concat(path, " must be a variable binding (numeric type 1) or non-empty WorkflowFormulaAgent token array (numeric type 2)."));
-        continue;
-      }
-      const wrapper = value;
-      if (wrapper.type === 2) {
-        formula(wrapper.value, path);
-        continue;
-      }
-      const binding3 = wrapper.value, target6 = byId.get(String(binding3.id));
-      let sourceType = typeof variable5.Type === "string" ? variable5.Type : null;
-      sourceType = useListFieldTypes && direction === "Inputs" ? akAgentListFieldValueType(sourceType) : sourceType === null ? null : { input: "text", input_number: "number", datepicker: "date", switch: "boolean", "file-upload": "file" }[sourceType] ?? sourceType;
-      if (!target6 || binding3.valueType !== target6.type || sourceType !== target6.type)
-        issues.push("".concat(path, " must reference an existing current Agent ").concat(direction, " variable with matching Type and valueType."));
-    }
-  }
-  return issues;
-}
-
-// dist/core/domains/agent-copilot/access-app-resources.js
-var masks = { approvalForms: 57, dataLists: 15, documentLibraries: 15, formReports: 8, dataReports: 8, aiAgents: 1 };
-var object5 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-var nonempty2 = (v) => typeof v === "string" && !isBuilderWhitespace(v);
-function assertAccess(v, message) {
-  if (!v)
-    throw new Error(message);
-}
-function initializeAkAgentAccessAppResources(input2) {
-  const settings3 = structuredClone(input2), data2 = settings3.Data;
-  assertAccess(object5(data2), "Access App Resources requires Settings.Data for the selected application.");
-  const appId = typeof data2.AppID === "string" && /^-?\d+$/.test(data2.AppID) ? Number(data2.AppID) : data2.AppID;
-  assertAccess(nonempty2(data2.WorkspaceID) && typeof appId === "number" && Number.isInteger(appId) && appId >= 0 && appId <= 2147483647 && nonempty2(data2.ListSetID), "Access App Resources requires non-empty Data.WorkspaceID/ListSetID and a non-negative AppID.");
-  assertAccess(data2.Value == null || data2.Value === data2.ListSetID, "Access App Resources Data.Value must equal the selected application's ListSetID.");
-  data2.Value = data2.ListSetID;
-  assertAccess(settings3.Inputs == null || Array.isArray(settings3.Inputs) && settings3.Inputs.length === 0, "Access App Resources has no input parameters; use Inputs: [].");
-  const resources3 = Object.hasOwn(settings3, "resources") ? settings3.resources : {};
-  assertAccess(object5(resources3), "Access App Resources resources must be an object.");
-  assertAccess(Object.keys(resources3).every((key2) => Object.hasOwn(masks, key2)), "Access App Resources contains an unsupported resource category.");
-  const checkMask = (key2, value) => {
-    assertAccess(object5(value) && typeof value.permissions === "number" && Number.isInteger(value.permissions), "Access App Resources ".concat(key2, " permissions must be an integer."));
-    const permissions2 = value.permissions;
-    assertAccess(permissions2 >= 0 && permissions2 <= 2147483647 && (permissions2 & ~masks[key2]) === 0, "Access App Resources ".concat(key2, " has unsupported permissions ").concat(permissions2, "; allowed mask is ").concat(masks[key2], "."));
-  };
-  for (const key2 of Object.keys(masks)) {
-    const config3 = resources3[key2];
-    if (config3 == null) {
-      resources3[key2] = null;
-      continue;
-    }
-    assertAccess(object5(config3), "Access App Resources ".concat(key2, " must be an object."));
-    assertAccess(!Object.hasOwn(config3, "permissions"), "Access App Resources ".concat(key2, ".permissions must be inside all or items."));
-    if (config3.all != null)
-      checkMask(key2, config3.all);
-    const items = config3.items;
-    assertAccess(items == null || Array.isArray(items), "Access App Resources ".concat(key2, ".items must be an array."));
-    const ids = /* @__PURE__ */ new Set();
-    for (const item3 of items ?? []) {
-      assertAccess(object5(item3) && nonempty2(item3.id) && !ids.has(String(item3.id)), "Access App Resources ".concat(key2, ".items requires non-empty, unique resource IDs."));
-      ids.add(String(item3.id));
-      checkMask(key2, item3);
-    }
-    const all = object5(config3.all) ? config3.all : void 0, preserveAll = all && Object.keys(all).some((k) => k !== "permissions");
-    if (all && Number(all.permissions) > 0) {
-      assertAccess(!Array.isArray(items) || items.length === 0, "Access App Resources ".concat(key2, " must select either all or items, not both."));
-      delete config3.items;
-    } else if (Array.isArray(items) && items.length > 0) {
-      if (!preserveAll)
-        delete config3.all;
-    } else if (!Object.keys(config3).some((k) => !["all", "items"].includes(k)) && !preserveAll) {
-      resources3[key2] = null;
-      continue;
-    }
-    if (config3.all === null)
-      delete config3.all;
-    if (config3.items === null)
-      delete config3.items;
-  }
-  settings3.resources = resources3;
-  return settings3;
-}
-function akAgentAccessAppResourcesIssues(settings3) {
-  try {
-    initializeAkAgentAccessAppResources(settings3);
-    return [];
-  } catch (e) {
-    return [e instanceof Error ? e.message : String(e)];
-  }
-}
-
-// dist/core/domains/agent-copilot/settings-contract.js
-var object6 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-var nonempty3 = (v) => typeof v === "string" && !isBuilderWhitespace(v);
-var elementText = (value) => value == null ? "" : typeof value === "object" ? JSON.stringify(value) : typeof value === "boolean" ? value ? "True" : "False" : String(value);
-function akAgentSettingsContractIssues(value, definition, path, original, updating = false) {
-  if (updating && sameAkAgentValue(value, original))
-    return [];
-  if (value == null)
-    return updating && definition.enum != null ? ["".concat(path, " must not be null.")] : [];
-  const type2 = definition.valueType;
-  if (typeof type2 === "string" && !(type2 === "any" || type2 === "string" && typeof value === "string" || type2 === "boolean" && typeof value === "boolean" || type2 === "number" && typeof value === "number" || type2 === "object" && object6(value) || type2 === "array" && Array.isArray(value) || type2 === "enum" && !object6(value) && !Array.isArray(value)))
-    return ["".concat(path, " must be ").concat(type2, ".")];
-  const issues = [];
-  if (object6(definition.enum) && !Object.hasOwn(definition.enum, typeof value === "string" ? value : JSON.stringify(value)))
-    issues.push("".concat(path, " must be one of: ").concat(Object.keys(definition.enum).join(", "), "."));
-  if (object6(value) && object6(definition.properties)) {
-    for (const [key2, contract3] of Object.entries(definition.properties))
-      if (object6(contract3) && Object.hasOwn(value, key2))
-        issues.push(...akAgentSettingsContractIssues(value[key2], contract3, path + "." + key2, object6(original) ? original[key2] : void 0, updating));
-  }
-  if (Array.isArray(value) && object6(definition.items))
-    value.forEach((item3, index2) => {
-      if (item3 != null)
-        issues.push(...akAgentSettingsContractIssues(item3, definition.items, "".concat(path, "[").concat(index2, "]")));
-    });
-  return issues;
-}
-function akAgentToolSettingsIssues(subType, settings3, baseline, accessAppResourcesIssues = akAgentAccessAppResourcesIssues) {
-  const issues = [], changed3 = (...keys) => !baseline || keys.some((k) => Object.hasOwn(baseline, k) !== Object.hasOwn(settings3, k) || !sameAkAgentValue(baseline[k], settings3[k]));
-  if (!object6(settings3))
-    return ["Settings must be an object."];
-  if (subType < 1 || subType > 11)
-    return ["Unsupported Tool SubType ".concat(subType, ".")];
-  const runType = elementText(settings3.runType), userType = elementText(settings3.userType), data2 = settings3.Data;
-  if (baseline && changed3("runType") && !(typeof settings3.runType === "string" && ["1", "2"].includes(runType)))
-    issues.push("Settings.runType must be '1' or '2'.");
-  if (baseline && changed3("userType") && !(typeof settings3.userType === "string" && ["1", "2"].includes(userType)))
-    issues.push("Settings.userType must be '1' or '2'.");
-  if (subType !== 11 && changed3("Data") && !(object6(data2) && data2.Value != null && nonempty3(elementText(data2.Value))))
-    issues.push("Settings.Data.Value must identify the selected source for this Tool.");
-  if (subType >= 1 && subType <= 6 && changed3("userType", "runAsUserID") && userType === "2" && !nonempty3(elementText(settings3.runAsUserID)))
-    issues.push("Settings.runAsUserID is required when userType is '2'.");
-  if ([3, 4, 5, 6].includes(subType) && changed3("Data") && !(object6(data2) && Object.hasOwn(data2, "AppID") && Object.hasOwn(data2, "ListSetID")))
-    issues.push("Data list Tools require Settings.Data.AppID and Settings.Data.ListSetID from the selected list.");
-  if (subType === 4 && changed3("Inputs") && Array.isArray(settings3.Inputs) && settings3.Inputs.length === 0)
-    issues.push("Add Item requires at least one input mapped to a field in the selected data list.");
-  if (subType === 7) {
-    for (const key2 of ["method", "address"])
-      if (changed3(key2) && !nonempty3(settings3[key2]))
-        issues.push("Call API requires Settings.".concat(key2, "."));
-  }
-  if (subType === 8 && changed3("baseurl", "schema") && !nonempty3(settings3.baseurl))
-    issues.push("Call REST API requires Settings.baseurl; ask the customer to supply it when absent from schema.");
-  if (subType === 10 && changed3("Data", "resources")) {
-    if (!(object6(data2) && ["WorkspaceID", "AppID", "ListSetID"].every((k) => Object.hasOwn(data2, k)) && object6(settings3.resources)))
-      issues.push("Access App Resources requires Data.WorkspaceID, Data.AppID, Data.ListSetID, and a resources object.");
-    issues.push(...accessAppResourcesIssues(settings3));
-  }
-  const fileName = settings3.generateFileName;
-  const documentName = object6(fileName) && (fileName.type === 1 && object6(fileName.value) || fileName.type === 2 && Array.isArray(fileName.value) && fileName.value.length > 0 && fileName.value.every(object6));
-  if (subType === 11 && changed3("generateFileName") && !documentName)
-    issues.push("Generate Document requires generateFileName as a variable binding or formula Value wrapper.");
-  if (subType === 11 && changed3("generateMode", "templateFiles") && settings3.generateMode === "template" && !(Array.isArray(settings3.templateFiles) && settings3.templateFiles.length > 0))
-    issues.push("Generate Document template mode requires at least one templateFiles entry with source field bindings.");
-  const shape2 = (vars, name) => vars.forEach((v, i) => {
-    if (!(object6(v) && nonempty3(v.Id) && nonempty3(v.Name) && nonempty3(v.Type) && ["1", "2"].includes(elementText(v.FillType))))
-      issues.push("Settings.".concat(name, "[").concat(i, "] must include Id, Name, Type, and FillType ('1' or '2')."));
-  });
-  const inputs = settings3.Inputs, outputs = settings3.Outputs;
-  if (changed3("Inputs")) {
-    if (!Array.isArray(inputs))
-      issues.push("Settings.Inputs must be an array.");
-    else
-      shape2(inputs, "Inputs");
-  }
-  if (subType === 7 && changed3("Inputs") && Array.isArray(inputs))
-    for (const input2 of inputs) {
-      const types2 = ["text", "number", "boolean", "date", "img", "file", "richtext"];
-      if (object6(input2) && Object.hasOwn(input2, "Type") && !types2.includes(elementText(input2.Type)))
-        issues.push("Call API input Type '".concat(elementText(input2.Type), "' is unsupported. Use one of: ").concat(types2.join(", "), "."));
-    }
-  if (changed3("runType", "Outputs") && runType === "1") {
-    if (!Array.isArray(outputs))
-      issues.push("Settings.Outputs must be an array when runType is '1'.");
-    else
-      shape2(outputs, "Outputs");
-  } else if (changed3("runType", "Outputs") && runType === "2" && outputs !== void 0)
-    issues.push("Settings.Outputs must be omitted when runType is '2'.");
-  else if (changed3("Outputs") && outputs !== void 0) {
-    if (!Array.isArray(outputs))
-      issues.push("Settings.Outputs must be an array.");
-    else
-      shape2(outputs, "Outputs");
-  }
-  const fixed2 = (vars, expected, name) => {
-    if (!Array.isArray(vars) || vars.length !== expected.length)
-      issues.push("Settings.".concat(name, " must contain exactly these fixed IDs: ").concat(expected.join(", "), "."));
-    else if (!expected.every((id10, i) => object6(vars[i]) && vars[i].Id === id10))
-      issues.push("Settings.".concat(name, " IDs and order must be: ").concat(expected.join(", "), "."));
-  };
-  const inputIds = subType === 3 ? ["Filters", "Fields", "Sorts", "PageNumber", "PageSize"] : [5, 6].includes(subType) ? ["ListDataID"] : subType === 11 && settings3.generateMode !== "template" ? ["Content"] : [];
-  if (inputIds.length && changed3("Inputs", "generateMode")) {
-    if (subType === 5) {
-      if (!Array.isArray(inputs) || inputs.length === 0)
-        issues.push("Edit Item Inputs must include the fixed ListDataID input.");
-      else {
-        if (!object6(inputs[0]) || inputs[0].Id !== "ListDataID")
-          issues.push("Edit Item Inputs must start with the fixed ListDataID input.");
-        if (inputs.slice(1).some((v) => object6(v) && v.Id === "ListDataID"))
-          issues.push("Edit Item may contain the fixed ListDataID input only once.");
-      }
-    } else
-      fixed2(inputs, inputIds, "Inputs");
-  }
-  const outputIds = subType === 3 ? ["Data", "Message", "Status", "TotalCount"] : [4, 5, 6].includes(subType) ? ["Data", "Message", "Status"] : [7, 8, 10].includes(subType) ? ["Data", "Status"] : subType === 11 ? ["FileObject"] : [];
-  if (runType === "1" && outputIds.length && changed3("runType", "Outputs"))
-    fixed2(outputs, outputIds, "Outputs");
-  return issues;
-}
 
 // dist/core/domains/agent-copilot/artifact-validation.js
-var object7 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-var nonempty4 = (v) => typeof v === "string" && !isBuilderWhitespace(v);
+var object7 = function(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+};
+var nonempty4 = function(v) {
+  return typeof v === "string" && !isBuilderWhitespace(v);
+};
 function changedVariables(before, after) {
   const changed3 = /* @__PURE__ */ new Set();
   for (const direction of ["InputVariables", "OutputVariables"]) {
-    const a = new Map((before?.[direction] ?? []).filter((v) => v != null && v.id).map((v) => [v.id, v.type]));
-    const b = new Map((after?.[direction] ?? []).filter((v) => v != null && v.id).map((v) => [v.id, v.type]));
+    const a = new Map((before?.[direction] ?? []).filter(function(v) {
+      return v != null && v.id;
+    }).map(function(v) {
+      return [v.id, v.type];
+    }));
+    const b = new Map((after?.[direction] ?? []).filter(function(v) {
+      return v != null && v.id;
+    }).map(function(v) {
+      return [v.id, v.type];
+    }));
     for (const id10 of /* @__PURE__ */ new Set([...a.keys(), ...b.keys()]))
       if (a.has(id10) !== b.has(id10) || a.get(id10) !== b.get(id10))
         changed3.add(id10);
@@ -1275,7 +31,11 @@ function changedVariables(before, after) {
   return changed3;
 }
 function references(value, changed3) {
-  return Array.isArray(value) ? value.some((v) => references(v, changed3)) : object7(value) && (typeof value.id === "string" && changed3.has(value.id) || Object.values(value).some((v) => references(v, changed3)));
+  return Array.isArray(value) ? value.some(function(v) {
+    return references(v, changed3);
+  }) : object7(value) && (typeof value.id === "string" && changed3.has(value.id) || Object.values(value).some(function(v) {
+    return references(v, changed3);
+  }));
 }
 function bindingSettings(settings3, inputs, outputs, changed3) {
   const selected = {};
@@ -1285,38 +45,60 @@ function bindingSettings(settings3, inputs, outputs, changed3) {
       if (key2 === "Inputs" ? inputs : outputs)
         selected[key2] = value;
       else if (Array.isArray(value) && changed3.size)
-        selected[key2] = value.filter((item3) => references(item3, changed3));
+        selected[key2] = value.filter(function(item3) {
+          return references(item3, changed3);
+        });
     }
   return selected;
 }
 function validateCompleteAkAgentArtifact(value, copilot, resources3, baseline) {
   validateCompleteAkAgentDefinition(value, copilot, baseline);
   const changedVars = changedVariables(baseline?.Draft, value.Draft), varsChanged = baseline != null && changedVars.size > 0;
-  for (const component3 of (value.Components ?? []).filter((c) => c.Type === 2)) {
-    const original = baseline?.Components?.find((c) => BigInt(c.ID) === BigInt(component3.ID)), settings3 = component3.Settings, old = original?.Settings;
+  for (const component3 of (value.Components ?? []).filter(function(c) {
+    return c.Type === 2;
+  })) {
+    const original = baseline?.Components?.find(function(c) {
+      return BigInt(c.ID) === BigInt(component3.ID);
+    }), settings3 = component3.Settings, old = original?.Settings;
     if (original && sameAkAgentValue(old, settings3) && !varsChanged)
       continue;
     if (!object7(settings3))
       continue;
-    const changed3 = (...keys) => !original || keys.some((k) => Object.hasOwn(old, k) !== Object.hasOwn(settings3, k) || !sameAkAgentValue(old[k], settings3[k]));
+    const changed3 = function(...keys) {
+      return !original || keys.some(function(k) {
+        return Object.hasOwn(old, k) !== Object.hasOwn(settings3, k) || !sameAkAgentValue(old[k], settings3[k]);
+      });
+    };
     if (copilot && changed3("resType", "messageToDisplay") && (changed3("resType") && !(typeof settings3.resType === "string" && ["1", "2", "3"].includes(settings3.resType)) || settings3.resType === "3" && !nonempty4(settings3.messageToDisplay)))
       return { code: "agent_component_settings_invalid", message: "Copilot Tool responses require resType 1, 2 or 3; mode 3 requires messageToDisplay.", componentId: component3.ID };
     const path = "schemas/akagent/components/subtype-".concat(component3.SubType, ".schema.json");
-    if (!resources3.some((r) => r.relativePath === path))
+    if (!resources3.some(function(r) {
+      return r.relativePath === path;
+    }))
       return { code: "agent_component_schema_unavailable", message: "Settings schema for Tool SubType ".concat(component3.SubType, " is unavailable."), subType: component3.SubType };
     const schemaDocument = requireFixedResource(resources3, path, "Schema");
     const valuePath = "schemas/akagent/components/variable-value.schema.json";
-    if (!resources3.some((r) => r.relativePath === valuePath))
+    if (!resources3.some(function(r) {
+      return r.relativePath === valuePath;
+    }))
       return { code: "agent_component_schema_unavailable", message: "The shared Tool input/output Value schema is unavailable." };
     const valueSchema = JSON.parse(requireFixedResource(resources3, valuePath, "Schema").content);
-    const validateBindings = (selected, editor = (direction, id10) => component3.SubType === 3 && direction === "Inputs" && ["Filters", "Fields", "Sorts"].includes(id10)) => validateAkAgentComponentValues(valueSchema, selected, value.Draft.InputVariables ?? [], value.Draft.OutputVariables ?? [], editor, [4, 5].includes(component3.SubType));
+    const validateBindings = function(selected, editor = function(direction, id10) {
+      return component3.SubType === 3 && direction === "Inputs" && ["Filters", "Fields", "Sorts"].includes(id10);
+    }) {
+      return validateAkAgentComponentValues(valueSchema, selected, value.Draft.InputVariables ?? [], value.Draft.OutputVariables ?? [], editor, [4, 5].includes(component3.SubType));
+    };
     const issues = validateBindings(bindingSettings(settings3, changed3("Inputs"), changed3("Outputs"), changedVars));
     if (component3.SubType === 11 && Object.hasOwn(settings3, "generateFileName") && (changed3("generateFileName") || varsChanged && references(settings3.generateFileName, changedVars)))
-      issues.push(...validateBindings({ Inputs: [{ Id: "generateFileName", Type: "text", FillType: "2", Value: settings3.generateFileName }] }, () => false));
+      issues.push(...validateBindings({ Inputs: [{ Id: "generateFileName", Type: "text", FillType: "2", Value: settings3.generateFileName }] }, function() {
+        return false;
+      }));
     if (component3.SubType === 11 && Array.isArray(settings3.templateFiles) && (changed3("templateFiles") || varsChanged && references(settings3.templateFiles, changedVars))) {
       for (const template of settings3.templateFiles)
         if (object7(template) && Object.hasOwn(template, "fields"))
-          issues.push(...validateBindings(bindingSettings({ Inputs: template.fields }, changed3("templateFiles"), false, changedVars), () => false));
+          issues.push(...validateBindings(bindingSettings({ Inputs: template.fields }, changed3("templateFiles"), false, changedVars), function() {
+            return false;
+          }));
     }
     if (issues.length)
       return { code: "agent_component_settings_invalid", message: issues[0], componentId: component3.ID, issues };
@@ -1355,7 +137,9 @@ function kind2(node2) {
   return node2 === null ? "Null" : node2 instanceof Map ? "Object" : Array.isArray(node2) ? "Array" : node2.valueKind;
 }
 function cloneNativeJsonNode(node2) {
-  return node2 instanceof NativeJsonElement ? node2.clone() : node2 instanceof Map ? new Map([...node2].map(([key2, value]) => [key2, cloneNativeJsonNode(value)])) : Array.isArray(node2) ? node2.map(cloneNativeJsonNode) : null;
+  return node2 instanceof NativeJsonElement ? node2.clone() : node2 instanceof Map ? new Map([...node2].map(function([key2, value]) {
+    return [key2, cloneNativeJsonNode(value)];
+  })) : Array.isArray(node2) ? node2.map(cloneNativeJsonNode) : null;
 }
 function writeNativeJsonNode(node2, encoder = "basic-latin", maxDepth = 1e3) {
   function encode3(node3, depth) {
@@ -1364,9 +148,13 @@ function writeNativeJsonNode(node2, encoder = "basic-latin", maxDepth = 1e3) {
     if ((node3 instanceof Map || Array.isArray(node3)) && depth >= maxDepth)
       throw new NativeJsonValueError("InvalidOperationException", "CurrentDepth (".concat(depth, ") is equal to or larger than the maximum allowed depth of ").concat(maxDepth, ". Cannot write the next JSON object or array."), nativeJsonRethrowableExceptionSource);
     if (node3 instanceof Map)
-      return "{" + [...node3].map(([key2, value]) => serializeNativeJsonString(key2, encoder) + ":" + encode3(value, depth + 1)).join(",") + "}";
+      return "{" + [...node3].map(function([key2, value]) {
+        return serializeNativeJsonString(key2, encoder) + ":" + encode3(value, depth + 1);
+      }).join(",") + "}";
     if (Array.isArray(node3))
-      return "[" + node3.map((value) => encode3(value, depth + 1)).join(",") + "]";
+      return "[" + node3.map(function(value) {
+        return encode3(value, depth + 1);
+      }).join(",") + "]";
     return "null";
   }
   return encode3(node2, 0);
@@ -1396,16 +184,24 @@ function nativeJsonNodeDeepEquals(left, right) {
   }
   if (type2 === "Array") {
     const a2 = nodeArray(left), b2 = nodeArray(right);
-    return a2.length === b2.length && a2.every((value, index2) => nativeJsonNodeDeepEquals(value, b2[index2]));
+    return a2.length === b2.length && a2.every(function(value, index2) {
+      return nativeJsonNodeDeepEquals(value, b2[index2]);
+    });
   }
   const a = nativeNodeObject(left), b = nativeNodeObject(right);
-  return a.size === b.size && [...a].every(([key2, value]) => b.has(key2) && nativeJsonNodeDeepEquals(value, b.get(key2)));
+  return a.size === b.size && [...a].every(function([key2, value]) {
+    return b.has(key2) && nativeJsonNodeDeepEquals(value, b.get(key2));
+  });
 }
 function identity(node2) {
   const object24 = nativeNodeObject(node2);
   if (!object24)
     return void 0;
-  const id10 = ["ID", "Id", "id"].map((key2) => object24.get(key2)).find((value) => value !== void 0 && kind2(value) !== "Null");
+  const id10 = ["ID", "Id", "id"].map(function(key2) {
+    return object24.get(key2);
+  }).find(function(value) {
+    return value !== void 0 && kind2(value) !== "Null";
+  });
   if (id10 === void 0)
     return void 0;
   return nativeJsonNodeToString(id10) ?? void 0;
@@ -1420,12 +216,18 @@ function writeIndented(node2, depth) {
   if ((type2 === "Object" || type2 === "Array") && depth >= 1e3)
     throw new NativeJsonValueError("InvalidOperationException", "CurrentDepth (".concat(depth, ") is equal to or larger than the maximum allowed depth of 1000. Cannot write the next JSON object or array."), nativeJsonRethrowableExceptionSource);
   if (type2 === "Object") {
-    const entries2 = node2 instanceof Map ? [...node2] : [...node2.enumerateObject()].map((property2) => [property2.name, property2.value]);
-    return entries2.length ? "{\n" + entries2.map(([name, value]) => inner + serializeNativeJsonString(name) + ": " + writeIndented(value, depth + 1)).join(",\n") + "\n" + padding + "}" : "{}";
+    const entries2 = node2 instanceof Map ? [...node2] : [...node2.enumerateObject()].map(function(property2) {
+      return [property2.name, property2.value];
+    });
+    return entries2.length ? "{\n" + entries2.map(function([name, value]) {
+      return inner + serializeNativeJsonString(name) + ": " + writeIndented(value, depth + 1);
+    }).join(",\n") + "\n" + padding + "}" : "{}";
   }
   const array11 = nodeArray(node2);
   if (array11)
-    return array11.length ? "[\n" + array11.map((value) => inner + writeIndented(value, depth + 1)).join(",\n") + "\n" + padding + "]" : "[]";
+    return array11.length ? "[\n" + array11.map(function(value) {
+      return inner + writeIndented(value, depth + 1);
+    }).join(",\n") + "\n" + padding + "]" : "[]";
   return writeNativeJsonNode(node2);
 }
 function applyNativeJsonNode(raw3, before, after) {
@@ -1446,8 +248,10 @@ function applyNativeJsonNode(raw3, before, after) {
   }
   const oldArray = nodeArray(before), newArray = nodeArray(after), rawArray = nodeArray(raw3);
   if (oldArray && newArray && rawArray)
-    return newArray.map((item3) => {
-      const id10 = identity(item3), index2 = id10 === void 0 ? -1 : oldArray.findIndex((original) => identity(original) === id10);
+    return newArray.map(function(item3) {
+      const id10 = identity(item3), index2 = id10 === void 0 ? -1 : oldArray.findIndex(function(original) {
+        return identity(original) === id10;
+      });
       return index2 >= 0 && index2 < rawArray.length ? applyNativeJsonNode(rawArray[index2], oldArray[index2], item3) : cloneNativeJsonNode(item3);
     });
   return cloneNativeJsonNode(after);
@@ -1523,8 +327,12 @@ var nativeDataFilterOperatorDefinitions = Object.freeze([
   { label: "between", code: "16", requiresRightOperand: true },
   { label: "notIn", code: "17", requiresRightOperand: true },
   { label: "notContains", code: "18", requiresRightOperand: true }
-].map((definition) => Object.freeze(definition)));
-var operators = new Map(nativeDataFilterOperatorDefinitions.map((definition) => [definition.code, definition.requiresRightOperand]));
+].map(function(definition) {
+  return Object.freeze(definition);
+}));
+var operators = new Map(nativeDataFilterOperatorDefinitions.map(function(definition) {
+  return [definition.code, definition.requiresRightOperand];
+}));
 function isNativeDataFilterOperator(value) {
   return value !== null && operators.has(value);
 }
@@ -1537,12 +345,24 @@ function invalid(message) {
   throw new AkAgentInitializationError("agent_component_source_binding_invalid", message);
 }
 var nativeNodes = {
-  object: (value) => nativeNodeObject(value ?? null),
-  array: (value) => Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : void 0,
-  scalar: (value) => value instanceof NativeJsonElement && ["String", "Number", "True", "False"].includes(value.valueKind),
-  nil: (value) => value == null || value instanceof NativeJsonElement && value.valueKind === "Null",
-  string: (value) => value instanceof NativeJsonElement && value.valueKind === "String" ? value.getString() : void 0,
-  boolean: (value) => value instanceof NativeJsonElement && (value.valueKind === "True" || value.valueKind === "False") ? value.valueKind === "True" : void 0
+  object: function(value) {
+    return nativeNodeObject(value ?? null);
+  },
+  array: function(value) {
+    return Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : void 0;
+  },
+  scalar: function(value) {
+    return value instanceof NativeJsonElement && ["String", "Number", "True", "False"].includes(value.valueKind);
+  },
+  nil: function(value) {
+    return value == null || value instanceof NativeJsonElement && value.valueKind === "Null";
+  },
+  string: function(value) {
+    return value instanceof NativeJsonElement && value.valueKind === "String" ? value.getString() : void 0;
+  },
+  boolean: function(value) {
+    return value instanceof NativeJsonElement && (value.valueKind === "True" || value.valueKind === "False") ? value.valueKind === "True" : void 0;
+  }
 };
 function isEncodedArray(text36) {
   const document = new NativeJsonDocument(text36);
@@ -1557,13 +377,13 @@ function validateCompleteNativeAkAgentQueryItemsFilters(filters, fieldNames) {
 }
 function validateFilters(filters, fieldNames, access) {
   const keys = /* @__PURE__ */ new Set();
-  const required3 = (node2, name) => {
+  const required3 = function(node2, name) {
     const value = access.string(node2.get(name));
     if (value === void 0 || isBuilderWhitespace(value))
       invalid("Filter ".concat(name, " must be a non-empty string."));
     return value;
   };
-  const visit = (nodes2, depth) => {
+  const visit = function(nodes2, depth) {
     if (nodes2.length > 50)
       invalid("A filter level supports at most 50 conditions.");
     for (const node2 of nodes2) {
@@ -1617,12 +437,16 @@ function validateFilters(filters, fieldNames, access) {
           }
           if (op === "16") {
             const bounds = access.string(right)?.split("~") ?? [];
-            if (bounds.length !== 2 || bounds.some((value) => isBuilderWhitespace(value)))
+            if (bounds.length !== 2 || bounds.some(function(value) {
+              return isBuilderWhitespace(value);
+            }))
               invalid("BETWEEN requires a serialized start~end value.");
           }
         } else {
           const expression = access.array(right);
-          if (op === "16" || !expression?.length || expression.some((token) => !access.scalar(access.object(token)?.get("type"))))
+          if (op === "16" || !expression?.length || expression.some(function(token) {
+            return !access.scalar(access.object(token)?.get("type"));
+          }))
             invalid("Dynamic filter values require non-empty WorkflowFormulaAgent tokens; BETWEEN does not support expressions.");
         }
       } else
@@ -1636,11 +460,11 @@ function validateFilters(filters, fieldNames, access) {
 function validateHostModelOptions(model4, contract3) {
   requireValue(typeof model4.Id === "string" && model4.Id.length > 0 && typeof model4.Type === "string" && typeof model4.ConnectionId === "string", "AkAgentModelSelectionUnavailable", "Model");
   const options = object(object(contract3, "contract").ModelOptions, "ModelOptions");
-  const identity2 = (value) => {
+  const identity2 = function(value) {
     const v = object(value, "Selection");
     return v.Id === model4.Id && v.Type === model4.Type && v.ConnectionId === model4.ConnectionId;
   };
-  const matches6 = Array.isArray(options.Models) ? options.Models.filter((value) => {
+  const matches6 = Array.isArray(options.Models) ? options.Models.filter(function(value) {
     const entry = object(value, "ModelOptions.Models");
     return entry.Selection != null && identity2(entry.Selection);
   }) : [];
@@ -1658,8 +482,10 @@ var AKAGENT_RESOURCE_REQUIREMENTS = deepFreeze([
   ["schemas/akagent/components/variable-value.schema.json", "Schema"],
   ["samples/akagent/components/subtype-3.json", "Sample"]
 ]);
-var AKAGENT_RESOURCE_PATHS = deepFreeze(AKAGENT_RESOURCE_REQUIREMENTS.map(([path]) => path));
-var equal2 = (a, b) => {
+var AKAGENT_RESOURCE_PATHS = deepFreeze(AKAGENT_RESOURCE_REQUIREMENTS.map(function([path]) {
+  return path;
+}));
+var equal2 = function(a, b) {
   assertJson(a);
   assertJson(b);
   return canonicalJson(a) === canonicalJson(b);
@@ -1671,7 +497,9 @@ function validateAkAgentResources(resources3) {
 }
 function declarations(resources3) {
   const selected = validateAkAgentResources(resources3);
-  return AKAGENT_RESOURCE_PATHS.map((path) => object(JSON.parse(selected.get(path).content), path));
+  return AKAGENT_RESOURCE_PATHS.map(function(path) {
+    return object(JSON.parse(selected.get(path).content), path);
+  });
 }
 function targetBinding(target6) {
   exact(target6, ["applicationId", "listSetId", "appId", "agentId"], [], "target");
@@ -1736,10 +564,16 @@ function validateAkAgentBaselineDefinition(d, kind3) {
   const draft2 = d.Draft;
   variables2(draft2.InputVariables, "Draft/InputVariables", true);
   variables2(draft2.OutputVariables, "Draft/OutputVariables", true);
-  requireValue((draft2.EnableWebSearch === void 0 || typeof draft2.EnableWebSearch === "boolean") && (draft2.Skills === void 0 || Array.isArray(draft2.Skills) && draft2.Skills.every((s) => typeof s === "string")), "AkAgentBaselineInvalid", "Draft");
+  requireValue((draft2.EnableWebSearch === void 0 || typeof draft2.EnableWebSearch === "boolean") && (draft2.Skills === void 0 || Array.isArray(draft2.Skills) && draft2.Skills.every(function(s) {
+    return typeof s === "string";
+  })), "AkAgentBaselineInvalid", "Draft");
   object(draft2.Model, "Draft/Model");
-  requireValue(["Id", "Type", "ConnectionId"].every((k) => typeof draft2.Model[k] === "string") && (draft2.Model.Reasoning === void 0 || typeof draft2.Model.Reasoning === "string"), "AkAgentBaselineInvalid", "Draft/Model");
-  requireValue(kind3 === "AIAgent" ? typeof draft2.Prompt === "string" : draft2.Prompt === null && typeof draft2.Instructions === "string" && Array.isArray(draft2.Suggestions) && draft2.Suggestions.every((s) => typeof s === "string"), "AkAgentBaselineInvalid", "Draft/instructions");
+  requireValue(["Id", "Type", "ConnectionId"].every(function(k) {
+    return typeof draft2.Model[k] === "string";
+  }) && (draft2.Model.Reasoning === void 0 || typeof draft2.Model.Reasoning === "string"), "AkAgentBaselineInvalid", "Draft/Model");
+  requireValue(kind3 === "AIAgent" ? typeof draft2.Prompt === "string" : draft2.Prompt === null && typeof draft2.Instructions === "string" && Array.isArray(draft2.Suggestions) && draft2.Suggestions.every(function(s) {
+    return typeof s === "string";
+  }), "AkAgentBaselineInvalid", "Draft/instructions");
   requireValue(Array.isArray(d.Components), "AkAgentComponentsInvalid", "Components");
   for (const c of d.Components) {
     object(c, "component");
@@ -1775,10 +609,14 @@ function draftCheck(d, kind3, modelContract) {
   variables2(d.InputVariables, "InputVariables");
   variables2(d.OutputVariables, "OutputVariables");
   if (kind3 === "Copilot")
-    requireValue(d.Prompt === null && typeof d.Instructions === "string" && d.Instructions.trim().length > 0 && Array.isArray(d.Suggestions) && d.Suggestions.every((s) => typeof s === "string") && d.InputVariables.length === 0 && d.OutputVariables.length === 0, "CopilotDraftInvalid", "Draft");
+    requireValue(d.Prompt === null && typeof d.Instructions === "string" && d.Instructions.trim().length > 0 && Array.isArray(d.Suggestions) && d.Suggestions.every(function(s) {
+      return typeof s === "string";
+    }) && d.InputVariables.length === 0 && d.OutputVariables.length === 0, "CopilotDraftInvalid", "Draft");
   else
     text(d.Prompt, "Draft/Prompt");
-  requireValue(typeof d.EnableWebSearch === "boolean" && Array.isArray(d.Skills) && new Set(d.Skills).size === d.Skills.length && d.Skills.every((s) => s === "image" || kind3 === "Copilot" && s === "canvas"), "AkAgentSkillsInvalid", "Draft");
+  requireValue(typeof d.EnableWebSearch === "boolean" && Array.isArray(d.Skills) && new Set(d.Skills).size === d.Skills.length && d.Skills.every(function(s) {
+    return s === "image" || kind3 === "Copilot" && s === "canvas";
+  }), "AkAgentSkillsInvalid", "Draft");
   if (modelContract !== void 0)
     validateHostModelOptions(d.Model, modelContract);
   else
@@ -1786,15 +624,19 @@ function draftCheck(d, kind3, modelContract) {
 }
 function querySettings(source2, fieldNames, values3 = {}, countOutput) {
   requireValue(fieldNames.length > 0 && new Set(fieldNames).size === fieldNames.length, "AkAgentFieldsInvalid", "fieldNames");
-  const fields2 = fieldNames.map((name) => {
-    const f = source2.fields.find((f2) => f2.FieldName === name);
+  const fields2 = fieldNames.map(function(name) {
+    const f = source2.fields.find(function(f2) {
+      return f2.FieldName === name;
+    });
     requireValue(f, "AkAgentFieldUnresolved", name);
     return { Id: f.FieldName, Name: f.DisplayName, Label: f.DisplayName };
   });
   const inputs = JSON.parse(serializeProviderJsonNode(completeAkAgentDefaultInputs(3)));
   const outputs = JSON.parse(serializeProviderJsonNode(completeAkAgentDefaultOutputs(3) ?? []));
   if (countOutput !== void 0) {
-    const output2 = outputs.find((output3) => output3.Id === "TotalCount");
+    const output2 = outputs.find(function(output3) {
+      return output3.Id === "TotalCount";
+    });
     output2.FillType = "2";
     output2.Value = { type: 1, value: { exprType: "agent_ctx", valueType: "number", id: countOutput, ctx: "agent_input", type: "expr" } };
   }
@@ -1814,15 +656,21 @@ function querySettings(source2, fieldNames, values3 = {}, countOutput) {
 }
 function buildQueryItems(binding3, refs2, draft2) {
   exact(binding3, ["kind", "componentId", "sourceListId", "fieldNames"], ["name", "description", "equalsInput", "sorts", "pageSize", "countOutput", "enabled"], "binding");
-  const source2 = refs2.lists.find((list5) => list5.listId === binding3.sourceListId);
+  const source2 = refs2.lists.find(function(list5) {
+    return list5.listId === binding3.sourceListId;
+  });
   requireValue(source2, "AkAgentToolSourceUnresolved", "binding");
   requireValue(Array.isArray(binding3.fieldNames) && (binding3.enabled === void 0 || typeof binding3.enabled === "boolean") && (binding3.description === void 0 || typeof binding3.description === "string"), "AkAgentBindingInvalid", "binding");
   const values3 = {};
   if (binding3.equalsInput !== void 0) {
     exact(binding3.equalsInput, ["fieldName", "variableId"], [], "binding.equalsInput");
     const { fieldName: fieldName4, variableId } = binding3.equalsInput;
-    requireValue(source2.fields.some((field3) => field3.FieldName === fieldName4 && field3.Type === "input"), "AkAgentQueryTextFieldUnresolved", "binding.equalsInput");
-    requireValue(draft2.InputVariables.filter((variable5) => variable5.id === variableId && variable5.type === "text").length === 1, "AkAgentQueryInputVariableUnresolved", "binding.equalsInput");
+    requireValue(source2.fields.some(function(field3) {
+      return field3.FieldName === fieldName4 && field3.Type === "input";
+    }), "AkAgentQueryTextFieldUnresolved", "binding.equalsInput");
+    requireValue(draft2.InputVariables.filter(function(variable5) {
+      return variable5.id === variableId && variable5.type === "text";
+    }).length === 1, "AkAgentQueryInputVariableUnresolved", "binding.equalsInput");
     const filter2 = {
       key: binding3.componentId,
       pre: "and",
@@ -1831,25 +679,35 @@ function buildQueryItems(binding3, refs2, draft2) {
       showCus: false,
       right: [{ exprType: "agent_ctx", valueType: "text", id: variableId, ctx: "agent_input", type: "expr", name: "Input variables:" + variableId }]
     };
-    validateCompleteNativeAkAgentQueryItemsFilters([new NativeJsonElement(JSON.stringify(filter2))], new Set(source2.fields.map((field3) => field3.FieldName)));
+    validateCompleteNativeAkAgentQueryItemsFilters([new NativeJsonElement(JSON.stringify(filter2))], new Set(source2.fields.map(function(field3) {
+      return field3.FieldName;
+    })));
     values3.Filters = [filter2];
   }
   if (binding3.sorts !== void 0) {
-    requireValue(Array.isArray(binding3.sorts) && binding3.sorts.length <= 2 && new Set(binding3.sorts.map((sort) => sort.fieldName)).size === binding3.sorts.length, "AkAgentQuerySortInvalid", "binding.sorts");
-    values3.Sorts = binding3.sorts.map((sort) => {
+    requireValue(Array.isArray(binding3.sorts) && binding3.sorts.length <= 2 && new Set(binding3.sorts.map(function(sort) {
+      return sort.fieldName;
+    })).size === binding3.sorts.length, "AkAgentQuerySortInvalid", "binding.sorts");
+    values3.Sorts = binding3.sorts.map(function(sort) {
       exact(sort, ["fieldName", "descending"], [], "binding.sorts");
-      requireValue(typeof sort.descending === "boolean" && source2.fields.some((field3) => field3.FieldName === sort.fieldName), "AkAgentQuerySortInvalid", "binding.sorts");
+      requireValue(typeof sort.descending === "boolean" && source2.fields.some(function(field3) {
+        return field3.FieldName === sort.fieldName;
+      }), "AkAgentQuerySortInvalid", "binding.sorts");
       return { SortName: sort.fieldName, SortByDesc: sort.descending };
     });
   }
   if (binding3.pageSize !== void 0) {
     requireValue(Number.isSafeInteger(binding3.pageSize) && binding3.pageSize > 0, "AkAgentQueryPageSizeInvalid", "binding.pageSize");
-    const numeric = (value) => ({ type: 2, value: [{ type: "num", value: String(value) }] });
+    const numeric = function(value) {
+      return { type: 2, value: [{ type: "num", value: String(value) }] };
+    };
     values3.PageNumber = numeric(1);
     values3.PageSize = numeric(binding3.pageSize);
   }
   if (binding3.countOutput !== void 0)
-    requireValue(draft2.OutputVariables.filter((variable5) => variable5.id === binding3.countOutput && variable5.type === "number").length === 1, "AkAgentQueryOutputVariableUnresolved", "binding.countOutput");
+    requireValue(draft2.OutputVariables.filter(function(variable5) {
+      return variable5.id === binding3.countOutput && variable5.type === "number";
+    }).length === 1, "AkAgentQueryOutputVariableUnresolved", "binding.countOutput");
   const name = binding3.name === void 0 ? "Query Items" : text(binding3.name, "binding.name");
   requireValue(name.trim(), "AkAgentBindingInvalid", "binding.name");
   return {
@@ -1865,7 +723,7 @@ function buildQueryItems(binding3, refs2, draft2) {
 }
 function buildComponents(bindings, refs2, draft2) {
   requireValue(Array.isArray(bindings), "AkAgentBindingInvalid", "bindings");
-  return bindings.map((b) => {
+  return bindings.map(function(b) {
     object(b, "binding");
     int64(b.componentId);
     const base = { ID: b.componentId, Status: 0 };
@@ -1873,7 +731,9 @@ function buildComponents(bindings, refs2, draft2) {
       return buildQueryItems(b, refs2, draft2);
     requireValue(b.kind === "Knowledge", "AkAgentToolNotMigrated", "binding");
     exact(b, ["kind", "componentId", "sourceId"], [], "binding");
-    const source2 = refs2.knowledge.find((k) => k.id === b.sourceId);
+    const source2 = refs2.knowledge.find(function(k) {
+      return k.id === b.sourceId;
+    });
     requireValue(source2, "AkAgentKnowledgeUnresolved", "binding");
     return {
       ...base,
@@ -1894,23 +754,35 @@ function componentsCheck(d, refs2, bindings) {
   for (const c of d.Components) {
     object(c, "component");
     int64(c.ID);
-    requireValue(c.ID !== d.ID && !ids.has(c.ID) && (c.Status === 0 || c.Type === 2 && bindings !== void 0 && c.Status === 1) && !refs2.lists.some((l) => l.listId === c.ID) && !refs2.knowledge.some((k) => k.id === c.ID), "AkAgentComponentIdentityInvalid", "Components");
+    requireValue(c.ID !== d.ID && !ids.has(c.ID) && (c.Status === 0 || c.Type === 2 && bindings !== void 0 && c.Status === 1) && !refs2.lists.some(function(l) {
+      return l.listId === c.ID;
+    }) && !refs2.knowledge.some(function(k) {
+      return k.id === c.ID;
+    }), "AkAgentComponentIdentityInvalid", "Components");
     ids.add(c.ID);
     if (c.Type === 1) {
-      const k = refs2.knowledge.find((k2) => k2.id === c.Source);
+      const k = refs2.knowledge.find(function(k2) {
+        return k2.id === c.Source;
+      });
       requireValue(k && c.SubType === 0 && c.NameDescType === 2 && !knowledge.has(k.id), "AkAgentKnowledgeUnresolved", "Components");
       requireValue(equal2(c.Settings, { Category: String(k.appId) + "_" + k.listSetId }) && c.Name === k.name && c.Description === k.description && equal2(c.IconUrl, k.icon), "AkAgentKnowledgeScopeInvalid", "Components");
       knowledge.add(k.id);
     } else {
       requireValue(c.Type === 2 && c.SubType === 3 && c.NameDescType === 1 && c.Source === void 0, "AkAgentToolNotMigrated", "Components");
-      const data2 = object(c.Settings.Data, "Data"), source2 = refs2.lists.find((l) => l.listId === data2.Value);
+      const data2 = object(c.Settings.Data, "Data"), source2 = refs2.lists.find(function(l) {
+        return l.listId === data2.Value;
+      });
       requireValue(source2, "AkAgentToolSourceUnresolved", "Components");
       const inputs = c.Settings.Inputs;
       requireValue(Array.isArray(inputs) && inputs.length === 5, "AkAgentToolSettingsInvalid", "Inputs");
       const fields2 = object(inputs[1], "Fields").Value;
       requireValue(Array.isArray(fields2), "AkAgentFieldsInvalid", "Fields");
-      const approved = bindings?.find((binding3) => binding3.kind === "QueryItems" && binding3.componentId === c.ID);
-      requireValue(approved?.kind === "QueryItems" ? equal2(c, buildQueryItems(approved, refs2, d.Draft)) : equal2(c.Settings, querySettings(source2, fields2.map((f) => String(object(f, "field").Id)))), "AkAgentToolSettingsInvalid", "Settings");
+      const approved = bindings?.find(function(binding3) {
+        return binding3.kind === "QueryItems" && binding3.componentId === c.ID;
+      });
+      requireValue(approved?.kind === "QueryItems" ? equal2(c, buildQueryItems(approved, refs2, d.Draft)) : equal2(c.Settings, querySettings(source2, fields2.map(function(f) {
+        return String(object(f, "field").Id);
+      }))), "AkAgentToolSettingsInvalid", "Settings");
     }
   }
 }
@@ -1942,8 +814,12 @@ function missing(d, required3, historical = false) {
   exact(required3, ["tools", "knowledge"], [], "requiredBindings");
   requireValue(typeof required3.tools === "boolean" && typeof required3.knowledge === "boolean", "AkAgentRequirementsInvalid", "requiredBindings");
   return [
-    ...required3.tools && !d.Components.some((c) => c.Type === 2) ? ["ToolBindingRequired"] : [],
-    ...required3.knowledge && !d.Components.some((c) => c.Type === 1) ? ["KnowledgeBindingRequired"] : [],
+    ...required3.tools && !d.Components.some(function(c) {
+      return c.Type === 2;
+    }) ? ["ToolBindingRequired"] : [],
+    ...required3.knowledge && !d.Components.some(function(c) {
+      return c.Type === 1;
+    }) ? ["KnowledgeBindingRequired"] : [],
     ...historical ? ["HistoricalBindingsNotRevalidated"] : []
   ];
 }
@@ -2014,7 +890,9 @@ function prepareAkAgentUpdate(input2) {
   requireValue((original.AppID === void 0 || String(original.AppID) === String(input2.target.appId)) && (original.ListSetID === void 0 || original.ListSetID === input2.target.listSetId), "AkAgentBaselineOwnershipInvalid", "baseline");
   requireValue(Array.isArray(input2.edits) && input2.edits.length > 0 && Array.isArray(original.Components), "AkAgentEditsInvalid", "edits");
   const definition = structuredClone(original), paths2 = /* @__PURE__ */ new Set();
-  const queryEdits = input2.edits.filter((edit) => edit?.kind === "AddQueryItems" || edit?.kind === "ConfigureQueryItems");
+  const queryEdits = input2.edits.filter(function(edit) {
+    return edit?.kind === "AddQueryItems" || edit?.kind === "ConfigureQueryItems";
+  });
   for (const edit of input2.edits) {
     object(edit, "edit");
     let path;
@@ -2025,7 +903,9 @@ function prepareAkAgentUpdate(input2) {
       requireValue(input2.kind === "AIAgent" && !original.IsPublished && typeof edit.enableWebSearch === "boolean" && typeof edit.enableImage === "boolean" && !paths2.has("/Draft/EnableWebSearch"), "AkAgentEditValueInvalid", "edit.Capabilities");
       definition.Draft.EnableWebSearch = edit.enableWebSearch;
       const skills3 = definition.Draft.Skills ?? [];
-      definition.Draft.Skills = edit.enableImage ? skills3.includes("image") ? skills3 : [...skills3, "image"] : skills3.filter((skill) => skill !== "image");
+      definition.Draft.Skills = edit.enableImage ? skills3.includes("image") ? skills3 : [...skills3, "image"] : skills3.filter(function(skill) {
+        return skill !== "image";
+      });
       paths2.add("/Draft/EnableWebSearch");
       paths2.add("/Draft/Skills");
       continue;
@@ -2035,7 +915,9 @@ function prepareAkAgentUpdate(input2) {
       requireValue(input2.kind === "AIAgent" && ["InputVariables", "OutputVariables"].includes(edit.direction), "AkAgentEditKindInvalid", "edit");
       const vars = definition.Draft[edit.direction];
       requireValue(Array.isArray(vars), "AkAgentVariablesInvalid", "edit");
-      const matches6 = vars.filter((v) => v.id === edit.variableId);
+      const matches6 = vars.filter(function(v) {
+        return v.id === edit.variableId;
+      });
       requireValue(matches6.length === 1 && typeof edit.value === "string", "AkAgentVariableReferenceInvalid", "edit");
       const index2 = vars.indexOf(matches6[0]);
       path = "/Draft/" + edit.direction + "/" + index2 + "/description";
@@ -2046,12 +928,16 @@ function prepareAkAgentUpdate(input2) {
       exact(edit.value, ["id", "type", "description"], [], "edit.value");
       variables2([edit.value], "edit.value");
       const values3 = definition.Draft[edit.direction];
-      requireValue(!values3.some((value) => value.id === edit.value.id), "AkAgentDuplicateVariable", "edit.value.id");
+      requireValue(!values3.some(function(value) {
+        return value.id === edit.value.id;
+      }), "AkAgentDuplicateVariable", "edit.value.id");
       path = "/Draft/".concat(edit.direction, "/").concat(values3.length);
       values3.push(structuredClone(edit.value));
     } else if (edit.kind === "Suggestions") {
       exact(edit, ["kind", "value"], [], "edit");
-      requireValue(input2.kind === "Copilot" && Array.isArray(edit.value) && edit.value.every((suggestion) => typeof suggestion === "string"), "AkAgentEditValueInvalid", "edit.Suggestions");
+      requireValue(input2.kind === "Copilot" && Array.isArray(edit.value) && edit.value.every(function(suggestion) {
+        return typeof suggestion === "string";
+      }), "AkAgentEditValueInvalid", "edit.Suggestions");
       path = "/Draft/Suggestions";
       definition.Draft.Suggestions = [...edit.value];
     } else {
@@ -2071,8 +957,14 @@ function prepareAkAgentUpdate(input2) {
     exact(edit, ["kind", "binding"], [], "edit");
     requireValue(!original.IsPublished && edit.binding.kind === "QueryItems", "AkAgentQueryEditOutsideDraft", "edit");
     const query = buildQueryItems(edit.binding, input2.references, definition.Draft);
-    requireValue(query.ID !== original.ID && !input2.references.lists.some((list5) => list5.listId === query.ID) && !input2.references.knowledge.some((item3) => item3.id === query.ID), "AkAgentComponentIdentityInvalid", "binding.componentId");
-    const index2 = definition.Components.findIndex((component3) => component3.ID === query.ID);
+    requireValue(query.ID !== original.ID && !input2.references.lists.some(function(list5) {
+      return list5.listId === query.ID;
+    }) && !input2.references.knowledge.some(function(item3) {
+      return item3.id === query.ID;
+    }), "AkAgentComponentIdentityInvalid", "binding.componentId");
+    const index2 = definition.Components.findIndex(function(component3) {
+      return component3.ID === query.ID;
+    });
     const current = definition.Components[index2];
     const path = "/Components/" + (current ? index2 : definition.Components.length);
     requireValue(!paths2.has(path), "AkAgentDuplicateEdit", path);
@@ -2090,7 +982,7 @@ function prepareAkAgentUpdate(input2) {
         ...edit.binding.sorts ? ["Sorts"] : [],
         ...edit.binding.pageSize ? ["PageNumber", "PageSize"] : []
       ]);
-      const settings3 = { ...current.Settings, Inputs: desiredInputs.map((item3, position) => {
+      const settings3 = { ...current.Settings, Inputs: desiredInputs.map(function(item3, position) {
         const id10 = object(item3, "input").Id, previous = currentInputs[position];
         requireValue(previous !== void 0 && object(previous, "input").Id === id10, "AkAgentToolSettingsInvalid", "Inputs");
         return changedInputs.has(String(id10)) ? item3 : previous;
@@ -2098,8 +990,14 @@ function prepareAkAgentUpdate(input2) {
       if (edit.binding.countOutput !== void 0) {
         const existingOutputs = current.Settings.Outputs, desiredOutputs = query.Settings.Outputs;
         requireValue(Array.isArray(existingOutputs) && Array.isArray(desiredOutputs), "AkAgentToolSettingsInvalid", "Outputs");
-        requireValue(existingOutputs.filter((output2) => object(output2, "output").Id === "TotalCount").length === 1, "AkAgentToolSettingsInvalid", "Outputs.TotalCount");
-        settings3.Outputs = existingOutputs.map((output2) => object(output2, "output").Id === "TotalCount" ? desiredOutputs.find((candidate2) => object(candidate2, "output").Id === "TotalCount") : output2);
+        requireValue(existingOutputs.filter(function(output2) {
+          return object(output2, "output").Id === "TotalCount";
+        }).length === 1, "AkAgentToolSettingsInvalid", "Outputs.TotalCount");
+        settings3.Outputs = existingOutputs.map(function(output2) {
+          return object(output2, "output").Id === "TotalCount" ? desiredOutputs.find(function(candidate2) {
+            return object(candidate2, "output").Id === "TotalCount";
+          }) : output2;
+        });
       }
       definition.Components[index2] = {
         ...current,
@@ -2112,10 +1010,18 @@ function prepareAkAgentUpdate(input2) {
   }
   validateArtifact(definition, input2.kind, input2.resources, original);
   const changed3 = diffViewPaths(original, definition);
-  const summary = [...new Set(changed3.map((path) => path.startsWith("/Draft/Suggestions/") ? "/Draft/Suggestions" : path.startsWith("/Draft/Skills/") ? "/Draft/Skills" : path.match(/^\/Components\/\d+/)?.[0] ?? path))];
-  requireValue(summary.every((path) => paths2.has(path)), "AkAgentUpdateScopeInvalid", "diff");
-  const at6 = (value, path) => path.slice(1).split("/").reduce((v, k) => v[k.replace(/~1/g, "/").replace(/~0/g, "~")], value);
-  const diff = summary.map((path) => {
+  const summary = [...new Set(changed3.map(function(path) {
+    return path.startsWith("/Draft/Suggestions/") ? "/Draft/Suggestions" : path.startsWith("/Draft/Skills/") ? "/Draft/Skills" : path.match(/^\/Components\/\d+/)?.[0] ?? path;
+  }))];
+  requireValue(summary.every(function(path) {
+    return paths2.has(path);
+  }), "AkAgentUpdateScopeInvalid", "diff");
+  const at6 = function(value, path) {
+    return path.slice(1).split("/").reduce(function(v, k) {
+      return v[k.replace(/~1/g, "/").replace(/~0/g, "~")];
+    }, value);
+  };
+  const diff = summary.map(function(path) {
     const before = at6(original, path);
     return { path, ...before === void 0 ? {} : { before }, after: at6(definition, path) };
   });
@@ -2138,7 +1044,7 @@ function validateOfflineAkAgentCandidate(candidate2) {
 }
 
 // dist/core/domains/app/execution.js
-var same3 = (a, b) => {
+var same3 = function(a, b) {
   assertJson(a);
   assertJson(b);
   return canonicalJson(a) === canonicalJson(b);
@@ -2175,16 +1081,18 @@ function checkedAppExecutionInput(input2) {
 function submittedAppIds(input2) {
   if (!Array.isArray(input2.definition.definition))
     return [];
-  return appResourceWriteItems(input2.definition).flatMap((item3) => {
+  return appResourceWriteItems(input2.definition).flatMap(function(item3) {
     const record46 = item3;
     const primary = input2.target.category === "Metadata" ? record46.CategoryID : record46.ID;
     const nested2 = input2.target.category === "Metadata" ? record46.Metadatas : input2.target.category === "Tag" ? record46.Tags : [];
-    return [String(primary), ...Array.isArray(nested2) ? nested2.map((child2) => String(child2[input2.target.category === "Metadata" ? "ID" : "TagID"])) : []];
+    return [String(primary), ...Array.isArray(nested2) ? nested2.map(function(child2) {
+      return String(child2[input2.target.category === "Metadata" ? "ID" : "TagID"]);
+    }) : []];
   });
 }
 
 // dist/core/domains/agent-copilot/execution.js
-var same4 = (a, b) => {
+var same4 = function(a, b) {
   assertJson(a);
   assertJson(b);
   return canonicalJson(a) === canonicalJson(b);
@@ -2224,12 +1132,16 @@ function checkedAkAgentExecutionInput(input2) {
   validateOfflineAkAgentCandidate(input2.preparation);
   const { kind: kind3, workspaceId: _workspace, ...target6 } = input2.target;
   requireValue(input2.objectKind === kind3 && input2.operation === "Update" && input2.preparation.operation === "Update" && input2.preparation.agentKind === kind3 && input2.definition.kind === "NativeAkAgentUpdateCandidate" && input2.definition.agentKind === kind3 && same4(input2.preparation.input.target, target6) && same4(input2.definition.target, target6) && same4(input2.resources, input2.preparation.input.resources) && input2.parentApp.category === "Info" && input2.parentApp.applicationId === target6.applicationId && input2.parentApp.workspaceId === input2.target.workspaceId && input2.parentApp.appId === input2.target.appId && input2.publication.parameters.appId === input2.target.appId, "AkAgentExecutionBindingMismatch", "input");
-  requireValue(Array.isArray(input2.references) && input2.references.length === 0 && same4(input2.changedPaths, input2.preparation.diff.map((d) => d.path)) && Array.isArray(input2.allowedScopes) && input2.allowedScopes.length > 0 && input2.allowedScopes.every((s) => typeof s === "string" && s.trim().length > 0), "AkAgentExecutionScopeMismatch", "references/paths/scopes");
+  requireValue(Array.isArray(input2.references) && input2.references.length === 0 && same4(input2.changedPaths, input2.preparation.diff.map(function(d) {
+    return d.path;
+  })) && Array.isArray(input2.allowedScopes) && input2.allowedScopes.length > 0 && input2.allowedScopes.every(function(s) {
+    return typeof s === "string" && s.trim().length > 0;
+  }), "AkAgentExecutionScopeMismatch", "references/paths/scopes");
   return deepFreeze(structuredClone(input2));
 }
 
 // dist/core/domains/agent-copilot/native-save.js
-var same5 = (a, b) => {
+var same5 = function(a, b) {
   assertJson(a);
   assertJson(b);
   return canonicalJson(a) === canonicalJson(b);
@@ -2243,7 +1155,9 @@ function prepareAkAgentNativeDomain(p, resources3) {
   else
     exact(p, ["kind", "update", "baselineRead", "confirmedCreate"], ["baselineParent", "activateQueryItems"], "construction");
   const base = p.kind === "AkAgentSaveCreate" ? prepareAkAgentCreate({ ...p.create, resources: resources3 }) : prepareAkAgentUpdate({ ...p.update, resources: resources3 });
-  requireValue(base.unresolvedDependencies.every((d) => d === "HistoricalBindingsNotRevalidated") && base.payloadRemoved.length === 0, "AkAgentSaveReferencesUnresolved", "dependencies");
+  requireValue(base.unresolvedDependencies.every(function(d) {
+    return d === "HistoricalBindingsNotRevalidated";
+  }) && base.payloadRemoved.length === 0, "AkAgentSaveReferencesUnresolved", "dependencies");
   const definition = structuredClone(base.definition);
   if (p.kind === "AkAgentSaveUpdate" && p.activateQueryItems !== void 0) {
     requireValue(p.activateQueryItems === true && definition.Status === 0 && definition.IsPublished === false && definition.Components.length === 1 && definition.Components[0].Type === 2 && definition.Components[0].SubType === 3, "AkAgentActivationOutsideScope", "activation");
@@ -2280,7 +1194,9 @@ function checkedAkAgentNativeSaveInput(input2) {
   const { kind: kind3, workspaceId: _workspace, ...target6 } = input2.target;
   requireValue(d.kind === "NativeAkAgentSaveCandidate" && d.agentKind === kind3 && input2.objectKind === kind3 && input2.operation === d.operation && rebuilt.base.operation === input2.operation && rebuilt.base.agentKind === kind3 && same5(rebuilt, d.domain) && same5(rebuilt, input2.preparation) && same5(target6, rebuilt.base.input.target) && same5(target6, d.target), "AkAgentNativeExecutionMismatch", "candidate");
   requireValue(input2.parentApp.category === "Info" && input2.parentApp.applicationId === target6.applicationId && input2.parentApp.appId === target6.appId && input2.parentApp.workspaceId === input2.target.workspaceId && input2.publication.parameters.appId === target6.appId, "AkAgentNativeParentMismatch", "parentApp");
-  requireValue(Array.isArray(input2.references) && input2.references.length === 0 && same5(input2.changedPaths, rebuilt.changedPaths) && Array.isArray(input2.allowedScopes) && input2.allowedScopes.length > 0 && input2.allowedScopes.every((s) => typeof s === "string" && s.trim().length > 0), "AkAgentNativeScopeMismatch", "scopes/paths");
+  requireValue(Array.isArray(input2.references) && input2.references.length === 0 && same5(input2.changedPaths, rebuilt.changedPaths) && Array.isArray(input2.allowedScopes) && input2.allowedScopes.length > 0 && input2.allowedScopes.every(function(s) {
+    return typeof s === "string" && s.trim().length > 0;
+  }), "AkAgentNativeScopeMismatch", "scopes/paths");
   return deepFreeze(structuredClone(input2));
 }
 
@@ -2290,7 +1206,9 @@ var dashboardSaveContractHash = sha256("3412b992599a2c16a644b5bc17c0e9ca4613116b
 // dist/core/controls.js
 function controlTreeEntries(value, path = "") {
   if (Array.isArray(value))
-    return value.flatMap((v, i) => controlTreeEntries(v, path + "/" + i));
+    return value.flatMap(function(v, i) {
+      return controlTreeEntries(v, path + "/" + i);
+    });
   const node2 = object(value, path);
   requireValue(node2.type === void 0 || typeof node2.type === "string" && typeof node2.id === "string", "InvalidControlIdentity", path);
   const own3 = typeof node2.type === "string" ? [{ control: node2, path }] : [];
@@ -2298,11 +1216,17 @@ function controlTreeEntries(value, path = "") {
   return [...own3, ...Array.isArray(node2.children) ? controlTreeEntries(node2.children, path + "/children") : []];
 }
 function controlTreeNodes(value) {
-  return controlTreeEntries(value).map((e) => e.control);
+  return controlTreeEntries(value).map(function(e) {
+    return e.control;
+  });
 }
 function validateControlIds(value) {
-  const ids = controlTreeEntries(value).map((e) => e.control.id);
-  requireValue(new Set(ids).size === ids.length && ids.every((id10) => typeof id10 === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10)), "InvalidControlIds", "controls");
+  const ids = controlTreeEntries(value).map(function(e) {
+    return e.control.id;
+  });
+  requireValue(new Set(ids).size === ids.length && ids.every(function(id10) {
+    return typeof id10 === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10);
+  }), "InvalidControlIds", "controls");
 }
 
 // dist/core/domains/list/native-filter-scalars.js
@@ -2312,7 +1236,9 @@ function nativeFilterFiniteNumber(text36) {
 }
 function nativeFilterBoolean(text36) {
   let start = 0, end = text36.length;
-  const trim2 = (character) => character === "\0" || isBuilderWhitespace(character);
+  const trim2 = function(character) {
+    return character === "\0" || isBuilderWhitespace(character);
+  };
   while (start < end && trim2(text36[start]))
     start++;
   while (end > start && trim2(text36[end - 1]))
@@ -2334,7 +1260,9 @@ assign(["string", "text", "input", "autonumber"], ["0", "5", "6", "7", "8", "9",
 assign(["hyperlink"], ["0", "5", "6", "7", "8"]);
 assign(["radio", "select", "metadata"], ["0", "5", "6", "7", "9", "17"]);
 assign(["checkbox"], ["6", "7", "9", "17"]);
-assign(filterNumericTypes.filter((type2) => type2 !== "rate"), ["0", "1", "2", "3", "4", "5", "6", "7", "9", "17"]);
+assign(filterNumericTypes.filter(function(type2) {
+  return type2 !== "rate";
+}), ["0", "1", "2", "3", "4", "5", "6", "7", "9", "17"]);
 assign(filterDateTypes, ["0", "1", "2", "3", "4", "5", "6", "7", "16"]);
 assign(["boolean", "bool", "switch"], ["0"]);
 assign(["mutiple-metadata"], ["10", "18", "6", "7"]);
@@ -2788,18 +1716,22 @@ function isNativeDateLetter(value) {
 var ticksPerSecond = 10000000n;
 var ticksPerDay = 864000000000n;
 var maxTicks2 = 3155378975999999999n;
-var daysBeforeYear = (year) => {
+var daysBeforeYear = function(year) {
   const y = year - 1;
   return y * 365 + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400);
 };
-var monthDays = (year) => [31, year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+var monthDays = function(year) {
+  return [31, year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+};
 function validDate(year, month, day) {
   return year >= 1 && year <= 9999 && month >= 1 && month <= 12 && day >= 1 && day <= monthDays(year)[month - 1];
 }
 function dateTicks(year, month, day, hour, minute, second, fraction = 0) {
   if (!validDate(year, month, day) || hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59)
     return null;
-  const days = daysBeforeYear(year) + monthDays(year).slice(0, month - 1).reduce((sum, value) => sum + value, 0) + day - 1;
+  const days = daysBeforeYear(year) + monthDays(year).slice(0, month - 1).reduce(function(sum, value) {
+    return sum + value;
+  }, 0) + day - 1;
   const ticks = BigInt(days) * ticksPerDay + BigInt(hour * 3600 + minute * 60 + second) * ticksPerSecond + BigInt(fraction);
   return ticks < 0n || ticks > maxTicks2 ? null : ticks;
 }
@@ -2821,9 +1753,11 @@ function dateFromTicks(ticks) {
   }
   return [lower, month, days + 1];
 }
-var isDigit2 = (value) => value !== void 0 && value >= "0" && value <= "9";
+var isDigit2 = function(value) {
+  return value !== void 0 && value >= "0" && value <= "9";
+};
 var isLetter = isNativeDateLetter;
-var roundEven = (value) => {
+var roundEven = function(value) {
   const floor = Math.floor(value), fraction = value - floor;
   return fraction < 0.5 ? floor : fraction > 0.5 ? floor + 1 : floor % 2 === 0 ? floor : floor + 1;
 };
@@ -2934,12 +1868,14 @@ var Sep;
 var words = [];
 var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-months.forEach((word, index2) => {
+months.forEach(function(word, index2) {
   words.push({ word, type: 5, value: index2 + 1 });
   if (word.length > 3)
     words.push({ word: word.slice(0, 3), type: 5, value: index2 + 1 });
 });
-weekdays.forEach((word, index2) => words.push({ word, type: 7, value: index2 }, { word: word.slice(0, 3), type: 7, value: index2 }));
+weekdays.forEach(function(word, index2) {
+  return words.push({ word, type: 7, value: index2 }, { word: word.slice(0, 3), type: 7, value: index2 });
+});
 words.push({ word: "AM", type: 1027, value: 0 }, { word: "PM", type: 1284, value: 1 }, { word: "GMT", type: 8, value: 0 }, { word: "Z", type: 8, value: 0 }, { word: "AD", type: 9, value: 1 }, { word: "A.D.", type: 9, value: 1 }, { word: ",", type: 15, value: 0 }, { word: ".", type: 15, value: 0 }, { word: "-", type: 3840, value: 0 }, { word: "/", type: 1536, value: 0 }, { word: ":", type: 1792, value: 0 }, { word: "T", type: 3584, value: 0 });
 for (const [word, sep] of [
   ["年", Sep.Year],
@@ -3005,8 +1941,12 @@ var tokenOrder = [
   "-",
   "/",
   ...months,
-  ...months.map((word) => word.slice(0, 3)),
-  ...weekdays.flatMap((word) => [word, word.slice(0, 3)]),
+  ...months.map(function(word) {
+    return word.slice(0, 3);
+  }),
+  ...weekdays.flatMap(function(word) {
+    return [word, word.slice(0, 3)];
+  }),
   "AD",
   "A.D.",
   "T",
@@ -3014,7 +1954,9 @@ var tokenOrder = [
   "Z"
 ];
 for (const word of tokenOrder) {
-  const token = words.find((token2) => token2.word === word);
+  const token = words.find(function(token2) {
+    return token2.word === word;
+  });
   if (token)
     insertToken(token);
 }
@@ -3407,13 +2349,14 @@ var Parser2 = class {
     return this.punctuation() ? DTT.Unk : null;
   }
   terminal(state) {
+    var _this = this;
     const [n1 = -1, n2 = -1, n3 = -1] = this.numbers;
     let accepted;
-    const set2 = (year, month, day, have = true) => {
-      if (this.haveDate || !this.setDate(year, month, day))
+    const set2 = function(year, month, day, have = true) {
+      if (_this.haveDate || !_this.setDate(year, month, day))
         return false;
       if (have)
-        this.haveDate = true;
+        _this.haveDate = true;
       return true;
     };
     switch (state) {
@@ -3547,12 +2490,13 @@ var Parser2 = class {
     return ticks < 0n || ticks > maxTicks2 ? null : { ticks: String(ticks), kind: "Local", ambiguousLocalDst };
   }
   iso() {
-    const twoDigits = () => {
-      this.skipWhite();
-      if (!isDigit2(this.value[this.cursor]) || !isDigit2(this.value[this.cursor + 1]))
+    var _this = this;
+    const twoDigits = function() {
+      _this.skipWhite();
+      if (!isDigit2(_this.value[_this.cursor]) || !isDigit2(_this.value[_this.cursor + 1]))
         return null;
-      const number = Number(this.value.slice(this.cursor, this.cursor + 2));
-      this.cursor += 2;
+      const number = Number(_this.value.slice(_this.cursor, _this.cursor + 2));
+      _this.cursor += 2;
       return number;
     };
     const hour = twoDigits();
@@ -3634,8 +2578,12 @@ function parseNativeInvariantDate(value, environment = {}) {
 // dist/core/domains/list/relative-date-filter.js
 function buildRelativeDateFilterOperand(daysFromToday) {
   requireValue(Number.isSafeInteger(daysFromToday), "InvalidRelativeDateOffset", "relativeDate/daysFromToday");
-  const fn = (func, params = []) => [{ type: "func", func, params }];
-  const today = fn("date", ["year", "month", "day"].map((part2) => fn(part2, [fn("now")])));
+  const fn = function(func, params = []) {
+    return [{ type: "func", func, params }];
+  };
+  const today = fn("date", ["year", "month", "day"].map(function(part2) {
+    return fn(part2, [fn("now")]);
+  }));
   return daysFromToday === 0 ? today : fn("dateAdd", [today, "day", [{ type: "num", value: String(daysFromToday) }]]);
 }
 function isRelativeDateFilterOperand(value) {
@@ -3661,10 +2609,14 @@ function isRelativeDateFilterOperand(value) {
 var operandKeys = ["value", "formulaRef", "relativeDate"];
 var leafKeys = ["fieldName", "operator", ...operandKeys];
 var names = ["Eq", "Leq", "Geq", "Gt", "Lt", "Neq", "IsNull", "IsNotNull", "StartsWith", "In", "Contains", "Me", "ContainsMe", "", "EndsWith", "", "Between", "NotIn", "NotContains"];
-var semantic = new Map(nativeDataFilterOperatorDefinitions.map((definition) => [definition.code, definition.label.toLowerCase()]));
+var semantic = new Map(nativeDataFilterOperatorDefinitions.map(function(definition) {
+  return [definition.code, definition.label.toLowerCase()];
+}));
 function filterOperator(value) {
   const name = text(value, "operator").toLowerCase();
-  const index2 = names.findIndex((v, i) => v && (v.toLowerCase() === name || semantic.get(String(i)) === name || String(i) === name));
+  const index2 = names.findIndex(function(v, i) {
+    return v && (v.toLowerCase() === name || semantic.get(String(i)) === name || String(i) === name);
+  });
   requireValue(index2 >= 0, "UnsupportedOperator", "operator");
   return String(index2);
 }
@@ -3734,7 +2686,9 @@ function booleanOperand(value) {
   return nativeFilterBoolean(value);
 }
 function fieldFor(node2, fields2) {
-  const matches6 = fields2.filter((f) => f.fieldName === node2.left);
+  const matches6 = fields2.filter(function(f) {
+    return f.fieldName === node2.left;
+  });
   requireValue(matches6.length === 1, matches6.length ? "AmbiguousField" : "FieldNotFound", "left");
   return matches6[0];
 }
@@ -3767,7 +2721,9 @@ function setValue(node2, input2, fields2) {
   requireValue(Object.hasOwn(input2, "value"), "MissingStaticValue", "value");
   const value = input2.value;
   const kind3 = category2(fieldFor(node2, fields2));
-  const checkScalar = (v) => requireValue(kind3 === "number" ? typeof v === "number" && Number.isFinite(v) : kind3 === "boolean" ? typeof v === "boolean" : typeof v === "string", "StaticTypeMismatch", "value");
+  const checkScalar = function(v) {
+    return requireValue(kind3 === "number" ? typeof v === "number" && Number.isFinite(v) : kind3 === "boolean" ? typeof v === "boolean" : typeof v === "string", "StaticTypeMismatch", "value");
+  };
   if (node2.op === "9" || node2.op === "17") {
     requireValue(Array.isArray(value), "ArrayOperandRequired", "value");
     value.forEach(checkScalar);
@@ -3783,9 +2739,11 @@ function setValue(node2, input2, fields2) {
   node2.showCus = true;
 }
 function enumerate(nodes2) {
-  return nodes2.flatMap((node2) => {
+  return nodes2.flatMap(function(node2) {
     object(node2, "filter");
-    return [{ node: node2, list: nodes2 }, ...Array.isArray(node2.conditions) ? node2.conditions.map((child2) => ({ node: child2, list: node2.conditions, group: node2.key })) : []];
+    return [{ node: node2, list: nodes2 }, ...Array.isArray(node2.conditions) ? node2.conditions.map(function(child2) {
+      return { node: child2, list: node2.conditions, group: node2.key };
+    }) : []];
   });
 }
 function group(node2) {
@@ -3798,7 +2756,9 @@ function matches(node2, owner, index2, match) {
       requireValue(typeof match[key2] === "string", "InvalidMatchType", "match/" + key2);
   if (Object.hasOwn(match, "index"))
     requireValue(Number.isInteger(match.index), "InvalidMatchType", "match/index");
-  return Object.keys(match).length > 0 && !(match.key === void 0 && ["left", "op", "right"].some((k) => Object.hasOwn(match, k)) && group(node2)) && (match.key === void 0 || node2.key === match.key) && (match.left === void 0 || node2.left === match.left) && (match.op === void 0 || node2.op === filterOperator(match.op)) && (match.groupKey === void 0 || owner === match.groupKey) && (match.index === void 0 || index2 === match.index) && (match.pre === void 0 || node2.pre === match.pre) && (!Object.hasOwn(match, "right") || canonicalJson(node2.right ?? null) === canonicalJson(match.right));
+  return Object.keys(match).length > 0 && !(match.key === void 0 && ["left", "op", "right"].some(function(k) {
+    return Object.hasOwn(match, k);
+  }) && group(node2)) && (match.key === void 0 || node2.key === match.key) && (match.left === void 0 || node2.left === match.left) && (match.op === void 0 || node2.op === filterOperator(match.op)) && (match.groupKey === void 0 || owner === match.groupKey) && (match.index === void 0 || index2 === match.index) && (match.pre === void 0 || node2.pre === match.pre) && (!Object.hasOwn(match, "right") || canonicalJson(node2.right ?? null) === canonicalJson(match.right));
 }
 function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements, normalizeCurrent, normalizeSourceCurrent) {
   assertJson(plan);
@@ -3808,7 +2768,7 @@ function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements
   const normalized2 = normalizeSourceCurrent?.(), sourceCurrent = normalized2?.nodes ?? current;
   requireValue(sourceCurrent === void 0 || sourceCurrent === null || Array.isArray(sourceCurrent), "InvalidCurrentFilter", "filter");
   const nodes2 = structuredClone(sourceCurrent ?? []), allocatedKeys = [...normalized2?.allocatedKeys ?? []], identities = /* @__PURE__ */ new Set();
-  const nextKey = () => {
+  const nextKey = function() {
     const key2 = fixedKeys[allocatedKeys.length];
     requireValue(key2, "FixedKeysExhausted", "fixedKeys");
     const id10 = filterKey(key2);
@@ -3827,18 +2787,22 @@ function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements
     if (!item3.node.key)
       item3.node.key = nextKey();
   normalizeCurrent?.();
-  const originalGroups = new Set(nodes2.filter(group).map((n) => n.key));
+  const originalGroups = new Set(nodes2.filter(group).map(function(n) {
+    return n.key;
+  }));
   const operation = plan.operation === "add" ? "append" : plan.operation;
   const expected = mode === "modify" ? "update" : mode === "auto" ? plan.operation : mode;
   requireValue(mode === "auto" || operation === expected || mode === "modify" && ["move", "updateGroup"].includes(operation) || operation === "clear" && ["delete", "replace", "modify"].includes(mode), "ModeConflict", "mode");
-  const build = (inputs, depth) => {
+  const build = function(inputs, depth) {
     requireValue(inputs.length <= 50, "FilterSizeSchema", "conditions");
-    return inputs.map((input2) => {
+    return inputs.map(function(input2) {
       exact(input2, [], [...leafKeys, "pre", "conditions"], "condition");
       const node2 = { key: nextKey(), pre: Object.hasOwn(input2, "pre") ? input2.pre : "and", right: null };
       if (input2.conditions !== void 0 && input2.conditions !== null) {
         requireValue(Array.isArray(input2.conditions) && depth === 0 && input2.conditions.length > 0, "InvalidGroup", "conditions");
-        requireValue(!leafKeys.some((key2) => Object.hasOwn(input2, key2)), "GroupHasOperands", "conditions");
+        requireValue(!leafKeys.some(function(key2) {
+          return Object.hasOwn(input2, key2);
+        }), "GroupHasOperands", "conditions");
         node2.conditions = build(input2.conditions, depth + 1);
       } else {
         node2.left = input2.fieldName ?? "";
@@ -3867,7 +2831,9 @@ function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements
         requireValue(typeof change.all === "boolean", "InvalidChangeType", "change/all");
       if (Object.hasOwn(change, "groupKey"))
         requireValue(typeof change.groupKey === "string", "InvalidChangeType", "change/groupKey");
-      const found = enumerate(nodes2).filter((item3) => matches(item3.node, item3.group, item3.list.indexOf(item3.node), change.match));
+      const found = enumerate(nodes2).filter(function(item3) {
+        return matches(item3.node, item3.group, item3.list.indexOf(item3.node), change.match);
+      });
       requireValue(found.length > 0, "NoFilterMatch", "match");
       requireValue(found.length === 1 || operation === "delete" && change.all === true, "AmbiguousFilterMatch", "match");
       for (const item3 of found) {
@@ -3876,7 +2842,9 @@ function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements
           continue;
         }
         if (operation === "move") {
-          const dest = change.groupKey === void 0 ? nodes2 : nodes2.find((n) => n.key === change.groupKey && group(n))?.conditions;
+          const dest = change.groupKey === void 0 ? nodes2 : nodes2.find(function(n) {
+            return n.key === change.groupKey && group(n);
+          })?.conditions;
           requireValue(dest && (!group(item3.node) || dest === nodes2), "InvalidDestinationGroup", "groupKey");
           item3.list.splice(item3.list.indexOf(item3.node), 1);
           requireValue(Number.isInteger(change.index) && change.index >= 0 && change.index <= dest.length, "InvalidMoveIndex", "index");
@@ -3893,7 +2861,9 @@ function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements
           item3.node.left = text(set2.fieldName, "fieldName");
         if (Object.hasOwn(set2, "operator"))
           item3.node.op = filterOperator(set2.operator);
-        if (!nativeDataFilterRequiresRightOperand(item3.node.op) || operandKeys.some((key2) => Object.hasOwn(set2, key2))) {
+        if (!nativeDataFilterRequiresRightOperand(item3.node.op) || operandKeys.some(function(key2) {
+          return Object.hasOwn(set2, key2);
+        })) {
           setValue(item3.node, change.set, fields2);
           rightReplacements?.add(item3.node.key);
         }
@@ -3906,9 +2876,17 @@ function mutateFilter(current, plan, mode, fields2, fixedKeys, rightReplacements
   return { nodes: nodes2, allocatedKeys };
 }
 function resolveFilterMetadata(nodes2, current, fields2) {
-  const old = Array.isArray(current) ? enumerate(current).filter((item3) => !group(item3.node)).map((item3) => item3.node) : [];
+  const old = Array.isArray(current) ? enumerate(current).filter(function(item3) {
+    return !group(item3.node);
+  }).map(function(item3) {
+    return item3.node;
+  }) : [];
   for (const { node: node2 } of enumerate(nodes2)) {
-    if (group(node2) || old.some((prior) => ["key", "left", "op", "showCus", "right"].every((k) => canonicalJson(prior[k] ?? null) === canonicalJson(node2[k] ?? null))))
+    if (group(node2) || old.some(function(prior) {
+      return ["key", "left", "op", "showCus", "right"].every(function(k) {
+        return canonicalJson(prior[k] ?? null) === canonicalJson(node2[k] ?? null);
+      });
+    }))
       continue;
     const field3 = fieldFor(node2, fields2), type2 = effectiveFilterType(field3);
     if (!["metadata", "mutiple-metadata"].includes(type2) || node2.showCus !== true || typeof node2.right !== "string")
@@ -3917,11 +2895,15 @@ function resolveFilterMetadata(nodes2, current, fields2) {
     requireValue(metadata2, "MetadataOptionsUnavailable", "fields.metadata");
     const rules2 = object(field3.rules, "rules");
     requireValue(metadata2.source === rules2.source && metadata2.categoryId === rules2.categoryId, "MetadataBindingMismatch", "fields.metadata");
-    const resolve2 = (v) => {
-      const byId = metadata2.items.find((item3) => item3.id === v);
+    const resolve2 = function(v) {
+      const byId = metadata2.items.find(function(item3) {
+        return item3.id === v;
+      });
       if (byId)
         return byId.id;
-      const found = metadata2.items.filter((item3) => item3.name === v || item3.code === v);
+      const found = metadata2.items.filter(function(item3) {
+        return item3.name === v || item3.code === v;
+      });
       requireValue(found.length === 1, found.length ? "AmbiguousMetadataOption" : "MetadataOptionNotFound", "right");
       return found[0].id;
     };
@@ -3980,4 +2962,1484 @@ function validateFilterDomain(nodes2, fields2, dateEnvironment, allowRelativeDat
       requireValue(typeof node2.right === "string", "StringOperandRequired", "right");
   }
 }
-export { controlTreeEntries, validateDashboardTableSource, validateDashboardChartSource, validateDataReportSource, validateControlIds, compileViewFilterSchema, validateFilterDomain, diffViewPaths, checkAppExecutionTarget, dashboardSaveContractHash, prepareDataReportUpdate, validateOfflineDataReportCandidate, prepareDataReport, validateDataReport, validateDataReportResources, nativeJsonNodeDeepEquals, cloneNativeJsonNode, nativeNodeObject, writeNativeJsonNode, checkedAkAgentNativeSaveInput, checkedAkAgentExecutionInput, checkedAppExecutionInput, FilterSourceError, filterKey, mutateFilter, resolveFilterMetadata, controlTreeNodes, normalizeFormReportFilterKeys, reportStorageType, formReportBackingRules, createCompleteFormReportFields, DATA_REPORT_RESOURCE_REQUIREMENTS, dataReportCalculatedSourceType, validateDataReportGraphSource, createCompleteDataReportFields, validateCompleteDataReportBackingFields, createReportListInfo, AkAgentInitializationError, akAgentListFieldValueType, normalizeAkAgentValueType, applyNativeJsonNode, isAkAgentToolSubtype, isAkAgentComponentKind, nativeJsonNodeToString, validateCompleteNativeAkAgentQueryItemsFilters, completeAkAgentDefaultInputs, nativeDataFilterOperatorDefinitions, nativeFilterFiniteNumber, NativeFilterNullReferenceError, filterStaticValueCategory, filterFieldOperatorCapabilities, filterScalarTextTypes, filterReferenceTypes, filterNumericTypes, filterDateTypes, nativeFilterBoolean, parseNativeInvariantDate, validateCompleteFormReportSettings, allocateReportBackingField, dataReportGraphStorageType, isActiveDataReportSourceField, isDashboardSystemField, dashboardStorageType, validateHostModelOptions, AKAGENT_RESOURCE_REQUIREMENTS, validateAkAgentResources, validateAkAgentReferences, prepareAkAgentCreate, prepareAkAgentUpdate, validateOfflineAkAgentCandidate, submittedAppIds, checkAkAgentExecutionTarget, prepareAkAgentNativeDomain };
+
+// dist/core/domains/form/structure.js
+var record = function(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+};
+var present = function(v) {
+  return v !== void 0 && v !== null;
+};
+var nonblank = function(v) {
+  return typeof v === "string" && !!v.trim();
+};
+function validateFormControlStructure(controls3, path, requireIds = true) {
+  const errors = [], ids = /* @__PURE__ */ new Set();
+  function visit(nodes2, parentPath) {
+    for (let index2 = 0; index2 < nodes2.length; index2++) {
+      const node2 = nodes2[index2], location = "".concat(parentPath, "[").concat(index2, "]");
+      if (!record(node2)) {
+        errors.push("".concat(location, " must be an object."));
+        continue;
+      }
+      if (!nonblank(node2.type))
+        errors.push("".concat(location, " must contain a non-empty type."));
+      if (requireIds) {
+        if (!nonblank(node2.id))
+          errors.push("".concat(location, " must contain a non-empty id."));
+        else if (ids.has(node2.id))
+          errors.push("Duplicate control id '".concat(node2.id, "'."));
+        else
+          ids.add(node2.id);
+      }
+      if (Array.isArray(node2.children))
+        visit(node2.children, "".concat(location, "['children']"));
+      else if (present(node2.children))
+        errors.push("".concat(location, "['children'] must be an array."));
+    }
+  }
+  visit(controls3, path);
+  return errors;
+}
+var meaningful = function(v) {
+  if (!present(v))
+    return false;
+  if (typeof v === "string")
+    return !!v.trim();
+  if (Array.isArray(v))
+    return v.some(meaningful);
+  if (record(v))
+    return Object.values(v).some(meaningful);
+  return true;
+};
+function titleValue(control) {
+  const attrs = control.attrs, head = record(attrs) ? attrs.headc : void 0, title = record(head) ? head.title : void 0;
+  return record(title) && (meaningful(title.value) || meaningful(title.variable));
+}
+function findByLabel(root, label) {
+  if (record(root)) {
+    if (root.nv_label === label)
+      return root;
+    for (const child2 of Object.values(root)) {
+      const found = findByLabel(child2, label);
+      if (found)
+        return found;
+    }
+  } else if (Array.isArray(root))
+    for (const child2 of root) {
+      const found = findByLabel(child2, label);
+      if (found)
+        return found;
+    }
+  return void 0;
+}
+function normalizeChildren(children3) {
+  for (let i = children3.length - 1; i >= 0; i--) {
+    const control = children3[i];
+    if (!record(control))
+      continue;
+    if (Array.isArray(control.children))
+      normalizeChildren(control.children);
+    const label = typeof control.nv_label === "string" ? control.nv_label : void 0;
+    if (label === "section_title_text" || label === "section_title_description") {
+      if (!titleValue(control))
+        children3.splice(i, 1);
+      continue;
+    }
+    if (label === "Operations" || label === "section_content_area") {
+      if (!Array.isArray(control.children) || control.children.length === 0)
+        children3.splice(i, 1);
+      continue;
+    }
+    if (label === "section_title_area") {
+      const title = findByLabel(control, "section_title_text"), description = findByLabel(control, "section_title_description"), operations = findByLabel(control, "Operations");
+      if (!(title && titleValue(title)) && !(description && titleValue(description)) && !(operations && Array.isArray(operations.children) && operations.children.length > 0))
+        children3.splice(i, 1);
+    }
+  }
+}
+function normalizeNewFormDefinition(value, isNew) {
+  assertJson(value);
+  const definition = structuredClone(object(value, "form"));
+  if (!isNew)
+    return definition;
+  const root = record(definition.formDef) ? definition.formDef : record(definition.formdef) ? definition.formdef : Array.isArray(definition.children) ? definition : void 0;
+  if (root && Array.isArray(root.children))
+    normalizeChildren(root.children);
+  return definition;
+}
+
+// dist/core/domains/dashboard-page/form-support.js
+var object8 = function(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+};
+var nonempty5 = function(v) {
+  return typeof v === "string" && v.trim().length > 0;
+};
+function validateCompleteDashboardForm(input2, resources3, isNew = false) {
+  const definition = normalizeNewFormDefinition(input2, isNew);
+  if (!Array.isArray(definition.children))
+    return { definition, valid: false, code: "dashboard_form_validation_failed", message: "Dashboard form must contain a children array." };
+  if (!resources3.some(function(r) {
+    return r.relativePath === "schemas/dashboard/form/schema.json";
+  }))
+    return { definition, valid: false, code: "dashboard_schema_not_found", message: "Dashboard Form schema was not found." };
+  requireFixedResource(resources3, "schemas/dashboard/form/schema.json", "Schema");
+  const errors = validateFormControlStructure(definition.children, "$['children']");
+  for (const property2 of ["tempVars", "filterVars"]) {
+    const vars = definition[property2];
+    if (vars == null)
+      continue;
+    if (!Array.isArray(vars)) {
+      errors.push("$['".concat(property2, "'] must be an array or null."));
+      continue;
+    }
+    const ids = /* @__PURE__ */ new Set();
+    for (const v of vars) {
+      const id10 = object8(v) ? v.id : void 0;
+      if (!nonempty5(id10) || ids.has(String(id10)))
+        errors.push("$['".concat(property2, "'] contains a missing or duplicate id."));
+      else
+        ids.add(String(id10));
+    }
+  }
+  const actions2 = definition.actions;
+  if (actions2 != null && !Array.isArray(actions2))
+    errors.push("$['actions'] must be an array or null.");
+  else if (Array.isArray(actions2)) {
+    for (const action2 of actions2)
+      if (!object8(action2) || action2.id == null || typeof action2.id === "object")
+        errors.push("Each Action must be an object with an id.");
+  }
+  const onLoad = object8(definition.formAction) ? definition.formAction.onLoad : void 0;
+  if (typeof onLoad === "string" && (!Array.isArray(actions2) || !actions2.some(function(action2) {
+    return object8(action2) && action2.id === onLoad;
+  })))
+    errors.push("formAction.onLoad must reference an Action in actions.");
+  return errors.length ? { definition, valid: false, code: "dashboard_form_validation_failed", message: errors.join("; "), errors } : { definition, valid: true };
+}
+function initializeCompleteDashboardForm(title, description, resources3, nextId) {
+  if (!resources3.some(function(r) {
+    return r.relativePath === "samples/dashboard/form/default.json";
+  }))
+    return null;
+  const definition = JSON.parse(requireFixedResource(resources3, "samples/dashboard/form/default.json", "Sample").content);
+  const visit = function(v) {
+    if (Array.isArray(v))
+      for (const child2 of v)
+        visit(child2);
+    else if (object8(v)) {
+      if (Object.hasOwn(v, "id") && !Object.hasOwn(v, "exprType"))
+        v.id = nextId();
+      for (const child2 of Object.values(v))
+        visit(child2);
+    }
+  };
+  visit(definition);
+  definition.title = title;
+  const heading = function(v, label) {
+    if (!object8(v))
+      return void 0;
+    if (v.nv_label === label)
+      return v;
+    if (Array.isArray(v.children))
+      for (const child2 of v.children) {
+        const found = heading(child2, label);
+        if (found)
+          return found;
+      }
+    return void 0;
+  };
+  for (const [label, value] of [["page_title_text", title], ["page_title_description", description?.trim() ?? ""]]) {
+    const control = heading(definition, label), attrs = control?.attrs, headc = object8(attrs) ? attrs.headc : void 0, headTitle = object8(headc) ? headc.title : void 0;
+    if (object8(headTitle) && Object.hasOwn(headTitle, "value"))
+      headTitle.value = value;
+  }
+  return definition;
+}
+
+// dist/core/domains/dashboard-page/dashboard-page.js
+var DASHBOARD_RESOURCE_PATHS = deepFreeze([
+  "schemas/dashboard/form/schema.json",
+  "schemas/data-filter/schema.json",
+  ...["collection", "dynamic-field", "summary", "dashboard-chart", "container", "heading", "codein"].map(function(n) {
+    return "schemas/control/" + n + "/schema.json";
+  }),
+  "schemas/action/step/setvar/schema.json",
+  "schemas/control/shared/preconditions-4ae9c342.json",
+  "samples/dashboard/form/default.json",
+  "samples/dashboard/layout/section-template-1-column.json",
+  "samples/control/collection/default.json",
+  "samples/control/summary/default.json",
+  "samples/control/dashboard-chart/default.json"
+]);
+var DASHBOARD_RESOURCE_REQUIREMENTS = deepFreeze(DASHBOARD_RESOURCE_PATHS.map(function(path) {
+  return [path, path.startsWith("schemas/") ? "Schema" : "Sample"];
+}));
+var DASHBOARD_BAR_CHART_SCHEMA = "schemas/control/bar-chart/schema.json";
+var DASHBOARD_PIE_CHART_SCHEMA = "schemas/control/pie-chart/schema.json";
+var DASHBOARD_DATA_LIST_SCHEMA = "schemas/control/data-list/schema.json";
+var dashboardTableColumnSchema = "schemas/control/shared/listarr-f49714c0.json";
+var builtInControlSchemas = /* @__PURE__ */ new Set([...DASHBOARD_RESOURCE_PATHS, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA]);
+function dashboardOptionalControls(resources3) {
+  const paths2 = new Set(resources3.map(function(r) {
+    return r.relativePath;
+  }));
+  return dashboardControlTypes.filter(function(t) {
+    return paths2.has("schemas/control/" + t + "/schema.json");
+  });
+}
+function dashboardResourceRequirements(includeBarChart, includeDataList, includePieChart = false, stepTypes = [], controls3 = []) {
+  return [
+    ...DASHBOARD_RESOURCE_REQUIREMENTS,
+    ...dashboardControlTypes.filter(function(t) {
+      return controls3.includes(t);
+    }).map(function(t) {
+      return "schemas/control/" + t + "/schema.json";
+    }).filter(function(path) {
+      return !builtInControlSchemas.has(path);
+    }).map(function(path) {
+      return [path, "Schema"];
+    }),
+    ...dashboardActionSteps.filter(function(t) {
+      return t !== "setvar" && stepTypes.includes(t);
+    }).map(function(t) {
+      return ["schemas/action/step/" + t + "/schema.json", "Schema"];
+    }),
+    ...includeBarChart ? [[DASHBOARD_BAR_CHART_SCHEMA, "Schema"]] : [],
+    ...includeDataList ? [[DASHBOARD_DATA_LIST_SCHEMA, "Schema"], [dashboardTableColumnSchema, "Schema"]] : [],
+    ...includePieChart ? [[DASHBOARD_PIE_CHART_SCHEMA, "Schema"]] : []
+  ];
+}
+function validateDashboardResources(resources3) {
+  const requirements = dashboardResourceRequirements(resources3.some(function(r) {
+    return r.relativePath === DASHBOARD_BAR_CHART_SCHEMA;
+  }), resources3.some(function(r) {
+    return r.relativePath === DASHBOARD_DATA_LIST_SCHEMA || r.relativePath === dashboardTableColumnSchema;
+  }), resources3.some(function(r) {
+    return r.relativePath === DASHBOARD_PIE_CHART_SCHEMA;
+  }), dashboardActionSteps.filter(function(t) {
+    return resources3.some(function(r) {
+      return r.relativePath === "schemas/action/step/" + t + "/schema.json";
+    });
+  }), dashboardOptionalControls(resources3));
+  requireFixedResources(resources3, requirements);
+  requireValue(resources3.length === requirements.length, "DashboardResourceSetMismatch", "resources");
+}
+var dimensionCharts = ["bar-chart", "pie-chart", "line-chart", "funnel-chart", "colorblock-chart", "pivot-table"];
+var dashboardAnalyticsTypes = ["summary", "dashboard-chart", ...dimensionCharts];
+var layoutParents = [
+  "section",
+  "section-column",
+  "container",
+  "flex_grid",
+  "table-v2",
+  "aktabs",
+  "ak-tabs-tab",
+  "toggle",
+  "toggle-panel",
+  "dropbar",
+  "collection",
+  "kanban",
+  "kanban-body",
+  "kanban-footer",
+  "list-columns",
+  "list-column"
+];
+var recordDisplays = ["kanban", "gallery", "gantt", "timeline-h", "timeline-v", "document-library"];
+var unsupportedReactHooks = [
+  "useState",
+  "useEffect",
+  "useContext",
+  "useReducer",
+  "useCallback",
+  "useMemo",
+  "useRef",
+  "useImperativeHandle",
+  "useLayoutEffect",
+  "useDebugValue",
+  "useId",
+  "useTransition",
+  "useDeferredValue",
+  "useSyncExternalStore",
+  "useInsertionEffect"
+];
+function unsupportedHook(script) {
+  return unsupportedReactHooks.find(function(hook) {
+    return new RegExp("(?:\\.\\s*|\\[\\s*['\"]|\\b)".concat(hook, "(?:['\"]\\s*\\])?\\s*\\)?\\s*\\(")).test(script);
+  });
+}
+function removeDashboardControl(page2, controlId) {
+  const update2 = function(children3, prefix4) {
+    if (!children3)
+      return void 0;
+    const index2 = children3.findIndex(function(control) {
+      return control.id === controlId;
+    });
+    if (index2 >= 0) {
+      children3.splice(index2, 1);
+      return "".concat(prefix4, "/").concat(index2);
+    }
+    for (let index3 = 0; index3 < children3.length; index3++) {
+      const path = update2(children3[index3].children, "".concat(prefix4, "/").concat(index3, "/children"));
+      if (path)
+        return path;
+    }
+    return void 0;
+  };
+  return update2(page2.children, "/LayoutView/children");
+}
+function dashboardAnalyticsEntries(page2) {
+  return controlTreeEntries(page2).filter(function({ control }) {
+    return dashboardAnalyticsTypes.includes(String(control.type));
+  });
+}
+function hasDashboardDataList(page2) {
+  return page2 !== void 0 && controlTreeEntries(page2).some(function({ control }) {
+    return control.type === "data-list";
+  });
+}
+var json2 = function(value) {
+  assertJson(value);
+  return value;
+};
+var equal3 = function(a, b) {
+  return a !== void 0 && b !== void 0 && canonicalJson(json2(a)) === canonicalJson(json2(b));
+};
+function resource(resources3, path) {
+  const found = resources3.filter(function(r) {
+    return r.relativePath === path;
+  });
+  requireValue(found.length === 1, "DashboardResourceUnavailable", path);
+  return object(JSON.parse(found[0].content), path);
+}
+function metadataProjection(value, declaration, path, resources3) {
+  const d = object(declaration, "metadata");
+  if (d.properties) {
+    const props = object(d.properties, "metadata/properties");
+    for (const [k, v] of Object.entries(object(value, path))) {
+      requireValue(Object.hasOwn(props, k), "DashboardMetadataPropertyInvalid", path + "/" + k);
+      metadataProjection(v, props[k], path + "/" + k, resources3);
+    }
+    return;
+  }
+  if (d.isDataFilter === true)
+    return;
+  if (typeof d.schemaRef === "string") {
+    compileJsonSchema(json2(resource(resources3, d.schemaRef))).validate(json2(value));
+    return;
+  }
+  if (typeof d.description === "string" && d.description.startsWith("{")) {
+    const schema3 = object(JSON.parse(d.description, function(k, v) {
+      return (k === "isFormula" || k === "isFormulaVars") && typeof v === "boolean" ? void 0 : v;
+    }), "description");
+    if (schema3.type) {
+      compileJsonSchema(json2(schema3)).validate(json2(value));
+      return;
+    }
+  }
+  const type2 = d.valueType;
+  requireValue(type2 === "enum" ? typeof value === "string" && Object.hasOwn(object(d.enum, "enum"), value) : type2 === "array" ? Array.isArray(value) : type2 === "object" ? value !== null && typeof value === "object" && !Array.isArray(value) : typeof value === type2, "DashboardMetadataTypeInvalid", path);
+}
+function validateControlProperties(attrs, declaration, path, prior) {
+  if (!declaration)
+    return;
+  const properties2 = object(declaration, path).properties;
+  if (!properties2)
+    return;
+  for (const [key2, schema3] of Object.entries(object(properties2, path))) {
+    const rule = object(schema3, path), value = attrs[key2], fieldPath = path + "/" + key2;
+    if (prior && (value === prior[key2] || equal3(value, prior[key2])))
+      continue;
+    if (value == null) {
+      requireValue(!rule.requiredForBuild, "DashboardControlPropertyRequired", fieldPath);
+      continue;
+    }
+    if (rule.allowDevice && Array.isArray(value))
+      continue;
+    if (fieldPath.endsWith("/attrs/layout/cwn") && typeof value === "number")
+      continue;
+    if (rule.properties && typeof value === "object" && !Array.isArray(value)) {
+      validateControlProperties(value, rule, fieldPath, prior?.[key2]);
+    } else if (rule.valueType && ["number", "string", "boolean", "object", "array", "enum"].includes(String(rule.valueType))) {
+      const accepted = Array.isArray(rule.acceptedValueTypes) ? rule.acceptedValueTypes : [];
+      const actual = Array.isArray(value) ? "array" : typeof value;
+      requireValue(actual === rule.valueType || accepted.includes(actual) || rule.valueType === "enum" && !!rule.enum && Object.hasOwn(object(rule.enum, fieldPath), String(value)), "DashboardControlPropertyInvalid", fieldPath);
+    }
+  }
+}
+function binding2(target6, source2, includeAnalytics = false, includeDataList = false, documentLibrary = false) {
+  if (source2 !== null)
+    object(source2, "source");
+  exact(target6, ["applicationId", "listSetId", "pageId"], [], "target");
+  Object.values(target6).forEach(function(v) {
+    return int64(v);
+  });
+  requireValue(target6.applicationId === target6.listSetId && target6.pageId !== source2?.listId && target6.pageId !== target6.applicationId, "DashboardTargetInvalid", "target");
+  if (source2 !== null) {
+    requireValue(source2.listType === (documentLibrary ? 16 : 1), "DashboardSourceInvalid", "source/listType");
+    const scope = { applicationId: target6.applicationId, listSetId: target6.listSetId };
+    if (includeDataList || source2.proof === "McpListMetadata")
+      validateDashboardTableSource(source2, scope);
+    else if (includeAnalytics)
+      validateDashboardChartSource(source2, scope);
+    else
+      validateDataReportSource(source2, scope);
+  }
+}
+function field(source2, value, key2 = "FieldName") {
+  requireValue(source2 !== null, "DashboardSourceRequired", "source");
+  const found = source2.fields.find(function(candidate2) {
+    return candidate2[key2] === value;
+  });
+  requireValue(found, "DashboardFieldInvalid", key2 === "FieldName" ? "fieldName" : "fieldId");
+  return found;
+}
+function collectionFieldControl(id10, selected) {
+  return { id: id10, type: "dynamic-field", label: selected.DisplayName, attrs: { source: "3", "obj-f": selected.FieldName } };
+}
+function navigationKey(type2) {
+  return type2 === "data-list" ? "table" : type2 === "collection" ? "data" : void 0;
+}
+function validateNavigation(link, op, path) {
+  requireValue(link === "default" || link === "none", "DashboardNavigationInvalid", path + "/link");
+  requireValue(op === void 0 || op === "modal" || op === "slide" || op === "new" || op === "target", "DashboardNavigationInvalid", path + "/op");
+}
+function refs(value, path = "") {
+  if (!value || typeof value !== "object")
+    return;
+  for (const [key2, v] of Object.entries(value)) {
+    requireValue(![
+      "binding",
+      "fieldID",
+      "pagetype",
+      "childshapes",
+      "save_var",
+      "workflowId",
+      "exprType",
+      "control_display",
+      "control_event_rule",
+      "link",
+      "more-link",
+      "queryParams",
+      "passvalues",
+      "actionId",
+      "layoutId"
+    ].includes(key2), "DashboardUnmigratedReference", path + "/" + key2);
+    refs(v, path + "/" + key2);
+  }
+}
+function createDashboardSetVariableAction(id10, variableId, value) {
+  validateControlIds({ children: [{ id: id10, type: "action", attrs: {} }] });
+  requireValue(/^[A-Za-z_][A-Za-z0-9_]*$/.test(variableId), "DashboardVariableInvalid", "variableId");
+  requireValue(typeof value === "string", "DashboardVariableValueInvalid", "value");
+  return deepFreeze({ id: id10, name: "Set temporary variable", steps: [{ type: "setvar", attrs: {
+    setvar_var: { exprType: "variable", valueType: "text", id: variableId, type: "expr", name: variableId },
+    setvar_val: [{ type: "str", value }]
+  } }] });
+}
+function localVariableId(raw3, type2, page2, path) {
+  const v = exact(raw3, ["exprType", "valueType", "id", "type", "name"], [], path);
+  requireValue(v.type === "expr" && v.exprType === "variable" && v.valueType === type2 && typeof v.name === "string" && v.id === "__temp_" + v.name && page2.tempVars.some(function(item3) {
+    return item3?.id === v.name;
+  }), "DashboardActionTargetInvalid", path);
+  return v.name;
+}
+function validateConnections(value, path) {
+  for (const [slot, raw3] of Object.entries(object(value, path))) {
+    requireValue(slot.trim(), "DashboardConnectionSlotInvalid", path);
+    const connection = exact(raw3, ["connectionid"], ["userconnectionid"], path);
+    int64(connection.connectionid, path + "/connectionid");
+    if (connection.userconnectionid !== void 0 && connection.userconnectionid !== "0")
+      int64(connection.userconnectionid, path + "/userconnectionid");
+  }
+}
+function validateStep(step, page2, path, resources3, local, available) {
+  exact(step, ["type"], ["attrs", "name", "condition", "continue"], path);
+  requireValue(dashboardStepTypes.some(function(t) {
+    return t === step.type;
+  }) || local && dashboardCollectionStepTypes.some(function(t) {
+    return t === step.type;
+  }), "DashboardActionInvalid", path + "/type");
+  const attrs = object(step.attrs === void 0 && ["closeW", "edititem", "viewitem"].includes(step.type) ? {} : step.attrs, path + "/attrs");
+  if (resources3) {
+    const schema3 = resource(resources3, "schemas/action/step/" + step.type + "/schema.json");
+    const projected = step.type === "closeW" && !Object.keys(attrs).length ? Object.fromEntries(Object.entries(step).filter(function([key2]) {
+      return key2 !== "attrs";
+    })) : step;
+    metadataProjection(projected, { properties: schema3.configurations }, path, resources3);
+  } else
+    requireValue(step.type === "setvar", "DashboardResourceUnavailable", path);
+  const target6 = function(raw3) {
+    const v = exact(raw3, ["exprType", "valueType", "id", "type", "name"], [], path + "/variable");
+    requireValue(v.exprType === "variable" && v.type === "expr" && typeof v.name === "string" && typeof v.valueType === "string" && (Array.isArray(page2.tempVars) && page2.tempVars.some(function(item3) {
+      return item3?.id === v.id || item3?.id === v.name && v.id === "__temp_" + v.name;
+    }) || Array.isArray(page2.filterVars) && page2.filterVars.some(function(item3) {
+      return item3?.id === v.name && v.id === "__filter_" + v.name;
+    })), "DashboardActionTargetInvalid", path + "/variable");
+  };
+  if (step.type === "setvar") {
+    if (attrs.setvar_multi === true) {
+      exact(attrs, ["setvar_multi", "setvar_array"], [], path + "/attrs");
+      requireValue(Array.isArray(attrs.setvar_array) && attrs.setvar_array.length, "DashboardActionInvalid", path);
+      for (const assignment of attrs.setvar_array)
+        target6(object(assignment, path).var);
+    } else {
+      exact(attrs, ["setvar_var", "setvar_val"], ["setvar_multi"], path + "/attrs");
+      target6(attrs.setvar_var);
+      requireValue(Array.isArray(attrs.setvar_val) && attrs.setvar_val.length, "DashboardExpressionUnmigrated", path);
+      for (const token of attrs.setvar_val) {
+        const part2 = object(token, path);
+        if (part2.type === "expr" && part2.exprType === "variable")
+          requireValue(Array.isArray(page2.tempVars) && page2.tempVars.some(function(v) {
+            return v?.id === part2.id || "__temp_" + v?.id === part2.id;
+          }) || Array.isArray(page2.filterVars) && page2.filterVars.some(function(v) {
+            return "__filter_" + v?.id === part2.id;
+          }), "DashboardActionTargetInvalid", path);
+        else
+          requireValue(typeof part2.type === "string" && (part2.type !== "str" || typeof part2.value === "string"), "DashboardExpressionUnmigrated", path);
+      }
+    }
+  } else if (step.type === "http") {
+    requireValue(Array.isArray(attrs.http_addr) && attrs.http_addr.length && attrs.http_method, "DashboardHttpRequestInvalid", path);
+    requireValue(attrs.requesttype === "connection" || attrs.requesttype === "url", "DashboardHttpRequestInvalid", path + "/attrs/requesttype");
+    if (attrs.http_auth != null) {
+      const auth = object(attrs.http_auth, path + "/attrs/http_auth");
+      requireValue((auth.type === void 0 || auth.type === "" || auth.type === "yeeoffice") && (auth.attrs === void 0 || !Object.keys(object(auth.attrs, path)).length), "ConnectionRequiresPrivateConfigurationHost", path + "/attrs/http_auth");
+    }
+    if (attrs.requesttype === "connection") {
+      int64(attrs.connectionid, path + "/attrs/connectionid");
+      requireValue(attrs.credentialstype === "1" || attrs.credentialstype === "2", "DashboardCredentialModeInvalid", path);
+      if (attrs.credentialstype === "2")
+        requireValue(attrs.userconnectionid == null || attrs.userconnectionid === "0", "DashboardCredentialModeInvalid", path + "/attrs/userconnectionid");
+    }
+    for (const k of ["http_rs", "http_status"])
+      if (attrs[k] !== void 0)
+        target6(attrs[k]);
+  } else if (step.type === "script") {
+    text(attrs["codein-script"], path + "/attrs/codein-script");
+    if (attrs["codein-connection"] !== void 0)
+      validateConnections(attrs["codein-connection"], path);
+  } else if (step.type === "otheraction") {
+    requireValue(typeof attrs.control_action === "string" && available.has(attrs.control_action), "DashboardActionReferenceInvalid", path);
+  } else if (step.type === "deleteitem") {
+    requireValue(typeof attrs.showdlg === "boolean", "DashboardActionInvalid", path + "/attrs/showdlg");
+  } else if (step.type === "triggerlistwf") {
+    text(attrs.workflow, path + "/attrs/workflow");
+  } else if (step.type === "updatefields") {
+    requireValue(Array.isArray(attrs.set_fields) && attrs.set_fields.length, "DashboardActionInvalid", path + "/attrs/set_fields");
+  } else if (!["closeW", "edititem", "viewitem"].includes(step.type))
+    requireValue(Object.keys(attrs).length, "DashboardActionInvalid", path);
+}
+function validateDashboardActions(page2, resources3, prior) {
+  object(page2, "page");
+  for (const key2 of ["tempVars", "filterVars"]) {
+    const vars = page2[key2];
+    if (prior && equal3(vars, prior[key2]))
+      continue;
+    requireValue(Array.isArray(vars), "DashboardVariablesUnmigrated", key2);
+    const seen = /* @__PURE__ */ new Set();
+    for (const [index2, v] of vars.entries()) {
+      const path = key2 + "/" + index2;
+      if (!prior || !equal3(v, prior[key2]?.[index2])) {
+        exact(v, ["id"], ["idx"], path);
+        requireValue(typeof v.id === "string" && /^[A-Za-z_][A-Za-z0-9_]*$/.test(v.id) && !seen.has(v.id), "DashboardVariableInvalid", path);
+        if (v.idx !== void 0)
+          text(v.idx, path + "/idx");
+      }
+      if (v?.id)
+        seen.add(v.id);
+    }
+  }
+  const controls3 = new Set(controlTreeEntries(page2).map(function(e) {
+    return e.control.id;
+  }));
+  const previous = new Map(prior ? controlTreeEntries(prior).map(function(e) {
+    return [e.control.id, e.control];
+  }) : []);
+  function validateList(raw3, before, prefix4, local, inherited) {
+    if (!Array.isArray(raw3)) {
+      requireValue(local && raw3 == null || equal3(raw3, before), "DashboardActionInvalid", prefix4);
+      return inherited;
+    }
+    const actions2 = raw3;
+    const available = /* @__PURE__ */ new Set([...inherited, ...actions2.map(function(a) {
+      return a?.id;
+    }).filter(Boolean)]);
+    const seen = /* @__PURE__ */ new Set();
+    for (const [index2, a] of actions2.entries()) {
+      const path = prefix4 + "/" + index2;
+      if (Array.isArray(before) && equal3(a, before[index2])) {
+        if (a?.id)
+          seen.add(a.id);
+        continue;
+      }
+      exact(a, ["id", "name", "steps"], local ? ["type"] : [], path);
+      requireValue(!local || a.type === "coll", "DashboardActionCategoryInvalid", path + "/type");
+      validateControlIds({ children: [{ id: a.id, type: "action" }] });
+      requireValue(!controls3.has(a.id) && !inherited.has(a.id) && !seen.has(a.id), "DashboardSaveActionIdCollision", path + "/id");
+      requireValue(Array.isArray(a.steps) && a.steps.length, "DashboardActionInvalid", path);
+      seen.add(a.id);
+      text(a.name, path + "/name");
+      a.steps.forEach(function(step, i) {
+        return validateStep(step, page2, path + "/steps/" + i, resources3, local, available);
+      });
+    }
+    return available;
+  }
+  const ids = validateList(page2.actions, prior?.actions, "actions", false, /* @__PURE__ */ new Set());
+  if (page2.formAction && !equal3(page2.formAction, prior?.formAction)) {
+    exact(page2.formAction, [], ["onLoad"], "formAction");
+    requireValue(page2.formAction.onLoad === void 0 || ids.has(page2.formAction.onLoad), "DashboardActionReferenceInvalid", "formAction/onLoad");
+  }
+  function bindings(children3, inherited, prefix4) {
+    for (const [index2, c] of children3.entries()) {
+      const path = prefix4 + "/" + index2, attrs = object(c.attrs, path + "/attrs"), old = previous.get(c.id);
+      const owns = c.type === "collection" || c.type === "kanban";
+      const available = owns ? validateList(attrs.actions, old?.attrs?.actions, path + "/attrs/actions", true, ids) : inherited;
+      if (!old || old.attrs?.control_action !== attrs.control_action || old.attrs?.["action-type"] !== attrs["action-type"]) {
+        const mode = attrs["action-type"];
+        if (mode != null || attrs.control_action != null) {
+          requireValue(["container", "action_button"].includes(c.type), "DashboardActionReferenceInvalid", path);
+          if (mode === "1" || mode == null)
+            requireValue(typeof attrs.control_action === "string" && available.has(attrs.control_action), "DashboardActionReferenceInvalid", path + "/attrs/control_action");
+          else
+            requireValue(["2", "3", "4", "5", "6", "8"].includes(String(mode)) && attrs.control_action == null, "DashboardActionReferenceInvalid", path + "/attrs/action-type");
+        }
+      }
+      if (c.type === "timer" && attrs.gen && !equal3(attrs.gen, old?.attrs?.gen)) {
+        const gen = object(attrs.gen, path + "/attrs/gen");
+        if (gen.afterexp === "4")
+          requireValue(available.has(String(gen.control_action)), "DashboardActionReferenceInvalid", path);
+      }
+      bindings(c.children ?? [], available, path + "/children");
+    }
+  }
+  bindings(page2.children, ids, "/LayoutView/children");
+}
+function filter(value, source2, resources3, path, ignored) {
+  requireValue(source2 !== null, "DashboardSourceRequired", "source");
+  requireValue(Array.isArray(value), "DashboardFilterInvalid", path);
+  const projection = structuredClone(value);
+  const visit = function(nodes2, prefix4) {
+    return nodes2.forEach(function(raw3, i) {
+      const n = object(raw3, prefix4), p = prefix4 + "/" + i;
+      for (const k of ["showCus", ...Array.isArray(n.conditions) && n.conditions.length ? ["left", "op"] : []])
+        if (n[k] === null) {
+          delete n[k];
+          ignored.push(p + "/" + k);
+        }
+      if (Array.isArray(n.conditions) && n.conditions.length)
+        visit(n.conditions, p + "/conditions");
+    });
+  };
+  visit(projection, path);
+  compileViewFilterSchema(json2(resource(resources3, "schemas/data-filter/schema.json"))).validate(json2(projection));
+  validateFilterDomain(value, source2.fields.map(function(f) {
+    return { fieldName: f.FieldName, type: f.Type, rules: JSON.parse(f.Rules) };
+  }), void 0, true);
+}
+function validateDimensionChart(type2, ex, a, settings3, source2, resources3, path) {
+  const rows5 = settings3.rows === void 0 ? [] : settings3.rows;
+  const columns = settings3.columns === void 0 ? [] : settings3.columns;
+  const values3 = settings3.values;
+  const sort = settings3.sort;
+  const pie = type2 === "pie-chart" || type2 === "funnel-chart";
+  const pivot = type2 === "pivot-table", heat = type2 === "colorblock-chart";
+  const schema3 = resource(resources3, "schemas/control/" + type2 + "/schema.json");
+  metadataProjection({ exts: { category: ex.category, key: ex.key, i: ex.i, attr: {
+    AppID: a.AppID,
+    ListID: a.ListID,
+    ListSetID: a.ListSetID,
+    ...!pivot && { chartType: a.chartType },
+    settings: { rows: rows5, values: values3, ...(pivot || heat) && { columns }, ...sort === void 0 ? {} : { sort } }
+  } } }, { properties: schema3.configurations }, path, resources3);
+  requireValue(Array.isArray(rows5) && Array.isArray(values3) && Array.isArray(columns) && (pivot ? rows5.length && values3.length : heat ? columns.length === 1 && rows5.length === 1 && values3.length === 1 : columns.length === 0 && (pie ? rows5.length >= 1 && rows5.length <= 2 && values3.length === 1 : (rows5.length > 0 || type2 === "bar-chart" && values3.length === 2) && (rows5.length !== 2 || values3.length === 1))), "DashboardBarChartSettingsInvalid", path + "/exts/attr/settings");
+  requireValue(typeof sort !== "string" || sort.startsWith("valueField") || rows5.length >= (sort.startsWith("subCategoryField") ? 2 : 1), "DashboardBarChartSortInvalid", path + "/exts/attr/settings/sort");
+  const ids = /* @__PURE__ */ new Set();
+  return [["rows", rows5], ["columns", columns], ["values", values3]].flatMap(function([kind3, entries2]) {
+    return entries2.flatMap(function(entry, index2) {
+      if (type2 === "funnel-chart" && kind3 === "rows" && index2 === 1 && entry === null)
+        return [];
+      const entryPath = path + "/exts/attr/settings/" + kind3 + "/" + index2;
+      const item3 = object(entry, entryPath), f = field(source2, item3.fieldName);
+      requireValue(!ids.has(item3.id), "DashboardBarChartFieldDuplicate", entryPath + "/id");
+      ids.add(item3.id);
+      if (kind3 !== "values") {
+        requireValue(item3.id === (pivot && item3.func ? f.FieldName + "_" + item3.func : f.FieldName) && (!item3.func || f.FieldType === "Datetime"), "DashboardBarChartDimensionInvalid", entryPath);
+      } else {
+        requireValue(item3.id === f.FieldName + "_" + item3.func && (String(item3.func).startsWith("COUNT") || f.FieldType === "Decimal" || f.FieldType === "Bigint"), "DashboardAggregationInvalid", entryPath);
+      }
+      return { field: f, path: entryPath + "/fieldName" };
+    });
+  });
+}
+function validateDashboardPage(definition, target6, source2, resources3, baseline, additionalSources = []) {
+  assertJson(definition);
+  object(definition, "definition");
+  validateDashboardResources(resources3);
+  text(definition.Title, "Title");
+  const page2 = object(definition.LayoutView, "LayoutView");
+  requireValue(page2.ver === 2, "DashboardPageInvalid", "/LayoutView/ver");
+  requireValue(typeof page2.title === "string", "DashboardPageInvalid", "/LayoutView/title");
+  requireValue(Array.isArray(page2.children), "DashboardPageInvalid", "/LayoutView/children");
+  requireValue(Array.isArray(page2.exts), "DashboardPageInvalid", "/LayoutView/exts");
+  const analytics2 = dashboardAnalyticsEntries(page2);
+  const hasDimensionChart = analytics2.some(function({ control }) {
+    return dimensionCharts.includes(String(control.type));
+  });
+  const documents = new Set(controlTreeEntries(page2).filter(function(e) {
+    return e.control.type === "document-library";
+  }).map(function(e) {
+    return e.control.attrs?.data;
+  }).map(function(d) {
+    return d?.list?.ListID;
+  }));
+  binding2(target6, source2, hasDimensionChart || analytics2.some(function({ control }) {
+    return control.type === "summary";
+  }), hasDashboardDataList(page2), !!source2 && documents.has(source2.listId));
+  const sources2 = new Map(source2 === null ? [] : [[source2.listId, source2]]);
+  for (const additional of additionalSources) {
+    object(additional, "additionalSources");
+    binding2(target6, additional, true, hasDashboardDataList(page2), documents.has(additional.listId));
+    requireValue(additional.proof === "McpListMetadata" && source2 !== null && additional.appId === source2.appId && !sources2.has(additional.listId), "DashboardSourceInvalid", "additionalSources");
+    sources2.set(additional.listId, additional);
+  }
+  const sourceFor = function(listId, path, error2 = "DashboardSourceInvalid") {
+    const selected = typeof listId === "string" ? sources2.get(listId) : void 0;
+    requireValue(selected, sources2.size ? error2 : "DashboardSourceRequired", path);
+    return selected;
+  };
+  requireValue(definition.Type === 103 && definition.ListID === target6.listSetId && definition.LayoutID === target6.pageId && typeof definition.IsDefault === "boolean" && typeof definition.IsItemPerm === "boolean" && Array.isArray(definition.LayoutInResources), "DashboardRootInvalid", "definition");
+  const retainedAnalytics = baseline && equal3(analytics2.map(function(e) {
+    return e.control;
+  }), dashboardAnalyticsEntries(baseline.LayoutView).map(function(e) {
+    return e.control;
+  }));
+  if (page2.exts.length && !(retainedAnalytics && equal3(page2.exts, baseline.LayoutView.exts))) {
+    const extensions2 = new Map(analytics2.map(function({ control }) {
+      return [control.id, control.exts];
+    }));
+    for (const [index2, raw3] of page2.exts.entries()) {
+      const { i } = object(raw3, "/LayoutView/exts/" + index2);
+      requireValue(equal3(raw3, extensions2.get(i)), "DashboardAnalyticsRegistryInvalid", "/LayoutView/exts/" + index2);
+      extensions2.delete(i);
+    }
+  }
+  if ((analytics2.length || baseline) && page2.ReportIds !== void 0 && !(retainedAnalytics && equal3(page2.ReportIds, baseline.LayoutView.ReportIds))) {
+    requireValue(equal3(page2.ReportIds, analytics2.map(function({ control }) {
+      return control.id;
+    })), "DashboardAnalyticsRegistryInvalid", "/LayoutView/ReportIds");
+  }
+  const structuralPage = baseline ? { ...page2, tempVars: [], filterVars: [], actions: [], formAction: {} } : page2;
+  const structural = validateCompleteDashboardForm(structuralPage, resources3);
+  requireValue(structural.valid, structural.code ?? "DashboardPageInvalid", structural.message ?? "/LayoutView");
+  object(page2.attrs, "page/attrs");
+  validateControlIds(page2);
+  validateDashboardActions(page2, resources3, baseline?.LayoutView);
+  metadataProjection({
+    title: page2.title,
+    ver: page2.ver,
+    ...!baseline && { tempVars: page2.tempVars.map(function({ id: id10 }) {
+      return { id: id10 };
+    }), filterVars: page2.filterVars.map(function({ id: id10 }) {
+      return { id: id10 };
+    }) },
+    ...page2.formAction && !equal3(page2.formAction, baseline?.LayoutView.formAction) ? { formAction: page2.formAction } : {}
+  }, resource(resources3, "schemas/dashboard/form/schema.json"), "/LayoutView", resources3);
+  const ignored = [], matrix2 = [];
+  const knownRoot = ["ListID", "LayoutID", "Type", "Title", "LayoutView", "Ext2", "IsDefault", "IsItemPerm", "LayoutInResources"];
+  for (const key2 of Object.keys(definition).filter(function(k) {
+    return !knownRoot.includes(k);
+  })) {
+    requireValue(baseline && equal3(definition[key2], baseline[key2]), "DashboardUnknownChange", "/" + key2);
+    ignored.push("/" + key2);
+  }
+  if (baseline) {
+    requireValue(hasDashboardSourceExtension(baseline.Ext2), "DashboardSourceExtensionRequired", "baseline/Ext2");
+    requireValue(equal3(definition.Ext2, baseline.Ext2), "DashboardExtensionInvalid", "Ext2");
+  } else {
+    requireValue(equal3(definition.Ext2, { src: true }), "DashboardExtensionInvalid", "Ext2");
+  }
+  if (!baseline)
+    requireValue(!definition.IsDefault && !definition.IsItemPerm && definition.LayoutInResources.length === 0, "DashboardCreateScopeInvalid", "defaults/resources");
+  const knownPage = ["title", "ver", "attrs", "children", "tempVars", "filterVars", "exts", "actions", "formAction"];
+  if (analytics2.length || baseline)
+    knownPage.push("ReportIds");
+  for (const key2 of Object.keys(page2).filter(function(k) {
+    return !knownPage.includes(k);
+  })) {
+    requireValue(baseline && equal3(page2[key2], baseline.LayoutView[key2]), "DashboardUnknownChange", "/LayoutView/" + key2);
+    ignored.push("/LayoutView/" + key2);
+  }
+  const supported = ["container", "flex_grid", "heading", "icon", "collection", "data-list", "list-columns", "list-column", "dynamic-field", "codein"];
+  const saved = new Map(baseline ? controlTreeEntries(baseline.LayoutView).map(function(e) {
+    return [e.control.id, e.control];
+  }) : []);
+  const walk3 = function(children3, prefix4, collectionSource) {
+    return children3.forEach(function(c, i) {
+      const collection = collectionSource !== void 0;
+      const path = prefix4 + "/" + i;
+      const prior = saved.get(c.id);
+      const declared = dashboardControlTypes.includes(c.type);
+      if (prior && !declared && !supported.includes(c.type) && equal3(c, prior)) {
+        ignored.push(path);
+        return;
+      }
+      object(c.attrs, path + "/attrs");
+      const isAnalytics = dashboardAnalyticsTypes.includes(c.type);
+      requireValue(declared || supported.includes(c.type) || layoutParents.includes(c.type), "DashboardControlUnmigrated", path + "/type");
+      if (declared && !supported.includes(c.type) && !isAnalytics && !equal3(c, prior)) {
+        const schema3 = resource(resources3, "schemas/control/" + c.type + "/schema.json");
+        requireValue(Array.isArray(schema3.control_types) && schema3.control_types.includes(c.type), "DashboardControlUnmigrated", path);
+        const configs = object(schema3.configurations, path + "/configurations");
+        validateControlProperties(c.attrs, configs.attrs, path + "/attrs", prior?.attrs);
+        if (c.binding !== void 0 && c.binding !== prior?.binding) {
+          requireValue(configs.binding && typeof c.binding === "string", "DashboardFormRootMixed", path + "/binding");
+          const filterBinding2 = c.binding.startsWith("__filter_");
+          const variables6 = filterBinding2 ? page2.filterVars : page2.tempVars;
+          const name = c.binding.replace(/^__(?:temp|filter)_/, "");
+          requireValue(Array.isArray(variables6) && variables6.some(function(v) {
+            return v?.id === name;
+          }), "DashboardVariableInvalid", path + "/binding");
+        }
+      }
+      const attrs = { ...c.attrs };
+      delete attrs.control_action;
+      delete attrs["action-type"];
+      if (baseline && c.type === "summary" && attrs.save_var !== void 0) {
+        if (!equal3(attrs.save_var, prior?.attrs?.save_var))
+          localVariableId(attrs.save_var, "number", page2, path + "/attrs/save_var");
+        delete attrs.save_var;
+      }
+      if (baseline && c.type === "heading" && attrs.headc) {
+        const head = object(attrs.headc, "headc"), title = object(head.title, "headc/title");
+        if (Array.isArray(title.variable)) {
+          const variable5 = title.variable.filter(function(token) {
+            if (token?.exprType !== "variable")
+              return true;
+            if (!equal3(attrs.headc, prior?.attrs?.headc))
+              localVariableId(token, "text", page2, path + "/attrs/headc/title/variable");
+            return false;
+          });
+          attrs.headc = { ...head, title: { ...title, variable: variable5 } };
+        }
+      }
+      const key2 = navigationKey(c.type);
+      if (key2 && attrs[key2] !== void 0) {
+        const location = path + "/attrs/" + key2;
+        const { link, ...rest } = object(attrs[key2], location);
+        if (link !== void 0 || rest.op !== void 0)
+          validateNavigation(link === void 0 ? "default" : link, rest.op, location);
+        attrs[key2] = rest;
+      }
+      if (c.type === "codein") {
+        for (const key3 of ["codein-connection", "codein-script-param"]) {
+          const value = attrs[key3];
+          if (value !== void 0 && !equal3(value, prior?.type === "codein" ? prior.attrs?.[key3] : void 0)) {
+            if (key3 === "codein-connection")
+              validateConnections(value, path + "/attrs/" + key3);
+            else
+              object(value, path + "/attrs/" + key3);
+          }
+          delete attrs[key3];
+        }
+      }
+      if (prior?.type === c.type) {
+        for (const name of Object.keys(attrs))
+          if (equal3(attrs[name], prior.attrs?.[name]))
+            delete attrs[name];
+      }
+      if (c.type === "collection" || c.type === "kanban")
+        delete attrs.actions;
+      if (c.type === "container" && c.attrs["action-type"] !== void 0) {
+        for (const key3 of ["link", "queryParams", "passvalues", "setVars", "data", "set_fields", "workflow"])
+          delete attrs[key3];
+      }
+      if (supported.includes(c.type))
+        refs(attrs, path + "/attrs");
+      if (c.type === "action_button" && c.attrs["action-type"] === "3")
+        requireValue(collection, "DashboardCollectionContextInvalid", path);
+      requireValue((c.binding === void 0 || declared && !supported.includes(c.type) && !isAnalytics) && c.fieldID === void 0 && c.pagetype === void 0, "DashboardFormRootMixed", path);
+      if (c.type === "data-list") {
+        requireValue(!collection && !c.children?.length, "DashboardTableContextInvalid", path);
+        const attrsPath = path + "/attrs", dataPath = attrsPath + "/data";
+        exact(c.attrs, ["data", "listarr"], ["common", "table", "list-display-preference"], attrsPath);
+        if (c.attrs.common !== void 0)
+          object(c.attrs.common, attrsPath + "/common");
+        const data2 = exact(c.attrs.data, ["list"], ["filter"], dataPath);
+        const list5 = exact(data2.list, ["AppID", "ListID", "ListSetID"], ["Type", "Title"], dataPath + "/list");
+        const schema3 = resource(resources3, DASHBOARD_DATA_LIST_SCHEMA);
+        const { AppID, ListID, ListSetID, Type, Title } = list5;
+        const source3 = sourceFor(ListID, dataPath + "/list");
+        const { listarr, table: table2, "list-display-preference": displayPreference } = c.attrs;
+        metadataProjection({ attrs: {
+          data: { list: { AppID, ListID, ListSetID } },
+          listarr,
+          ...table2 === void 0 ? {} : { table: table2 },
+          ...displayPreference === void 0 ? {} : { "list-display-preference": displayPreference }
+        } }, { properties: schema3.configurations }, path, resources3);
+        requireValue(source3.listType === 1 && AppID === source3.appId && ListID === source3.listId && ListSetID === source3.listSetId && (Type === void 0 || Type === source3.listType) && (Title === void 0 || typeof Title === "string"), "DashboardSourceInvalid", dataPath + "/list");
+        if (data2.filter !== void 0)
+          filter(data2.filter, source3, resources3, dataPath + "/filter", ignored);
+        requireValue(Array.isArray(listarr), "DashboardTableColumnsInvalid", attrsPath + "/listarr");
+        const seen = /* @__PURE__ */ new Set();
+        for (const [index2, column] of listarr.entries()) {
+          const columnPath = attrsPath + "/listarr/" + index2 + "/Field";
+          const { Field } = object(column, columnPath);
+          const selected = source3.fields.find(function(f) {
+            return f.FieldName === Field;
+          });
+          requireValue(selected && !seen.has(selected.FieldName), "DashboardTableColumnInvalid", columnPath);
+          seen.add(selected.FieldName);
+          matrix2.push({
+            controlId: c.id,
+            consumer: "TableColumn",
+            sourceListId: source3.listId,
+            fieldId: selected.FieldID,
+            fieldName: selected.FieldName,
+            path: columnPath
+          });
+        }
+        return;
+      }
+      if ((c.type === "collection" || c.type === "kanban") && Array.isArray(c.attrs.actions)) {
+        const owner = object(object(c.attrs.data, path).list, path);
+        const selected = sourceFor(owner.ListID, path);
+        const before = prior?.attrs?.actions;
+        for (const [i2, action2] of c.attrs.actions.entries()) {
+          if (Array.isArray(before) && equal3(action2, before[i2]))
+            continue;
+          for (const step of action2.steps) {
+            if (step.type === "updatefields" && Array.isArray(step.attrs.set_fields))
+              for (const change of step.attrs.set_fields)
+                field(selected, object(change, path).Columns);
+          }
+        }
+      }
+      if (recordDisplays.includes(c.type)) {
+        const data2 = object(c.attrs.data, path + "/attrs/data"), list5 = object(data2.list, path + "/attrs/data/list");
+        const source3 = sourceFor(list5.ListID, path);
+        requireValue(list5.AppID === source3.appId && list5.ListSetID === source3.listSetId && source3.listType === (c.type === "document-library" ? 16 : 1) && (list5.Type === void 0 || list5.Type === source3.listType), "DashboardSourceInvalid", path);
+        if (data2.filter != null)
+          filter(data2.filter, source3, resources3, path + "/attrs/data/filter", ignored);
+        walk3(c.children ?? [], path + "/children", source3);
+        return;
+      }
+      if (c.type === "collection") {
+        requireValue(!collection, "DashboardNestedCollectionUnmigrated", path);
+        const data2 = object(c.attrs.data, path + "/data"), l = object(data2.list, path + "/list");
+        const source3 = sourceFor(l.ListID, path + "/data/list");
+        metadataProjection({ attrs: { data: { list: { AppID: l.AppID, ListID: l.ListID, ListSetID: l.ListSetID } } } }, { properties: resource(resources3, "schemas/control/collection/schema.json").configurations }, path, resources3);
+        requireValue(source3.listType === 1 && l.AppID === source3.appId && l.ListID === source3.listId && l.ListSetID === source3.listSetId && (l.Type === void 0 || l.Type === 1), "DashboardSourceInvalid", path + "/data/list");
+        for (const k of ["sortingfilter", "refresh", "autoRefresh"])
+          requireValue(data2[k] === void 0, "DashboardQueryUnmigrated", path + "/data/" + k);
+        requireValue(data2.fulltext === void 0 || Array.isArray(data2.fulltext) && data2.fulltext.length === 0, "DashboardQueryUnmigrated", path + "/data/fulltext");
+        if (data2.sort !== void 0) {
+          requireValue(Array.isArray(data2.sort), "DashboardSortInvalid", path + "/data/sort");
+          const seen = /* @__PURE__ */ new Set();
+          for (const [index2, raw3] of data2.sort.entries()) {
+            const entry = object(raw3, path + "/data/sort/" + index2), name = entry.SortName;
+            requireValue(typeof name === "string" && name.trim().length > 0 && typeof entry.SortByDesc === "boolean" && !seen.has(name) && (name === "ListDataID" || source3.fields.some(function(f) {
+              return f.FieldName === name;
+            })), "DashboardSortInvalid", path + "/data/sort/" + index2);
+            seen.add(name);
+          }
+        }
+        filter(data2.filter ?? [], source3, resources3, path + "/attrs/data/filter", ignored);
+        walk3(c.children ?? [], path + "/children", source3);
+        return;
+      }
+      if (c.type === "dynamic-field") {
+        metadataProjection({ attrs: { source: c.attrs.source, "obj-f": c.attrs["obj-f"] } }, { properties: resource(resources3, "schemas/control/dynamic-field/schema.json").configurations }, path, resources3);
+        requireValue(collectionSource && c.attrs.source === "3", "DashboardCollectionContextInvalid", path);
+        const f = field(collectionSource, c.attrs["obj-f"]);
+        matrix2.push({ controlId: c.id, consumer: "CollectionField", sourceListId: collectionSource.listId, fieldId: f.FieldID, fieldName: f.FieldName, path: path + "/attrs/obj-f" });
+      } else if (isAnalytics) {
+        requireValue(!collection, "DashboardAnalyticsContextInvalid", path);
+        const ex = object(c.exts, path + "/exts"), a = object(ex.attr, path + "/exts/attr"), settings3 = object(a.settings, path + "/settings");
+        const source3 = sourceFor(a.ListID, path, "DashboardAnalyticsSourceInvalid");
+        const isDimensionChart = dimensionCharts.includes(c.type);
+        refs(ex, path + "/exts");
+        requireValue(ex.category === "___Pivot___" && (ex.key === c.type || c.type === "pivot-table" && ex.key === "PivotTable") && ex.i === c.id && a.AppID === String(source3.appId) && a.ListID === source3.listId && a.ListSetID === source3.listSetId && source3.listType === 1 && (settings3.preConditions === null || isDimensionChart && settings3.preConditions === void 0), "DashboardAnalyticsSourceInvalid", path);
+        if (isDimensionChart) {
+          requireValue((c.children?.length ?? 0) === 0, "DashboardAnalyticsContextInvalid", path + "/children");
+          const selections = validateDimensionChart(c.type, ex, a, settings3, source3, resources3, path);
+          filter(settings3.Conditions === void 0 ? [] : settings3.Conditions, source3, resources3, path + "/exts/attr/settings/Conditions", ignored);
+          for (const selection of selections)
+            matrix2.push({
+              controlId: c.id,
+              consumer: "Analytics",
+              sourceListId: source3.listId,
+              fieldId: selection.field.FieldID,
+              fieldName: selection.field.FieldName,
+              path: selection.path
+            });
+          return;
+        }
+        metadataProjection({ exts: { category: ex.category, key: ex.key, i: ex.i, attr: {
+          AppID: a.AppID,
+          ListID: a.ListID,
+          ListSetID: a.ListSetID,
+          settings: { values: settings3.values, preConditions: settings3.preConditions, Conditions: settings3.Conditions }
+        } } }, { properties: resource(resources3, "schemas/control/" + c.type + "/schema.json").configurations }, path, resources3);
+        requireValue(Array.isArray(settings3.values) && settings3.values.length === 1, "DashboardSummaryInvalid", path + "/values");
+        const v = object(settings3.values[0], "values"), f = field(source3, v.fieldName);
+        const supportsNumericAggregation = f.Type === "input_number" || c.type === "summary" && f.Type === "currency" && f.FieldType === "Decimal";
+        requireValue(["COUNT", "COUNT_DISTINCT", "SUM", "AVG", "MAX", "MIN"].includes(String(v.func)) && (String(v.func).startsWith("COUNT") || supportsNumericAggregation) && v.id === f.FieldName + (c.type === "summary" ? "" : "_" + v.func), "DashboardAggregationInvalid", path);
+        filter(settings3.Conditions, source3, resources3, path + "/exts/attr/settings/Conditions", ignored);
+        if (c.type === "dashboard-chart") {
+          const range = object(a.scaleRange, "scaleRange");
+          requireValue(a.chartType === "9" && typeof range.start === "number" && typeof range.end === "number" && range.start < range.end, "DashboardAnalyticsInvalid", path);
+        }
+        matrix2.push({ controlId: c.id, consumer: c.type === "summary" ? "Summary" : "Analytics", sourceListId: source3.listId, fieldId: f.FieldID, fieldName: f.FieldName, path: path + "/exts/attr/settings/values/0/fieldName" });
+      }
+      if (c.type === "heading" && c.attrs.headc)
+        metadataProjection({ attrs: { headc: { title: object(c.attrs.headc, "headc").title } } }, { properties: resource(resources3, "schemas/control/heading/schema.json").configurations }, path, resources3);
+      if (c.type === "codein") {
+        const script = c.attrs["codein-script"];
+        if (prior?.type !== "codein" || prior.attrs?.["codein-script"] !== script) {
+          requireValue(typeof script === "string" && script.trim().length > 0, "DashboardCustomCodeRequired", path + "/attrs/codein-script");
+          const hook = unsupportedHook(script);
+          if (hook)
+            requireValue(false, "DashboardCustomCodeUnsupportedReactHook", "".concat(path, "/attrs/codein-script (controlId=").concat(c.id, ", React.").concat(hook, ")"));
+          metadataProjection({ attrs: { "codein-script": script } }, { properties: resource(resources3, "schemas/control/codein/schema.json").configurations }, path, resources3);
+        }
+      }
+      if (["list-columns", "list-column"].includes(c.type))
+        requireValue(collection, "DashboardCollectionContextInvalid", path);
+      walk3(c.children ?? [], path + "/children", collectionSource);
+    });
+  };
+  walk3(page2.children, "/LayoutView/children");
+  return { matrix: matrix2, projectionIgnored: ignored };
+}
+function prepareDashboardPage(input2) {
+  assertJson(input2);
+  exact(input2, ["target", "source", "title", "controlIds", "resources"], ["page", "additionalSources"], "input");
+  requireValue(input2.additionalSources === void 0 || input2.page !== void 0 && Array.isArray(input2.additionalSources), "DashboardSourceInvalid", "additionalSources");
+  if (input2.page === void 0)
+    binding2(input2.target, input2.source);
+  validateDashboardResources(input2.resources);
+  requireValue(Array.isArray(input2.controlIds), "InvalidArray", "controlIds");
+  const finish = function(page3, explicit = false) {
+    const definition = {
+      ListID: input2.target.listSetId,
+      LayoutID: input2.target.pageId,
+      Type: 103,
+      Title: input2.title,
+      LayoutView: page3,
+      Ext2: { src: true },
+      IsDefault: false,
+      IsItemPerm: false,
+      LayoutInResources: []
+    };
+    const checked = validateDashboardPage(definition, input2.target, input2.source, input2.resources, void 0, input2.additionalSources);
+    return deepFreeze({
+      kind: "DashboardPageCandidate",
+      operation: "Create",
+      target: structuredClone(input2.target),
+      source: structuredClone(input2.source),
+      ...explicit ? { createPage: structuredClone(page3) } : {},
+      ...input2.additionalSources === void 0 ? {} : { additionalSources: structuredClone(input2.additionalSources) },
+      definition,
+      resources: structuredClone(input2.resources),
+      ...checked,
+      diff: [{ path: "/", after: json2(definition) }],
+      payloadRemoved: []
+    });
+  };
+  if (input2.page !== void 0) {
+    requireValue(equal3(input2.controlIds, controlTreeEntries(input2.page).map(function(e) {
+      return e.control.id;
+    })), "DashboardControlIdentityInvalid", "controlIds");
+    return finish(structuredClone(input2.page), true);
+  }
+  const source2 = input2.source;
+  if (source2 === null) {
+    let cursor = 0;
+    const form3 = initializeCompleteDashboardForm(input2.title, null, input2.resources, function() {
+      const id10 = input2.controlIds[cursor++];
+      requireValue(id10, "DashboardControlIdentityInvalid", "controlIds");
+      return id10;
+    });
+    requireValue(form3 && cursor === input2.controlIds.length, "DashboardTemplateInvalid", "placement/ids");
+    return finish({ ...form3, actions: form3.actions ?? [] });
+  }
+  const numeric = source2.fields.find(function(f) {
+    return f.Type === "input_number";
+  });
+  const section = structuredClone(resource(input2.resources, "samples/dashboard/layout/section-template-1-column.json"));
+  const nodes2 = controlTreeEntries(section), content = nodes2.filter(function(e) {
+    return e.control.nv_label === "section_content_area";
+  });
+  requireValue(content.length === 1 && input2.controlIds.length === nodes2.length + 1 + source2.fields.length + (numeric ? 2 : 0), "DashboardTemplateInvalid", "placement/ids");
+  nodes2.forEach(function(e, i) {
+    e.control.id = input2.controlIds[i];
+  });
+  let next = nodes2.length;
+  const coll = structuredClone(resource(input2.resources, "samples/control/collection/default.json"));
+  coll.id = input2.controlIds[next++];
+  coll.label = "T24 technical field projection";
+  delete coll.displayLabel;
+  delete coll.attrs.common;
+  delete coll.attrs.layout;
+  delete coll.attrs.pagination;
+  delete coll.attrs.actions;
+  coll.attrs.data = { list: { AppID: source2.appId, ListID: source2.listId, ListSetID: source2.listSetId, Type: 1 }, filter: [] };
+  coll.attrs["list-display-preference"] = "card";
+  coll.children = source2.fields.map(function(selected) {
+    return collectionFieldControl(input2.controlIds[next++], selected);
+  });
+  const analytics2 = (numeric ? ["summary", "dashboard-chart"] : []).map(function(type2) {
+    const c = structuredClone(resource(input2.resources, "samples/control/" + type2 + "/default.json"));
+    c.id = input2.controlIds[next++];
+    c.label = "T24 technical amount SUM";
+    const ex = object(c.exts, "exts"), a = object(ex.attr, "attr");
+    ex.i = c.id;
+    a.AppID = String(source2.appId);
+    a.ListID = source2.listId;
+    a.ListSetID = source2.listSetId;
+    a.settings = { values: [{ fieldName: numeric.FieldName, id: numeric.FieldName + (type2 === "summary" ? "" : "_SUM"), func: "SUM" }], preConditions: null, Conditions: [] };
+    if (type2 === "dashboard-chart")
+      a.label = c.label;
+    return c;
+  });
+  content[0].control.children = [coll, ...analytics2];
+  const heading = nodes2.find(function(e) {
+    return e.control.nv_label === "section_title_text";
+  });
+  requireValue(heading, "DashboardTemplateInvalid", "heading");
+  object(object(object(heading.control.attrs, "attrs").headc, "headc").title, "title").value = text(input2.title, "title");
+  const page2 = { children: [section], attrs: {}, title: input2.title, ver: 2, filterVars: [], tempVars: [], exts: [], actions: [] };
+  return finish(page2);
+}
+function prepareDashboardPageUpdate(input2) {
+  assertJson(input2);
+  exact(input2, ["target", "source", "baseline", "edits", "resources"], ["additionalSources"], "input");
+  validateDashboardResources(input2.resources);
+  if (input2.source !== null)
+    object(input2.source, "source");
+  requireValue(Array.isArray(input2.edits), "InvalidArray", "edits");
+  const b = input2.baseline;
+  exact(b, ["definition", "sourceSchemaHash", "proof"], [], "baseline");
+  requireValue(b.proof === "OfflineFixture" && b.sourceSchemaHash === (input2.source?.schemaHash ?? contentDigest(canonicalJson(null))) && input2.edits.length > 0, "DashboardBaselineInvalid", "baseline");
+  requireValue(input2.additionalSources === void 0 || Array.isArray(input2.additionalSources), "DashboardSourceInvalid", "additionalSources");
+  object(b.definition, "baseline/definition");
+  object(b.definition.LayoutView, "baseline/LayoutView");
+  validateControlIds(b.definition.LayoutView);
+  const definition = structuredClone(b.definition), paths2 = /* @__PURE__ */ new Set();
+  if (definition.LayoutView.title == null && typeof definition.Title === "string") {
+    definition.LayoutView.title = definition.Title;
+    paths2.add("/LayoutView/title");
+  }
+  if (definition.LayoutView.attrs == null) {
+    definition.LayoutView.attrs = {};
+    paths2.add("/LayoutView/attrs");
+  }
+  for (const key2 of ["actions", "tempVars", "filterVars", "exts"]) {
+    if (definition.LayoutView[key2] == null) {
+      definition.LayoutView[key2] = [];
+      paths2.add("/LayoutView/" + key2);
+    }
+  }
+  const controlIndex = function() {
+    return new Map(controlTreeEntries(definition.LayoutView, "/LayoutView").map(function({ control, path }) {
+      return [control.id, { control, path }];
+    }));
+  };
+  let entries2 = controlIndex();
+  const controlIds = new Set(entries2.keys());
+  const entry = function(id10) {
+    const found = entries2.get(id10);
+    requireValue(found, "DashboardControlIdentityInvalid", "controlId");
+    return found;
+  };
+  const selectedField = function(control, path, id10) {
+    let listId;
+    if (control.type === "summary" || control.type === "dashboard-chart")
+      listId = object(object(control.exts, "exts").attr, "attr").ListID;
+    else {
+      const collection = control.type === "collection" ? control : [...entries2.values()].find(function(e) {
+        return e.control.type === "collection" && path.startsWith(e.path + "/children/");
+      })?.control;
+      listId = object(object(collection?.attrs.data, "data").list, "list").ListID;
+    }
+    const source2 = [input2.source, ...input2.additionalSources ?? []].find(function(s) {
+      return s?.listId === listId;
+    });
+    requireValue(source2, "DashboardSourceInvalid", path);
+    return field(source2, id10, "FieldID");
+  };
+  for (const edit of input2.edits) {
+    object(edit, "edit");
+    let path;
+    if (edit.kind === "Title") {
+      exact(edit, ["kind", "value"], [], "edit");
+      definition.Title = text(edit.value, "Title");
+      path = "/Title";
+    } else if (edit.kind === "PageHideHeaderAll") {
+      exact(edit, ["kind", "value"], [], "edit");
+      path = "/LayoutView/attrs/hideHeaderAll";
+      requireValue(typeof edit.value === "boolean", "DashboardHideHeaderAllInvalid", path);
+      definition.LayoutView.attrs.hideHeaderAll = edit.value;
+    } else if (edit.kind === "PageBackgroundColor") {
+      exact(edit, ["kind", "value"], [], "edit");
+      path = "/LayoutView/attrs/background/classic/color";
+      const color2 = text(edit.value, path);
+      requireValue(/^#[0-9a-f]{6}$/i.test(color2), "DashboardBackgroundColorInvalid", path);
+      const background = object(definition.LayoutView.attrs.background, "/LayoutView/attrs/background");
+      requireValue(background.type === "classic", "DashboardBackgroundTypeUnsupported", "/LayoutView/attrs/background/type");
+      object(background.classic, "/LayoutView/attrs/background/classic").color = color2;
+    } else if (edit.kind === "ReorderControls") {
+      exact(edit, ["kind", "controlIds"], ["parentId"], "edit");
+      const parent = edit.parentId === void 0 ? void 0 : entry(edit.parentId);
+      const destination = parent?.control ?? definition.LayoutView;
+      const children3 = destination.children;
+      path = (parent?.path ?? "/LayoutView") + "/children";
+      requireValue(input2.edits.length === 1 && (!parent || layoutParents.includes(parent.control.type)) && children3 && Array.isArray(edit.controlIds) && edit.controlIds.length === children3.length && new Set(edit.controlIds).size === children3.length, "DashboardReorderInvalid", path);
+      const siblings = new Map(children3.map(function(child2) {
+        return [child2.id, child2];
+      }));
+      destination.children = edit.controlIds.map(function(id10) {
+        const child2 = siblings.get(id10);
+        requireValue(child2, "DashboardReorderInvalid", path);
+        return child2;
+      });
+    } else if (edit.kind === "AppendControl") {
+      exact(edit, ["kind", "control"], ["parentId"], "edit");
+      const parent = edit.parentId === void 0 ? void 0 : entry(edit.parentId);
+      requireValue(parent === void 0 || layoutParents.includes(parent.control.type), "DashboardEditTypeInvalid", "parentId");
+      const destination = parent?.control ?? definition.LayoutView;
+      const childrenPath = (parent?.path ?? "/LayoutView") + "/children";
+      const children3 = destination.children;
+      path = children3 === void 0 ? childrenPath : childrenPath + "/" + children3.length;
+      (destination.children ??= []).push(structuredClone(edit.control));
+      entries2 = controlIndex();
+      if (paths2.has(childrenPath))
+        continue;
+    } else if (edit.kind === "DeclareVariables") {
+      exact(edit, ["kind"], ["tempVars", "filterVars"], "edit");
+      requireValue(edit.tempVars !== void 0 || edit.filterVars !== void 0, "DashboardVariableInvalid", "edit");
+      for (const key2 of ["tempVars", "filterVars"]) {
+        const vars = edit[key2];
+        if (vars === void 0)
+          continue;
+        requireValue(Array.isArray(vars) && vars.length && Array.isArray(definition.LayoutView[key2]), "DashboardVariableInvalid", key2);
+        definition.LayoutView[key2].push(...structuredClone(vars));
+        paths2.add("/LayoutView/" + key2);
+      }
+      continue;
+    } else if (edit.kind === "UpsertAction") {
+      exact(edit, ["kind", "action"], ["ownerControlId"], "edit");
+      const owner = edit.ownerControlId === void 0 ? void 0 : entry(edit.ownerControlId);
+      requireValue(!owner || ["collection", "kanban"].includes(owner.control.type), "DashboardActionOwnerInvalid", "ownerControlId");
+      const newList = owner && owner.control.attrs.actions == null;
+      const actions2 = owner ? owner.control.attrs.actions ??= [] : definition.LayoutView.actions;
+      const id10 = text(object(edit.action, "action").id, "action/id");
+      requireValue(Array.isArray(actions2) && actions2.filter(function(a) {
+        return a?.id === id10;
+      }).length <= 1, "DashboardActionAmbiguous", "action/id");
+      const index2 = actions2.findIndex(function(a) {
+        return a?.id === id10;
+      });
+      const position = index2 < 0 ? actions2.length : index2;
+      const listPath = owner ? owner.path + "/attrs/actions" : "/LayoutView/actions";
+      path = listPath + "/" + position;
+      actions2[position] = structuredClone(edit.action);
+      if (newList)
+        paths2.add(listPath);
+    } else if (edit.kind === "PageLoadAction") {
+      exact(edit, ["kind", "actionId"], [], "edit");
+      (definition.LayoutView.formAction ??= {}).onLoad = text(edit.actionId, "actionId");
+      path = "/LayoutView/formAction";
+    } else if (edit.kind === "BindAction") {
+      exact(edit, ["kind", "controlId", "actionId"], [], "edit");
+      const target6 = entry(edit.controlId);
+      const id10 = text(edit.actionId, "actionId");
+      if (target6.control.type === "timer") {
+        const gen = object(target6.control.attrs.gen ??= {}, "gen");
+        Object.assign(gen, { afterexp: "4", control_action: id10 });
+        path = target6.path + "/attrs/gen";
+      } else {
+        requireValue(["action_button", "container"].includes(target6.control.type), "DashboardActionOwnerInvalid", "controlId");
+        Object.assign(target6.control.attrs, { "action-type": "1", control_action: id10 });
+        paths2.add(target6.path + "/attrs/action-type");
+        path = target6.path + "/attrs/control_action";
+      }
+    } else if (edit.kind === "ReplaceControl") {
+      exact(edit, ["kind", "controlId", "control"], [], "edit");
+      const { control, path: controlPath } = entry(edit.controlId);
+      const replacement = object(edit.control, "edit/control");
+      requireValue(control.type === replacement.type && replacement.id === edit.controlId && (dashboardControlTypes.includes(control.type) || layoutParents.includes(control.type)), "DashboardEditTypeInvalid", controlPath);
+      object(replacement.attrs, "edit/control/attrs");
+      requireValue(replacement.children === void 0 || equal3(replacement.children, control.children), "DashboardEditChildrenSeparately", controlPath);
+      const patch = structuredClone(replacement);
+      const merge5 = function(before, incoming) {
+        return Object.fromEntries(Object.entries({ ...before, ...incoming }).map(function([key2, value]) {
+          const old = before[key2];
+          return [key2, Object.hasOwn(incoming, key2) && value && old && typeof old === "object" && !Array.isArray(old) && typeof value === "object" && !Array.isArray(value) && key2 !== "codein-connection" && key2 !== "codein-script-param" ? merge5(old, value) : value];
+        }));
+      };
+      patch.attrs = merge5(control.attrs, patch.attrs);
+      if (patch.exts && control.exts && typeof patch.exts === "object" && !Array.isArray(patch.exts) && typeof control.exts === "object" && !Array.isArray(control.exts))
+        patch.exts = merge5(control.exts, patch.exts);
+      Object.assign(control, patch);
+      path = controlPath;
+    } else if (edit.kind === "RemoveControl") {
+      exact(edit, ["kind", "controlId"], [], "edit");
+      const { control, path: controlPath } = entry(edit.controlId);
+      requireValue(control.type === "codein", "DashboardEditTypeInvalid", controlPath);
+      const removedPath = removeDashboardControl(definition.LayoutView, edit.controlId);
+      requireValue(removedPath, "DashboardControlIdentityInvalid", edit.controlId);
+      entries2 = controlIndex();
+      path = removedPath.slice(0, removedPath.lastIndexOf("/"));
+      if (paths2.has(path))
+        continue;
+    } else if (edit.kind === "AppendCollectionField") {
+      exact(edit, ["kind", "collectionId", "controlId", "fieldId"], [], "edit");
+      const { control, path: parent } = entry(edit.collectionId);
+      requireValue(control.type === "collection", "DashboardEditTypeInvalid", parent);
+      requireValue(!controlIds.has(edit.controlId), "DashboardControlIdentityInvalid", "controlId");
+      const selected = selectedField(control, parent, edit.fieldId), childrenPath = parent + "/children";
+      const children3 = control.children;
+      path = children3 === void 0 ? childrenPath : childrenPath + "/" + children3.length;
+      (control.children ??= []).push(collectionFieldControl(edit.controlId, selected));
+      controlIds.add(edit.controlId);
+      if (paths2.has(childrenPath))
+        continue;
+    } else {
+      const { control, path: controlPath } = entry(edit.controlId);
+      if (edit.kind === "RowNavigation") {
+        exact(edit, ["kind", "controlId", "link"], ["op"], "edit");
+        const key2 = navigationKey(control.type);
+        requireValue(key2, "DashboardEditTypeInvalid", controlPath);
+        path = controlPath + "/attrs/" + key2;
+        validateNavigation(edit.link, edit.op, path);
+        requireValue(edit.link !== "none" || edit.op === void 0, "DashboardNavigationInvalid", path);
+        const existing = control.attrs[key2] !== void 0;
+        const options = object(control.attrs[key2] ??= {}, path);
+        if (existing) {
+          if (edit.op !== void 0)
+            paths2.add(path + "/op");
+          path += "/link";
+        }
+        options.link = edit.link;
+        if (edit.op !== void 0)
+          options.op = edit.op;
+      } else if (edit.kind === "CollectionFieldBinding") {
+        exact(edit, ["kind", "controlId", "fieldId"], [], "edit");
+        requireValue(control.type === "dynamic-field", "DashboardEditTypeInvalid", controlPath);
+        control.attrs["obj-f"] = selectedField(control, controlPath, edit.fieldId).FieldName;
+        path = controlPath + "/attrs/obj-f";
+      } else if (edit.kind === "AnalyticsBinding") {
+        exact(edit, ["kind", "controlId", "fieldId", "aggregation"], [], "edit");
+        requireValue(control.type === "summary" || control.type === "dashboard-chart", "DashboardEditTypeInvalid", controlPath);
+        const selected = selectedField(control, controlPath, edit.fieldId);
+        const settings3 = object(object(object(control.exts, "exts").attr, "attr").settings, "settings");
+        const metric = object(settings3.values[0], "values/0");
+        Object.assign(metric, {
+          fieldName: selected.FieldName,
+          func: edit.aggregation,
+          id: control.type === "summary" ? selected.FieldName : selected.FieldName + "_" + edit.aggregation
+        });
+        for (const [key2, value] of Object.entries({ fieldType: selected.FieldType, type: selected.Type, label: selected.DisplayName })) {
+          if (Object.hasOwn(metric, key2))
+            metric[key2] = value;
+        }
+        path = controlPath + "/exts/attr/settings/values/0";
+      } else {
+        exact(edit, ["kind", "controlId", "value"], [], "edit");
+        if (edit.kind === "ControlLabel") {
+          control.label = text(edit.value, "label");
+          path = controlPath + "/label";
+        } else if (edit.kind === "HeadingTitle") {
+          requireValue(control.type === "heading", "DashboardEditTypeInvalid", controlPath);
+          object(object(control.attrs.headc, "headc").title, "title").value = text(edit.value, "title");
+          path = controlPath + "/attrs/headc/title/value";
+        } else {
+          requireValue(edit.kind === "CollectionFilter" && control.type === "collection", "DashboardEditTypeInvalid", controlPath);
+          object(control.attrs.data, "data").filter = structuredClone(edit.value);
+          path = controlPath + "/attrs/data/filter";
+        }
+      }
+    }
+    requireValue(!paths2.has(path), "DashboardDuplicateEdit", path);
+    paths2.add(path);
+  }
+  const analytics2 = dashboardAnalyticsEntries(definition.LayoutView);
+  const beforeAnalytics = dashboardAnalyticsEntries(b.definition.LayoutView);
+  const tracksAnalytics = analytics2.length !== beforeAnalytics.length || definition.LayoutView.ReportIds !== void 0 || definition.LayoutView.exts.length || analytics2.some(function(e) {
+    return dimensionCharts.includes(String(e.control.type));
+  });
+  if (analytics2.length && tracksAnalytics && !equal3(analytics2.map(function(e) {
+    return e.control;
+  }), beforeAnalytics.map(function(e) {
+    return e.control;
+  }))) {
+    definition.LayoutView.exts = analytics2.map(function(e) {
+      return structuredClone(json2(e.control.exts));
+    });
+    definition.LayoutView.ReportIds = analytics2.map(function(e) {
+      return text(e.control.id, "id");
+    });
+    paths2.add("/LayoutView/exts");
+    paths2.add("/LayoutView/ReportIds");
+  }
+  const checked = validateDashboardPage(definition, input2.target, input2.source, input2.resources, b.definition, input2.additionalSources), diffPaths = diffViewPaths(json2(b.definition), json2(definition));
+  requireValue(diffPaths.length > 0 && diffPaths.every(function(p) {
+    return [...paths2].some(function(a) {
+      return p === a || p.startsWith(a + "/");
+    });
+  }), "DashboardDiffOutsideScope", "diff");
+  const at6 = function(root, path) {
+    return path.slice(1).split("/").reduce(function(v, key2) {
+      return v !== null && typeof v === "object" ? v[key2] : void 0;
+    }, root);
+  };
+  const changed3 = [...paths2].filter(function(path) {
+    return !equal3(at6(b.definition, path), at6(definition, path));
+  });
+  return deepFreeze({
+    kind: "DashboardPageCandidate",
+    operation: "Update",
+    target: structuredClone(input2.target),
+    source: structuredClone(input2.source),
+    ...input2.additionalSources === void 0 ? {} : { additionalSources: structuredClone(input2.additionalSources) },
+    baseline: structuredClone(b),
+    edits: structuredClone(input2.edits),
+    definition,
+    resources: structuredClone(input2.resources),
+    ...checked,
+    diff: changed3.map(function(path) {
+      return { path, ...at6(b.definition, path) === void 0 ? {} : { before: json2(at6(b.definition, path)) }, after: json2(at6(definition, path)) };
+    }),
+    payloadRemoved: diffPaths.filter(function(path) {
+      return at6(b.definition, path) !== void 0 && at6(definition, path) === void 0;
+    })
+  });
+}
+function validateOfflineDashboardCandidate(p) {
+  assertJson(p);
+  exact(p, ["kind", "operation", "target", "source", "definition", "resources", "matrix", "diff", "projectionIgnored", "payloadRemoved"], ["baseline", "edits", "createPage", "additionalSources"], "candidate");
+  object(p.target, "target");
+  if (p.source !== null)
+    object(p.source, "source");
+  object(p.definition, "definition");
+  requireValue(p.kind === "DashboardPageCandidate" && ["Create", "Update"].includes(p.operation) && p.target.applicationId === p.target.listSetId, "DashboardCandidateInvalid", "candidate");
+  validateDashboardResources(p.resources);
+  requireValue(p.operation === "Update" ? !!p.baseline && Array.isArray(p.edits) : p.baseline === void 0 && p.edits === void 0, "DashboardCandidateInvalid", "baseline/edits");
+  const expected = p.operation === "Create" ? prepareDashboardPage({
+    target: p.target,
+    source: p.source,
+    title: p.definition.Title,
+    ...p.createPage === void 0 ? {} : { page: p.createPage },
+    ...p.additionalSources === void 0 ? {} : { additionalSources: p.additionalSources },
+    controlIds: controlTreeEntries(p.definition.LayoutView).map(function(e) {
+      return String(e.control.id);
+    }),
+    resources: p.resources
+  }) : prepareDashboardPageUpdate({ target: p.target, source: p.source, ...p.additionalSources && { additionalSources: p.additionalSources }, baseline: p.baseline, edits: p.edits, resources: p.resources });
+  requireValue(equal3(p, expected), "DashboardCandidateDiffMismatch", "candidate");
+}
+export { prepareDashboardPage, prepareDashboardPageUpdate, dashboardAnalyticsEntries, controlTreeEntries, createDashboardSetVariableAction, validateControlIds, validateDashboardActions, checkAppExecutionTarget, dashboardSaveContractHash, validateOfflineDashboardCandidate, normalizeNewFormDefinition, validateFormControlStructure, nativeJsonNodeDeepEquals, cloneNativeJsonNode, nativeNodeObject, writeNativeJsonNode, checkedAkAgentNativeSaveInput, checkedAkAgentExecutionInput, checkedAppExecutionInput, FilterSourceError, filterKey, mutateFilter, resolveFilterMetadata, validateFilterDomain, controlTreeNodes, AkAgentInitializationError, applyNativeJsonNode, nativeJsonNodeToString, validateCompleteNativeAkAgentQueryItemsFilters, completeAkAgentDefaultInputs, nativeDataFilterOperatorDefinitions, nativeFilterFiniteNumber, NativeFilterNullReferenceError, filterStaticValueCategory, filterFieldOperatorCapabilities, filterScalarTextTypes, filterReferenceTypes, filterNumericTypes, filterDateTypes, nativeFilterBoolean, parseNativeInvariantDate, validateHostModelOptions, AKAGENT_RESOURCE_REQUIREMENTS, validateAkAgentResources, validateAkAgentReferences, prepareAkAgentCreate, prepareAkAgentUpdate, validateOfflineAkAgentCandidate, submittedAppIds, checkAkAgentExecutionTarget, prepareAkAgentNativeDomain, initializeCompleteDashboardForm, DASHBOARD_RESOURCE_REQUIREMENTS, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, dashboardOptionalControls, dashboardResourceRequirements, validateDashboardResources };

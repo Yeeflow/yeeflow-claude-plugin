@@ -1,89 +1,15 @@
-import "./chunk-DRNITYI6-part9.js";
-import { AkAgentInitializationError, cloneNativeJsonNode, writeNativeJsonNode, nativeNodeObject, nativeJsonNodeDeepEquals, akAgentListFieldValueType, normalizeAkAgentValueType, applyNativeJsonNode, isAkAgentToolSubtype, isAkAgentComponentKind, nativeJsonNodeToString, validateCompleteNativeAkAgentQueryItemsFilters, completeAkAgentDefaultInputs, FilterSourceError, nativeDataFilterOperatorDefinitions, nativeFilterFiniteNumber, NativeFilterNullReferenceError, filterStaticValueCategory, filterFieldOperatorCapabilities, filterScalarTextTypes, filterReferenceTypes, filterNumericTypes, filterDateTypes, nativeFilterBoolean, parseNativeInvariantDate } from "./chunk-DRNITYI6-part4.js";
-import { NativeJsonElement, isBuilderWhitespace, serializeProviderJsonNode, NativeJsonValueError, NativeJsonParseError, nativeJsonRethrowableExceptionSource, validateNativeJsonText, parseNativeJson, scanNativeJsonValue, nativeJsonPosition, ordinalIgnoreCaseKey, NativeJsonDocument, materializeProviderJson, trimBuilderWhitespace, deepFreeze, requireFixedResources, object, requireValue, assertJson, ProtocolError, contentDigest, requireFixedResource, sameComponentPermissionTarget, PermissionDataError, validatePermissionConfiguration, exact, int64, canonicalJson, nativeLayoutResources, parseNativeGuid, NativeSchemaBuildError, NativeChildRuntimeError } from "./chunk-DRNITYI6-part2.js";
-import { deserializeNativeAccessResourcesJson, nativeAccessResourcesJsonTypes, serializeNativeAccessResourcesJson, configureRowColors, anyNativeListSequence, filterSequence } from "./chunk-DRNITYI6-part9.js";
-import { NativeJsonDictionary, NativeJsonSerializerError, resolveNativeJsonSerializerPolicy, deserializeNativeJson, serializeNativeJson, NativeJsonDomNode, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-DRNITYI6-part6.js";
-import { normalizeTypedWorkflowFormula } from "./chunk-DRNITYI6-part8.js";
-import { workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, configureLayout, candidate, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions } from "./chunk-DRNITYI6-part7.js";
-import { compileNativeJsonSchema, compileJsonSchema, JsonSchemaValidationError, nativeRegex, compileNativeJsonSchemaRaw, getNativeSchemaListDetails } from "./chunk-DRNITYI6-part3.js";
-import { __template } from "./chunk-DRNITYI6-part0.js";
+import "./chunk-POUN2SRS-part9.js";
+import { resolveNativeJsonSerializerPolicy, NativeJsonSerializerError, deserializeNativeJson, serializeNativeJson } from "./chunk-POUN2SRS-part5.js";
+import { NativeJsonElement, NativeJsonDocument, requireFixedResources, contentDigest, requireFixedResource, sameComponentPermissionTarget, PermissionDataError, validatePermissionConfiguration, nativeRegex, getNativeSchemaListDetails, NativeSchemaBuildError, NativeChildRuntimeError } from "./chunk-POUN2SRS-part2.js";
+import { writeNativeJsonNode, AkAgentInitializationError, nativeNodeObject, cloneNativeJsonNode, nativeJsonNodeDeepEquals, applyNativeJsonNode, nativeJsonNodeToString, validateCompleteNativeAkAgentQueryItemsFilters, completeAkAgentDefaultInputs, FilterSourceError, nativeDataFilterOperatorDefinitions, nativeFilterFiniteNumber, NativeFilterNullReferenceError, filterStaticValueCategory, filterFieldOperatorCapabilities, filterScalarTextTypes, filterReferenceTypes, filterNumericTypes, filterDateTypes, nativeFilterBoolean, parseNativeInvariantDate } from "./chunk-POUN2SRS-part4.js";
+import { NativeJsonValueError, isBuilderWhitespace, serializeProviderJsonNode, nativeJsonRethrowableExceptionSource, validateNativeJsonText, NativeJsonParseError, parseNativeJson, scanNativeJsonValue, nativeJsonPosition, ordinalIgnoreCaseKey, materializeProviderJson, trimBuilderWhitespace, deepFreeze, object, requireValue, assertJson, ProtocolError, exact, int64, canonicalJson, nativeLayoutResources, parseNativeGuid } from "./chunk-POUN2SRS-part1.js";
+import { validateCompleteNativeAkAgentAccessAppResources, configureRowColors, anyNativeListSequence, filterSequence } from "./chunk-POUN2SRS-part9.js";
+import { akAgentListFieldValueType, normalizeAkAgentValueType, isAkAgentToolSubtype, isAkAgentComponentKind, compileNativeJsonSchema, compileJsonSchema, JsonSchemaValidationError, compileNativeJsonSchemaRaw } from "./chunk-POUN2SRS-part3.js";
+import { normalizeTypedWorkflowFormula } from "./chunk-POUN2SRS-part8.js";
+import { workflowExpressionReferenceKey, workflowExpressionHtmlEncode, serializeWorkflowExpressionReference, NativeJsonDomNode, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomValue, nativeJsonDomTypes } from "./chunk-POUN2SRS-part6.js";
+import { configureLayout, candidate, normalizeNativeFilterCurrentElement, readNativeFilterNodesJson, writeNativeFilterNodesJson, nativeFilterJsonOptions } from "./chunk-POUN2SRS-part7.js";
+import { __template } from "./chunk-POUN2SRS-part0.js";
 
-
-// dist/core/domains/agent-copilot/native-access-resources.js
-function invalid2(message) {
-  throw new AkAgentInitializationError("agent_definition_invalid", message);
-}
-var masks2 = [["approvalForms", 57], ["dataLists", 15], ["documentLibraries", 15], ["formReports", 8], ["dataReports", 8], ["aiAgents", 1]];
-var nil = (value) => value == null || value instanceof NativeJsonElement && value.valueKind === "Null";
-function initializeCompleteNativeAkAgentAccessAppResources(input2) {
-  const settings3 = new Map([...input2].map(([key2, value]) => [key2, cloneNativeJsonNode(value)]));
-  const node2 = settings3.get("Data"), data2 = nil(node2) ? null : deserializeNativeAccessResourcesJson(writeNativeJsonNode(node2, "basic-latin", 64), "AccessApplication");
-  if (data2 === null)
-    invalid2("Access App Resources requires Settings.Data for the selected application.");
-  if (data2.WorkspaceID === null || isBuilderWhitespace(data2.WorkspaceID) || data2.AppID < 0 || data2.ListSetID === null || isBuilderWhitespace(data2.ListSetID))
-    invalid2("Access App Resources requires non-empty Data.WorkspaceID/ListSetID and a non-negative AppID.");
-  if (data2.Value !== null && data2.Value !== data2.ListSetID)
-    invalid2("Access App Resources Data.Value must equal the selected application's ListSetID.");
-  const mutable = nativeNodeObject(node2);
-  mutable.set("Value", new NativeJsonElement(serializeProviderJsonNode(data2.ListSetID)));
-  settings3.set("Data", mutable);
-  const inputs = settings3.get("Inputs");
-  if (!nil(inputs) && !(Array.isArray(inputs) && !inputs.length || inputs instanceof NativeJsonElement && inputs.valueKind === "Array" && ![...inputs.enumerateArray()].length))
-    invalid2("Access App Resources has no input parameters; use Inputs: [].");
-  const resources3 = settings3.has("resources") ? nil(settings3.get("resources")) ? null : deserializeNativeAccessResourcesJson(writeNativeJsonNode(settings3.get("resources"), "basic-latin", 64), "Resources") : new NativeJsonDictionary(nativeAccessResourcesJsonTypes.AccessResourceConfig);
-  if (resources3 === null)
-    invalid2("Access App Resources resources must be an object.");
-  if ([...resources3.keys()].some((key2) => !masks2.some(([name]) => name === key2)))
-    invalid2("Access App Resources contains an unsupported resource category.");
-  for (const [key2, mask] of masks2)
-    resources3.set(key2, normalize3(key2, resources3.get(key2) ?? null, mask));
-  settings3.set("resources", new NativeJsonElement(serializeNativeAccessResourcesJson(resources3, "Resources")));
-  return settings3;
-}
-function normalize3(key2, config3, mask) {
-  if (config3 === null)
-    return null;
-  if (config3.AdditionalProperties.has("permissions"))
-    invalid2("Access App Resources ".concat(key2, ".permissions must be inside all or items."));
-  const validateMask = (permissions2) => {
-    if (permissions2 < 0 || (permissions2 & ~mask) !== 0)
-      invalid2("Access App Resources ".concat(key2, " has unsupported permissions ").concat(permissions2, "; allowed mask is ").concat(mask, "."));
-  };
-  if (config3.All !== null)
-    validateMask(config3.All.Permissions);
-  const ids = /* @__PURE__ */ new Set();
-  for (const item3 of config3.Items ?? []) {
-    if (item3 === null || item3.Id === null || isBuilderWhitespace(item3.Id) || ids.has(item3.Id))
-      invalid2("Access App Resources ".concat(key2, ".items requires non-empty, unique resource IDs."));
-    ids.add(item3.Id);
-    validateMask(item3.Permissions);
-  }
-  if (config3.All !== null && config3.All.Permissions > 0) {
-    if (config3.Items?.length)
-      invalid2("Access App Resources ".concat(key2, " must select either all or items, not both."));
-    return { ...config3, Items: null };
-  }
-  const preserveAll = (config3.All?.AdditionalProperties.size ?? 0) > 0;
-  if (config3.Items?.length)
-    return preserveAll ? config3 : { ...config3, All: null };
-  return config3.AdditionalProperties.size > 0 || preserveAll ? config3 : null;
-}
-function validateCompleteNativeAkAgentAccessAppResources(settings3) {
-  try {
-    const parsed = new NativeJsonElement(settings3.getRawText());
-    if (parsed.valueKind === "Null")
-      throw Object.assign(new Error("Object reference not set to an instance of an object."), { exceptionType: "NullReferenceException" });
-    const object24 = nativeNodeObject(parsed);
-    if (!object24)
-      throw new NativeJsonValueError("InvalidOperationException", "The node must be of type 'JsonObject'.");
-    initializeCompleteNativeAkAgentAccessAppResources(object24);
-    return [];
-  } catch (error2) {
-    if (error2 instanceof AkAgentInitializationError || error2 instanceof NativeJsonParseError || error2 instanceof NativeJsonValueError && ["InvalidOperationException", "ObjectDisposedException"].includes(error2.exceptionType) || error2 instanceof NativeJsonSerializerError && ["JsonException", "JsonReaderException", "InvalidOperationException"].includes(error2.exceptionType))
-      return [error2.message];
-    throw error2;
-  }
-}
 
 // dist/core/domains/agent-copilot/native-component-settings.js
 function serializeCompleteNativeAkAgentNodeValue(node2, options = "context") {
@@ -111,25 +37,25 @@ function readLong(text36) {
   }
 }
 function initializeDocument(settings3, nextTemplateId, nodes2) {
-  const required3 = (value, name, location = name) => {
+  const required3 = function(value, name, location = name) {
     const result2 = nodes2.scalar(value?.get(name));
     if (result2 === void 0 || isBuilderWhitespace(result2))
       invalid3("Missing '".concat(location, "' in tool source settings."));
     return result2;
   };
-  const readObject = (parent, key2) => {
+  const readObject = function(parent, key2) {
     const value = nodes2.object(parent?.get(key2));
     if (value)
       parent.set(key2, nodes2.fromObject(value));
     return value;
   };
-  const readArray = (parent, key2) => {
+  const readArray = function(parent, key2) {
     const value = nodes2.array(parent.get(key2));
     if (value)
       parent.set(key2, nodes2.fromArray(value));
     return value;
   };
-  const objectAt = (array11, index2) => {
+  const objectAt = function(array11, index2) {
     const value = nodes2.object(array11[index2]);
     if (value)
       array11[index2] = nodes2.fromObject(value);
@@ -144,7 +70,9 @@ function initializeDocument(settings3, nextTemplateId, nodes2) {
   if (fileName)
     settings3.set("generateFileName", nodes2.fromObject(/* @__PURE__ */ new Map([
       ["type", nodes2.number("2")],
-      ["value", nodes2.fromArray(fileName.map((value) => nodes2.clone(value)))]
+      ["value", nodes2.fromArray(fileName.map(function(value) {
+        return nodes2.clone(value);
+      }))]
     ])));
   if (!nodes2.nameValue(settings3.get("generateFileName")))
     invalid3("Generate Document requires generateFileName as a variable binding (type 1) or formula Value (type 2 with non-empty token array).");
@@ -208,7 +136,9 @@ function initializeDocument(settings3, nextTemplateId, nodes2) {
       if (names3.has(name) || required3(field3, "Name") !== name)
         invalid3("Template fields require unique matching Id and Name.");
       names3.add(name);
-      if (["name", "type", "value"].some((key2) => field3.has(key2)))
+      if (["name", "type", "value"].some(function(key2) {
+        return field3.has(key2);
+      }))
         invalid3("Agent template mappings use Id/Name/Type/FillType/Value, not node mappings.");
       if (!["text", "richtext", "img", "boolean"].includes(required3(field3, "Type")))
         invalid3("Unsupported Word control mapping type.");
@@ -230,31 +160,53 @@ function isCompleteNativeAkAgentDocumentNameValue(value) {
   if (type2?.valueKind !== "Number" || !content)
     return false;
   const mode = type2.getRawText();
-  return mode === "1" && content.valueKind === "Object" || mode === "2" && content.valueKind === "Array" && content.getArrayLength() > 0 && [...content.enumerateArray()].every((token) => token.valueKind === "Object");
+  return mode === "1" && content.valueKind === "Object" || mode === "2" && content.valueKind === "Array" && content.getArrayLength() > 0 && [...content.enumerateArray()].every(function(token) {
+    return token.valueKind === "Object";
+  });
 }
 var nativeNodes2 = {
-  object: (value) => nativeNodeObject(value ?? null),
-  array: (value) => Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : void 0,
-  fromObject: (value) => value,
-  fromArray: (value) => value,
-  string: (value) => new NativeJsonElement(serializeProviderJsonNode(value)),
-  number: (value) => new NativeJsonElement(value),
+  object: function(value) {
+    return nativeNodeObject(value ?? null);
+  },
+  array: function(value) {
+    return Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : void 0;
+  },
+  fromObject: function(value) {
+    return value;
+  },
+  fromArray: function(value) {
+    return value;
+  },
+  string: function(value) {
+    return new NativeJsonElement(serializeProviderJsonNode(value));
+  },
+  number: function(value) {
+    return new NativeJsonElement(value);
+  },
   null: null,
-  missing: (value) => value == null || value instanceof NativeJsonElement && value.valueKind === "Null",
-  scalar: (value) => value instanceof NativeJsonElement ? value.valueKind === "String" ? value.getString() : ["Number", "True", "False"].includes(value.valueKind) ? value.getRawText() : void 0 : void 0,
-  nodeText: (value) => {
+  missing: function(value) {
+    return value == null || value instanceof NativeJsonElement && value.valueKind === "Null";
+  },
+  scalar: function(value) {
+    return value instanceof NativeJsonElement ? value.valueKind === "String" ? value.getString() : ["Number", "True", "False"].includes(value.valueKind) ? value.getRawText() : void 0 : void 0;
+  },
+  nodeText: function(value) {
     if (value == null)
       return void 0;
     if (value instanceof NativeJsonElement && value.valueKind === "String")
       return value.getString();
     return writeNativeJsonNode(value);
   },
-  long: (value) => value instanceof NativeJsonElement && value.valueKind === "Number" ? readLong(value.getRawText()) : void 0,
+  long: function(value) {
+    return value instanceof NativeJsonElement && value.valueKind === "Number" ? readLong(value.getRawText()) : void 0;
+  },
   clone: cloneNativeJsonNode,
   nameValue: isCompleteNativeAkAgentDocumentNameValue
 };
 function initializeCompleteNativeAkAgentDocumentSettings(input2, nextTemplateId) {
-  return initializeDocument(new Map([...input2].map(([key2, value]) => [key2, cloneNativeJsonNode(value)])), nextTemplateId, nativeNodes2);
+  return initializeDocument(new Map([...input2].map(function([key2, value]) {
+    return [key2, cloneNativeJsonNode(value)];
+  })), nextTemplateId, nativeNodes2);
 }
 
 // dist/core/domains/agent-copilot/native-validation-json.js
@@ -279,7 +231,9 @@ function nativeAkAgentElementText(value) {
 function sameCompleteNativeAkAgentElements(before, after) {
   if (before instanceof NativeJsonElement && after instanceof NativeJsonElement && (before.valueKind === "Undefined" || after.valueKind === "Undefined"))
     return before.valueKind === after.valueKind;
-  const node2 = (value) => new NativeJsonElement(serializeNativeJson(value, { kind: "json-element", nullable: true }, "context"), { maxDepth: resolveNativeJsonSerializerPolicy("context").maxDepth });
+  const node2 = function(value) {
+    return new NativeJsonElement(serializeNativeJson(value, { kind: "json-element", nullable: true }, "context"), { maxDepth: resolveNativeJsonSerializerPolicy("context").maxDepth });
+  };
   return nativeJsonNodeDeepEquals(node2(before), node2(after));
 }
 function sameCompleteNativeAkAgentProperty(before, after, key2) {
@@ -320,14 +274,24 @@ function isCompleteNativeAkAgentDocumentNameElement(value) {
   const content = value.tryGetProperty("value");
   if (!content)
     return false;
-  return mode === 1 && content.valueKind === "Object" || mode === 2 && content.valueKind === "Array" && content.getArrayLength() > 0 && [...content.enumerateArray()].every((token) => token.valueKind === "Object");
+  return mode === 1 && content.valueKind === "Object" || mode === 2 && content.valueKind === "Array" && content.getArrayLength() > 0 && [...content.enumerateArray()].every(function(token) {
+    return token.valueKind === "Object";
+  });
 }
 
 // dist/core/domains/agent-copilot/native-settings-contract.js
-var nil2 = (node2) => node2 == null || node2 instanceof NativeJsonElement && node2.valueKind === "Null";
-var isObject5 = (node2) => node2 instanceof Map || node2 instanceof NativeJsonElement && node2.valueKind === "Object";
-var object17 = (node2) => nativeNodeObject(node2 ?? null);
-var array5 = (node2) => Array.isArray(node2) ? node2 : node2 instanceof NativeJsonElement && node2.valueKind === "Array" ? [...node2.enumerateArray()] : void 0;
+var nil2 = function(node2) {
+  return node2 == null || node2 instanceof NativeJsonElement && node2.valueKind === "Null";
+};
+var isObject5 = function(node2) {
+  return node2 instanceof Map || node2 instanceof NativeJsonElement && node2.valueKind === "Object";
+};
+var object17 = function(node2) {
+  return nativeNodeObject(node2 ?? null);
+};
+var array5 = function(node2) {
+  return Array.isArray(node2) ? node2 : node2 instanceof NativeJsonElement && node2.valueKind === "Array" ? [...node2.enumerateArray()] : void 0;
+};
 function strictString(node2) {
   if (nil2(node2))
     return null;
@@ -423,8 +387,12 @@ function fixed(variables6, ids, direction, issues) {
     issues.push("Settings.".concat(direction, " must contain exactly these fixed IDs: ").concat(ids.join(", "), "."));
     return;
   }
-  const actual = [...variables6.enumerateArray()].map((item3) => item3.valueKind === "Object" ? item3.tryGetProperty("Id")?.getString() ?? "" : "");
-  if (actual.some((id10, index2) => id10 !== ids[index2]))
+  const actual = [...variables6.enumerateArray()].map(function(item3) {
+    return item3.valueKind === "Object" ? item3.tryGetProperty("Id")?.getString() ?? "" : "";
+  });
+  if (actual.some(function(id10, index2) {
+    return id10 !== ids[index2];
+  }))
     issues.push("Settings.".concat(direction, " IDs and order must be: ").concat(ids.join(", "), "."));
 }
 function editInputs(variables6, issues) {
@@ -435,7 +403,9 @@ function editInputs(variables6, issues) {
   const entries2 = [...variables6.enumerateArray()], id10 = entries2[0].tryGetProperty("Id");
   if (id10 === void 0 || id10.getString() !== "ListDataID")
     issues.push("Edit Item Inputs must start with the fixed ListDataID input.");
-  if (entries2.slice(1).some((input2) => input2.tryGetProperty("Id")?.getString() === "ListDataID"))
+  if (entries2.slice(1).some(function(input2) {
+    return input2.tryGetProperty("Id")?.getString() === "ListDataID";
+  }))
     issues.push("Edit Item may contain the fixed ListDataID input only once.");
 }
 function validateCompleteNativeAkAgentToolSettings(subType, settings3, baseline = null) {
@@ -443,7 +413,11 @@ function validateCompleteNativeAkAgentToolSettings(subType, settings3, baseline 
     return ["Settings must be an object."];
   if (subType < 1 || subType > 11)
     return ["Unsupported Tool SubType ".concat(subType, ".")];
-  const issues = [], changed3 = (...keys) => baseline === null || keys.some((key2) => !sameCompleteNativeAkAgentProperty(baseline, settings3, key2));
+  const issues = [], changed3 = function(...keys) {
+    return baseline === null || keys.some(function(key2) {
+      return !sameCompleteNativeAkAgentProperty(baseline, settings3, key2);
+    });
+  };
   const run = settings3.tryGetProperty("runType"), user = settings3.tryGetProperty("userType"), runType = nativeAkAgentElementText(run), userType = nativeAkAgentElementText(user);
   if (baseline !== null && changed3("runType") && (run?.valueKind !== "String" || !["1", "2"].includes(runType)))
     issues.push("Settings.runType must be '1' or '2'.");
@@ -534,7 +508,7 @@ function* validateCompleteNativeAkAgentComponentValues(settings3, inputVariables
       if (type2?.valueKind === "String" && type2.getString() === "expr" && (expressionType = value.tryGetProperty("exprType"))?.valueKind === "String" && expressionType.getString() === "agent_ctx") {
         const id10 = value.tryGetProperty("id");
         let valueType2, context3;
-        const valid = id10?.valueKind === "String" && (valueType2 = value.tryGetProperty("valueType"))?.valueKind === "String" && (context3 = value.tryGetProperty("ctx"))?.valueKind === "String" && context3.getString() === "agent_input" && inputVariables.some((variable5) => {
+        const valid = id10?.valueKind === "String" && (valueType2 = value.tryGetProperty("valueType"))?.valueKind === "String" && (context3 = value.tryGetProperty("ctx"))?.valueKind === "String" && context3.getString() === "agent_input" && inputVariables.some(function(variable5) {
           if (variable5 === null)
             nativeAkAgentNullReference();
           return variable5.Id === id10.getString() && variable5.Type === valueType2.getString();
@@ -608,9 +582,15 @@ var int323 = { kind: "int32" };
 var boolean2 = { kind: "boolean" };
 var element2 = { kind: "json-element" };
 var nullableElement2 = { kind: "json-element", nullable: true };
-var member3 = (name, type2, jsonName = name, extra = {}) => ({ name, type: type2, jsonName, ...extra });
-var object18 = (name, members2) => ({ kind: "object", name: sourceNamespace + name, members: members2, extensionData: "AdditionalProperties" });
-var array6 = (element14) => ({ kind: "array", element: element14 });
+var member3 = function(name, type2, jsonName = name, extra = {}) {
+  return { name, type: type2, jsonName, ...extra };
+};
+var object18 = function(name, members2) {
+  return { kind: "object", name: sourceNamespace + name, members: members2, extensionData: "AdditionalProperties" };
+};
+var array6 = function(element14) {
+  return { kind: "array", element: element14 };
+};
 var icon = object18("AkAgentIconDefinition", [member3("Icon", string8, "i"), member3("Background", string8, "b"), member3("Color", string8, "c")]);
 var model2 = object18("AkAgentModelDefinition", [member3("Id", string8, "Id", { defaultValue: "default" }), member3("Type", string8, "Type", { defaultValue: "" }), member3("ConnectionId", string8, "ConnectionId", { defaultValue: "" }), member3("Reasoning", string8, "Reasoning", { ignore: "null" }), member3("Temperature", { kind: "double", nullable: true }, "Temperature", { ignore: "null" })]);
 var variable3 = object18("AkAgentDraftVariable", [member3("Id", string8, "id"), member3("Type", string8, "type"), member3("Description", string8, "description")]);
@@ -689,7 +669,7 @@ function readNativeAkAgentDefinition(text36, options = "context") {
     }
   }
   try {
-    scanNativeJsonValue(text36, (token) => {
+    scanNativeJsonValue(text36, function(token) {
       if (token.depth !== 0)
         return;
       if (token.type === "StartObject" || token.type === "StartArray")
@@ -715,9 +695,13 @@ function readNativeAkAgentDefinition(text36, options = "context") {
     const object24 = nativeNodeObject(raw3);
     const definition = deserializeNativeJson("{}", nativeAgentDefinitionFields, options);
     const extra = /* @__PURE__ */ new Map();
-    const normalize4 = (name) => policy.propertyNameCaseInsensitive ? ordinalIgnoreCaseKey(name) : name;
+    const normalize4 = function(name) {
+      return policy.propertyNameCaseInsensitive ? ordinalIgnoreCaseKey(name) : name;
+    };
     for (const [name, node2] of object24) {
-      const normalized2 = normalize4(name), field3 = nativeAgentDefinitionFields.members.find((field4) => normalize4(field4.jsonName) === normalized2);
+      const normalized2 = normalize4(name), field3 = nativeAgentDefinitionFields.members.find(function(field4) {
+        return normalize4(field4.jsonName) === normalized2;
+      });
       if (!field3) {
         const encoded = serializeNativeJson(node2, { kind: "json-element" });
         extra.set(name, new NativeJsonElement(encoded));
@@ -780,20 +764,32 @@ function requireValue2(valid, path, message) {
   if (!valid)
     throw new NativeAkAgentDefinitionError(path, message);
 }
-var nonempty9 = (value) => value !== null && !isBuilderWhitespace(value);
+var nonempty9 = function(value) {
+  return value !== null && !isBuilderWhitespace(value);
+};
 var variableTypes = ["text", "number", "boolean", "date", "img", "file", "richtext"];
 var textType = { kind: "string" };
 var intType = { kind: "int32" };
 var strings3 = { kind: "array", element: textType };
 var variablesType = { kind: "array", element: nativeAgentJsonTypes.AkAgentDraftVariable };
 function sameCompleteNativeAkAgentTypedValue(before, after, type2) {
-  const node2 = (value) => new NativeJsonElement(serializeNativeJson(value, type2, "context"), { maxDepth: resolveNativeJsonSerializerPolicy("context").maxDepth });
+  const node2 = function(value) {
+    return new NativeJsonElement(serializeNativeJson(value, type2, "context"), { maxDepth: resolveNativeJsonSerializerPolicy("context").maxDepth });
+  };
   return nativeJsonNodeDeepEquals(node2(before), node2(after));
 }
-var changed2 = (before, after, type2) => !sameCompleteNativeAkAgentTypedValue(before, after, type2);
-var textChanged = (before, after) => changed2(before, after, textType);
-var elementsChanged = (before, after) => !sameCompleteNativeAkAgentElements(before, after);
-var attributes3 = (attr, path) => requireValue2(attr === null || attr.valueKind === "Object", path, "must be an object when supplied.");
+var changed2 = function(before, after, type2) {
+  return !sameCompleteNativeAkAgentTypedValue(before, after, type2);
+};
+var textChanged = function(before, after) {
+  return changed2(before, after, textType);
+};
+var elementsChanged = function(before, after) {
+  return !sameCompleteNativeAkAgentElements(before, after);
+};
+var attributes3 = function(attr, path) {
+  return requireValue2(attr === null || attr.valueKind === "Object", path, "must be an object when supplied.");
+};
 function variables5(values3, path) {
   requireValue2(values3 !== null, path, "must be an array.");
   const ids = /* @__PURE__ */ new Set();
@@ -809,8 +805,14 @@ function variableUpdates(baseline, values3, path) {
   requireValue2(values3 !== null, path, "must be an array.");
   for (const value of values3) {
     requireValue2(value !== null, path, "must contain variable objects.");
-    const original = baseline?.find((item3) => item3 !== null && item3.Id === value.Id);
-    requireValue2(values3.filter((item3) => (item3?.Id ?? null) === value.Id).length <= Math.max(1, baseline?.filter((item3) => (item3?.Id ?? null) === value.Id).length ?? 0), path + "/id", "must not introduce duplicate identities.");
+    const original = baseline?.find(function(item3) {
+      return item3 !== null && item3.Id === value.Id;
+    });
+    requireValue2(values3.filter(function(item3) {
+      return (item3?.Id ?? null) === value.Id;
+    }).length <= Math.max(1, baseline?.filter(function(item3) {
+      return (item3?.Id ?? null) === value.Id;
+    }).length ?? 0), path + "/id", "must not introduce duplicate identities.");
     if (!original) {
       variables5([value], path);
       continue;
@@ -822,7 +824,9 @@ function variableUpdates(baseline, values3, path) {
   }
 }
 function skills2(draft2, copilot) {
-  requireValue2(draft2.Skills !== null && draft2.Skills.every((skill) => skill === "image" || copilot && skill === "canvas") && new Set(draft2.Skills).size === draft2.Skills.length, "/Draft/Skills", "must contain unique supported skills.");
+  requireValue2(draft2.Skills !== null && draft2.Skills.every(function(skill) {
+    return skill === "image" || copilot && skill === "canvas";
+  }) && new Set(draft2.Skills).size === draft2.Skills.length, "/Draft/Skills", "must contain unique supported skills.");
 }
 function validateCompleteNativeAkAgentModel(model4) {
   requireValue2(model4 !== null, "/Draft/Model", "is required.");
@@ -858,7 +862,9 @@ function validateCompleteNativeAkAgentDefinition(value, copilot, baseline = null
   if (copilot) {
     requireValue2(nonempty9(draft2.Instructions), "/Draft/Instructions", "is required.");
     requireValue2(draft2.Prompt === null && draft2.InputVariables.length === 0 && draft2.OutputVariables.length === 0, "/Draft", "Copilot requires a null Prompt and empty InputVariables/OutputVariables.");
-    requireValue2(draft2.Suggestions !== null && draft2.Suggestions.every((item3) => item3 !== null), "/Draft/Suggestions", "must be an array of strings.");
+    requireValue2(draft2.Suggestions !== null && draft2.Suggestions.every(function(item3) {
+      return item3 !== null;
+    }), "/Draft/Suggestions", "must be an array of strings.");
   } else
     requireValue2(nonempty9(draft2.Prompt), "/Draft/Prompt", "is required.");
   validateCompleteNativeAkAgentModel(draft2.Model);
@@ -915,7 +921,9 @@ function validateUpdate2(value, baseline, copilot) {
     if (copilot && textChanged(old?.Instructions ?? null, draft2.Instructions))
       requireValue2(nonempty9(draft2.Instructions), "/Draft/Instructions", "must be non-empty.");
     if (changed2(old?.Suggestions ?? null, draft2.Suggestions, strings3))
-      requireValue2(draft2.Suggestions !== null && draft2.Suggestions.every((item3) => item3 !== null), "/Draft/Suggestions", "must be an array of strings.");
+      requireValue2(draft2.Suggestions !== null && draft2.Suggestions.every(function(item3) {
+        return item3 !== null;
+      }), "/Draft/Suggestions", "must be an array of strings.");
     for (const direction of ["InputVariables", "OutputVariables"])
       if (changed2(old?.[direction] ?? null, draft2[direction], variablesType)) {
         variableUpdates(old?.[direction] ?? null, draft2[direction], "/Draft/" + direction);
@@ -940,7 +948,7 @@ function validateUpdate2(value, baseline, copilot) {
   for (const component3 of value.Components) {
     requireValue2(component3 !== null && component3.ID > 0n && !ids.has(component3.ID), "/Components/ID", "must be positive and unique.");
     ids.add(component3.ID);
-    const original = baseline.Components?.find((item3) => {
+    const original = baseline.Components?.find(function(item3) {
       if (item3 === null)
         nativeAkAgentNullReference();
       return item3.ID === component3.ID;
@@ -963,7 +971,7 @@ function validateUpdate2(value, baseline, copilot) {
     if (!original || elementsChanged(original.Attr, component3.Attr))
       attributes3(component3.Attr, "/Components/Attr");
     if (component3.Type === 1 && !original)
-      requireValue2(nonempty9(component3.Source) && value.Components.filter((item3) => {
+      requireValue2(nonempty9(component3.Source) && value.Components.filter(function(item3) {
         if (item3 === null)
           nativeAkAgentNullReference();
         return item3.Type === 1 && item3.Source === component3.Source;
@@ -978,7 +986,7 @@ var NativeAkAgentArtifactSchemaError = class extends Error {
 function changedVariables2(before, after) {
   const changed3 = /* @__PURE__ */ new Set();
   for (const direction of ["InputVariables", "OutputVariables"]) {
-    const collect2 = (draft2) => {
+    const collect2 = function(draft2) {
       const types2 = /* @__PURE__ */ new Map();
       for (const variable5 of draft2?.[direction] ?? [])
         if (variable5 !== null && variable5.Id !== null && variable5.Id !== "")
@@ -994,11 +1002,15 @@ function changedVariables2(before, after) {
 }
 function referencesChanged(value, changed3) {
   if (value.valueKind === "Array")
-    return [...value.enumerateArray()].some((item3) => referencesChanged(item3, changed3));
+    return [...value.enumerateArray()].some(function(item3) {
+      return referencesChanged(item3, changed3);
+    });
   if (value.valueKind !== "Object")
     return false;
   const id10 = value.tryGetProperty("id");
-  return id10?.valueKind === "String" && changed3.has(id10.getString()) || [...value.enumerateObject()].some((property2) => referencesChanged(property2.value, changed3));
+  return id10?.valueKind === "String" && changed3.has(id10.getString()) || [...value.enumerateObject()].some(function(property2) {
+    return referencesChanged(property2.value, changed3);
+  });
 }
 function bindingSettings2(settings3, inputs, outputs, changed3) {
   const selected = /* @__PURE__ */ new Map();
@@ -1009,7 +1021,9 @@ function bindingSettings2(settings3, inputs, outputs, changed3) {
     if (key2 === "Inputs" ? inputs : outputs)
       selected.set(key2, new NativeJsonElement(value.getRawText()));
     else if (value.valueKind === "Array" && changed3.size > 0)
-      selected.set(key2, new NativeJsonElement(serializeNativeJson([...value.enumerateArray()].filter((item3) => referencesChanged(item3, changed3)), { kind: "array", element: { kind: "json-element" } }, "default")));
+      selected.set(key2, new NativeJsonElement(serializeNativeJson([...value.enumerateArray()].filter(function(item3) {
+        return referencesChanged(item3, changed3);
+      }), { kind: "array", element: { kind: "json-element" } }, "default")));
   }
   return serializeCompleteNativeAkAgentNodeValue(selected, "default");
 }
@@ -1028,11 +1042,11 @@ function* values2(...args) {
   }
   return step.value;
 }
-var nonempty10 = (value, key2) => {
+var nonempty10 = function(value, key2) {
   const item3 = value.tryGetProperty(key2);
   return item3?.valueKind === "String" && !isBuilderWhitespace(item3.getString());
 };
-var objectRequired = () => {
+var objectRequired = function() {
   throw new NativeJsonValueError("InvalidOperationException", "The node must be of type 'JsonObject'.");
 };
 function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null) {
@@ -1045,7 +1059,7 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
       nativeAkAgentNullReference();
     if (component3.Type !== 2)
       continue;
-    const original = baseline?.Components?.find((item3) => {
+    const original = baseline?.Components?.find(function(item3) {
       if (item3 === null)
         nativeAkAgentNullReference();
       return item3.ID === component3.ID;
@@ -1053,8 +1067,14 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
     const settingsChanged = !original || !sameCompleteNativeAkAgentElements(original.Settings, component3.Settings);
     if (!settingsChanged && !variablesChanged || component3.Settings.valueKind !== "Object")
       continue;
-    const propertyChanged = (...keys) => !original || keys.some((key2) => !sameCompleteNativeAkAgentProperty(original.Settings, component3.Settings, key2));
-    const reject2 = (message, issues) => ({ code: "agent_component_settings_invalid", message, componentId: String(component3.ID), ...issues ? { issues } : {} });
+    const propertyChanged = function(...keys) {
+      return !original || keys.some(function(key2) {
+        return !sameCompleteNativeAkAgentProperty(original.Settings, component3.Settings, key2);
+      });
+    };
+    const reject2 = function(message, issues) {
+      return { code: "agent_component_settings_invalid", message, componentId: String(component3.ID), ...issues ? { issues } : {} };
+    };
     if (copilot && propertyChanged("resType", "messageToDisplay")) {
       const response2 = component3.Settings.tryGetProperty("resType");
       if (propertyChanged("resType") && (!response2 || response2.valueKind !== "String" || !["1", "2", "3"].includes(response2.getString())) || response2?.valueKind === "String" && response2.getString() === "3" && !nonempty10(component3.Settings, "messageToDisplay"))
@@ -1071,18 +1091,24 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
       compiled = true;
     }
     const inputs = value.Draft?.InputVariables ?? [], outputs = value.Draft?.OutputVariables ?? [];
-    const bindingIssues = yield* values2(bindingSettings2(component3.Settings, propertyChanged("Inputs"), propertyChanged("Outputs"), changed3), inputs, outputs, (direction, id10) => component3.SubType === 3 && direction === "Inputs" && ["Filters", "Fields", "Sorts"].includes(id10), [4, 5].includes(component3.SubType));
+    const bindingIssues = yield* values2(bindingSettings2(component3.Settings, propertyChanged("Inputs"), propertyChanged("Outputs"), changed3), inputs, outputs, function(direction, id10) {
+      return component3.SubType === 3 && direction === "Inputs" && ["Filters", "Fields", "Sorts"].includes(id10);
+    }, [4, 5].includes(component3.SubType));
     const name = component3.SubType === 11 ? component3.Settings.tryGetProperty("generateFileName") : void 0;
     if (name && (propertyChanged("generateFileName") || variablesChanged && referencesChanged(name, changed3))) {
       const variable5 = /* @__PURE__ */ new Map([["Id", new NativeJsonElement('"generateFileName"')], ["Type", new NativeJsonElement('"text"')], ["FillType", new NativeJsonElement('"2"')], ["Value", name]]);
-      bindingIssues.push(...yield* values2(serializeCompleteNativeAkAgentNodeValue(/* @__PURE__ */ new Map([["Inputs", [variable5]]]), "default"), inputs, outputs, () => false));
+      bindingIssues.push(...yield* values2(serializeCompleteNativeAkAgentNodeValue(/* @__PURE__ */ new Map([["Inputs", [variable5]]]), "default"), inputs, outputs, function() {
+        return false;
+      }));
     }
     const templates = component3.SubType === 11 ? component3.Settings.tryGetProperty("templateFiles") : void 0;
     if (templates && (propertyChanged("templateFiles") || variablesChanged && referencesChanged(templates, changed3)) && templates.valueKind === "Array") {
       for (const template of templates.enumerateArray()) {
         const fields2 = template.tryGetProperty("fields");
         if (fields2)
-          bindingIssues.push(...yield* values2(bindingSettings2(serializeCompleteNativeAkAgentNodeValue(/* @__PURE__ */ new Map([["Inputs", fields2]]), "default"), propertyChanged("templateFiles"), false, changed3), inputs, outputs, () => false));
+          bindingIssues.push(...yield* values2(bindingSettings2(serializeCompleteNativeAkAgentNodeValue(/* @__PURE__ */ new Map([["Inputs", fields2]]), "default"), propertyChanged("templateFiles"), false, changed3), inputs, outputs, function() {
+            return false;
+          }));
       }
     }
     if (bindingIssues.length > 0)
@@ -1111,7 +1137,9 @@ function* validateCompleteNativeAkAgentArtifact(value, copilot, baseline = null)
 }
 
 // dist/core/domains/agent-copilot/component-sources.js
-var nonempty11 = (value) => typeof value === "string" && !isBuilderWhitespace(value);
+var nonempty11 = function(value) {
+  return typeof value === "string" && !isBuilderWhitespace(value);
+};
 function invalid4(message) {
   throw new AkAgentInitializationError("agent_definition_invalid", message);
 }
@@ -1125,7 +1153,7 @@ function agentVariableRows(settings3, draft2, property2, reader) {
   const entries2 = reader.array(variables6);
   if (!entries2)
     invalid4("Selected Agent Settings.".concat(property2, " must be an array."));
-  return entries2.map((variable5, index2) => {
+  return entries2.map(function(variable5, index2) {
     const failure = "Selected Agent Settings.".concat(property2, "[").concat(index2, "] must include non-empty string id and type values.");
     if (!reader.isObject(variable5))
       invalid4(failure);
@@ -1139,8 +1167,12 @@ function agentVariableRows(settings3, draft2, property2, reader) {
   });
 }
 var elementReader = {
-  isObject: (value) => value.valueKind === "Object",
-  array: (value) => value.valueKind === "Array" ? [...value.enumerateArray()] : void 0,
+  isObject: function(value) {
+    return value.valueKind === "Object";
+  },
+  array: function(value) {
+    return value.valueKind === "Array" ? [...value.enumerateArray()] : void 0;
+  },
   first(value, name) {
     if (value.valueKind !== "Object")
       return void 0;
@@ -1150,8 +1182,12 @@ var elementReader = {
         return property2.value;
     return void 0;
   },
-  last: (value, name) => value.tryGetProperty(name),
-  string: (value) => value?.valueKind === "String" ? value.getString() : null
+  last: function(value, name) {
+    return value.tryGetProperty(name);
+  },
+  string: function(value) {
+    return value?.valueKind === "String" ? value.getString() : null;
+  }
 };
 function readCompleteNativeSelectedAkAgentVariables(source2, property2) {
   let document;
@@ -1162,7 +1198,9 @@ function readCompleteNativeSelectedAkAgentVariables(source2, property2) {
       settings3 = document.rootElement;
     } else if (settings3.valueKind !== "Object")
       invalid4("Selected Agent Settings must be a JSON object or a JSON-encoded object string.");
-    return agentVariableRows(settings3, () => new NativeJsonElement(serializeNativeAgentJson(source2.Draft, "AkAgentDraftDefinition", "default")), property2, elementReader);
+    return agentVariableRows(settings3, function() {
+      return new NativeJsonElement(serializeNativeAgentJson(source2.Draft, "AkAgentDraftDefinition", "default"));
+    }, property2, elementReader);
   } catch (error2) {
     if (error2 instanceof NativeJsonParseError || error2 instanceof NativeJsonSerializerError && error2.exceptionType === "JsonException")
       invalid4("Selected Agent Settings contains invalid JSON.");
@@ -1173,12 +1211,22 @@ function readCompleteNativeSelectedAkAgentVariables(source2, property2) {
 }
 var nativeBindings = {
   object: nativeNodeObject,
-  nil: (value) => value == null || value instanceof NativeJsonElement && value.valueKind === "Null",
-  string: (value) => value instanceof NativeJsonElement && value.valueKind === "String" ? value.getString() : null,
-  text: (value) => writeNativeJsonNode(value).replace(/^"+|"+$/g, ""),
+  nil: function(value) {
+    return value == null || value instanceof NativeJsonElement && value.valueKind === "Null";
+  },
+  string: function(value) {
+    return value instanceof NativeJsonElement && value.valueKind === "String" ? value.getString() : null;
+  },
+  text: function(value) {
+    return writeNativeJsonNode(value).replace(/^"+|"+$/g, "");
+  },
   clone: cloneNativeJsonNode,
-  makeObject: (value) => value,
-  makeString: (value) => new NativeJsonElement(serializeProviderJsonNode(value)),
+  makeObject: function(value) {
+    return value;
+  },
+  makeString: function(value) {
+    return new NativeJsonElement(serializeProviderJsonNode(value));
+  },
   duplicateSource(id10) {
     throw new NativeJsonValueError("ArgumentException", "An item with the same key has already been added. Key: ".concat(id10));
   }
@@ -1196,19 +1244,25 @@ function buildSourceInputs(requested, variables6, nodes2) {
       invalid4("Run Agent Inputs contains duplicate Id '".concat(id10, "'."));
     byId.set(id10, entry);
   }
-  const sourceIds = new Set(variables6.map((variable5) => variable5.id)), unknown2 = [...byId.keys()].filter((id10) => !sourceIds.has(id10));
+  const sourceIds = new Set(variables6.map(function(variable5) {
+    return variable5.id;
+  })), unknown2 = [...byId.keys()].filter(function(id10) {
+    return !sourceIds.has(id10);
+  });
   if (unknown2.length)
     invalid4("Run Agent Inputs contains IDs not defined by the selected Agent: ".concat(unknown2.join(", "), "."));
-  const optionalString3 = (value, name) => {
+  const optionalString3 = function(value, name) {
     const text36 = nodes2.string(value?.get(name));
     return nonempty11(text36) ? text36 : null;
   };
-  return variables6.map((source2) => {
+  return variables6.map(function(source2) {
     const selected = byId.get(source2.id), name = optionalString3(selected, "Name") ?? optionalString3(selected, "Label") ?? source2.id;
     const description = optionalString3(selected, "Desc") ?? (nonempty11(source2.description) ? source2.description : source2.id);
     const fillType = optionalString3(selected, "FillType") ?? "1";
     const fields2 = [["Name", name], ["Label", name], ["Desc", description], ["Id", source2.id], ["Type", source2.type], ["FillType", fillType]];
-    const input2 = new Map(fields2.map(([key2, value]) => [key2, nodes2.makeString(value)]));
+    const input2 = new Map(fields2.map(function([key2, value]) {
+      return [key2, nodes2.makeString(value)];
+    }));
     if (fillType === "2" && selected?.has("Value"))
       input2.set("Value", nodes2.clone(selected.get("Value")));
     return nodes2.makeObject(input2);
@@ -1270,8 +1324,12 @@ function validateSourceIdentity(data2, source2, component3, nodes2) {
 }
 
 // dist/core/native-current-culture-int32.js
-var white = (code) => code === 32 || code >= 9 && code <= 13;
-var digit3 = (code) => code >= 48 && code <= 57;
+var white = function(code) {
+  return code === 32 || code >= 9 && code <= 13;
+};
+var digit3 = function(code) {
+  return code >= 48 && code <= 57;
+};
 function tryParseNativeCurrentCultureInt32(value, culture) {
   if (value === null || value.length === 0)
     return null;
@@ -1326,7 +1384,9 @@ var NativeApplicationScopeArgumentNullError = class extends Error {
     this.paramName = paramName;
   }
 };
-var decodedString = (value) => materializeProviderJson(value);
+var decodedString = function(value) {
+  return materializeProviderJson(value);
+};
 function nonNegativeInvariantInt32(value) {
   let index2 = 0, result2 = 0;
   while (index2 < value.length && value.charCodeAt(index2) >= 48 && value.charCodeAt(index2) <= 57) {
@@ -1392,10 +1452,16 @@ function getRequiredApplicationScope(runContext) {
 function invalid5(message) {
   throw new AkAgentInitializationError("agent_definition_invalid", message);
 }
-var text9 = (value) => new NativeJsonElement(serializeProviderJsonNode(value));
-var array7 = (value) => Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : [];
+var text9 = function(value) {
+  return new NativeJsonElement(serializeProviderJsonNode(value));
+};
+var array7 = function(value) {
+  return Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : [];
+};
 function prepareCompleteNativeAkAgentSelectedSource(input2) {
-  const settings3 = new Map([...input2].map(([key2, value]) => [key2, cloneNativeJsonNode(value)]));
+  const settings3 = new Map([...input2].map(function([key2, value]) {
+    return [key2, cloneNativeJsonNode(value)];
+  }));
   const data2 = nativeNodeObject(settings3.get("Data") ?? null);
   if (!data2)
     invalid5("Run Agent requires Settings.Data from the selected Agent.");
@@ -1439,15 +1505,33 @@ function invalid6(message) {
 }
 var nativeNodes3 = {
   clone: cloneNativeJsonNode,
-  object: (value) => nativeNodeObject(value ?? null),
-  array: (value) => Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : void 0,
-  objectValue: (value) => value,
-  arrayValue: (value) => value,
-  fromProvider: (value) => value === null ? null : new NativeJsonElement(serializeProviderJsonNode(value)),
-  nil: (value) => value == null || value instanceof NativeJsonElement && value.valueKind === "Null",
-  string: (value) => value instanceof NativeJsonElement && value.valueKind === "String" ? value.getString() : void 0,
-  text: (value) => nativeJsonNodeToString(value) ?? void 0,
-  boolean: (value) => value instanceof NativeJsonElement && (value.valueKind === "True" || value.valueKind === "False"),
+  object: function(value) {
+    return nativeNodeObject(value ?? null);
+  },
+  array: function(value) {
+    return Array.isArray(value) ? value : value instanceof NativeJsonElement && value.valueKind === "Array" ? [...value.enumerateArray()] : void 0;
+  },
+  objectValue: function(value) {
+    return value;
+  },
+  arrayValue: function(value) {
+    return value;
+  },
+  fromProvider: function(value) {
+    return value === null ? null : new NativeJsonElement(serializeProviderJsonNode(value));
+  },
+  nil: function(value) {
+    return value == null || value instanceof NativeJsonElement && value.valueKind === "Null";
+  },
+  string: function(value) {
+    return value instanceof NativeJsonElement && value.valueKind === "String" ? value.getString() : void 0;
+  },
+  text: function(value) {
+    return nativeJsonNodeToString(value) ?? void 0;
+  },
+  boolean: function(value) {
+    return value instanceof NativeJsonElement && (value.valueKind === "True" || value.valueKind === "False");
+  },
   validateFilters: validateCompleteNativeAkAgentQueryItemsFilters
 };
 var AkAgentListNullReferenceError = class extends Error {
@@ -1475,28 +1559,38 @@ function initializeCompleteNativeAkAgentListBindings(input2, metadata2, subType)
   return initializeListBindings(input2, metadata2, subType, nativeNodes3);
 }
 function initializeListBindings(input2, metadata2, subType, nodes2) {
-  const settings3 = new Map([...input2].map(([key2, value]) => [key2, nodes2.clone(value)])), fields2 = fieldsByName(metadata2);
+  const settings3 = new Map([...input2].map(function([key2, value]) {
+    return [key2, nodes2.clone(value)];
+  })), fields2 = fieldsByName(metadata2);
   const inputs = nodes2.array(settings3.get("Inputs"));
   if (!inputs)
     invalid6("Settings.Inputs must be an array.");
   settings3.set("Inputs", nodes2.arrayValue(inputs));
-  const optional4 = (node2, key2) => {
+  const optional4 = function(node2, key2) {
     const value = nodes2.string(node2.get(key2));
     return value !== void 0 && !isBuilderWhitespace(value) ? value : void 0;
   };
-  const defaultObjects = () => completeAkAgentDefaultInputs(3).map((value) => nodes2.object(nodes2.fromProvider(value)));
+  const defaultObjects = function() {
+    return completeAkAgentDefaultInputs(3).map(function(value) {
+      return nodes2.object(nodes2.fromProvider(value));
+    });
+  };
   if (subType === 3) {
     const defaults2 = defaultObjects(), selected = /* @__PURE__ */ new Map();
     for (const item3 of inputs) {
       const node2 = nodes2.object(item3), id10 = node2 ? optional4(node2, "Id") : void 0;
-      if (!node2 || id10 === void 0 || !defaults2.some((entry) => nodes2.string(entry.get("Id")) === id10) || selected.has(id10))
+      if (!node2 || id10 === void 0 || !defaults2.some(function(entry) {
+        return nodes2.string(entry.get("Id")) === id10;
+      }) || selected.has(id10))
         invalid6("Query Items Inputs must use unique fixed IDs: Filters, Fields, Sorts, PageNumber, PageSize.");
       selected.set(id10, node2);
     }
     for (const entry of defaults2)
       for (const [key2, value] of selected.get(nodes2.string(entry.get("Id"))) ?? [])
         entry.set(key2, nodes2.clone(value));
-    settings3.set("Inputs", nodes2.arrayValue(defaults2.map((entry) => nodes2.objectValue(entry))));
+    settings3.set("Inputs", nodes2.arrayValue(defaults2.map(function(entry) {
+      return nodes2.objectValue(entry);
+    })));
     for (const entry of defaults2) {
       if (nodes2.text(entry.get("FillType")) !== "2")
         continue;
@@ -1647,7 +1741,9 @@ var mailto = parts | F.AllowEmptyHost | internet | F.MailToLikeUri | iri;
 var netPipe = F.MustHaveAuthority | F.MayHavePath | F.MayHaveQuery | F.MayHaveFragment | F.AllowAnInternetHost | F.PathIsRooted | compressed | F.UnEscapeDotsAndSlashes | iri;
 var vsmacros = F.MustHaveAuthority | F.AllowEmptyHost | internet | F.MayHavePath | F.MayHaveFragment | F.FileLikeUri | F.AllowDOSPath | compressed | F.UnEscapeDotsAndSlashes | iri;
 var unknown = F.V1UnknownUri | F.OptionalAuthority | parts | F.AllowEmptyHost | internet | F.PathIsRooted | F.AllowDOSPath | F.ConvertPathSlashes | F.CompressPath | iri;
-var builtin = (scheme, defaultPort, flags) => Object.freeze({ scheme, defaultPort, flags: flags | F.SimpleUserSyntax | F.BuiltInSyntax });
+var builtin = function(scheme, defaultPort, flags) {
+  return Object.freeze({ scheme, defaultPort, flags: flags | F.SimpleUserSyntax | F.BuiltInSyntax });
+};
 var nativeUriBuiltinSyntax = Object.freeze({
   http: builtin("http", 80, http),
   https: builtin("https", 443, http),
@@ -1667,7 +1763,11 @@ var nativeUriBuiltinSyntax = Object.freeze({
   netPipe: builtin("net.pipe", -1, netPipe),
   vsmacros: builtin("vsmacros", -1, vsmacros)
 });
-var permanent = new Map(Object.values(nativeUriBuiltinSyntax).filter((value) => value !== nativeUriBuiltinSyntax.unixFile).map((value) => [value.scheme, value]));
+var permanent = new Map(Object.values(nativeUriBuiltinSyntax).filter(function(value) {
+  return value !== nativeUriBuiltinSyntax.unixFile;
+}).map(function(value) {
+  return [value.scheme, value];
+}));
 
 // dist/core/permission-json.js
 var hostServicesNamespace = "Akmii.AIBuilder.Engine.HostServices.";
@@ -1713,9 +1813,13 @@ var operationError = { kind: "object", name: hostServicesNamespace + "OperationE
 var workflowChanges = [member4("Submit", audience), member4("ViewApplication", audience)];
 var groupRefs = member4("GroupRefs", array8(string9), false, { ignore: "always" });
 var dataIdentity = object19(context + "DataListPermissionIdentity", [member4("ID", string9, true, { jsonName: "ID" }), member4("Name", string9, true, { jsonName: "Name" }), member4("Type", int324, true, { jsonName: "Type" }), member4("CurrentApplicationGroup", boolean3, false, { jsonName: "currentApplicationGroup", ignore: "default" })], true);
-var dataRole = (name, initialArray = false) => member4(name, array8(dataIdentity), false, { jsonName: name, ...initialArray ? { defaultValue: [] } : {} });
+var dataRole = function(name, initialArray = false) {
+  return member4(name, array8(dataIdentity), false, { jsonName: name, ...initialArray ? { defaultValue: [] } : {} });
+};
 var appIdentity = object19(context + "AppPermissionIdentity", [member4("ID", string9, false, { jsonName: "ID", defaultValue: "" }), member4("Name", string9, false, { jsonName: "Name", ignore: "null" }), member4("Type", int324, false, { jsonName: "Type" })]);
-var appRole = (name) => member4(name, array8(appIdentity), false, { jsonName: name, ignore: "null" });
+var appRole = function(name) {
+  return member4(name, array8(appIdentity), false, { jsonName: name, ignore: "null" });
+};
 var nativePermissionJsonTypes = {
   ApplicationRef: application3,
   ComponentPermissionTarget: target3,
@@ -1740,8 +1844,12 @@ var nativePermissionJsonTypes = {
   ResourcePermissionChanges: object19(plans + "ResourcePermissionChanges", [member4("BreakInherit", nullableBoolean), member4("IsRestricted", nullableBoolean), member4("DirectGrants", array8(grant)), member4("Export", reportExport), groupRefs]),
   WorkflowPermissionChanges: object19(plans + "WorkflowPermissionChanges", [...workflowChanges, groupRefs]),
   DataListPermissionIdentity: dataIdentity,
-  DataListPermissionsDefinition: object19(context + "DataListPermissionsDefinition", ["Manage", "Read", "Write"].map((name) => dataRole(name, true)), true),
-  DataListPermissionChanges: object19(plans + "DataListPermissionChanges", ["Manage", "Read", "Write"].map((name) => dataRole(name))),
+  DataListPermissionsDefinition: object19(context + "DataListPermissionsDefinition", ["Manage", "Read", "Write"].map(function(name) {
+    return dataRole(name, true);
+  }), true),
+  DataListPermissionChanges: object19(plans + "DataListPermissionChanges", ["Manage", "Read", "Write"].map(function(name) {
+    return dataRole(name);
+  })),
   AppPermissionIdentity: appIdentity,
   AppPermissionsDefinition: object19(context + "AppPermissionsDefinition", [member4("AppID", int324, false, { jsonName: "AppID" }), member4("ListID", string9, false, { jsonName: "ListID", defaultValue: "" }), ...["Manage", "Write", "Read"].map(appRole)]),
   AppPermissionDefinition: object19(hostServicesNamespace + "AppPermissionDefinition", [member4("Perm", int324), member4("PermType", int324), member4("PermObjID", { kind: "int64", longString: true })]),
@@ -1759,8 +1867,14 @@ function serializePermissionJson(value, type2, options = "default") {
 }
 
 // dist/core/domains/app/settings-input.js
-var APP_SETTINGS_INPUT_REQUIREMENTS = ["settings-batch/shared-changes.schema.json", ...["app-info", "styles", "layout", "menus", "appearance"].map((p) => p + "/schema.json")].map((p) => "schemas/app/" + p);
-var APPROVED_APP_SETTINGS_INPUT_REQUIREMENTS = Object.freeze(APP_SETTINGS_INPUT_REQUIREMENTS.filter((path) => path !== "schemas/app/menus/schema.json"));
+var APP_SETTINGS_INPUT_REQUIREMENTS = ["settings-batch/shared-changes.schema.json", ...["app-info", "styles", "layout", "menus", "appearance"].map(function(p) {
+  return p + "/schema.json";
+})].map(function(p) {
+  return "schemas/app/" + p;
+});
+var APPROVED_APP_SETTINGS_INPUT_REQUIREMENTS = Object.freeze(APP_SETTINGS_INPUT_REQUIREMENTS.filter(function(path) {
+  return path !== "schemas/app/menus/schema.json";
+}));
 
 // dist/core/domains/app/groups.js
 var PORTAL_ALL_USERS_GROUP = deepFreeze({ ID: "999999", Code: "portal_all_users", Name: "All Users" });
@@ -1769,7 +1883,9 @@ var PORTAL_ALL_USERS_GROUP = deepFreeze({ ID: "999999", Code: "portal_all_users"
 var APP_GROUP_PREPARATION_RESOURCE_PATHS = deepFreeze([...APP_SETTINGS_INPUT_REQUIREMENTS, "schemas/app/user-groups/schema.json"]);
 
 // dist/core/domains/workflow/expression-catalog.js
-var record32 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var record32 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 var WORKFLOW_EXPRESSION_RESOURCES = [
   ["schemas/workflow/expression/schema.json", "Schema"],
   ["schemas/workflow/expression/email.schema.json", "Schema"],
@@ -1789,14 +1905,20 @@ function supports(value, property2, expected) {
 }
 function compact(value, property2) {
   if (Array.isArray(value))
-    return value.map((item3) => compact(item3, property2));
+    return value.map(function(item3) {
+      return compact(item3, property2);
+    });
   if (!record32(value))
     return value;
   if (Object.hasOwn(value, "$rootRef"))
     return "{{rootReference}}";
   if (Object.keys(value).length === 1 && Object.hasOwn(value, "$ref"))
     return "{{" + (["id", "defid", "categoryId"].includes(property2) ? property2 : "value") + "}}";
-  return Object.fromEntries(Object.entries(value).filter(([name]) => !["$ref", "properties", "scope", "nodeTypes"].includes(name)).map(([name, child2]) => [name, compact(child2, name)]));
+  return Object.fromEntries(Object.entries(value).filter(function([name]) {
+    return !["$ref", "properties", "scope", "nodeTypes"].includes(name);
+  }).map(function([name, child2]) {
+    return [name, compact(child2, name)];
+  }));
 }
 function collect(container, parent, scope, owner, destination) {
   if (!supports(container, "nodeTypes", owner))
@@ -1870,15 +1992,23 @@ function buildWorkflowExpressionCatalog(resources3, scope = "workflow", ownerNod
 }
 
 // dist/core/domains/workflow/expression-context.js
-var record33 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var obj3 = (value) => record33(value) ? value : {};
-var rows4 = (value) => Array.isArray(value) ? value.filter(record33) : [];
-var alias = (value, primary, secondary) => Object.hasOwn(value, primary) ? value[primary] : value[secondary];
-var fieldString = (value, primary, secondary) => {
+var record33 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var obj3 = function(value) {
+  return record33(value) ? value : {};
+};
+var rows4 = function(value) {
+  return Array.isArray(value) ? value.filter(record33) : [];
+};
+var alias = function(value, primary, secondary) {
+  return Object.hasOwn(value, primary) ? value[primary] : value[secondary];
+};
+var fieldString = function(value, primary, secondary) {
   const result2 = alias(value, primary, secondary);
   return typeof result2 === "string" && trimBuilderWhitespace(result2) ? result2 : void 0;
 };
-var last3 = (frames, kind3) => {
+var last3 = function(frames, kind3) {
   for (let i = frames.length - 1; i >= 0; i--)
     if (frames[i].kind === kind3)
       return obj3(frames[i].data);
@@ -1891,7 +2021,9 @@ function normalizeWorkflowExpressionMode(value) {
 }
 function resolveWorkflowExpressionScope(frames) {
   assertJson(frames);
-  const nearest = [...frames].reverse().find((frame2) => frame2.kind !== "workflow.expression");
+  const nearest = [...frames].reverse().find(function(frame2) {
+    return frame2.kind !== "workflow.expression";
+  });
   if (nearest?.kind === "copilot")
     return "copilot";
   if (nearest?.kind === "datalist")
@@ -1913,7 +2045,9 @@ function resolveField(reference, fields2) {
   if (reference.type === "listitem") {
     if (typeof reference.prop !== "string")
       return "Nested List field reference is missing its InternalName prop.";
-    const field3 = fields2.find((field4) => field4.internalName === reference.prop);
+    const field3 = fields2.find(function(field4) {
+      return field4.internalName === reference.prop;
+    });
     return field3 ? { type: Object.hasOwn(entity, field3.type) ? entity[field3.type] : null, label: "List field:" + field3.displayName, field: field3 } : "List field InternalName '".concat(reference.prop, "' is not available in the inherited Data List Context.");
   }
   const param = obj3(reference.param), source2 = record33(param.id) ? resolveField(param.id, fields2) : void 0;
@@ -1931,11 +2065,15 @@ function resolveField(reference, fields2) {
     return "Metadata List field '".concat(source2.field.internalName, "' must use its Context Rules.categoryId '").concat(source2.field.categoryId ?? "", "'.");
   return { type: property2[0], label: source2.label + ":" + property2[1], field: source2.field };
 }
-var nested = (value) => record33(obj3(value.param).id) ? obj3(value.param).id : void 0;
-var hasList = (value) => value.type === "listitem" || !!nested(value) && hasList(nested(value));
+var nested = function(value) {
+  return record33(obj3(value.param).id) ? obj3(value.param).id : void 0;
+};
+var hasList = function(value) {
+  return value.type === "listitem" || !!nested(value) && hasList(nested(value));
+};
 function enumerateWorkflowEmailReferences(value) {
   const result2 = [];
-  const visit = (value2) => {
+  const visit = function(value2) {
     if (Array.isArray(value2)) {
       value2.forEach(visit);
       return;
@@ -1956,19 +2094,43 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
   assertJson(frames);
   const scope = resolveWorkflowExpressionScope(frames), owner = last3(frames, "workflow.node.expression-owner");
   const catalog = buildWorkflowExpressionCatalog(resources3, scope, typeof owner.Type === "string" ? owner.Type : void 0);
-  const templates = [...catalog.sources, ...catalog.userDerivedProperties, ...Object.values(catalog.derivedPropertySchemas).flat()].map((entry) => entry.template);
-  const allowedTypes = new Set(templates.filter((value) => Object.hasOwn(value, "type")).map((value) => value.type));
-  const fixed2 = new Set(catalog.sources.map((entry) => entry.template).filter((value) => typeof value.type === "string" && typeof value.label === "string" && !JSON.stringify(value).includes("{{")).map(workflowExpressionReferenceKey));
-  const constants2 = new Set(catalog.sources.map((entry) => entry.template).filter((value) => typeof value.value === "string" && typeof value.label === "string" && !JSON.stringify(value).includes("{{")).map((value) => value.value + "" + value.label));
+  const templates = [...catalog.sources, ...catalog.userDerivedProperties, ...Object.values(catalog.derivedPropertySchemas).flat()].map(function(entry) {
+    return entry.template;
+  });
+  const allowedTypes = new Set(templates.filter(function(value) {
+    return Object.hasOwn(value, "type");
+  }).map(function(value) {
+    return value.type;
+  }));
+  const fixed2 = new Set(catalog.sources.map(function(entry) {
+    return entry.template;
+  }).filter(function(value) {
+    return typeof value.type === "string" && typeof value.label === "string" && !JSON.stringify(value).includes("{{");
+  }).map(workflowExpressionReferenceKey));
+  const constants2 = new Set(catalog.sources.map(function(entry) {
+    return entry.template;
+  }).filter(function(value) {
+    return typeof value.value === "string" && typeof value.label === "string" && !JSON.stringify(value).includes("{{");
+  }).map(function(value) {
+    return value.value + "" + value.label;
+  }));
   const basic = rows4(obj3(last3(frames, "workflow").Variables).basic);
-  const variables6 = new Set(basic.map((value) => workflowExpressionReferenceKey({
-    type: "variable",
-    param: { id: value.id ?? null },
-    label: typeof value.name === "string" && value.name.startsWith("Workflow Variables:") ? value.name : "Workflow Variables:" + (value.name ?? "")
-  })));
-  const users = new Set(basic.filter((value) => value.type === "user").map((value) => value.id));
+  const variables6 = new Set(basic.map(function(value) {
+    return workflowExpressionReferenceKey({
+      type: "variable",
+      param: { id: value.id ?? null },
+      label: typeof value.name === "string" && value.name.startsWith("Workflow Variables:") ? value.name : "Workflow Variables:" + (value.name ?? "")
+    });
+  }));
+  const users = new Set(basic.filter(function(value) {
+    return value.type === "user";
+  }).map(function(value) {
+    return value.id;
+  }));
   const fields2 = [], fieldKeys = /* @__PURE__ */ new Set();
-  for (const frame2 of frames.filter((frame3) => frame3.kind === "datalist"))
+  for (const frame2 of frames.filter(function(frame3) {
+    return frame3.kind === "datalist";
+  }))
     for (const field3 of rows4(alias(obj3(frame2.data), "fields", "Fields"))) {
       const internalName = fieldString(field3, "InternalName", "internalName"), displayName = fieldString(field3, "DisplayName", "displayName"), type2 = fieldString(field3, "Type", "type");
       if (!internalName || !displayName)
@@ -1979,8 +2141,10 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
         fields2.push({ internalName, displayName, type: type2, ...typeof category4 === "string" ? { categoryId: category4 } : {} });
       }
     }
-  const issues = [], issue3 = (code, message) => issues.push({ code, path: "$", message });
-  const checkUsers = (value) => {
+  const issues = [], issue3 = function(code, message) {
+    return issues.push({ code, path: "$", message });
+  };
+  const checkUsers = function(value) {
     const id10 = nested(value);
     if (!id10)
       return;
@@ -1991,7 +2155,7 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
     }
     checkUsers(id10);
   };
-  const checkTask = (value, isNested) => {
+  const checkTask = function(value, isNested) {
     if (value.type === "task" && typeof obj3(value.param).defid !== "string") {
       if (!["MultiAssignmentTask", "CandidateTask"].includes(String(owner.Type)))
         issue3("CURRENT_TASK_CONTEXT_NOT_AVAILABLE", "Current Task Context is available only for expressions owned by a MultiAssignmentTask or CandidateTask node.");
@@ -2038,17 +2202,19 @@ function validateWorkflowExpressionReferences(segments, mode, resources3, frames
 }
 
 // dist/core/domains/workflow/expression-rich-text.js
-var obj4 = (value) => object(value, "richText");
-var string10 = (value) => {
+var obj4 = function(value) {
+  return object(value, "richText");
+};
+var string10 = function(value) {
   requireValue(value === null || typeof value === "string", "ExpressionStringRequired", "richText");
   return value ?? "";
 };
-var array9 = (value) => {
+var array9 = function(value) {
   requireValue(Array.isArray(value), "ExpressionArrayRequired", "richText");
   return value;
 };
 function decodeReferenceOutput(value) {
-  return value.replace(/&(quot|amp|lt|gt);|&#([0-9]+);/g, (entity2, name, number) => {
+  return value.replace(/&(quot|amp|lt|gt);|&#([0-9]+);/g, function(entity2, name, number) {
     if (number !== void 0)
       return String.fromCodePoint(Number(number));
     return { quot: '"', amp: "&", lt: "<", gt: ">" }[name] ?? entity2;
@@ -2058,8 +2224,12 @@ function color(value) {
   if (!value.startsWith("#"))
     return value;
   const parts2 = [value.slice(1, 3), value.slice(3, 5), value.slice(5, 7)];
-  requireValue(parts2.every((part2) => part2.length === 2 && /^[a-f0-9]{2}$/i.test(part2)), "ExpressionColorInvalid", "color");
-  return "rgb(" + parts2.map((part2) => parseInt(part2, 16)).join(", ") + ")";
+  requireValue(parts2.every(function(part2) {
+    return part2.length === 2 && /^[a-f0-9]{2}$/i.test(part2);
+  }), "ExpressionColorInvalid", "color");
+  return "rgb(" + parts2.map(function(part2) {
+    return parseInt(part2, 16);
+  }).join(", ") + ")";
 }
 function markStart(mark) {
   switch (mark.type) {
@@ -2090,7 +2260,7 @@ function markEnd(mark) {
   return typeof mark.type === "string" && Object.hasOwn(tags, mark.type) ? "</" + tags[mark.type] + ">" : "";
 }
 function inlines(children3) {
-  return children3.map((value) => {
+  return children3.map(function(value) {
     const child2 = obj4(value);
     if (child2.type === "lineBreak")
       return "<br>";
@@ -2134,7 +2304,7 @@ function serializeWorkflowExpression(value, expressionMode) {
   assertJson(value);
   const mode = normalizeWorkflowExpressionMode(expressionMode);
   if (mode === "email" && value !== null && typeof value === "object" && !Array.isArray(value))
-    return array9(value.content).map((value2) => {
+    return array9(value.content).map(function(value2) {
       const block = obj4(value2);
       if (block.type === "paragraph")
         return paragraph2(block);
@@ -2142,9 +2312,13 @@ function serializeWorkflowExpression(value, expressionMode) {
         return table(block);
       requireValue(["orderedList", "unorderedList"].includes(string10(block.type)), "ExpressionBlockInvalid", "block");
       const tag = block.type === "orderedList" ? "ol" : "ul";
-      return "<" + tag + ">" + array9(block.items).map((item3) => "<li>" + array9(obj4(item3).children).map((value3) => paragraph2(obj4(value3))).join("") + "</li>").join("") + "</" + tag + ">";
+      return "<" + tag + ">" + array9(block.items).map(function(item3) {
+        return "<li>" + array9(obj4(item3).children).map(function(value3) {
+          return paragraph2(obj4(value3));
+        }).join("") + "</li>";
+      }).join("") + "</" + tag + ">";
     }).join("");
-  const html = array9(value).map((value2) => {
+  const html = array9(value).map(function(value2) {
     const segment = obj4(value2);
     if (segment.type !== "text")
       return serializeWorkflowExpressionReference(segment);
@@ -2155,7 +2329,9 @@ function serializeWorkflowExpression(value, expressionMode) {
 }
 
 // dist/core/domains/workflow/expression-validation.js
-var record34 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var record34 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 function evaluateWorkflowExpressionMode(expressionMode, intent3) {
   assertJson(intent3);
   let mode;
@@ -2181,9 +2357,11 @@ function evaluateWorkflowExpressionMode(expressionMode, intent3) {
 function evaluateWorkflowExpressionMetadata(value) {
   assertJson(value);
   const issues = [];
-  const visit = (value2, path, nested2, param) => {
+  const visit = function(value2, path, nested2, param) {
     if (Array.isArray(value2)) {
-      value2.forEach((value3, index2) => visit(value3, path + "[" + index2 + "]", false, false));
+      value2.forEach(function(value3, index2) {
+        return visit(value3, path + "[" + index2 + "]", false, false);
+      });
       return;
     }
     if (!record34(value2))
@@ -2252,7 +2430,9 @@ var WorkflowExpressionSubmitValidator = class {
         issues = [{
           code: "EXPRESSION_SCHEMA_INVALID",
           path: "$",
-          message: result2.diagnostics.flatMap((detail) => Object.values(detail.errors)).join("; ")
+          message: result2.diagnostics.flatMap(function(detail) {
+            return Object.values(detail.errors);
+          }).join("; ")
         }];
     }
     if (!issues.length && mode === "email")
@@ -2264,7 +2444,9 @@ var WorkflowExpressionSubmitValidator = class {
 };
 
 // dist/core/domains/list/notification-sender.js
-var record35 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var record35 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 function webProperty(value, name) {
   let result2;
   for (const key2 of Object.keys(value))
@@ -2291,47 +2473,63 @@ function matchesMailSetting(value, sender, args) {
   if (success !== void 0 && typeof success !== "boolean" || truncated != null && typeof truncated !== "boolean" || item3 === void 0 || rawItems != null && !Array.isArray(rawItems))
     return false;
   const items = Array.isArray(rawItems) ? rawItems.map(setting) : null;
-  if (items?.some((item4) => item4 === void 0))
+  if (items?.some(function(item4) {
+    return item4 === void 0;
+  }))
     return false;
   if (success !== true || truncated === true)
     return false;
   if (typeof args.id === "string")
     return item3 !== null && item3.id === sender && item3.name !== null && !isBuilderWhitespace(item3.name);
-  if (!items || items.some((item4) => item4 === null))
+  if (!items || items.some(function(item4) {
+    return item4 === null;
+  }))
     return false;
   const limit = args.limit;
   if (typeof limit !== "number" || !Number.isInteger(limit) || limit < -2147483648 || limit > 2147483647 || items.length >= limit && truncated !== false)
     return false;
-  const matches6 = items.filter((item4) => !!item4 && item4.id === sender);
+  const matches6 = items.filter(function(item4) {
+    return !!item4 && item4.id === sender;
+  });
   const match = matches6.length === 1 ? matches6[0] : void 0;
-  return !!match && match.name !== null && !isBuilderWhitespace(match.name) && items.filter((item4) => item4?.name === match.name).length === 1;
+  return !!match && match.name !== null && !isBuilderWhitespace(match.name) && items.filter(function(item4) {
+    return item4?.name === match.name;
+  }).length === 1;
 }
 
 // dist/core/domains/app/custom-service.js
 var CustomServiceValidationError = class extends Error {
 };
-var object20 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var object20 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 function validateCustomServiceVariables(config3) {
   for (const group2 of [config3.params, config3.connections, config3.outputs])
-    if (new Set(group2.map((variable5) => ordinalIgnoreCaseKey(variable5.id))).size !== group2.length)
+    if (new Set(group2.map(function(variable5) {
+      return ordinalIgnoreCaseKey(variable5.id);
+    })).size !== group2.length)
       throw new CustomServiceValidationError("Variable IDs must be unique ignoring case within each group.");
 }
 function findKey(value, name) {
-  return Object.keys(value).find((key2) => ordinalIgnoreCaseKey(key2) === ordinalIgnoreCaseKey(name)) ?? name;
+  return Object.keys(value).find(function(key2) {
+    return ordinalIgnoreCaseKey(key2) === ordinalIgnoreCaseKey(name);
+  }) ?? name;
 }
 function findHostKey(value, name) {
-  return Object.keys(value).reverse().find((key2) => ordinalIgnoreCaseKey(key2) === ordinalIgnoreCaseKey(name)) ?? name;
+  return Object.keys(value).reverse().find(function(key2) {
+    return ordinalIgnoreCaseKey(key2) === ordinalIgnoreCaseKey(name);
+  }) ?? name;
 }
 function variablesFromHost(value) {
   if (!object20(value))
     throw new CustomServiceValidationError("Missing service variable configuration.");
-  const group2 = (name) => {
+  const group2 = function(name) {
     const items = value[findHostKey(value, name)];
     if (items === void 0)
       return [];
     if (!Array.isArray(items))
       throw new CustomServiceValidationError("Invalid service variable configuration.");
-    return items.map((item3) => {
+    return items.map(function(item3) {
       if (!object20(item3))
         throw new CustomServiceValidationError("Invalid service variable configuration.");
       const id10 = item3[findHostKey(item3, "id")], type2 = item3[findHostKey(item3, "type")], desc = item3[findHostKey(item3, "desc")];
@@ -2361,8 +2559,10 @@ function customServiceToHost(value, existing) {
   const root = object20(existing?.DraftConfig) ? structuredClone(existing.DraftConfig) : {};
   for (const name of ["params", "connections", "outputs"]) {
     const key2 = findKey(root, name), previous = root[key2];
-    root[key2] = value.DraftConfig[name].map((variable5) => {
-      const matches6 = Array.isArray(previous) ? previous.filter((item4) => object20(item4) && typeof item4[findKey(item4, "id")] === "string" && ordinalIgnoreCaseKey(item4[findKey(item4, "id")]) === ordinalIgnoreCaseKey(variable5.id)) : [];
+    root[key2] = value.DraftConfig[name].map(function(variable5) {
+      const matches6 = Array.isArray(previous) ? previous.filter(function(item4) {
+        return object20(item4) && typeof item4[findKey(item4, "id")] === "string" && ordinalIgnoreCaseKey(item4[findKey(item4, "id")]) === ordinalIgnoreCaseKey(variable5.id);
+      }) : [];
       if (matches6.length > 1)
         throw new Error("Sequence contains more than one matching element");
       const item3 = matches6[0] && object20(matches6[0]) ? structuredClone(matches6[0]) : {};
@@ -2414,7 +2614,9 @@ var variable4 = { kind: "object", name: "Akmii.AIBuilder.Engine.Context.CustomSe
 var config2 = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Context.CustomServiceDraftConfig",
-  members: ["Params", "Connections", "Outputs"].map((name) => ({ name, jsonName: name.toLowerCase(), type: { kind: "array", element: variable4 }, defaultValue: [] }))
+  members: ["Params", "Connections", "Outputs"].map(function(name) {
+    return { name, jsonName: name.toLowerCase(), type: { kind: "array", element: variable4 }, defaultValue: [] };
+  })
 };
 var hostOptions = Object.freeze({ ...resolveNativeJsonSerializerPolicy("context"), propertyNameCaseInsensitive: true });
 
@@ -2422,8 +2624,16 @@ var hostOptions = Object.freeze({ ...resolveNativeJsonSerializerPolicy("context"
 var PORTAL_SETTINGS_RESOURCE_PATHS = ["schemas/app/service-portal/settings.schema.json", "schemas/app/appearance/schema.json"];
 var PortalBasicConflictError = class extends Error {
 };
-var object21 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var same16 = (a, b) => a === b || a == null && b == null || Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => same16(v, b[i])) || object21(a) && object21(b) && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((key2) => Object.hasOwn(b, key2) && same16(a[key2], b[key2]));
+var object21 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var same16 = function(a, b) {
+  return a === b || a == null && b == null || Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every(function(v, i) {
+    return same16(v, b[i]);
+  }) || object21(a) && object21(b) && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(function(key2) {
+    return Object.hasOwn(b, key2) && same16(a[key2], b[key2]);
+  });
+};
 function portalSettingsChanges(next, before) {
   const result2 = {};
   for (const [key2, value] of Object.entries(next))
@@ -2432,7 +2642,7 @@ function portalSettingsChanges(next, before) {
   return result2;
 }
 function buildCompletePortalSettingsSchema(resources3, referenceRoot = "#") {
-  const read2 = (path) => {
+  const read2 = function(path) {
     const value = JSON.parse(requireFixedResource(resources3, path, "Schema").content);
     if (!object21(value))
       throw new Error("Required Service Portal settings schema must be an object: " + path);
@@ -2446,7 +2656,7 @@ function buildCompletePortalSettingsSchema(resources3, referenceRoot = "#") {
     throw new Error("The shared appearance schema must define $defs.");
   const definitions = {};
   settings3.$defs = definitions;
-  const resolve2 = (node2) => {
+  const resolve2 = function(node2) {
     if (object21(node2)) {
       const path = node2.$ref, prefix4 = "../appearance/schema.json#/$defs/";
       if (typeof path === "string" && (path.startsWith(prefix4) || path.startsWith("#/$defs/"))) {
@@ -2545,7 +2755,7 @@ function mergeCompletePortalSettings(existing, patch) {
   return result2;
 }
 function verifyPortalBasicPatch(approvedBaseline, latest, patch) {
-  const verify = (before, current, desired, path) => {
+  const verify = function(before, current, desired, path) {
     for (const [name, value] of Object.entries(desired)) {
       const original = before?.[name], actual = current?.[name];
       if (same16(actual, original) || same16(actual, value))
@@ -2593,7 +2803,11 @@ function prepareViewLayoutUpdate(input2, resources3) {
   exact(input2.baselineEvidence, ["source", "complete", "contentHash"], [], "baselineEvidence");
   requireValue(["HostRead", "McpRead"].includes(input2.baselineEvidence.source) && input2.baselineEvidence.complete === true && input2.baselineEvidence.contentHash === contentDigest(canonicalJson(baseline)), "BaselineHashMismatch", "baselineEvidence");
   exact(context3, ["fields", "layouts", "viewIndex"], ["appCategory"], "context");
-  requireValue(Array.isArray(context3.fields) && Array.isArray(context3.layouts) && Array.isArray(context3.viewIndex) && context3.layouts.filter((layout2) => layout2.LayoutID === target6.objectId).length === 1 && canonicalJson(context3.layouts.find((layout2) => layout2.LayoutID === target6.objectId)) === canonicalJson(baseline), "IncompleteLayoutContext", "context");
+  requireValue(Array.isArray(context3.fields) && Array.isArray(context3.layouts) && Array.isArray(context3.viewIndex) && context3.layouts.filter(function(layout2) {
+    return layout2.LayoutID === target6.objectId;
+  }).length === 1 && canonicalJson(context3.layouts.find(function(layout2) {
+    return layout2.LayoutID === target6.objectId;
+  })) === canonicalJson(baseline), "IncompleteLayoutContext", "context");
   const schemaPath = nativeLayoutResources(baseline.Type).schema;
   const schema3 = object(JSON.parse(requireFixedResource(resources3, schemaPath, "Schema").content), "layoutMetadata");
   requireValue(schema3.type === baseline.Type, "LayoutMetadataMismatch", schemaPath);
@@ -2620,13 +2834,17 @@ function prepareViewLayoutUpdate(input2, resources3) {
   for (const key2 of ["Read", "Ext2", "Ext3"])
     if (Object.hasOwn(baseline, key2) && !Object.hasOwn(definition, key2))
       definition[key2] = structuredClone(baseline[key2]);
-  const paths2 = Object.keys(definition).filter((key2) => baseline[key2] === void 0 || canonicalJson(definition[key2]) !== canonicalJson(baseline[key2])).map((key2) => "/" + key2);
+  const paths2 = Object.keys(definition).filter(function(key2) {
+    return baseline[key2] === void 0 || canonicalJson(definition[key2]) !== canonicalJson(baseline[key2]);
+  }).map(function(key2) {
+    return "/" + key2;
+  });
   const names3 = /* @__PURE__ */ new Set();
   if (change.kind === "RowColors")
     for (const row of change.rowColors)
       for (const condition of row.conditions)
         names3.add(condition.fieldName.trim());
-  const add = (value) => {
+  const add = function(value) {
     if (typeof value === "string")
       names3.add(value);
     else if (value && !Array.isArray(value) && typeof value === "object" && typeof value.FieldName === "string")
@@ -2655,7 +2873,11 @@ function prepareViewLayoutUpdate(input2, resources3) {
     baseline,
     definition,
     changedPaths: paths2,
-    references: context3.fields.filter((field3) => names3.has(field3.FieldName) && /^[1-9][0-9]*$/.test(field3.FieldID)).map((field3) => ({ id: int64(field3.FieldID), kind: "Field", ownerId: target6.listId })),
+    references: context3.fields.filter(function(field3) {
+      return names3.has(field3.FieldName) && /^[1-9][0-9]*$/.test(field3.FieldID);
+    }).map(function(field3) {
+      return { id: int64(field3.FieldID), kind: "Field", ownerId: target6.listId };
+    }),
     resources: resources3
   });
 }
@@ -2667,7 +2889,7 @@ function compiledNativeFilterValidation(value) {
 }
 function compileNativeFilterOutputSchema(schemaText) {
   const compiler = compileNativeJsonSchemaRaw(schemaText, { assertFormats: false });
-  const validateJson = (valueText) => {
+  const validateJson = function(valueText) {
     const document = new NativeJsonDocument(compiler.evaluateListJson(valueText));
     try {
       const valid = document.rootElement.getProperty("valid").valueKind;
@@ -2684,9 +2906,15 @@ function compileNativeFilterOutputSchema(schemaText) {
 }
 
 // dist/core/domains/list/native-filter-mutation.js
-var fieldName3 = (field3) => "FieldName" in field3 ? field3.FieldName : field3.fieldName;
-var fieldType = (field3) => "Type" in field3 ? field3.Type : field3.type;
-var fieldRules = (field3) => "Rules" in field3 ? field3.Rules : field3.rules;
+var fieldName3 = function(field3) {
+  return "FieldName" in field3 ? field3.FieldName : field3.fieldName;
+};
+var fieldType = function(field3) {
+  return "Type" in field3 ? field3.Type : field3.type;
+};
+var fieldRules = function(field3) {
+  return "Rules" in field3 ? field3.Rules : field3.rules;
+};
 var NativeFilterClarificationError = class extends FilterSourceError {
   candidates;
   constructor(message, candidates2 = null) {
@@ -2698,8 +2926,12 @@ var NativeFilterClarificationError = class extends FilterSourceError {
   }
 };
 var names2 = ["Eq", "Leq", "Geq", "Gt", "Lt", "Neq", "IsNull", "IsNotNull", "StartsWith", "In", "Contains", "Me", "ContainsMe", "", "EndsWith", "", "Between", "NotIn", "NotContains"];
-var semanticCodes = new Map(nativeDataFilterOperatorDefinitions.map(({ label, code }) => [label, code]));
-var codes2 = new Map(nativeDataFilterOperatorDefinitions.map(({ label, code }) => [ordinalIgnoreCaseKey(label), code]));
+var semanticCodes = new Map(nativeDataFilterOperatorDefinitions.map(function({ label, code }) {
+  return [label, code];
+}));
+var codes2 = new Map(nativeDataFilterOperatorDefinitions.map(function({ label, code }) {
+  return [ordinalIgnoreCaseKey(label), code];
+}));
 for (let i = 0; i < names2.length; i++)
   if (names2[i]) {
     codes2.set(ordinalIgnoreCaseKey(names2[i]), String(i));
@@ -2736,7 +2968,9 @@ function operator(name, options) {
   const semantic2 = p.TryGetOrdinalIgnoreCase(semanticCodes, name);
   if (semantic2.Found)
     return semantic2.Value;
-  const index2 = names2.findIndex((value) => value.length > 0 && p.EqualsOrdinalIgnoreCase(value, name));
+  const index2 = names2.findIndex(function(value) {
+    return value.length > 0 && p.EqualsOrdinalIgnoreCase(value, name);
+  });
   if (index2 >= 0)
     return p.FormatInt32Invariant(index2);
   const parsed = p.TryParseInt32CurrentCulture(name);
@@ -2764,7 +2998,9 @@ function remove(list5, node2, options) {
       list5.splice(index2, 1);
   }
 }
-var isGroup = (node2) => (node2.Conditions?.length ?? 0) > 0;
+var isGroup = function(node2) {
+  return (node2.Conditions?.length ?? 0) > 0;
+};
 function* enumerate2(nodes2) {
   for (const node2 of nodes2) {
     if (node2 === null)
@@ -2783,7 +3019,7 @@ function hasText(value) {
 function normalizeFieldType(type2, environment, primitives) {
   if (type2 === null)
     throw new NativeFilterNullReferenceError();
-  const lower = primitives !== void 0 ? primitives.LowerInvariant(type2) : type2.split("").map((character) => {
+  const lower = primitives !== void 0 ? primitives.LowerInvariant(type2) : type2.split("").map(function(character) {
     const code = character.charCodeAt(0);
     if (code < 128)
       return code >= 65 && code <= 90 ? String.fromCharCode(code + 32) : character;
@@ -2880,7 +3116,7 @@ function setValue2(node2, value, formulaRef, options) {
     argument("A static value is required.");
   if (options.fields !== null && options.fields !== void 0) {
     const field3 = fieldFor2(node2.Left, options.fields), kind3 = category3(field3, options.dateEnvironment, options.sourcePrimitives);
-    const check = (scalar4) => {
+    const check = function(scalar4) {
       if (kind3 === "number" && (scalar4.valueKind !== "Number" || !finiteElement(scalar4, options)) || kind3 === "boolean" && !["True", "False"].includes(scalar4.valueKind) || ["string", "datetime"].includes(kind3) && scalar4.valueKind !== "String")
         argument("Static input for '".concat(fieldName3(field3) ?? "", "' must be ").concat(kind3, "; supply a typed value before storage serialization."));
     };
@@ -2910,7 +3146,9 @@ function setValue2(node2, value, formulaRef, options) {
 }
 function update(node2, set2, options) {
   const allowed2 = ["fieldName", "operator", "value", "formulaRef", "pre"];
-  if (anyNativeListSequence(set2.enumerateObject(), (property2) => !allowed2.includes(property2.name)))
+  if (anyNativeListSequence(set2.enumerateObject(), function(property2) {
+    return !allowed2.includes(property2.name);
+  }))
     argument("set contains unsupported fields; use semantic fieldName/operator/value/formulaRef/pre.");
   const field3 = set2.tryGetProperty("fieldName");
   if (field3)
@@ -3024,20 +3262,26 @@ function applyNativeFilterCore(current, plan, options, outputValidation) {
   notNull(plan.Conditions, "plan.Conditions");
   notNull(plan.Changes, "plan.Changes");
   if (plan.Unresolved.length)
-    clarification(plan.Unresolved.map((value) => value ?? "").join("; "));
+    clarification(plan.Unresolved.map(function(value) {
+      return value ?? "";
+    }).join("; "));
   const normalized2 = current === null || current.valueKind === "Null" ? { nodes: [], json: null, allocatedKeys: [] } : normalizeNativeFilterCurrentElement(current, options.fixedKeys, options.sourcePrimitives?.NewGuidString.bind(options.sourcePrimitives), options.nodeCodec, options.sourcePrimitives?.TryParseGuidCanonical.bind(options.sourcePrimitives));
   let nodes2 = normalized2.json === null ? [] : (options.nodeCodec === void 0 ? readNativeFilterNodesJson(normalized2.json) : options.nodeCodec.ReadNodes(normalized2.json)) ?? argument("Existing filter must be an array or null.");
-  const allocatedKeys = [...normalized2.allocatedKeys], originalGroups = new Set(nodes2.filter((node2) => node2 !== null && isGroup(node2)).map((node2) => node2.Key));
-  const nextKey = () => {
+  const allocatedKeys = [...normalized2.allocatedKeys], originalGroups = new Set(nodes2.filter(function(node2) {
+    return node2 !== null && isGroup(node2);
+  }).map(function(node2) {
+    return node2.Key;
+  }));
+  const nextKey = function() {
     const key2 = options.sourcePrimitives?.NewGuidString() ?? options.fixedKeys[allocatedKeys.length];
     requireValue(typeof key2 === "string", "FixedKeysExhausted", "fixedKeys");
     allocatedKeys.push(key2);
     return key2;
   };
-  const build = (inputs, depth) => {
+  const build = function(inputs, depth) {
     if (inputs.length > 50)
       argument("At most 50 conditions per level are supported.");
-    return inputs.map((input2) => {
+    return inputs.map(function(input2) {
       if (input2 === null)
         argument("A semantic condition cannot be null.");
       const node2 = { Key: nextKey(), Pre: input2.Pre, Left: null, Op: null, Right: null, ShowCus: null, Conditions: null, Extra: null };
@@ -3087,11 +3331,15 @@ function applyNativeFilterCore(current, plan, options, outputValidation) {
         if (change === null || change.Match === null)
           argument("Each change requires a match object.");
         const match = { ...change.Match, Left: resolveLookup(change.Match.Left, options) };
-        const found = [...filterSequence(enumerate2(nodes2), (item3) => matches5(item3.node, item3.group, indexOf(item3.list, item3.node, options), match, options))];
+        const found = [...filterSequence(enumerate2(nodes2), function(item3) {
+          return matches5(item3.node, item3.group, indexOf(item3.list, item3.node, options), match, options);
+        })];
         if (!found.length)
           clarification("No matching filter condition was found.");
         if (found.length > 1 && !(operation === "delete" && change.All))
-          clarification("Multiple filter conditions match; specify a key.", found.map((item3) => item3.node));
+          clarification("Multiple filter conditions match; specify a key.", found.map(function(item3) {
+            return item3.node;
+          }));
         for (const item3 of found) {
           if (operation === "delete") {
             remove(item3.list, item3.node, options);
@@ -3100,7 +3348,7 @@ function applyNativeFilterCore(current, plan, options, outputValidation) {
           if (operation === "move") {
             let target6 = nodes2;
             if (change.GroupKey !== null) {
-              const groups = [...filterSequence(nodes2, (node2) => {
+              const groups = [...filterSequence(nodes2, function(node2) {
                 if (node2 === null)
                   throw new NativeFilterNullReferenceError();
                 return node2.Key === change.GroupKey && isGroup(node2);
@@ -3164,7 +3412,7 @@ function applyNativeFilterCore(current, plan, options, outputValidation) {
   return { nodes: nodes2, json: json6, allocatedKeys };
 }
 function applyNativeFilterRawSchema(current, plan, options) {
-  return applyNativeFilterCore(current, plan, options, () => {
+  return applyNativeFilterCore(current, plan, options, function() {
     const validateSchema = compiledNativeFilterValidation(options.outputSchema);
     requireValue(validateSchema, "DependencyIncomplete", "filterOutputSchema");
     return validateSchema;
@@ -3227,7 +3475,9 @@ var item2 = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Filter.FilterMetadataContext+QueryItem",
   constructorParameters: true,
-  members: ["Id", "CategoryId", "Name", "Code"].map((name) => ({ name, type: text10 }))
+  members: ["Id", "CategoryId", "Name", "Code"].map(function(name) {
+    return { name, type: text10 };
+  })
 };
 var response = {
   kind: "object",
@@ -3240,12 +3490,14 @@ var response = {
     { name: "Items", type: { kind: "array", element: item2 } }
   ]
 };
-var readText = (node2, key2) => {
+var readText = function(node2, key2) {
   const value = node2.tryGetProperty(key2);
   return value?.valueKind === "String" ? value.getString() : null;
 };
 function readNativeFilterCheckpointMetadata(checkpoint, listId, source2, categoryId, listSetId) {
-  const contents = checkpoint.Messages.flatMap((message) => message.Contents), calls = /* @__PURE__ */ new Map();
+  const contents = checkpoint.Messages.flatMap(function(message) {
+    return message.Contents;
+  }), calls = /* @__PURE__ */ new Map();
   for (const content of contents)
     if (content.Kind === "FunctionCall" && content.Name === "execute_tool" && content.Arguments !== null)
       calls.set(content.CallId, content);
@@ -3295,19 +3547,27 @@ function readNativeFilterCheckpointMetadata(checkpoint, listId, source2, categor
       throw error2;
     }
     const items = parsed?.Items;
-    if (parsed?.Success !== true || parsed.Truncated !== false || items == null || parsed.TotalCount !== items.length || items.some((value) => value === null || value.CategoryId !== categoryId))
+    if (parsed?.Success !== true || parsed.Truncated !== false || items == null || parsed.TotalCount !== items.length || items.some(function(value) {
+      return value === null || value.CategoryId !== categoryId;
+    }))
       continue;
-    return { ListId: listId, Source: source2, CategoryId: categoryId, Items: items.map((value) => ({ Id: value.Id, Name: value.Name, Code: value.Code })), Name: null };
+    return { ListId: listId, Source: source2, CategoryId: categoryId, Items: items.map(function(value) {
+      return { Id: value.Id, Name: value.Name, Code: value.Code };
+    }), Name: null };
   }
   return null;
 }
 
 // dist/core/domains/list/native-data-filter-configuration.js
-var codes3 = new Map(nativeDataFilterOperatorDefinitions.map(({ label, code }) => [label, code]));
+var codes3 = new Map(nativeDataFilterOperatorDefinitions.map(function({ label, code }) {
+  return [label, code];
+}));
 
 // dist/core/domains/workflow/native-direct-formula.js
 var nativeDirectFormulaResourceScopes = Object.freeze(["workflow"]);
-var referenceType = { kind: "object", name: "System.Object", members: ["type", "exprType", "valueType", "prop", "id", "name"].map((name) => ({ name, type: { kind: "string", nullable: true } })) };
+var referenceType = { kind: "object", name: "System.Object", members: ["type", "exprType", "valueType", "prop", "id", "name"].map(function(name) {
+  return { name, type: { kind: "string", nullable: true } };
+}) };
 
 // dist/core/native-delegated-intent.js
 function findNativeDelegatedPlanIntent(value, taskKey) {
@@ -3401,7 +3661,9 @@ var sourceNamespace2 = "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.";
 var string11 = { kind: "string" };
 var boolean4 = { kind: "boolean" };
 var int325 = { kind: "int32" };
-var member5 = (name, type2, defaultValue2) => ({ name, type: type2, ...defaultValue2 === void 0 ? {} : { defaultValue: defaultValue2 } });
+var member5 = function(name, type2, defaultValue2) {
+  return { name, type: type2, ...defaultValue2 === void 0 ? {} : { defaultValue: defaultValue2 } };
+};
 var target4 = {
   kind: "object",
   name: sourceNamespace2 + "FormControlAddTarget",
@@ -3490,13 +3752,15 @@ function allowNativeObjectSchemaAdditionalProperties(schema3) {
 
 // dist/core/embedded-schema-native.js
 var schemaFix2 = "The validator resource schema must be corrected; this is not necessarily caused by the generated form value.";
-var invalid7 = (message) => [{
-  code: "EMBEDDED_SCHEMA_INVALID",
-  instancePointer: "",
-  message,
-  schemaPointer: null,
-  suggestedFix: schemaFix2
-}];
+var invalid7 = function(message) {
+  return [{
+    code: "EMBEDDED_SCHEMA_INVALID",
+    instancePointer: "",
+    message,
+    schemaPointer: null,
+    suggestedFix: schemaFix2
+  }];
+};
 function evaluateNativeEmbeddedSchema(schemaText, value, options) {
   try {
     const schema3 = NativeJsonDomNode.parse(schemaText, void 0, {}, options.hashContext);
@@ -3568,14 +3832,18 @@ var optionType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.HostServices.FilterMetadataOption",
   constructorParameters: true,
-  members: ["Id", "Name", "Code"].map((name) => ({ name, type: text11 }))
+  members: ["Id", "Name", "Code"].map(function(name) {
+    return { name, type: text11 };
+  })
 };
 var categoryType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.HostServices.FilterMetadataCategory",
   constructorParameters: true,
   members: [
-    ...["ListId", "Source", "CategoryId"].map((name) => ({ name, type: text11 })),
+    ...["ListId", "Source", "CategoryId"].map(function(name) {
+      return { name, type: text11 };
+    }),
     { name: "Items", type: { kind: "array", element: optionType } },
     { name: "Name", type: text11 }
   ]
@@ -3626,10 +3894,14 @@ function* leaves(nodes2) {
 }
 function resolveNativeFilterMetadataOption(category4, value) {
   const items = sourceSequence(notNull2(category4).Items);
-  const exact6 = single3(items, (item3) => notNull2(item3).Id === value);
+  const exact6 = single3(items, function(item3) {
+    return notNull2(item3).Id === value;
+  });
   if (exact6 !== null)
     return exact6;
-  const matches6 = items.filter((item3) => notNull2(item3).Name === value || notNull2(item3).Code === value);
+  const matches6 = items.filter(function(item3) {
+    return notNull2(item3).Name === value || notNull2(item3).Code === value;
+  });
   if (matches6.length === 1)
     return notNull2(matches6[0]);
   throw new NativeFilterClarificationError("Metadata option '".concat(value ?? "", "' is missing or ambiguous in category '").concat(category4.CategoryId ?? "", "'."));
@@ -3639,9 +3911,15 @@ function resolveNativeFilterMetadata(filter2, contracts, currentFilter = null, h
     return filter2.getRawText();
   const nodes2 = rootArray(filter2.getRawText(), hashContext), existing = currentFilter?.valueKind === "Array" ? [...leaves(rootArray(currentFilter.getRawText(), hashContext))] : [];
   for (const node2 of leaves(nodes2)) {
-    if (existing.some((previous) => ["key", "left", "op", "showCus", "right"].every((key2) => NativeJsonDomNode.deepEquals(previous.get(key2), node2.get(key2)))))
+    if (existing.some(function(previous) {
+      return ["key", "left", "op", "showCus", "right"].every(function(key2) {
+        return NativeJsonDomNode.deepEquals(previous.get(key2), node2.get(key2));
+      });
+    }))
       continue;
-    const contract3 = single3(contracts, (item3) => notNull2(item3).FieldName === (node2.get("left")?.getValue("System.String") ?? null));
+    const contract3 = single3(contracts, function(item3) {
+      return notNull2(item3).FieldName === (node2.get("left")?.getValue("System.String") ?? null);
+    });
     if (contract3 === null)
       continue;
     const marker2 = node2.get("showCus");

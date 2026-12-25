@@ -1,13 +1,14 @@
-import "./chunk-DRNITYI6-part10.js";
-import { nativeDataListMetadataJsonTypes, normalizeNativeDataListFieldRules, nativeListObject, nativeDataListFieldDefinitionJsonType, nativeListEnumerable, mapNativeListSequence, concatNativeListSequence, anyNativeListSequence, filterSequence, nativeDataListInfoDefinitionJsonType } from "./chunk-DRNITYI6-part9.js";
-import { nativeFilterPlanJsonType, nativeFilterJsonOptions, LAYOUT_CONTRACTS } from "./chunk-DRNITYI6-part7.js";
-import { nativeFilterFieldContractJsonType, resolveNativeLookupFieldName, NativeFilterClarificationError, nativeFilterOperator, tryParseNativeCurrentCultureInt32, nativeAIJsonStorageOptions, evaluateNativeEmbeddedSchema, nativePermissionJsonTypes, withNativeAkAgentDefinition, nativeDataListLayoutDefinitionJsonType } from "./chunk-DRNITYI6-part10.js";
-import { deserializeNativeJson, NativeJsonDomNode, NativeJsonDomObject, NativeJsonDomArray, NativeJsonDomValue, nativeJsonDomTypes, serializeNativeJson, NativeJsonSerializerError, resolveNativeJsonSerializerPolicy, nativeFormFindById, nativeFormDomView, NativeJsonDictionary, serializeNativeFormDefinition } from "./chunk-DRNITYI6-part6.js";
-import { NativeJsonElement, isBuilderWhitespace, NativeJsonValueError, ordinalIgnoreCaseKey, NativeChildRuntimeError, trimBuilderWhitespace, nativeJsonRethrowableExceptionSource, nativeJsonAssemblyExceptionSource } from "./chunk-DRNITYI6-part2.js";
-import { NativeFilterNullReferenceError, isAkAgentComponentKind } from "./chunk-DRNITYI6-part4.js";
-import { __template } from "./chunk-DRNITYI6-part0.js";
-import { nativeWorkflowVariablesJsonType, nativeFormulaListFieldContextFrameJsonType } from "./chunk-DRNITYI6-part8.js";
-import { canonicalFormControlType } from "./chunk-DRNITYI6-part5.js";
+import "./chunk-POUN2SRS-part10.js";
+import { nativeDataListMetadataJsonTypes, normalizeNativeDataListFieldRules, nativeListObject, nativeDataListFieldDefinitionJsonType, nativeListEnumerable, mapNativeListSequence, concatNativeListSequence, anyNativeListSequence, filterSequence, nativeDataListInfoDefinitionJsonType } from "./chunk-POUN2SRS-part9.js";
+import { nativeFilterPlanJsonType, nativeFilterJsonOptions, LAYOUT_CONTRACTS, nativeWorkflowVariablesJsonType, nativeFormulaListFieldContextFrameJsonType } from "./chunk-POUN2SRS-part7.js";
+import { nativeFilterFieldContractJsonType, resolveNativeLookupFieldName, NativeFilterClarificationError, nativeFilterOperator, tryParseNativeCurrentCultureInt32, nativeAIJsonStorageOptions, evaluateNativeEmbeddedSchema, nativePermissionJsonTypes, withNativeAkAgentDefinition, nativeDataListLayoutDefinitionJsonType } from "./chunk-POUN2SRS-part10.js";
+import { deserializeNativeJson, serializeNativeJson, NativeJsonSerializerError, resolveNativeJsonSerializerPolicy, canonicalFormControlType, NativeJsonDictionary } from "./chunk-POUN2SRS-part5.js";
+import { NativeJsonDomNode, NativeJsonDomObject, NativeJsonDomArray, NativeJsonDomValue, nativeJsonDomTypes, nativeFormFindById, nativeFormDomView, serializeNativeFormDefinition } from "./chunk-POUN2SRS-part6.js";
+import { NativeJsonElement, NativeChildRuntimeError } from "./chunk-POUN2SRS-part2.js";
+import { NativeFilterNullReferenceError } from "./chunk-POUN2SRS-part4.js";
+import { isBuilderWhitespace, NativeJsonValueError, ordinalIgnoreCaseKey, trimBuilderWhitespace, nativeJsonRethrowableExceptionSource, nativeJsonAssemblyExceptionSource } from "./chunk-POUN2SRS-part1.js";
+import { __template } from "./chunk-POUN2SRS-part0.js";
+import { isAkAgentComponentKind } from "./chunk-POUN2SRS-part3.js";
 
 
 // dist/core/domains/list/native-filter-configure.js
@@ -24,7 +25,9 @@ var stateType2 = {
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Filter.FilterConfigureState",
   constructorParameters: true,
   members: [
-    ...["Kind", "Path", "Mode", "ControlType"].map((name) => ({ name, type: nullableText })),
+    ...["Kind", "Path", "Mode", "ControlType"].map(function(name) {
+      return { name, type: nullableText };
+    }),
     { name: "CurrentFilter", type: { kind: "json-element" } },
     { name: "Fields", type: fieldsType },
     { name: "Legacy", type: { kind: "boolean" }, defaultValue: false },
@@ -44,7 +47,7 @@ function readNativeFilterConfigureState(element14) {
 }
 function normalizeNativeLookupFilterFields(input2, fields2, hashContext, strict = false, listId = null) {
   const root = NativeJsonDomNode.parse(input2.getRawText(), void 0, {}, hashContext).asArray();
-  const visit = (array11) => {
+  const visit = function(array11) {
     for (const node2 of array11) {
       if (!(node2 instanceof NativeJsonDomObject))
         continue;
@@ -66,12 +69,12 @@ function normalizeNativeLookupFilterFields(input2, fields2, hashContext, strict 
   visit(root);
   return new NativeJsonElement(root.toJsonString());
 }
-var nonnull = (value) => {
+var nonnull = function(value) {
   if (value === null)
     throw new NativeFilterNullReferenceError();
   return value;
 };
-var readString3 = (node2, key2) => {
+var readString3 = function(node2, key2) {
   const value = node2.tryGetProperty(key2);
   return value?.valueKind === "String" ? value.getString() : null;
 };
@@ -105,15 +108,15 @@ function resolveSourceType(field3) {
 function nativeFilterSourceFields(source2) {
   if (source2.Fields == null)
     throw new NativeJsonValueError("ArgumentNullException", "Value cannot be null. (Parameter 'source')", void 0, "source");
-  return source2.Fields.map((value) => {
+  return source2.Fields.map(function(value) {
     const field3 = nonnull(value);
     return fieldMetadata("", field3.FieldName, field3.InternalName ?? field3.FieldName, resolveSourceType(field3), field3.DisplayName ?? field3.FieldName, false, false, field3.Rules.clone());
   });
 }
-var nativeFilterScopeFields = (fields2) => {
+var nativeFilterScopeFields = function(fields2) {
   if (fields2 == null)
     throw new NativeJsonValueError("ArgumentNullException", "Value cannot be null. (Parameter 'source')", void 0, "source");
-  return fields2.map((value) => {
+  return fields2.map(function(value) {
     const field3 = nonnull(value);
     return fieldMetadata(field3.FieldId, field3.FieldName, field3.InternalName, field3.Type, field3.DisplayName, field3.IsUnique, field3.IsSystem, field3.Rules);
   });
@@ -136,7 +139,9 @@ function readNativeFilterTrustedControlFields(intent3) {
 }
 function containsNativeFilterFormulaRequirement(element14) {
   if (element14.valueKind === "Object")
-    return [...element14.enumerateObject()].some((property2) => property2.name === "formulaRequirement" || property2.name === "formulaRef" || containsNativeFilterFormulaRequirement(property2.value));
+    return [...element14.enumerateObject()].some(function(property2) {
+      return property2.name === "formulaRequirement" || property2.name === "formulaRef" || containsNativeFilterFormulaRequirement(property2.value);
+    });
   return element14.valueKind === "Array" && [...element14.enumerateArray()].some(containsNativeFilterFormulaRequirement);
 }
 function normalizeNativeFilterPlanRequirement(requirement, { hashContext }) {
@@ -216,27 +221,33 @@ function collectNativeFilterFormulaFunctions(expression) {
 }
 
 // dist/core/domains/list/native-filter-target.js
-var argument2 = (message, parameter) => {
+var argument2 = function(message, parameter) {
   throw new NativeJsonValueError("ArgumentException", message, void 0, parameter);
 };
-var nonnull2 = (value) => {
+var nonnull2 = function(value) {
   if (value === null)
     throw new NativeFilterNullReferenceError();
   return value;
 };
-var at5 = (node2, keys) => {
+var at5 = function(node2, keys) {
   for (const key2 of keys)
     node2 = node2?.get(key2) ?? null;
   return node2;
 };
-var string12 = (node2) => node2?.getValue("System.String") ?? null;
+var string12 = function(node2) {
+  return node2?.getValue("System.String") ?? null;
+};
 function pointerParts2(pointer2) {
   if (pointer2 == null || isBuilderWhitespace(pointer2) || !pointer2.startsWith("/"))
     argument2("'".concat(pointer2 ?? "", "' is not a valid non-root JSON Pointer. (Parameter 'pointer')"), "pointer");
   const parts2 = pointer2.split("/").slice(1);
-  if (parts2.length === 0 || parts2.some((value) => value.length === 0))
+  if (parts2.length === 0 || parts2.some(function(value) {
+    return value.length === 0;
+  }))
     argument2("'".concat(pointer2, "' is not a valid non-root JSON Pointer. (Parameter 'pointer')"), "pointer");
-  return parts2.map((value) => value.replaceAll("~1", "/").replaceAll("~0", "~"));
+  return parts2.map(function(value) {
+    return value.replaceAll("~1", "/").replaceAll("~0", "~");
+  });
 }
 var NativeFilterTarget = class {
   Root;
@@ -310,7 +321,13 @@ function routeNativeFilterTarget(path, definition, knowledge, hashContext, tryPa
   }
   if (!(current instanceof NativeJsonDomObject))
     argument2("A Filter must be an object property.");
-  const parent = current, reversed = [...candidates2].reverse(), owner = reversed.find((value) => ["attrs", "properties", "exts", "Rules"].some((key2) => value.get(key2) instanceof NativeJsonDomObject) || value.containsKey("LayoutView")) ?? reversed.find((value) => value.get("type") instanceof NativeJsonDomValue || value.get("Type") instanceof NativeJsonDomValue || value.get("stencil") instanceof NativeJsonDomObject || value.containsKey("LayoutView")) ?? (root instanceof NativeJsonDomObject ? root : parent), typeNode = owner.get("type"), typeResult = typeNode instanceof NativeJsonDomValue ? typeNode.tryGetValue("System.String") : null, fieldTypeNode = owner.get("Type"), fieldType2 = fieldTypeNode instanceof NativeJsonDomValue ? fieldTypeNode.tryGetValue("System.String") : null, type2 = string12(at5(owner, ["stencil", "id"])) ?? (typeResult?.success ? typeResult.value : null) ?? (fieldType2?.success && fieldType2.value === "lookup" && owner.get("Rules") === parent ? "lookup" : null) ?? (owner.containsKey("LayoutView") ? "list-layout" : "filter");
+  const parent = current, reversed = [...candidates2].reverse(), owner = reversed.find(function(value) {
+    return ["attrs", "properties", "exts", "Rules"].some(function(key2) {
+      return value.get(key2) instanceof NativeJsonDomObject;
+    }) || value.containsKey("LayoutView");
+  }) ?? reversed.find(function(value) {
+    return value.get("type") instanceof NativeJsonDomValue || value.get("Type") instanceof NativeJsonDomValue || value.get("stencil") instanceof NativeJsonDomObject || value.containsKey("LayoutView");
+  }) ?? (root instanceof NativeJsonDomObject ? root : parent), typeNode = owner.get("type"), typeResult = typeNode instanceof NativeJsonDomValue ? typeNode.tryGetValue("System.String") : null, fieldTypeNode = owner.get("Type"), fieldType2 = fieldTypeNode instanceof NativeJsonDomValue ? fieldTypeNode.tryGetValue("System.String") : null, type2 = string12(at5(owner, ["stencil", "id"])) ?? (typeResult?.success ? typeResult.value : null) ?? (fieldType2?.success && fieldType2.value === "lookup" && owner.get("Rules") === parent ? "lookup" : null) ?? (owner.containsKey("LayoutView") ? "list-layout" : "filter");
   return new NativeFilterTarget(root, parent, parts2[parts2.length - 1], owner, type2, hashContext);
 }
 
@@ -354,7 +371,9 @@ var completeNativeAkAgentComponentBatchInputSchema = String.raw(_a2 || (_a2 = __
 function invalidPointer(pointer2, read2) {
   throw new NativeChildRuntimeError("ArgumentException", "'".concat(pointer2 ?? "", "' is not a valid ").concat(read2 ? "" : "non-root ", "JSON Pointer. (Parameter 'pointer')"), null, "pointer");
 }
-var decode = (segment) => segment.replace(/~1/g, "/").replace(/~0/g, "~");
+var decode = function(segment) {
+  return segment.replace(/~1/g, "/").replace(/~0/g, "~");
+};
 function invalidData(message) {
   throw new NativeChildRuntimeError("InvalidDataException", message);
 }
@@ -366,7 +385,9 @@ var NativeFormJsonPointer = class {
     if (pointer2 === null || isBuilderWhitespace(pointer2) || !pointer2.startsWith("/"))
       invalidPointer(pointer2, false);
     const segments = pointer2.split("/").slice(1);
-    if (segments.length === 0 || segments.some((segment) => segment.length === 0))
+    if (segments.length === 0 || segments.some(function(segment) {
+      return segment.length === 0;
+    }))
       invalidPointer(pointer2, false);
     return segments.map(decode);
   }
@@ -379,7 +400,9 @@ var NativeFormJsonPointer = class {
       return [];
     if (!pointer2.startsWith("/"))
       invalidPointer(pointer2, true);
-    return pointer2.split("/").filter((segment) => segment.length > 0).map(decode);
+    return pointer2.split("/").filter(function(segment) {
+      return segment.length > 0;
+    }).map(decode);
   }
   static Get(target6, pointer2, currentCulture) {
     if (pointer2 === null || pointer2.length === 0)
@@ -447,7 +470,11 @@ function parseNativeWorkflowFormLocationSegments(location) {
   if (nativeListObject(location).startsWith("#"))
     location = location.slice(1);
   if (location.startsWith("/"))
-    return location.split("/").filter((segment) => segment.length > 0).map((segment) => segment.replace(/~1/g, "/").replace(/~0/g, "~"));
+    return location.split("/").filter(function(segment) {
+      return segment.length > 0;
+    }).map(function(segment) {
+      return segment.replace(/~1/g, "/").replace(/~0/g, "~");
+    });
   const segments = [];
   let index2 = location.startsWith("$") ? 1 : 0;
   while (index2 < location.length) {
@@ -477,7 +504,9 @@ function parseNativeWorkflowFormLocationSegments(location) {
 function appendNativeWorkflowFormJsonPointer(path, pointer2, currentCulture) {
   if (pointer2 === null || pointer2.length === 0)
     return path;
-  return (path ?? "") + parseNativeWorkflowFormLocationSegments(pointer2).map((segment) => tryParseNativeCurrentCultureInt32(segment, currentCulture) !== null ? "[".concat(segment, "]") : nativeWorkflowFormJsonPath("", segment)).join("");
+  return (path ?? "") + parseNativeWorkflowFormLocationSegments(pointer2).map(function(segment) {
+    return tryParseNativeCurrentCultureInt32(segment, currentCulture) !== null ? "[".concat(segment, "]") : nativeWorkflowFormJsonPath("", segment);
+  }).join("");
 }
 var NativeWorkflowFormPropertyValidator = class {
   Operations;
@@ -519,7 +548,9 @@ var NativeWorkflowFormPropertyValidator = class {
             yield ["[".concat(index2 - 1, "]"), item3];
           }
         })();
-      } else if (value instanceof NativeJsonDomObject && value.count > 0 && [...value].every(([key2]) => key2 === "1" || key2 === "2" || key2 === "3")) {
+      } else if (value instanceof NativeJsonDomObject && value.count > 0 && [...value].every(function([key2]) {
+        return key2 === "1" || key2 === "2" || key2 === "3";
+      })) {
         slots = (function* () {
           for (const [key2, item3] of value)
             yield ["['".concat(key2, "']"), item3];
@@ -724,14 +755,20 @@ function tryCreateNativeWorkflowFormContextFrame(definition) {
   if (title === null)
     throw new NativeChildRuntimeError("AIExecutionStateException", "Workflow Form Context Frame definition title must be a non-empty string.", "AI_EXECUTION_INVALID_STATE");
   const type2 = getInt32(definition.getProperty("type"));
-  if (!frameEnum.fields.some((field3) => field3.value === BigInt(type2)))
+  if (!frameEnum.fields.some(function(field3) {
+    return field3.value === BigInt(type2);
+  }))
     throw new NativeChildRuntimeError("AIExecutionStateException", "Workflow Form Context Frame type '".concat(type2, "' is not supported."), "AI_EXECUTION_INVALID_STATE");
   return { Id: trimBuilderWhitespace(idText), Title: trimBuilderWhitespace(title), Type: type2 };
 }
 
 // dist/core/domains/list/native-layout-contract.js
-var setting2 = (Type, values3 = {}) => ({ Type, Properties: null, RequiredProperties: null, AllowedIntegerValues: null, AllowedStringValues: null, DefaultValue: null, ...values3 });
-var set = (...values3) => new Set(values3);
+var setting2 = function(Type, values3 = {}) {
+  return { Type, Properties: null, RequiredProperties: null, AllowedIntegerValues: null, AllowedStringValues: null, DefaultValue: null, ...values3 };
+};
+var set = function(...values3) {
+  return new Set(values3);
+};
 var nativeDataListNewsOtherFieldNames = set("CreatedBy", "Created", "Modified", "ModifiedBy");
 var settings2 = /* @__PURE__ */ new Map([
   [100, /* @__PURE__ */ new Map([["Columns", setting2("object", { Properties: set("StartTime", "EndTime", "Title", "Description"), RequiredProperties: set("StartTime", "EndTime", "Title") })], ["Scope", setting2("integer", { AllowedIntegerValues: /* @__PURE__ */ new Set([2, 4, 8]) })]])],
@@ -739,11 +776,21 @@ var settings2 = /* @__PURE__ */ new Map([
   [998, /* @__PURE__ */ new Map([["Columns", setting2("integer", { DefaultValue: 2 })]])],
   [105, /* @__PURE__ */ new Map([["Scope", setting2("string", { AllowedStringValues: set("weeks", "month", "quarter", "year"), DefaultValue: "month" })]])]
 ]);
-var viewProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(([type2, value]) => [Number(type2), new Set(value.view)]));
-var extProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(([type2, value]) => [Number(type2), new Set(value.ext)]));
-var requiredViewProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(([type2, value]) => [Number(type2), new Set(value.requiredView)]));
-var requiredExtProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(([type2, value]) => [Number(type2), new Set(value.requiredExt)]));
-var resources2 = new Map(Object.entries(LAYOUT_CONTRACTS).map(([type2, value]) => [Number(type2), value]));
+var viewProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(function([type2, value]) {
+  return [Number(type2), new Set(value.view)];
+}));
+var extProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(function([type2, value]) {
+  return [Number(type2), new Set(value.ext)];
+}));
+var requiredViewProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(function([type2, value]) {
+  return [Number(type2), new Set(value.requiredView)];
+}));
+var requiredExtProperties = new Map(Object.entries(LAYOUT_CONTRACTS).map(function([type2, value]) {
+  return [Number(type2), new Set(value.requiredExt)];
+}));
+var resources2 = new Map(Object.entries(LAYOUT_CONTRACTS).map(function([type2, value]) {
+  return [Number(type2), value];
+}));
 
 // dist/core/domains/form/native-init-support.js
 function invalidData2(message) {
@@ -810,14 +857,18 @@ var elements = { kind: "array", element: element3 };
 var nativeScheduledWorkflowSettingsJsonType = { kind: "object", name: ns4 + "ScheduledWorkflowSettings", members: [
   { name: "TimeZone", jsonName: "TimeZone", type: string14, required: true },
   { name: "Times", jsonName: "Times", type: { kind: "array", element: string14 }, required: true },
-  ...["StartDate", "EndDate", "Frequency"].map((name) => ({ name, jsonName: name, type: string14, required: true })),
+  ...["StartDate", "EndDate", "Frequency"].map(function(name) {
+    return { name, jsonName: name, type: string14, required: true };
+  }),
   { name: "Interval", jsonName: "Interval", type: int2 },
   { name: "Values", jsonName: "Values", type: { kind: "array", element: string14 }, ignore: "null" },
   { name: "IsWorkday", jsonName: "IsWorkday", type: { kind: "boolean" } }
 ] };
 var nativeWorkflowNoRuleInfoJsonType = { kind: "object", name: ns4 + "FormNoRuleInfo", members: [
   { name: "Prefix", jsonName: "Prefix", type: string14, required: true },
-  ...["StartIndex", "CustomLength", "AutoIncrement"].map((name) => ({ name, jsonName: name, type: int2 }))
+  ...["StartIndex", "CustomLength", "AutoIncrement"].map(function(name) {
+    return { name, jsonName: name, type: int2 };
+  })
 ] };
 var nativeWorkflowFormDefinitionJsonType = { kind: "object", name: ns4 + "WorkflowFormDefinition", members: [
   { name: "Id", jsonName: "id", type: string14, required: true },
@@ -843,7 +894,9 @@ var nativeWorkflowNodeDefinitionJsonType = { kind: "object", name: ns4 + "Workfl
   { name: "Stencil", jsonName: "stencil", type: nativeWorkflowNodeStencilDefinitionJsonType, required: true },
   { name: "Properties", jsonName: "properties", type: element3 },
   { name: "Position", jsonName: "position", type: nativeWorkflowNodePositionDefinitionJsonType },
-  ...["Incoming", "Outgoing"].map((name) => ({ name, jsonName: name.toLowerCase(), type: { kind: "array", element: nativeWorkflowNodeReferenceDefinitionJsonType } })),
+  ...["Incoming", "Outgoing"].map(function(name) {
+    return { name, jsonName: name.toLowerCase(), type: { kind: "array", element: nativeWorkflowNodeReferenceDefinitionJsonType } };
+  }),
   { name: "Source", jsonName: "source", type: nativeWorkflowNodeReferenceDefinitionJsonType },
   { name: "Target", jsonName: "target", type: nativeWorkflowNodeReferenceDefinitionJsonType }
 ] };
@@ -860,7 +913,9 @@ var bodyWriteType = { kind: "object", name: ns4 + "WorkflowDefinitionJson", exte
 
 // dist/core/domains/workflow/native-workflow-initialization.js
 var infoType = { kind: "object", name: "Akmii.AIBuilder.Engine.Context.AIWorkflowInfoContext", constructorParameters: true, members: [
-  ...["Id", "Key", "Name", "Description"].map((name) => ({ name, type: { kind: "string" } })),
+  ...["Id", "Key", "Name", "Description"].map(function(name) {
+    return { name, type: { kind: "string" } };
+  }),
   { name: "WorkflowType", type: { kind: "int32" } }
 ] };
 
@@ -881,32 +936,40 @@ var string15 = { kind: "string" };
 var int327 = { kind: "int32" };
 var long = { kind: "int64", longString: true };
 var element4 = { kind: "json-element" };
-var object22 = (name, members2) => ({
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Context." + name,
-  constructorParameters: false,
-  extensionData: "AdditionalProperties",
-  members: members2
-});
+var object22 = function(name, members2) {
+  return {
+    kind: "object",
+    name: "Akmii.AIBuilder.Engine.Context." + name,
+    constructorParameters: false,
+    extensionData: "AdditionalProperties",
+    members: members2
+  };
+};
 var nativeListRemindRuleInfoJsonType = object22("ListRemindRuleInfo", [
   { name: "ID", jsonName: "ID", type: long },
   { name: "CategoryID", jsonName: "CategoryID", type: { ...long, nullable: true }, ignore: "null" },
   { name: "Title", jsonName: "Title", type: string15, defaultValue: "" },
   { name: "SendType", jsonName: "SendType", type: int327, defaultValue: 1 },
   { name: "Type", jsonName: "Type", type: int327, defaultValue: 1 },
-  ...["From", "Subject", "Content"].map((name) => ({ name, jsonName: name, type: string15, defaultValue: "" })),
+  ...["From", "Subject", "Content"].map(function(name) {
+    return { name, jsonName: name, type: string15, defaultValue: "" };
+  }),
   { name: "Rules", jsonName: "Rules", type: element4 },
   { name: "Receiver", jsonName: "Receiver", type: element4, ignore: "default" },
   { name: "Status", jsonName: "Status", type: int327 }
 ]);
 var nativeListFlowMappingInfoJsonType = object22("ListFlowMappingInfo", [
   { name: "ID", jsonName: "ID", type: long },
-  ...["Setting", "Title", "Description", "DefKey", "Ext1", "Ext2", "Ext3"].map((name) => ({ name, jsonName: name, type: string15, defaultValue: "" }))
+  ...["Setting", "Title", "Description", "DefKey", "Ext1", "Ext2", "Ext3"].map(function(name) {
+    return { name, jsonName: name, type: string15, defaultValue: "" };
+  })
 ]);
 var nativeDataListPublicFormInfoJsonType = object22("DataListPublicFormInfo", [
   { name: "ID", jsonName: "ID", type: long },
   { name: "Type", jsonName: "Type", type: int327 },
-  ...["Name", "Desc"].map((name) => ({ name, jsonName: name, type: string15, defaultValue: "" })),
+  ...["Name", "Desc"].map(function(name) {
+    return { name, jsonName: name, type: string15, defaultValue: "" };
+  }),
   { name: "Ext", jsonName: "Ext", type: element4, defaultValue: new NativeJsonElement("{}") },
   { name: "Status", jsonName: "Status", type: int327 },
   { name: "Resource", jsonName: "Resource", type: element4, defaultValue: new NativeJsonElement("{}") }
@@ -997,7 +1060,9 @@ function readNativeFormParentId(parent, formRoot2) {
 
 // dist/core/domains/list/native-default-view-fields.js
 var columnType = { kind: "object", name: "DataListDefaultViewFields.Column", members: [
-  ...["DisplayName", "FieldName", "FieldID"].map((name) => ({ name, type: nativeJsonDomTypes.string.jsonType })),
+  ...["DisplayName", "FieldName", "FieldID"].map(function(name) {
+    return { name, type: nativeJsonDomTypes.string.jsonType };
+  }),
   { name: "Show", type: { kind: "boolean" } },
   { name: "Order", type: { kind: "int32" } },
   { name: "Type", type: { kind: "string" } },
@@ -1009,13 +1074,17 @@ var string16 = { kind: "string" };
 var boolean6 = { kind: "boolean" };
 var int328 = { kind: "int32" };
 var element5 = { kind: "json-element", nullable: true };
-var record36 = (name, members2) => ({
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.DesignPlans." + name,
-  constructorParameters: true,
-  members: members2
-});
-var list3 = (type2) => ({ kind: "array", element: type2 });
+var record36 = function(name, members2) {
+  return {
+    kind: "object",
+    name: "Akmii.AIBuilder.Engine.DesignPlans." + name,
+    constructorParameters: true,
+    members: members2
+  };
+};
+var list3 = function(type2) {
+  return { kind: "array", element: type2 };
+};
 var nativeReportViewSortJsonType = record36("ReportViewSort", [{ name: "FieldKey", type: string16 }, { name: "Descending", type: boolean6 }]);
 var nativeReportViewReaderJsonType = record36("ReportViewReader", [
   { name: "Id", type: string16 },
@@ -1067,7 +1136,9 @@ function commonAttributes(control) {
 function applyNativeFormControlPresentationDefaults(control, placeholder = null, nvLabel = null) {
   const { Attrs: attrs, Common: common } = commonAttributes(control);
   if (common.get("margin") === null)
-    common.set("margin", new NativeJsonDomArray([null, new NativeJsonDomObject(["top", "right", "bottom", "left"].map((name) => [name, NativeJsonDomValue.create(0, nativeJsonDomTypes.int32)]), void 0, common.hashContext)]));
+    common.set("margin", new NativeJsonDomArray([null, new NativeJsonDomObject(["top", "right", "bottom", "left"].map(function(name) {
+      return [name, NativeJsonDomValue.create(0, nativeJsonDomTypes.int32)];
+    }), void 0, common.hashContext)]));
   if (placeholder !== null)
     attrs.set("placeholder", NativeJsonDomValue.create(placeholder, nativeJsonDomTypes.string));
   if (nvLabel !== null)
@@ -1113,7 +1184,9 @@ var fileExtensionCategories = new Map([
   ["wav", "audio"],
   ["aac", "audio"],
   ["flac", "audio"]
-].map(([extension3, category4]) => [ordinalIgnoreCaseKey(extension3), category4]));
+].map(function([extension3, category4]) {
+  return [ordinalIgnoreCaseKey(extension3), category4];
+}));
 var fieldRuleMembers = [];
 var fieldRuleContractType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.DataList.DataListFieldRuleContract", constructorParameters: true, members: fieldRuleMembers };
 fieldRuleMembers.push({ name: "Name", jsonName: "name", type: { kind: "string" } }, { name: "ValueType", jsonName: "valueType", type: { kind: "string" } }, { name: "Description", jsonName: "description", type: { kind: "string" } }, { name: "EnumValues", jsonName: "enumValues", type: { kind: "array", element: { kind: "string" } } }, { name: "Properties", jsonName: "properties", type: { kind: "array", element: fieldRuleContractType } });
@@ -1142,7 +1215,9 @@ function validateAllNativeDataListForms(forms, savedForms) {
       invalidState("forms[].Type must be 1.");
     if (nativeListObject(form3).LayoutView.valueKind !== "Object")
       invalidState("forms[].LayoutView must be a JSON object.");
-    const saved = savedForms?.find((value) => value?.LayoutId === nativeListObject(form3).LayoutId);
+    const saved = savedForms?.find(function(value) {
+      return value?.LayoutId === nativeListObject(form3).LayoutId;
+    });
     if (!saved && (nativeListObject(form3).IsDefault || nativeListObject(form3).IsItemPerm))
       invalidState("Form '".concat(nativeListObject(form3).LayoutId, "' must have IsDefault and IsItemPerm set to false."));
     if (saved && (nativeListObject(form3).IsDefault !== saved.IsDefault || nativeListObject(form3).IsItemPerm !== saved.IsItemPerm))
@@ -1228,8 +1303,12 @@ var propertyContractType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools
   { name: "IsCode", type: { kind: "boolean" } },
   { name: "AcceptedValueTypes", type: { kind: "array", element: { kind: "string" } } }
 ] };
-var encode = (segment) => segment.replace(/~/g, "~0").replace(/\//g, "~1");
-var getBoolean = (property2, name) => property2.get(name)?.getValue(nativeJsonDomTypes.boolean) === true;
+var encode = function(segment) {
+  return segment.replace(/~/g, "~0").replace(/\//g, "~1");
+};
+var getBoolean = function(property2, name) {
+  return property2.get(name)?.getValue(nativeJsonDomTypes.boolean) === true;
+};
 function addPropertyContracts(properties2, path, definition) {
   if (!(definition instanceof NativeJsonDomObject))
     return;
@@ -1237,7 +1316,9 @@ function addPropertyContracts(properties2, path, definition) {
     const valueType2 = definition.get("valueType"), value = valueType2 instanceof NativeJsonDomValue ? valueType2.tryGetValue(nativeJsonDomTypes.string) : null;
     const required3 = getBoolean(definition, "requiredForBuild"), allowDevice = getBoolean(definition, "allowDevice"), isFormula = getBoolean(definition, "isFormula"), isCode = getBoolean(definition, "isCode");
     const accepted = definition.get("acceptedValueTypes")?.asArray();
-    const acceptedValueTypes = accepted === void 0 ? null : [...accepted].map((item3) => item3 === null ? nullReference2() : item3.getValue(nativeJsonDomTypes.string));
+    const acceptedValueTypes = accepted === void 0 ? null : [...accepted].map(function(item3) {
+      return item3 === null ? nullReference2() : item3.getValue(nativeJsonDomTypes.string);
+    });
     properties2.add(path, { ValueType: value?.success ? value.value : null, Required: required3, AllowDevice: allowDevice, IsFormula: isFormula, IsCode: isCode, AcceptedValueTypes: acceptedValueTypes });
   }
   const nested2 = definition.get("properties");
@@ -1263,7 +1344,9 @@ function parseNativeFormControlBuildContract(type2, content, path, hashContext) 
   }
   return { Type: type2, Properties: properties2 };
 }
-var isNativeFormAgentProperty = (rule) => rule.IsCode || rule.IsFormula;
+var isNativeFormAgentProperty = function(rule) {
+  return rule.IsCode || rule.IsFormula;
+};
 function matchesValueType(value, valueType2) {
   switch (valueType2) {
     case "string":
@@ -1287,7 +1370,9 @@ function validateValueType(value, path, rule, controlType2) {
         argument3("Control type '".concat(controlType2, "' property '").concat(path, "' contains a device value that must be a ").concat(rule.ValueType ?? "", " value."));
     return;
   }
-  if (!matchesValueType(value, rule.ValueType) && rule.AcceptedValueTypes?.some((type2) => matchesValueType(value, type2)) !== true)
+  if (!matchesValueType(value, rule.ValueType) && rule.AcceptedValueTypes?.some(function(type2) {
+    return matchesValueType(value, type2);
+  }) !== true)
     argument3("Control type '".concat(controlType2, "' property '").concat(path, "' must be a ").concat(rule.ValueType ?? "", " value."));
 }
 function applyNativeFormControlOverrides(control, overrides2, contract3, hashContext, requireAllRequiredProperties = true) {
@@ -1309,7 +1394,11 @@ function applyNativeFormControlOverrides(control, overrides2, contract3, hashCon
   }
   if (!requireAllRequiredProperties)
     return;
-  const missing2 = [...contract3.Properties].filter(([path, rule]) => rule.Required && !provided.has(path)).map(([path]) => path);
+  const missing2 = [...contract3.Properties].filter(function([path, rule]) {
+    return rule.Required && !provided.has(path);
+  }).map(function([path]) {
+    return path;
+  });
   if (missing2.length > 0)
     argument3("Control type '".concat(contract3.Type, "' requires properties: ").concat(missing2.join(", "), "."));
 }
@@ -1429,10 +1518,14 @@ function validateNativeFormControlWorkflowBinding(variables6, owner, property2, 
     return { Code: "control_binding_required", Message: "'".concat(property2, "' requires a compatible '").concat(requiredType, "' variable.") };
   if (requiredType === "filter") {
     const id10 = binding3.startsWith("__filter_") ? binding3.slice(9) : binding3;
-    return requiredSource(variables6.Filters).some((value) => value === null ? nullReference3() : value.Id === id10) ? null : { Code: "control_binding_invalid", Message: "Filter variable '".concat(binding3, "' is unavailable.") };
+    return requiredSource(variables6.Filters).some(function(value) {
+      return value === null ? nullReference3() : value.Id === id10;
+    }) ? null : { Code: "control_binding_invalid", Message: "Filter variable '".concat(binding3, "' is unavailable.") };
   }
   if (binding3.startsWith("__temp_"))
-    return requiredSource(variables6.TemporaryVariables).some((value) => value === null ? nullReference3() : value.Id === binding3.slice(7)) ? null : { Code: "control_binding_invalid", Message: "Temporary variable '".concat(binding3, "' is unavailable.") };
+    return requiredSource(variables6.TemporaryVariables).some(function(value) {
+      return value === null ? nullReference3() : value.Id === binding3.slice(7);
+    }) ? null : { Code: "control_binding_invalid", Message: "Temporary variable '".concat(binding3, "' is unavailable.") };
   let variable5 = null;
   for (const value of requiredSource(variables6.Basic)) {
     if (value === null)
@@ -1480,18 +1573,24 @@ var nativeListDefinitionComparisonOptions = Object.freeze({ ...resolveNativeJson
 var long2 = { kind: "int64" };
 var int3 = { kind: "int32" };
 var text12 = { kind: "string" };
-var triggerMembers = [{ name: "Id", type: long2 }, { name: "CategoryId", type: { ...long2, nullable: true } }, ...["Type", "SendType", "Status"].map((name) => ({ name, type: int3 }))];
+var triggerMembers = [{ name: "Id", type: long2 }, { name: "CategoryId", type: { ...long2, nullable: true } }, ...["Type", "SendType", "Status"].map(function(name) {
+  return { name, type: int3 };
+})];
 var nativeListTriggerBindingJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.DataList.DataListDefinitionValidator+TriggerBinding", constructorParameters: true, members: triggerMembers };
 var nativeListReminderMetadataJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.DataList.DataListDefinitionValidator+ReminderMetadata", constructorParameters: true, members: [
   triggerMembers[0],
   { name: "Title", type: text12 },
   ...triggerMembers.slice(1, 4),
-  ...["From", "Subject", "Content"].map((name) => ({ name, type: text12 })),
+  ...["From", "Subject", "Content"].map(function(name) {
+    return { name, type: text12 };
+  }),
   triggerMembers[4]
 ] };
 
 // dist/core/domains/form/native-legacy-control.js
-var scalar2 = (value, hashContext) => NativeJsonDomValue.create(value, typeof value === "string" ? nativeJsonDomTypes.string : typeof value === "boolean" ? nativeJsonDomTypes.boolean : nativeJsonDomTypes.int32, void 0, hashContext);
+var scalar2 = function(value, hashContext) {
+  return NativeJsonDomValue.create(value, typeof value === "string" ? nativeJsonDomTypes.string : typeof value === "boolean" ? nativeJsonDomTypes.boolean : nativeJsonDomTypes.int32, void 0, hashContext);
+};
 function invalidData5(message) {
   throw new NativeChildRuntimeError("InvalidDataException", message);
 }
@@ -1587,9 +1686,13 @@ function readNativeControlSchemaMarkers(definition) {
 
 // dist/core/domains/list/native-initialize.js
 var defaultLayoutType = { kind: "object", name: "ListInitializeTool.DefaultLayoutView", members: [
-  ...["add", "edit", "view"].map((name) => ({ name, type: { kind: "string" } })),
+  ...["add", "edit", "view"].map(function(name) {
+    return { name, type: { kind: "string" } };
+  }),
   { name: "opentype", type: { kind: "object", name: "ListInitializeTool.OpenType", members: [{ name: "view", type: { kind: "string" } }] } },
-  { name: "modalsize", type: { kind: "object", name: "ListInitializeTool.ModalSize", members: ["view", "add", "edit"].map((name) => ({ name, type: { kind: "int32" } })) } }
+  { name: "modalsize", type: { kind: "object", name: "ListInitializeTool.ModalSize", members: ["view", "add", "edit"].map(function(name) {
+    return { name, type: { kind: "int32" } };
+  }) } }
 ] };
 
 // dist/core/domains/form/native-collection-field-display.js
@@ -1597,18 +1700,26 @@ var nativeCollectionDisplayFieldJsonType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.CollectionDisplayField",
   constructorParameters: true,
-  members: ["FieldName", "Label", "Type", "Kind"].map((name) => ({ name, type: { kind: "string" } }))
+  members: ["FieldName", "Label", "Type", "Kind"].map(function(name) {
+    return { name, type: { kind: "string" } };
+  })
 };
 var nativeCollectionStatusStyleJsonType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.CollectionStatusStyle",
   constructorParameters: true,
-  members: ["Value", "Tone"].map((name) => ({ name, type: { kind: "string" } }))
+  members: ["Value", "Tone"].map(function(name) {
+    return { name, type: { kind: "string" } };
+  })
 };
 
 // dist/core/domains/form/native-collection-scene-support.js
-var ordinal4 = (left, right) => left < right ? -1 : left > right ? 1 : 0;
-var textNode = (value, owner) => NativeJsonDomValue.create(value, nativeJsonDomTypes.string, void 0, owner.hashContext);
+var ordinal4 = function(left, right) {
+  return left < right ? -1 : left > right ? 1 : 0;
+};
+var textNode = function(value, owner) {
+  return NativeJsonDomValue.create(value, nativeJsonDomTypes.string, void 0, owner.hashContext);
+};
 function invalidData6(message) {
   throw new NativeChildRuntimeError("InvalidDataException", message);
 }
@@ -1634,7 +1745,7 @@ var NativeCollectionSceneToolSupport = class {
   }
   static FindDynamicFields(root) {
     const fields2 = /* @__PURE__ */ new Set();
-    this.Visit(root, (item3) => {
+    this.Visit(root, function(item3) {
       const value = item3.get("attrs")?.get("obj-f")?.getValue(nativeJsonDomTypes.string);
       if (value !== null && value !== void 0) {
         const field3 = trimBuilderWhitespace(value);
@@ -1645,12 +1756,13 @@ var NativeCollectionSceneToolSupport = class {
     return [...fields2].sort(ordinal4);
   }
   static FindTemplateVariables(root) {
+    var _this = this;
     const variables6 = /* @__PURE__ */ new Set();
-    this.Visit(root, (item3) => {
-      const id10 = this.ReadString(item3.get("id"));
+    this.Visit(root, function(item3) {
+      const id10 = _this.ReadString(item3.get("id"));
       if (id10 !== null && id10.length > 0 && id10.startsWith("__"))
         variables6.add(id10);
-      const binding3 = this.ReadString(item3.get("binding"));
+      const binding3 = _this.ReadString(item3.get("binding"));
       if (binding3 !== null && binding3.length > 0 && binding3.startsWith("__"))
         variables6.add(binding3);
     });
@@ -1700,7 +1812,7 @@ var NativeCollectionSceneToolSupport = class {
     return count2.Value;
   }
   static ReplaceDataListBindings(root, list5) {
-    this.Visit(root, (item3) => {
+    this.Visit(root, function(item3) {
       const attrs = item3.get("attrs");
       if (!(attrs instanceof NativeJsonDomObject))
         return;
@@ -1715,7 +1827,7 @@ var NativeCollectionSceneToolSupport = class {
   }
   static FindNodes(root, nvLabel, type2) {
     const matches6 = [];
-    this.Visit(root, (item3) => {
+    this.Visit(root, function(item3) {
       if ((item3.get("nv_label")?.getValue(nativeJsonDomTypes.string) ?? null) === nvLabel && (item3.get("type")?.getValue(nativeJsonDomTypes.string) ?? null) === type2)
         matches6.push(item3);
     });
@@ -1855,7 +1967,9 @@ var int4 = { kind: "int32" };
 var edgeNodeType = { kind: "object", name: "System.Object", members: [{ name: "id", type: text13 }, { name: "resourceid", type: text13 }] };
 var catalogType = { kind: "object", name: "System.Object", members: [
   { name: "workflow", type: { kind: "object", name: "System.Object", members: [
-    ...["id", "key", "name", "description"].map((name) => ({ name, type: text13 })),
+    ...["id", "key", "name", "description"].map(function(name) {
+      return { name, type: text13 };
+    }),
     { name: "workflowType", type: int4 }
   ] } },
   { name: "variables", type: nativeWorkflowVariablesJsonType },
@@ -1899,7 +2013,9 @@ function enumType(name, values3) {
     enumName: name,
     underlying: "int32",
     flags: false,
-    fields: Object.entries(values3).map(([name2, value]) => ({ name: name2, value })),
+    fields: Object.entries(values3).map(function([name2, value]) {
+      return { name: name2, value };
+    }),
     converter: { allowStrings: true, allowNumbers: true, namingPolicy: "none" }
   };
 }
@@ -1920,10 +2036,18 @@ var string17 = { kind: "string" };
 var integer5 = { kind: "int32" };
 var long3 = { kind: "int64" };
 var boolean7 = { kind: "boolean" };
-var list4 = (element14) => ({ kind: "array", element: element14 });
-var member6 = (name, type2, extra = {}) => ({ name, type: type2, ...extra });
-var nullMember = (name, type2) => member6(name, type2, { ignore: "null" });
-var model3 = (name, members2, constructorParameters = false) => ({ kind: "object", name: plans3 + name, members: members2, ...constructorParameters ? { constructorParameters: true } : {} });
+var list4 = function(element14) {
+  return { kind: "array", element: element14 };
+};
+var member6 = function(name, type2, extra = {}) {
+  return { name, type: type2, ...extra };
+};
+var nullMember = function(name, type2) {
+  return member6(name, type2, { ignore: "null" });
+};
+var model3 = function(name, members2, constructorParameters = false) {
+  return { kind: "object", name: plans3 + name, members: members2, ...constructorParameters ? { constructorParameters: true } : {} };
+};
 var nativeRequirementSourceJsonType = model3("RequirementSource", [member6("Id", string17), member6("Kind", string17), member6("Text", string17)], true);
 var nativeDesignRequirementJsonType = model3("DesignRequirement", [
   member6("Id", string17),
@@ -1979,7 +2103,9 @@ function numericEnum(name, values3) {
     enumName: name,
     underlying: "int32",
     flags: false,
-    fields: Object.entries(values3).map(([name2, value]) => ({ name: name2, value })),
+    fields: Object.entries(values3).map(function([name2, value]) {
+      return { name: name2, value };
+    }),
     converter: { allowStrings: false, allowNumbers: true, namingPolicy: "none" }
   };
 }
@@ -2036,9 +2162,13 @@ var NativeAppSettingsDomain = class {
   }
 };
 var NativeAppSettingsPlanCatalog = class {
-  static All = ["app-info", "layout", "styles", "user-groups", "metadata", "tags"].map((section) => new NativeAppSettingsDomain(section));
+  static All = ["app-info", "layout", "styles", "user-groups", "metadata", "tags"].map(function(section) {
+    return new NativeAppSettingsDomain(section);
+  });
   static FindNode(node2, query) {
-    return query.SingleOrDefault(this.All, (domain) => nativeListObject(node2).Kind === "app-".concat(nativeListObject(domain).Section ?? "", "-plan") && node2.PlannerAgentType === "AppPlanAgent");
+    return query.SingleOrDefault(this.All, function(domain) {
+      return nativeListObject(node2).Kind === "app-".concat(nativeListObject(domain).Section ?? "", "-plan") && node2.PlannerAgentType === "AppPlanAgent";
+    });
   }
   static ConfigurationSection(node2, query) {
     return this.FindNode(node2, query)?.Section ?? null;
@@ -2131,7 +2261,9 @@ var NativeFormPropertySchemaCore = class {
       return entry;
     }
     entry.set("kind", NativeJsonDomValue.create("property", nativeJsonDomTypes.string, void 0, entry.hashContext));
-    const optionalString3 = (name) => readOptionalString(definition.get(name));
+    const optionalString3 = function(name) {
+      return readOptionalString(definition.get(name));
+    };
     if (!isBuilderWhitespace(optionalString3("valueType") ?? ""))
       entry.set("type", NativeJsonDomValue.create(optionalString3("valueType"), nativeJsonDomTypes.string, void 0, entry.hashContext));
     if (definition.get("isFormula")?.getValue(nativeJsonDomTypes.boolean) === true)
@@ -2175,7 +2307,7 @@ var NativeFormPropertySchemaCore = class {
 var dataOptions = { ...resolveNativeJsonSerializerPolicy("default"), encoder: "unsafe-relaxed" };
 
 // dist/core/domains/permissions/native-component-permission-rules.js
-var argument5 = (message) => {
+var argument5 = function(message) {
   throw new NativeChildRuntimeError("ArgumentException", message);
 };
 function required2(value, name) {
@@ -2183,7 +2315,11 @@ function required2(value, name) {
     throw new NativeChildRuntimeError("ArgumentNullException", "Value cannot be null. (Parameter '".concat(name, "')"), null, name);
   return value;
 }
-var nativePermissionMemberType = (owner, name) => nativePermissionJsonTypes[owner].members.find((member8) => member8.name === name).type;
+var nativePermissionMemberType = function(owner, name) {
+  return nativePermissionJsonTypes[owner].members.find(function(member8) {
+    return member8.name === name;
+  }).type;
+};
 var NativeComponentPermissionRules = class _NativeComponentPermissionRules {
   Primitives;
   static MaxPrincipals = 1e3;
@@ -2249,20 +2385,23 @@ var NativeComponentPermissionRules = class _NativeComponentPermissionRules {
   }
   Normalize(configuration2) {
     const value = required2(configuration2, "configuration");
-    return this.Primitives.IsConfiguration(value, "ListRolePermissionConfiguration") && !value.BreakInherit ? this.Primitives.WithRecord(value, () => ({ DirectGrants: [] })) : value;
+    return this.Primitives.IsConfiguration(value, "ListRolePermissionConfiguration") && !value.BreakInherit ? this.Primitives.WithRecord(value, function() {
+      return { DirectGrants: [] };
+    }) : value;
   }
   ValidateConfiguration(target6, configuration2) {
+    var _this = this;
     this.ValidateTarget(target6);
     const value = this.Normalize(configuration2), [type2, roles] = this.ConfigurationFor(nativeListObject(target6).Component);
-    const grants = (values3, active) => {
+    const grants = function(values3, active) {
       if (values3 === null || values3.length > _NativeComponentPermissionRules.MaxPrincipals || !active && values3.length !== 0)
         argument5("Provide the complete valid role membership for the selected mode.");
-      const keys = this.Primitives.NewOrdinalStringSet();
+      const keys = _this.Primitives.NewOrdinalStringSet();
       for (const grant2 of nativeListObject(values3)) {
         if (grant2 === null || !roles.includes(grant2.Role))
           argument5("Unsupported permission role.");
-        this.ValidatePrincipal(target6, nativeListObject(grant2).Principal);
-        if (!this.Primitives.Add(keys, this.PrincipalKey(nativeListObject(grant2).Principal)))
+        _this.ValidatePrincipal(target6, nativeListObject(grant2).Principal);
+        if (!_this.Primitives.Add(keys, _this.PrincipalKey(nativeListObject(grant2).Principal)))
           argument5("An identity can have only one role.");
         if (nativeListObject(nativeListObject(grant2).Principal).Kind === "Everyone" && nativeListObject(grant2).Role === "Manage")
           argument5("Everyone cannot receive the Manage role.");
@@ -2343,15 +2482,23 @@ var NativeComponentPermissionRules = class _NativeComponentPermissionRules {
   Principals(configuration2) {
     const p = this.Primitives;
     if (p.IsConfiguration(configuration2, "ApplicationRolePermissionConfiguration"))
-      return mapNativeListSequence(configuration2.DirectGrants, (grant2) => nativeListObject(grant2).Principal);
+      return mapNativeListSequence(configuration2.DirectGrants, function(grant2) {
+        return nativeListObject(grant2).Principal;
+      });
     if (p.IsConfiguration(configuration2, "ListRolePermissionConfiguration"))
-      return !configuration2.BreakInherit ? [] : mapNativeListSequence(configuration2.DirectGrants, (grant2) => nativeListObject(grant2).Principal);
+      return !configuration2.BreakInherit ? [] : mapNativeListSequence(configuration2.DirectGrants, function(grant2) {
+        return nativeListObject(grant2).Principal;
+      });
     if (p.IsConfiguration(configuration2, "ReportRolePermissionConfiguration")) {
-      const first = mapNativeListSequence(configuration2.DirectGrants, (grant2) => nativeListObject(grant2).Principal), second = nativeListObject(configuration2.Export).Members;
+      const first = mapNativeListSequence(configuration2.DirectGrants, function(grant2) {
+        return nativeListObject(grant2).Principal;
+      }), second = nativeListObject(configuration2.Export).Members;
       return concatNativeListSequence(first, second);
     }
     if (p.IsConfiguration(configuration2, "LayoutRolePermissionConfiguration"))
-      return mapNativeListSequence(configuration2.DirectGrants, (grant2) => nativeListObject(grant2).Principal);
+      return mapNativeListSequence(configuration2.DirectGrants, function(grant2) {
+        return nativeListObject(grant2).Principal;
+      });
     if (p.IsConfiguration(configuration2, "WorkflowActionPermissionConfiguration")) {
       const first = nativeListObject(configuration2.Submit).Members, second = nativeListObject(configuration2.ViewApplication).Members;
       return concatNativeListSequence(first, second);
@@ -2423,7 +2570,9 @@ var NativeAkAgentUpdatePlan = class {
     if (this.UpdatedPaths === null || this.RemovedComponentIds === null || this.EditedComponentIds === null || this.AddedComponents === null)
       invalid8("Agent update scope collections must not be null.");
     const roots = ["Name", "Description", "IconUrl", "Status", "Draft", "Settings", "Attr"];
-    if (new Set(this.UpdatedPaths).size !== this.UpdatedPaths.length || anyNativeListSequence(this.UpdatedPaths, (path) => path === null || isBuilderWhitespace(path) || !path.startsWith("/") || path.endsWith("/") || !roots.includes(path.split("/")[1]) || path === "/Draft"))
+    if (new Set(this.UpdatedPaths).size !== this.UpdatedPaths.length || anyNativeListSequence(this.UpdatedPaths, function(path) {
+      return path === null || isBuilderWhitespace(path) || !path.startsWith("/") || path.endsWith("/") || !roots.includes(path.split("/")[1]) || path === "/Draft";
+    }))
       invalid8("Agent updatedPaths must be unique metadata JSON Pointers, such as /Draft/Prompt; identity and Components are not editable paths.");
     const targets = /* @__PURE__ */ new Set();
     for (const id10 of this.Primitives.Query.Concat(this.RemovedComponentIds, this.EditedComponentIds)) {
@@ -2431,38 +2580,69 @@ var NativeAkAgentUpdatePlan = class {
       if (value === null || value <= 0n || id10 !== this.Primitives.FormatInvariantInt64(value) || targets.has(value))
         invalid8("Agent component edits/removals must name unique existing baseline IDs, without overlap.");
       targets.add(value);
-      if (!anyNativeListSequence(nativeListObject(baseline).Components, (component3) => nativeListObject(component3).ID === value))
+      if (!anyNativeListSequence(nativeListObject(baseline).Components, function(component3) {
+        return nativeListObject(component3).ID === value;
+      }))
         invalid8("Agent component edits/removals must name unique existing baseline IDs, without overlap.");
     }
-    if (anyNativeListSequence(this.AddedComponents, (component3) => component3 === null || component3.Name === null || isBuilderWhitespace(component3.Name) || !isAkAgentComponentKind(component3.Type, component3.SubType)))
+    if (anyNativeListSequence(this.AddedComponents, function(component3) {
+      return component3 === null || component3.Name === null || isBuilderWhitespace(component3.Name) || !isAkAgentComponentKind(component3.Type, component3.SubType);
+    }))
       invalid8("Agent addedComponents require the approved Name, Type and SubType.");
   }
   ValidateResult(baseline, candidate2) {
+    var _this = this;
     this.Validate(baseline);
-    const original = this.Primitives.Query.ToDictionaryInt64(nativeListObject(baseline).Components ?? [], (component3) => nativeListObject(component3).ID);
-    const actual = this.Primitives.Query.ToDictionaryInt64(nativeListObject(candidate2).Components ?? [], (component3) => nativeListObject(component3).ID);
-    const removed = new Set(mapNativeListSequence(this.RemovedComponentIds, (id10) => this.Primitives.ParseInvariantInt64(id10)));
-    const edited = new Set(mapNativeListSequence(this.EditedComponentIds, (id10) => this.Primitives.ParseInvariantInt64(id10)));
-    if (anyNativeListSequence(removed, (id10) => actual.ContainsKey(id10)) || (() => {
+    const original = this.Primitives.Query.ToDictionaryInt64(nativeListObject(baseline).Components ?? [], function(component3) {
+      return nativeListObject(component3).ID;
+    });
+    const actual = this.Primitives.Query.ToDictionaryInt64(nativeListObject(candidate2).Components ?? [], function(component3) {
+      return nativeListObject(component3).ID;
+    });
+    const removed = new Set(mapNativeListSequence(this.RemovedComponentIds, function(id10) {
+      return _this.Primitives.ParseInvariantInt64(id10);
+    }));
+    const edited = new Set(mapNativeListSequence(this.EditedComponentIds, function(id10) {
+      return _this.Primitives.ParseInvariantInt64(id10);
+    }));
+    if (anyNativeListSequence(removed, function(id10) {
+      return actual.ContainsKey(id10);
+    }) || (function() {
       const excluded = new Set(actual.Keys);
-      return anyNativeListSequence(filterSequence(original.Keys, (id10) => {
+      return anyNativeListSequence(filterSequence(original.Keys, function(id10) {
         if (excluded.has(id10))
           return false;
         excluded.add(id10);
         return true;
-      }), (id10) => !removed.has(id10));
+      }), function(id10) {
+        return !removed.has(id10);
+      });
     })())
       invalid8("Agent component removals differ from the approved update scope.");
-    for (const component3 of filterSequence(nativeListObject(candidate2).Components ?? [], (component4) => original.ContainsKey(nativeListObject(component4).ID)))
+    for (const component3 of filterSequence(nativeListObject(candidate2).Components ?? [], function(component4) {
+      return original.ContainsKey(nativeListObject(component4).ID);
+    }))
       if (!edited.has(nativeListObject(component3).ID) && !NativeJsonDomNode.deepEquals(this.Primitives.SerializeContextToNode(original.Get(nativeListObject(component3).ID), "AkAgentComponentDefinition"), this.Primitives.SerializeContextToNode(component3, "AkAgentComponentDefinition")))
         invalid8("An Agent component outside the approved edit scope changed.");
-    const retainedOrder = [...mapNativeListSequence(filterSequence(nativeListObject(baseline).Components ?? [], (component3) => !removed.has(nativeListObject(component3).ID)), (component3) => nativeListObject(component3).ID)];
-    if (!this.Primitives.Query.SequenceEqual(retainedOrder, mapNativeListSequence(filterSequence(nativeListObject(candidate2).Components ?? [], (component3) => original.ContainsKey(nativeListObject(component3).ID)), (component3) => nativeListObject(component3).ID)))
+    const retainedOrder = [...mapNativeListSequence(filterSequence(nativeListObject(baseline).Components ?? [], function(component3) {
+      return !removed.has(nativeListObject(component3).ID);
+    }), function(component3) {
+      return nativeListObject(component3).ID;
+    })];
+    if (!this.Primitives.Query.SequenceEqual(retainedOrder, mapNativeListSequence(filterSequence(nativeListObject(candidate2).Components ?? [], function(component3) {
+      return original.ContainsKey(nativeListObject(component3).ID);
+    }), function(component3) {
+      return nativeListObject(component3).ID;
+    })))
       invalid8("Preserve the order of retained Agent components.");
     const additions = [...nativeListObject(this.AddedComponents)];
-    for (const component3 of filterSequence(nativeListObject(candidate2).Components ?? [], (component4) => !original.ContainsKey(nativeListObject(component4).ID))) {
+    for (const component3 of filterSequence(nativeListObject(candidate2).Components ?? [], function(component4) {
+      return !original.ContainsKey(nativeListObject(component4).ID);
+    })) {
       const added = new NativeAkAgentAddedComponent(nativeListObject(component3).Type, nativeListObject(component3).SubType, nativeListObject(component3).Name);
-      const index2 = additions.findIndex((approved) => nativeAkAgentAddedComponentEquals(approved, added));
+      const index2 = additions.findIndex(function(approved) {
+        return nativeAkAgentAddedComponentEquals(approved, added);
+      });
       if (index2 < 0)
         invalid8("An Agent component addition differs from the approved update scope.");
       additions.splice(index2, 1);
@@ -2472,7 +2652,9 @@ var NativeAkAgentUpdatePlan = class {
     const before = withNativeAkAgentDefinition(nativeListObject(baseline), { AppId: null, ListSetId: null, Components: [] });
     const after = withNativeAkAgentDefinition(nativeListObject(candidate2), { AppId: null, ListSetId: null, Components: [] });
     for (const change of compareNativeAkAgentDefinitionChanges(before, after, this.Primitives))
-      if (!anyNativeListSequence(this.UpdatedPaths, (path) => change.Path === path || change.Path.startsWith((path ?? "") + "/")))
+      if (!anyNativeListSequence(this.UpdatedPaths, function(path) {
+        return change.Path === path || change.Path.startsWith((path ?? "") + "/");
+      }))
         invalid8("Agent change '".concat(change.Path, "' is outside the approved update scope."));
   }
 };
@@ -2484,16 +2666,22 @@ var string18 = { kind: "string" };
 var integer6 = { kind: "int32" };
 var boolean8 = { kind: "boolean" };
 var longString = { kind: "int64", longString: true };
-var array10 = (element14) => ({ kind: "array", collection: "System.Collections.Generic.List`1", element: element14 });
-var extensions = () => new NativeJsonDictionary(element7);
-var type = (name, members2) => ({
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Context." + name,
-  constructorParameters: false,
-  extensionData: "AdditionalProperties",
-  extensionDataDefault: extensions(),
-  members: members2
-});
+var array10 = function(element14) {
+  return { kind: "array", collection: "System.Collections.Generic.List`1", element: element14 };
+};
+var extensions = function() {
+  return new NativeJsonDictionary(element7);
+};
+var type = function(name, members2) {
+  return {
+    kind: "object",
+    name: "Akmii.AIBuilder.Engine.Context." + name,
+    constructorParameters: false,
+    extensionData: "AdditionalProperties",
+    extensionDataDefault: extensions(),
+    members: members2
+  };
+};
 var NativeExternalUserType = { Email: 0n, Google: 1n, Facebook: 2n, EmailCode: 5n, Microsoft: 6n, OIDC: 7n, SAML: 8n };
 var NativeServicePortalPermissionBits = {
   Empty: 0n,
@@ -2514,7 +2702,9 @@ function enumeration2(name, flags, fields2) {
     enumName: name,
     underlying: "int32",
     flags,
-    fields: Object.entries(fields2).map(([name2, value]) => ({ name: name2, value })),
+    fields: Object.entries(fields2).map(function([name2, value]) {
+      return { name: name2, value };
+    }),
     converter: { allowStrings: false, allowNumbers: true, namingPolicy: "none" }
   };
 }
@@ -2585,7 +2775,7 @@ var nativeAppBuilderPortalInfoJsonType = type("AppBuilderPortalInfo", [
 var plans4 = "Akmii.AIBuilder.Engine.DesignPlans.";
 var string19 = { kind: "string" };
 var element8 = { kind: "json-element", nullable: true };
-var invalid9 = (message) => {
+var invalid9 = function(message) {
   throw new NativeChildRuntimeError("InvalidDataException", message);
 };
 var nativeServicePortalBasicChangesJsonType = {
@@ -2629,7 +2819,9 @@ function validateNativeServicePortalGroupRemoval(id10, defaultGroupId, permissio
     invalid9("The virtual All Users group cannot be deleted.");
   if (id10 === defaultGroupId)
     invalid9("Change the default Portal group before deleting it.");
-  if (anyNativeListSequence(permissions2, (row) => nativeListObject(row).PermType === 3 && nativeListObject(row).PermObjID === primitives.FormatInt64Invariant(id10)))
+  if (anyNativeListSequence(permissions2, function(row) {
+    return nativeListObject(row).PermType === 3 && nativeListObject(row).PermObjID === primitives.FormatInt64Invariant(id10);
+  }))
     invalid9("Remove the group's Portal permission records before deleting it.");
 }
 
@@ -2649,7 +2841,9 @@ var nativeSharedResourceJsonType = {
   name: "Akmii.AIBuilder.Engine.Context.AISharedResource",
   constructorParameters: true,
   members: [
-    ...["Ref", "Type", "Id", "Name"].map((name) => ({ name, type: { kind: "string" } })),
+    ...["Ref", "Type", "Id", "Name"].map(function(name) {
+      return { name, type: { kind: "string" } };
+    }),
     { name: "OperationId", type: { kind: "string" }, defaultValue: null },
     { name: "ProducerRunId", type: { kind: "int64", nullable: true }, numberHandling: 3, defaultValue: null },
     { name: "Scope", type: nativeApplicationScopeJsonType, defaultValue: null }
@@ -2661,7 +2855,9 @@ var string20 = { kind: "string" };
 var integer7 = { kind: "int32" };
 var longString2 = { kind: "int64", longString: true };
 var element9 = { kind: "json-element", nullable: true };
-var record37 = (name, members2) => ({ kind: "object", name: "Akmii.AIBuilder.Engine.HostServices." + name, members: members2 });
+var record37 = function(name, members2) {
+  return { kind: "object", name: "Akmii.AIBuilder.Engine.HostServices." + name, members: members2 };
+};
 var nativeAppPermissionDefinitionJsonType = record37("AppPermissionDefinition", [
   { name: "Perm", type: integer7 },
   { name: "PermType", type: integer7 },
@@ -2700,7 +2896,9 @@ var string21 = { kind: "string" };
 var integer8 = { kind: "int32" };
 var boolean9 = { kind: "boolean" };
 var strings5 = { kind: "array", element: string21 };
-var record38 = (name, members2) => ({ kind: "object", name: "Akmii.AIBuilder.Engine.Context." + name, members: members2 });
+var record38 = function(name, members2) {
+  return { kind: "object", name: "Akmii.AIBuilder.Engine.Context." + name, members: members2 };
+};
 var nativeDataReportScheduleFrequencyDefinitionJsonType = record38("DataReportScheduleFrequencyDefinition", [
   { name: "Type", jsonName: "Type", type: integer8, required: true },
   { name: "Value", jsonName: "Value", type: strings5, required: true }
@@ -2742,7 +2940,9 @@ var nativeBuilderImageAttachmentJsonType = {
   name: "Akmii.AIBuilder.Engine.Models.AIBuilderImageAttachment",
   constructorParameters: true,
   members: [
-    ...["Url", "Id", "Name", "MediaType"].map((name) => ({ name, type: { kind: "string" } })),
+    ...["Url", "Id", "Name", "MediaType"].map(function(name) {
+      return { name, type: { kind: "string" } };
+    }),
     { name: "SizeBytes", type: { kind: "int64", nullable: true } },
     { name: "Width", type: { kind: "int32", nullable: true }, defaultValue: null },
     { name: "Height", type: { kind: "int32", nullable: true }, defaultValue: null },
@@ -2787,8 +2987,12 @@ var nativePortalUserFormOperationJsonType = {
   handleNull: false,
   writerOperations: { serializeMembers: [], directMembers: ["Title", "IsNew", "Bindings"] },
   converter: {
-    Read: (value) => readNativePortalUserFormOperation(value),
-    Write: (value, options) => writeNativePortalUserFormOperation(value, options)
+    Read: function(value) {
+      return readNativePortalUserFormOperation(value);
+    },
+    Write: function(value, options) {
+      return writeNativePortalUserFormOperation(value, options);
+    }
   }
 };
 

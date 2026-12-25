@@ -1,7 +1,3564 @@
 import "./main-part3.js";
+import { exact, object, requireValue, int64, text, workflowGraphElements, assertJson, canonicalJson, WORKFLOW_SAVE_CONTRACT, isScheduledWorkflowExecutionInput, sha256, pinnedTool, checkedWorkflowExecutionInput, matchesMcpEndpoint, isNativeHost, normalizedScopes, WORKFLOW_RESOURCE_PATHS, scopeAllows, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflow, deepFreeze, listWorkflowInitialLayout, validateListWorkflowBundle, replaceListWorkflowConditions, editListWorkflowTrigger, prepareListWorkflowTrigger, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowCaseLabel, LIST_WORKFLOW_NAME, checkedListWorkflowExecutionInput, listWorkflowLogicalTarget, prepareListWorkflowBundle, dashboardStepTypes, dashboardControlTypes, dashboardCollectionStepTypes, ProtocolError, canonicalFormControlType, isNativeGuid, resourcePath, SDK_VERSION, PROTOCOL_VERSION, product, logicalTool, checkedAppExecutionInput, prepareAppCreate, prepareAppSettings, prepareAppResources, submittedAppIds } from "./main-part0.js";
+import { parseMcpBody, decodeNotificationRules, validateWorkflowBundleCarrier, encodeWorkflowTriggerCandidate, native_app_generated_default, native_form_generated_default, encodeAppResources, encodeApp } from "./main-part1.js";
+import { contentHash, bytesHash, native_agent_copilot_generated_default, resourceDigest, canonicalReleaseJson, LocalResourceCatalog, catalogKind, readReleaseText, productionListObjectWriteHash, productionViewToolHashes } from "./main-part2.js";
+import { SCHEDULED_WORKFLOW_EXECUTION_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, SCHEDULED_WORKFLOW_DRAFT_BINDING, isNativeScheduledDraftInput, native_workflow_generated_default, scheduledDraftExecutionArguments, scheduledWorkflowExecutionArguments, scheduledConstructionExecutionArguments, rebuildPreservedFinalizedApprovalCreate, encodeApprovalDraftEdit, prepareNativeApprovalRename, workflowNativeFactsHash, workflowNodeContextSnapshot, assertWorkflowNodeContextResourceSource, assertWorkflowNodeContextDefinition, workflowNodeFinalizedContext, workflowNodeRunValidation, prepareNativeApprovalCreate, readNativeApprovalBaseline, WORKFLOW_RESOURCE_MARKER, compressMarkedWorkflowResource, readWorkflowResource, openCurrentResourceAuthority, native_basic_list_generated_default } from "./main-part3.js";
 
 
-// dist/runtime/registration.generated.js
-var data = { "protocolVersion": "1.0", "registryVersion": "1.5", "freezeVersion": "T35-1.0", "sourceRevision": "62e04bd314f44e98fbb4c5d756c29b838db63d1e", "environment": "uat", "hashes": { "registry": "e1ffad0cdf04db50bff268689b3779ab1cfee452f032e9e8891967e7612e9168", "machineInput": "a1bb2022fadd77bef0be63a96a7b5db12643b58586b5720f2d0a974472b41d97", "baseline": "ab3cc4b72c9604547f6836f6046b7531d5c86bbdaa5d122d1b05fb841a61054c", "contractIndex": "15bc53b92f81a6aa8663e1748b298dd32340a58cb11952b825871d8fc5cb1a06" }, "initialImplementationState": { "adapterImplemented": false, "scopeValidated": false, "codecValidated": false, "authorized": false, "oauthProven": false, "receiptValidated": false, "runtimeProven": false }, "policies": { "postSaveReadback": false, "postPublishReadback": false, "unknownAutoReplay": false, "unknownHandling": "pause affected step/dependents; manual handling", "normalReadWriteRequiresG10": false, "defaultDeleteEnabled": false, "deleteMissing": false, "firstFieldsScope": "add-only", "extensions": "Knowledge/CustomService/Portal T26 design-only", "type128": "PortalUser restricted Host source only; UAT support unproven", "deployment": "Disabled create / permissions apply / Enabled update as separate Runtime steps", "production": "independent historical baseline; release after overall completion" }, "units": [{ "objectId": "workspace", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/0", "parentObject": null, "hostOperations": ["CheckAppWorkspaceAsync"], "commitBoundary": "选择既有工作区", "taskIds": ["T18"] }, { "objectId": "app.shell", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/1", "parentObject": null, "hostOperations": ["GetAppAsync", "SaveAppAsync"], "commitBoundary": "完整 AppDefinition", "taskIds": ["T18"] }, { "objectId": "app.info", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/2", "parentObject": "app.shell", "hostOperations": [], "commitBoundary": "随 app.shell 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.appearance", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/3", "parentObject": "app.shell", "hostOperations": [], "commitBoundary": "随 app.shell 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.menu", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/4", "parentObject": "app.shell", "hostOperations": [], "commitBoundary": "随 app.shell 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.custom-css", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/5", "parentObject": "app.shell", "hostOperations": [], "commitBoundary": "随 app.shell 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.resource.theme", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/6", "parentObject": null, "hostOperations": ["GetAppThemesAsync", "SaveAppThemesAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18"] }, { "objectId": "app.resource.component", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/7", "parentObject": null, "hostOperations": ["GetAppComponentsAsync", "SaveAppComponentsAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18"] }, { "objectId": "app.resource.group", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/8", "parentObject": null, "hostOperations": ["GetAppGroupsAsync", "SaveAppGroupsAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18"] }, { "objectId": "app.resource.credential", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/9", "parentObject": null, "hostOperations": ["GetAppCredentialsAsync", "SaveAppCredentialsAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18", "T25"] }, { "objectId": "app.resource.tag", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/10", "parentObject": null, "hostOperations": ["GetAppTagsAsync", "SaveAppTagsAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18"] }, { "objectId": "app.resource.metadata", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/11", "parentObject": null, "hostOperations": ["GetAppMetadatasAsync", "SaveAppMetadatasAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18"] }, { "objectId": "app.resource.connection", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/12", "parentObject": null, "hostOperations": ["GetAppConnectionsAsync", "SaveAppConnectionsAsync"], "commitBoundary": "按 resourceType 的明确 items 批次", "taskIds": ["T18", "T25"] }, { "objectId": "app.style.master", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/13", "parentObject": "app.resource.theme", "hostOperations": [], "commitBoundary": "随 app.resource.theme 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.style.control", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/14", "parentObject": "app.resource.theme", "hostOperations": [], "commitBoundary": "随 app.resource.theme 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.tag.items", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/15", "parentObject": "app.resource.tag", "hostOperations": [], "commitBoundary": "随 app.resource.tag 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.metadata.items", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/16", "parentObject": "app.resource.metadata", "hostOperations": [], "commitBoundary": "随 app.resource.metadata 聚合保存", "taskIds": ["T18"] }, { "objectId": "app.group.members", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/17", "parentObject": null, "hostOperations": [], "commitBoundary": "应用组成员独立授权变更", "taskIds": ["T18"] }, { "objectId": "app.menu.resolve", "domain": "Application", "sourceRule": "app", "registryPointer": "/objects/18", "parentObject": null, "hostOperations": ["ResolveAppMenuResourcesAsync"], "commitBoundary": "只读解析引用", "taskIds": ["T18", "T27"] }, { "objectId": "list.metadata", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/19", "parentObject": null, "hostOperations": ["GetDataListMetadataAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T10"] }, { "objectId": "list.info", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/20", "parentObject": null, "hostOperations": ["GetListInfoAsync", "WriteListAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T10", "T17"] }, { "objectId": "list.fields", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/21", "parentObject": null, "hostOperations": ["GetFieldsAsync", "WriteFieldsAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T12"] }, { "objectId": "list.index", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/22", "parentObject": null, "hostOperations": ["ListObjectsAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T10"] }, { "objectId": "list.view", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/23", "parentObject": null, "hostOperations": ["GetViewAsync", "WriteViewAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T07", "T10", "T11"] }, { "objectId": "list.form", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/24", "parentObject": null, "hostOperations": ["GetFormAsync", "WriteFormAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T13"] }, { "objectId": "list.form-display", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/25", "parentObject": null, "hostOperations": [], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T13"] }, { "objectId": "list.notification", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/26", "parentObject": null, "hostOperations": ["GetNotificationAsync", "WriteNotificationAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T14"] }, { "objectId": "list.workflow-bundle", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/27", "parentObject": null, "hostOperations": ["GetWorkflowBundleAsync", "WriteWorkflowBundleAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T15"] }, { "objectId": "list.public-form", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/28", "parentObject": null, "hostOperations": ["GetPublicFormAsync", "WritePublicFormAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T16"] }, { "objectId": "list.samples", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/29", "parentObject": null, "hostOperations": ["WriteSampleRecordsAsync"], "commitBoundary": "ListInfo+可选Fields / 对象定义 / Bundle，见 List 专篇", "taskIds": ["T17"] }, { "objectId": "list.title-check", "domain": "DataList", "sourceRule": "list", "registryPointer": "/objects/30", "parentObject": null, "hostOperations": ["CheckDataListTitleAsync"], "commitBoundary": "只读检查；写入时仍由宿主保证", "taskIds": ["T17", "T18"] }, { "objectId": "document.library", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/31", "parentObject": null, "hostOperations": [], "commitBoundary": "完整领域组件", "taskIds": ["T19"] }, { "objectId": "document.metadata", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/32", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.info", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/33", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.fields", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/34", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.index", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/35", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.view", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/36", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.form", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/37", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.form-display", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/38", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.notification", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/39", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.workflow-bundle", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/40", "parentObject": null, "hostOperations": [], "commitBoundary": "Type=16 同 List 对象接口，产品支持逐项确认", "taskIds": ["T19"] }, { "objectId": "document.files", "domain": "Document", "sourceRule": "list", "registryPointer": "/objects/41", "parentObject": null, "hostOperations": [], "commitBoundary": "业务文件操作，与定义保存分开", "taskIds": ["T19"] }, { "objectId": "workflow.approval", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/42", "parentObject": null, "hostOperations": ["GetWorkflowAsync", "SaveWorkflowAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T20"] }, { "objectId": "workflow.form", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/43", "parentObject": "workflow.approval", "hostOperations": [], "commitBoundary": "随 workflow.approval 聚合保存", "taskIds": ["T20"] }, { "objectId": "workflow.variables", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/44", "parentObject": "workflow.approval", "hostOperations": [], "commitBoundary": "随 workflow.approval 聚合保存", "taskIds": ["T20"] }, { "objectId": "workflow.nodes", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/45", "parentObject": "workflow.approval", "hostOperations": [], "commitBoundary": "随 workflow.approval 聚合保存", "taskIds": ["T20"] }, { "objectId": "workflow.routes", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/46", "parentObject": "workflow.approval", "hostOperations": [], "commitBoundary": "随 workflow.approval 聚合保存", "taskIds": ["T20"] }, { "objectId": "workflow.participants", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/47", "parentObject": "workflow.approval", "hostOperations": [], "commitBoundary": "随 workflow.approval 聚合保存", "taskIds": ["T20"] }, { "objectId": "workflow.expressions", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/48", "parentObject": "workflow.approval", "hostOperations": [], "commitBoundary": "随 workflow.approval 聚合保存", "taskIds": ["T20"] }, { "objectId": "workflow.metadata", "domain": "Workflow", "sourceRule": "workflow", "registryPointer": "/objects/49", "parentObject": null, "hostOperations": ["GetWorkflowMetadataAsync", "CheckWorkflowAsync"], "commitBoundary": "只读查找与宿主唯一性检查", "taskIds": ["T20"] }, { "objectId": "workflow.scheduled", "domain": "ScheduleForm", "sourceRule": "workflow", "registryPointer": "/objects/50", "parentObject": null, "hostOperations": ["GetWorkflowAsync", "SaveWorkflowAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T21"] }, { "objectId": "workflow.schedule", "domain": "ScheduleForm", "sourceRule": "workflow", "registryPointer": "/objects/51", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "workflow.scheduled.form", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/52", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "workflow.scheduled.variables", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/53", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "workflow.scheduled.nodes", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/54", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "workflow.scheduled.routes", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/55", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "workflow.scheduled.participants", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/56", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "workflow.scheduled.expressions", "domain": "ApprovalForm", "sourceRule": "workflow", "registryPointer": "/objects/57", "parentObject": "workflow.scheduled", "hostOperations": [], "commitBoundary": "随 workflow.scheduled 聚合保存", "taskIds": ["T21"] }, { "objectId": "report.form", "domain": "FormNewReport", "sourceRule": "formreport", "registryPointer": "/objects/58", "parentObject": null, "hostOperations": ["GetFormReportAsync", "SaveFormReportAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T22"] }, { "objectId": "report.form.source", "domain": "FormNewReport", "sourceRule": "formreport", "registryPointer": "/objects/59", "parentObject": "report.form", "hostOperations": [], "commitBoundary": "随 report.form 聚合保存", "taskIds": ["T22"] }, { "objectId": "report.form.fields", "domain": "FormNewReport", "sourceRule": "formreport", "registryPointer": "/objects/60", "parentObject": "report.form", "hostOperations": [], "commitBoundary": "随 report.form 聚合保存", "taskIds": ["T22"] }, { "objectId": "report.form.views", "domain": "FormNewReport", "sourceRule": "formreport", "registryPointer": "/objects/61", "parentObject": "report.form", "hostOperations": [], "commitBoundary": "随 report.form 聚合保存", "taskIds": ["T22"] }, { "objectId": "report.data", "domain": "DataReport", "sourceRule": "datareport", "registryPointer": "/objects/62", "parentObject": null, "hostOperations": ["GetDataReportAsync", "SaveDataReportAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T23"] }, { "objectId": "report.data.sources", "domain": "DataReport", "sourceRule": "datareport", "registryPointer": "/objects/63", "parentObject": "report.data", "hostOperations": [], "commitBoundary": "随 report.data 聚合保存", "taskIds": ["T23"] }, { "objectId": "report.data.graph", "domain": "DataReport", "sourceRule": "datareport", "registryPointer": "/objects/64", "parentObject": "report.data", "hostOperations": [], "commitBoundary": "随 report.data 聚合保存", "taskIds": ["T23"] }, { "objectId": "report.data.output", "domain": "DataReport", "sourceRule": "datareport", "registryPointer": "/objects/65", "parentObject": "report.data", "hostOperations": [], "commitBoundary": "随 report.data 聚合保存", "taskIds": ["T23"] }, { "objectId": "report.data.views", "domain": "DataReport", "sourceRule": "datareport", "registryPointer": "/objects/66", "parentObject": "report.data", "hostOperations": [], "commitBoundary": "随 report.data 聚合保存", "taskIds": ["T23"] }, { "objectId": "report.data.schedule", "domain": "DataReport", "sourceRule": "datareport", "registryPointer": "/objects/67", "parentObject": "report.data", "hostOperations": [], "commitBoundary": "随 report.data 聚合保存", "taskIds": ["T23"] }, { "objectId": "dashboard.page", "domain": "Dashboard", "sourceRule": "dashboard", "registryPointer": "/objects/68", "parentObject": null, "hostOperations": ["GetDashboardAsync", "SaveDashboardAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T24"] }, { "objectId": "dashboard.controls", "domain": "Dashboard", "sourceRule": "dashboard", "registryPointer": "/objects/69", "parentObject": "dashboard.page", "hostOperations": [], "commitBoundary": "随 dashboard.page 聚合保存", "taskIds": ["T24"] }, { "objectId": "dashboard.sources", "domain": "Dashboard", "sourceRule": "dashboard", "registryPointer": "/objects/70", "parentObject": "dashboard.page", "hostOperations": [], "commitBoundary": "随 dashboard.page 聚合保存", "taskIds": ["T24"] }, { "objectId": "dashboard.filters", "domain": "Dashboard", "sourceRule": "dashboard", "registryPointer": "/objects/71", "parentObject": "dashboard.page", "hostOperations": [], "commitBoundary": "随 dashboard.page 聚合保存", "taskIds": ["T24"] }, { "objectId": "dashboard.actions", "domain": "Dashboard", "sourceRule": "dashboard", "registryPointer": "/objects/72", "parentObject": "dashboard.page", "hostOperations": [], "commitBoundary": "随 dashboard.page 聚合保存", "taskIds": ["T24"] }, { "objectId": "agent.definition", "domain": "AIAgent", "sourceRule": "agent", "registryPointer": "/objects/73", "parentObject": null, "hostOperations": ["GetAgentAsync", "SaveAgentAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T25"] }, { "objectId": "copilot.definition", "domain": "Copilot", "sourceRule": "agent", "registryPointer": "/objects/74", "parentObject": null, "hostOperations": ["GetAgentAsync", "SaveAgentAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T25"] }, { "objectId": "agent.prompt", "domain": "AIAgent", "sourceRule": "agent", "registryPointer": "/objects/75", "parentObject": "agent.definition", "hostOperations": [], "commitBoundary": "随 agent.definition 聚合保存", "taskIds": ["T25"] }, { "objectId": "agent.variables", "domain": "AIAgent", "sourceRule": "agent", "registryPointer": "/objects/76", "parentObject": "agent.definition", "hostOperations": [], "commitBoundary": "随 agent.definition 聚合保存", "taskIds": ["T25"] }, { "objectId": "agent.tools", "domain": "AIAgent", "sourceRule": "agent", "registryPointer": "/objects/77", "parentObject": "agent.definition", "hostOperations": [], "commitBoundary": "随 agent.definition 聚合保存", "taskIds": ["T25"] }, { "objectId": "copilot.prompt", "domain": "Copilot", "sourceRule": "agent", "registryPointer": "/objects/78", "parentObject": "copilot.definition", "hostOperations": [], "commitBoundary": "随 copilot.definition 聚合保存", "taskIds": ["T25"] }, { "objectId": "copilot.variables", "domain": "Copilot", "sourceRule": "agent", "registryPointer": "/objects/79", "parentObject": "copilot.definition", "hostOperations": [], "commitBoundary": "随 copilot.definition 聚合保存", "taskIds": ["T25"] }, { "objectId": "copilot.tools", "domain": "Copilot", "sourceRule": "agent", "registryPointer": "/objects/80", "parentObject": "copilot.definition", "hostOperations": [], "commitBoundary": "随 copilot.definition 聚合保存", "taskIds": ["T25"] }, { "objectId": "copilot.deployments", "domain": "Copilot", "sourceRule": "agent", "registryPointer": "/objects/81", "parentObject": null, "hostOperations": ["GetCopilotDeploymentsAsync", "DeployCopilotAsync"], "commitBoundary": "源已发布 Copilot + 目标应用 + 完整访问配置", "taskIds": ["T25", "T27"] }, { "objectId": "knowledge.definition", "domain": "Knowledge", "sourceRule": "extension", "registryPointer": "/objects/82", "parentObject": null, "hostOperations": ["GetKnowledgeAsync", "SaveKnowledgeAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T26"] }, { "objectId": "knowledge.sources", "domain": "Knowledge", "sourceRule": "extension", "registryPointer": "/objects/83", "parentObject": "knowledge.definition", "hostOperations": [], "commitBoundary": "随 knowledge.definition 聚合保存", "taskIds": ["T26"] }, { "objectId": "custom-service.definition", "domain": "CustomService", "sourceRule": "extension", "registryPointer": "/objects/84", "parentObject": null, "hostOperations": ["GetCustomServiceAsync", "SaveCustomServiceAsync"], "commitBoundary": "完整领域组件", "taskIds": ["T26"] }, { "objectId": "custom-service.code-config", "domain": "CustomService", "sourceRule": "extension", "registryPointer": "/objects/85", "parentObject": "custom-service.definition", "hostOperations": [], "commitBoundary": "随 custom-service.definition 聚合保存", "taskIds": ["T26"] }, { "objectId": "portal.definition", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/86", "parentObject": null, "hostOperations": ["GetServicePortalAsync", "SaveServicePortalAsync"], "commitBoundary": "native full configuration only; current Agent completes object receipts, not whole save", "taskIds": ["T26"] }, { "objectId": "portal.resources", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/87", "parentObject": "portal.definition", "hostOperations": ["GetServicePortalResourcesAsync", "WriteServicePortalResourcesAsync"], "commitBoundary": "independent Portal object Host call; not equivalent to aggregate MCP portal_save", "taskIds": ["T26"] }, { "objectId": "portal.permissions", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/88", "parentObject": "portal.definition", "hostOperations": ["GetServicePortalPermissionsAsync", "WriteServicePortalPermissionsAsync"], "commitBoundary": "independent Portal object Host call; not equivalent to aggregate MCP portal_save", "taskIds": ["T26"] }, { "objectId": "portal.login", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/89", "parentObject": "portal.definition", "hostOperations": ["GetServicePortalLoginAuthsAsync", "WriteServicePortalLoginAuthsAsync"], "commitBoundary": "independent Portal object Host call; not equivalent to aggregate MCP portal_save", "taskIds": ["T26"] }, { "objectId": "portal.user-list", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/90", "parentObject": "portal.definition", "hostOperations": ["GetListInfoAsync", "WriteListAsync", "GetFieldsAsync", "WriteFieldsAsync", "GetViewAsync", "WriteViewAsync", "GetFormAsync", "WriteFormAsync"], "commitBoundary": "independent Host object operation; aggregate MCP save not equivalent; Type=128 support unproven", "taskIds": ["T26"] }, { "objectId": "portal.native-create", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/91", "parentObject": null, "hostOperations": ["GetServicePortalSummaryAsync", "CreateServicePortalAsync", "CheckExternalDomainAsync"], "commitBoundary": "服务端原生初始化；拒绝已有 Portal", "taskIds": ["T26"] }, { "objectId": "portal.groups", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/92", "parentObject": null, "hostOperations": ["GetServicePortalGroupsAsync", "WriteServicePortalGroupsAsync"], "commitBoundary": "independent Portal object Host call; not equivalent to aggregate MCP portal_save", "taskIds": ["T26"] }, { "objectId": "portal.group-members", "domain": "ServicePortal", "sourceRule": "extension", "registryPointer": "/objects/93", "parentObject": null, "hostOperations": [], "commitBoundary": "Portal组成员独立授权", "taskIds": ["T26"] }, { "objectId": "permissions.application", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/94", "parentObject": null, "hostOperations": ["GetComponentPermissionsAsync", "ApplyComponentPermissionsAsync"], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T18", "T27"] }, { "objectId": "permissions.data-list", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/95", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T17", "T27"] }, { "objectId": "permissions.document", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/96", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T19", "T27"] }, { "objectId": "permissions.form-report", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/97", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T22", "T27"] }, { "objectId": "permissions.data-report", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/98", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T23", "T27"] }, { "objectId": "permissions.dashboard", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/99", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T24", "T27"] }, { "objectId": "permissions.view", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/100", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T11", "T19", "T22", "T23", "T27"] }, { "objectId": "permissions.workflow-actions", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/101", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T20", "T21", "T27"] }, { "objectId": "permissions.copilot-deployment", "domain": "Permissions", "sourceRule": "public", "registryPointer": "/objects/102", "parentObject": null, "hostOperations": [], "commitBoundary": "完整直接/继承权限与类型化配置", "taskIds": ["T25", "T27"] }, { "objectId": "publication.workflow.approval", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/103", "parentObject": null, "hostOperations": ["PublishAppComponentAsync"], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T20"] }, { "objectId": "publication.workflow.scheduled", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/104", "parentObject": null, "hostOperations": [], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T21"] }, { "objectId": "publication.report.data", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/105", "parentObject": null, "hostOperations": [], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T23"] }, { "objectId": "publication.agent.definition", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/106", "parentObject": null, "hostOperations": [], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T25"] }, { "objectId": "publication.copilot.definition", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/107", "parentObject": null, "hostOperations": [], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T25"] }, { "objectId": "publication.custom-service.definition", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/108", "parentObject": null, "hostOperations": [], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T26"] }, { "objectId": "publication.copilot.deployments", "domain": "Publication", "sourceRule": "public", "registryPointer": "/objects/109", "parentObject": null, "hostOperations": [], "commitBoundary": "保存后独立发布", "taskIds": ["T27", "T25"] }, { "objectId": "identity.references", "domain": "ReferenceData", "sourceRule": "public", "registryPointer": "/objects/110", "parentObject": null, "hostOperations": ["ResolveAppPermissionIdentitiesAsync"], "commitBoundary": "只读引用解析", "taskIds": ["T18", "T20", "T25"] }, { "objectId": "identity.ids", "domain": "Runtime", "sourceRule": "public", "registryPointer": "/objects/111", "parentObject": null, "hostOperations": [], "commitBoundary": "Runtime统一ID生成器", "taskIds": ["T02"] }, { "objectId": "local.resources", "domain": "LocalSDK", "sourceRule": "public", "registryPointer": "/objects/112", "parentObject": null, "hostOperations": [], "commitBoundary": "固定本地产品资源发布与快照", "taskIds": ["T03", "T04", "T05"] }, { "objectId": "local.execution", "domain": "LocalSDK", "sourceRule": "public", "registryPointer": "/objects/113", "parentObject": null, "hostOperations": [], "commitBoundary": "C#既有计划Store与新版本地Runtime", "taskIds": ["T02", "T06", "T08", "T09", "T27"] }, { "objectId": "local.host-release", "domain": "Plugin", "sourceRule": "public", "registryPointer": "/objects/114", "parentObject": null, "hostOperations": [], "commitBoundary": "本地Host Adapter、打包与marketplace", "taskIds": ["T28", "T29", "T30", "T31", "T32", "T34"] }, { "objectId": "package.transport", "domain": "Package", "sourceRule": "public", "registryPointer": "/objects/115", "parentObject": null, "hostOperations": [], "commitBoundary": "另行授权的包传输", "taskIds": ["T28"] }, { "objectId": "runtime.workflow", "domain": "BusinessRuntime", "sourceRule": "public", "registryPointer": "/objects/116", "parentObject": null, "hostOperations": [], "commitBoundary": "另行授权的业务运行", "taskIds": ["T20", "T21"] }, { "objectId": "runtime.agent", "domain": "BusinessRuntime", "sourceRule": "public", "registryPointer": "/objects/117", "parentObject": null, "hostOperations": [], "commitBoundary": "另行授权的业务运行", "taskIds": ["T25"] }], "operations": [{ "objectId": "workspace", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/0/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["workspace_list"] }, "contractRefs": { "tools": ["workspace_list"] } }, { "objectId": "workspace", "operation": "create", "interfaceStatus": "outside-builder-scope", "actionPointer": "/objects/0/actions/create", "selectedAction": { "status": "outside-builder-scope", "mcpTools": ["workspace_create"] }, "contractRefs": { "tools": ["workspace_create"] } }, { "objectId": "app.shell", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/1/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_application_get"] }, "contractRefs": { "tools": ["appbuilder_application_get"] } }, { "objectId": "app.shell", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/1/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_application_save"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.shell", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/1/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_application_save"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.shell", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/1/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_application_delete"], "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_application_delete"] } }, { "objectId": "app.info", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/2/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_get"], "parent": "app.shell", "paths": ["Title", "Description", "IconUrl"] }, "contractRefs": { "tools": ["appbuilder_application_get"] } }, { "objectId": "app.info", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/2/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["Title", "Description", "IconUrl"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.info", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/2/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["Title", "Description", "IconUrl"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.info", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/2/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.shell", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.appearance", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/3/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_get"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_get"] } }, { "objectId": "app.appearance", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/3/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.appearance", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/3/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.appearance", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/3/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.shell", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.menu", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/4/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_get"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_get"] } }, { "objectId": "app.menu", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/4/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.menu", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/4/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.menu", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/4/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.shell", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.custom-css", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/5/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_get"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_get"] } }, { "objectId": "app.custom-css", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/5/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.custom-css", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/5/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_application_save"], "parent": "app.shell", "paths": ["LayoutView"] }, "contractRefs": { "tools": ["appbuilder_application_save"] } }, { "objectId": "app.custom-css", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/5/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.shell", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.resource.theme", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/6/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Theme" } }, { "objectId": "app.resource.theme", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/6/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Theme" } }, { "objectId": "app.resource.theme", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/6/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Theme" } }, { "objectId": "app.resource.theme", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/6/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Theme" } }, { "objectId": "app.resource.theme", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/6/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Theme", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Theme" } }, { "objectId": "app.resource.component", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/7/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Component" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Component" } }, { "objectId": "app.resource.component", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/7/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Component" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Component" } }, { "objectId": "app.resource.component", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/7/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Component" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Component" } }, { "objectId": "app.resource.component", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/7/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Component" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Component" } }, { "objectId": "app.resource.component", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/7/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Component", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Component" } }, { "objectId": "app.resource.group", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/8/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Group" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Group" } }, { "objectId": "app.resource.group", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/8/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Group" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Group" } }, { "objectId": "app.resource.group", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/8/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Group" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Group" } }, { "objectId": "app.resource.group", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/8/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Group" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Group" } }, { "objectId": "app.resource.group", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/8/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Group", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Group" } }, { "objectId": "app.resource.credential", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/9/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Credential" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Credential" } }, { "objectId": "app.resource.credential", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/9/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Credential" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Credential" } }, { "objectId": "app.resource.credential", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/9/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Credential" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Credential" } }, { "objectId": "app.resource.credential", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/9/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Credential" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Credential" } }, { "objectId": "app.resource.credential", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/9/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Credential", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Credential" } }, { "objectId": "app.resource.tag", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/10/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Tag" } }, { "objectId": "app.resource.tag", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/10/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Tag" } }, { "objectId": "app.resource.tag", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/10/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Tag" } }, { "objectId": "app.resource.tag", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/10/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Tag" } }, { "objectId": "app.resource.tag", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/10/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Tag", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Tag" } }, { "objectId": "app.resource.metadata", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/11/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Metadata" } }, { "objectId": "app.resource.metadata", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/11/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Metadata" } }, { "objectId": "app.resource.metadata", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/11/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Metadata" } }, { "objectId": "app.resource.metadata", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/11/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Metadata" } }, { "objectId": "app.resource.metadata", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/11/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Metadata", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Metadata" } }, { "objectId": "app.resource.connection", "operation": "discover", "interfaceStatus": "adapter-required", "actionPointer": "/objects/12/actions/discover/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_contract"], "resourceType": "Connection" }, "contractRefs": { "tools": ["appbuilder_resource_contract"], "resourceType": "Connection" } }, { "objectId": "app.resource.connection", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/12/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_list"], "resourceType": "Connection" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Connection" } }, { "objectId": "app.resource.connection", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/12/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Connection" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Connection" } }, { "objectId": "app.resource.connection", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/12/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_resource_save"], "resourceType": "Connection" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Connection" } }, { "objectId": "app.resource.connection", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/12/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_resource_delete"], "resourceType": "Connection", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_resource_delete"], "resourceType": "Connection" } }, { "objectId": "app.style.master", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/13/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_list"], "parent": "app.resource.theme", "paths": ["Config", "Ext"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Theme" } }, { "objectId": "app.style.master", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/13/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.theme", "paths": ["Config", "Ext"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Theme" } }, { "objectId": "app.style.master", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/13/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.theme", "paths": ["Config", "Ext"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Theme" } }, { "objectId": "app.style.master", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/13/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.resource.theme", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.style.control", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/14/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_list"], "parent": "app.resource.theme", "paths": ["Config", "Ext"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Theme" } }, { "objectId": "app.style.control", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/14/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.theme", "paths": ["Config", "Ext"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Theme" } }, { "objectId": "app.style.control", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/14/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.theme", "paths": ["Config", "Ext"], "resourceType": "Theme" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Theme" } }, { "objectId": "app.style.control", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/14/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.resource.theme", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.tag.items", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/15/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_list"], "parent": "app.resource.tag", "paths": ["Tags"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Tag" } }, { "objectId": "app.tag.items", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/15/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.tag", "paths": ["Tags"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Tag" } }, { "objectId": "app.tag.items", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/15/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.tag", "paths": ["Tags"], "resourceType": "Tag" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Tag" } }, { "objectId": "app.tag.items", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/15/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.resource.tag", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.metadata.items", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/16/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_list"], "parent": "app.resource.metadata", "paths": ["Metadatas"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_list"], "resourceType": "Metadata" } }, { "objectId": "app.metadata.items", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/16/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.metadata", "paths": ["Metadatas"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Metadata" } }, { "objectId": "app.metadata.items", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/16/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_resource_save"], "parent": "app.resource.metadata", "paths": ["Metadatas"], "resourceType": "Metadata" }, "contractRefs": { "tools": ["appbuilder_resource_save"], "resourceType": "Metadata" } }, { "objectId": "app.metadata.items", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/16/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "app.resource.metadata", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "app.group.members", "operation": "read", "interfaceStatus": "missing", "actionPointer": "/objects/17/actions/read", "selectedAction": { "status": "missing", "mcpTools": [], "gap": "G08" }, "contractRefs": { "tools": [] } }, { "objectId": "app.group.members", "operation": "update", "interfaceStatus": "missing", "actionPointer": "/objects/17/actions/update", "selectedAction": { "status": "missing", "mcpTools": [], "gap": "G08" }, "contractRefs": { "tools": [] } }, { "objectId": "app.menu.resolve", "operation": "read", "interfaceStatus": "derived-needs-proof", "actionPointer": "/objects/18/actions/read", "selectedAction": { "status": "derived-needs-proof", "mcpTools": ["appbuilder_component_list", "appbuilder_component_get"] }, "contractRefs": { "tools": ["appbuilder_component_list", "appbuilder_component_get"] } }, { "objectId": "list.metadata", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/19/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_metadata_get"] }, "contractRefs": { "tools": ["appbuilder_list_metadata_get"] } }, { "objectId": "list.info", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/20/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["lists_get"] }, "contractRefs": { "tools": ["lists_get"] } }, { "objectId": "list.info", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/20/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_write"], "target": "List", "mode": "Create" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_write"], "listOperationContract": "List/Create" } }, { "objectId": "list.info", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/20/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_write"], "target": "List", "mode": "Update" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_write"], "listOperationContract": "List/Update" } }, { "objectId": "list.info", "operation": "delete", "interfaceStatus": "not-supported", "actionPointer": "/objects/20/actions/delete", "selectedAction": { "status": "not-supported", "mcpTools": [], "gap": "G02", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "list.fields", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/21/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["data_fields_get"] }, "contractRefs": { "tools": [] } }, { "objectId": "list.fields", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/21/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "target": "Fields", "mode": "Create" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "listOperationContract": "Fields/Create" } }, { "objectId": "list.fields", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/21/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "target": "Fields", "mode": "Update" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "listOperationContract": "Fields/Update" } }, { "objectId": "list.fields", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/21/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "target": "Fields", "mode": "Delete", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "listOperationContract": "Fields/Delete" } }, { "objectId": "list.index", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/22/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_objects_list"] }, "contractRefs": { "tools": ["appbuilder_list_objects_list"] } }, { "objectId": "list.view", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/23/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "View", "path": "Data.Layout" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "list.view", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/23/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "View", "target": "View", "mode": "Create", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "View/Create" } }, { "objectId": "list.view", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/23/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "View", "target": "View", "mode": "Update", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "View/Update" } }, { "objectId": "list.view", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/23/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "View", "target": "View", "mode": "Delete", "definitionMember": "Layout", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "View/Delete" } }, { "objectId": "list.form", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/24/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "Form", "path": "Data.Layout" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "list.form", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/24/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Form", "target": "Form", "mode": "Create", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Form/Create" } }, { "objectId": "list.form", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/24/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Form", "target": "Form", "mode": "Update", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Form/Update" } }, { "objectId": "list.form", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/24/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Form", "target": "Form", "mode": "Delete", "definitionMember": "Layout", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Form/Delete" } }, { "objectId": "list.form-display", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/25/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["lists_get"], "path": "Data.LayoutView" }, "contractRefs": { "tools": ["lists_get"] } }, { "objectId": "list.form-display", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/25/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_write"], "target": "List", "mode": "Update", "path": "input.Metadata.LayoutView" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_write"], "listOperationContract": "List/Update" } }, { "objectId": "list.notification", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/26/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "Notification", "path": "Data.Notification" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "list.notification", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/26/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Notification", "target": "Notification", "mode": "Create", "definitionMember": "Notification" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Notification/Create" } }, { "objectId": "list.notification", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/26/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Notification", "target": "Notification", "mode": "Update", "definitionMember": "Notification" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Notification/Update" } }, { "objectId": "list.notification", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/26/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Notification", "target": "Notification", "mode": "Delete", "definitionMember": "Notification", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Notification/Delete" } }, { "objectId": "list.workflow-bundle", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/27/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "WorkflowBundle", "path": "Data.WorkflowBundle" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "list.workflow-bundle", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/27/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "WorkflowBundle", "target": "WorkflowBundle", "mode": "Create", "definitionMember": "WorkflowBundle" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "WorkflowBundle/Create" } }, { "objectId": "list.workflow-bundle", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/27/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "WorkflowBundle", "target": "WorkflowBundle", "mode": "Update", "definitionMember": "WorkflowBundle" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "WorkflowBundle/Update" } }, { "objectId": "list.workflow-bundle", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/27/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "WorkflowBundle", "target": "WorkflowBundle", "mode": "Delete", "definitionMember": "WorkflowBundle", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "WorkflowBundle/Delete" } }, { "objectId": "list.public-form", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/28/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "PublicForm", "path": "Data.PublicForm" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "list.public-form", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/28/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "PublicForm", "target": "PublicForm", "mode": "Create", "definitionMember": "PublicForm" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "PublicForm/Create" } }, { "objectId": "list.public-form", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/28/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "PublicForm", "target": "PublicForm", "mode": "Update", "definitionMember": "PublicForm" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "PublicForm/Update" } }, { "objectId": "list.public-form", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/28/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "PublicForm", "target": "PublicForm", "mode": "Delete", "definitionMember": "PublicForm", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "PublicForm/Delete" } }, { "objectId": "list.samples", "operation": "read", "interfaceStatus": "not-required", "actionPointer": "/objects/29/actions/read", "selectedAction": { "status": "not-required", "mcpTools": ["lists_item_get"] }, "contractRefs": { "tools": ["lists_item_get"] } }, { "objectId": "list.samples", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/29/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_sample_records_create"], "target": "SampleRecords", "mode": "Create", "definitionMember": "records" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_sample_records_create"], "listOperationContract": "SampleRecords/Create" } }, { "objectId": "list.samples", "operation": "update", "interfaceStatus": "not-supported", "actionPointer": "/objects/29/actions/update", "selectedAction": { "status": "not-supported", "mcpTools": [], "gap": "G09" }, "contractRefs": { "tools": [] } }, { "objectId": "list.samples", "operation": "delete", "interfaceStatus": "not-supported", "actionPointer": "/objects/29/actions/delete", "selectedAction": { "status": "not-supported", "mcpTools": [], "gap": "G09", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "list.title-check", "operation": "read", "interfaceStatus": "derived-needs-proof", "actionPointer": "/objects/30/actions/read", "selectedAction": { "status": "derived-needs-proof", "mcpTools": ["appbuilder_component_list"] }, "contractRefs": { "tools": ["appbuilder_component_list"] } }, { "objectId": "document.library", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/31/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "Document" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "Document" } }, { "objectId": "document.library", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/31/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "Document" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Document" } }, { "objectId": "document.library", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/31/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Document" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Document" } }, { "objectId": "document.library", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/31/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Document" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Document" } }, { "objectId": "document.library", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/31/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "Document", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "Document" } }, { "objectId": "document.metadata", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/32/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_metadata_get"] }, "contractRefs": { "tools": ["appbuilder_list_metadata_get"] } }, { "objectId": "document.info", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/33/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["lists_get"] }, "contractRefs": { "tools": ["lists_get"] } }, { "objectId": "document.info", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/33/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_write"], "target": "List", "mode": "Create" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_write"], "listOperationContract": "List/Create" } }, { "objectId": "document.info", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/33/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_write"], "target": "List", "mode": "Update" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_write"], "listOperationContract": "List/Update" } }, { "objectId": "document.info", "operation": "delete", "interfaceStatus": "not-supported", "actionPointer": "/objects/33/actions/delete", "selectedAction": { "status": "not-supported", "mcpTools": [], "gap": "G02", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "document.fields", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/34/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["data_fields_get"] }, "contractRefs": { "tools": [] } }, { "objectId": "document.fields", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/34/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "target": "Fields", "mode": "Create" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "listOperationContract": "Fields/Create" } }, { "objectId": "document.fields", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/34/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "target": "Fields", "mode": "Update" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "listOperationContract": "Fields/Update" } }, { "objectId": "document.fields", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/34/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "target": "Fields", "mode": "Delete", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_fields_write"], "listOperationContract": "Fields/Delete" } }, { "objectId": "document.index", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/35/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_objects_list"] }, "contractRefs": { "tools": ["appbuilder_list_objects_list"] } }, { "objectId": "document.view", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/36/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "View", "path": "Data.Layout" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "document.view", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/36/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "View", "target": "View", "mode": "Create", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "View/Create" } }, { "objectId": "document.view", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/36/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "View", "target": "View", "mode": "Update", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "View/Update" } }, { "objectId": "document.view", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/36/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "View", "target": "View", "mode": "Delete", "definitionMember": "Layout", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "View/Delete" } }, { "objectId": "document.form", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/37/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "Form", "path": "Data.Layout" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "document.form", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/37/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Form", "target": "Form", "mode": "Create", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Form/Create" } }, { "objectId": "document.form", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/37/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Form", "target": "Form", "mode": "Update", "definitionMember": "Layout" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Form/Update" } }, { "objectId": "document.form", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/37/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Form", "target": "Form", "mode": "Delete", "definitionMember": "Layout", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Form/Delete" } }, { "objectId": "document.form-display", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/38/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["lists_get"], "path": "Data.LayoutView" }, "contractRefs": { "tools": ["lists_get"] } }, { "objectId": "document.form-display", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/38/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_write"], "target": "List", "mode": "Update", "path": "input.Metadata.LayoutView" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_write"], "listOperationContract": "List/Update" } }, { "objectId": "document.notification", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/39/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "Notification", "path": "Data.Notification" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "document.notification", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/39/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Notification", "target": "Notification", "mode": "Create", "definitionMember": "Notification" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Notification/Create" } }, { "objectId": "document.notification", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/39/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Notification", "target": "Notification", "mode": "Update", "definitionMember": "Notification" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Notification/Update" } }, { "objectId": "document.notification", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/39/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "Notification", "target": "Notification", "mode": "Delete", "definitionMember": "Notification", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "Notification/Delete" } }, { "objectId": "document.workflow-bundle", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/40/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_object_get"], "kind": "WorkflowBundle", "path": "Data.WorkflowBundle" }, "contractRefs": { "tools": ["appbuilder_list_object_get"] } }, { "objectId": "document.workflow-bundle", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/40/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "WorkflowBundle", "target": "WorkflowBundle", "mode": "Create", "definitionMember": "WorkflowBundle" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "WorkflowBundle/Create" } }, { "objectId": "document.workflow-bundle", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/40/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "WorkflowBundle", "target": "WorkflowBundle", "mode": "Update", "definitionMember": "WorkflowBundle" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "WorkflowBundle/Update" } }, { "objectId": "document.workflow-bundle", "operation": "delete", "interfaceStatus": "adapter-required", "actionPointer": "/objects/40/actions/delete/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "kind": "WorkflowBundle", "target": "WorkflowBundle", "mode": "Delete", "definitionMember": "WorkflowBundle", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_list_contract", "appbuilder_list_object_write"], "listOperationContract": "WorkflowBundle/Delete" } }, { "objectId": "document.files", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/41/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["lists_library_file_content_get"] }, "contractRefs": { "tools": ["lists_library_file_content_get"] } }, { "objectId": "document.files", "operation": "create", "interfaceStatus": "existing-gated", "actionPointer": "/objects/41/actions/create", "selectedAction": { "status": "existing-gated", "mcpTools": ["lists_library_file_add"] }, "contractRefs": { "tools": ["lists_library_file_add"] } }, { "objectId": "document.files", "operation": "update", "interfaceStatus": "not-planned", "actionPointer": "/objects/41/actions/update", "selectedAction": { "status": "not-planned", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "document.files", "operation": "delete", "interfaceStatus": "outside-builder-scope", "actionPointer": "/objects/41/actions/delete", "selectedAction": { "status": "outside-builder-scope", "mcpTools": ["lists_item_delete"], "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["lists_item_delete"] } }, { "objectId": "workflow.approval", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/42/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.approval", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/42/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.approval", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/42/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.approval", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/42/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.approval", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/42/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "ApprovalForm", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.form", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/43/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.form", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/43/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.form", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/43/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.form", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/43/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.approval", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.variables", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/44/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.variables", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/44/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.variables", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/44/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.variables", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/44/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.approval", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.nodes", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/45/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.nodes", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/45/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.nodes", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/45/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.nodes", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/45/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.approval", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.routes", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/46/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.routes", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/46/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.routes", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/46/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.routes", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/46/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.approval", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.participants", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/47/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.participants", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/47/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.participants", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/47/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.participants", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/47/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.approval", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.expressions", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/48/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.expressions", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/48/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.expressions", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/48/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.approval", "paths": ["DefResource"], "componentType": "ApprovalForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ApprovalForm" } }, { "objectId": "workflow.expressions", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/48/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.approval", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.metadata", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/49/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_workflow_metadata_get", "appbuilder_workflow_key_check"] }, "contractRefs": { "tools": ["appbuilder_workflow_metadata_get", "appbuilder_workflow_key_check"] } }, { "objectId": "workflow.scheduled", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/50/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/50/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/50/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/50/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/50/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "ScheduleForm", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.schedule", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/51/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["Settings", "DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.schedule", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/51/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["Settings", "DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.schedule", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/51/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["Settings", "DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.schedule", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/51/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.scheduled.form", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/52/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.form", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/52/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.form", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/52/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.form", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/52/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.scheduled.variables", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/53/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.variables", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/53/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.variables", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/53/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.variables", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/53/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.scheduled.nodes", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/54/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.nodes", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/54/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.nodes", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/54/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.nodes", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/54/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.scheduled.routes", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/55/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.routes", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/55/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.routes", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/55/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.routes", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/55/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.scheduled.participants", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/56/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.participants", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/56/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.participants", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/56/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.participants", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/56/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "workflow.scheduled.expressions", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/57/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.expressions", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/57/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.expressions", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/57/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "workflow.scheduled", "paths": ["DefResource"], "componentType": "ScheduleForm" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "ScheduleForm" } }, { "objectId": "workflow.scheduled.expressions", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/57/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "workflow.scheduled", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.form", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/58/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "FormNewReport" } }, { "objectId": "report.form", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/58/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "FormNewReport" } }, { "objectId": "report.form", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/58/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/58/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/58/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "FormNewReport", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "FormNewReport" } }, { "objectId": "report.form.source", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/59/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.form", "paths": ["Model.DefKey", "Model.Settings"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "FormNewReport" } }, { "objectId": "report.form.source", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/59/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.form", "paths": ["Model.DefKey", "Model.Settings"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form.source", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/59/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.form", "paths": ["Model.DefKey", "Model.Settings"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form.source", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/59/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.form", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.form.fields", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/60/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.form", "paths": ["Fields"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "FormNewReport" } }, { "objectId": "report.form.fields", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/60/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.form", "paths": ["Fields"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form.fields", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/60/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.form", "paths": ["Fields"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form.fields", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/60/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.form", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.form.views", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/61/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.form", "paths": ["Layouts"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "FormNewReport" } }, { "objectId": "report.form.views", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/61/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.form", "paths": ["Layouts"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form.views", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/61/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.form", "paths": ["Layouts"], "componentType": "FormNewReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "FormNewReport" } }, { "objectId": "report.form.views", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/61/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.form", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.data", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/62/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "DataReport" } }, { "objectId": "report.data", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/62/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "DataReport" } }, { "objectId": "report.data", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/62/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/62/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/62/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "DataReport", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "DataReport" } }, { "objectId": "report.data.sources", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/63/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.data", "paths": ["Model.ResourceDraft", "Model.Settings"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "DataReport" } }, { "objectId": "report.data.sources", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/63/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Model.ResourceDraft", "Model.Settings"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.sources", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/63/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Model.ResourceDraft", "Model.Settings"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.sources", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/63/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.data", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.data.graph", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/64/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.data", "paths": ["Model.ResourceDraft"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "DataReport" } }, { "objectId": "report.data.graph", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/64/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Model.ResourceDraft"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.graph", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/64/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Model.ResourceDraft"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.graph", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/64/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.data", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.data.output", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/65/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.data", "paths": ["Fields", "Model.Settings"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "DataReport" } }, { "objectId": "report.data.output", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/65/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Fields", "Model.Settings"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.output", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/65/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Fields", "Model.Settings"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.output", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/65/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.data", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.data.views", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/66/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.data", "paths": ["Layouts"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "DataReport" } }, { "objectId": "report.data.views", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/66/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Layouts"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.views", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/66/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Layouts"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.views", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/66/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.data", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "report.data.schedule", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/67/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "report.data", "paths": ["Model.Schedules", "Model.ScheduleTimes"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "DataReport" } }, { "objectId": "report.data.schedule", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/67/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Model.Schedules", "Model.ScheduleTimes"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.schedule", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/67/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "report.data", "paths": ["Model.Schedules", "Model.ScheduleTimes"], "componentType": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "DataReport" } }, { "objectId": "report.data.schedule", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/67/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "report.data", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "dashboard.page", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/68/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "Dashboard" } }, { "objectId": "dashboard.page", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/68/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Dashboard" } }, { "objectId": "dashboard.page", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/68/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.page", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/68/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.page", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/68/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "Dashboard", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "Dashboard" } }, { "objectId": "dashboard.controls", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/69/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Dashboard" } }, { "objectId": "dashboard.controls", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/69/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.controls", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/69/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.controls", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/69/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "dashboard.page", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "dashboard.sources", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/70/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Dashboard" } }, { "objectId": "dashboard.sources", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/70/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.sources", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/70/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.sources", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/70/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "dashboard.page", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "dashboard.filters", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/71/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Dashboard" } }, { "objectId": "dashboard.filters", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/71/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.filters", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/71/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.filters", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/71/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "dashboard.page", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "dashboard.actions", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/72/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Dashboard" } }, { "objectId": "dashboard.actions", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/72/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.actions", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/72/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "dashboard.page", "paths": ["LayoutInResources[].Resource", "LayoutView"], "componentType": "Dashboard" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Dashboard" } }, { "objectId": "dashboard.actions", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/72/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "dashboard.page", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "agent.definition", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/73/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "AIAgent" } }, { "objectId": "agent.definition", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/73/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "AIAgent" } }, { "objectId": "agent.definition", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/73/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.definition", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/73/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.definition", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/73/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "AIAgent", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "AIAgent" } }, { "objectId": "copilot.definition", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/74/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "Copilot" } }, { "objectId": "copilot.definition", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/74/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Copilot" } }, { "objectId": "copilot.definition", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/74/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.definition", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/74/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.definition", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/74/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "Copilot", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "Copilot" } }, { "objectId": "agent.prompt", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/75/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "agent.definition", "paths": ["Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "AIAgent" } }, { "objectId": "agent.prompt", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/75/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "agent.definition", "paths": ["Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.prompt", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/75/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "agent.definition", "paths": ["Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.prompt", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/75/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "agent.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "agent.variables", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/76/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "agent.definition", "paths": ["Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "AIAgent" } }, { "objectId": "agent.variables", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/76/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "agent.definition", "paths": ["Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.variables", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/76/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "agent.definition", "paths": ["Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.variables", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/76/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "agent.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "agent.tools", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/77/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "agent.definition", "paths": ["Components", "Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "AIAgent" } }, { "objectId": "agent.tools", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/77/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "agent.definition", "paths": ["Components", "Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.tools", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/77/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "agent.definition", "paths": ["Components", "Settings", "Draft"], "componentType": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "AIAgent" } }, { "objectId": "agent.tools", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/77/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "agent.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "copilot.prompt", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/78/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "copilot.definition", "paths": ["Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Copilot" } }, { "objectId": "copilot.prompt", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/78/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "copilot.definition", "paths": ["Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.prompt", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/78/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "copilot.definition", "paths": ["Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.prompt", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/78/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "copilot.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "copilot.variables", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/79/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "copilot.definition", "paths": ["Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Copilot" } }, { "objectId": "copilot.variables", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/79/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "copilot.definition", "paths": ["Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.variables", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/79/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "copilot.definition", "paths": ["Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.variables", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/79/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "copilot.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "copilot.tools", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/80/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "copilot.definition", "paths": ["Components", "Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Copilot" } }, { "objectId": "copilot.tools", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/80/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "copilot.definition", "paths": ["Components", "Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.tools", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/80/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "copilot.definition", "paths": ["Components", "Settings", "Draft"], "componentType": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Copilot" } }, { "objectId": "copilot.tools", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/80/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "copilot.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "copilot.deployments", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/81/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_copilot_deployments_list"] }, "contractRefs": { "tools": ["appbuilder_copilot_deployments_list"] } }, { "objectId": "copilot.deployments", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/81/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_copilot_deployment_save", "appbuilder_component_permissions_get", "appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_copilot_deployment_save", "appbuilder_component_permissions_get", "appbuilder_component_permissions_apply"] } }, { "objectId": "copilot.deployments", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/81/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_copilot_deployment_save", "appbuilder_component_permissions_get", "appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_copilot_deployment_save", "appbuilder_component_permissions_get", "appbuilder_component_permissions_apply"] } }, { "objectId": "knowledge.definition", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/82/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "Knowledge" } }, { "objectId": "knowledge.definition", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/82/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Knowledge" } }, { "objectId": "knowledge.definition", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/82/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Knowledge" } }, { "objectId": "knowledge.definition", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/82/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Knowledge" } }, { "objectId": "knowledge.definition", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/82/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "Knowledge", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "Knowledge" } }, { "objectId": "knowledge.sources", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/83/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "knowledge.definition", "paths": ["Datas"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "Knowledge" } }, { "objectId": "knowledge.sources", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/83/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "knowledge.definition", "paths": ["Datas"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Knowledge" } }, { "objectId": "knowledge.sources", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/83/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "knowledge.definition", "paths": ["Datas"], "componentType": "Knowledge" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "Knowledge" } }, { "objectId": "knowledge.sources", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/83/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "knowledge.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "custom-service.definition", "operation": "discover", "interfaceStatus": "existing", "actionPointer": "/objects/84/actions/discover", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_contract"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_contract"], "componentType": "CustomService" } }, { "objectId": "custom-service.definition", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/84/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_component_get"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "CustomService" } }, { "objectId": "custom-service.definition", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/84/actions/create", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "CustomService" } }, { "objectId": "custom-service.definition", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/84/actions/update", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_save"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "CustomService" } }, { "objectId": "custom-service.definition", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/84/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_component_delete"], "componentType": "CustomService", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_component_delete"], "componentType": "CustomService" } }, { "objectId": "custom-service.code-config", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/85/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_get"], "parent": "custom-service.definition", "paths": ["DraftCode", "DraftConfig", "ExtData"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_get"], "componentType": "CustomService" } }, { "objectId": "custom-service.code-config", "operation": "create", "interfaceStatus": "via-parent", "actionPointer": "/objects/85/actions/create", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "custom-service.definition", "paths": ["DraftCode", "DraftConfig", "ExtData"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "CustomService" } }, { "objectId": "custom-service.code-config", "operation": "update", "interfaceStatus": "via-parent", "actionPointer": "/objects/85/actions/update", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_component_save"], "parent": "custom-service.definition", "paths": ["DraftCode", "DraftConfig", "ExtData"], "componentType": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_save"], "componentType": "CustomService" } }, { "objectId": "custom-service.code-config", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/85/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "custom-service.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.definition", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/86/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["appbuilder_portal_get"] }, "contractRefs": { "tools": ["appbuilder_portal_get"] } }, { "objectId": "portal.definition", "operation": "create", "interfaceStatus": "partial", "actionPointer": "/objects/86/actions/create/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": ["appbuilder_portal_definition_save"], "scope": "complete native configuration only; not current Agent object writes", "gap": "G06" }, "contractRefs": { "tools": ["appbuilder_portal_definition_save"] } }, { "objectId": "portal.definition", "operation": "update", "interfaceStatus": "partial", "actionPointer": "/objects/86/actions/update/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": ["appbuilder_portal_definition_save"], "scope": "complete native configuration only; not current Agent object writes", "gap": "G06" }, "contractRefs": { "tools": ["appbuilder_portal_definition_save"] } }, { "objectId": "portal.definition", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/86/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["appbuilder_portal_delete"], "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["appbuilder_portal_delete"] } }, { "objectId": "portal.resources", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/87/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_portal_get"], "parent": "portal.definition", "paths": ["Portal.Resources", "Portal.Settings"] }, "contractRefs": { "tools": ["appbuilder_portal_get"] } }, { "objectId": "portal.resources", "operation": "create", "interfaceStatus": "partial", "actionPointer": "/objects/87/actions/create/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.resources", "operation": "update", "interfaceStatus": "partial", "actionPointer": "/objects/87/actions/update/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.resources", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/87/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "portal.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.permissions", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/88/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_portal_get"], "parent": "portal.definition", "paths": ["Portal.Perms"] }, "contractRefs": { "tools": ["appbuilder_portal_get"] } }, { "objectId": "portal.permissions", "operation": "create", "interfaceStatus": "partial", "actionPointer": "/objects/88/actions/create/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.permissions", "operation": "update", "interfaceStatus": "partial", "actionPointer": "/objects/88/actions/update/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.permissions", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/88/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "portal.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.login", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/89/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_portal_get"], "parent": "portal.definition", "paths": ["Portal.LoginAuths"] }, "contractRefs": { "tools": ["appbuilder_portal_get"] } }, { "objectId": "portal.login", "operation": "create", "interfaceStatus": "partial", "actionPointer": "/objects/89/actions/create/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.login", "operation": "update", "interfaceStatus": "partial", "actionPointer": "/objects/89/actions/update/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.login", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/89/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "portal.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.user-list", "operation": "read", "interfaceStatus": "via-parent", "actionPointer": "/objects/90/actions/read", "selectedAction": { "status": "via-parent", "mcpTools": ["appbuilder_portal_get"], "parent": "portal.definition", "paths": ["PortalUser.List", "PortalUser.Fields", "PortalUser.Layouts"] }, "contractRefs": { "tools": ["appbuilder_portal_get"] } }, { "objectId": "portal.user-list", "operation": "create", "interfaceStatus": "partial", "actionPointer": "/objects/90/actions/create/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.user-list", "operation": "update", "interfaceStatus": "partial", "actionPointer": "/objects/90/actions/update/environmentMappings/uat", "selectedAction": { "status": "partial", "mcpTools": [], "observedNonEquivalentTools": ["appbuilder_portal_definition_save"], "scope": "no proven equivalent MCP scoped write; T26 design-only", "gap": "G06" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.user-list", "operation": "delete", "interfaceStatus": "not-in-first-scope", "actionPointer": "/objects/90/actions/delete", "selectedAction": { "status": "not-in-first-scope", "mcpTools": [], "parent": "portal.definition", "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": [] } }, { "objectId": "portal.native-create", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/91/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_portal_summary_get"], "scope": "T26-design-only; no automatic scope expansion" }, "contractRefs": { "tools": ["appbuilder_portal_summary_get"] } }, { "objectId": "portal.native-create", "operation": "create", "interfaceStatus": "adapter-required", "actionPointer": "/objects/91/actions/create/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_portal_create"], "scope": "T26-design-only; no automatic scope expansion" }, "contractRefs": { "tools": ["appbuilder_portal_create"] } }, { "objectId": "portal.native-create", "operation": "check-domain", "interfaceStatus": "adapter-required", "actionPointer": "/objects/91/actions/check-domain/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_portal_domain_check"], "scope": "T26-design-only; no automatic scope expansion" }, "contractRefs": { "tools": ["appbuilder_portal_domain_check"] } }, { "objectId": "portal.groups", "operation": "read", "interfaceStatus": "existing", "actionPointer": "/objects/92/actions/read", "selectedAction": { "status": "existing", "mcpTools": ["service_portal_groups_list"] }, "contractRefs": { "tools": ["service_portal_groups_list"] } }, { "objectId": "portal.groups", "operation": "create", "interfaceStatus": "existing-gated", "actionPointer": "/objects/92/actions/create", "selectedAction": { "status": "existing-gated", "mcpTools": ["service_portal_group_create"] }, "contractRefs": { "tools": ["service_portal_group_create"] } }, { "objectId": "portal.groups", "operation": "update", "interfaceStatus": "existing-gated", "actionPointer": "/objects/92/actions/update", "selectedAction": { "status": "existing-gated", "mcpTools": ["service_portal_group_update"] }, "contractRefs": { "tools": ["service_portal_group_update"] } }, { "objectId": "portal.groups", "operation": "delete", "interfaceStatus": "existing-gated", "actionPointer": "/objects/92/actions/delete", "selectedAction": { "status": "existing-gated", "mcpTools": ["service_portal_group_delete"], "executionEnabled": false, "scope": "not-in-first-scope; future-approved-only" }, "contractRefs": { "tools": ["service_portal_group_delete"] } }, { "objectId": "portal.group-members", "operation": "read", "interfaceStatus": "partial", "actionPointer": "/objects/93/actions/read", "selectedAction": { "status": "partial", "mcpTools": ["service_portal_group_users_list", "service_portal_users_search"] }, "contractRefs": { "tools": ["service_portal_users_search"] } }, { "objectId": "portal.group-members", "operation": "update", "interfaceStatus": "existing-gated", "actionPointer": "/objects/93/actions/update", "selectedAction": { "status": "existing-gated", "mcpTools": ["service_portal_group_users_add", "service_portal_group_users_remove"] }, "contractRefs": { "tools": ["service_portal_group_users_add", "service_portal_group_users_remove"] } }, { "objectId": "permissions.application", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/94/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.application", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/94/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.data-list", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/95/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.data-list", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/95/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.document", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/96/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.document", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/96/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.form-report", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/97/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.form-report", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/97/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.data-report", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/98/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.data-report", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/98/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.dashboard", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/99/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.dashboard", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/99/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.view", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/100/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.view", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/100/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.workflow-actions", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/101/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.workflow-actions", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/101/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "permissions.copilot-deployment", "operation": "read", "interfaceStatus": "adapter-required", "actionPointer": "/objects/102/actions/read/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_get"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_get"] } }, { "objectId": "permissions.copilot-deployment", "operation": "update", "interfaceStatus": "adapter-required", "actionPointer": "/objects/102/actions/update/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_permissions_apply"] }, "contractRefs": { "tools": ["appbuilder_component_permissions_apply"] } }, { "objectId": "publication.workflow.approval", "operation": "publish", "interfaceStatus": "adapter-required", "actionPointer": "/objects/103/actions/publish/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_publish"], "kind": "Workflow" }, "contractRefs": { "tools": ["appbuilder_component_publish"] } }, { "objectId": "publication.workflow.scheduled", "operation": "publish", "interfaceStatus": "adapter-required", "actionPointer": "/objects/104/actions/publish/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_publish"], "kind": "Workflow" }, "contractRefs": { "tools": ["appbuilder_component_publish"] } }, { "objectId": "publication.report.data", "operation": "publish", "interfaceStatus": "adapter-required", "actionPointer": "/objects/105/actions/publish/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_publish"], "kind": "DataReport" }, "contractRefs": { "tools": ["appbuilder_component_publish"] } }, { "objectId": "publication.agent.definition", "operation": "publish", "interfaceStatus": "adapter-required", "actionPointer": "/objects/106/actions/publish/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_publish"], "kind": "AIAgent" }, "contractRefs": { "tools": ["appbuilder_component_publish"] } }, { "objectId": "publication.copilot.definition", "operation": "publish", "interfaceStatus": "adapter-required", "actionPointer": "/objects/107/actions/publish/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_publish"], "kind": "Copilot" }, "contractRefs": { "tools": ["appbuilder_component_publish"] } }, { "objectId": "publication.custom-service.definition", "operation": "publish", "interfaceStatus": "adapter-required", "actionPointer": "/objects/108/actions/publish/environmentMappings/uat", "selectedAction": { "status": "adapter-required", "mcpTools": ["appbuilder_component_publish"], "kind": "CustomService" }, "contractRefs": { "tools": ["appbuilder_component_publish"] } }, { "objectId": "publication.copilot.deployments", "operation": "publish", "interfaceStatus": "not-supported", "actionPointer": "/objects/109/actions/publish/environmentMappings/uat", "selectedAction": { "status": "not-supported", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "identity.references", "operation": "read", "interfaceStatus": "derived-needs-proof", "actionPointer": "/objects/110/actions/read", "selectedAction": { "status": "derived-needs-proof", "mcpTools": ["tenant_users_search", "tenant_users_get", "departments_list", "locations_list", "locations_get", "positions_list", "positions_users_list", "tenant_groups_list", "tenant_groups_users_list", "current_user_get", "get_profile"] }, "contractRefs": { "tools": ["tenant_users_search", "tenant_users_get", "departments_list", "locations_list", "locations_get", "positions_list", "positions_users_list", "tenant_groups_list", "tenant_groups_users_list", "current_user_get", "get_profile"] } }, { "objectId": "identity.ids", "operation": "allocate", "interfaceStatus": "existing", "actionPointer": "/objects/111/actions/allocate", "selectedAction": { "status": "existing", "mcpTools": ["utils_generate_ids", "utils_generate_guid"] }, "contractRefs": { "tools": ["utils_generate_ids", "utils_generate_guid"] } }, { "objectId": "local.resources", "operation": "read", "interfaceStatus": "host-local", "actionPointer": "/objects/112/actions/read", "selectedAction": { "status": "host-local", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "local.resources", "operation": "update", "interfaceStatus": "host-local", "actionPointer": "/objects/112/actions/update", "selectedAction": { "status": "host-local", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "local.execution", "operation": "read", "interfaceStatus": "host-local", "actionPointer": "/objects/113/actions/read", "selectedAction": { "status": "host-local", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "local.execution", "operation": "update", "interfaceStatus": "host-local", "actionPointer": "/objects/113/actions/update", "selectedAction": { "status": "host-local", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "local.host-release", "operation": "read", "interfaceStatus": "host-local", "actionPointer": "/objects/114/actions/read", "selectedAction": { "status": "host-local", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "local.host-release", "operation": "update", "interfaceStatus": "host-local", "actionPointer": "/objects/114/actions/update", "selectedAction": { "status": "host-local", "mcpTools": [] }, "contractRefs": { "tools": [] } }, { "objectId": "package.transport", "operation": "validate", "interfaceStatus": "existing", "actionPointer": "/objects/115/actions/validate", "selectedAction": { "status": "existing", "mcpTools": ["utils_apppackage_set_sign", "utils_apppackage_verify_sign"] }, "contractRefs": { "tools": ["utils_apppackage_set_sign", "utils_apppackage_verify_sign"] } }, { "objectId": "package.transport", "operation": "create", "interfaceStatus": "outside-object-builder-flow", "actionPointer": "/objects/115/actions/create", "selectedAction": { "status": "outside-object-builder-flow", "mcpTools": ["files_upload", "app_template_import", "app_install"] }, "contractRefs": { "tools": ["files_upload", "app_template_import", "app_install"] } }, { "objectId": "package.transport", "operation": "update", "interfaceStatus": "outside-object-builder-flow", "actionPointer": "/objects/115/actions/update", "selectedAction": { "status": "outside-object-builder-flow", "mcpTools": ["app_upgrade"] }, "contractRefs": { "tools": ["app_upgrade"] } }, { "objectId": "runtime.workflow", "operation": "read", "interfaceStatus": "runtime-only", "actionPointer": "/objects/116/actions/read", "selectedAction": { "status": "runtime-only", "mcpTools": ["workflow_task_variables_get", "workflow_form_variables_get", "workflow_applications_list", "workflow_tasks_query", "workflow_my_requests_list", "workflow_drafts_query", "workflow_delegations_query"] }, "contractRefs": { "tools": ["workflow_task_variables_get", "workflow_form_variables_get"] } }, { "objectId": "runtime.workflow", "operation": "execute", "interfaceStatus": "runtime-only", "actionPointer": "/objects/116/actions/execute", "selectedAction": { "status": "runtime-only", "mcpTools": ["workflow_form_start", "workflow_task_handle", "workflow_form_variables_update", "workflow_tasks_manage", "workflow_my_requests_manage", "workflow_drafts_manage", "workflow_delegations_manage"] }, "contractRefs": { "tools": ["workflow_form_start", "workflow_task_handle", "workflow_form_variables_update"] } }, { "objectId": "runtime.agent", "operation": "read", "interfaceStatus": "runtime-only", "actionPointer": "/objects/117/actions/read", "selectedAction": { "status": "runtime-only", "mcpTools": ["agents_list", "agents_get"] }, "contractRefs": { "tools": ["agents_list", "agents_get"] } }, { "objectId": "runtime.agent", "operation": "execute", "interfaceStatus": "runtime-only", "actionPointer": "/objects/117/actions/execute", "selectedAction": { "status": "runtime-only", "mcpTools": ["agents_run"] }, "contractRefs": { "tools": ["agents_run"] } }], "contractIndex": { "tools": { "lists_item_file_add": { "pointer": "/tools/0", "inputSchemaHash": "ea994a4b6fb7f70a891c7c246d4bd82d45d97fd10a86b8d80d842d2ffb470878", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "53bcf2f150068f57f5a25516ae99f4b12fdba1b8b29f37b83da3ccbe46e8b1db", "requiredInput": ["listScope", "listID", "id", "fileName", "contentBase64"], "inputSchema": { "type": "object", "properties": { "listScope": { "description": "List hosting scope: settings=30, flowcraft=41.", "type": "string", "enum": ["Settings", "Flowcraft"] }, "listID": { "description": "64-bit list ID encoded as a string.", "type": "string" }, "id": { "description": "64-bit item ID encoded as a string.", "type": "string" }, "fileName": { "description": "File name, including its extension.", "type": "string" }, "contentBase64": { "description": "File content encoded as Base64 text.", "type": "string" }, "fieldName": { "description": "Physical FieldName returned by data_fields_get for an attachment or image field. Omit to use the default field.", "type": "string" } }, "required": ["listScope", "listID", "id", "fileName", "contentBase64"], "not": { "required": ["fieldID"] } } }, "appbuilder_workflow_metadata_get": { "pointer": "/tools/1", "inputSchemaHash": "1f054341c7ee68b95223dd5fd5f380dfdc666644aef2320e651aacd3d460ae8b", "outputSchemaHash": "5f59672fcae1cbf7edb224e91f143e67eb55847ee93581fc2fcf953fed2a8344", "safeContentHash": "6e6fd5aec8e2841478a2260f05102a2430c6b615f4223e0d670b61d477339559", "requiredInput": ["applicationId", "key"] }, "appbuilder_portal_delete": { "pointer": "/tools/3", "inputSchemaHash": "8b568c1a0a0a4b4837336e5dfc3cd21d5bd1b402f08498b017d10eecd76d8a04", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "95d42ddcf371113e70fc0666ab7df96b213a7a24a10be8682d160be0d4fac48f", "requiredInput": ["applicationId"] }, "tenant_users_disable": { "pointer": "/tools/4", "inputSchemaHash": "102537f8a5f4cbe13713b385acfc3a4a9bf051ed8010072f676bc36009d6041b", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "f929cb6e6f16352d72443e34663b5a659cba80ca52ceeaaffc32c115a189d77b", "requiredInput": ["id"] }, "appbuilder_component_get": { "pointer": "/tools/5", "inputSchemaHash": "b156e04a2692469acb4b487f3c16f620d9887e95f22d680a74045de6cae2b95c", "outputSchemaHash": "8d86bc5e1c0bfdf89e5bf89e372396b876ad6c24a46323ac585548c1add06247", "safeContentHash": "19f03a15891f450e9f820c5507b9121016cef71deaf0776d333232d68cd6a9e0", "requiredInput": ["applicationId", "componentId", "componentType"] }, "appbuilder_copilot_deployments_list": { "pointer": "/tools/6", "inputSchemaHash": "385763036a2eaa34a2005850df16654b7b47927c6272c31f08c6f0950e5fe48d", "outputSchemaHash": "033dbe6071a5e692724b8d71cb7e038d1ef7519ffbfaf109d16e78c81d903530", "safeContentHash": "077cddca785b1e2fcbed06147e9135b2ac8eebcc1308f19305ccda8a2b9a7328", "requiredInput": ["applicationId"] }, "agents_run": { "pointer": "/tools/8", "inputSchemaHash": "b7f3d647e3818924b703dff6013c62322b9d7a3844eba468a5fd73aea8d8a99e", "outputSchemaHash": "8d86bc5e1c0bfdf89e5bf89e372396b876ad6c24a46323ac585548c1add06247", "safeContentHash": "c5cbbe5c63926e0a1a1a42e65eb6f7e30019cad0b14d34dc09b0eb243e67f238", "requiredInput": ["agentID", "request"] }, "departments_delete": { "pointer": "/tools/9", "inputSchemaHash": "b8d6783075e8e07d6d4be3149fe1dbe57bd21320b9784d9049332c1c887afb60", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "55d950489b00c4921d0b280de44a3b6384237875129cdf103627d0a957b60bce", "requiredInput": ["id"] }, "appbuilder_component_permissions_get": { "pointer": "/tools/10", "inputSchemaHash": "647ca65c5bffd16d19a5c75c8b6947b67a6829ae7ea4837805fb228410ce5b93", "outputSchemaHash": "fc12e42c182e91bd326ed75ad88a4ab235b8e1d48254bb2dc6e6ab00db7e77ed", "safeContentHash": "e6b47ce2686e7c76ea90bc4a626106db119df5bd337788ebcb6b8fd014efaf10", "requiredInput": ["applicationId", "component", "componentId"] }, "appbuilder_list_sample_records_create": { "pointer": "/tools/11", "inputSchemaHash": "2ac318925e6ae0b5ce64ad8f21d11c04fd9c8710c392b4d2d5c725bdcfc9770f", "outputSchemaHash": "6716bc57d97102019127fbf5b8b329660e95ff3f7139349d3e8ad92de98fd52f", "safeContentHash": "a30d90b862aeb2c4f651eabb7094feafa15dd58fda4b3b997f0ea75e0ff6e4ce", "requiredInput": ["applicationId", "listId", "records"] }, "files_upload": { "pointer": "/tools/14", "inputSchemaHash": "c147b5a43ca8f7cc576f6a20bf053df0b64344322ed04a4d3d112ec7fd3b7138", "outputSchemaHash": "aa4f157cfdd7cff173e15716f4736ba1a0d50ff981bb504e523dc9df8264d08b", "safeContentHash": "8f2a7fcd49c0e3a3b295a0f3301158562e0d728e36ece4c5e097cb1c3a5ba5e8", "requiredInput": ["fileName", "contentBase64"] }, "service_portal_group_update": { "pointer": "/tools/15", "inputSchemaHash": "fd9d96ab4ce0e892653535e974492df2ce1da7cce7dd8074487c9e2181b01779", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "91657f796bd840392888c57ec37ebf0c8d314ec3257dc91b5abdd4c92ea3b2df", "requiredInput": ["portalid", "id", "request"] }, "tenant_groups_list": { "pointer": "/tools/16", "inputSchemaHash": "28ddea525c56f7543b5131006fcb4489d50c465cc40a9ccbf71859846bd77e8a", "outputSchemaHash": "72fa05662a89f0e165f3c0ece17e4902a5fc29f279a297fa5de0208cb0964d25", "safeContentHash": "2aff58ba1f78cf362294f826f9e7043ddfd01116e943baa30f72062732c373e3", "requiredInput": [] }, "positions_users_remove": { "pointer": "/tools/17", "inputSchemaHash": "ce1d110cf2b15e421016e789400e1b7674cf0d9f446a88f1435a14a20d402fe8", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "fd85a39a8303b1af5f9eedc3059434568adcbf4fd7192e00aff59b19a6118167", "requiredInput": ["positionId", "request"] }, "webhooks_create": { "pointer": "/tools/18", "inputSchemaHash": "7d835ccb7c16af2c1901b6ec75c4e9acf1f695e0fb290947a0d9ffd1a098ef9a", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "c4441b01f0e1e670b54dbf5aaac8cb6eea95af8f8c4eff989362b3367c0f0317", "requiredInput": ["request"] }, "tenant_users_update": { "pointer": "/tools/19", "inputSchemaHash": "b68309747c3dccd6668f6d98e4dc7ecf1415236c388d885ab861ee9cf2d25569", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "4524c1d544ba32e93a259a34cc2450694b3174b20abe26581ad57e9cf80b9a2f", "requiredInput": ["id", "request"] }, "workflow_form_variables_update": { "pointer": "/tools/20", "inputSchemaHash": "dde29b8af8b18a7857b76dfe945f9a324bc31497681d8ec7a780cc403d3c086b", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "850fc3ac66cd7b5a0117b30dd3e40f1739d723b73b7d713e8aba14b0b8490efc", "requiredInput": ["id", "variables"] }, "tenant_users_enable": { "pointer": "/tools/21", "inputSchemaHash": "102537f8a5f4cbe13713b385acfc3a4a9bf051ed8010072f676bc36009d6041b", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "f929cb6e6f16352d72443e34663b5a659cba80ca52ceeaaffc32c115a189d77b", "requiredInput": ["id"] }, "appbuilder_application_delete": { "pointer": "/tools/22", "inputSchemaHash": "8b568c1a0a0a4b4837336e5dfc3cd21d5bd1b402f08498b017d10eecd76d8a04", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "6617e84875a1e73d20dc8a326ce81714806d5fc3af08f114c7be7a02792f9f24", "requiredInput": ["applicationId"] }, "tenant_groups_users_remove": { "pointer": "/tools/23", "inputSchemaHash": "21c3fd5acb15be84bb87ec0179229721ad38815964ab492dc561b741ded2e2c7", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "b04a3f6052468e87f555593b1fbe3fbe85c11a7e3cff4c6a480e6a70bc3989ff", "requiredInput": ["id", "userIds"] }, "locations_list": { "pointer": "/tools/24", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "f10607b9337efcf27536b5c7d62eeae1abef200cff69cc1ec45e8023e0a10842", "safeContentHash": "1ead882ec434c789731c4d488500312bb55c836015564d43c227cc58d1e1ff8b", "requiredInput": [] }, "lists_items_batch_delete": { "pointer": "/tools/25", "inputSchemaHash": "9fd4dca3d74b9ff90d4a0151cb8c5dee2c5091cec30ad20c4a6e935913c15785", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "ad2149ff38786c3833ed7d2016dad3bb74b8093003cb70426f36d339460cafdc", "requiredInput": ["listScope", "listID", "ids"] }, "appbuilder_application_get": { "pointer": "/tools/26", "inputSchemaHash": "8b568c1a0a0a4b4837336e5dfc3cd21d5bd1b402f08498b017d10eecd76d8a04", "outputSchemaHash": "f203e23a5838a13f4baa2b3f829c8918a34b71dbc022409771183802b52bd497", "safeContentHash": "b087df94708be6dfbb92e60a47790d98451691af245059e4e965ba40bbac6af4", "requiredInput": ["applicationId"] }, "appbuilder_component_list": { "pointer": "/tools/27", "inputSchemaHash": "c5d49790f89c23ced425a1d4129ee2d515f95cfe8695f58aeea6c5355fded3fc", "outputSchemaHash": "df413edeaa9d8965815f40b95fa23c1788bb625e8787a9779bb24a4e0172a577", "safeContentHash": "ec47d9083ab5c1226986d807cb0be29db9222efd58d94d0117f643e3e3a6a2d9", "requiredInput": ["applicationId", "componentType"] }, "utils_compress_resource": { "pointer": "/tools/28", "inputSchemaHash": "2faba234ecf36212f2cb6c6b82ad9d9b080f74c9a871fa8c2a51beba8bc225ab", "outputSchemaHash": "417b27880272a3b36b33e9c3f6e02d14daa52e64f6da1893bfb28a357f3d75f2", "safeContentHash": "09c8fe7be446d63df76f33fe2965d64fe85df7e104f2acc65acdf133d41be7a7", "requiredInput": ["resource"] }, "workflow_form_variables_get": { "pointer": "/tools/29", "inputSchemaHash": "da2c7778d5407d9857a08c773127b7dbdbbc0580e2ec01be8068affd97eccf88", "outputSchemaHash": "fa70bb71aa34d0816f2cfb446a2bf788e7cc21dfa0dcc0f400fb960b00bf695a", "safeContentHash": "a411d153254aa022dfc09f6c9d94a5a1cfda0c5b696e96cfb8555a23b0d8e453", "requiredInput": ["id"] }, "appbuilder_portal_summary_get": { "pointer": "/tools/30", "inputSchemaHash": "8b568c1a0a0a4b4837336e5dfc3cd21d5bd1b402f08498b017d10eecd76d8a04", "outputSchemaHash": "6bfd6ed2e78d2d706d9245a6a7b6fbdc17263bc8399bdadc21357458ef054a9f", "safeContentHash": "3782dc1c323baa951eec27fdb58ea60b605b0085ad885522a81e5e835de58f7c", "requiredInput": ["applicationId"] }, "service_portal_group_create": { "pointer": "/tools/31", "inputSchemaHash": "ca56d4d6bb2fd972974494e64f2f3d8ba963458d88ee798158ae85a2c8ce9f11", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "16a0442c2599f504a7f4b88fca6c3126d0586058f38badc2d443b6dcaf76b9f1", "requiredInput": ["portalid", "request"] }, "tenant_groups_users_list": { "pointer": "/tools/32", "inputSchemaHash": "d983577fa15a422cd4d26c05b3a1c78c0fdb4558a3d9900553af366c2a1387e2", "outputSchemaHash": "26bac13003607e3cd438b4b95b9404e6869c95f9ce2872b55c70cec283ffa8ac", "safeContentHash": "674cd76789f0cf71c5f6394b94392028c4a9e9346f677dd5e5aab580b7dad691", "requiredInput": ["id"] }, "workflow_form_start": { "pointer": "/tools/33", "inputSchemaHash": "79a194d42a139e0d733225764bac7f4cb5d6663039f476896dcd06ca109e555b", "outputSchemaHash": "02f9d474219b6bfb92619bd013c3c665f9e63f8cfe42e08d6b835c684332b301", "safeContentHash": "73cdf4f352e8ccdaa3a5bd1f4ca63587b734c2c059801bb340606c07ce61c62d", "requiredInput": ["key", "request"] }, "appbuilder_resource_save": { "pointer": "/tools/34", "inputSchemaHash": "f9a8900b6fbc8b17280b9c6dbd03b05ec57659e19d633d0b467f177a43d7dd41", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "cda14a541e1fe53bba0f01e88b27974129c324cf4e9b82e9a0df408a12e83914", "requiredInput": ["applicationId", "resourceType", "items"] }, "app_upgrade": { "pointer": "/tools/35", "inputSchemaHash": "4df8785d40fe2eec64163cdb09da0d612cad1bc13ddc54cfe2454f17213458b2", "outputSchemaHash": "c9deeb47c9ef8fa8a438fd2ae01ba6ee30b293053c5040ca6fc8d692e0ad91e5", "safeContentHash": "b6a37147074a2d5b746089075c6748988210d5c07fae318b43cf1cf2f8d80fa0", "requiredInput": ["request"] }, "webhooks_delete": { "pointer": "/tools/36", "inputSchemaHash": "75fc96e2ef5f79f299758b0f745bbe2cc3e41416115485612cdaa82ed49ba141", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "2f2543a139698833fb45bfd60d8e86fa0f683b3a9520d01bb9e92c40409ee81a", "requiredInput": ["id"] }, "lists_items_batch_create": { "pointer": "/tools/37", "inputSchemaHash": "ab0c278432448069bdd25bd74af9183c6728ea0998e984980521fbf3be41d06a", "outputSchemaHash": "673c0b6852df0c7d2ff83c298ec16ec5e70a7c411c854c195d028f89ecc28f84", "safeContentHash": "eead476c96000cb5a95396f1a6254b77faef233cb80d560a641bba22fff5f7b2", "requiredInput": ["listScope", "listID", "request"] }, "lists_item_get": { "pointer": "/tools/38", "inputSchemaHash": "4c812f495f09a7b968f58d2e3b45fa019f5c709b38f961de65c41239b0681bb1", "outputSchemaHash": "fa70bb71aa34d0816f2cfb446a2bf788e7cc21dfa0dcc0f400fb960b00bf695a", "safeContentHash": "a42a1e5ac24dac716c574caabb6a66734f4fc9fd5358d30ea0dc2a9b3360b2d8", "requiredInput": ["listScope", "listID", "id"] }, "locations_update": { "pointer": "/tools/39", "inputSchemaHash": "88d656291d6af7ef3deaeebd476d0bc90a39ea7153d1b34ef252737206b74241", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "284bf8dc555fa5788fd6f64f1b1c5246e36c534b2d556c353ca0533b6128041d", "requiredInput": ["id", "request"] }, "positions_delete": { "pointer": "/tools/40", "inputSchemaHash": "bd4e58b258120f585cff015ab92212e36d705d17867b4784e8aa06e110dd471c", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "2932b57c15e4e8323cf9266ef5b85108be93a4011058d669a18c7e647de89ef1", "requiredInput": ["id"] }, "appbuilder_application_save": { "pointer": "/tools/41", "inputSchemaHash": "cd2a90ccfc71efc7e78b208e39022c6ba87453ce37f70b4d5dff49a0c0c8d0a8", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "0e16bc3ec7cc9c8db3953cf63cb2963f8e8ac7a7b1fa27b34451dd0791b74cee", "requiredInput": ["workspaceId", "application"] }, "utils_apppackage_verify_sign": { "pointer": "/tools/42", "inputSchemaHash": "dec407432b00bacd940ad07155cbe781a5a1e9c0998cb7b4d49744effa186200", "outputSchemaHash": "ebce9369081a0087cc38e7f5c0d2760c548d4e73d1c69a655f596ad83fd266be", "safeContentHash": "583983ad67837724b9b10ef381e72b0a09b90a94adc4efd3b9c379d102966e01", "requiredInput": ["request"] }, "agents_list": { "pointer": "/tools/43", "inputSchemaHash": "e748766c0cb14ff553412538e015744ebcd5862a6596f499394e8aa03868044e", "outputSchemaHash": "9d50d297dbac6301d5aaace68dd4ae125ece384c0337420307c436e968bbfce2", "safeContentHash": "0feaf702d1707440cd99291a72a7c89264596557682e3d3d56a41360a9205bd9", "requiredInput": ["listScope", "listID"] }, "lists_library_file_add": { "pointer": "/tools/44", "inputSchemaHash": "f9c88ce8b18e9255177b6e041a3c5d33939a358b290dc92e2e65ec8b18a3f516", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "923e0e12a4dd41632481e1f23e0ed9586334a433151b38ba81d76a9d577ba1cc", "requiredInput": ["listScope", "listID", "fileName", "contentBase64"] }, "lists_item_create": { "pointer": "/tools/45", "inputSchemaHash": "379025892bbd90f8bc8446aeaaaf865ae78483c20569b7c6d79684f5f590163e", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "cbc3a8f69527098e3495492b5008d8a4545bda17ca3cc7dd7f65f59debdfd2be", "requiredInput": ["listScope", "listID", "request"] }, "appbuilder_list_metadata_get": { "pointer": "/tools/46", "inputSchemaHash": "2ec658f406a3a30c9234134b326f18e78d571da2879abedb77c52062b9aa4236", "outputSchemaHash": "2171dc250a28b27f6eab190274e6e720c2003079cc866fe0a8d07152b514aac6", "safeContentHash": "1f705e74b9a4e6324fa10a6576c1ddbd5f8789256c919d1c87911ac349b44dba", "requiredInput": ["applicationId", "listId"] }, "agents_get": { "pointer": "/tools/47", "inputSchemaHash": "1efb32c92c90cb93ccac8fd264357db552dacd42fb977b81953afdfb546495ff", "outputSchemaHash": "9d0a3d1e3bffbea2f6d1c8f4aed21ee8ed555b2a7681f69eca37dea39441d825", "safeContentHash": "e0fed38786d1e2b71cab994769c73b12b9bcff7005f4cc0fac0cdf0988fe6be3", "requiredInput": ["agentID"] }, "appbuilder_list_object_get": { "pointer": "/tools/48", "inputSchemaHash": "65d68a10d007ae91642e66df8f3f9381baa479de0d01161e5b0ac039e500b028", "outputSchemaHash": "b74731e60c46fbc8a2d663d2bc37b11e7dc21610e8ca599d649837d032488a7c", "safeContentHash": "3f8c9d1d5b9e2fd0fe1474cd27af6a832fdab17e77584d6e31259832bd70c1f4", "requiredInput": ["applicationId", "listId", "kind", "objectId"] }, "appbuilder_copilot_deployment_save": { "pointer": "/tools/49", "inputSchemaHash": "d8e4e133ce72b58cc0c3ba349060dcd09561e6f6638cbd81f42284745674cb2d", "outputSchemaHash": "f57454488f9ecd2b91e125d78888a875e80058d51551664230d52087344d5e9c", "safeContentHash": "12da07089175db674616cab1c0be84eea53de44f9437dd96ad98159efa810a19", "requiredInput": ["sourceApplicationId", "sourceCopilotId", "targetApplicationId", "status"] }, "appbuilder_component_save": { "pointer": "/tools/51", "inputSchemaHash": "b7f32d05949dd294d3aeb12196befc5d81e041a781902a325fcd7ea2407e6133", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "f7a2f2299de49eb25808d01304e49a5058b3f8831ec98823d3d794bfaff25b19", "requiredInput": ["applicationId", "componentType", "detail"] }, "appbuilder_component_types": { "pointer": "/tools/52", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "c5c0324eb5486f0e5e68da8a8d9894026ffbb33a3e765c230a01bc4a879b2151", "safeContentHash": "67d8ed6dcd1c86bb76c712f093da19ae132f874d1433c8591cb1c10fb1655a7d", "requiredInput": [] }, "appbuilder_list_object_write": { "pointer": "/tools/53", "inputSchemaHash": "2d43cef616c75c3ed89bb21587d214098cff8651e264b0196abf7cf75cf81779", "outputSchemaHash": "ac5355f716453c49a71028e762f0088bbd03f0398654606baf72f86d6f19ce67", "safeContentHash": "575350e0faa88f2d760955008b4591d399371cfa31232421898a3e142b23a058", "requiredInput": ["applicationId", "listId", "kind", "input"] }, "locations_delete": { "pointer": "/tools/54", "inputSchemaHash": "a33f44f4787498192204d9bdd3fc08c2d2a5c29a300b964273a0625be3fdf58a", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "2af57f154a894799c22b9c68cc6d0108d1126b91c4e7ce8ffe81a0d476a33d21", "requiredInput": ["id"] }, "appbuilder_component_publish": { "pointer": "/tools/55", "inputSchemaHash": "b4d40e677d455d81748d18116ca31451ac2d3feb4d336e296c01e4a837fafe8a", "outputSchemaHash": "ca954f675a667f87697c21b667d20006318f2bcb042b195191500a3e151a6e07", "safeContentHash": "01a48fa9d34fca4b12189f0438c20f9e70d11ecff08c6cedfdd4294a3937d132", "requiredInput": ["applicationId", "kind", "resourceId"] }, "utils_apppackage_set_sign": { "pointer": "/tools/57", "inputSchemaHash": "d9d518ee0010e70524d5ca67985c37f57261db3bb56138d1bbe40cac699c3878", "outputSchemaHash": "417b27880272a3b36b33e9c3f6e02d14daa52e64f6da1893bfb28a357f3d75f2", "safeContentHash": "98f63a978ad776879cf579b8fe29acd81509b1ac0c366bed3cb86754cbf49522", "requiredInput": ["request"] }, "utils_generate_guid": { "pointer": "/tools/58", "inputSchemaHash": "bcf6f2f280b328e274cb96b4a8a2d500a1bcc4ab7ffa4e07e357a2647d7f2bd0", "outputSchemaHash": "c5c0324eb5486f0e5e68da8a8d9894026ffbb33a3e765c230a01bc4a879b2151", "safeContentHash": "0cc4d92a5aa132e4b21646404bd516b61586d958a1f28287b6d0814c5aa0ebf8", "requiredInput": [] }, "files_content_get": { "pointer": "/tools/59", "inputSchemaHash": "6b7eb3c955a56d22a55a76513148a3d120f4a0b7b11115dc1af30921cec2e68d", "outputSchemaHash": "38b012800bcb443746f8f20940de3c387a53f6f52ecfa7c560c8728e5f4004f8", "safeContentHash": "5b664c7d5a26c1f95d83568ac4253300f7f47649228c0ec27bb057056d2392ab", "requiredInput": ["id"] }, "positions_list": { "pointer": "/tools/60", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "a15feb805715524e960befad3915dd1f4bee45c0b82b84dcd4b3716c98f18ab6", "safeContentHash": "175d0a93a99dea99c11624e8d45ad38a69d53eaf9a9e7add29e1b535a32b6c68", "requiredInput": [] }, "lists_library_file_content_get": { "pointer": "/tools/61", "inputSchemaHash": "c4415923ec84325aded05f8b7548757cdf02eb166e25c1d22dba266007ecb922", "outputSchemaHash": "38b012800bcb443746f8f20940de3c387a53f6f52ecfa7c560c8728e5f4004f8", "safeContentHash": "b6e88e6f307d9998fff7181791c010902cfddeb321d516e2c1061993066cc062", "requiredInput": ["listScope", "listID", "id"] }, "locations_create": { "pointer": "/tools/62", "inputSchemaHash": "be35b21466654f02aca3965722d1a437e00c47441b12cdc84165be9bdd4d6bb3", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "1e810e5724438fbadc1b7aa8513b251653bdeae0983f00f55a89799ddd2348a6", "requiredInput": ["request"] }, "app_template_import": { "pointer": "/tools/63", "inputSchemaHash": "b343211085949f4c5a84e6b5202eee4c674ebe2303f13db4a441087643d73045", "outputSchemaHash": "69ab5d6dcaaac6b086eb18847846c552b99e2f960de9e503493af7a618c3572f", "safeContentHash": "40a5af799a43b43c36f573386744071467903b6f97dd43a9a70d216b05d51442", "requiredInput": ["request"] }, "workspace_list": { "pointer": "/tools/64", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "abd3ed7ee97ed0aa4b22502e932e20ef851fb8e5d3b8ed49feb2cbb917f7d232", "safeContentHash": "10751c400ad4cf315d76c39a46e9e75f49dd34a4a35a91ea122b82e30c0695a4", "requiredInput": [] }, "tenant_groups_update": { "pointer": "/tools/65", "inputSchemaHash": "bc2eeac8fa238433cc03a6b3911893693106890801a0f02a975732b4d68ac2d8", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "b5447510e31fc5df5390c10c45decf89770393e9c346ade9560808e30970f165", "requiredInput": ["id", "request"] }, "departments_create": { "pointer": "/tools/66", "inputSchemaHash": "1091bc4bf63369a6bbbebb01bbbe41ffdf805323798647a96074adebe39fc781", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "7180362a91fbfeca82d7c0a08690d0e0c99ffc78d0af8674fe218a9e3afb9765", "requiredInput": ["request"] }, "lists_item_delete": { "pointer": "/tools/67", "inputSchemaHash": "fe1621c89638873a59380a5aa0b9da7114a88eb45756f9d7ed620260b5035d46", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "b8e8a9b0db9d0ee8b6e5f5a48db5ff2d17ec8b4c7c663943253b8052a5a1a84e", "requiredInput": ["listScope", "listID", "id"] }, "appbuilder_resource_contract": { "pointer": "/tools/68", "inputSchemaHash": "69e470e6a55b50da0377e09cfc3618aa4cfe2e066dbea7a3b9a87cb3b610fa3a", "outputSchemaHash": "316476ffff838d06584f832e134bc47757a3a50f0ef88d558f2ceea2440fd456", "safeContentHash": "e4b682faa5a2c37bd771e50f6ab5328a36b2741b165a0aec0b34ef75f6f9e27d", "requiredInput": ["resourceType"] }, "workspace_create": { "pointer": "/tools/70", "inputSchemaHash": "f27af554ffd27122e54a3dcad178a4b2d63bac1ed9f7053c073c63da67d43080", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "6f24e74ac0580f702f6719a05544928de9e1ca046b5fbfc537a9ea32322ea1e6", "requiredInput": ["workspace"] }, "appbuilder_portal_create": { "pointer": "/tools/71", "inputSchemaHash": "5b7737ebdee39be75a500771c2497571bd96f61d6e8f9560afceb9d8143a79e6", "outputSchemaHash": "a8ff69331bfe3d31ac20d908001c4bbdbcc489529c8cb35b2b078d20a774a59f", "safeContentHash": "a7346d77f87ecf2e6da5b134d49a07ab7da1aec8c34ad6b281392987d9a99504", "requiredInput": ["applicationId", "name", "domain"] }, "tenant_groups_create": { "pointer": "/tools/73", "inputSchemaHash": "3858e302cc71f9907df2734189ac7ce95ddb648f03d2b2b244c9269b7148a42d", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "25bb208df51365fe84ebef7aed2ff96777494c9e34a5d97b05501c16b9375521", "requiredInput": ["request"] }, "appbuilder_resource_delete": { "pointer": "/tools/74", "inputSchemaHash": "b9c2d1df1c771151b6d5e3ed6451f916bf6dca5017ad8af2b07c2a2501f1c334", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "6bba91b48d48197a7d22d239fc8575d859b2ef907fe00ac7d734061f5679eef7", "requiredInput": ["applicationId", "resourceType", "ids"] }, "service_portal_group_delete": { "pointer": "/tools/75", "inputSchemaHash": "04861c1eacc584c5f35762186da5bac43cedd8276bbbb1a9500140e0f6c5414e", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "49a01937bb433c1f132694a232ce3fe797e601ef89d798c5c6f886415b38a689", "requiredInput": ["portalid", "id"] }, "tenant_users_create": { "pointer": "/tools/76", "inputSchemaHash": "6f3b67619cb38e88374d16c180a3e8956fdaf97a61edb62920a046a228f3ab04", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "47275e6c760d83a4a5e9617d33f5acad6a25131b9cde0203cf8f905e37b9bc5c", "requiredInput": ["request"] }, "lists_items_query": { "pointer": "/tools/77", "inputSchemaHash": "4ec42596a44794d5961187dd156b99c78a9e86cef9630788e8cf3464653b45fd", "outputSchemaHash": "3ce4523606d22b25eea8fadbe175a70407c55eade6b2d4ea777f51e384e24587", "safeContentHash": "b456d1bb1c76cf101f09ccc1457089c817533c30296631789b9fe42c0c5628dc", "requiredInput": ["listScope", "listID", "request"] }, "appbuilder_list_contract": { "pointer": "/tools/78", "inputSchemaHash": "9341cf788da84a66a747bffe9c57b920105b460e0148ccd7f5cf5e4b1cf7b90e", "outputSchemaHash": "22f9e06b58606fabcd0411113875d6494ae24ef5f4d1e5763f1a82e3daab8785", "safeContentHash": "a776260f294a7795461a05083fb4f52215dc4248e7c1526d94a0f998a63c72bc", "requiredInput": ["target", "mode"] }, "lists_item_update": { "pointer": "/tools/79", "inputSchemaHash": "958d82b93fdd3fa79ce2f42309bd7a0ebc5a199b1afb6ca83849306d7e92180f", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "830da39ad612e7cfa852a1ab962653fb352b78cc11c9ae855ee42ecbd6c88af3", "requiredInput": ["listScope", "listID", "id", "request"] }, "appbuilder_list_write": { "pointer": "/tools/80", "inputSchemaHash": "4ea441c33ea2c855e701d055d9832003249c36c073ea20e5d8a3bcea3da5e662", "outputSchemaHash": "ac5355f716453c49a71028e762f0088bbd03f0398654606baf72f86d6f19ce67", "safeContentHash": "e8c4a89d54246e1a33d39105423445bed3357dab221a165664a5dccd9915bb39", "requiredInput": ["applicationId", "listId", "input"] }, "locations_get": { "pointer": "/tools/81", "inputSchemaHash": "a33f44f4787498192204d9bdd3fc08c2d2a5c29a300b964273a0625be3fdf58a", "outputSchemaHash": "8dc0af6cd402275e6fd8d3e70a7a3d01741476465a6d0ec35b543970ba418882", "safeContentHash": "75a885290415afe6a02a271212e775cdbc3e53bd4f69e1ae6ede38b0d837de42", "requiredInput": ["id"] }, "utils_generate_ids": { "pointer": "/tools/82", "inputSchemaHash": "bcf6f2f280b328e274cb96b4a8a2d500a1bcc4ab7ffa4e07e357a2647d7f2bd0", "outputSchemaHash": "c5c0324eb5486f0e5e68da8a8d9894026ffbb33a3e765c230a01bc4a879b2151", "safeContentHash": "0cc4d92a5aa132e4b21646404bd516b61586d958a1f28287b6d0814c5aa0ebf8", "requiredInput": [] }, "positions_users_add": { "pointer": "/tools/83", "inputSchemaHash": "e57b0d89f482cc209eeb5198f2733409e5bc4ae7295a21193e1346c55140784b", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "be1c843f1f93781ae7aa85459133ee75bc79427cca3a15b984bd4630e7b0ab3c", "requiredInput": ["positionId", "request"] }, "workflow_task_handle": { "pointer": "/tools/84", "inputSchemaHash": "30b14ae575116b9a6642c410f34ac40bfa3797d58dad9e399feebc0eb411bcc3", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "a819fe122b037fc33315e9482bd1d63bd91b974869344d5d7f442424b60bb5c6", "requiredInput": ["id", "request"] }, "service_portal_group_users_remove": { "pointer": "/tools/85", "inputSchemaHash": "cb0aa0dd02772ee2c65ccdcdc11fe08e97599cde480aa104691f578969d73f8a", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "41010ff7f84172b3f5c47f4085c9e6c3086aceedd236a6308227fe4e93c22342", "requiredInput": ["portalid", "id", "userIds"] }, "service_portal_users_search": { "pointer": "/tools/87", "inputSchemaHash": "ab3fcd369e9cbf3e3f1e82dc3babba1a8cdb3b7c12004c8329d0c48d23016632", "outputSchemaHash": "c1ebb7179224fef6a46172e0b1940d7b4e24af35f660371afba31d6e37f46079", "safeContentHash": "05784f0771464db2b908643684b92d82c65b065a43b9a8852d66088583a4eb32", "requiredInput": ["portalid"] }, "departments_update": { "pointer": "/tools/88", "inputSchemaHash": "066bc5e75e3ede5acbe13bef294c36bcd51ef18e7846d33e233b73ae5e4881b9", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "5d1d9b5e62410c33af1048c23a8c10374e3ec273d47a023185d4188ca9156d4f", "requiredInput": ["id", "request"] }, "app_install": { "pointer": "/tools/89", "inputSchemaHash": "c72d0cf9bd8d56fc79b8135bc58b7e10b0a651622648b87da08b4e8337c2f3d5", "outputSchemaHash": "c9deeb47c9ef8fa8a438fd2ae01ba6ee30b293053c5040ca6fc8d692e0ad91e5", "safeContentHash": "9502e58f2032f74e661b51057b49026588dadfa79bb1dacb2e0ec739e5984767", "requiredInput": ["request"] }, "appbuilder_component_permissions_apply": { "pointer": "/tools/90", "inputSchemaHash": "b661cad6fe2e89c0b57109ccf8a71362ec93efc01682c2bb9cf778970d7162e0", "outputSchemaHash": "3c8f2d2a4e39b200b78c1a7bfb5304a31643dbfef0f258f08a69f74e3200a17b", "safeContentHash": "07bbc38829e61a57ef0b0bd2b69a471988948b0c5efd58d57a7bc3329509480e", "requiredInput": ["applicationId", "component", "componentId", "configuration"] }, "appbuilder_component_contract": { "pointer": "/tools/91", "inputSchemaHash": "bab03e6fdc3f22193c6cd308963587411955a726a9006d9526406fa1ad2830aa", "outputSchemaHash": "316476ffff838d06584f832e134bc47757a3a50f0ef88d558f2ceea2440fd456", "safeContentHash": "3831bcde58f1b4a91dcb5de5df112fa9bdc77a5a85021c668d131eff67120749", "requiredInput": ["componentType"] }, "webhooks_get": { "pointer": "/tools/92", "inputSchemaHash": "75fc96e2ef5f79f299758b0f745bbe2cc3e41416115485612cdaa82ed49ba141", "outputSchemaHash": "edfc0c2b4d997f9e99c8da4ff2b6cd6ce13d426c4eb0f7c3ce28223297d63b34", "safeContentHash": "4c0423d2f83ce3823f3314ac83c9fa53d48312bab414cd359ab0dd77ba9a63b6", "requiredInput": ["id"] }, "appbuilder_resource_list": { "pointer": "/tools/93", "inputSchemaHash": "a71240f4cde89b1a2ed611c2bc42e2ea7383f192ac15ee3610fffa37614c9868", "outputSchemaHash": "8607d84a65d58b0c4f701f6841943d5cadfff31f5507e33713d8cd8dc6b09c1f", "safeContentHash": "6611935e8360494d8f60c2af7999693ed49734c56ccb37a71213477fabc30bc7", "requiredInput": ["applicationId", "resourceType"] }, "appbuilder_list_objects_list": { "pointer": "/tools/94", "inputSchemaHash": "2ec658f406a3a30c9234134b326f18e78d571da2879abedb77c52062b9aa4236", "outputSchemaHash": "2ba01c471cddcd04b1952877926ab1071bae191aa7c27102d0b04ad8b393cc6b", "safeContentHash": "27465adf592cc442e9668ba1ac0537982cae332cc383eccfde5ebf6a61f19fee", "requiredInput": ["applicationId", "listId"] }, "get_profile": { "pointer": "/tools/95", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "01e5e6515aa71dd4b793fe69e65d7b549cd66e70fca13bfc25c81d268b53af24", "safeContentHash": "8d15894d126341d785efefb590fc30258efa4b47f9a4a74c74695e536a85c64d", "requiredInput": [] }, "appbuilder_workflow_key_check": { "pointer": "/tools/96", "inputSchemaHash": "1f054341c7ee68b95223dd5fd5f380dfdc666644aef2320e651aacd3d460ae8b", "outputSchemaHash": "24f799752a3f85d60a424cee38d54bc8d00b7927ccd74f6ad89ca6636298dad5", "safeContentHash": "5d68ceb088c024bb8672b21abcd3b4d7c56f44a89ab16a8fce7513fefd641cb9", "requiredInput": ["applicationId", "key"] }, "departments_list": { "pointer": "/tools/97", "inputSchemaHash": "3094dfc6e423fd410a5812f3ffe40e6c4ff4fb4ad8b17f7c82941f334bf79bcb", "outputSchemaHash": "0406da24f5efcd425f6fb0086571af35597f61901487b7fc2d3e8bb9379100a7", "safeContentHash": "7a769471a5d9e17f00b3fdedeea05725086541d90094ed3e6f0eb24317f47fc0", "requiredInput": [] }, "lists_items_batch_update": { "pointer": "/tools/99", "inputSchemaHash": "d0f0853216cbfaf23438ed1e0a6e034380020f5d62100e30237f7492d9a925a9", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "0110ca6ed9b79b577bf1aee132e36e646bd0898c351bd5d64bae46e7acfad261", "requiredInput": ["listScope", "listID", "request"] }, "appbuilder_portal_get": { "pointer": "/tools/100", "inputSchemaHash": "8b568c1a0a0a4b4837336e5dfc3cd21d5bd1b402f08498b017d10eecd76d8a04", "outputSchemaHash": "25dbb6eee546c2e463f797dcbcb532668342885bc03ed281b704dbedd1f52f5d", "safeContentHash": "3c48caf4e4a150c1a681fff93fab06574ad5eb36ae0dc836a663f207a181f8a6", "requiredInput": ["applicationId"] }, "appbuilder_component_delete": { "pointer": "/tools/101", "inputSchemaHash": "b156e04a2692469acb4b487f3c16f620d9887e95f22d680a74045de6cae2b95c", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "7b2e5398690aa7522886d28e5e8e99ea19670846dde76026fe0410fa2c0fd91f", "requiredInput": ["applicationId", "componentId", "componentType"] }, "workflow_task_variables_get": { "pointer": "/tools/102", "inputSchemaHash": "c93fd274028f5e4dbee48d0a8981b41b20d826593d164eff9dc66e667b0e15b9", "outputSchemaHash": "fa70bb71aa34d0816f2cfb446a2bf788e7cc21dfa0dcc0f400fb960b00bf695a", "safeContentHash": "6431802cf831c019d91ddbb18c04c0d62e7e8992c42c9cc4fdf78e47dc81237a", "requiredInput": ["id"] }, "tenant_users_delete": { "pointer": "/tools/103", "inputSchemaHash": "102537f8a5f4cbe13713b385acfc3a4a9bf051ed8010072f676bc36009d6041b", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "f929cb6e6f16352d72443e34663b5a659cba80ca52ceeaaffc32c115a189d77b", "requiredInput": ["id"] }, "tenant_users_get": { "pointer": "/tools/104", "inputSchemaHash": "102537f8a5f4cbe13713b385acfc3a4a9bf051ed8010072f676bc36009d6041b", "outputSchemaHash": "9d41380117ee4b8f99c9c7a520bdaa10bc86a708195bdc3bfc931e0ae806641c", "safeContentHash": "8af005fc465c8d86a89fa6c635e3a941389e943217f214d6e85b4981571fc9a3", "requiredInput": ["id"] }, "lists_get": { "pointer": "/tools/105", "inputSchemaHash": "c3808e1581e112df866955bd024069b5202296824bc3d18f5c60fa2a3a7123c2", "outputSchemaHash": "f7aebb9d661314d8601ba27bcaf4fb12bb4e9388b6b3ab27402f841de44b0087", "safeContentHash": "e9b15a1e32ca94d068d968cb7f3c8567a52d585985f254db84717c597e1e2c21", "requiredInput": ["listScope", "listID"] }, "appbuilder_resource_types": { "pointer": "/tools/106", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "c5c0324eb5486f0e5e68da8a8d9894026ffbb33a3e765c230a01bc4a879b2151", "safeContentHash": "67d8ed6dcd1c86bb76c712f093da19ae132f874d1433c8591cb1c10fb1655a7d", "requiredInput": [] }, "tenant_users_account_key_get": { "pointer": "/tools/107", "inputSchemaHash": "1dc0f05b5c03511f4063850f3c5847d8c4c347525326241f1b42d20039f9bb08", "outputSchemaHash": "2b28ebef7353339730df73d68bd6de23ffe275f6cf8da820061d542cd0170f9f", "safeContentHash": "3893aeaf20b72e5e35b34ca9a17aa797c9c7b929669ec3f9d1d575c1329d13f4", "requiredInput": ["request"] }, "tenant_users_search": { "pointer": "/tools/108", "inputSchemaHash": "b913426ea52fc5b4436539b0b03e222d15c3e79929c578d771333d1cdbf276ee", "outputSchemaHash": "26bac13003607e3cd438b4b95b9404e6869c95f9ce2872b55c70cec283ffa8ac", "safeContentHash": "a1b4b0ab5b3de66eeaa40c0ed1906bbf6ec2c599b6916401a65d87eb1722f1cc", "requiredInput": ["request"] }, "service_portal_groups_list": { "pointer": "/tools/109", "inputSchemaHash": "a08b674354d697a05d662a1e0465c73ae11996f971e7b0ad8c0c06abe8fab107", "outputSchemaHash": "72fa05662a89f0e165f3c0ece17e4902a5fc29f279a297fa5de0208cb0964d25", "safeContentHash": "73b06a88cd4f4e70c48834bb830e8c242f2bc8e30f90decabf30212e51bd3a32", "requiredInput": ["portalid"] }, "positions_users_list": { "pointer": "/tools/110", "inputSchemaHash": "c507d89664f9843d4c07724c069a5c92c83c2434fe99f3ee5f5a092c5725ccce", "outputSchemaHash": "3ed3ff35ea68de7f8b1e0ec8ce4ddd82e2203e106dbf61e5319a0ace9bc72b50", "safeContentHash": "3b58a90a02d14f455053c2737cc090936421ee3733830b45898f56cd7c607e82", "requiredInput": ["positionId"] }, "appbuilder_portal_domain_check": { "pointer": "/tools/112", "inputSchemaHash": "13d1e0fa701d66eb0adccfbde94b79aee124cafbb74fdb8f0285b376af73d6a7", "outputSchemaHash": "3fced204ee8060447e1ab562e76ecf6f466be149835009d59df15d07a5b88dc3", "safeContentHash": "ee9136656c49dffd60ffd3eb3cc5213528d50a9ce21352cd8fc6a6c8b84a2e6c", "requiredInput": ["applicationId", "domain"] }, "appbuilder_workspace_application_list": { "pointer": "/tools/113", "inputSchemaHash": "be70ad160542496d74e56af392a3a6706b6653117d932a770b2e852326b6de6e", "outputSchemaHash": "c4cc67ad96de38f18e5d9cc1f2fb337377499d1f2fe9feb2d81213468e4e3678", "safeContentHash": "004187f07122baeb1b21ff9f90ce99faec504e2c52d569db8971efd6e46ce97c", "requiredInput": ["workspaceId"] }, "current_user_get": { "pointer": "/tools/114", "inputSchemaHash": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49", "outputSchemaHash": "9d41380117ee4b8f99c9c7a520bdaa10bc86a708195bdc3bfc931e0ae806641c", "safeContentHash": "b50aa0bd7f00ef956c1f8fb54e3a29c70b453835a855496e5b6cc1001f978369", "requiredInput": [] }, "utils_decompress_resource": { "pointer": "/tools/115", "inputSchemaHash": "2faba234ecf36212f2cb6c6b82ad9d9b080f74c9a871fa8c2a51beba8bc225ab", "outputSchemaHash": "417b27880272a3b36b33e9c3f6e02d14daa52e64f6da1893bfb28a357f3d75f2", "safeContentHash": "09c8fe7be446d63df76f33fe2965d64fe85df7e104f2acc65acdf133d41be7a7", "requiredInput": ["resource"] }, "service_portal_group_users_add": { "pointer": "/tools/116", "inputSchemaHash": "cb0aa0dd02772ee2c65ccdcdc11fe08e97599cde480aa104691f578969d73f8a", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "41010ff7f84172b3f5c47f4085c9e6c3086aceedd236a6308227fe4e93c22342", "requiredInput": ["portalid", "id", "userIds"] }, "positions_create": { "pointer": "/tools/117", "inputSchemaHash": "82617744d6db7a41b36662419d6bda9600502e8b30f74018fa16edc3705d035d", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "eedd4a9fc22bbc51944b18f854e9e4f62d4b5c1534de1aa8d5f2801c8a9d7714", "requiredInput": ["request"] }, "appbuilder_portal_definition_save": { "pointer": "/tools/118", "inputSchemaHash": "606583a97167048bf952300e6a95b64409d553a18caade8b1768e3c85c86372d", "outputSchemaHash": "de934b1564bae22e229634207056e92de9182710f8f1e84cb9af54db88ee8a18", "safeContentHash": "ab2260a433fad584e36dd4177104cb7d0ecb92c829031eee2df2147d5997f5c0", "requiredInput": ["applicationId", "portal"] }, "appbuilder_list_fields_write": { "pointer": "/tools/119", "inputSchemaHash": "922372319e8d1db2f0241914e51a8fa352ea156994eab53c43cc7d643b34ea55", "outputSchemaHash": "ac5355f716453c49a71028e762f0088bbd03f0398654606baf72f86d6f19ce67", "safeContentHash": "06cf00fb4e11ceb9139c92e93edd1186acc1bfb94f5ab9f16a7eef3d1c866a3f", "requiredInput": ["applicationId", "listId", "input"] }, "tenant_groups_users_add": { "pointer": "/tools/120", "inputSchemaHash": "21c3fd5acb15be84bb87ec0179229721ad38815964ab492dc561b741ded2e2c7", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "b04a3f6052468e87f555593b1fbe3fbe85c11a7e3cff4c6a480e6a70bc3989ff", "requiredInput": ["id", "userIds"] }, "tenant_groups_delete": { "pointer": "/tools/121", "inputSchemaHash": "60aeebedda19c620ebf2fed2a6079e464d96b4e3f01ae52ae4a42887d5531b38", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "f940236c4dc633df2f9dd403c3818c9ddb022d4f158e478373170d3f08e6a073", "requiredInput": ["id"] }, "positions_update": { "pointer": "/tools/122", "inputSchemaHash": "0dede5a45f242e47064c83ac557323828ece669d59e92e9a68f364dda6725f3f", "outputSchemaHash": "e7a955ebc8df25123bb9101a3a52b3ef409438b7334d35d8dc9e2fd8c5ef42c9", "safeContentHash": "2153cbaefff4022dc5abfd4e6362b6dc0c0266bb06aa8220db5ae9df81b939ef", "requiredInput": ["id", "request"] } }, "staticContracts": { "ApprovalForm": { "pointer": "/staticContracts/0", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "c9bb271dc2dfe684f76845d24ddd1579e79a94de77c1281f430c54cee329b300", "canonicalBlocksSha256": "d3d11de19c0b2e6bfab3822903742644f75f6f82b1b788cc05f6f361e654d0cc", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "ProcessFormInfo" }] }, "ScheduleForm": { "pointer": "/staticContracts/1", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "7fc983112b1d69a37c2d61677c9f85882e885c31b66332e48b3f0fb306202b9a", "canonicalBlocksSha256": "a88e5612808c47306b99c86accce7f183c2094bc52d6856541783f8194718a5d", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "ProcessFormInfo" }] }, "Dashboard": { "pointer": "/staticContracts/2", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "b854b6c36030fba21a971a6532eb033534206fbf178aed29009c4acd59510606", "canonicalBlocksSha256": "b854b6c36030fba21a971a6532eb033534206fbf178aed29009c4acd59510606", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "ListLayoutInfo" }] }, "DataList": { "pointer": "/staticContracts/3", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "b4395081ceabd64ec5ceb596c444829e838e4d1e69146fb429e740f705f94d35", "canonicalBlocksSha256": "be4cc514edb815eacf4d9d65715a7ba1553a4c5e078c797e216c1a4d2ec06f3b", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "DataListPackageInfo" }] }, "Document": { "pointer": "/staticContracts/4", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "364e207a795dbdbfc8eb91014b9aa1e383af5eaeca920661ffdf44bc7bf2886d", "canonicalBlocksSha256": "358dc27701a21c40cd41eec389d25428df6ec46eb725fafa143553584d2916c6", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "DocumentPackageInfo" }] }, "DataReport": { "pointer": "/staticContracts/5", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "50deead447a1fc8dd69b80a019719d927b85f4869da570ea25470a5513f5a151", "canonicalBlocksSha256": "50deead447a1fc8dd69b80a019719d927b85f4869da570ea25470a5513f5a151", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "DataReportPackageInfo" }] }, "FormNewReport": { "pointer": "/staticContracts/6", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "e8d7be3b0d457097b4933702b05322a54447b62c73e6b108d5c377e43a410d5d", "canonicalBlocksSha256": "e8d7be3b0d457097b4933702b05322a54447b62c73e6b108d5c377e43a410d5d", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "FormNewReportPackageInfo" }] }, "Knowledge": { "pointer": "/staticContracts/7", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "52feacf088f6d59665ec55e2dbe7fb374980a67cbc5916411bb3e61186c4f15a", "canonicalBlocksSha256": "52feacf088f6d59665ec55e2dbe7fb374980a67cbc5916411bb3e61186c4f15a", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "AppKnowledgeInfo" }] }, "AIAgent": { "pointer": "/staticContracts/8", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "9c712706660f9332fd2b7ce890a441b8ef7ae3853581c3bd414af781682c8b5a", "canonicalBlocksSha256": "9c712706660f9332fd2b7ce890a441b8ef7ae3853581c3bd414af781682c8b5a", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "AppAgentInfo" }] }, "Copilot": { "pointer": "/staticContracts/9", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "9d518f3796fb33d687b1ab29d7b2ce445f07e99f89ee48768b98a787a0cc96d9", "canonicalBlocksSha256": "9d518f3796fb33d687b1ab29d7b2ce445f07e99f89ee48768b98a787a0cc96d9", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "AppAgentInfo" }] }, "CustomService": { "pointer": "/staticContracts/10", "toolName": "appbuilder_component_contract", "argument": "componentType", "safeContentHash": "35935cc79153a6a9c0feec9c123a93c9feec2fde6648e0e156c7d3a228bf5385", "canonicalBlocksSha256": "35935cc79153a6a9c0feec9c123a93c9feec2fde6648e0e156c7d3a228bf5385", "payloads": [{ "PayloadProperty": "detail", "PayloadType": "AppCustomServiceInfo" }] }, "Theme": { "pointer": "/staticContracts/11", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "490f7bbbfc420e9820c8f69b7abe8006c58f5c01d9e5c03d25b505ffc2a3eb3c", "canonicalBlocksSha256": "490f7bbbfc420e9820c8f69b7abe8006c58f5c01d9e5c03d25b505ffc2a3eb3c", "payloads": [{ "PayloadProperty": "items", "PayloadType": "AppThemeInfo" }] }, "Component": { "pointer": "/staticContracts/12", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "d1d658443897ddc42bfa4600eda4ab70a86ac14903de2a248884903292142a50", "canonicalBlocksSha256": "d1d658443897ddc42bfa4600eda4ab70a86ac14903de2a248884903292142a50", "payloads": [{ "PayloadProperty": "items", "PayloadType": "AppComponentInfo" }] }, "Group": { "pointer": "/staticContracts/13", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "37a6ec16d65ada58a44bdecbfea418bec27eabef6412b49b036e300344dc3735", "canonicalBlocksSha256": "37a6ec16d65ada58a44bdecbfea418bec27eabef6412b49b036e300344dc3735", "payloads": [{ "PayloadProperty": "items", "PayloadType": "ListGroupInfo" }] }, "Credential": { "pointer": "/staticContracts/14", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "fc918f89658910098f09233c47f93da8d7e65336fb7b771c0900fdfb55f24673", "canonicalBlocksSha256": "fc918f89658910098f09233c47f93da8d7e65336fb7b771c0900fdfb55f24673", "payloads": [{ "PayloadProperty": "items", "PayloadType": "AppCredentialInfo" }] }, "Tag": { "pointer": "/staticContracts/15", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "853dfdca2ba6e7b53821522e6ba5638c9fd2bc70dc64c788bd5d82397c869111", "canonicalBlocksSha256": "853dfdca2ba6e7b53821522e6ba5638c9fd2bc70dc64c788bd5d82397c869111", "payloads": [{ "PayloadProperty": "items", "PayloadType": "TagCategoryInfo" }] }, "Metadata": { "pointer": "/staticContracts/16", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "9a983904ec65fa5bb4bdbabea7b0277d5ea0f1dad5cb8b01ceaf02687972e9b8", "canonicalBlocksSha256": "9a983904ec65fa5bb4bdbabea7b0277d5ea0f1dad5cb8b01ceaf02687972e9b8", "payloads": [{ "PayloadProperty": "items", "PayloadType": "MetadataCategoryInfo" }] }, "Connection": { "pointer": "/staticContracts/17", "toolName": "appbuilder_resource_contract", "argument": "resourceType", "safeContentHash": "69a408a6d1603124271ebab86a59db75c552c630c47709ce142731b42dd43436", "canonicalBlocksSha256": "69a408a6d1603124271ebab86a59db75c552c630c47709ce142731b42dd43436", "payloads": [{ "PayloadProperty": "items", "PayloadType": "ConnectionInfo" }] } }, "listOperationContracts": { "List/Create": { "pointer": "/listOperationContracts/0", "safeContentHash": "9d84ca0df7534eeeabe0c69cc827f93a3067313dee5eb2a6c0c3305f126ede5a", "canonicalBlocksSha256": "9d84ca0df7534eeeabe0c69cc827f93a3067313dee5eb2a6c0c3305f126ede5a", "toolNames": ["appbuilder_list_write"] }, "List/Update": { "pointer": "/listOperationContracts/1", "safeContentHash": "0ca63ea3c6685273748e1933a87602037a161b9f5407c57910e3fc0e47cb8a41", "canonicalBlocksSha256": "0ca63ea3c6685273748e1933a87602037a161b9f5407c57910e3fc0e47cb8a41", "toolNames": ["appbuilder_list_write"] }, "Fields/Create": { "pointer": "/listOperationContracts/2", "safeContentHash": "5bc1e64d07dfedb2fca43bd526abdb5218ba3b35349ff355e159728d2b924d82", "canonicalBlocksSha256": "5bc1e64d07dfedb2fca43bd526abdb5218ba3b35349ff355e159728d2b924d82", "toolNames": ["appbuilder_list_fields_write"] }, "Fields/Update": { "pointer": "/listOperationContracts/3", "safeContentHash": "dcf7096c52c0865b7436cb9f9d64e567c9784a3cef25a51de81671005146265e", "canonicalBlocksSha256": "dcf7096c52c0865b7436cb9f9d64e567c9784a3cef25a51de81671005146265e", "toolNames": ["appbuilder_list_fields_write"] }, "Fields/Delete": { "pointer": "/listOperationContracts/4", "safeContentHash": "41c4acd4968dc15e2b893a5085cb00985f8f24f8e5d66aa36abfd1e7c7e31ae4", "canonicalBlocksSha256": "41c4acd4968dc15e2b893a5085cb00985f8f24f8e5d66aa36abfd1e7c7e31ae4", "toolNames": ["appbuilder_list_fields_write"] }, "View/Create": { "pointer": "/listOperationContracts/5", "safeContentHash": "8fb800655b43684e87dc95cdcaa1cc3fc48ad90f5dd4ad5b6e5559cdfa4b8f13", "canonicalBlocksSha256": "bd4bf13ee4039b8a80161845211d2d3bf5973da9f11a28000fb8e7cb91beb9e9", "toolNames": ["appbuilder_list_object_write"] }, "View/Update": { "pointer": "/listOperationContracts/6", "safeContentHash": "ae911d689f5df43408b502a8c1b7387378ae2b3f9159dbc0a39739c523cc5d08", "canonicalBlocksSha256": "813b43bd49e84fa290c6b316a8b28f1b1661aa145700109e762528d531246424", "toolNames": ["appbuilder_list_object_write"] }, "View/Delete": { "pointer": "/listOperationContracts/7", "safeContentHash": "e7f099eea417ae5fe0793e6a510f8220abd339c30b5c64b713c3aa148d0d8533", "canonicalBlocksSha256": "d9f2b3cb9e80f116b7289dbcd8b71dc128ad0a1bd018bf8422d173e7bfa1a568", "toolNames": ["appbuilder_list_object_write"] }, "Form/Create": { "pointer": "/listOperationContracts/8", "safeContentHash": "0cbd5b012f2fa97ce6c819a7be5bb94f2acba9d2027bcef293b9ada53cb6bca1", "canonicalBlocksSha256": "042e6cc645f7abc9efa94f8efa29b1034b0b16e2311d5ff3434ab21393ca7816", "toolNames": ["appbuilder_list_object_write"] }, "Form/Update": { "pointer": "/listOperationContracts/9", "safeContentHash": "6060590332e2e233a0501ae187bd8f1050eb6c3184239a4192a39f72afd41e1b", "canonicalBlocksSha256": "7f5f0eb01393d25ebb0736f1c4fe8ad0ce9f4ea0dc7c5536541a5b3b2a228730", "toolNames": ["appbuilder_list_object_write"] }, "Form/Delete": { "pointer": "/listOperationContracts/10", "safeContentHash": "0e9abfa4bd33e8d5f4da6dea26779c070c9b79aca1aeaf270fe201a2c37a7b56", "canonicalBlocksSha256": "6be658658f190fe3783e67d4709e5f5ee5546d2072303430b9bb1736ea8af0c7", "toolNames": ["appbuilder_list_object_write"] }, "Notification/Create": { "pointer": "/listOperationContracts/11", "safeContentHash": "a33c71602f66933fdefb72b1e1f2260dc6a6095dfb17c1ded312339339639e20", "canonicalBlocksSha256": "010441d957f3248a8c02cdf360651233d6d322faca7429f76222a1aa8a0a2c55", "toolNames": ["appbuilder_list_object_write"] }, "Notification/Update": { "pointer": "/listOperationContracts/12", "safeContentHash": "cd4fdcff8635cb77a941952a88eb546d0237e99849d3d78824ffe847c943683a", "canonicalBlocksSha256": "e2c8d18e822eab005427c25898fd016f0a917e7e07d5efe51fa446a63f5bbf4c", "toolNames": ["appbuilder_list_object_write"] }, "Notification/Delete": { "pointer": "/listOperationContracts/13", "safeContentHash": "4b8dc0d93f5b450b81940b93be5b83980bfca4c73ee275458211f9667e77bb68", "canonicalBlocksSha256": "76a3e5dffd6c62ce5b70fdbb555068463de66e03d9c8d5789cc4e3721927bf45", "toolNames": ["appbuilder_list_object_write"] }, "WorkflowBundle/Create": { "pointer": "/listOperationContracts/14", "safeContentHash": "077a64a9953999d2245cb5f8707fd6fd0a1475ef322b1ec96e2cfaaba6e4cec4", "canonicalBlocksSha256": "4593a3a972827e9922a6b2e67233d67de05aac7af63d53cbc3a91abfe6b76fdc", "toolNames": ["appbuilder_list_object_write"] }, "WorkflowBundle/Update": { "pointer": "/listOperationContracts/15", "safeContentHash": "01f8bcb3fa8bfb98d69b7b0b8931c3c5666aaa903080a92e92ace17d51c0fdf5", "canonicalBlocksSha256": "87268413e66eefdc24fae28acbaca6f1203ca668f2e831e4f874327361813a50", "toolNames": ["appbuilder_list_object_write"] }, "WorkflowBundle/Delete": { "pointer": "/listOperationContracts/16", "safeContentHash": "17c29eec32bd7f98ef3550a3f5b7eedbbef25121d004588d864768b59c85de00", "canonicalBlocksSha256": "fc75bc1032f41118cdbe4029ebf4ee9464957c65dd44bc8fc844b44afe21961a", "toolNames": ["appbuilder_list_object_write"] }, "PublicForm/Create": { "pointer": "/listOperationContracts/17", "safeContentHash": "c8146d9ef1d8d4d0b1f0e749474dca1ebc09dfc6e1cccba7d509bbe824273815", "canonicalBlocksSha256": "88b4891995941f7ac80138ca38b3ccf27f134a6909bee33e5e72797a7063220e", "toolNames": ["appbuilder_list_object_write"] }, "PublicForm/Update": { "pointer": "/listOperationContracts/18", "safeContentHash": "dbc1fbc78353c1a464828513d85d66538860f4d3c471393a041529d0e62fbb85", "canonicalBlocksSha256": "da5784789e9cf714575a40832a325d62d412c532e19a6ce13de191e5db84eb80", "toolNames": ["appbuilder_list_object_write"] }, "PublicForm/Delete": { "pointer": "/listOperationContracts/19", "safeContentHash": "3a00cb0774d69392f94a32238cd0f383207e39d454ba88ec1e8a2906afcdfac8", "canonicalBlocksSha256": "72137e4d9c75715bc3b868368b3b90c6fb8b141c217f322fcd9ad3e1dbe37b56", "toolNames": ["appbuilder_list_object_write"] }, "SampleRecords/Create": { "pointer": "/listOperationContracts/20", "safeContentHash": "a34f6a92778151d3176f56d72ea1618ef16d3dc08112df7d085f645d7e43979d", "canonicalBlocksSha256": "a34f6a92778151d3176f56d72ea1618ef16d3dc08112df7d085f645d7e43979d", "toolNames": ["appbuilder_list_sample_records_create"] } } } };
-var registration_generated_default = data;
-export { registration_generated_default };
+// dist/runtime/workflow-native-reads.js
+function workflowPrincipalFromReads(reads, target2) {
+  exact(reads, ["contract", "components", "principal", "keyCheck"], ["listMetadata"], "reads");
+  object(parseMcpBody(reads.contract), "contract");
+  const components = object(parseMcpBody(reads.components), "components");
+  requireValue(components.Status === 0 && Array.isArray(components.Data), "WorkflowComponentsUnavailable", "components");
+  requireValue(components.TotalCount === void 0 || components.TotalCount === null || components.TotalCount === components.Data.length, "WorkflowComponentsUnavailable", "TotalCount");
+  const seen = /* @__PURE__ */ new Set();
+  for (const item of components.Data) {
+    const value = object(item, "component"), id2 = int64(value.ID, "component/ID");
+    requireValue(typeof value.Name === "string" && !seen.has(id2), "WorkflowComponentsUnavailable", "components");
+    seen.add(id2);
+    requireValue(id2 !== target2.workflowId, "WorkflowIdentityAlreadyExists", "components");
+  }
+  const check2 = exact(parseMcpBody(reads.keyCheck), ["Exists", "Key"], [], "keyCheck");
+  requireValue(check2.Key === target2.key && check2.Exists === false, "WorkflowKeyUnavailable", "keyCheck");
+  return workflowPrincipalFromCurrentUser(reads.principal);
+}
+function workflowPrincipalFromCurrentUser(response3) {
+  const current = object(parseMcpBody(response3), "principal"), user = object(current.Data, "user");
+  requireValue(response3.isError !== true && current.Status === 0 && user.Status === "Enabled" && user.Deleted !== true, "UntrustedWorkflowPrincipal", "principal");
+  return { id: int64(user.AccountID), name: text(user.Name, "Name"), source: "McpCurrentUser", sourceHash: contentHash(current) };
+}
+function validateStandaloneWorkflowListMappings(body, reads) {
+  requireValue(Array.isArray(reads), "WorkflowListMetadataRequired", "listMetadata");
+  const lists = /* @__PURE__ */ new Map();
+  for (const read3 of reads) {
+    exact(read3, ["toolName", "arguments", "response"], [], "listMetadata");
+    exact(read3.arguments, ["applicationId", "listId"], [], "listMetadata.arguments");
+    const app = int64(read3.arguments.applicationId), id2 = int64(read3.arguments.listId);
+    const result = object(parseMcpBody(read3.response), "listMetadata.response");
+    const data3 = object(result.Data, "listMetadata.response.Data");
+    const key = app + "/" + id2;
+    requireValue(read3.toolName === "appbuilder_list_metadata_get" && read3.response.isError !== true && result.Status === 0 && data3.ListId === id2 && data3.ListSetId === app && typeof data3.AppId === "number" && Number.isInteger(data3.AppId) && Array.isArray(data3.Fields) && !lists.has(key), "WorkflowListMetadataMismatch", key);
+    const columns = /* @__PURE__ */ new Map();
+    for (const field of data3.Fields) {
+      const { Definition } = object(field, "listMetadata.Fields");
+      const definition = object(Definition, "listMetadata.Fields.Definition"), name = text(definition.FieldName, "FieldName");
+      requireValue(!columns.has(name), "WorkflowListMetadataMismatch", key + "/" + name);
+      columns.set(name, definition.FieldType);
+    }
+    lists.set(key, { appId: data3.AppId, columns });
+  }
+  for (const node of workflowGraphElements(body.childshapes)) {
+    if (node.stencil.id !== "ContentList")
+      continue;
+    requireValue(node.properties.listtype === "select", "WorkflowTargetListRequired", node.id);
+    const { appid, listsetid, listid, listdatas, type: type3 } = node.properties;
+    const key = int64(listsetid) + "/" + int64(listid);
+    const destination = lists.get(key);
+    requireValue(destination && destination.appId === appid, "WorkflowListMetadataRequired", key);
+    if (!Array.isArray(listdatas))
+      continue;
+    const assigned = /* @__PURE__ */ new Set();
+    for (const entry of listdatas) {
+      const { Columns, Per } = object(entry, "ContentList.listdatas"), name = text(Columns, "Columns");
+      requireValue(destination.columns.has(name) && !assigned.has(name), "WorkflowListMappingFieldInvalid", key + "/" + name);
+      assigned.add(name);
+      const fieldType = String(destination.columns.get(name)).toLowerCase();
+      requireValue(Per === "0" || type3 === "edit" && ["bigint", "int", "integer", "number", "decimal", "double", "float"].includes(fieldType), "WorkflowListMappingOperatorInvalid", key + "/" + name);
+    }
+  }
+}
+
+// dist/runtime/workflow-draft-edit-authority.js
+var authorities = /* @__PURE__ */ new WeakMap();
+async function withWorkflowDraftEditAuthority(input2, use) {
+  assertJson(input2);
+  const authority = Object.freeze({});
+  authorities.set(authority, contentHash(input2));
+  try {
+    return await use(authority);
+  } finally {
+    authorities.delete(authority);
+  }
+}
+function assertWorkflowDraftEditAuthority(input2, authority) {
+  assertJson(input2);
+  requireValue(authority && authorities.get(authority) === contentHash(input2), "WorkflowExecutionAuthorityRequired", "draftEdit");
+}
+
+// dist/runtime/workflow-execution.js
+var json13 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same22 = function(a, b) {
+  return canonicalJson(json13(a)) === canonicalJson(json13(b));
+};
+var WORKFLOW_EXECUTION_BINDING = "codex-local-workflow-t20-v1";
+var WORKFLOW_NATIVE_SAVE_BINDING = "codex-native-workflow-t20-preserved-save-v1";
+var workflowSaveContractHash = contentHash(json13(WORKFLOW_SAVE_CONTRACT));
+function isLocalWorkflowBinding(binding) {
+  return binding === WORKFLOW_EXECUTION_BINDING || binding === SCHEDULED_WORKFLOW_EXECUTION_BINDING || binding === SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING;
+}
+function isWorkflowStoreBinding(binding) {
+  return isLocalWorkflowBinding(binding) || binding === WORKFLOW_NATIVE_SAVE_BINDING || binding === SCHEDULED_WORKFLOW_DRAFT_BINDING;
+}
+function isNativeWorkflowExecutionInput(input2) {
+  return input2?.objectKind === "Workflow" && "nativeSaveContractHash" in input2 && input2.nativeSaveContractHash === workflowSaveContractHash;
+}
+function workflowExecutionBinding(input2) {
+  if (isNativeScheduledDraftInput(input2))
+    return SCHEDULED_WORKFLOW_DRAFT_BINDING;
+  if (isScheduledWorkflowExecutionInput(input2))
+    return input2.preparation.kind === "ScheduledRename" ? SCHEDULED_WORKFLOW_EXECUTION_BINDING : SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING;
+  return input2.nativeSaveContractHash !== void 0 ? WORKFLOW_NATIVE_SAVE_BINDING : WORKFLOW_EXECUTION_BINDING;
+}
+var workflowSaveToolHash = sha256(native_workflow_generated_default.tools[pinnedTool("appbuilder_component_save")].declarationHash);
+function rebuildPreservedWorkflowExecutionArguments(value) {
+  if (isNativeScheduledDraftInput(value))
+    return scheduledDraftExecutionArguments(value);
+  if (isScheduledWorkflowExecutionInput(value))
+    return value.preparation.kind === "ScheduledRename" ? scheduledWorkflowExecutionArguments(value) : scheduledConstructionExecutionArguments(value);
+  const input2 = checkedWorkflowExecutionInput(value), pub = input2.publication;
+  if (input2.nativeSaveContractHash !== void 0)
+    requireValue(input2.nativeSaveContractHash === workflowSaveContractHash, "WorkflowSaveContractMismatch", "nativeSaveContractHash");
+  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "publication.parameters");
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && matchesMcpEndpoint(pub) && isNativeHost(pub.host) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0", "WorkflowPublicationMismatch", "publication");
+  text(pub.pluginVersion, "pluginVersion");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  const scopes = normalizedScopes(input2.allowedScopes);
+  for (const path of WORKFLOW_RESOURCE_PATHS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  const { kind: _kind, workspaceId: _workspaceId, appId: _appId, ...target2 } = input2.target;
+  const preparation = input2.preparation;
+  let rebuilt;
+  if (input2.operation === "Create") {
+    exact(preparation, ["kind", "input", "nativeIds", "reads"], [], "preparation");
+    requireValue(preparation.kind === "Create", "WorkflowPreparationMismatch", "preparation");
+    const reads = preparation.reads;
+    const principal = workflowPrincipalFromReads(reads, target2);
+    requireValue(same22(principal, preparation.input.principal) && same22(preparation.input.target, target2), "WorkflowPreparationMismatch", "source");
+    const snapshot = input2.nodeContextSnapshot;
+    requireValue(same22(snapshot.material.identity.target, target2) && snapshot.material.identity.principalId === principal.id && same22(snapshot.material.context, preparation.input.finalizedContext) && same22(snapshot.material.graph.nodes, preparation.input.definitionJson?.childshapes), "WorkflowNodeContextDefinitionMismatch", "preservedSource");
+    const prepared2 = rebuildPreservedFinalizedWorkflow({ ...preparation.input, resources: input2.resources });
+    if (snapshot.kind === "StandaloneWorkflowNodeSnapshot")
+      validateStandaloneWorkflowListMappings(prepared2.definition.definitionJson, reads.listMetadata ?? []);
+    rebuilt = rebuildPreservedFinalizedApprovalCreate(prepared2, pub, preparation.nativeIds);
+  } else if (preparation.kind === "ApprovalDraftEdit") {
+    exact(preparation, ["kind", "baseline", "principal", "actionPermissionsHash"], ["confirmedCreate", "forms", "listFieldAdditions", "variables"], "preparation");
+    sha256(preparation.actionPermissionsHash);
+    const snapshot = input2.nodeContextSnapshot;
+    requireValue(same22(snapshot.material.identity.target, target2) && snapshot.material.identity.principalId === preparation.principal.id, "WorkflowNodeContextDefinitionMismatch", "preservedSource");
+    const edit = encodeApprovalDraftEdit(preparation.baseline, target2, pub, snapshot.material.graph.nodes, preparation.forms, void 0, preparation.listFieldAdditions, preparation.variables);
+    requireValue(same22(edit.candidate.definition.variables, snapshot.material.context.workflow.variables), "WorkflowParentFrameMismatch", "variables");
+    requireValue(same22(edit.changedPaths, input2.changedPaths), "WorkflowCandidateMismatch", "changedPaths");
+    rebuilt = edit.candidate;
+  } else {
+    exact(preparation, ["kind", "baseline", "name", "principal"], [], "preparation");
+    requireValue(preparation.kind === "Rename", "WorkflowPreparationMismatch", "preparation");
+    rebuilt = prepareNativeApprovalRename(preparation.baseline, preparation.name, target2, pub);
+  }
+  requireValue(same22(rebuilt, input2.definition), "WorkflowNativeCandidateMismatch", "definition");
+  requireValue(input2.nativeFactsHash === workflowNativeFactsHash, "WorkflowNativeFactsMismatch", "facts");
+  return json13(rebuilt.request);
+}
+var workflowExecutionArguments = rebuildPreservedWorkflowExecutionArguments;
+var executionAuthorities = /* @__PURE__ */ new WeakMap();
+function isWorkflowDraftEdit(input2) {
+  if (input2.objectKind !== "Workflow" || !input2.preparation || typeof input2.preparation !== "object" || !("kind" in input2.preparation))
+    return false;
+  return input2.preparation.kind === "ApprovalDraftEdit" || input2.preparation.kind === "ScheduledDraftEdit";
+}
+function requiresWorkflowExecutionAuthority(input2) {
+  return isWorkflowDraftEdit(input2) || input2.objectKind === "Workflow" && input2.operation === "Create" && input2.builderBindings !== void 0;
+}
+function issueWorkflowExecutionAuthority(value, capability2, services) {
+  const input2 = checkedWorkflowExecutionInput(value);
+  requireValue(requiresWorkflowExecutionAuthority(input2) && input2.preparation.kind === "Create", "WorkflowAuthorityOutsideCompleteCreate", "input");
+  const snapshot = workflowNodeContextSnapshot(capability2), binding = input2.builderBindings.find(function(item) {
+    return item.agentType === "WorkflowNodeAgent";
+  });
+  requireValue(same22(input2.nodeContextSnapshot, snapshot), "WorkflowNodeContextDefinitionMismatch", "snapshot");
+  requireValue(snapshot.material.identity.environment === input2.publication.environment && snapshot.material.identity.host === input2.publication.host && snapshot.material.identity.endpoint === input2.publication.endpoint, "WorkflowNodeContextIdentityMismatch", "publication");
+  const { kind: _kind, workspaceId: _workspaceId, appId: _appId, ...target2 } = input2.target;
+  assertWorkflowNodeContextResourceSource(capability2, input2.resourceRelease, binding);
+  assertWorkflowNodeContextDefinition(capability2, target2, json13(input2.preparation.input.definitionJson.childshapes));
+  requireValue(same22(input2.preparation.input.finalizedContext, workflowNodeFinalizedContext(capability2)), "WorkflowNodeContextDefinitionMismatch", "finalizedContext");
+  const validation = workflowNodeRunValidation(capability2, services);
+  const rebuilt = prepareNativeApprovalCreate(prepareApprovalWorkflow({ ...input2.preparation.input, resources: input2.resources }, validation), input2.preparation.input.principal, input2.publication, input2.preparation.nativeIds, void 0, validation);
+  requireValue(same22(rebuilt, input2.definition), "WorkflowNativeCandidateMismatch", "definition");
+  rebuildPreservedWorkflowExecutionArguments(input2);
+  const authority = Object.freeze({});
+  executionAuthorities.set(authority, contentHash(json13(input2)));
+  return authority;
+}
+function assertWorkflowExecutionAuthority(input2, authority) {
+  if (isWorkflowDraftEdit(input2))
+    return assertWorkflowDraftEditAuthority(input2, authority);
+  if (!requiresWorkflowExecutionAuthority(input2))
+    return;
+  requireValue(authority && executionAuthorities.get(authority) === contentHash(json13(input2)), "WorkflowExecutionAuthorityRequired", "completeCreate");
+}
+function validateWorkflowResult(result) {
+  requireValue(result.status !== "Succeeded" && result.receipt === void 0, "WorkflowIdentityReceiptUnconfirmed", "result");
+  for (const receipt of result.partialReceipts) {
+    requireValue(receipt.kind === "McpBoolean" || receipt.kind === "HostAcknowledged", "WorkflowIdentityReceiptUnconfirmed", "partialReceipts");
+    exact(receipt, receipt.kind === "McpBoolean" ? ["kind", "acknowledged"] : ["kind"], [], "acknowledgement");
+    requireValue(receipt.kind !== "McpBoolean" || receipt.acknowledged === true, "InvalidWorkflowAcknowledgement", "acknowledgement");
+  }
+}
+function workflowSimulationResponse(response3) {
+  assertJson(response3);
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: { code: "WorkflowIdentityReceiptUnconfirmed", paths: [], source: "Transport", disposition: "manual" }
+  };
+  const raw2 = response3;
+  try {
+    const body = parseMcpBody(raw2);
+    if (typeof body.Status === "number" || typeof body.Status === "string")
+      result.actualStatus = body.Status;
+    const observations = [...Array.isArray(body.PartialReceipts) ? body.PartialReceipts : [], ...body.Receipt ? [body.Receipt] : []];
+    if (body.Status === 0 && body.Data === true)
+      observations.unshift({ kind: "McpBoolean", acknowledged: true });
+    for (const value of observations) {
+      try {
+        const r = value;
+        validateWorkflowResult({ ...result, partialReceipts: [r] });
+        if (!result.partialReceipts.some(function(prior) {
+          return same22(prior, r);
+        }))
+          result.partialReceipts.push(structuredClone(r));
+      } catch {
+      }
+    }
+  } catch {
+  }
+  if (typeof raw2.serverRequestId === "string" && raw2.serverRequestId.trim().length > 0)
+    result.serverRequestId = raw2.serverRequestId;
+  return { result, observation: { kind: "WorkflowSimulationResponse", rawResponse: response3, responseHash: contentHash(response3) } };
+}
+function validateWorkflowSimulationObservation(result, observation) {
+  requireValue(observation, "WorkflowSimulationObservationRequired", "observation");
+  exact(observation, ["kind", "rawResponse", "responseHash"], [], "observation");
+  const rebuilt = workflowSimulationResponse(observation.rawResponse);
+  requireValue(same22(rebuilt.observation, observation) && same22(rebuilt.result, result), "WorkflowSimulationObservationMismatch", "observation");
+}
+function validateApprovalDraftEditReadback(input2, response3) {
+  requireValue(input2.preparation.kind === "ApprovalDraftEdit", "WorkflowDraftReadbackOutsideEdit", "preparation");
+  const raw2 = response3;
+  const body = object(parseMcpBody(raw2), "readback");
+  assertJson(body);
+  requireValue(raw2.isError !== true && body.Status === 0, "WorkflowDraftReadbackUnconfirmed", "Status");
+  const data3 = object(body.Data, "readback.Data");
+  const current = readNativeApprovalBaseline(data3, input2.target, input2.publication);
+  const args = object(workflowExecutionArguments(input2), "arguments"), submitted = object(args.detail, "detail");
+  requireValue(same22({ ...current.normalized, Deployed: false }, submitted) && same22(current.definition, input2.definition.definition), "WorkflowDraftReadbackMismatch", "definition");
+  return contentHash(response3);
+}
+function workflowNativeSaveResponse(input2, requestHash, rawResponse) {
+  return buildWorkflowSaveOutcome(input2, requestHash, rawResponse);
+}
+function buildWorkflowSaveOutcome(input2, requestHash, rawResponse, readbackResponse) {
+  requireValue(input2.target.workflowType === 2 && input2.nativeSaveContractHash === workflowSaveContractHash, "WorkflowSaveContractMismatch", "input");
+  const args = workflowExecutionArguments(input2);
+  const detail = args.detail;
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: { code: "WorkflowSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" }
+  };
+  try {
+    const raw2 = rawResponse, body = parseMcpBody(raw2);
+    if (typeof body.Status === "number" || typeof body.Status === "string")
+      result.actualStatus = body.Status;
+    if (raw2.isError !== true && body.Status === 0 && (body.Data === void 0 || body.Data === true) && (input2.preparation.kind !== "ApprovalDraftEdit" || Object.keys(body).every(function(key) {
+      return ["Status", "Data", "Message", "PartialReceipts", "TotalCount"].includes(key);
+    }) && (body.TotalCount == null || body.TotalCount === 0)) && body.Receipt === void 0 && (body.PartialReceipts === void 0 || Array.isArray(body.PartialReceipts) && body.PartialReceipts.length === 0)) {
+      const readbackHash = input2.preparation.kind === "ApprovalDraftEdit" && readbackResponse !== void 0 ? validateApprovalDraftEditReadback(input2, readbackResponse) : void 0;
+      result.status = "Succeeded";
+      delete result.error;
+      const t = input2.target;
+      result.receipt = {
+        kind: "WorkflowSaveAcknowledgement",
+        source: "CompletedSaveAndPreservedRequest",
+        applicationId: t.applicationId,
+        appId: t.appId,
+        workspaceId: t.workspaceId,
+        workflowId: t.workflowId,
+        key: t.key,
+        workflowType: 2,
+        definitionResourceId: String(detail.DefResourceID),
+        requestHash: sha256(requestHash),
+        responseHash: contentHash(rawResponse),
+        saveContractHash: sha256(workflowSaveContractHash),
+        ...readbackHash ? { readbackHash: sha256(readbackHash) } : {}
+      };
+    }
+    if (typeof raw2.serverRequestId === "string" && (raw2.serverRequestId.length > 0 || input2.preparation.kind !== "ApprovalDraftEdit"))
+      result.serverRequestId = raw2.serverRequestId;
+  } catch {
+  }
+  const workflowSaveResponse = {
+    kind: "WorkflowSaveResponse",
+    rawResponse: structuredClone(rawResponse),
+    responseHash: contentHash(rawResponse),
+    ...readbackResponse === void 0 ? {} : { readbackResponse: structuredClone(readbackResponse) }
+  };
+  return { result, workflowSaveResponse };
+}
+function validateNativeWorkflowResult(input2, requestHash, result) {
+  requireValue(input2.nativeSaveContractHash === workflowSaveContractHash && input2.target.workflowType === 2, "WorkflowSaveContractMismatch", "input");
+  requireValue(result.partialReceipts.length === 0 && (!result.receipt || result.receipt.kind === "WorkflowSaveAcknowledgement"), "WorkflowSaveReceiptMismatch", "receipt");
+  if (result.receipt?.kind === "WorkflowSaveAcknowledgement") {
+    const r = result.receipt, t = input2.target, args = workflowExecutionArguments(input2);
+    requireValue(r.source === "CompletedSaveAndPreservedRequest" && r.applicationId === t.applicationId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.workflowId === t.workflowId && r.key === t.key && r.workflowType === 2 && r.definitionResourceId === args.detail.DefResourceID && r.requestHash === requestHash && r.saveContractHash === workflowSaveContractHash, "WorkflowSaveReceiptMismatch", "receipt");
+    if (input2.preparation.kind !== "ApprovalDraftEdit")
+      requireValue(r.readbackHash === void 0, "WorkflowSaveReadbackOutsideEdit", "receipt.readbackHash");
+  }
+  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && result.receipt?.kind === "WorkflowSaveAcknowledgement", "WorkflowSaveReceiptRequired", "result");
+}
+function validateWorkflowSaveResponse(input2, requestHash, result, response3) {
+  requireValue(response3, "WorkflowSaveResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], ["readbackResponse"], "response");
+  const rebuilt = buildWorkflowSaveOutcome(input2, requestHash, response3.rawResponse, response3.readbackResponse);
+  requireValue(same22(result, rebuilt.result) && same22(response3, rebuilt.workflowSaveResponse), "WorkflowSaveResponseMismatch", "response/result");
+  validateNativeWorkflowResult(input2, requestHash, result);
+}
+
+// dist/contracts/list-workflow-store-policies.generated.js
+var policies = [
+  {
+    "relativePath": "defaults/datalist/workflow-bundle/submission.json",
+    "sourcePath": "docs/plugins/shared-builder/List-workflow-native-submit.uat.20261109.json",
+    "content": '{\n  "formatVersion": "T15-NativeSubmit-1.0",\n  "capturedAt": "2026-11-09",\n  "prohibitedResourceRootKeys": [\n    "listInfo",\n    "listFields"\n  ],\n  "source": {\n    "kind": "DirectUserClarification",\n    "questionRef": "call_hiv7iulgmwLv2iI94FvZYANb",\n    "statement": "listInfo, listFields不应该在提交的请求里."\n  },\n  "readContext": "Validate and retain in local hostReads; omit from native submission definition",\n  "updateProjection": "Preserve original baseline; strip only these read-context keys and recompress when present; otherwise preserve original DefResource bytes",\n  "originalSaveOutcome": "Unknown; clarification alone does not confirm NoWrite"\n}\n',
+    "contentHash": "399f7007c7cb0f271f87d872187a4a82b4fcdc45faf837964e97cd113fdfbe83",
+    "kind": "Default"
+  },
+  {
+    "relativePath": "defaults/datalist/workflow-bundle/layout.json",
+    "sourcePath": "docs/plugins/shared-builder/List-workflow-layout.uat.20261109.json",
+    "content": '{\n  "formatVersion": "T15-LayoutRepair-1.0",\n  "capturedAt": "2026-11-09",\n  "source": "Direct user manual-save attachment; retained in start-layout comparison",\n  "knownBroken": {\n    "start": {"x": 0, "y": 0},\n    "end": {"x": 0, "y": 0},\n    "graphposition": {"x": 889.5, "y": 278.5, "width": 473, "height": 61}\n  },\n  "repair": {\n    "start": {"x": 200, "y": 200},\n    "end": {"x": 465, "y": 200},\n    "graphposition": {"x": 200, "y": 200, "width": 475, "height": 60}\n  },\n  "changedDecodedPaths": ["/childshapes/0/position", "/childshapes/1/position", "/graphposition"],\n  "eventDiameter": 60,\n  "command": "SaveOnly",\n  "runtimeProven": false\n}\n',
+    "contentHash": "e8034560f920128f886e8caddf44622cfed7813de65226dad86eb66e60125147",
+    "kind": "Default"
+  },
+  {
+    "relativePath": "defaults/datalist/workflow-bundle/deployment-sentinel.json",
+    "sourcePath": "docs/plugins/shared-builder/List-workflow-deployment-sentinel.uat.20261109.json",
+    "content": '{\n  "formatVersion": "T15-RetainedDeploymentSentinel-1.0",\n  "scope": "Local compatibility for an unchanged undeployed read baseline; native write acceptance unproven",\n  "writeSchema": {\n    "tool": "appbuilder_list_contract",\n    "target": "WorkflowBundle",\n    "mode": "Update",\n    "responsePath": ".ai-builder/test-runs/shared-builder/t15/start-layout-20261109/layout-update-contract.response.safe.json",\n    "sha256": "98e5f0c8fd19bd2c61b680c9926b7dbaf469efba07f0cba7f28760eb32789a60",\n    "pointer": "/InputSchema/properties/input/properties/Definition/properties/WorkflowBundle/properties/Workflow/properties/DeployedDefID",\n    "definition": {\n      "type": "string",\n      "format": "int64"\n    },\n    "minimumDeclared": false,\n    "originalSchemaPreserved": true\n  },\n  "actualReadBaseline": {\n    "tool": "appbuilder_list_object_get",\n    "responsePath": ".ai-builder/test-runs/shared-builder/t15/start-layout-20261109/layout-update-baseline.response.safe.json",\n    "sha256": "5fa3c946f2faf21edddd9aab29112ada29120a059895e3d336268073efac05ca",\n    "pointer": "/Data/WorkflowBundle/Workflow",\n    "DeployedDefID": "0",\n    "Deployed": false,\n    "AppID": 41,\n    "ListID": "2115956900214738944",\n    "ProcModelID": "2119610506003079169",\n    "MappingID": "2119610506003079168"\n  },\n  "compatibilityPolicy": {\n    "sourcePath": "docs/plugins/shared-builder/Schema-validation-compatibility.md",\n    "sha256": "e34198463a0911582851625a8a5afccf05e13d861becb593379b093564b9a2e7",\n    "basis": "Preserve trusted unchanged baseline; use the unchanged actual schema, type/enum/required/unknown member checks. No global ID relaxation.",\n    "allowedOnly": "WorkflowBundle Update, request and complete same-target baseline both Deployed=false/DeployedDefID=\\"0\\"",\n    "forbidden": [\n      "Missing baseline",\n      "Positive deployed definition changed to zero",\n      "Published baseline changed to undeployed zero",\n      "Create",\n      "Other zero IDs",\n      "Cross-owner baseline"\n    ]\n  },\n  "productLongSourceRead": false,\n  "nativeWriteWithRetainedZeroPerformed": false,\n  "formalStoreReceiptProven": false\n}\n',
+    "contentHash": "0e3cce8ad892d3ac7dedc1609b626ca2ae63f65d86f0fcc899a9168ca22cf632",
+    "kind": "Default"
+  }
+];
+var list_workflow_store_policies_generated_default = policies;
+
+// dist/contracts/list-workflow-native-codec.generated.js
+var facts = {
+  "formatVersion": "T15-NativeCodec-1.0",
+  "capturedAt": "2026-11-09",
+  "scope": "Finite Type1 local SaveOnly preflight; no native submission or saved identity",
+  "marker": "::brotli::",
+  "readFormats": [
+    "Base64Utf8Json",
+    "MarkedBrotli"
+  ],
+  "writeFormat": "Base64(marker+Brotli UTF-8 JSON)",
+  "rootTemplate": {
+    "flowPage": [],
+    "iconURL": "",
+    "lineType": "rounded",
+    "graphposition": {
+      "x": 889.5,
+      "y": 278.5,
+      "width": 473,
+      "height": 61
+    },
+    "graphzoom": 1
+  },
+  "descriptionProjection": "Native Mapping omits the unsupported Description member; domain-derived Description and Workflow.Description remain. Persistence not proven.",
+  "publicationRule": {
+    "source": "Human clarification in current T15 chat",
+    "unpublishedCannotExecute": true,
+    "saveOnlyCommand": {
+      "Status": 0,
+      "Deployed": false
+    },
+    "commandAcceptedByServer": false
+  },
+  "humanCompressionSource": {
+    "userMessage": "01a1be03-9e79-75a1-80de-c535dd74698c",
+    "sourceKind": "HumanMessageWithExternalWindowsReferences",
+    "windowsSourcesReadLocally": false,
+    "lengthEqualityFallbackBugReproduced": false
+  },
+  "references": [
+    {
+      "key": "test2task",
+      "responsePath": ".ai-builder/test-runs/shared-builder/t15/service-facts-20261109/reference-test2task.response.local.json",
+      "responseSha256": "2679572b4868a1509f6352328f149641888204578165d1c4282cdf0421c5bf27",
+      "decodedRootKeys": [
+        "childshapes",
+        "pageurls",
+        "variables",
+        "flowPage",
+        "ProcModelListID",
+        "ProcModelAppID",
+        "ProcModelListSetID",
+        "AppListSetID",
+        "iconURL",
+        "listInfo",
+        "listFields",
+        "lineType",
+        "graphposition",
+        "graphzoom"
+      ],
+      "mappingKeys": [
+        "ID",
+        "ListID",
+        "Method",
+        "Setting",
+        "Title",
+        "DefKey",
+        "FieldName"
+      ],
+      "readEncoding": "Base64Utf8Json",
+      "nativeType": 1,
+      "nodeTypes": [
+        "StartNoneEvent",
+        "SequenceFlow",
+        "MultiAssignmentTask"
+      ]
+    },
+    {
+      "key": "tdtc",
+      "responsePath": ".ai-builder/test-runs/shared-builder/t15/service-facts-20261109/reference-tdtc.response.local.json",
+      "responseSha256": "e23f2297d839bb42ef3d5f6d344ea46c2c2c8e8c60fe71de50757fecfa7dc285",
+      "decodedRootKeys": [
+        "childshapes",
+        "pageurls",
+        "variables",
+        "flowPage",
+        "ProcModelListID",
+        "ProcModelAppID",
+        "ProcModelListSetID",
+        "AppListSetID",
+        "iconURL",
+        "defkey",
+        "listInfo",
+        "listFields",
+        "listCraft",
+        "lineType",
+        "graphposition",
+        "graphzoom"
+      ],
+      "mappingKeys": [
+        "ID",
+        "ListID",
+        "Method",
+        "Setting",
+        "Title",
+        "DefKey",
+        "FieldName"
+      ],
+      "readEncoding": "Base64Utf8Json",
+      "nativeType": 1,
+      "nodeTypes": [
+        "StartNoneEvent",
+        "SequenceFlow",
+        "MultiAssignmentTask"
+      ]
+    }
+  ],
+  "originalPinsSha256": "8f51960a576b741eb96d732f85c1a06fafd708d3fc0df21d5467923acc8a36d3",
+  "T20Input": {
+    "commit": "c905120636c83e7c4609b5006cc24467447b710d",
+    "path": "docs/plugins/shared-builder/task-results/T20-follow-up-inputs.native-codec-20261109.md",
+    "sha256": "7711b362bdc2b83511506395141b91cf6efa9ef7759fb0def565a07a67a23e33"
+  },
+  "unknownCase": {
+    "status": "Unknown",
+    "applicationId": "2115949048789471233",
+    "listId": "2115956900214738944",
+    "key": "t15-uat-list-workflow-20261106",
+    "mappingId": "2119610506003079168",
+    "workflowId": "2119610506003079169",
+    "definitionResourceId": "2119610506003079170",
+    "triggerIds": [
+      "2119610506003079171",
+      "2119610506003079172"
+    ],
+    "requestPath": ".ai-builder/test-runs/shared-builder/t15/native-mcp-20261109/create-request.local.json",
+    "requestFileSha256": "36d56f8195f0fbd56152082c0f6f3d60c6f87ff51b9db0d6834287fc29c73b67",
+    "responseSha256": "9af0be68f6b201bd5c451216be91f60e573e3f73d6ab197a1f715fbc59ed1d43",
+    "nativeSaveCalls": 1,
+    "updateCalls": 0,
+    "formalIdentity": null,
+    "automaticReplay": false
+  },
+  "systemFieldSentinels": [
+    {
+      "FieldID": "-1",
+      "FieldName": "ListDataID",
+      "FieldType": "Bigint",
+      "FieldIndex": 0,
+      "ListID": "0",
+      "Status": 2,
+      "Category": 0,
+      "DisplayName": "Id",
+      "InternalName": "ListDataID",
+      "Type": "input",
+      "Rules": {
+        "displayLabel": true,
+        "readonly": true
+      },
+      "IsSort": true,
+      "IsIndex": false,
+      "IsSystem": true,
+      "IsUnique": false,
+      "Created": "2026-10-30T00:02:47.0000000+00:00",
+      "Modified": "0001-01-01T00:00:00.0000000+00:00"
+    },
+    {
+      "FieldID": "-2",
+      "FieldName": "CreatedBy",
+      "FieldType": "Bigint",
+      "FieldIndex": 0,
+      "ListID": "0",
+      "Status": 2,
+      "Category": 0,
+      "DisplayName": "Created By",
+      "InternalName": "CreatedBy",
+      "Type": "identity-picker",
+      "Rules": {
+        "displayLabel": true,
+        "readonly": true
+      },
+      "IsSort": true,
+      "IsIndex": false,
+      "IsSystem": true,
+      "IsUnique": false,
+      "Created": "2026-10-30T00:02:47.0000000+00:00",
+      "Modified": "0001-01-01T00:00:00.0000000+00:00"
+    },
+    {
+      "FieldID": "-3",
+      "FieldName": "ModifiedBy",
+      "FieldType": "Bigint",
+      "FieldIndex": 0,
+      "ListID": "0",
+      "Status": 2,
+      "Category": 0,
+      "DisplayName": "Modified By",
+      "InternalName": "ModifiedBy",
+      "Type": "identity-picker",
+      "Rules": {
+        "displayLabel": true,
+        "readonly": true
+      },
+      "IsSort": true,
+      "IsIndex": false,
+      "IsSystem": true,
+      "IsUnique": false,
+      "Created": "2026-10-30T00:02:47.0000000+00:00",
+      "Modified": "0001-01-01T00:00:00.0000000+00:00"
+    },
+    {
+      "FieldID": "-4",
+      "FieldName": "Created",
+      "FieldType": "Datetime",
+      "FieldIndex": 0,
+      "ListID": "0",
+      "Status": 2,
+      "Category": 0,
+      "DisplayName": "Created Time",
+      "InternalName": "Created",
+      "Type": "datepicker",
+      "Rules": {
+        "displayLabel": true,
+        "readonly": true,
+        "showtime": true,
+        "dateformat": "0"
+      },
+      "IsSort": true,
+      "IsIndex": false,
+      "IsSystem": true,
+      "IsUnique": false,
+      "Created": "2026-10-30T00:02:47.0000000+00:00",
+      "Modified": "0001-01-01T00:00:00.0000000+00:00"
+    },
+    {
+      "FieldID": "-5",
+      "FieldName": "Modified",
+      "FieldType": "Datetime",
+      "FieldIndex": 0,
+      "ListID": "0",
+      "Status": 2,
+      "Category": 0,
+      "DisplayName": "Modified Time",
+      "InternalName": "Modified",
+      "Type": "datepicker",
+      "Rules": {
+        "displayLabel": true,
+        "readonly": true,
+        "showtime": true,
+        "dateformat": "0"
+      },
+      "IsSort": true,
+      "IsIndex": false,
+      "IsSystem": true,
+      "IsUnique": false,
+      "Created": "2026-10-30T00:02:47.0000000+00:00",
+      "Modified": "0001-01-01T00:00:00.0000000+00:00"
+    }
+  ]
+};
+var list_workflow_native_codec_generated_default = facts;
+
+// dist/contracts/list-workflow-native-submit.generated.js
+var policy = {
+  "formatVersion": "T15-NativeSubmit-1.0",
+  "capturedAt": "2026-11-09",
+  "prohibitedResourceRootKeys": [
+    "listInfo",
+    "listFields"
+  ],
+  "source": {
+    "kind": "DirectUserClarification",
+    "questionRef": "call_hiv7iulgmwLv2iI94FvZYANb",
+    "statement": "listInfo, listFields不应该在提交的请求里."
+  },
+  "readContext": "Validate and retain in local hostReads; omit from native submission definition",
+  "updateProjection": "Preserve original baseline; strip only these read-context keys and recompress when present; otherwise preserve original DefResource bytes",
+  "originalSaveOutcome": "Unknown; clarification alone does not confirm NoWrite"
+};
+var list_workflow_native_submit_generated_default = policy;
+
+// dist/contracts/native-bundle.generated.js
+var pins7 = {
+  "adapterBinding": "codex-native-list-workflow-bundle-v1",
+  "capturedAt": "2026-11-06",
+  "contractHash": "a0305590189bf052c39fd4ccc0036b76229a6ecc1059bc978bd6eebadd162c12",
+  "createOperation": {
+    "DefinitionMember": "WorkflowBundle",
+    "InputSchema": {
+      "properties": {
+        "applicationId": {
+          "type": "string"
+        },
+        "input": {
+          "properties": {
+            "Definition": {
+              "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.",
+              "properties": {
+                "Layout": {
+                  "properties": {
+                    "Ext1": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Ext2": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Ext3": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "IsDefault": {
+                      "type": "boolean"
+                    },
+                    "IsItemPerm": {
+                      "type": "boolean"
+                    },
+                    "LayoutID": {
+                      "description": "ID generated using the Snowflake algorithm.",
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "LayoutInResources": {
+                      "items": {
+                        "properties": {
+                          "ID": {
+                            "description": "ID generated using the Snowflake algorithm.",
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "RefId": {
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "Resource": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "LayoutView": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ListID": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Perms": {
+                      "items": {
+                        "properties": {
+                          "Perm": {
+                            "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
+                            "type": "integer"
+                          },
+                          "PermObjID": {
+                            "description": "ID of the permission subject identified by PermType.",
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "PermType": {
+                            "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "Title": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Type": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "Notification": {
+                  "properties": {
+                    "CategoryID": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Content": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "From": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ID": {
+                      "description": "ID generated using the Snowflake algorithm.",
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "ListID": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Receiver": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Rules": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "SendType": {
+                      "type": "integer"
+                    },
+                    "Status": {
+                      "type": "integer"
+                    },
+                    "Subject": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Title": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Type": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "PublicForm": {
+                  "properties": {
+                    "Code": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Desc": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Ext": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ID": {
+                      "description": "ID generated using the Snowflake algorithm.",
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "ListID": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "RefId": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Resource": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Status": {
+                      "type": "integer"
+                    },
+                    "Type": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "WorkflowBundle": {
+                  "properties": {
+                    "Mapping": {
+                      "properties": {
+                        "DefKey": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext1": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext2": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext3": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "FieldName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "ID": {
+                          "description": "ID generated using the Snowflake algorithm.",
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "ListID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Method": {
+                          "type": "integer"
+                        },
+                        "Setting": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Title": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "Triggers": {
+                      "items": {
+                        "properties": {
+                          "CategoryID": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Content": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "From": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "ID": {
+                            "description": "ID generated using the Snowflake algorithm.",
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "ListID": {
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "Receiver": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Rules": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "SendType": {
+                            "type": "integer"
+                          },
+                          "Status": {
+                            "type": "integer"
+                          },
+                          "Subject": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Title": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Type": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "Workflow": {
+                      "properties": {
+                        "AppID": {
+                          "type": "integer"
+                        },
+                        "Category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "DefResource": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "DefResourceID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Deployed": {
+                          "type": "boolean"
+                        },
+                        "DeployedDefID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "IsItemPerm": {
+                          "type": "boolean"
+                        },
+                        "Key": {
+                          "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "ListID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "NoRule": {
+                          "properties": {
+                            "AutoIncrement": {
+                              "type": "integer"
+                            },
+                            "CustomLength": {
+                              "type": "integer"
+                            },
+                            "Prefix": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "StartIndex": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "Perms": {
+                          "items": {
+                            "properties": {
+                              "Perm": {
+                                "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
+                                "type": "integer"
+                              },
+                              "PermObjID": {
+                                "description": "ID of the permission subject identified by PermType.",
+                                "format": "int64",
+                                "type": "string"
+                              },
+                              "PermType": {
+                                "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "ProcModelID": {
+                          "description": "ID generated using the Snowflake algorithm.",
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Settings": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Status": {
+                          "type": "integer"
+                        },
+                        "WorkflowType": {
+                          "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.",
+                          "type": "integer"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "DeleteIds": {
+              "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "Mode": {
+              "enum": [
+                "Create",
+                "Update",
+                "Delete"
+              ],
+              "type": "string"
+            },
+            "ObjectId": {
+              "description": "Required for Create/Update. ID must match the definition. Omit on Delete.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "Mode"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "View",
+            "Form",
+            "Notification",
+            "WorkflowBundle",
+            "PublicForm"
+          ],
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "applicationId",
+        "listId",
+        "kind",
+        "input"
+      ],
+      "type": "object"
+    },
+    "Mode": "Create",
+    "Rules": "input.Definition.WorkflowBundle requires matching Workflow and Mapping plus a complete Triggers array ([] clears). ObjectId is Mapping.ID; Workflow.ListID and Mapping.ListID match listId; Workflow.Key equals Mapping.DefKey. Trigger.CategoryID is the mapping ID. Saves atomically; publishing is separate. Delete removes mapping, workflow and triggers. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract.",
+    "Target": "WorkflowBundle",
+    "ToolName": "appbuilder_list_object_write"
+  },
+  "endpoint": "disabled:test-endpoint",
+  "fieldBindingHash": "dcc9f757aa44b42205999d8c685eef06e4ac15434fff05d6158040385a0a6d1a",
+  "formatVersion": "1.0",
+  "release": {
+    "formatVersion": "1.0",
+    "manifestSha256": "96a6b212a470d6b7138cd581e8d398e603b8f2b3a561ba0db6fa43ddc23f5701",
+    "packageSha256": "1154f38d6db8edd8d372c5a15bf1d5730ea8dca749a29e570a72c071d66476e5",
+    "protocolVersion": "1.0",
+    "resourceVersion": "historical-562f399d18b4afc33de21c5c06d43d4259a8610d5618a0540bbde5110bc7a43d",
+    "sdkVersion": "0.1.0",
+    "sourceRevision": "c3c74c42b79ee320ca25d8d7b79059793b23fbb3"
+  },
+  "resourceHashes": {
+    "samples/datalist/listflowmapping/new-item.json": "645be6ddb768c3fdce6402cf417190413f6378042a6e53c0041aa9a4ce35c9d4",
+    "samples/datalist/notification/workflow-date-field.json": "3a2ad15249d4f1cdf563ea4f00edf39337639542d6e6072af9bb4f1d2239513e",
+    "samples/datalist/notification/workflow-item-added.json": "4e5ad585132449bbf4b05a123869a76862d0f25926385f46d70ed5bef12abf56",
+    "samples/datalist/notification/workflow-item-changed.json": "abbc48abccd5575fec184630840755263c747f97ce79ebdd6aa69461fc41c234",
+    "samples/workflow/node/EndNoneEvent/without-email.json": "3e2d70df51532e295ff71f06d5ce38310d2bbb7d671f520a8c38f97abcd0d41d",
+    "samples/workflow/node/SequenceFlow/default.json": "5e4bae8f4029e92fc00bfdcb13059860101b3bdee09c8ea37c805e9775b4d34d",
+    "samples/workflow/node/StartNoneEvent/default.json": "7bb310b5a9f9218f63a99bc08cab8bb5a63a5368c0648df81b87d8af4318a179",
+    "schemas/datalist/listflowmapping/schema.json": "e6db73698c1a30ee1b2d8ca1d99658c373ad8d0e08934dee6a320ce1591bffea",
+    "schemas/datalist/notification/schema.json": "dd200955e11c0d24b9c6987d7b6c2c62e6eb73456eb58a38e3bd71a049e1c42f",
+    "schemas/workflow/node/EndNoneEvent/schema.json": "5de495f60757a1e03b8cfed33f8db9de3626c43ec7ed4c919e6e99fb5a06d16d",
+    "schemas/workflow/node/SequenceFlow/schema.json": "410123f6dc11d8ae860200d7b307793881c576b8830ead64c5f12879c97cfeba",
+    "schemas/workflow/node/StartNoneEvent/schema.json": "9ac5ff46b9a2377d3c7ad86bd4a6026d9bb3a5d2766a8dd161aba63fe08fa8a7",
+    "schemas/workflow/variables/schema.json": "ccea5f4ee60955f693b00b9a543bfc478e9dbc1bc1277ce83e34b0337978cf7e"
+  },
+  "saveSemantics": {
+    "atomicBundle": "confirmed by actual contract",
+    "completeTriggers": "replacement; omitted prior triggers removed",
+    "compressedDefinitionAndOwnership": "unconfirmed",
+    "draftOnlySave": "unconfirmed",
+    "mappingDescription": "domain property absent from native input",
+    "publishing": "separate",
+    "triggerStatus": "product requires 1 enabled",
+    "workflowIdentityReceipt": "not explicitly specified in Bundle Receipt"
+  },
+  "tools": {
+    "mcp__yeeflow_mcp__appbuilder_component_publish": {
+      "declaration": 'Publishes the current saved Workflow, DataReport, AIAgent, Copilot or CustomService in an application after administration/ownership checks. Workflow subtype is read from storage; types 1/2/3 are supported. Inspect Status: Published confirms definition publication; Failed is a known failure; Unknown requires state reconciliation before retrying. Publishing does not run workflows, refresh report data or deploy a Copilot to another app. CopilotDeployment publishing is not supported here.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_publish(args: { applicationId: string; kind: "Workflow" | "DataReport" | "AIAgent" | "Copilot" | "CustomService"; resourceId: string; }): Promise<CallToolResult<{ Code?: string | null; Message?: string | null; ResourceId: string | null; Status: "Published" | "Failed" | "Unknown"; }>>; };\n```',
+      "declarationHash": "e552953cf80a49010231a628bdf984800240d56da0d1705ba8d5fe4f845dcd26"
+    },
+    "mcp__yeeflow_mcp__appbuilder_list_contract": {
+      "declaration": 'Returns the actual write-tool input schema and target/mode rules for List, Fields, View, Form, Notification, WorkflowBundle, PublicForm or SampleRecords. Available before objects exist. IDs are positive numeric strings; use utils_generate_ids for new IDs. List supports Create/Update only; SampleRecords supports Create only.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_contract(args: { mode: "Create" | "Update" | "Delete"; target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; }): Promise<CallToolResult<{ DefinitionMember: string | null; InputSchema: unknown; Mode: "Create" | "Update" | "Delete"; Rules: string | null; Target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; ToolName: string | null; }>>; };\n```',
+      "declarationHash": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8"
+    },
+    "mcp__yeeflow_mcp__appbuilder_list_object_get": {
+      "declaration": 'Reads one complete child object by kind and ID. WorkflowBundle objectId is its mapping ID and includes Workflow, Mapping and all Triggers.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_object_get(args: { applicationId: string; kind: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; listId: string; objectId: string; }): Promise<CallToolResult<{ Data?: { Layout?: {\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  IsDefault?: boolean;\n  IsItemPerm?: boolean;\n  // ID generated using the Snowflake algorithm.\n  LayoutID?: string;\n  LayoutInResources?: Array<{\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  RefId?: string;\n  Resource?: string | null;\n}> | null;\n  LayoutView?: string | null;\n  ListID?: string;\n  Perms?: Array<{\n  // Permission flags: 1 = Read, 2 = Write, 4 = Manage.\n  Perm?: number;\n  // ID of the permission subject identified by PermType.\n  PermObjID?: string;\n  // Permission subject type: 1 = User, 2 = Organization, 3 = Group.\n  PermType?: number;\n}> | null;\n  Title?: string | null;\n  Type?: number;\n} | null; Notification?: {\n  CategoryID?: string | null;\n  Content?: string | null;\n  From?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Receiver?: string | null;\n  Rules?: string | null;\n  SendType?: number;\n  Status?: number;\n  Subject?: string | null;\n  Title?: string | null;\n  Type?: number;\n} | null; PublicForm?: {\n  Code?: string | null;\n  Desc?: string | null;\n  Ext?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Name?: string | null;\n  RefId?: string;\n  Resource?: string | null;\n  Status?: number;\n  Type?: number;\n} | null; WorkflowBundle?: { Mapping?: {\n  DefKey?: string | null;\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  FieldName?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Method?: number;\n  Setting?: string | null;\n  Title?: string | null;\n} | null; Triggers?: Array<{\n  CategoryID?: string | null;\n  Content?: string | null;\n  From?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Receiver?: string | null;\n  Rules?: string | null;\n  SendType?: number;\n  Status?: number;\n  Subject?: string | null;\n  Title?: string | null;\n  Type?: number;\n}> | null; Workflow?: {\n  AppID?: number;\n  Category?: string | null;\n  DefResource?: string | null;\n  DefResourceID?: string;\n  Deployed?: boolean;\n  DeployedDefID?: string;\n  Description?: string | null;\n  Ext?: string | null;\n  IsItemPerm?: boolean;\n  // Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.\n  Key?: string | null;\n  ListID?: string;\n  Name?: string | null;\n  NoRule?: { AutoIncrement?: number; CustomLength?: number; Prefix?: string | null; StartIndex?: number; } | null;\n  Perms?: Array<{\n  // Permission flags: 1 = Read, 2 = Write, 4 = Manage.\n  Perm?: number;\n  // ID of the permission subject identified by PermType.\n  PermObjID?: string;\n  // Permission subject type: 1 = User, 2 = Organization, 3 = Group.\n  PermType?: number;\n}> | null;\n  // ID generated using the Snowflake algorithm.\n  ProcModelID?: string;\n  Settings?: string | null;\n  Status?: number;\n  // Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.\n  WorkflowType?: number;\n} | null; } | null; } | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
+      "declarationHash": "0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0"
+    },
+    "mcp__yeeflow_mcp__appbuilder_list_object_write": {
+      "declaration": 'Creates, updates or explicitly deletes child objects. Data Lists and Document Libraries use their supported kinds; bound Portal user lists support only View/Form. Reports are read-only on this surface. Call appbuilder_list_contract for the target kind/mode first. Update replaces the complete target object: read it first and preserve unedited properties. Other objects remain unchanged except that setting a default View retires the previous default. WorkflowBundle commits Workflow, Mapping and the complete Triggers array atomically; omitted prior triggers are removed. Publishing is separate. DeleteIds explicitly selects objects; deleting a WorkflowBundle also removes its workflow and triggers.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_object_write(args: { applicationId: string; input: { Definition?: { Layout?: { Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; IsDefault?: boolean; IsItemPerm?: boolean; LayoutID?: string; LayoutInResources?: Array<{ ID?: string; RefId?: string; Resource?: string | null; }> | null; LayoutView?: string | null; ListID?: string; Perms?: Array<{ Perm?: number; PermObjID?: string; PermType?: number; }> | null; Title?: string | null; Type?: number; } | null; Notification?: { CategoryID?: string | null; Content?: string | null; From?: string | null; ID?: string; ListID?: string; Receiver?: string | null; Rules?: string | null; SendType?: number; Status?: number; Subject?: string | null; Title?: string | null; Type?: number; } | null; PublicForm?: { Code?: string | null; Desc?: string | null; Ext?: string | null; ID?: string; ListID?: string; Name?: string | null; RefId?: string; Resource?: string | null; Status?: number; Type?: number; } | null; WorkflowBundle?: { Mapping?: { DefKey?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldName?: string | null; ID?: string; ListID?: string; Method?: number; Setting?: string | null; Title?: string | null; } | null; Triggers?: Array<{ CategoryID?: string | null; Content?: string | null; From?: string | null; ID?: string; ListID?: string; Receiver?: string | null; Rules?: string | null; SendType?: number; Status?: number; Subject?: string | null; Title?: string | null; Type?: number; }> | null; Workflow?: { AppID?: number; Category?: string | null; DefResource?: string | null; DefResourceID?: string; Deployed?: boolean; DeployedDefID?: string; Description?: string | null; Ext?: string | null; IsItemPerm?: boolean; Key?: string | null; ListID?: string; Name?: string | null; NoRule?: { AutoIncrement?: number; CustomLength?: number; Prefix?: string | null; StartIndex?: number; } | null; Perms?: Array<{ Perm?: number; PermObjID?: string; PermType?: number; }> | null; ProcModelID?: string; Settings?: string | null; Status?: number; WorkflowType?: number; } | null; } | null; } | null; DeleteIds?: Array<string> | null; Mode: "Create" | "Update" | "Delete"; ObjectId?: string | null; }; kind: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; listId: string; }): Promise<CallToolResult<{\n  Data?: boolean;\n  Message?: string | null;\n  // Only populated after a successful save and identity/existence read-back. Does not assert full definition equivalence.\n  Receipt?: { Deleted: boolean; DeletedIds?: Array<string> | null; Kind: string | null; ListId: string | null; ObjectIds: Array<string> | null; } | null;\n  Status?: number;\n  TotalCount?: number | null;\n}>>; };\n```',
+      "declarationHash": "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5"
+    },
+    "mcp__yeeflow_mcp__appbuilder_list_objects_list": {
+      "declaration": 'Returns child View, Form, Notification, WorkflowBundle and PublicForm summaries without definition bodies. Use appbuilder_list_object_get to read a target before editing.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_objects_list(args: { applicationId: string; listId: string; }): Promise<CallToolResult<{ Data?: { Items?: Array<{ IsDefault?: boolean; Kind?: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; MappingID?: string | null; ObjectID?: string; Title?: string | null; Type?: number; Url?: string | null; WorkflowID?: string | null; WorkflowKey?: string | null; }> | null; } | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
+      "declarationHash": "9e8516d22473d879a40c936c9033c53c20ac13f86ab0c44aa2b0a46a2875920f"
+    },
+    "mcp__yeeflow_mcp__appbuilder_workflow_key_check": {
+      "declaration": "Checks tenant-wide Workflow key existence after authorizing the requested application. Exists=true means the key is already used, including another application; foreign object details are not returned. Lookup errors never imply availability. This check does not reserve the key or eliminate concurrent save conflicts.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_workflow_key_check(args: { applicationId: string; key: string; }): Promise<CallToolResult<{\n  // Tenant-level conflict check; no foreign application details are returned. A lookup failure never means available.\n  Exists: boolean;\n  Key: string | null;\n}>>; };\n```",
+      "declarationHash": "4e5b55c98b1c474a30a4e43e44661593966c389976a7ece25dd38ec832c5e4b6"
+    }
+  },
+  "updateOperation": {
+    "DefinitionMember": "WorkflowBundle",
+    "InputSchema": {
+      "properties": {
+        "applicationId": {
+          "type": "string"
+        },
+        "input": {
+          "properties": {
+            "Definition": {
+              "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.",
+              "properties": {
+                "Layout": {
+                  "properties": {
+                    "Ext1": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Ext2": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Ext3": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "IsDefault": {
+                      "type": "boolean"
+                    },
+                    "IsItemPerm": {
+                      "type": "boolean"
+                    },
+                    "LayoutID": {
+                      "description": "ID generated using the Snowflake algorithm.",
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "LayoutInResources": {
+                      "items": {
+                        "properties": {
+                          "ID": {
+                            "description": "ID generated using the Snowflake algorithm.",
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "RefId": {
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "Resource": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "LayoutView": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ListID": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Perms": {
+                      "items": {
+                        "properties": {
+                          "Perm": {
+                            "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
+                            "type": "integer"
+                          },
+                          "PermObjID": {
+                            "description": "ID of the permission subject identified by PermType.",
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "PermType": {
+                            "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "Title": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Type": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "Notification": {
+                  "properties": {
+                    "CategoryID": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Content": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "From": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ID": {
+                      "description": "ID generated using the Snowflake algorithm.",
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "ListID": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Receiver": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Rules": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "SendType": {
+                      "type": "integer"
+                    },
+                    "Status": {
+                      "type": "integer"
+                    },
+                    "Subject": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Title": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Type": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "PublicForm": {
+                  "properties": {
+                    "Code": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Desc": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Ext": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ID": {
+                      "description": "ID generated using the Snowflake algorithm.",
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "ListID": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "RefId": {
+                      "format": "int64",
+                      "type": "string"
+                    },
+                    "Resource": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Status": {
+                      "type": "integer"
+                    },
+                    "Type": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "WorkflowBundle": {
+                  "properties": {
+                    "Mapping": {
+                      "properties": {
+                        "DefKey": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext1": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext2": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext3": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "FieldName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "ID": {
+                          "description": "ID generated using the Snowflake algorithm.",
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "ListID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Method": {
+                          "type": "integer"
+                        },
+                        "Setting": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Title": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "Triggers": {
+                      "items": {
+                        "properties": {
+                          "CategoryID": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Content": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "From": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "ID": {
+                            "description": "ID generated using the Snowflake algorithm.",
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "ListID": {
+                            "format": "int64",
+                            "type": "string"
+                          },
+                          "Receiver": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Rules": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "SendType": {
+                            "type": "integer"
+                          },
+                          "Status": {
+                            "type": "integer"
+                          },
+                          "Subject": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Title": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Type": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "Workflow": {
+                      "properties": {
+                        "AppID": {
+                          "type": "integer"
+                        },
+                        "Category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "DefResource": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "DefResourceID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Deployed": {
+                          "type": "boolean"
+                        },
+                        "DeployedDefID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Ext": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "IsItemPerm": {
+                          "type": "boolean"
+                        },
+                        "Key": {
+                          "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "ListID": {
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "NoRule": {
+                          "properties": {
+                            "AutoIncrement": {
+                              "type": "integer"
+                            },
+                            "CustomLength": {
+                              "type": "integer"
+                            },
+                            "Prefix": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "StartIndex": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "Perms": {
+                          "items": {
+                            "properties": {
+                              "Perm": {
+                                "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
+                                "type": "integer"
+                              },
+                              "PermObjID": {
+                                "description": "ID of the permission subject identified by PermType.",
+                                "format": "int64",
+                                "type": "string"
+                              },
+                              "PermType": {
+                                "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "ProcModelID": {
+                          "description": "ID generated using the Snowflake algorithm.",
+                          "format": "int64",
+                          "type": "string"
+                        },
+                        "Settings": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Status": {
+                          "type": "integer"
+                        },
+                        "WorkflowType": {
+                          "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.",
+                          "type": "integer"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "DeleteIds": {
+              "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "Mode": {
+              "enum": [
+                "Create",
+                "Update",
+                "Delete"
+              ],
+              "type": "string"
+            },
+            "ObjectId": {
+              "description": "Required for Create/Update. ID must match the definition. Omit on Delete.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "Mode"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "View",
+            "Form",
+            "Notification",
+            "WorkflowBundle",
+            "PublicForm"
+          ],
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "applicationId",
+        "listId",
+        "kind",
+        "input"
+      ],
+      "type": "object"
+    },
+    "Mode": "Update",
+    "Rules": "input.Definition.WorkflowBundle requires matching Workflow and Mapping plus a complete Triggers array ([] clears). ObjectId is Mapping.ID; Workflow.ListID and Mapping.ListID match listId; Workflow.Key equals Mapping.DefKey. Trigger.CategoryID is the mapping ID. Saves atomically; publishing is separate. Delete removes mapping, workflow and triggers. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract.",
+    "Target": "WorkflowBundle",
+    "ToolName": "appbuilder_list_object_write"
+  }
+};
+var native_bundle_generated_default = pins7;
+
+// dist/runtime/list-workflow-native-codec.js
+deepFreeze(list_workflow_native_codec_generated_default);
+deepFreeze(native_bundle_generated_default);
+deepFreeze(list_workflow_native_submit_generated_default);
+requireValue(list_workflow_native_codec_generated_default.marker === WORKFLOW_RESOURCE_MARKER, "WorkflowNativeMarker", "facts.marker");
+var listWorkflowNativeFactsHash = contentHash({ codec: list_workflow_native_codec_generated_default, submission: list_workflow_native_submit_generated_default, layout: listWorkflowInitialLayout });
+var json14 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same23 = function(a, b) {
+  return canonicalJson(json14(a)) === canonicalJson(json14(b));
+};
+var nullableSystemFieldProperties = /* @__PURE__ */ new Set(["CreatedBy", "ModifiedBy", "DefaultValue", "Ext1", "Ext2", "Ext3"]);
+function appId(publication2) {
+  exact(publication2, [
+    "kind",
+    "formatVersion",
+    "environment",
+    "endpoint",
+    "host",
+    "pluginVersion",
+    "sdkVersion",
+    "protocolVersion",
+    "manifestHash",
+    "configurationHash",
+    "parameters"
+  ], [], "publication");
+  text(publication2.pluginVersion, "pluginVersion");
+  sha256(publication2.manifestHash);
+  sha256(publication2.configurationHash);
+  exact(publication2.parameters, ["appId"], [], "parameters");
+  requireValue(publication2.kind === "AppPluginPublication" && publication2.formatVersion === "1.0" && matchesMcpEndpoint(publication2) && isNativeHost(publication2.host) && publication2.sdkVersion === "0.1.0" && publication2.protocolVersion === "1.0" && Number.isInteger(publication2.parameters.appId) && publication2.parameters.appId > 0 && publication2.parameters.appId <= 999, "BundlePublicationMismatch", "publication");
+  return publication2.parameters.appId;
+}
+function unknownGuard(target2, bundle, definitionResourceId) {
+  const blocked = [list_workflow_native_codec_generated_default.unknownCase.mappingId, list_workflow_native_codec_generated_default.unknownCase.workflowId, list_workflow_native_codec_generated_default.unknownCase.definitionResourceId, ...list_workflow_native_codec_generated_default.unknownCase.triggerIds];
+  const ids = [target2.objectId, target2.workflowId, definitionResourceId, ...bundle.Triggers.map(function(t) {
+    return t.ID;
+  })];
+  requireValue(!ids.some(function(id2) {
+    return id2 !== void 0 && blocked.includes(id2);
+  }), "BundleUnknownActionLocked", "originalUnknownIdentifiers");
+}
+function hostContext(reads, target2, fields, publication2) {
+  exact(reads, ["metadata", "listInfo"], [], "hostReads");
+  const metadata2 = object(parseMcpBody(reads.metadata), "metadata"), info = object(metadata2.Data, "metadata.Data");
+  const list = object(parseMcpBody(reads.listInfo), "listInfo"), definition = object(list.Data, "listInfo.Data");
+  const configured = appId(publication2);
+  requireValue(metadata2.Status === 0 && list.Status === 0 && info.AppId === configured && definition.AppID === configured && info.ListSetId === target2.applicationId && info.ListId === target2.listId && definition.ListID === target2.listId && [1, 16].includes(target2.listType) && info.Type === target2.listType && definition.Type === target2.listType && Array.isArray(info.Fields), "BundleHostContextMismatch", "metadata/listInfo");
+  const seen = /* @__PURE__ */ new Set();
+  const nativeFields = info.Fields.map(function(value) {
+    const field = structuredClone(object(object(value, "field").Definition, "field.Definition"));
+    if (typeof field.Rules === "string")
+      field.Rules = JSON.parse(field.Rules);
+    if (field.Rules === null)
+      field.Rules = {};
+    object(field.Rules, "Rules");
+    assertJson(field);
+    const system = list_workflow_native_codec_generated_default.systemFieldSentinels.find(function(value2) {
+      return value2.FieldID === field.FieldID;
+    });
+    const id2 = system ? system.FieldID : int64(field.FieldID, "FieldID");
+    requireValue(!seen.has(id2), "BundleHostFieldMismatch", "FieldID=".concat(id2, ", duplicate FieldID"));
+    if (system) {
+      const sentinel = system;
+      const differences = [.../* @__PURE__ */ new Set([...Object.keys(field), ...Object.keys(sentinel)])].sort().filter(function(key) {
+        if (key === "Created" || nullableSystemFieldProperties.has(key) && field[key] === null && !Object.hasOwn(sentinel, key))
+          return false;
+        return !Object.hasOwn(field, key) || !Object.hasOwn(sentinel, key) || !same23(field[key], sentinel[key]);
+      });
+      requireValue(differences.length === 0, "BundleHostFieldMismatch", "FieldID=".concat(id2, ", properties=").concat(differences.join(",")));
+    } else {
+      requireValue(field.ListID === target2.listId, "BundleHostFieldMismatch", "FieldID=".concat(id2, ", properties=ListID"));
+    }
+    seen.add(id2);
+    return field;
+  });
+  for (const bound of fields) {
+    const matches = nativeFields.filter(function(field) {
+      return field.FieldID === bound.field.FieldID;
+    });
+    requireValue(matches.length === 1, "BundleHostFieldMismatch", bound.field.FieldID);
+    if (bound.proof === "ListMetadata") {
+      requireValue(same23(matches[0], bound.field) && nativeFields.filter(function(f) {
+        return f.InternalName === bound.field.InternalName;
+      }).length === 1, "BundleHostFieldMismatch", bound.field.FieldID);
+      continue;
+    }
+    for (const key of ["ListID", "FieldName", "FieldType", "FieldIndex", "InternalName", "DisplayName", "Type", "Rules", "IsSystem", "IsUnique", "Status"])
+      requireValue(same23(matches[0][key], bound.field[key]), "BundleHostFieldMismatch", key);
+    if (Object.hasOwn(matches[0], "IsFilter"))
+      requireValue(typeof matches[0].IsFilter === "boolean" && matches[0].IsFilter === bound.field.IsFilter, "BundleHostFieldMismatch", "IsFilter");
+    if (Object.hasOwn(matches[0], "DefaultValue"))
+      requireValue(same23(matches[0].DefaultValue, bound.field.DefaultValue), "BundleHostFieldMismatch", "DefaultValue");
+  }
+  return { listInfo: json14(definition), listFields: nativeFields, appId: configured };
+}
+function bindListWorkflowTriggerFields(input2, reads, publication2) {
+  const ids = /* @__PURE__ */ new Set();
+  function collect(conditions) {
+    for (const condition of conditions) {
+      if (condition.fieldId)
+        ids.add(condition.fieldId);
+      if (condition.rightFieldId)
+        ids.add(condition.rightFieldId);
+      if (condition.conditions)
+        collect(condition.conditions);
+    }
+  }
+  for (const trigger of input2.triggers) {
+    for (const id2 of trigger.fieldIds ?? [])
+      ids.add(id2);
+    if (trigger.date)
+      ids.add(trigger.date.fieldId);
+    collect(trigger.conditions);
+  }
+  for (const { field } of input2.fields)
+    ids.delete(field.FieldID);
+  const withForms = input2.definitionJson?.pageurls?.length;
+  const initiators = new Set(input2.triggers.map(function(t) {
+    return t.runAsUser;
+  }).filter(function(name) {
+    return name && !["CreatedBy", "ModifiedBy"].includes(name);
+  }));
+  if (!ids.size && !withForms && !initiators.size)
+    return input2;
+  const context2 = hostContext(reads, input2.target, input2.fields, publication2);
+  const fields = [...input2.fields];
+  if (withForms || initiators.size) {
+    for (const field of context2.listFields)
+      if ((withForms || initiators.has(field.InternalName)) && field.ListID === input2.target.listId && !fields.some(function(item) {
+        return item.field.FieldID === field.FieldID;
+      }))
+        ids.add(field.FieldID);
+  }
+  for (const id2 of ids) {
+    const field = context2.listFields.find(function(f) {
+      return f.FieldID === id2;
+    });
+    requireValue(field, "BundleTriggerFieldUnresolved", id2);
+    fields.push({ proof: "ListMetadata", field });
+  }
+  return { ...input2, fields };
+}
+function compressListWorkflowDefinition(definition, signal) {
+  signal?.throwIfAborted();
+  assertJson(definition);
+  requireSubmitRoot(definition);
+  requireValue(definition.workflowType === 1 && definition.graphver === 2, "BundleNativeType", "definition");
+  return compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n", signal);
+}
+function decodeListWorkflowDefinition(encoded, signal) {
+  const decoded = readWorkflowResource(encoded, signal), definition = object(JSON.parse(decoded.text), "definition");
+  assertJson(definition);
+  signal?.throwIfAborted();
+  return deepFreeze({ encoding: decoded.encoding, definition });
+}
+function logicalGraph(definition) {
+  requireValue((definition.workflowType === void 0 || definition.workflowType === 1) && (definition.graphver === void 0 || definition.graphver === 2), "BundleNativeType", "workflowType/graphver");
+  const variables = object(definition.variables, "variables");
+  exact(variables, ["basic", "listref"], ["filter", "tempVars"], "variables");
+  return {
+    childshapes: structuredClone(definition.childshapes),
+    pageurls: structuredClone(definition.pageurls),
+    variables: { ...structuredClone(variables), filter: variables.filter ?? [], tempVars: variables.tempVars ?? [] },
+    workflowType: 1,
+    graphver: 2
+  };
+}
+function projectCarrier(baseline) {
+  const w = baseline.Workflow, m = baseline.Mapping;
+  const decoded = decodeListWorkflowDefinition(w.DefResource).definition;
+  return {
+    Workflow: {
+      id: w.ProcModelID,
+      key: w.Key,
+      Name: w.Name,
+      Description: w.Description ?? "",
+      workflowType: 1,
+      definitionJson: logicalGraph(decoded)
+    },
+    Mapping: { ...structuredClone(m), Description: w.Description ?? "" },
+    Triggers: baseline.Triggers.map(function(value) {
+      const trigger = structuredClone(value);
+      if (trigger.Receiver != null)
+        requireValue(typeof trigger.Receiver === "string" && same23(JSON.parse(trigger.Receiver), { Identities: [], ListDefs: [] }), "BundleNativeReceiverUnsupported", "Receiver");
+      delete trigger.Receiver;
+      trigger.From ??= "";
+      trigger.Rules = decodeNotificationRules(value.Rules);
+      return trigger;
+    })
+  };
+}
+function projectNativeListWorkflowBaseline(baseline, target2, fields, hostReads, publication2) {
+  assertJson(baseline);
+  exact(baseline, ["Workflow", "Mapping", "Triggers"], [], "baseline");
+  unknownGuard(target2, baseline, baseline.Workflow.DefResourceID);
+  const logical = projectCarrier(baseline), context2 = hostContext(hostReads, target2, fields, publication2);
+  requireValue(baseline.Workflow.AppID === context2.appId && baseline.Workflow.WorkflowType === 1 && baseline.Workflow.ListID === target2.listId && baseline.Workflow.ProcModelID === target2.workflowId && baseline.Workflow.Key === target2.key && baseline.Mapping.ID === target2.objectId && baseline.Mapping.ListID === target2.listId && baseline.Mapping.DefKey === target2.key && baseline.Workflow.Deployed === false && [0, 1].includes(baseline.Workflow.Status), "BundleNativeBaselineScope", "Workflow");
+  validateNativeEnvelope(decodeListWorkflowDefinition(baseline.Workflow.DefResource).definition, logical, target2, fields, hostReads, publication2);
+  return logical;
+}
+function validateNativeEnvelope(definition, logical, target2, fields, hostReads, publication2) {
+  assertJson(definition);
+  const context2 = hostContext(hostReads, target2, fields, publication2);
+  exact(definition, ["childshapes", "pageurls", "variables", "ProcModelAppID", "ProcModelListID", "ProcModelListSetID", "AppListSetID"], ["listInfo", "listFields", "workflowType", "graphver", "defkey", "flowPage", "iconURL", "lineType", "graphposition", "graphzoom", "ext"], "definition");
+  if (definition.ext !== void 0)
+    object(definition.ext, "definition.ext");
+  requireValue(definition.ProcModelAppID === context2.appId && definition.ProcModelListID === target2.listId && definition.ProcModelListSetID === target2.applicationId && definition.AppListSetID === target2.applicationId && (definition.defkey === void 0 || definition.defkey === target2.key), "BundleNativeIdentity", "root");
+  for (const key of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
+    if (Object.hasOwn(definition, key))
+      requireValue(same23(definition[key], context2[key]), "BundleNativeHostContextMismatch", key);
+  requireValue(same23(logicalGraph(definition), logical.Workflow.definitionJson), "BundleNativeGraphMismatch", "graph");
+  for (const key of ["flowPage", "iconURL", "lineType", "graphzoom"])
+    if (definition[key] !== void 0)
+      requireValue(same23(definition[key], list_workflow_native_codec_generated_default.rootTemplate[key]), "BundleNativeEnvelopeUnsupported", key);
+  if (definition.graphposition !== void 0) {
+    const position = exact(definition.graphposition, ["x", "y", "width", "height"], [], "graphposition");
+    requireValue(Object.values(position).every(function(value) {
+      return typeof value === "number" && Number.isFinite(value);
+    }), "BundleNativeEnvelopeUnsupported", "graphposition");
+    const { x, y, width, height } = position;
+    requireValue(width > 0 && height > 0, "BundleNativeViewportInvalid", "graphposition");
+    for (const node of logical.Workflow.definitionJson.childshapes)
+      if (node.stencil.id !== "SequenceFlow")
+        requireValue(node.position && node.position.x >= x && node.position.y >= y && node.position.x + listWorkflowInitialLayout.eventDiameter <= x + width && node.position.y + listWorkflowInitialLayout.eventDiameter <= y + height, "BundleNativeEventOutsideViewport", node.id);
+  }
+}
+function requireSubmitRoot(definition) {
+  for (const key of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
+    requireValue(!Object.hasOwn(definition, key), "BundleNativeReadContextInRequest", key);
+}
+function validateNativeListWorkflowDefinition(definition, logical, target2, fields, hostReads, publication2, resources) {
+  requireSubmitRoot(definition);
+  validateListWorkflowBundle(logical, target2, fields, resources);
+  validateNativeEnvelope(definition, logical, target2, fields, hostReads, publication2);
+}
+function nativeCandidate(operation4, logical, definition, bundle, baseline, parent) {
+  const Mode = operation4 === "Create" ? "Create" : "Update";
+  const request = {
+    applicationId: logical.target.applicationId,
+    listId: logical.target.listId,
+    kind: "WorkflowBundle",
+    input: { Mode, ObjectId: logical.target.objectId, Definition: { WorkflowBundle: bundle } }
+  };
+  const schema = Mode === "Create" ? native_bundle_generated_default.createOperation.InputSchema : native_bundle_generated_default.updateOperation.InputSchema;
+  const projected = structuredClone(request), b = projected.input.Definition.WorkflowBundle;
+  for (const t of b.Triggers) {
+    if (t.From == null)
+      t.From = "";
+    delete t.Receiver;
+  }
+  validateWorkflowBundleCarrier(projected, logical.target, Mode, schema, baseline ?? void 0);
+  requireValue(bundle.Workflow.Deployed === false, "BundleSaveOnlyRequired", "Deployed");
+  int64(bundle.Workflow.DefResourceID, "DefResourceID");
+  requireValue(![
+    logical.target.applicationId,
+    logical.target.listId,
+    logical.target.objectId,
+    logical.target.workflowId,
+    ...bundle.Triggers.map(function(t) {
+      return t.ID;
+    })
+  ].includes(bundle.Workflow.DefResourceID), "BundleNativeIdentity", "DefResourceID");
+  if (parent)
+    checkListWorkflowSavedParent(parent, logical.target, baseline);
+  else
+    unknownGuard(logical.target, bundle, bundle.Workflow.DefResourceID);
+  return deepFreeze(structuredClone({
+    kind: "NativeListWorkflowCandidate",
+    operation: operation4,
+    logical,
+    definition,
+    resourceEncoding: decodeListWorkflowDefinition(bundle.Workflow.DefResource).encoding,
+    request,
+    baseline,
+    requestHash: contentHash(json14(request)),
+    definitionHash: contentHash(json14(definition)),
+    publicationCommand: "SaveOnly",
+    formalIdentity: null,
+    nativeSubmit: false
+  }));
+}
+function fitListGraph(definition, graph) {
+  const positions = graph.childshapes.filter(function(n) {
+    return n.stencil.id !== "SequenceFlow" && n.position;
+  }).map(function(n) {
+    return n.position;
+  });
+  if (!positions.length)
+    return;
+  const viewport = object(definition.graphposition ?? listWorkflowInitialLayout.graphposition, "graphposition");
+  const x = Math.min(Number(viewport.x), ...positions.map(function(p) {
+    return p.x;
+  }));
+  const y = Math.min(Number(viewport.y), ...positions.map(function(p) {
+    return p.y;
+  }));
+  const edge = listWorkflowInitialLayout.eventDiameter;
+  definition.graphposition = {
+    x,
+    y,
+    width: Math.max(Number(viewport.x) + Number(viewport.width), ...positions.map(function(p) {
+      return p.x + edge;
+    })) - x,
+    height: Math.max(Number(viewport.y) + Number(viewport.height), ...positions.map(function(p) {
+      return p.y + edge;
+    })) - y
+  };
+}
+function prepareListWorkflowDefinitionEdit(target2, edit, resources, reads, publication2, published) {
+  const { baseline } = edit;
+  const context2 = hostContext(reads, target2, edit.fields, publication2);
+  const fields = [...edit.fields];
+  const known = new Set(fields.map(function(item) {
+    return item.field.FieldID;
+  }));
+  for (const field of context2.listFields) {
+    if (!known.has(field.FieldID) && field.ListID === target2.listId)
+      fields.push({ proof: "ListMetadata", field });
+  }
+  exact(baseline, ["Workflow", "Mapping", "Triggers"], [], "baseline");
+  const w = baseline.Workflow;
+  if (published)
+    int64(w.DeployedDefID, "DeployedDefID");
+  requireValue(w.AppID === context2.appId && w.WorkflowType === 1 && w.ListID === target2.listId && w.ProcModelID === target2.workflowId && w.Key === target2.key && typeof w.Deployed === "boolean" && (published ? w.Status === 1 : w.Deployed === false && w.Status === 0 && w.DeployedDefID === "0"), "BundleNativeBaselineScope", "Workflow");
+  const bundle = structuredClone(baseline);
+  const original = projectCarrier(baseline);
+  const next = structuredClone(original);
+  const graph = next.Workflow.definitionJson;
+  const definition = structuredClone(decodeListWorkflowDefinition(w.DefResource).definition);
+  const enriched = list_workflow_native_submit_generated_default.prohibitedResourceRootKeys.some(function(key) {
+    return Object.hasOwn(definition, key);
+  });
+  if (definition.listInfo != null)
+    requireValue(object(definition.listInfo, "listInfo").ListID === target2.listId, "BundleNativeHostContextMismatch", "listInfo");
+  for (const key of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
+    delete definition[key];
+  requireSubmitRoot(definition);
+  const diff = [];
+  function record3(path, before, after) {
+    requireValue(!same23(before, after), "BundleEditUnchanged", path);
+    diff.push({ path, before: json14(before), after: json14(after) });
+  }
+  if (edit.nodes !== void 0) {
+    record3("/childshapes", graph.childshapes, edit.nodes);
+    graph.childshapes = structuredClone(edit.nodes);
+    definition.childshapes = json14(graph.childshapes);
+    fitListGraph(definition, graph);
+  }
+  if (edit.variables !== void 0) {
+    record3("/variables", graph.variables, edit.variables);
+    graph.variables = structuredClone(edit.variables);
+    definition.variables = json14(graph.variables);
+  }
+  if (edit.pageurls !== void 0) {
+    record3("/pageurls", graph.pageurls, edit.pageurls);
+    graph.pageurls = structuredClone(edit.pageurls);
+    definition.pageurls = json14(graph.pageurls);
+  }
+  if (edit.name !== void 0) {
+    const name = text(edit.name, "name").trim();
+    record3("/Workflow/Name", next.Workflow.Name, name);
+    next.Workflow.Name = bundle.Workflow.Name = name;
+    if (next.Mapping.Title !== name)
+      record3("/Mapping/Title", next.Mapping.Title, name);
+    next.Mapping.Title = bundle.Mapping.Title = name;
+  }
+  if (edit.description !== void 0) {
+    requireValue(typeof edit.description === "string", "InvalidDescription", "description");
+    record3("/Workflow/Description", next.Workflow.Description, edit.description);
+    next.Workflow.Description = next.Mapping.Description = bundle.Workflow.Description = edit.description;
+  }
+  const seen = /* @__PURE__ */ new Set();
+  requireValue(edit.triggerConditions === void 0 || Array.isArray(edit.triggerConditions), "InvalidBundleConditions", "triggerConditions");
+  for (const update of edit.triggerConditions ?? []) {
+    exact(update, ["triggerId", "conditions"], [], "triggerConditions");
+    const index = next.Triggers.findIndex(function(t) {
+      return t.ID === update.triggerId;
+    });
+    requireValue(index >= 0 && !seen.has(update.triggerId), "BundleTriggerUpdateUnresolved", "triggerId");
+    seen.add(update.triggerId);
+    const trigger = next.Triggers[index];
+    const conditions = replaceListWorkflowConditions(trigger, target2, fields, update.conditions);
+    record3("/Triggers/" + index + "/Rules/Conditions", trigger.Rules.Conditions, conditions);
+    trigger.Rules.Conditions = conditions;
+    bundle.Triggers[index].Rules = JSON.stringify(trigger.Rules);
+  }
+  requireValue(edit.triggerEdits === void 0 || Array.isArray(edit.triggerEdits), "InvalidBundleTriggers", "triggerEdits");
+  for (const update of edit.triggerEdits ?? []) {
+    const { triggerId, ...patch } = update;
+    const index = next.Triggers.findIndex(function(t) {
+      return t.ID === triggerId;
+    });
+    requireValue(index >= 0 && !seen.has(triggerId), "BundleTriggerUpdateUnresolved", "triggerId");
+    seen.add(triggerId);
+    const prior = next.Triggers[index];
+    const revised = editListWorkflowTrigger(prior, fields, patch);
+    record3("/Triggers/" + index, prior, revised);
+    next.Triggers[index] = revised;
+    const native = bundle.Triggers[index];
+    native.Title = revised.Title;
+    native.Status = revised.Status;
+    if (!same23(prior.Rules, revised.Rules)) {
+      const raw2 = object(JSON.parse(native.Rules), "Rules");
+      for (const key of ["Conditions", "RunAsUser", "Rules"])
+        if (!same23(prior.Rules[key] ?? null, revised.Rules[key] ?? null))
+          raw2[key] = revised.Rules[key];
+      native.Rules = JSON.stringify(raw2);
+    }
+  }
+  requireValue(edit.addTriggers === void 0 || Array.isArray(edit.addTriggers), "InvalidBundleTriggers", "addTriggers");
+  for (const spec of edit.addTriggers ?? []) {
+    const added = prepareListWorkflowTrigger(spec, target2, fields);
+    diff.push({ path: "/Triggers/" + next.Triggers.length, after: json14(added) });
+    next.Triggers.push(added);
+    bundle.Triggers.push(encodeWorkflowTriggerCandidate(added));
+  }
+  requireValue(diff.length, "BundleEditUnchanged", "definition");
+  validateListWorkflowBundle(next, target2, fields, resources, original);
+  validateNativeEnvelope(definition, next, target2, fields, reads, publication2);
+  bundle.Workflow.Deployed = false;
+  if (enriched || edit.nodes || edit.variables || edit.pageurls)
+    bundle.Workflow.DefResource = compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n");
+  const logical = {
+    kind: "ListWorkflowBundleCandidate",
+    operation: "Update",
+    target: target2,
+    baseline: original,
+    definition: next,
+    fields,
+    resources,
+    diff
+  };
+  return nativeCandidate("DefinitionEdit", logical, definition, bundle, baseline);
+}
+function prepareNativeListWorkflowCreate(logical, input2, publication2, signal) {
+  signal?.throwIfAborted();
+  exact(input2, ["definitionResourceId", "hostReads"], [], "nativeInput");
+  int64(input2.definitionResourceId);
+  requireValue(logical.operation === "Create" && same23(logical, rebuildListWorkflowBundleCreate(logical)), "BundleNativeCandidateMismatch", "logical");
+  unknownGuard(logical.target, logical.definition, input2.definitionResourceId);
+  const context2 = hostContext(input2.hostReads, logical.target, logical.fields, publication2);
+  const definition = {
+    ...structuredClone(list_workflow_native_codec_generated_default.rootTemplate),
+    ...structuredClone(logical.definition.Workflow.definitionJson),
+    graphposition: { ...listWorkflowInitialLayout.graphposition },
+    ProcModelAppID: context2.appId,
+    ProcModelListID: logical.target.listId,
+    ProcModelListSetID: logical.target.applicationId,
+    AppListSetID: logical.target.applicationId,
+    defkey: logical.target.key
+  };
+  if (logical.creation?.definitionJson)
+    fitListGraph(definition, logical.definition.Workflow.definitionJson);
+  validateNativeListWorkflowDefinition(definition, logical.definition, logical.target, logical.fields, input2.hostReads, publication2, logical.resources);
+  const { Description, ...mapping } = logical.definition.Mapping;
+  requireValue(Description === logical.definition.Workflow.Description, "BundleDescriptionProjectionMismatch", "Description");
+  const bundle = {
+    Workflow: {
+      AppID: context2.appId,
+      ListID: logical.target.listId,
+      ProcModelID: logical.target.workflowId,
+      Key: logical.target.key,
+      Name: logical.definition.Workflow.Name,
+      Description,
+      WorkflowType: 1,
+      DefResourceID: input2.definitionResourceId,
+      Status: list_workflow_native_codec_generated_default.publicationRule.saveOnlyCommand.Status,
+      Deployed: false,
+      DefResource: compressListWorkflowDefinition(definition, signal)
+    },
+    Mapping: { ...mapping, Method: 0 },
+    Triggers: logical.definition.Triggers.map(function(t) {
+      return encodeWorkflowTriggerCandidate(t);
+    })
+  };
+  const candidate3 = nativeCandidate("Create", logical, definition, bundle, null);
+  signal?.throwIfAborted();
+  return candidate3;
+}
+function prepareNativeListWorkflowTitleUpdate(logical, input2, publication2, signal) {
+  signal?.throwIfAborted();
+  exact(input2, ["baseline", "hostReads"], [], "nativeInput");
+  const projected = projectNativeListWorkflowBaseline(input2.baseline, logical.target, logical.fields, input2.hostReads, publication2);
+  requireValue(logical.operation === "Update" && same23(logical.baseline, projected) && logical.diff.length === 1 && /^\/Triggers\/(?:0|[1-9]\d*)\/Title$/.test(logical.diff[0].path), "BundleNativeUpdateOutsideScope", "baseline/diff");
+  const index = Number(logical.diff[0].path.split("/")[2]), original = input2.baseline.Triggers[index];
+  requireValue(original && Number.isSafeInteger(index) && typeof logical.diff[0].after === "string", "BundleNativeUpdateOutsideScope", "index/Title");
+  requireValue(same23(logical, prepareListWorkflowBundleUpdate(logical.target, projected, logical.fields, logical.resources, original.ID, logical.diff[0].after)), "BundleNativeCandidateMismatch", "logical");
+  const readDefinition = decodeListWorkflowDefinition(input2.baseline.Workflow.DefResource).definition;
+  const definition = structuredClone(readDefinition);
+  for (const key of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
+    delete definition[key];
+  validateNativeListWorkflowDefinition(definition, projected, logical.target, logical.fields, input2.hostReads, publication2, logical.resources);
+  const bundle = structuredClone(input2.baseline);
+  if (list_workflow_native_submit_generated_default.prohibitedResourceRootKeys.some(function(key) {
+    return Object.hasOwn(readDefinition, key);
+  }))
+    bundle.Workflow.DefResource = compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n", signal);
+  bundle.Triggers[index].Title = logical.diff[0].after;
+  const candidate3 = nativeCandidate("TriggerTitleUpdate", logical, definition, bundle, input2.baseline);
+  signal?.throwIfAborted();
+  return candidate3;
+}
+function checkListWorkflowSavedParent(parent, target2, baseline) {
+  exact(parent, ["kind", "request", "response"], parent.kind === "StoreParent" ? ["runId", "stepKey", "attempt", "requestHash", "sourceSchemaHash", "actionRef", "operationId"] : [], "savedParent");
+  requireValue(["ExternalManualParent", "StoreParent"].includes(parent.kind), "BundleSavedParentRequired", "parent");
+  if (parent.kind === "ExternalManualParent")
+    requireValue(contentHash(json14(parent.request)) === "176e99d952eeb044a48f406c4b20ad0f514766c5d8f9db04d7a2314be402ad2b" && contentHash(parent.response) === "b4781946e14b9e0e8070fdcb637d866a62203326ff3b36ab4b2ef008c67d2eac", "BundleManualParentMismatch", "parent");
+  else {
+    text(parent.runId, "runId");
+    text(parent.stepKey, "stepKey");
+    text(parent.actionRef, "actionRef");
+    text(parent.operationId, "operationId");
+    sha256(parent.requestHash);
+    sha256(parent.sourceSchemaHash);
+    requireValue(Number.isSafeInteger(parent.attempt) && parent.attempt > 0, "BundleSavedParentRequired", "attempt");
+  }
+  const response3 = object(parent.response, "parent.response"), body = object(parseMcpBody(response3), "body"), receipt = object(body.Receipt, "Receipt");
+  requireValue(response3.isError !== true && body.Status === 0 && body.Data === true && receipt.ListId === target2.listId && receipt.Kind === "WorkflowBundle" && same23(receipt.ObjectIds, [target2.objectId]) && receipt.Deleted === false && same23(receipt.DeletedIds, []), "BundleSavedParentReceiptMismatch", "Receipt");
+  const request = parent.request;
+  requireValue(request.applicationId === target2.applicationId && request.listId === target2.listId && request.kind === "WorkflowBundle" && request.input.ObjectId === target2.objectId && ["Create", "Update"].includes(request.input.Mode), "BundleSavedParentMismatch", "request");
+  const submitted = request.input.Definition.WorkflowBundle, observed = structuredClone(baseline);
+  for (const [key, value] of [["IsItemPerm", false], ["DeployedDefID", "0"], ["Perms", []]]) {
+    if (!Object.hasOwn(submitted.Workflow, key) && Object.hasOwn(observed.Workflow, key)) {
+      requireValue(same23(observed.Workflow[key], value), "BundleSavedParentBaselineMismatch", key);
+      delete observed.Workflow[key];
+    }
+  }
+  requireValue(same23(observed, submitted), "BundleSavedParentBaselineMismatch", "completeBundle");
+}
+function prepareSavedNativeListWorkflowUpdate(target2, baseline, fields, resources, reads, publication2, parent, change, signal) {
+  signal?.throwIfAborted();
+  const fixed = deepFreeze(structuredClone({ target: target2, baseline, fields, resources, reads, publication: publication2, parent, change }));
+  checkListWorkflowSavedParent(fixed.parent, fixed.target, fixed.baseline);
+  const context2 = hostContext(fixed.reads, fixed.target, fixed.fields, fixed.publication), w = fixed.baseline.Workflow;
+  requireValue(w.AppID === context2.appId && w.WorkflowType === 1 && w.Deployed === false && w.Status === 0 && w.DeployedDefID === "0" && w.ProcModelID === fixed.target.workflowId && w.ListID === fixed.target.listId && w.Key === fixed.target.key, "BundleNativeBaselineScope", "Workflow");
+  const readDefinition = decodeListWorkflowDefinition(w.DefResource).definition;
+  requireSubmitRoot(readDefinition);
+  const bundle = structuredClone(fixed.baseline), definition = structuredClone(readDefinition);
+  const original = projectCarrier(fixed.baseline);
+  let logical;
+  if (fixed.change.kind === "LayoutRepair") {
+    const policy2 = object(JSON.parse(list_workflow_store_policies_generated_default.find(function(p) {
+      return p.relativePath.endsWith("/layout.json");
+    }).content), "layoutPolicy"), broken = object(policy2.knownBroken, "knownBroken"), repair = object(policy2.repair, "repair");
+    const nodes = definition.childshapes;
+    requireValue(Array.isArray(nodes) && nodes.length === 3 && nodes[0].stencil.id === "StartNoneEvent" && nodes[1].stencil.id === "EndNoneEvent" && same23(nodes[0].position, broken.start) && same23(nodes[1].position, broken.end) && same23(definition.graphposition, broken.graphposition), "BundleLayoutRepairBaselineMismatch", "knownBroken");
+    nodes[0].position = structuredClone(repair.start);
+    nodes[1].position = structuredClone(repair.end);
+    definition.graphposition = json14(structuredClone(repair.graphposition));
+    bundle.Workflow.DefResource = compressListWorkflowDefinition(definition, signal);
+    const projected = projectCarrier(bundle);
+    validateNativeListWorkflowDefinition(definition, projected, fixed.target, fixed.fields, fixed.reads, fixed.publication, fixed.resources);
+    logical = {
+      kind: "ListWorkflowBundleCandidate",
+      operation: "Update",
+      target: fixed.target,
+      definition: projected,
+      baseline: original,
+      fields: fixed.fields,
+      resources: fixed.resources,
+      diff: [
+        { path: "/childshapes/0/position", before: json14(broken.start), after: json14(repair.start) },
+        { path: "/childshapes/1/position", before: json14(broken.end), after: json14(repair.end) },
+        { path: "/graphposition", before: json14(broken.graphposition), after: json14(repair.graphposition) }
+      ]
+    };
+  } else {
+    exact(fixed.change, ["kind", "triggerId", "title"], [], "change");
+    logical = prepareListWorkflowBundleUpdate(fixed.target, original, fixed.fields, fixed.resources, fixed.change.triggerId, fixed.change.title);
+    const triggerId = fixed.change.triggerId;
+    const index = fixed.baseline.Triggers.findIndex(function(t) {
+      return t.ID === triggerId;
+    });
+    bundle.Triggers[index].Title = fixed.change.title;
+    validateNativeListWorkflowDefinition(definition, original, fixed.target, fixed.fields, fixed.reads, fixed.publication, fixed.resources);
+  }
+  const prepared2 = nativeCandidate(fixed.change.kind, logical, definition, bundle, fixed.baseline, fixed.parent);
+  signal?.throwIfAborted();
+  return prepared2;
+}
+
+// dist/runtime/list-workflow-create-reads.js
+function validateListWorkflowCreateReads(reads, input2, definitionResourceId) {
+  exact(reads, ["createContract", "updateContract", "index", "keyCheck"], [], "reads");
+  parseMcpBody(reads.createContract);
+  parseMcpBody(reads.updateContract);
+  const index = object(parseMcpBody(reads.index), "index"), items2 = object(index.Data, "Data").Items;
+  requireValue(index.Status === 0 && Array.isArray(items2), "BundleIndexUnavailable", "index");
+  requireValue(index.TotalCount === void 0 || index.TotalCount === null || index.TotalCount === 0 || index.TotalCount === items2.length, "BundleIndexUnavailable", "TotalCount");
+  const proposed = /* @__PURE__ */ new Set([input2.target.objectId, input2.target.workflowId, ...input2.triggers.map(function(t) {
+    return t.id;
+  }), ...definitionResourceId ? [int64(definitionResourceId)] : []]);
+  const seen = /* @__PURE__ */ new Set(), keys2 = /* @__PURE__ */ new Set(), mappings = /* @__PURE__ */ new Set(), linkedMappings = [];
+  const expectedName = listWorkflowCaseLabel(input2.target.key)?.name ?? LIST_WORKFLOW_NAME;
+  for (const item of items2) {
+    const value = object(item, "item"), id2 = int64(value.ObjectID, "ObjectID");
+    requireValue(text(value.Kind, "Kind").trim().length > 0 && text(value.Title, "Title").trim().length > 0, "BundleIndexAmbiguous", "Kind/Title");
+    requireValue(!seen.has(id2), "BundleIndexAmbiguous", "ObjectID");
+    seen.add(id2);
+    requireValue(!proposed.has(id2), "BundleIdentityAlreadyExists", "ObjectID");
+    if (value.MappingID != null) {
+      const mapping = int64(value.MappingID, "MappingID");
+      requireValue(value.Kind === "WorkflowBundle" && mapping === id2 || value.Kind === "Notification", "BundleIndexAmbiguous", "MappingID");
+      if (value.Kind === "Notification")
+        linkedMappings.push(mapping);
+    }
+    if (value.Kind === "WorkflowBundle") {
+      mappings.add(id2);
+      const workflowId = int64(value.WorkflowID, "WorkflowID"), key2 = text(value.WorkflowKey, "WorkflowKey");
+      requireValue(key2.trim() === key2 && !seen.has(workflowId) && !keys2.has(key2), "BundleIndexAmbiguous", "WorkflowID/WorkflowKey");
+      seen.add(workflowId);
+      keys2.add(key2);
+      requireValue(!proposed.has(workflowId), "BundleIdentityAlreadyExists", "WorkflowID");
+      requireValue(value.Title.trim().toLowerCase() !== expectedName.toLowerCase() && key2 !== input2.target.key, "DedicatedBundleAlreadyExists", "index");
+    } else
+      requireValue(value.WorkflowID == null && value.WorkflowKey == null, "BundleIndexAmbiguous", "WorkflowID/WorkflowKey");
+  }
+  requireValue(linkedMappings.every(function(id2) {
+    return mappings.has(id2) && !proposed.has(id2);
+  }), "BundleIndexAmbiguous", "Notification.MappingID");
+  const key = exact(parseMcpBody(reads.keyCheck), ["Key", "Exists"], [], "keyCheck");
+  requireValue(key.Key === input2.target.key && key.Exists === false, "BundleKeyUnavailable", "keyCheck");
+}
+
+// dist/runtime/list-workflow-execution.js
+var json15 = function(v) {
+  assertJson(v);
+  return v;
+};
+var same24 = function(a, b) {
+  return canonicalJson(json15(a)) === canonicalJson(json15(b));
+};
+var LIST_WORKFLOW_EXECUTION_BINDING = "codex-local-list-workflow-t15-v1";
+var listWorkflowSaveToolHash = sha256(native_bundle_generated_default.tools[pinnedTool("appbuilder_list_object_write")].declarationHash);
+var listWorkflowExecutionFactsHash = contentHash(json15({ original: listWorkflowNativeFactsHash, policies: list_workflow_store_policies_generated_default.map(function(p) {
+  return { path: p.relativePath, hash: p.contentHash };
+}) }));
+function rebuildListWorkflowExecution(value) {
+  const input2 = checkedListWorkflowExecutionInput(value), prep = input2.preparation;
+  requireValue(input2.nativeFactsHash === listWorkflowExecutionFactsHash && matchesMcpEndpoint(input2.publication) && isNativeHost(input2.publication.host), "BundleStorePublicationMismatch", "publication/facts");
+  const scopes = normalizedScopes(input2.allowedScopes);
+  requireValue(input2.resources.every(function(r) {
+    return scopeAllows(r.relativePath, scopes);
+  }), "BundleStoreScopeMismatch", "resources");
+  const resources = input2.resources.filter(function(r) {
+    return r.kind !== "Default";
+  });
+  if (prep.kind === "Create") {
+    exact(prep, ["kind", "workflow", "nativeInput", "reads"], [], "preparation");
+    exact(prep.nativeInput, ["definitionResourceId", "hostReads"], [], "nativeInput");
+    requireValue(input2.operation === "Create" && same24(prep.workflow.target, listWorkflowLogicalTarget(input2.target)) && object(object(parseMcpBody(prep.nativeInput.hostReads.listInfo), "listInfo").Data, "listInfo.Data").WorkspaceID === input2.target.workspaceId, "BundleStoreNecessaryReadMismatch", "target/listInfo");
+    validateListWorkflowCreateReads(prep.reads, prep.workflow, prep.nativeInput.definitionResourceId);
+    const hostReads = { metadata: prep.nativeInput.hostReads.metadata, listInfo: prep.nativeInput.hostReads.listInfo };
+    const workflow = bindListWorkflowTriggerFields(prep.workflow, hostReads, input2.publication);
+    const logical = prepareListWorkflowBundle({ ...workflow, resources });
+    const built2 = prepareNativeListWorkflowCreate(logical, {
+      definitionResourceId: prep.nativeInput.definitionResourceId,
+      hostReads
+    }, input2.publication);
+    requireValue(same24(input2.changedPaths, logical.diff.map(function(d) {
+      return d.path;
+    })), "BundleStoreChangedPathsMismatch", "changedPaths");
+    return built2;
+  }
+  if (prep.kind === "DefinitionEdit")
+    exact(prep, ["kind", "baseline", "reads", "fields"], ["nodes", "variables", "pageurls", "name", "description", "triggerConditions", "triggerEdits", "addTriggers"], "preparation");
+  else
+    exact(prep, ["kind", "baseline", "reads", "parent", "fields"], prep.kind === "TriggerTitleUpdate" ? ["triggerId", "title"] : [], "preparation");
+  exact(prep.reads, ["bundle", "metadata", "listInfo", "workflowMetadata"], [], "reads");
+  const baselineRead = object(parseMcpBody(prep.reads.bundle), "bundle"), metadata2 = object(parseMcpBody(prep.reads.workflowMetadata), "workflowMetadata");
+  const listInfo = object(parseMcpBody(prep.reads.listInfo), "listInfo");
+  requireValue(baselineRead.Status === 0 && same24(object(baselineRead.Data, "bundle.Data").WorkflowBundle, prep.baseline) && object(listInfo.Data, "listInfo.Data").WorkspaceID === input2.target.workspaceId && metadata2.AppId === input2.target.appId && metadata2.ListSetId === input2.target.applicationId && metadata2.ListId === input2.target.listId && metadata2.ProcessModelId === input2.target.workflowId && metadata2.Key === input2.target.key && metadata2.WorkflowType === 1 && (prep.kind === "DefinitionEdit" ? typeof metadata2.Published === "boolean" : metadata2.Published === false), "BundleStoreNecessaryReadMismatch", "reads");
+  if (prep.kind === "DefinitionEdit") {
+    const built2 = prepareListWorkflowDefinitionEdit(listWorkflowLogicalTarget(input2.target), prep, resources, { metadata: prep.reads.metadata, listInfo: prep.reads.listInfo }, input2.publication, metadata2.Published === true);
+    requireValue(same24(input2.changedPaths, built2.logical.diff.map(function(d) {
+      return d.path;
+    })), "BundleStoreChangedPathsMismatch", "changedPaths");
+    return built2;
+  }
+  const change = prep.kind === "LayoutRepair" ? { kind: prep.kind } : { kind: prep.kind, triggerId: prep.triggerId, title: prep.title };
+  const built = prepareSavedNativeListWorkflowUpdate(listWorkflowLogicalTarget(input2.target), prep.baseline, prep.fields, resources, { metadata: prep.reads.metadata, listInfo: prep.reads.listInfo }, input2.publication, prep.parent, change);
+  requireValue(same24(input2.changedPaths, built.logical.diff.map(function(d) {
+    return d.path;
+  })), "BundleStoreChangedPathsMismatch", "changedPaths");
+  return built;
+}
+function listWorkflowExecutionArguments(input2) {
+  const built = rebuildListWorkflowExecution(input2);
+  requireValue(same24(input2.definition, built), "BundleStoreCandidateMismatch", "definition");
+  return json15(built.request);
+}
+function validateListWorkflowResult(input2, result) {
+  requireValue(!result.receipt || result.receipt.kind === "McpList", "BundleStoreReceiptKindMismatch", "receipt");
+  if (result.receipt)
+    requireValue(result.receipt.ListId === input2.target.listId && result.receipt.Kind === "WorkflowBundle" && same24(result.receipt.ObjectIds, [input2.target.objectId]) && result.receipt.Deleted === false && same24(result.receipt.DeletedIds, []), "BundleStoreReceiptTargetMismatch", "receipt");
+  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && result.receipt?.kind === "McpList" && !result.partialReceipts.length, "BundleStoreReceiptRequired", "result");
+}
+function listWorkflowSaveResponse(input2, rawResponse) {
+  const result = { status: "Unknown", partialReceipts: [], error: { code: "BundleSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" } };
+  try {
+    const raw2 = object(rawResponse, "response"), body = object(parseMcpBody(raw2), "body"), r = body.Receipt;
+    if (typeof body.Status === "number" || typeof body.Status === "string")
+      result.actualStatus = body.Status;
+    if (raw2.isError !== true && body.Status === 0 && body.Data === true && (body.PartialReceipts === void 0 || Array.isArray(body.PartialReceipts) && body.PartialReceipts.length === 0) && r && typeof r === "object" && !Array.isArray(r)) {
+      const receipt = r;
+      if (receipt.ListId === input2.target.listId && receipt.Kind === "WorkflowBundle" && same24(receipt.ObjectIds, [input2.target.objectId]) && receipt.Deleted === false && same24(receipt.DeletedIds, [])) {
+        result.status = "Succeeded";
+        delete result.error;
+        result.receipt = { kind: "McpList", ListId: input2.target.listId, Kind: "WorkflowBundle", ObjectIds: [input2.target.objectId], Deleted: false, DeletedIds: [] };
+      }
+    }
+    if (typeof raw2.serverRequestId === "string")
+      result.serverRequestId = raw2.serverRequestId;
+  } catch {
+  }
+  const bundleResponse = { kind: "ListWorkflowSaveResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) };
+  return { result, bundleResponse };
+}
+function validateListWorkflowSaveResponse(input2, result, response3) {
+  requireValue(response3, "BundleStoreResponseRequired", "bundleResponse");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "bundleResponse");
+  const rebuilt = listWorkflowSaveResponse(input2, response3.rawResponse);
+  requireValue(same24(rebuilt.result, result) && same24(rebuilt.bundleResponse, response3), "BundleStoreResponseMismatch", "bundleResponse/result");
+}
+
+// dist/contracts/native-fields.generated.js
+var native_fields_generated_default = { "version": "codex-native-fields-v1", "endpoint": "disabled:test-endpoint", "adapterBinding": "codex-native-fields-v1", "descriptorProvenance": "actual registered declaration; not raw tools/list", "operation": { "ToolName": "appbuilder_list_fields_write", "Target": "Fields", "Mode": "Create", "DefinitionMember": "Fields", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "Fields": { "description": "Explicit Upserts and Deletes. Create only adds; Update allows mixed changes; Delete accepts only Deletes. Upserts contain complete field definitions.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Fields must contain changes. Upserts are complete fields with matching ListID, FieldID, FieldName, FieldType, FieldIndex, InternalName, DisplayName and Type. Read existing fields first. Unmentioned fields are retained. System fields cannot be edited. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "operationHash": "b98401e5cfe4308f0313e59756ffc9a39b076e7c36216b965e9cbb09f7734cf1", "tools": { "appbuilder_list_fields_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_fields_write", "declarationHash": "1920893fd389bcd48fe13947a3c3662520f975e23ed22554d4b9386cc82b164b", "description": 'Applies explicit field Upserts/Deletes to a Data List, Document Library or application-bound Portal user list. Read lists_fields_get and appbuilder_list_contract (Fields) first. Each Upsert is the complete target field definition; omitted fields remain unchanged. Create only adds, Update permits mixed changes, Delete only removes explicit IDs. System fields, including Portal account fields, cannot be changed.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_fields_write(args: { applicationId: string; input: {\n  // Explicit Upserts and Deletes. Create only adds; Update allows mixed changes; Delete accepts only Deletes. Upserts contain complete field definitions.\n  Fields?: { Deletes?: Array<string> | null; Upserts?: Array<{\n  Category?: number;\n  DefaultValue?: string | null;\n  // Unique user-facing field name within the list.\n  DisplayName?: string | null;\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  // ID generated using the Snowflake algorithm.\n  FieldID?: string;\n  // Storage-type-specific index used with FieldType to form FieldName, such as Text1.\n  FieldIndex?: number;\n  // Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.\n  FieldName?: string | null;\n  // Storage type: Bigint, Text, Bit, Decimal, or Datetime.\n  FieldType?: string | null;\n  // Unique field identifier within the list, used by APIs, queries, and mappings.\n  InternalName?: string | null;\n  IsSort?: boolean;\n  IsSystem?: boolean;\n  IsUnique?: boolean;\n  ListID?: string;\n  Rules?: string | null;\n  Status?: number;\n  // Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.\n  Type?: string | null;\n}> | null; } | null;\n  Mode: "Create" | "Update" | "Delete";\n}; listId: string; }): Promise<CallToolResult<{\n  Data?: boolean;\n  Message?: string | null;\n  // Only populated after a successful save and identity/existence read-back. Does not assert full definition equivalence.\n  Receipt?: { Deleted: boolean; DeletedIds?: Array<string> | null; Kind: string | null; ListId: string | null; ObjectIds: Array<string> | null; } | null;\n  Status?: number;\n  TotalCount?: number | null;\n}>>; };\n```' }, "appbuilder_list_metadata_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_metadata_get", "declarationHash": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe", "description": 'Reads Builder metadata, complete field definitions and child object summaries; verifies the list belongs to applicationId. ReadOnly describes definition mutability, not the user\'s effective permission. Does not load child definition bodies.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_metadata_get(args: { applicationId: string; listId: string; }): Promise<CallToolResult<{ Data?: {\n  AppId?: number;\n  Fields?: Array<{ Definition?: { Category?: number; Created?: string; CreatedBy?: string | null; DefaultValue?: string | null; DisplayName?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldID?: string; FieldIndex?: number; FieldName?: string | null; FieldType?: string | null; InternalName?: string | null; IsIndex?: boolean; IsSort?: boolean; IsSystem?: boolean; IsUnique?: boolean; ListID?: string; Modified?: string; ModifiedBy?: string | null; Rules?: string | null; Status?: number; Type?: string | null; } | null; ReadOnly?: boolean; }> | null;\n  IsVerRecord?: boolean;\n  LayoutView?: string | null;\n  ListId?: string | null;\n  ListSetId?: string | null;\n  ObjectIndex?: { Items?: Array<{ IsDefault?: boolean; Kind?: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; MappingID?: string | null; ObjectID?: string; Title?: string | null; Type?: number; Url?: string | null; WorkflowID?: string | null; WorkflowKey?: string | null; }> | null; } | null;\n  // Definition mutability, matching Builder HostService; not a substitute for user permission checks.\n  ReadOnly?: boolean;\n  Title?: string | null;\n  Type?: number;\n  TypeName?: string | null;\n} | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```' }, "appbuilder_list_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_contract", "declarationHash": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8", "description": 'Returns the actual write-tool input schema and target/mode rules for List, Fields, View, Form, Notification, WorkflowBundle, PublicForm or SampleRecords. Available before objects exist. IDs are positive numeric strings; use utils_generate_ids for new IDs. List supports Create/Update only; SampleRecords supports Create only.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_contract(args: { mode: "Create" | "Update" | "Delete"; target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; }): Promise<CallToolResult<{ DefinitionMember: string | null; InputSchema: unknown; Mode: "Create" | "Update" | "Delete"; Rules: string | null; Target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; ToolName: string | null; }>>; };\n```' }, "lists_fields_get": { "registeredName": "mcp__yeeflow_mcp__lists_fields_get", "declarationHash": "f0a9f257ad3a132cd7ed5df0827da3e7f66384171f7966d11e4c536b2dd652f7", "description": 'Gets field definitions for a list.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__lists_fields_get(args: {\n  // 64-bit list ID encoded as a string.\n  listID: string;\n  // List hosting scope: settings=30, flowcraft=41.\n  listScope: "Settings" | "Flowcraft";\n}): Promise<CallToolResult<{ Data?: Array<{ Category?: number; Created?: string; CreatedBy?: string | null; DefaultValue?: string | null; DisplayName?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldID?: string; FieldIndex?: number; FieldName?: string | null; FieldType?: string | null; InternalName?: string | null; IsIndex?: boolean; IsSort?: boolean; IsSystem?: boolean; IsUnique?: boolean; ListID?: string; Modified?: string; ModifiedBy?: string | null; Rules?: string | null; Status?: number; Type?: string | null; }> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```' }, "utils_generate_ids": { "registeredName": "mcp__yeeflow_mcp__utils_generate_ids", "declarationHash": "48acedf10dae5193018556ed85f0408335f36a3f94e3cbcb7d48e061c94d3c5f", "description": "Generates 1–1000 unique numeric-string IDs using the Snowflake algorithm.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__utils_generate_ids(args: { count?: number; }): Promise<CallToolResult<{ result: Array<string>; }>>; };\n```" } }, "sources": { "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListFieldIdentity.cs": "06c529351e1555545258d45b2d3b4b95082608bcc59dcac2d27942f06f87b7c4", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListFieldConfigureTool.cs": "26e264b743a9c129d331f5c815fc958d4ca413b60655e133d1a3ec157017a144", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListFieldRulesValidator.cs": "56ba2da14f892978b8eaa5c7b930f39ea05249dc4d34f272988f6c2ef1aa0303", "resources/samples/datalist/field/input/default.json": "e7e6e75dff5082c2fb3f91e584755af3440079e8ab202c056874f4f0a03b8066", "resources/samples/datalist/field/input_number/default.json": "867cc975e48489d22c3ed7d27aea358c7b7592a690ab01548bcb75afb0e51fa7", "resources/schemas/datalist/field/input/schema.json": "b9790b2a97c2ef94b0d7c5ffd3342fc6d906333416fe1e82af99369eea62192e", "resources/schemas/datalist/field/input_number/schema.json": "c523250842f66cc7f5b6676831c8877f9dd131e3732afcbdd743b1e2d5b23aac" } };
+
+// dist/contracts/native-view.generated.js
+var native_view_generated_default = { "version": "codex-native-view-v1", "endpoint": "disabled:test-endpoint", "operationSnapshotHash": "90e0a0e2ac0123ec21dc119ad4beccc8dab05609b6c5847d2a7c3bae0da87fc6", "snapshotHash": "2727c2faeb09fe2338dcf65a764315f42bf4a49dc3172b283f3c01da3f014a6e", "adapterBinding": "codex-native-view:2727c2faeb09fe2338dcf65a764315f42bf4a49dc3172b283f3c01da3f014a6e", "descriptorProvenance": "actual Codex registered tool declarations; not raw MCP tools/list JSON", "tools": { "appbuilder_list_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_contract", "declarationHash": "b4da2e0d0a2ba47626dc8a06a8fabee82eeb2fd31f6afd68460c774d9694c1d3" }, "appbuilder_list_metadata_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_metadata_get", "declarationHash": "0a56a50e532f9da2a61220cbee26ee90ba60b522fb9982acd038ed10827cb514" }, "appbuilder_list_object_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_get", "declarationHash": "918d6849e5bc28fee3fd31873a297647a72196bbfd16f9cb7d5abc85304f2933" }, "appbuilder_list_object_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_write", "declarationHash": "82872762bddb4b8e660387c6a138249595ecf2f4a2f9bb67ef51cc97a4237455" } }, "status": { "success": 0, "failed": [], "source": "direct human clarification: Status 0 represents success; other codes not classified" }, "cancellation": { "scope": "stop current task", "rollback": false, "remoteCancelMethodRequired": false } };
+var nativeViewReadTools = { "appbuilder_list_objects_list": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_objects_list", "declarationHash": "c28705a9cf68cf003fcf08320eb82c2c245e2366d7b2b23b72d8bd9d301bc4e5" } };
+
+// dist/runtime/mcp-tool-revisions.js
+var applicationSaveContract = "appbuilder_application_save({workspaceId,application}): omit application.ID to create, supply it to update; LayoutView is serialized JSON; Status=0 returns Data as the application ID";
+var applicationSaveToolHash = bytesHash(applicationSaveContract);
+var copilotDeployment = native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_copilot_deploy")];
+var copilotDeploymentSaveToolHash = bytesHash(copilotDeployment.declaration.replaceAll(pinnedTool("appbuilder_copilot_deploy"), pinnedTool("appbuilder_copilot_deployment_save")));
+var appResourceListToolHash = bytesHash(native_app_generated_default.tools.find(function(tool2) {
+  return tool2.name === pinnedTool("appbuilder_resource_get");
+}).description.replaceAll("appbuilder_resource_get", "appbuilder_resource_list"));
+
+// dist/runtime/form-compose.js
+var profiles = {
+  "workflow.form": { agent: "WorkflowFormAgent", key: "formdef" },
+  "datalist.form": { agent: "ListFormAgent", key: "LayoutView" },
+  publicform: { agent: "PublicFormFormAgent", key: "Resource" }
+};
+var normal = [...dashboardStepTypes, "submit"];
+var publicSteps = ["setvar", "script", "confirm", "redirect", "submit", "otheraction", "barcode", "nfc"];
+var listSteps = ["list_new", "list_update", "list_del", "list_dup", "list_move", "list_import"];
+var formAuthoring = {
+  command: "builder form-compose",
+  input: "formDesign",
+  requiresBuilderFormContext: false,
+  controlTypes: dashboardControlTypes,
+  normalSteps: { "workflow.form": normal, "datalist.form": normal, publicform: publicSteps },
+  listSteps,
+  collectionSteps: dashboardCollectionStepTypes,
+  edits: ["AppendControl", "PatchControl", "UpsertAction", "BindAction"]
+};
+var record2 = function(v) {
+  return !!v && typeof v === "object" && !Array.isArray(v);
+};
+function child(node, key) {
+  node[key] ??= {};
+  return object(node[key], key);
+}
+function array(node, key) {
+  node[key] ??= [];
+  const items2 = node[key];
+  requireValue(Array.isArray(items2), "InvalidFormArray", key);
+  return items2;
+}
+function merge(node, patch) {
+  for (const [key, value] of Object.entries(patch)) {
+    const prior = node[key];
+    if (record2(prior) && record2(value))
+      merge(prior, value);
+    else
+      node[key] = value;
+  }
+}
+var category = function(control) {
+  return control?.type === "list" ? "list" : control?.type === "collection" || control?.type === "kanban" ? "coll" : void 0;
+};
+async function composeForm(design, catalog, signal) {
+  assertJson(design);
+  exact(design, ["host", "definition", "edits"], [], "formDesign");
+  const { host, definition, edits } = structuredClone(design);
+  requireValue(Object.hasOwn(profiles, host) && Array.isArray(edits) && edits.length, "InvalidFormDesign", "host/edits");
+  const { key, agent } = profiles[host];
+  const root = object(object(definition, "definition")[key], key);
+  const controls = /* @__PURE__ */ new Map(), parents = /* @__PURE__ */ new Map();
+  const schemas = /* @__PURE__ */ new Set(), stepChanges = /* @__PURE__ */ new Map();
+  const events = [];
+  const changedBindings = /* @__PURE__ */ new Set(), changedRootActions = /* @__PURE__ */ new Set();
+  const ambiguous = /* @__PURE__ */ new Set();
+  const register = function(node, parent, added) {
+    const id2 = added ? text(node.id, "control.id") : node.id;
+    if (typeof id2 === "string" && id2) {
+      if (controls.has(id2)) {
+        requireValue(!added, "DuplicateControlId", id2);
+        ambiguous.add(id2);
+      }
+      controls.set(id2, node);
+    }
+    parents.set(node, parent);
+    if (added) {
+      changedBindings.add(node);
+      const type3 = text(node.type, "control.type");
+      requireValue(dashboardControlTypes.includes(type3), "UnsupportedFormControl", type3);
+      schemas.add(type3);
+      if (record2(node.attrs) && node.attrs.actions != null) {
+        requireValue(Array.isArray(node.attrs.actions) && !node.attrs.actions.length, "UseUpsertAction", String(id2));
+      }
+    }
+    if (added && node.children != null)
+      requireValue(Array.isArray(node.children), "InvalidFormArray", "children");
+    if (Array.isArray(node.children))
+      for (const item of node.children) {
+        if (added || record2(item))
+          register(object(item, "control"), node, added);
+      }
+  };
+  for (const item of array(root, "children"))
+    if (record2(item))
+      register(item, root, false);
+  function find(id2) {
+    const control = controls.get(text(id2, "controlId"));
+    requireValue(!ambiguous.has(String(id2)), "DuplicateControlId", String(id2));
+    requireValue(control, "UnknownFormControl", String(id2));
+    return control;
+  }
+  function lookup(owner, id2) {
+    const actions3 = owner === root ? root.actions : record2(owner.attrs) ? owner.attrs.actions : null;
+    if (!Array.isArray(actions3))
+      return;
+    const matches = actions3.filter(record2).filter(function(a) {
+      return a.id === id2;
+    });
+    requireValue(matches.length <= 1, "DuplicateFormAction", id2);
+    return matches[0];
+  }
+  function resolve10(owner, id2) {
+    for (let node = owner; node; node = parents.get(node)) {
+      const action = lookup(node, id2);
+      if (action)
+        return action;
+    }
+    throw new ProtocolError("UnknownFormAction", id2);
+  }
+  const references = [];
+  function checkSubmit(action, event) {
+    if (event !== "onLoad")
+      requireValue(Array.isArray(action.steps) && action.steps.some(function(step) {
+        return record2(step) && step.type === "submit" && record2(step.attrs) && step.attrs.submitType === (event === "onSubmit" ? "1" : "2");
+      }), "MissingSubmitStep", event);
+  }
+  for (const edit of edits) {
+    signal?.throwIfAborted();
+    if (edit.kind === "AppendControl") {
+      exact(edit, ["kind", "control"], ["parentId"], "edit");
+      const parent = edit.parentId === void 0 ? root : find(edit.parentId);
+      register(edit.control, parent, true);
+      array(parent, "children").push(edit.control);
+    } else if (edit.kind === "PatchControl") {
+      exact(edit, ["kind", "controlId", "patch"], [], "edit");
+      const control = find(edit.controlId), patch = edit.patch;
+      object(patch, "patch");
+      requireValue(!["id", "type", "children"].some(function(k) {
+        return Object.hasOwn(patch, k);
+      }) && (patch.attrs === void 0 || record2(patch.attrs) && !Object.hasOwn(patch.attrs, "actions")), "FormControlIdentityOrScopeChanged", edit.controlId);
+      const type3 = canonicalFormControlType(text(control.type, "control.type"));
+      requireValue(dashboardControlTypes.includes(type3), "UnsupportedFormControl", type3);
+      schemas.add(type3);
+      if (record2(patch.attrs) && ["control_action", "control_event_rule", "input_change_action"].some(function(k) {
+        return Object.hasOwn(patch.attrs, k);
+      }))
+        changedBindings.add(control);
+      merge(control, patch);
+    } else if (edit.kind === "UpsertAction") {
+      exact(edit, ["kind", "action"], ["ownerControlId"], "edit");
+      const owner = edit.ownerControlId === void 0 ? root : find(edit.ownerControlId);
+      const kind = owner === root ? void 0 : category(owner);
+      requireValue(owner === root || kind, "InvalidActionOwner", "ownerControlId");
+      if (owner === root && host === "workflow.form")
+        requireValue([1, 2, 3].includes(Number(definition.type)), "InvalidFormActionHost", "type");
+      const action = edit.action;
+      exact(action, ["id"], ["type", "name", "steps"], "action");
+      const id2 = text(action.id, "action.id"), previous = lookup(owner, id2);
+      requireValue(previous || isNativeGuid(id2), "InvalidActionId", id2);
+      requireValue(action.type === void 0 || action.type === kind, "InvalidActionCategory", id2);
+      if (owner === root && action.steps !== void 0)
+        changedRootActions.add(id2);
+      const next = { ...previous, ...action };
+      if (kind)
+        next.type = kind;
+      else
+        delete next.type;
+      text(next.name, "action.name");
+      requireValue(Array.isArray(next.steps) && next.steps.length, "MissingActionSteps", id2);
+      for (const step of next.steps) {
+        const s = exact(step, ["type"], ["attrs", "condition", "continue", "name"], "step");
+        const type3 = text(s.type, "step.type");
+        requireValue(formAuthoring.normalSteps[host].includes(type3) || kind === "list" && listSteps.includes(type3) || kind === "coll" && dashboardCollectionStepTypes.some(function(t) {
+          return t === type3;
+        }), "UnsupportedFormStep", type3);
+        requireValue((s.condition === void 0 || Array.isArray(s.condition)) && (s.continue === void 0 || typeof s.continue === "boolean"), "InvalidFormStep", type3);
+        if (s.name !== void 0)
+          text(s.name, "step.name");
+        if (s.attrs !== void 0)
+          object(s.attrs, "step.attrs");
+        if (type3 === "otheraction")
+          references.push({ owner, id: text(object(s.attrs, "attrs").control_action, "control_action") });
+        if (action.steps !== void 0) {
+          const changes = stepChanges.get(type3) ?? [];
+          changes.push(s);
+          stepChanges.set(type3, changes);
+        }
+      }
+      const actions3 = array(owner === root ? root : child(owner, "attrs"), "actions");
+      if (previous)
+        actions3[actions3.indexOf(previous)] = next;
+      else
+        actions3.push(next);
+    } else
+      requireValue(edit.kind === "BindAction", "UnknownFormEdit", "kind");
+  }
+  for (const { owner, id: id2 } of references)
+    resolve10(owner, id2);
+  for (const edit of edits)
+    if (edit.kind === "BindAction") {
+      exact(edit, ["kind", "actionId", "event"], ["controlId"], "edit");
+      const { event, controlId } = edit, id2 = text(edit.actionId, "actionId");
+      if (controlId !== void 0) {
+        const control = find(controlId);
+        resolve10(control, id2);
+        const type3 = canonicalFormControlType(text(control.type, "control.type"));
+        requireValue(dashboardControlTypes.includes(type3), "UnsupportedFormControl", type3);
+        schemas.add(type3);
+        events.push({ type: type3, event });
+        const attrs = child(control, "attrs");
+        requireValue(["control_action", "input_change_action", "control_event_rule"].includes(event), "InvalidControlEvent", event);
+        if (control.type === "timer" && event === "control_action")
+          Object.assign(child(attrs, "gen"), { afterexp: "4", control_action: id2 });
+        else {
+          attrs[event] = id2;
+          if (event === "control_action" && ["action_button", "container"].includes(String(control.type)))
+            attrs["action-type"] = "1";
+        }
+      } else {
+        const action = resolve10(root, id2);
+        requireValue(["onLoad", "onSubmit", "onReject"].includes(event) && (host !== "workflow.form" || [1, 2, 3].includes(Number(definition.type))) && (event !== "onReject" || host === "datalist.form" || host === "workflow.form" && definition.type === 2), "InvalidFormEvent", event);
+        checkSubmit(action, event);
+        child(root, "formAction")[event] = id2;
+      }
+    }
+  if (record2(root.formAction))
+    for (const event of ["onSubmit", "onReject"]) {
+      const id2 = root.formAction[event];
+      if (typeof id2 === "string" && changedRootActions.has(id2))
+        checkSubmit(resolve10(root, id2), event);
+    }
+  for (const control of changedBindings) {
+    if (!record2(control.attrs))
+      continue;
+    for (const key2 of ["control_action", "control_event_rule", "input_change_action"]) {
+      const value = control.attrs[key2];
+      if (typeof value === "string" && value.trim())
+        resolve10(control, value);
+    }
+  }
+  if (catalog) {
+    async function load(profile, prefix2, types2) {
+      const names = [...types2];
+      const result = /* @__PURE__ */ new Map();
+      if (!names.length)
+        return result;
+      const { allowedScopes } = await catalog.resolveInstruction(profile, signal);
+      await Promise.all(names.map(async function(type3) {
+        const path = prefix2 + type3 + "/schema.json";
+        const resource = await catalog.get(path, allowedScopes, signal);
+        const attrs = JSON.parse(resource.content).configurations?.attrs?.properties;
+        result.set(type3, attrs ?? {});
+      }));
+      return result;
+    }
+    const controls2 = await load(agent, "schemas/control/", schemas);
+    for (const { type: type3, event } of events) {
+      requireValue(type3 === "timer" && event === "control_action" || Object.hasOwn(controls2.get(type3), event), "InvalidControlEvent", type3 + "/" + event);
+    }
+    const actions3 = await load("ActionAgent", "schemas/action/step/", stepChanges.keys());
+    for (const [type3, changes] of stepChanges)
+      for (const step of changes) {
+        if (record2(step.attrs))
+          for (const name of Object.keys(step.attrs))
+            requireValue(Object.hasOwn(actions3.get(type3), name), "InvalidFormStepProperty", type3 + "/" + name);
+      }
+  }
+  return { status: "Draft", remoteWrite: false, definition, changedPaths: ["/" + key] };
+}
+
+// dist/runtime/public-mcp-catalog.generated.js
+var public_mcp_catalog_generated_default = { "tools": ["agents_get", "agents_list", "agents_run", "ai_runs_get", "app_install", "app_package_export", "app_package_manage", "app_template_import", "app_upgrade", "appbuilder_application_delete", "appbuilder_application_get", "appbuilder_application_move_workspace", "appbuilder_application_save", "appbuilder_component_contract", "appbuilder_component_delete", "appbuilder_component_get", "appbuilder_component_list", "appbuilder_component_permissions_apply", "appbuilder_component_permissions_get", "appbuilder_component_publish", "appbuilder_component_save", "appbuilder_component_types", "appbuilder_copilot_deployment_save", "appbuilder_copilot_deployments_list", "appbuilder_group_members_manage", "appbuilder_list_contract", "appbuilder_list_fields_write", "appbuilder_list_metadata_get", "appbuilder_list_object_get", "appbuilder_list_object_write", "appbuilder_list_objects_list", "appbuilder_list_sample_records_create", "appbuilder_list_write", "appbuilder_portal_create", "appbuilder_portal_definition_save", "appbuilder_portal_delete", "appbuilder_portal_domain_check", "appbuilder_portal_get", "appbuilder_portal_section_get", "appbuilder_portal_section_write", "appbuilder_portal_summary_get", "appbuilder_resource_contract", "appbuilder_resource_delete", "appbuilder_resource_list", "appbuilder_resource_save", "appbuilder_resource_types", "appbuilder_workflow_key_check", "appbuilder_workflow_manage", "appbuilder_workflow_metadata_get", "appbuilder_workspace_application_list", "copilots_get_sharing", "copilots_list_shared", "copilots_run", "copilots_set_sharing", "current_user_get", "data_export", "data_fields_get", "data_import", "departments_create", "departments_delete", "departments_list", "departments_update", "files_content_get", "files_upload", "get_profile", "lists_advanced_permissions_change", "lists_advanced_permissions_get", "lists_get", "lists_item_create", "lists_item_delete", "lists_item_file_add", "lists_item_get", "lists_item_update", "lists_item_versions_query", "lists_items_batch_create", "lists_items_batch_delete", "lists_items_batch_update", "lists_items_query", "lists_library_file_add", "lists_library_file_content_get", "lists_library_file_copy", "locations_create", "locations_delete", "locations_get", "locations_list", "locations_update", "metadata_manage", "organization_object_get", "positions_create", "positions_delete", "positions_list", "positions_update", "positions_users_add", "positions_users_list", "positions_users_remove", "public_form_manage", "scheduled_work_manage", "scheduled_work_query", "service_portal_group_create", "service_portal_group_delete", "service_portal_group_update", "service_portal_group_users_add", "service_portal_group_users_list", "service_portal_group_users_remove", "service_portal_groups_list", "service_portal_user_groups_list", "service_portal_users_manage", "service_portal_users_search", "service_portals_search", "tags_manage", "tenant_groups_create", "tenant_groups_delete", "tenant_groups_list", "tenant_groups_update", "tenant_groups_users_add", "tenant_groups_users_list", "tenant_groups_users_remove", "tenant_users_account_key_get", "tenant_users_create", "tenant_users_delete", "tenant_users_disable", "tenant_users_enable", "tenant_users_get", "tenant_users_manage", "tenant_users_search", "tenant_users_update", "utils_apppackage_set_sign", "utils_apppackage_verify_sign", "utils_compress_resource", "utils_decompress_resource", "utils_generate_guid", "utils_generate_ids", "webhooks_create", "webhooks_delete", "webhooks_get", "workflow_application_get", "workflow_applications_list", "workflow_delegations_manage", "workflow_delegations_query", "workflow_drafts_manage", "workflow_drafts_query", "workflow_form_start", "workflow_form_variables_get", "workflow_form_variables_update", "workflow_instance_tasks_list", "workflow_list_instances_list", "workflow_my_requests_list", "workflow_my_requests_manage", "workflow_runtime_manage", "workflow_runtime_query", "workflow_task_handle", "workflow_task_variables_get", "workflow_tasks_manage", "workflow_tasks_query", "workspace_create", "workspace_list"], "renamedTools": { "appbuilder_copilot_deploy": "appbuilder_copilot_deployment_save", "appbuilder_resource_get": "appbuilder_resource_list", "appbuilder_portal_save": "appbuilder_portal_definition_save", "app_import": "app_template_import", "groups_list": "tenant_groups_list", "groups_create": "tenant_groups_create", "groups_update": "tenant_groups_update", "groups_delete": "tenant_groups_delete", "groups_users_add": "tenant_groups_users_add", "groups_users_remove": "tenant_groups_users_remove", "groups_users_list": "tenant_groups_users_list", "users_account_key_get": "tenant_users_account_key_get", "users_search": "tenant_users_search", "users_get": "tenant_users_get", "users_create": "tenant_users_create", "users_update": "tenant_users_update", "users_enable": "tenant_users_enable", "users_disable": "tenant_users_disable", "users_delete": "tenant_users_delete", "workflow_instance_get": "workflow_application_get", "appbuilder_workspace_application_create": "appbuilder_application_save" }, "replacedTools": { "lists_fields_get": "data_fields_get", "service_portal_group_users_count": "service_portal_group_users_list", "service_portal_user_id_delete": "service_portal_users_manage", "workflow_tasks_todo": "workflow_tasks_query", "workflow_delegate_update": "workflow_delegations_manage", "workflow_delegate_enable": "workflow_delegations_manage", "workflow_delegate_disable": "workflow_delegations_manage", "workflow_delegate_get": "workflow_delegations_query", "workflow_delegate_create": "workflow_delegations_manage", "workflow_delegate_delete": "workflow_delegations_manage", "workflow_delegates_list": "workflow_delegations_query" }, "sourceHash": "42ffcb03c3b55ecc0ec8616dde09e0a7f94d7127f136ed419109bf3166505217" };
+
+// dist/runtime/cli-release.js
+import { readFile as readFile2, lstat as lstat3 } from "node:fs/promises";
+import { join as join2, resolve as resolve2 } from "node:path";
+
+// dist/runtime/compact-profiles.js
+var prefix = "<!-- builder-catalog-profile-v1 ";
+function profileReference(agentType, resourceVersion, profile) {
+  return "".concat(prefix).concat(agentType, " ").concat(resourceVersion, " ").concat(profile.contentHash, " ").concat(profile.length, " -->\nRead this profile via `builder profile` with builderAgentType `").concat(agentType, "`.\n");
+}
+async function readProfile(catalog, agentType, root, relativePath, signal, expected) {
+  const file = await catalog.fileCache.read({
+    root,
+    relativePath,
+    namespace: expected ? "profile:" + expected.contentHash : "profile-new-run",
+    authorize: function() {
+      return resourcePath(relativePath);
+    },
+    ...signal ? { signal } : {}
+  });
+  let document = { content: file.content, contentHash: file.contentHash, length: file.length };
+  if (file.content.startsWith(prefix)) {
+    const host = relativePath.split("/")[1];
+    requireValue(isNativeHost(host) && relativePath === "host-profiles/".concat(host, "/current/").concat(agentType, ".md"), "CurrentResourceProfileMismatch", relativePath);
+    const { instructions: content } = await catalog.resolveBuilderInstructions(agentType, signal);
+    document = { content, contentHash: resourceDigest(content), length: Buffer.byteLength(content) };
+    requireValue(file.content === profileReference(agentType, catalog.lock.resourceVersion, document), "CurrentResourceProfileMismatch", relativePath);
+  }
+  if (expected) {
+    requireValue(document.contentHash === expected.contentHash, "FileHashMismatch", relativePath);
+    requireValue(document.length === expected.length, "FileLengthMismatch", relativePath);
+  }
+  return document;
+}
+
+// dist/runtime/resource-snapshot.js
+async function bindingRefs(catalog, agentType, signal) {
+  const instruction = await catalog.resolveInstruction(agentType, signal);
+  const paths = new Map(instruction.preloads.map(function(entry) {
+    return [entry.relativePath, entry];
+  }));
+  for (const fragment of instruction.fragments)
+    paths.set(fragment.document.relativePath, fragment.document);
+  const resources = [...paths.values()].sort(function(a, b) {
+    return a.relativePath < b.relativePath ? -1 : 1;
+  }).map(function(entry) {
+    return { relativePath: entry.relativePath, contentHash: entry.contentHash, length: entry.length };
+  });
+  return { resources, scopes: instruction.allowedScopes };
+}
+function fixedReader(catalog, ref, profileContent, scopes) {
+  return Object.freeze({
+    ref,
+    profileContent,
+    get: function(path, signal) {
+      return catalog.get(path, scopes, signal);
+    },
+    resolveSchema: function(request, signal) {
+      requireValue(request.usage === "original" || request.agentType === ref.agentType, "SnapshotAgentMismatch", "schema");
+      return catalog.resolveSchema(request, scopes, signal);
+    },
+    resolveInstruction: function(signal) {
+      return catalog.resolveInstruction(ref.agentType, signal);
+    }
+  });
+}
+async function createResourceSnapshot(catalog, agentType, profile, signal) {
+  const source3 = { root: profile.root, relativePath: resourcePath(profile.relativePath) };
+  const binding = await bindingRefs(catalog, agentType, signal);
+  const document = await readProfile(catalog, agentType, source3.root, source3.relativePath, signal);
+  requireValue(document.content.trim(), "EmptyProfile", source3.relativePath);
+  const material2 = {
+    formatVersion: "1.0",
+    sdkVersion: "0.1.0",
+    protocolVersion: "1.0",
+    release: catalog.lock,
+    agentType,
+    profile: { relativePath: source3.relativePath, contentHash: document.contentHash, length: document.length },
+    resources: binding.resources
+  };
+  const ref = deepFreeze({ ...material2, snapshotHash: resourceDigest(canonicalReleaseJson(material2)) });
+  return fixedReader(catalog, ref, document.content, binding.scopes);
+}
+function validateRef(ref) {
+  exact(ref, ["formatVersion", "sdkVersion", "protocolVersion", "release", "agentType", "profile", "resources", "snapshotHash"], [], "snapshot");
+  exact(ref.profile, ["relativePath", "contentHash", "length"], [], "snapshot.profile");
+  requireValue(ref.formatVersion === "1.0" && ref.sdkVersion === "0.1.0" && ref.protocolVersion === "1.0", "SnapshotVersionMismatch", "snapshot");
+  resourcePath(ref.profile.relativePath);
+  sha256(ref.profile.contentHash);
+  requireValue(Number.isSafeInteger(ref.profile.length) && ref.profile.length > 0, "InvalidProfileLength", "snapshot");
+  for (const resource of ref.resources) {
+    exact(resource, ["relativePath", "contentHash", "length"], [], "snapshot.resources");
+    resourcePath(resource.relativePath);
+    sha256(resource.contentHash);
+  }
+  const { snapshotHash, ...material2 } = ref;
+  requireValue(sha256(snapshotHash) === resourceDigest(canonicalReleaseJson(material2)), "SnapshotHashMismatch", "snapshot");
+  return snapshotHash;
+}
+async function restoreResourceSnapshot(ref, options, profileRoot, signal) {
+  validateRef(ref);
+  const fixed = deepFreeze(structuredClone(ref)), catalog = new LocalResourceCatalog({ ...options, lock: fixed.release });
+  const binding = await bindingRefs(catalog, fixed.agentType, signal);
+  requireValue(canonicalReleaseJson(binding.resources) === canonicalReleaseJson(fixed.resources), "SnapshotResourceMismatch", "snapshot");
+  const profile = await readProfile(catalog, fixed.agentType, profileRoot, fixed.profile.relativePath, signal, fixed.profile);
+  return fixedReader(catalog, fixed, profile.content, binding.scopes);
+}
+async function createCatalogSnapshot(catalog, paths, allowedScopes, signal) {
+  signal?.throwIfAborted();
+  const scopes = deepFreeze([...allowedScopes]), fixedPaths = deepFreeze([...paths]), normalized = normalizedScopes(scopes);
+  const lock = catalog.lock, get = catalog.get, verify = catalog.verifyRelease, releaseDirectory = catalog.releaseDirectory;
+  exact(lock, ["formatVersion", "resourceVersion", "packageSha256", "manifestSha256", "sourceRevision", "sdkVersion", "protocolVersion"], [], "catalog.lock");
+  const lockBytes = canonicalReleaseJson(lock), release = deepFreeze(structuredClone(lock));
+  const check2 = function() {
+    signal?.throwIfAborted();
+    requireValue(catalog.lock === lock && catalog.get === get && catalog.verifyRelease === verify && catalog.releaseDirectory === releaseDirectory && canonicalReleaseJson(lock) === lockBytes, "CatalogSourceChanged", "catalog");
+  };
+  requireValue(typeof get === "function" && typeof verify === "function" && new Set(fixedPaths).size === fixedPaths.length, "InvalidCatalogSnapshotSource", "catalog/paths");
+  check2();
+  await verify.call(catalog, signal);
+  check2();
+  const resources = [];
+  for (const path of fixedPaths) {
+    resourcePath(path);
+    requireValue(scopeAllows(path, normalized), "ResourceScopeDenied", path);
+    check2();
+    const document = await get.call(catalog, path, scopes, signal);
+    check2();
+    requireValue(document.relativePath === path && document.kind === catalogKind(path) && typeof document.content === "string" && document.contentHash === resourceDigest(document.content) && document.length === Buffer.byteLength(document.content), "CatalogDocumentMismatch", path);
+    resources.push({ relativePath: path, contentHash: document.contentHash, length: document.length });
+  }
+  check2();
+  const material2 = {
+    kind: "Catalog",
+    formatVersion: "1.0",
+    sdkVersion: "0.1.0",
+    protocolVersion: "1.0",
+    release,
+    allowedScopes: scopes,
+    resources
+  };
+  check2();
+  return deepFreeze({ ...material2, snapshotHash: resourceDigest(canonicalReleaseJson(material2)) });
+}
+async function restoreCatalogSnapshot(ref, options, signal) {
+  exact(ref, ["kind", "formatVersion", "sdkVersion", "protocolVersion", "release", "allowedScopes", "resources", "snapshotHash"], [], "snapshot");
+  const { snapshotHash, ...material2 } = ref;
+  requireValue(ref.kind === "Catalog" && ref.formatVersion === "1.0" && ref.sdkVersion === "0.1.0" && ref.protocolVersion === "1.0" && sha256(snapshotHash) === resourceDigest(canonicalReleaseJson(material2)), "CatalogSnapshotMismatch", "snapshot");
+  const fixed = deepFreeze(structuredClone(ref)), catalog = new LocalResourceCatalog({ ...options, lock: fixed.release });
+  const actual = await createCatalogSnapshot(catalog, fixed.resources.map(function(r) {
+    return r.relativePath;
+  }), fixed.allowedScopes, signal);
+  requireValue(canonicalReleaseJson(actual) === canonicalReleaseJson(fixed), "CatalogSnapshotMismatch", "resources");
+  return { ref: fixed, catalog };
+}
+
+// dist/runtime/builder-design-plan-host.js
+var settingsPlanPath = "/_api/ver(3.0)/ai/agents/builder/chats/{chatId}/plans/{revisionId}";
+function builderDesignPlanCapabilities(transport) {
+  return {
+    formalPlanning: {
+      available: false,
+      owner: "BuilderCSharp",
+      reason: "TrustedBuilderChatTransportUnavailable"
+    },
+    planQuery: {
+      sdk: true,
+      transportBound: typeof transport?.get === "function",
+      method: "GET",
+      pathTemplate: settingsPlanPath,
+      permission: "SettingsEndpoint"
+    }
+  };
+}
+
+// dist/runtime/object-routes-release.js
+import { lstat as lstat2, readFile } from "node:fs/promises";
+import { join } from "node:path";
+var OBJECT_ROUTES_PATH = "object-routes.json";
+async function verifyPublishedObjectRoutes(sdkRoot, component, environment, resourceVersion) {
+  if (component === void 0)
+    return;
+  const { path, length, sha256: sha2562 } = exact(component, ["path", "length", "sha256"], [], "objectRoutes");
+  requireValue(path === OBJECT_ROUTES_PATH, "ObjectRoutesPublicationMismatch", "path");
+  const file = join(sdkRoot, path);
+  requireValue((await lstat2(file)).isFile(), "ObjectRoutesPublicationMismatch", path);
+  const bytes = await readFile(file);
+  requireValue(bytes.length === length && resourceDigest(bytes) === sha2562, "ObjectRoutesPublicationMismatch", path);
+  const index = JSON.parse(bytes.toString("utf8"));
+  requireValue(index.formatVersion === "builder-object-routes-1.0" && index.environment === environment && index.resourceVersion === resourceVersion, "ObjectRoutesPublicationMismatch", path);
+  return index;
+}
+
+// dist/runtime/cli-release.js
+var verifiedReleases = /* @__PURE__ */ new WeakMap();
+var verifiedPackageRoots = /* @__PURE__ */ new WeakMap();
+var currentCatalogs = /* @__PURE__ */ new WeakMap();
+var publishedObjectRoutes = /* @__PURE__ */ new WeakMap();
+function cliObjectPlanPublication(release) {
+  if (!release?.commands.includes("plan create"))
+    return;
+  const routes2 = publishedObjectRoutes.get(release), manifestHash = verifiedReleases.get(release);
+  requireValue(routes2 && manifestHash, "ObjectPlanPublicationRequired", "objectRoutes");
+  return { routes: routes2, manifestHash };
+}
+function cliReleaseRoot(release) {
+  const root = verifiedPackageRoots.get(release);
+  requireValue(root, "VerifiedPluginPublicationRequired", "release");
+  return root;
+}
+function selectAppEnvironment(configuration2, environment) {
+  requireValue(["uat", "production"].includes(environment), "AppPublicationConfigurationMismatch", "environment");
+  const root = exact(configuration2, ["formatVersion", "environments"], [], "appEnvironment");
+  requireValue(root.formatVersion === "T18-AppEnvironment-1.0", "AppPublicationConfigurationMismatch", "formatVersion");
+  const environments = exact(root.environments, [], ["uat", "production"], "environments");
+  for (const value of Object.values(environments)) {
+    const parameters2 = exact(value, ["appId"], [], "parameters");
+    requireValue(typeof parameters2.appId === "number" && Number.isInteger(parameters2.appId) && parameters2.appId > 0 && parameters2.appId <= 999, "AppPublicationConfigurationMismatch", "appId");
+  }
+  return environments[environment] === void 0 ? void 0 : deepFreeze(structuredClone(environments[environment]));
+}
+function captureAppPluginPublication(release) {
+  const manifestHash = verifiedReleases.get(release);
+  requireValue(manifestHash && release.appEnvironment, "AppPublicationRequired", "verifiedPluginRelease/appEnvironment");
+  text(release.pluginVersion, "pluginVersion");
+  return deepFreeze({
+    kind: "AppPluginPublication",
+    formatVersion: "1.0",
+    environment: release.environment,
+    endpoint: release.endpoint,
+    host: release.host,
+    pluginVersion: release.pluginVersion,
+    sdkVersion: release.sdkVersion,
+    protocolVersion: release.protocolVersion,
+    manifestHash,
+    configurationHash: release.appEnvironment.sourceHash,
+    parameters: structuredClone(release.appEnvironment.parameters)
+  });
+}
+async function loadCliRelease(packageRoot) {
+  const metadata2 = JSON.parse(await readFile2(join2(packageRoot, "package.json"), "utf8"));
+  if (metadata2.sharedBuilderRelease !== true)
+    return void 0;
+  const bytes = await readReleaseText(join2(packageRoot, "release.manifest.json"), async function(path) {
+    requireValue((await lstat3(path)).isFile(), "InvalidReleaseFile", "release");
+    return readFile2(path, "utf8");
+  });
+  const lock = JSON.parse(await readFile2(join2(packageRoot, "release.lock.json"), "utf8"));
+  requireValue(lock.formatVersion === "plugin-release-1.0" && resourceDigest(bytes) === lock.manifestSha256, "ReleaseManifestMismatch", "release");
+  const manifest = JSON.parse(bytes);
+  requireValue(manifest.formatVersion === "plugin-release-1.0" && manifest.sdkVersion === SDK_VERSION && manifest.protocolVersion === PROTOCOL_VERSION && isNativeHost(manifest.host) && (manifest.product === void 0 ? "yeeflow" : manifest.product) === product.id && manifest.connector === product.connector, "ReleaseVersionMismatch", "release");
+  requireValue(["production", "uat"].includes(manifest.environment) && manifest.endpoint === product.endpoints[manifest.environment], "ReleaseEnvironmentMismatch", "release");
+  requireValue(Array.isArray(manifest.commands) && Array.isArray(manifest.contractHashes), "InvalidReleasePolicy", "release");
+  requireValue(metadata2.version === manifest.sdkVersion && canonicalReleaseJson(manifest) === bytes, "ReleaseVersionMismatch", "release");
+  if (manifest.appEnvironment !== void 0) {
+    const declaration = exact(manifest.appEnvironment, ["sourcePath", "sourceHash", "parameters"], [], "appEnvironment");
+    requireValue(declaration.sourcePath === "config/app-environment.json", "AppPublicationConfigurationMismatch", "sourcePath");
+    const configuration2 = await readFile2(join2(packageRoot, declaration.sourcePath), "utf8");
+    const parameters2 = selectAppEnvironment(JSON.parse(configuration2), manifest.environment);
+    requireValue(resourceDigest(configuration2) === declaration.sourceHash && parameters2 && canonicalReleaseJson(parameters2) === canonicalReleaseJson(declaration.parameters), "AppPublicationConfigurationMismatch", "parameters/sourceHash");
+  }
+  const release = deepFreeze(manifest);
+  const resources = release.components?.resources;
+  requireValue(resources && !Object.hasOwn(resources, "catalogBundles") && Array.isArray(resources.bundles), "CurrentResourcePublicationRequired", "resources");
+  const catalog = new LocalResourceCatalog(currentResourceSource(release, resolve2(packageRoot)));
+  const authority = await openCurrentResourceAuthority(catalog);
+  const inventory = authority.manifest.sourceInventory;
+  const current = resources.current;
+  requireValue(inventory.files === current.files && inventory.agents === current.agents && authority.manifest.source.selectedContentSha256 === current.selectedContentSha256, "CurrentResourcePublicationMismatch", "resources");
+  const agentTypes = new Set(authority.manifest.agents.map(function(agent) {
+    return agent.agentType;
+  }));
+  const currentLock = canonicalReleaseJson(authority.release);
+  for (const bundle of resources.bundles) {
+    requireValue(agentTypes.delete(bundle.agentType) && /^[A-Za-z][A-Za-z0-9_-]*$/.test(bundle.agentType) && canonicalReleaseJson(bundle.release) === currentLock && bundle.profile.relativePath === "host-profiles/".concat(release.host, "/current/").concat(bundle.agentType, ".md") && Number.isSafeInteger(bundle.profile.length) && bundle.profile.length > 0, "CurrentResourceProfileMismatch", "resources");
+    sha256(bundle.profile.contentHash, bundle.profile.relativePath);
+  }
+  requireValue(agentTypes.size === 0, "CurrentResourceProfileMismatch", "resources");
+  const routes2 = await verifyPublishedObjectRoutes(packageRoot, release.components.objectRoutes, release.environment, current.release.resourceVersion);
+  if (routes2)
+    publishedObjectRoutes.set(release, deepFreeze(routes2));
+  currentCatalogs.set(release, catalog);
+  verifiedReleases.set(release, resourceDigest(bytes));
+  verifiedPackageRoots.set(release, resolve2(packageRoot));
+  return release;
+}
+function currentResourceSource(release, root) {
+  const current = release.components?.resources?.current;
+  requireValue(current?.source === "resources", "CurrentResourcePublicationRequired", "resources");
+  requireValue(/^(?:uat|production)-[a-f0-9]{64}$/.test(current.release?.resourceVersion), "ReleaseVersionMismatch", "resources");
+  requireValue(current.release.resourceVersion.startsWith(release.environment + "-") && (release.environment !== "production" || release.components.resources.productionBinding === true), "ReleaseEnvironmentMismatch", "resources");
+  return { releaseDirectory: join2(root, "resources", current.release.resourceVersion), lock: current.release };
+}
+function currentCliResourceSource(release) {
+  return currentResourceSource(release, cliReleaseRoot(release));
+}
+function currentCliResourceCatalog(release) {
+  const catalog = currentCatalogs.get(release);
+  requireValue(catalog, "VerifiedPluginPublicationRequired", "release");
+  return catalog;
+}
+async function currentCliResourceSnapshot(release, agentType, signal) {
+  const catalog = currentCliResourceCatalog(release), profileRoot = cliReleaseRoot(release);
+  const { releaseDirectory } = currentCliResourceSource(release);
+  const bundle = release.components.resources.bundles.find(function(entry) {
+    return entry.agentType === agentType;
+  });
+  requireValue(bundle, "CurrentResourceProfileMismatch", agentType);
+  const { ref } = await createResourceSnapshot(catalog, agentType, { root: profileRoot, relativePath: bundle.profile.relativePath }, signal);
+  requireValue(canonicalReleaseJson(ref.profile) === canonicalReleaseJson(bundle.profile), "CurrentResourceProfileMismatch", agentType);
+  return { ref, releaseDirectory, profileRoot };
+}
+function isNewResourcePreparation(command) {
+  if (["resources", "resources snapshot-create", "list write prepare", "list write claim", "service-portal host-prepare", "service-portal host-claim"].includes(command))
+    return true;
+  const [domain, action] = command.split(" ");
+  if (domain === "builder")
+    return action === "profile" || action === "validate-custom-code" || action === "control-styles";
+  if (/^(?:store-)?prepare(?:-|$)/.test(action ?? "") || action === "bind-reads" || action === "baseline-prepare")
+    return true;
+  return [
+    "run init",
+    "list init",
+    "list attach-defaults",
+    "list initialize-children",
+    "list fields",
+    "list form",
+    "workflow store-lifecycle-initialize",
+    "workflow initialize-definition",
+    "workflow validate-formula",
+    "workflow compile-expression"
+  ].includes(command);
+}
+function resourceSources(input2) {
+  const found = [];
+  for (const [name, value] of Object.entries(input2))
+    if (name.endsWith("Source") && value && typeof value === "object") {
+      const source3 = value;
+      if (source3.releaseDirectory !== void 0 && source3.lock !== void 0)
+        found.push({ releaseDirectory: source3.releaseDirectory, lock: source3.lock });
+    }
+  const snapshots = input2.snapshots ?? (input2.snapshot ? [input2.snapshot] : []);
+  if (Array.isArray(snapshots))
+    for (const value of snapshots) {
+      const source3 = value;
+      if (source3?.ref?.release)
+        found.push({ ...source3.releaseDirectory ? { releaseDirectory: source3.releaseDirectory } : {}, lock: source3.ref.release });
+    }
+  return found;
+}
+async function verifyCliPreparationResources(release, command, input2, projectRoot, signal) {
+  if (!isNewResourcePreparation(command))
+    return;
+  const sources = resourceSources(input2);
+  let catalog;
+  if (release) {
+    catalog = currentCliResourceCatalog(release);
+    const current = release.components.resources.current;
+    for (const source3 of sources)
+      requireValue(canonicalReleaseJson(source3.lock) === canonicalReleaseJson(current.release), "ResourcePublicationOutOfDate", "new preparation");
+    await openCurrentResourceAuthority(catalog, signal);
+  }
+  const resourceRoot = join2(projectRoot, "resources");
+  try {
+    requireValue((await lstat3(resourceRoot)).isDirectory(), "InvalidResourceSourceRoot", "resources");
+  } catch (error2) {
+    if (error2.code === "ENOENT")
+      return;
+    throw error2;
+  }
+  if (catalog)
+    await catalog.verifyCurrentSource(resourceRoot, signal);
+  else
+    for (const source3 of sources) {
+      requireValue(source3.releaseDirectory, "ResourceReleaseDirectoryRequired", "resources");
+      await new LocalResourceCatalog({ releaseDirectory: source3.releaseDirectory, lock: source3.lock }).verifyCurrentSource(resourceRoot, signal);
+    }
+}
+function assertCliRelease(release, command, input2) {
+  if (release.product !== void 0) {
+    requireValue(release.product === product.id && release.connector === product.connector && release.endpoint === product.endpoints[release.environment], "ReleaseConnectionMismatch", "product");
+  }
+  requireValue(release.commands.includes(command), "ReleaseCapabilityUnavailable", "command");
+  const connections = [input2.identity, ...Object.entries(input2).filter(function([key]) {
+    return key.endsWith("Connection");
+  }).map(function([, value]) {
+    return value;
+  })];
+  const host = input2.host === void 0 ? void 0 : object(input2.host, "host");
+  if (host) {
+    requireValue(host.connector === release.connector && host.pluginIdentity === product.plugins[release.host], "ReleaseConnectionMismatch", "host");
+    connections.push(host.connection);
+  }
+  requireValue(input2.environment === void 0 || input2.environment === release.environment, "ReleaseEnvironmentMismatch", "input");
+  for (const value of connections)
+    if (value !== void 0) {
+      const connection3 = object(value, "connection");
+      requireValue(connection3.environment === release.environment && connection3.endpoint === release.endpoint && connection3.host === release.host && typeof connection3.connectionIdentity === "string" && connection3.connectionIdentity.length > 0, "ReleaseConnectionMismatch", "connection");
+    }
+  for (const value of [host?.binding, input2.fixedRequest === void 0 ? void 0 : object(input2.fixedRequest, "fixedRequest").binding])
+    if (value !== void 0) {
+      const binding = object(value, "binding");
+      requireValue(binding.environment === release.environment && binding.host === release.host && release.contractHashes.includes(String(binding.contractHash)), "ReleaseContractMismatch", "binding");
+    }
+  for (const key of ["snapshot", "snapshots"])
+    if (input2[key] !== void 0) {
+      const values = key === "snapshots" ? input2[key] : [input2[key]];
+      requireValue(Array.isArray(values), "InvalidReleaseSnapshot", key);
+      for (const value of values) {
+        const ref = object(object(value, key).ref, "ref");
+        const resource = object(ref.release, "release");
+        const publication2 = release.components.resources;
+        requireValue((release.environment === "uat" || publication2.productionBinding === true) && String(resource.resourceVersion).startsWith(release.environment + "-"), "ReleaseEnvironmentMismatch", key);
+        requireValue(canonicalReleaseJson(publication2.current.release) === canonicalReleaseJson(resource) && publication2.bundles.some(function(bundle) {
+          return bundle.agentType === ref.agentType && canonicalReleaseJson(bundle.profile) === canonicalReleaseJson(ref.profile);
+        }), "ReleaseSnapshotMismatch", key);
+      }
+    }
+}
+function cliReleaseStatus(release, designPlanTransport, availableHostTools) {
+  if (!release)
+    return {
+      status: "Unsupported",
+      error: { code: "UnboundDevelopmentPackage" },
+      builderPlanning: builderDesignPlanCapabilities(designPlanTransport)
+    };
+  const customServiceRoute = publishedObjectRoutes.get(release)?.routes.find(function(route2) {
+    return route2.object === "Custom Service";
+  });
+  const permissionRoute = publishedObjectRoutes.get(release)?.routes.find(function(route2) {
+    return route2.object === "Component permissions";
+  })?.operations.update;
+  const available = availableHostTools && new Set(availableHostTools.map(logicalTool));
+  const catalog = new Set(public_mcp_catalog_generated_default.tools);
+  const missingCatalogTools = available ? public_mcp_catalog_generated_default.tools.filter(function(name) {
+    return !available.has(name);
+  }) : [];
+  const obsoleteTools = available ? Object.entries(public_mcp_catalog_generated_default.renamedTools).filter(function([previous]) {
+    return available.has(previous);
+  }).map(function([previous, current]) {
+    return { previous, current, currentAvailable: available.has(current) };
+  }) : [];
+  const replacedTools = available ? Object.entries(public_mcp_catalog_generated_default.replacedTools).filter(function([previous]) {
+    return available.has(previous);
+  }).map(function([previous, current]) {
+    return { previous, current, currentAvailable: available.has(current), requiresNewArguments: true };
+  }) : [];
+  const unrecognizedTools = available ? [...available].filter(function(name) {
+    return !catalog.has(name) && !name.startsWith("mcp__") && !Object.hasOwn(public_mcp_catalog_generated_default.renamedTools, name) && !Object.hasOwn(public_mcp_catalog_generated_default.replacedTools, name);
+  }).sort() : [];
+  const missingHostActions = available ? (release.hostActions ?? []).filter(function(action) {
+    return !available.has(action.toolName);
+  }).map(function(action) {
+    return { actionId: action.id, toolName: action.toolName };
+  }) : [];
+  const planning = cliObjectPlanPublication(release);
+  const permissionTools = permissionRoute?.requiredHostTools;
+  const designerTools = ["form_get_actions", "form_upsert_action"];
+  const formDefinitionSave = release.hostActions?.find(function(action) {
+    return action.id === "Form/Update";
+  });
+  const canCompose = release.commands.includes(formAuthoring.command);
+  const formActionAuthoring = {
+    compose: canCompose ? formAuthoring : null,
+    designerProfile: "ListFormAgent",
+    requiresBuilderFormContext: !canCompose,
+    designerTools,
+    submitConfirmation: formDefinitionSave?.path.prepare.includes("form prepare-update") && release.commands.includes("form prepare-update") ? {
+      command: "form prepare-update",
+      input: "formUpdateInput.submitConfirmation",
+      fields: ["actionId", "question"],
+      listType: 1,
+      requiresBuilderFormContext: false,
+      requiresUnboundOnSubmit: true
+    } : null,
+    registeredSdkCommands: [...designerTools, formAuthoring.command].filter(function(name) {
+      return release.commands.includes(name);
+    }),
+    hostToolInventory: available ? "Reported" : "NotProvided",
+    ...available ? { missingHostTools: designerTools.filter(function(name) {
+      return !available.has(name);
+    }) } : {},
+    definitionSave: formDefinitionSave ? {
+      actionId: formDefinitionSave.id,
+      toolName: formDefinitionSave.toolName,
+      prepareCommands: formDefinitionSave.path.prepare
+    } : null,
+    recordSubmissionVerified: false
+  };
+  const directMcpOperations = Object.fromEntries([
+    ["publicFormShareLink", "public_form_manage", ["Get", "CreateLink"]],
+    ["applicationGroupMemberImport", "data_import", ["Template", "Preview", "Submit"]],
+    ["applicationGroupMembers", "appbuilder_group_members_manage", ["Query", "Add", "Remove", "Update"]],
+    ["servicePortalUsers", "service_portal_users_manage", ["Create", "Update", "Invite", "SendInvitation", "DeleteBatch"]],
+    ["scheduledWorkflowManagement", "appbuilder_workflow_manage", ["GetStatus", "Enable", "Disable"]],
+    ["approvalWorkflowManagement", "appbuilder_workflow_manage", ["ExportTemplate", "GetStatus", "Enable", "Disable"]],
+    ["workflowApplications", "workflow_applications_list", ["List"]],
+    ["workflowDelegationQuery", "workflow_delegations_query", ["List", "Get"]],
+    ["workflowDelegationManagement", "workflow_delegations_manage", ["Create", "Update", "Delete", "Enable", "Disable"]],
+    ["workflowTaskQuery", "workflow_tasks_query", ["List", "Get", "Claimable", "Active"]],
+    ["workflowTaskManagement", "workflow_tasks_manage", ["Claim", "CancelClaim", "Recall", "Transfer", "AdminTransfer", "Endorse", "Remind"]],
+    ["workflowMyRequests", "workflow_my_requests_list", ["List"]],
+    ["workflowMyRequestManagement", "workflow_my_requests_manage", ["Withdraw", "Cancel"]],
+    ["workflowDraftQuery", "workflow_drafts_query", ["List", "Get", "Fields"]],
+    ["workflowDraftManagement", "workflow_drafts_manage", ["Create", "Update", "Delete", "Submit"]]
+  ].map(function([operation4, toolName, actions3]) {
+    return [operation4, {
+      toolName,
+      actions: actions3,
+      ...operation4 === "applicationGroupMemberImport" ? { targetType: "ApplicationGroupMembers" } : {},
+      ...available ? { toolAvailable: available.has(toolName) } : {}
+    }];
+  }));
+  const customServiceOperations = {};
+  for (const [operation4, { requiredHostTools, hostDependency }] of Object.entries(customServiceRoute?.operations ?? {})) {
+    if (requiredHostTools)
+      customServiceOperations[operation4] = {
+        requiredHostTools,
+        ...available ? { missingHostTools: requiredHostTools.filter(function(name) {
+          return !available.has(name);
+        }) } : {}
+      };
+    else if (hostDependency)
+      customServiceOperations[operation4] = { hostDependency };
+  }
+  return {
+    status: "Ready",
+    release,
+    ...available ? { mcpToolInventory: {
+      expectedToolCount: catalog.size,
+      status: obsoleteTools.length || replacedTools.length || missingCatalogTools.length || unrecognizedTools.length || missingHostActions.length ? "Mismatch" : "NamesMatch",
+      missingCatalogTools,
+      obsoleteTools,
+      replacedTools,
+      unrecognizedTools,
+      missingHostActions,
+      evidence: "ReportedToolNamesOnly"
+    } } : {},
+    ...release.formatVersion === "plugin-release-1.0" ? { formActionAuthoring, directMcpOperations } : {},
+    ...Object.keys(customServiceOperations).length ? { customService: { operations: customServiceOperations } } : {},
+    ...permissionTools && planning ? { componentPermissions: {
+      authorizationSource: "ApprovedObjectPlan",
+      requiredHostTools: permissionTools,
+      ...available ? { missingHostTools: permissionTools.filter(function(name) {
+        return !available.has(name);
+      }) } : {}
+    } } : permissionRoute ? { componentPermissions: { hostDependency: permissionRoute.hostDependency ?? "Approved object-plan publication" } } : {},
+    ...planning ? { objectPlanning: {
+      approval: ["reviewed", "direct"],
+      commands: ["plan execute", "plan create", "plan show", "plan approve", "plan start", "plan next", "plan prepare", "plan prepare-list-next"].filter(function(command) {
+        return release.commands.includes(command);
+      })
+    } } : {},
+    ...verifiedReleases.has(release) ? { builderPlanning: builderDesignPlanCapabilities(designPlanTransport) } : {}
+  };
+}
+
+// dist/runtime/atomic-native-policy.js
+function isAtomicNativeConnection(connection3) {
+  return matchesMcpEndpoint(connection3);
+}
+var productionAtomicContractHashes = Object.freeze([.../* @__PURE__ */ new Set([
+  applicationSaveToolHash,
+  productionListObjectWriteHash,
+  ...Object.values(productionViewToolHashes),
+  ...Object.values(native_basic_list_generated_default.tools).map(function(t) {
+    return t.declarationHash;
+  }),
+  ...Object.values(native_fields_generated_default.tools).map(function(t) {
+    return t.declarationHash;
+  }),
+  ...Object.values(native_form_generated_default.tools).map(function(t) {
+    return t.declarationHash;
+  }),
+  ...Object.values(native_view_generated_default.tools).map(function(t) {
+    return t.declarationHash;
+  })
+])].sort());
+function isProductionAtomicSnapshotBound(binding, release, publication2) {
+  requireValue(binding.environment === "production" && isNativeHost(binding.host), "ContractMismatch", "binding");
+  return publication2?.environment === "production" && publication2.host === binding.host && publication2.components.resources.productionBinding === true && canonicalReleaseJson(release) === canonicalReleaseJson(currentCliResourceSource(publication2).lock);
+}
+
+// dist/runtime/app-execution.js
+import { createHash as createHash4 } from "node:crypto";
+var APP_EXECUTION_BINDING = native_app_generated_default.adapterBinding;
+function validateMenuUpdate(before, after, settings) {
+  const reorder = settings.reorderMenus === true;
+  const removed = /* @__PURE__ */ new Set([...settings.removeMenuItemIds ?? [], ...settings.removeEmptyMenuGroupIds ?? []]);
+  function entries(nodes, parent = "") {
+    return nodes.flatMap(function(raw2) {
+      const node = object(raw2, "menu");
+      const id2 = text(node.ListID ?? node.ID, "menu/identity");
+      const fixed = { ...node };
+      delete fixed.Icon;
+      if (node.Type !== "link")
+        delete fixed.IsHidden;
+      if (node.Type === "classes") {
+        delete fixed.Title;
+        delete fixed.list;
+      } else
+        delete fixed.DisplayName;
+      return [
+        { id: id2, type: node.Type, fixed: canonicalJson([reorder ? "" : parent, fixed]) },
+        ...entries(Array.isArray(node.list) ? node.list : [], id2)
+      ];
+    });
+  }
+  const remaining = entries(after);
+  for (const old of entries(before)) {
+    if (removed.has(old.id)) {
+      requireValue(!remaining.some(function(item) {
+        return item.id === old.id;
+      }), "AppMenuRemovalConflict", old.id);
+      continue;
+    }
+    const index = remaining.findIndex(function(item) {
+      return item.fixed === old.fixed;
+    });
+    requireValue(index >= 0, "AppMenuProtectedFields", old.id);
+    remaining.splice(index, 1);
+  }
+  requireValue(remaining.every(function(item) {
+    return item.type === "classes" || item.type === "process" || typeof item.type === "number";
+  }), "AppMenuUnsupportedAddition", "sort");
+  requireValue(canonicalJson(before) !== canonicalJson(after), "AppMenuUnchanged", "sort");
+}
+function validateAppAppearanceGuidSource(input2) {
+  const allocation = input2.appearanceAssembly?.guidAllocation;
+  if (allocation)
+    requireValue(allocation.toolName === "utils_generate_guid", "AppAppearanceGuidSource", "guidAllocation/toolName");
+}
+function appToolHash(toolName, environment = "uat") {
+  requireValue(["production", "uat"].includes(environment), "InvalidEnvironment", "environment");
+  requireValue(!Object.hasOwn(public_mcp_catalog_generated_default.renamedTools, toolName), "AppToolOutsideScope", "toolName");
+  if (toolName === "appbuilder_application_save")
+    return applicationSaveToolHash;
+  if (toolName === "appbuilder_resource_list")
+    return sha256(appResourceListToolHash);
+  const tool2 = native_app_generated_default.tools.find(function(t) {
+    return t.name === pinnedTool(toolName);
+  });
+  requireValue(tool2, "AppToolOutsideScope", "toolName");
+  return sha256(createHash4("sha256").update(tool2.description).digest("hex"));
+}
+function appExecutionArguments(input2) {
+  const fixed = checkedAppExecutionInput(input2);
+  const pub = exact(input2.publication, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  text(pub.pluginVersion, "pluginVersion");
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isAtomicNativeConnection(input2.publication) && isNativeHost(pub.host) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && input2.publication.parameters.appId === input2.target.appId, "AppPublicationBindingMismatch", "publication");
+  let prepared2;
+  if (input2.preparation.kind === "Create") {
+    exact(input2.preparation, ["kind", "input"], [], "preparation");
+    requireValue(input2.operation === "Create" && input2.objectKind === "AppRoot", "AppOperationMismatch", "preparation");
+    prepared2 = prepareAppCreate({ ...input2.preparation.input, resources: input2.resources });
+    requireValue(input2.preparation.input.info.Title === input2.target.title, "AppTargetMismatch", "title");
+  } else if (input2.preparation.kind === "Settings") {
+    exact(input2.preparation, ["kind", "input"], [], "preparation");
+    requireValue(input2.operation === "Update" && input2.objectKind === "AppRoot", "AppOperationMismatch", "preparation");
+    validateAppAppearanceGuidSource(input2.preparation.input);
+    const settings = input2.preparation.input;
+    prepared2 = prepareAppSettings({ ...settings, resources: input2.resources });
+    if (settings.category === "Menus") {
+      const patch = exact(settings.patch, [], ["sort"], "patch");
+      const before = object(settings.baseline.definition.LayoutView ?? {}, "LayoutView").sort ?? [];
+      const after = object(object(prepared2.definition, "application").LayoutView, "LayoutView").sort;
+      requireValue((!!settings.removeMenuItemIds?.length || !!settings.removeEmptyMenuGroupIds?.length || Array.isArray(patch.sort) && patch.sort.length > 0) && Array.isArray(before) && Array.isArray(after), "AppMenuPatchInvalid", "sort");
+      validateMenuUpdate(before, after, settings);
+    }
+  } else {
+    exact(input2.preparation, ["kind", "input", "baseline"], [], "preparation");
+    requireValue(input2.preparation.kind === "Resources" && input2.objectKind === "AppResource" && input2.operation === "Update", "AppOperationMismatch", "preparation");
+    prepared2 = prepareAppResources({ ...input2.preparation.input, resources: input2.resources });
+  }
+  assertJson(prepared2);
+  assertJson(input2.definition);
+  requireValue(canonicalJson(prepared2) === canonicalJson(input2.definition), "AppCandidateMismatch", "definition");
+  return fixed.preparation.kind === "Resources" ? encodeAppResources(fixed.definition, fixed.preparation.baseline, "ChangedOnly") : encodeApp(fixed.definition, fixed.preparation.kind === "Settings" ? fixed.preparation.input.baseline : void 0);
+}
+function validateAppResult(input2, requestHash, result) {
+  requireValue(result.partialReceipts.length === 0 && (!result.receipt || result.receipt.kind === "AppAcknowledgement"), "ReceiptKindMismatch", "app.receipt");
+  if (result.status !== "Succeeded")
+    return;
+  const r = result.receipt;
+  requireValue(r?.kind === "AppAcknowledgement" && result.actualStatus === 0 && r.workspaceId === input2.target.workspaceId && r.appId === input2.target.appId && r.category === input2.target.category && r.requestHash === requestHash && JSON.stringify(r.submittedIds) === JSON.stringify(submittedAppIds(input2)) && (input2.operation === "Create" ? r.data === r.applicationId : r.applicationId === input2.target.applicationId && (input2.objectKind === "AppRoot" ? r.data === r.applicationId : r.data === true)), "ReceiptTargetMismatch", "app.receipt");
+}
+export { LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, WORKFLOW_EXECUTION_BINDING, WORKFLOW_NATIVE_SAVE_BINDING, workflowSaveToolHash, APP_EXECUTION_BINDING, appToolHash, native_fields_generated_default, native_view_generated_default, listWorkflowExecutionArguments, workflowExecutionBinding, workflowExecutionArguments, appExecutionArguments, isNativeWorkflowExecutionInput, validateNativeWorkflowResult, validateWorkflowSaveResponse, validateAppResult, validateWorkflowResult, validateListWorkflowResult, isWorkflowStoreBinding, validateWorkflowSimulationObservation, validateListWorkflowSaveResponse, restoreCatalogSnapshot, restoreResourceSnapshot, isProductionAtomicSnapshotBound, assertWorkflowExecutionAuthority, isLocalWorkflowBinding, isAtomicNativeConnection, nativeViewReadTools, currentCliResourceSource, captureAppPluginPublication, workflowPrincipalFromCurrentUser, workflowPrincipalFromReads, validateStandaloneWorkflowListMappings, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, currentCliResourceCatalog, currentCliResourceSnapshot, validateAppAppearanceGuidSource, cliReleaseRoot, createResourceSnapshot, createCatalogSnapshot, decodeListWorkflowDefinition, assertCliRelease, cliObjectPlanPublication, verifyCliPreparationResources, workflowSaveContractHash, issueWorkflowExecutionAuthority, workflowNativeSaveResponse, workflowSimulationResponse, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowSaveResponse, withWorkflowDraftEditAuthority, copilotDeploymentSaveToolHash, cliReleaseStatus, isNewResourcePreparation, composeForm, loadCliRelease };

@@ -1,11 +1,12 @@
-import "./chunk-DRNITYI6-part8.js";
-import { assertJson, canonicalJson, deepFreeze, object, requireValue, sha256, contentDigest, exact, requireFixedResource, NativeJsonValueError, NativeJsonElement, NativeJsonDateTimeOffsetValue, NativeJsonDecimalValue, NativeChildRuntimeError, ordinalIgnoreCaseKey, text, int64, requireFixedResources, ProtocolError, isBuilderWhitespace, NativeDirectFormulaBuildError } from "./chunk-DRNITYI6-part2.js";
-import { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReport, prepareLocalFormReportUpdate, configureReportViews, regenerateFormSampleIds } from "./chunk-DRNITYI6-part8.js";
-import { DataReportValidationError, compileJsonSchema, dataReportControlType, prepareCompleteDataReportGraph, validateDataReportSourceSuccessors, validateCompleteDataReportGraph, compileNativeJsonSchema, getNativeSchemaLeafIssues } from "./chunk-DRNITYI6-part3.js";
-import { deserializeNativeJson, nativeFormObject, nativeFormArrayProperty, isNativeFormNull, nativeFormNodeGetString, cloneNativeFormNode, nativeFormParse, nativeFormLiteral, nativeFormArray, nativeFormDomNode, nativeFormObjectProperty, nativeFormTryString, nativeFormDomView, nativeFormImportDom, serializeNativeFormDefinition, readFormPropertyResource, prepareFormControlReplacement, resolveDataListFormField, dataListWorkflowFieldControl, validateWorkflowFormDefinition, WorkflowFormValidationError, WorkflowGraphValidationError, withSequentialApprovalLayoutIfMissing, validateWorkflowForms, validateFinalizedApprovalDefinitionStages, createWorkflowDefinitionValidationContext, NativeJsonDictionary, serializeNativeJson } from "./chunk-DRNITYI6-part6.js";
-import { DATA_REPORT_RESOURCE_REQUIREMENTS, dataReportCalculatedSourceType, validateDataReportGraphSource, createCompleteDataReportFields, validateCompleteDataReportBackingFields, createReportListInfo, filterKey } from "./chunk-DRNITYI6-part4.js";
-import { validateDataListFieldRules, FieldRulesError, validateAllLayouts } from "./chunk-DRNITYI6-part7.js";
-import { dataReportOutputLayout, WORKFLOW_VARIABLE_SCHEMA, validateWorkflowVariableRegistryIdentities, FormMutationError, hasNativeFormText, trimNativeFormText, requireFormMutation, canonicalFormControlType, formPointerSet, formPointerGet, formPointerSetNode, validateCompactControlSubtree, normalizeWorkflowAgentInputs } from "./chunk-DRNITYI6-part5.js";
+import "./chunk-POUN2SRS-part8.js";
+import { assertJson, canonicalJson, deepFreeze, object, requireValue, sha256, exact, NativeJsonValueError, ordinalIgnoreCaseKey, text, int64, ProtocolError, isBuilderWhitespace, serializeProviderJsonNode, NativeJsonParseError } from "./chunk-POUN2SRS-part1.js";
+import { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReport, prepareLocalFormReportUpdate, configureReportViews, regenerateFormSampleIds } from "./chunk-POUN2SRS-part8.js";
+import { contentDigest, requireFixedResource, NativeJsonElement, NativeJsonDateTimeOffsetValue, NativeJsonDecimalValue, NativeChildRuntimeError, requireFixedResources, getNativeSchemaLeafIssues, NativeDirectFormulaBuildError } from "./chunk-POUN2SRS-part2.js";
+import { DataReportValidationError, compileJsonSchema, dataReportControlType, DATA_REPORT_RESOURCE_REQUIREMENTS, dataReportCalculatedSourceType, validateDataReportGraphSource, prepareCompleteDataReportGraph, validateDataReportSourceSuccessors, createCompleteDataReportFields, validateCompleteDataReportBackingFields, createReportListInfo, validateCompleteDataReportGraph, compileNativeJsonSchema } from "./chunk-POUN2SRS-part3.js";
+import { deserializeNativeJson, dataReportOutputLayout, WORKFLOW_VARIABLE_SCHEMA, validateWorkflowVariableRegistryIdentities, FormMutationError, hasNativeFormText, trimNativeFormText, requireFormMutation, canonicalFormControlType, formPointerSet, formPointerGet, formPointerSetNode, validateCompactControlSubtree, normalizeWorkflowAgentInputs, NativeJsonDictionary, serializeNativeJson, NativeJsonSerializerError } from "./chunk-POUN2SRS-part5.js";
+import { validateDataListFieldRules, FieldRulesError, validateAllLayouts } from "./chunk-POUN2SRS-part7.js";
+import { filterKey, AkAgentInitializationError, cloneNativeJsonNode, writeNativeJsonNode, nativeNodeObject } from "./chunk-POUN2SRS-part4.js";
+import { nativeFormObject, nativeFormArrayProperty, isNativeFormNull, nativeFormNodeGetString, cloneNativeFormNode, nativeFormParse, nativeFormLiteral, nativeFormArray, nativeFormDomNode, nativeFormObjectProperty, nativeFormTryString, nativeFormDomView, nativeFormImportDom, serializeNativeFormDefinition, readFormPropertyResource, prepareFormControlReplacement, resolveDataListFormField, dataListWorkflowFieldControl, validateWorkflowFormDefinition, WorkflowFormValidationError, WorkflowGraphValidationError, withSequentialApprovalLayoutIfMissing, validateWorkflowForms, validateFinalizedApprovalDefinitionStages, createWorkflowDefinitionValidationContext } from "./chunk-POUN2SRS-part6.js";
 
 
 // dist/contracts/native-form-report.generated.js
@@ -415,7 +416,7 @@ var pins = {
 var native_form_report_generated_default = pins;
 
 // dist/core/domains/form-report/real-source.js
-var same14 = (a, b) => {
+var same14 = function(a, b) {
   assertJson(a);
   assertJson(b);
   return canonicalJson(a) === canonicalJson(b);
@@ -459,7 +460,7 @@ function fixedFormReportSource(resources3, metadata2) {
   const b = mcpBody(metadata2, "sourceMetadata");
   requireValue(Number.isInteger(b.AppId) && Number(b.AppId) > 0 && b.WorkflowType === 2 && typeof b.Published === "boolean" && Array.isArray(b.Forms), "ReportRealSourceBindingMismatch", "metadata");
   requireValue(b.Published, "FormReportSourceUnpublished", "metadata.Published");
-  const forms = b.Forms.map((raw3) => {
+  const forms = b.Forms.map(function(raw3) {
     const f = object(raw3, "Forms");
     return { id: f.Id, name: f.Name, type: f.Type };
   });
@@ -523,7 +524,7 @@ function validateFormReportStatusRepairResources(resources3) {
 
 // dist/core/domains/list/native-filter-literal-operands.js
 var nativeFilterLiteralOperandsErrorMessage = "This filter currently supports fixed literal right operands only. Expression operands and Formula delegation are disabled; request a fixed-value requirement instead of substituting a constant.";
-var reject = () => {
+var reject = function() {
   throw new NativeJsonValueError("ArgumentException", nativeFilterLiteralOperandsErrorMessage);
 };
 function containsTokens(value) {
@@ -552,10 +553,18 @@ function validateNativeFilterLiteralConditions(conditions) {
 }
 
 // dist/core/domains/data-report/routing.js
-var length = (s) => Math.abs(s.start.x - s.end.x) + Math.abs(s.start.y - s.end.y);
-var vertical = (s) => s.start.x === s.end.x;
-var same15 = (a, b) => a.x === b.x && a.y === b.y;
-var between = (p, a, b) => (a.x === p.x && p.x === b.x || a.y === p.y && p.y === b.y) && p.x >= Math.min(a.x, b.x) && p.x <= Math.max(a.x, b.x) && p.y >= Math.min(a.y, b.y) && p.y <= Math.max(a.y, b.y);
+var length = function(s) {
+  return Math.abs(s.start.x - s.end.x) + Math.abs(s.start.y - s.end.y);
+};
+var vertical = function(s) {
+  return s.start.x === s.end.x;
+};
+var same15 = function(a, b) {
+  return a.x === b.x && a.y === b.y;
+};
+var between = function(p, a, b) {
+  return (a.x === p.x && p.x === b.x || a.y === p.y && p.y === b.y) && p.x >= Math.min(a.x, b.x) && p.x <= Math.max(a.x, b.x) && p.y >= Math.min(a.y, b.y) && p.y <= Math.max(a.y, b.y);
+};
 function normalize2(points) {
   const result2 = [];
   for (const point of points) {
@@ -567,17 +576,35 @@ function normalize2(points) {
   }
   return result2;
 }
-var intersects = (s, b) => vertical(s) ? s.start.x > b.x && s.start.x < b.right && Math.max(s.start.y, s.end.y) > b.y && Math.min(s.start.y, s.end.y) < b.bottom : s.start.y > b.y && s.start.y < b.bottom && Math.max(s.start.x, s.end.x) > b.x && Math.min(s.start.x, s.end.x) < b.right;
-var anchor = (b, next) => next.x === b.center.x ? { x: next.x, y: next.y < b.center.y ? b.y : b.bottom } : { x: next.x < b.center.x ? b.x : b.right, y: b.center.y };
+var intersects = function(s, b) {
+  return vertical(s) ? s.start.x > b.x && s.start.x < b.right && Math.max(s.start.y, s.end.y) > b.y && Math.min(s.start.y, s.end.y) < b.bottom : s.start.y > b.y && s.start.y < b.bottom && Math.max(s.start.x, s.end.x) > b.x && Math.min(s.start.x, s.end.x) < b.right;
+};
+var anchor = function(b, next) {
+  return next.x === b.center.x ? { x: next.x, y: next.y < b.center.y ? b.y : b.bottom } : { x: next.x < b.center.x ? b.x : b.right, y: b.center.y };
+};
 function safe(source2, target6, vertices, boxes) {
-  if (vertices.some((p) => boxes.some((b) => p.x > b.x && p.x < b.right && p.y > b.y && p.y < b.bottom)))
+  if (vertices.some(function(p) {
+    return boxes.some(function(b) {
+      return p.x > b.x && p.x < b.right && p.y > b.y && p.y < b.bottom;
+    });
+  }))
     return void 0;
-  const path = [source2.center, ...vertices, target6.center], segments = path.slice(1).map((end, i) => ({ start: path[i], end })).filter((s) => length(s) > 0);
-  if (!segments.length || segments.some((s) => s.start.x !== s.end.x && s.start.y !== s.end.y))
+  const path = [source2.center, ...vertices, target6.center], segments = path.slice(1).map(function(end, i) {
+    return { start: path[i], end };
+  }).filter(function(s) {
+    return length(s) > 0;
+  });
+  if (!segments.length || segments.some(function(s) {
+    return s.start.x !== s.end.x && s.start.y !== s.end.y;
+  }))
     return void 0;
   segments[0] = { ...segments[0], start: anchor(source2, segments[0].end) };
   segments[segments.length - 1] = { ...segments.at(-1), end: anchor(target6, segments.at(-1).start) };
-  return segments.some((s) => boxes.some((b) => intersects(s, b))) ? void 0 : segments;
+  return segments.some(function(s) {
+    return boxes.some(function(b) {
+      return intersects(s, b);
+    });
+  }) ? void 0 : segments;
 }
 function native(source2, target6, fanOut, fanIn, boxes) {
   if (source2.center.x === target6.center.x || source2.center.y === target6.center.y)
@@ -620,24 +647,38 @@ function conflict(first, second) {
   return Math.max(0, Math.min(Math.max(first.start[coordinate], first.end[coordinate]), Math.max(second.start[coordinate], second.end[coordinate])) - Math.max(Math.min(first.start[coordinate], first.end[coordinate]), Math.min(second.start[coordinate], second.end[coordinate])));
 }
 function readVertices(flow) {
-  if (!Array.isArray(flow.vertices) || flow.vertices.some((p) => !p || Object.keys(p).length !== 2 || !Number.isFinite(p.x) || !Number.isFinite(p.y)))
+  if (!Array.isArray(flow.vertices) || flow.vertices.some(function(p) {
+    return !p || Object.keys(p).length !== 2 || !Number.isFinite(p.x) || !Number.isFinite(p.y);
+  }))
     return void 0;
   return flow.vertices;
 }
 function routeCompleteDataReportGraph(resource8, existingResource) {
   const nodes2 = /* @__PURE__ */ new Map();
-  for (const node2 of resource8.childshapes.filter((s) => s.stencil.id !== "SequenceFlow")) {
+  for (const node2 of resource8.childshapes.filter(function(s) {
+    return s.stencil.id !== "SequenceFlow";
+  })) {
     const { x, y } = node2.position;
     nodes2.set(node2.id, { x, y, right: x + 230, bottom: y + 66, center: { x: x + 115, y: y + 33 } });
   }
-  const boxes = [...nodes2.values()], flows = resource8.childshapes.filter((s) => s.stencil.id === "SequenceFlow");
+  const boxes = [...nodes2.values()], flows = resource8.childshapes.filter(function(s) {
+    return s.stencil.id === "SequenceFlow";
+  });
   const outgoing = /* @__PURE__ */ new Map(), incoming = /* @__PURE__ */ new Map();
   for (const flow of flows) {
     outgoing.set(flow.source.id, (outgoing.get(flow.source.id) ?? 0) + 1);
     incoming.set(flow.target.id, (incoming.get(flow.target.id) ?? 0) + 1);
   }
-  const fanOut = (id10) => outgoing.get(id10), fanIn = (id10) => incoming.get(id10);
-  const existing = new Map(existingResource?.childshapes.filter((s) => s.stencil.id === "SequenceFlow").map((s) => [s.id, s]) ?? []);
+  const fanOut = function(id10) {
+    return outgoing.get(id10);
+  }, fanIn = function(id10) {
+    return incoming.get(id10);
+  };
+  const existing = new Map(existingResource?.childshapes.filter(function(s) {
+    return s.stencil.id === "SequenceFlow";
+  }).map(function(s) {
+    return [s.id, s];
+  }) ?? []);
   const occupied = [], pending = [];
   for (const flow of flows) {
     const old = existing.get(flow.id), source2 = nodes2.get(flow.source.id), target6 = nodes2.get(flow.target.id);
@@ -657,8 +698,18 @@ function routeCompleteDataReportGraph(resource8, existingResource) {
       pending.splice(pending.indexOf(flow), 1);
     }
   }
-  const rows5 = [...new Set(boxes.flatMap((b) => [b.y - 36, b.bottom + 36]))].sort((a, b) => a - b), columns = [...new Set(boxes.flatMap((b) => [b.x - 36, b.right + 36]))].sort((a, b) => a - b);
-  for (const flow of pending.sort((a, b) => Math.abs(nodes2.get(a.target.id).x - nodes2.get(a.source.id).x) - Math.abs(nodes2.get(b.target.id).x - nodes2.get(b.source.id).x))) {
+  const rows5 = [...new Set(boxes.flatMap(function(b) {
+    return [b.y - 36, b.bottom + 36];
+  }))].sort(function(a, b) {
+    return a - b;
+  }), columns = [...new Set(boxes.flatMap(function(b) {
+    return [b.x - 36, b.right + 36];
+  }))].sort(function(a, b) {
+    return a - b;
+  });
+  for (const flow of pending.sort(function(a, b) {
+    return Math.abs(nodes2.get(a.target.id).x - nodes2.get(a.source.id).x) - Math.abs(nodes2.get(b.target.id).x - nodes2.get(b.source.id).x);
+  })) {
     const source2 = nodes2.get(flow.source.id), target6 = nodes2.get(flow.target.id);
     const verticalFirst = fanOut(flow.source.id) > 1 && source2.center.y !== target6.center.y, horizontalFirst = !verticalFirst && fanIn(flow.target.id) > 1 && source2.center.y !== target6.center.y;
     let selected, bestDirection = Infinity, bestCost = Infinity;
@@ -667,7 +718,13 @@ function routeCompleteDataReportGraph(resource8, existingResource) {
       if (!segments)
         continue;
       const direction = verticalFirst && !vertical(segments[0]) || horizontalFirst && vertical(segments[0]) ? 1 : 0;
-      const cost = segments.reduce((n, s) => n + length(s), 0) + vertices.length * 20 + segments.reduce((n, s) => n + occupied.reduce((n2, o) => n2 + conflict(s, o), 0), 0) * 1e4;
+      const cost = segments.reduce(function(n, s) {
+        return n + length(s);
+      }, 0) + vertices.length * 20 + segments.reduce(function(n, s) {
+        return n + occupied.reduce(function(n2, o) {
+          return n2 + conflict(s, o);
+        }, 0);
+      }, 0) * 1e4;
       if (direction > bestDirection || direction === bestDirection && cost >= bestCost)
         continue;
       bestDirection = direction;
@@ -682,11 +739,15 @@ function routeCompleteDataReportGraph(resource8, existingResource) {
 }
 
 // dist/core/domains/data-report/layout.js
-var fail5 = (message) => {
+var fail5 = function(message) {
   throw new DataReportValidationError(message);
 };
-var object10 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var ordinal2 = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+var object10 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var ordinal2 = function(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+};
 function text8(value, property2, owner) {
   if (!object10(value) || typeof value[property2] !== "string" || !value[property2].trim())
     return fail5("Data Report ".concat(owner, " must contain non-empty ").concat(property2, "."));
@@ -716,7 +777,9 @@ function read(root) {
   }
   if (!nodes2.length)
     fail5("Data Report graph must contain nodes.");
-  const byId = new Map(nodes2.map((n) => [n.id, n]));
+  const byId = new Map(nodes2.map(function(n) {
+    return [n.id, n];
+  }));
   for (const flow of flows) {
     if (!byId.has(flow.source))
       fail5("Sequence Flow '".concat(flow.id, "' source '").concat(flow.source, "' is not a node."));
@@ -725,13 +788,19 @@ function read(root) {
     if (flow.source === flow.target)
       fail5("Sequence Flow '".concat(flow.id, "' cannot connect a node to itself."));
   }
-  const outputs = nodes2.filter((n) => n.type === "output");
+  const outputs = nodes2.filter(function(n) {
+    return n.type === "output";
+  });
   if (outputs.length !== 1)
     fail5("Data Report graph must contain exactly one output node.");
   return { nodes: nodes2, flows, byId, output: outputs[0] };
 }
 function layout(graph) {
-  const incoming = new Map(graph.nodes.map((n) => [n.id, []])), outgoing = new Map(graph.nodes.map((n) => [n.id, []]));
+  const incoming = new Map(graph.nodes.map(function(n) {
+    return [n.id, []];
+  })), outgoing = new Map(graph.nodes.map(function(n) {
+    return [n.id, []];
+  }));
   for (const flow of graph.flows) {
     incoming.get(flow.target).push(flow.source);
     outgoing.get(flow.source).push(flow.target);
@@ -744,11 +813,23 @@ function layout(graph) {
     ancestors.add(id10);
     pending.push(...incoming.get(id10));
   }
-  const detached2 = graph.nodes.filter((n) => !ancestors.has(n.id)).map((n) => n.id);
+  const detached2 = graph.nodes.filter(function(n) {
+    return !ancestors.has(n.id);
+  }).map(function(n) {
+    return n.id;
+  });
   if (detached2.length)
     fail5("Every Data Report node must contribute to Data output. Disconnected: " + detached2.join(", "));
-  const remaining = new Map([...incoming].map(([id10, values3]) => [id10, values3.length])), ready = graph.nodes.filter((n) => remaining.get(n.id) === 0).map((n) => n.id), topological = [];
-  const compare = (a, b) => graph.byId.get(a).index - graph.byId.get(b).index || ordinal2(a, b);
+  const remaining = new Map([...incoming].map(function([id10, values3]) {
+    return [id10, values3.length];
+  })), ready = graph.nodes.filter(function(n) {
+    return remaining.get(n.id) === 0;
+  }).map(function(n) {
+    return n.id;
+  }), topological = [];
+  const compare = function(a, b) {
+    return graph.byId.get(a).index - graph.byId.get(b).index || ordinal2(a, b);
+  };
   while (ready.length) {
     ready.sort(compare);
     const id10 = ready.shift();
@@ -765,50 +846,98 @@ function layout(graph) {
   for (const id10 of [...topological].reverse()) {
     if (id10 === graph.output.id)
       continue;
-    const values3 = outgoing.get(id10).filter((target6) => distance.has(target6)).map((target6) => distance.get(target6) + 1);
+    const values3 = outgoing.get(id10).filter(function(target6) {
+      return distance.has(target6);
+    }).map(function(target6) {
+      return distance.get(target6) + 1;
+    });
     if (values3.length)
       distance.set(id10, Math.max(...values3));
   }
-  const maxDistance = Math.max(...distance.values()), rank = new Map([...distance].map(([id10, value]) => [id10, maxDistance - value])), layers = /* @__PURE__ */ new Map();
+  const maxDistance = Math.max(...distance.values()), rank = new Map([...distance].map(function([id10, value]) {
+    return [id10, maxDistance - value];
+  })), layers = /* @__PURE__ */ new Map();
   for (const node2 of graph.nodes) {
     const index2 = rank.get(node2.id);
     layers.set(index2, [...layers.get(index2) ?? [], node2]);
   }
-  const reorder = (neighbors, forward) => {
-    const indexes = [...layers.keys()].sort((a, b) => forward ? a - b : b - a), order = new Map([...layers.values()].flatMap((layer) => layer.map((node2, i) => [node2.id, i])));
+  const reorder = function(neighbors, forward) {
+    const indexes = [...layers.keys()].sort(function(a, b) {
+      return forward ? a - b : b - a;
+    }), order = new Map([...layers.values()].flatMap(function(layer) {
+      return layer.map(function(node2, i) {
+        return [node2.id, i];
+      });
+    }));
     for (const index2 of indexes) {
-      const score = (node2) => {
-        const values3 = neighbors.get(node2.id).filter((id10) => rank.get(id10) !== index2).map((id10) => order.get(id10));
-        return values3.length ? values3.reduce((a, b) => a + b, 0) / values3.length : order.get(node2.id);
+      const score = function(node2) {
+        const values3 = neighbors.get(node2.id).filter(function(id10) {
+          return rank.get(id10) !== index2;
+        }).map(function(id10) {
+          return order.get(id10);
+        });
+        return values3.length ? values3.reduce(function(a, b) {
+          return a + b;
+        }, 0) / values3.length : order.get(node2.id);
       };
-      layers.get(index2).sort((a, b) => score(a) - score(b) || order.get(a.id) - order.get(b.id) || ordinal2(a.id, b.id));
-      layers.get(index2).forEach((node2, i) => order.set(node2.id, i));
+      layers.get(index2).sort(function(a, b) {
+        return score(a) - score(b) || order.get(a.id) - order.get(b.id) || ordinal2(a.id, b.id);
+      });
+      layers.get(index2).forEach(function(node2, i) {
+        return order.set(node2.id, i);
+      });
     }
   };
   for (let sweep = 0; sweep < 2; sweep++) {
     reorder(incoming, true);
     reorder(outgoing, false);
   }
-  const maximumSize = Math.max(...[...layers.values()].map((v) => v.length)), positions = /* @__PURE__ */ new Map();
-  for (const [index2, layer] of [...layers].sort(([a], [b]) => a - b)) {
+  const maximumSize = Math.max(...[...layers.values()].map(function(v) {
+    return v.length;
+  })), positions = /* @__PURE__ */ new Map();
+  for (const [index2, layer] of [...layers].sort(function([a], [b]) {
+    return a - b;
+  })) {
     const startY = 100 + (maximumSize - layer.length) * 90;
-    layer.forEach((node2, i) => positions.set(node2.id, { x: 100 + index2 * 350, y: startY + i * 180 }));
+    layer.forEach(function(node2, i) {
+      return positions.set(node2.id, { x: 100 + index2 * 350, y: startY + i * 180 });
+    });
     if (layer.length <= 1)
       continue;
     const centerY = 100 + (maximumSize - 1) * 90;
-    const rows5 = layer.map((node2) => incoming.get(node2.id).filter((source2) => rank.get(source2) === index2 - 1).map((source2) => positions.get(source2).y).sort((a, b) => Math.abs(a - positions.get(node2.id).y) - Math.abs(b - positions.get(node2.id).y) || Math.abs(a - centerY) - Math.abs(b - centerY) || a - b)[0] ?? positions.get(node2.id).y);
-    if (rows5.some((row, i) => i > 0 && row - rows5[i - 1] < 180))
+    const rows5 = layer.map(function(node2) {
+      return incoming.get(node2.id).filter(function(source2) {
+        return rank.get(source2) === index2 - 1;
+      }).map(function(source2) {
+        return positions.get(source2).y;
+      }).sort(function(a, b) {
+        return Math.abs(a - positions.get(node2.id).y) - Math.abs(b - positions.get(node2.id).y) || Math.abs(a - centerY) - Math.abs(b - centerY) || a - b;
+      })[0] ?? positions.get(node2.id).y;
+    });
+    if (rows5.some(function(row, i) {
+      return i > 0 && row - rows5[i - 1] < 180;
+    }))
       continue;
-    layer.forEach((node2, i) => positions.set(node2.id, { ...positions.get(node2.id), y: rows5[i] }));
+    layer.forEach(function(node2, i) {
+      return positions.set(node2.id, { ...positions.get(node2.id), y: rows5[i] });
+    });
   }
   return positions;
 }
 function sameTopology(current, existing) {
-  if (current.nodes.length !== existing.nodes.length || current.flows.length !== existing.flows.length || current.nodes.some((n) => existing.byId.get(n.id)?.type !== n.type))
+  if (current.nodes.length !== existing.nodes.length || current.flows.length !== existing.flows.length || current.nodes.some(function(n) {
+    return existing.byId.get(n.id)?.type !== n.type;
+  }))
     return false;
-  const keys = (graph) => graph.flows.map((f) => f.source + "\0" + f.target).sort(ordinal2);
+  const keys = function(graph) {
+    return graph.flows.map(function(f) {
+      return f.source + "\0" + f.target;
+    }).sort(ordinal2);
+  };
   const existingKeys = keys(existing);
-  return keys(current).every((key2, i) => key2 === existingKeys[i]);
+  return keys(current).every(function(key2, i) {
+    return key2 === existingKeys[i];
+  });
 }
 function layoutCompleteDataReportGraph(input2, existingResource) {
   if (!object10(input2))
@@ -816,7 +945,9 @@ function layoutCompleteDataReportGraph(input2, existingResource) {
   const resource8 = structuredClone(input2);
   resource8.lineType ??= "rounded";
   const graph = read(resource8);
-  for (const node2 of graph.nodes.filter((n) => n.type === "input"))
+  for (const node2 of graph.nodes.filter(function(n) {
+    return n.type === "input";
+  }))
     if (Array.isArray(node2.shape.properties?.fields)) {
       for (const field3 of node2.shape.properties.fields)
         if (object10(field3) && typeof field3.id === "string" && field3.id.trim())
@@ -835,7 +966,11 @@ function layoutCompleteDataReportGraph(input2, existingResource) {
       const existing = read(parsed);
       preserve = sameTopology(graph, existing);
       if (preserve) {
-        positions = new Map(existing.nodes.filter((n) => n.shape.position && Number.isFinite(n.shape.position.x) && Number.isFinite(n.shape.position.y)).map((n) => [n.id, n.shape.position]));
+        positions = new Map(existing.nodes.filter(function(n) {
+          return n.shape.position && Number.isFinite(n.shape.position.x) && Number.isFinite(n.shape.position.y);
+        }).map(function(n) {
+          return [n.id, n.shape.position];
+        }));
         if (positions.size === graph.nodes.length)
           preservedRoot = parsed;
       }
@@ -854,9 +989,15 @@ var boolean = { kind: "boolean" };
 var int32 = { kind: "int32" };
 var element = { kind: "json-element" };
 var nullableElement = { kind: "json-element", nullable: true };
-var object11 = (name, members2) => ({ kind: "object", name: "Akmii.AIBuilder.Engine.HostServices." + name, constructorParameters: true, members: members2 });
-var member2 = (name, type2) => ({ name, type: type2 });
-var array2 = (element14) => ({ kind: "array", element: element14 });
+var object11 = function(name, members2) {
+  return { kind: "object", name: "Akmii.AIBuilder.Engine.HostServices." + name, constructorParameters: true, members: members2 };
+};
+var member2 = function(name, type2) {
+  return { name, type: type2 };
+};
+var array2 = function(element14) {
+  return { kind: "array", element: element14 };
+};
 var field2 = object11("DataListFieldMetadata", [
   member2("FieldID", string5),
   member2("FieldName", string5),
@@ -931,8 +1072,10 @@ function normalizeFieldRules(value) {
   let rules2 = normalizeNativeDataListFieldRules(value.Rules);
   return Object.defineProperty({ ...value }, "Rules", {
     enumerable: true,
-    get: () => rules2,
-    set: (next) => {
+    get: function() {
+      return rules2;
+    },
+    set: function(next) {
       rules2 = normalizeNativeDataListFieldRules(next);
     }
   });
@@ -994,13 +1137,17 @@ var nativeDataListInfoDefinitionJsonType = {
 // dist/core/domains/list/native-context-frame.js
 var string6 = { kind: "string" };
 var int322 = { kind: "int32" };
-var array3 = (element14) => ({ kind: "array", element: element14 });
-var object12 = (name, members2, constructorParameters = false) => ({
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Context." + name,
-  members: members2,
-  constructorParameters
-});
+var array3 = function(element14) {
+  return { kind: "array", element: element14 };
+};
+var object12 = function(name, members2, constructorParameters = false) {
+  return {
+    kind: "object",
+    name: "Akmii.AIBuilder.Engine.Context." + name,
+    members: members2,
+    constructorParameters
+  };
+};
 var form2 = object12("AIDataListFormContextReference", [
   { name: "LayoutId", jsonName: "layoutId", type: string6 },
   { name: "Title", jsonName: "title", type: string6 }
@@ -1107,16 +1254,20 @@ function createNativeDataListNotificationReference(value) {
 function nativeListAgentFrameFromDefinition(definition) {
   if (definition == null)
     throw new NativeChildRuntimeError("ArgumentNullException", "Value cannot be null. (Parameter 'definition')", null, "definition");
-  const notificationsByCategory = lookup(definition.Notifications, (value) => nativeListObject(value).CategoryID);
-  const mappingsByKey = lookup(definition.ListFlowMappings, (value) => nativeListObject(value).DefKey);
+  const notificationsByCategory = lookup(definition.Notifications, function(value) {
+    return nativeListObject(value).CategoryID;
+  });
+  const mappingsByKey = lookup(definition.ListFlowMappings, function(value) {
+    return nativeListObject(value).DefKey;
+  });
   let frame2 = {
     ListInfo: definition.ListInfo,
     Fields: definition.Fields,
-    Notifications: [...mapNativeListSequence(filterSequence(definition.Notifications, (value) => {
+    Notifications: [...mapNativeListSequence(filterSequence(definition.Notifications, function(value) {
       const category4 = nativeListObject(value).CategoryID;
       return category4 === null || category4 === 0n;
     }), createNativeDataListNotificationReference)],
-    Workflows: [...mapNativeListSequence(definition.Workflows, (value) => {
+    Workflows: [...mapNativeListSequence(definition.Workflows, function(value) {
       const workflow4 = nativeListObject(value), mappings = mappingsByKey.get(workflow4.Key) ?? [];
       const triggers = (function* () {
         for (const mapping2 of mappings)
@@ -1127,18 +1278,20 @@ function nativeListAgentFrameFromDefinition(definition) {
         Key: workflow4.Key,
         Name: workflow4.Name,
         Triggers: [...mapNativeListSequence(triggers, createNativeDataListNotificationReference)],
-        MappingIds: mappings.map((mapping2) => nativeListObject(mapping2).ID.toString())
+        MappingIds: mappings.map(function(mapping2) {
+          return nativeListObject(mapping2).ID.toString();
+        })
       };
     })],
-    Forms: [...mapNativeListSequence(definition.Forms, (value) => {
+    Forms: [...mapNativeListSequence(definition.Forms, function(value) {
       const form3 = nativeListObject(value);
       return { LayoutId: form3.LayoutId, Title: form3.Title };
     })],
-    Views: [...mapNativeListSequence(definition.Layouts, (value) => {
+    Views: [...mapNativeListSequence(definition.Layouts, function(value) {
       const view3 = nativeListObject(value);
       return { LayoutId: view3.LayoutId, Title: view3.Title };
     })],
-    PublicForms: [...mapNativeListSequence(definition.PublicForms, (value) => {
+    PublicForms: [...mapNativeListSequence(definition.PublicForms, function(value) {
       const form3 = nativeListObject(value);
       return { Id: form3.ID.toString(), Name: form3.Name };
     })]
@@ -1148,22 +1301,30 @@ function nativeListAgentFrameFromDefinition(definition) {
   if (index2 !== null)
     frame2 = {
       ...frame2,
-      Forms: distinctNativeListSequence(nativeListEnumerable(frame2.Forms), mapNativeListSequence(index2.Forms, (value) => {
+      Forms: distinctNativeListSequence(nativeListEnumerable(frame2.Forms), mapNativeListSequence(index2.Forms, function(value) {
         const item3 = nativeListObject(value);
         return { LayoutId: item3.LayoutId, Title: item3.Title };
-      }), (value) => nativeListObject(value).LayoutId),
-      Views: distinctNativeListSequence(nativeListEnumerable(frame2.Views), mapNativeListSequence(index2.Views, (value) => {
+      }), function(value) {
+        return nativeListObject(value).LayoutId;
+      }),
+      Views: distinctNativeListSequence(nativeListEnumerable(frame2.Views), mapNativeListSequence(index2.Views, function(value) {
         const item3 = nativeListObject(value);
         return { LayoutId: item3.LayoutId, Title: item3.Title };
-      }), (value) => nativeListObject(value).LayoutId),
-      PublicForms: distinctNativeListSequence(nativeListEnumerable(frame2.PublicForms), mapNativeListSequence(index2.PublicForms, (value) => {
+      }), function(value) {
+        return nativeListObject(value).LayoutId;
+      }),
+      PublicForms: distinctNativeListSequence(nativeListEnumerable(frame2.PublicForms), mapNativeListSequence(index2.PublicForms, function(value) {
         const item3 = nativeListObject(value);
         return { Id: item3.PublicFormId, Name: item3.Name };
-      }), (value) => nativeListObject(value).Id),
-      Workflows: distinctNativeListSequence(nativeListEnumerable(frame2.Workflows), mapNativeListSequence(index2.Workflows, (value) => {
+      }), function(value) {
+        return nativeListObject(value).Id;
+      }),
+      Workflows: distinctNativeListSequence(nativeListEnumerable(frame2.Workflows), mapNativeListSequence(index2.Workflows, function(value) {
         const item3 = nativeListObject(value);
         return { Id: item3.WorkflowId, Key: item3.WorkflowKey ?? "", Name: item3.Title, Triggers: [], MappingIds: [item3.MappingId] };
-      }), (value) => nativeListObject(value).Key)
+      }), function(value) {
+        return nativeListObject(value).Key;
+      })
     };
   return frame2;
 }
@@ -1182,8 +1343,12 @@ function concatNativeListSequence(first, second) {
 var nativeDataReportSetDefinitionInputSchema = '{\n  "type":"object","additionalProperties":false,\n  "required":["name","description","schedule","resource"],\n  "properties":{\n    "name":{"type":"string","minLength":1,"pattern":"\\\\S"},\n    "description":{"type":"string"},\n    "schedule":{\n      "description":"All refresh settings, including notify, belong inside this object. Example: {\\"times\\":[\\"9:00AM\\"],\\"frequency\\":{\\"type\\":1,\\"value\\":[]},\\"notify\\":{\\"admin\\":true,\\"others\\":[]}}. Never put notify beside schedule.",\n      "type":"object","additionalProperties":false,\n      "required":["times","frequency","notify"],\n      "properties":{\n        "refresh":{"type":"boolean","description":"Automatic refresh switch; false retains the configured times and frequency. Omission preserves the legacy enabled default."},\n        "timeZone":{"type":"string","minLength":1,"pattern":"\\\\S","description":"Explicit refresh timezone Windows or IANA ID. Omit to retain the existing timezone or default to the merchant timezone on creation."},\n        "times":{\n          "type":"array","minItems":1,"uniqueItems":true,\n          "items":{"type":"string","pattern":"^(?:0?[1-9]|1[0-2]):[0-5][0-9](?:AM|PM)$"}\n        },\n        "frequency":{\n          "type":"object","additionalProperties":false,\n          "required":["type","value"],\n          "properties":{\n            "type":{"type":"integer","enum":[1,2]},\n            "value":{\n              "type":"array","uniqueItems":true,\n              "items":{"type":"string","enum":["0","1","2","3","4","5","6"]}\n            }\n          },\n          "allOf":[\n            {"if":{"properties":{"type":{"const":1}},"required":["type"]},"then":{"properties":{"value":{"maxItems":0}}}},\n            {"if":{"properties":{"type":{"const":2}},"required":["type"]},"then":{"properties":{"value":{"minItems":1}}}}\n          ]\n        },\n        "notify":{\n          "type":"object","additionalProperties":false,\n          "required":["admin","others"],\n          "properties":{\n            "admin":{"type":"boolean"},\n            "others":{\n              "type":"array","uniqueItems":true,\n              "items":{"type":"string","pattern":"^[0-9]+$"}\n            }\n          }\n        }\n      }\n    },\n    "resource":{"type":"object","description":"Complete logical Data Report Resource with exactly childshapes and lineType=rounded. Omit node position, SequenceFlow vertices and Data Source field source: the Tool deterministically derives persisted coordinates, obstacle-aware connector bends and Data Source self-lineage. Never pass generic nodes, edges, or flows properties. Pass an object, not a JSON string."}\n  }\n}';
 
 // dist/core/domains/data-report/schedule.js
-var object13 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var nonempty6 = (value) => typeof value === "string" && value.trim() ? value.trim() : void 0;
+var object13 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var nonempty6 = function(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+};
 var DATA_REPORT_TIMEZONE_RESOURCE = ["timezone/timezone.json", "Timezone"];
 function timeZoneQuery(configured) {
   let value = configured, direct2;
@@ -1211,7 +1376,9 @@ function timeZoneQuery(configured) {
 function scheduleInput(input2, runContext, inputSchema, preservedTimeZone) {
   const validation2 = compileJsonSchema(inputSchema).evaluate(input2);
   if (!validation2.valid)
-    return { valid: false, error: "Invalid schedule: times, frequency and notify must be inside schedule; notify must contain admin (Boolean) and others (user ID array), not be a top-level argument. " + [...new Set(validation2.issues.map((issue3) => "schedule".concat(issue3.path, ": ").concat(issue3.message)))].slice(0, 10).join("; ") };
+    return { valid: false, error: "Invalid schedule: times, frequency and notify must be inside schedule; notify must contain admin (Boolean) and others (user ID array), not be a top-level argument. " + [...new Set(validation2.issues.map(function(issue3) {
+      return "schedule".concat(issue3.path, ": ").concat(issue3.message);
+    }))].slice(0, 10).join("; ") };
   const schedule = input2;
   const configured = schedule.timeZone ?? preservedTimeZone ?? runContext.timeZone;
   if (configured === void 0)
@@ -1224,17 +1391,19 @@ function convertSchedule(schedule, zone) {
     return zone;
   if (!zone.persistedTimeZone.trim() || !Number.isInteger(zone.baseUtcOffsetSeconds))
     throw new Error("The timezone resolver returned invalid canonical facts.");
-  const normalizedTimes = schedule.times.map((value) => {
+  const normalizedTimes = schedule.times.map(function(value) {
     const match = /^(0?[1-9]|1[0-2]):([0-5][0-9])(AM|PM)$/.exec(value);
     if (!match)
       throw new Error("Refresh time '".concat(value, "' must use h:mmAM/PM format."));
     return Number(match[1]) + ":" + match[2] + match[3];
   });
-  const scheduleTimes = normalizedTimes.map((value) => {
+  const scheduleTimes = normalizedTimes.map(function(value) {
     const match = /^(\d+):(\d+)(AM|PM)$/.exec(value);
     const local = (Number(match[1]) % 12 + (match[3] === "PM" ? 12 : 0)) * 3600 + Number(match[2]) * 60;
     const utc = ((local - zone.baseUtcOffsetSeconds) % 86400 + 86400) % 86400;
-    return [Math.floor(utc / 3600), Math.floor(utc / 60) % 60, utc % 60].map((v) => String(v).padStart(2, "0")).join(":");
+    return [Math.floor(utc / 3600), Math.floor(utc / 60) % 60, utc % 60].map(function(v) {
+      return String(v).padStart(2, "0");
+    }).join(":");
   });
   return { valid: true, schedules: {
     Refresh: schedule.refresh ?? true,
@@ -1252,10 +1421,20 @@ function prepareCatalogDataReportSchedule(input2, merchantTimeZone, resources3) 
   const entries2 = JSON.parse(requireFixedResource(resources3, ...DATA_REPORT_TIMEZONE_RESOURCE).content);
   if (!Array.isArray(entries2))
     return { valid: false, error: "Invalid Data Report timezone catalog." };
-  const identifiers = [checked.query.backend, checked.query.frontend, checked.query.direct].filter((value) => value !== void 0);
-  const matches6 = identifiers.map((id10) => entries2.filter((entry) => object13(entry) && [entry.be, entry.fe].some((alias2) => typeof alias2 === "string" && ordinalIgnoreCaseKey(alias2) === ordinalIgnoreCaseKey(id10))));
+  const identifiers = [checked.query.backend, checked.query.frontend, checked.query.direct].filter(function(value) {
+    return value !== void 0;
+  });
+  const matches6 = identifiers.map(function(id10) {
+    return entries2.filter(function(entry) {
+      return object13(entry) && [entry.be, entry.fe].some(function(alias2) {
+        return typeof alias2 === "string" && ordinalIgnoreCaseKey(alias2) === ordinalIgnoreCaseKey(id10);
+      });
+    });
+  });
   const zone = matches6[0]?.[0];
-  if (!zone || matches6.some((rows5) => rows5.length !== 1 || rows5[0] !== zone) || !nonempty6(zone.be))
+  if (!zone || matches6.some(function(rows5) {
+    return rows5.length !== 1 || rows5[0] !== zone;
+  }) || !nonempty6(zone.be))
     return { valid: false, error: "Data Report timeZone is unknown, ambiguous or inconsistent in the current timezone catalog: " + identifiers.join(", ") };
   const offset = /^\(UTC(?:([+-])(\d{2}):([0-5]\d))?\)/.exec(typeof zone.name === "string" ? zone.name : "");
   if (!offset || Number(offset[2] ?? 0) > 14)
@@ -1274,7 +1453,9 @@ function inactiveReportSchedule() {
     Notify: { Admin: false, EnableOther: false, Others: [] }
   }, ScheduleTimes: ["00:00:00"] };
 }
-var fieldRulesPath = (type2) => "schemas/datalist/field/".concat(type2, "/schema.json");
+var fieldRulesPath = function(type2) {
+  return "schemas/datalist/field/".concat(type2, "/schema.json");
+};
 function dataReportGraphSaveRequirements(input2) {
   assertJson(input2);
   const shared = ["target", "name", "description", "graph", "sources", "fieldIds"];
@@ -1289,7 +1470,9 @@ function dataReportGraphSaveRequirements(input2) {
     requireValue(typeof stencil3.id === "string", "InvalidDataReportGraph", "stencil/id");
     if (!Array.isArray(properties2.fields))
       continue;
-    if (stencil3.id === "input" && properties2.fields.some((field3) => object(field3, "field").type === "datepicker")) {
+    if (stencil3.id === "input" && properties2.fields.some(function(field3) {
+      return object(field3, "field").type === "datepicker";
+    })) {
       fieldTypes.add("datepicker");
     }
     if (stencil3.id !== "map")
@@ -1306,7 +1489,9 @@ function dataReportGraphSaveRequirements(input2) {
       fieldTypes.add(resultType);
     }
   }
-  return [...DATA_REPORT_RESOURCE_REQUIREMENTS, DATA_REPORT_TIMEZONE_RESOURCE, ...[...fieldTypes].sort().map((type2) => [fieldRulesPath(type2), "Schema"])];
+  return [...DATA_REPORT_RESOURCE_REQUIREMENTS, DATA_REPORT_TIMEZONE_RESOURCE, ...[...fieldTypes].sort().map(function(type2) {
+    return [fieldRulesPath(type2), "Schema"];
+  })];
 }
 function claim(occupied, id10, prefix4) {
   if (prefix4)
@@ -1340,7 +1525,9 @@ function bindGraphSources(resource8, sources2, occupied) {
       const source2 = sources2.get(text(properties2.listId, "listId"));
       requireValue(source2 && properties2.listSetId === source2.listSetId && properties2.appId === source2.appId, "DataReportGraphSourceMismatch", shape2.id);
       usedSources.add(source2.listId);
-      const metadata2 = new Map(source2.fields.map((field3) => [field3.FieldName, field3]));
+      const metadata2 = new Map(source2.fields.map(function(field3) {
+        return [field3.FieldName, field3];
+      }));
       for (const field3 of properties2.fields ?? []) {
         const original = metadata2.get(text(field3.fieldName, "fieldName"));
         requireValue(original && (dataReportCalculatedSourceType(original)?.controlType ?? original.Type) === field3.type, "DataReportGraphSourceFieldMismatch", shape2.id + "/" + field3.id);
@@ -1420,7 +1607,7 @@ function prepareDataReportGraphSaveDefinition(input2, resources3) {
     }
   }
   let next = 0;
-  const fields2 = createCompleteDataReportFields(() => {
+  const fields2 = createCompleteDataReportFields(function() {
     const id10 = input2.fieldIds[next++];
     requireValue(id10, "DataReportGraphMissingBackingFieldId", "fieldIds");
     return id10;
@@ -1428,9 +1615,15 @@ function prepareDataReportGraphSaveDefinition(input2, resources3) {
   requireValue(next === input2.fieldIds.length, "DataReportGraphUnusedBackingFieldId", "fieldIds");
   const preservedRules = /* @__PURE__ */ new Set();
   if (validated) {
-    const before = new Map(validated.outputFields.map((field3) => [field3.id, canonicalJson(field3.rules)]));
-    const after = new Map(prepared.graph.outputFields.map((field3) => [field3.id, canonicalJson(field3.rules)]));
-    const retained = new Map(fields2.map((field3) => [field3.FieldID, field3]));
+    const before = new Map(validated.outputFields.map(function(field3) {
+      return [field3.id, canonicalJson(field3.rules)];
+    }));
+    const after = new Map(prepared.graph.outputFields.map(function(field3) {
+      return [field3.id, canonicalJson(field3.rules)];
+    }));
+    const retained = new Map(fields2.map(function(field3) {
+      return [field3.FieldID, field3];
+    }));
     for (const original of validated.definition.fields) {
       const field3 = retained.get(original.FieldID);
       requireValue(field3 && field3.FieldName === original.FieldName && field3.FieldIndex === original.FieldIndex && field3.InternalName === original.InternalName && field3.Type === original.Type && field3.FieldType === original.FieldType, "DataReportGraphBackingFieldChangeUnsupported", original.InternalName);
@@ -1465,7 +1658,9 @@ function prepareDataReportGraphSaveDefinition(input2, resources3) {
   if (input2.views !== void 0) {
     requireValue(Array.isArray(input2.views), "ReportViewEditRequired", "views");
     for (const edit of input2.views)
-      if (!views2.some((v) => v.LayoutID === edit.viewId))
+      if (!views2.some(function(v) {
+        return v.LayoutID === edit.viewId;
+      }))
         claim(occupied, int64(edit.viewId));
     configureReportViews(views2, fields2, input2.views, 64);
   }
@@ -1502,9 +1697,13 @@ function validateGraphSaveBaseline(baseline, target6, sources2, occupied, resour
   exact(baseline, ["target", "proof", "sourceSchemaHashes", "definition", "carrier"], ["sources"], "baseline");
   object(baseline.carrier, "baseline/carrier");
   const baselineTarget = exact(baseline.target, ["applicationId", "listSetId", "reportId"], [], "baseline/target");
-  requireValue(baseline.proof === "OfflineFixture" && Object.entries(target6).every(([key2, value]) => baselineTarget[key2] === value), "DataReportGraphBaselineTargetMismatch", "baseline/target");
+  requireValue(baseline.proof === "OfflineFixture" && Object.entries(target6).every(function([key2, value]) {
+    return baselineTarget[key2] === value;
+  }), "DataReportGraphBaselineTargetMismatch", "baseline/target");
   const baselineSources = /* @__PURE__ */ new Map();
-  const priorSources = baseline.sources === void 0 ? sources2 : new Map(baseline.sources.map((source2) => [source2.listId, source2]));
+  const priorSources = baseline.sources === void 0 ? sources2 : new Map(baseline.sources.map(function(source2) {
+    return [source2.listId, source2];
+  }));
   requireValue(baseline.sources === void 0 || baseline.sources.length === priorSources.size, "DataReportGraphSourceMismatch", "baseline/sources");
   for (const [id10, hash] of Object.entries(object(baseline.sourceSchemaHashes, "baseline/sourceSchemaHashes"))) {
     const source2 = priorSources.get(id10), retained = sources2.get(id10);
@@ -1536,7 +1735,9 @@ function validateGraphSaveBaseline(baseline, target6, sources2, occupied, resour
 // dist/core/domains/workflow/form-copy.js
 function visitControls(root, visit) {
   if (Array.isArray(root))
-    return root.some((child2) => visitControls(child2, visit));
+    return root.some(function(child2) {
+      return visitControls(child2, visit);
+    });
   if (root === null || typeof root !== "object")
     return false;
   const control = object(root, "control");
@@ -1550,14 +1751,18 @@ function removeRequestSubmitAction(definition) {
   if (typeof actionId !== "string")
     return;
   delete formAction.onSubmit;
-  if (!actionId.trim() || Object.values(formAction).some((value) => value === actionId))
+  if (!actionId.trim() || Object.values(formAction).some(function(value) {
+    return value === actionId;
+  }))
     return;
-  const referenced = visitControls(definition.children, (control) => {
+  const referenced = visitControls(definition.children, function(control) {
     const attrs = control.attrs;
     if (attrs === null || typeof attrs !== "object" || Array.isArray(attrs))
       return false;
     const attributes4 = object(attrs, "attrs");
-    return ["control_event_rule", "input_change_action", "control_action"].some((key2) => attributes4[key2] === actionId);
+    return ["control_event_rule", "input_change_action", "control_action"].some(function(key2) {
+      return attributes4[key2] === actionId;
+    });
   });
   if (referenced || !Array.isArray(definition.actions))
     return;
@@ -1585,7 +1790,7 @@ function copyWorkflowForm(source2, formName, formType, newFormId, isRequestForm 
   definition.pagetype = formType;
   if (isRequestForm) {
     removeRequestSubmitAction(definition);
-    visitControls(definition.children, (control) => {
+    visitControls(definition.children, function(control) {
       control.readonly = true;
       return false;
     });
@@ -1628,7 +1833,7 @@ function allowed(field3) {
   return [0, 5, 3, 2, 4, 1, 6, 7];
 }
 function configureRowColors(layout2, colors, fields2, listType, layouts, generatedIds = []) {
-  const fail7 = (message) => {
+  const fail7 = function(message) {
     throw new ProtocolError("RowColorRejected", message);
   };
   if (!Array.isArray(colors))
@@ -1637,7 +1842,7 @@ function configureRowColors(layout2, colors, fields2, listType, layouts, generat
     fail7("Calendar (Type 100) and Timeline (Type 102) use DefaultColor, ColorClass, and ColorClassSetting instead of rowColor.");
   const ids = /* @__PURE__ */ new Set();
   let allocated = 0;
-  const rows5 = colors.map((raw3) => {
+  const rows5 = colors.map(function(raw3) {
     const c = object(raw3, "rowColors");
     const color2 = typeof c.color === "string" ? c.color.trim() : "";
     if (!color2)
@@ -1656,11 +1861,13 @@ function configureRowColors(layout2, colors, fields2, listType, layouts, generat
     if (ids.has(normalized2))
       fail7("rowColors[].id values must be unique UUIDs. (Parameter 'rowColors')");
     ids.add(normalized2);
-    const rules2 = c.conditions.map((raw4) => {
+    const rules2 = c.conditions.map(function(raw4) {
       const r = object(raw4, "condition"), name = typeof r.fieldName === "string" ? r.fieldName.trim() : "";
       if (!name)
         fail7("rowColors[].conditions[].fieldName is required. (Parameter 'rowColors[].conditions[].fieldName')");
-      const found = fields2.filter((f2) => f2.FieldName === name);
+      const found = fields2.filter(function(f2) {
+        return f2.FieldName === name;
+      });
       if (found.length !== 1)
         fail7("Row-color condition references unknown FieldName '".concat(name, "'."));
       const f = found[0];
@@ -1669,7 +1876,9 @@ function configureRowColors(layout2, colors, fields2, listType, layouts, generat
         fail7("rowColors[].conditions[].compare must be an integer.");
       const permitted = allowed(f);
       if (!permitted.includes(compare))
-        fail7("Compare ".concat(compare, " is not supported for field '").concat(f.FieldName, "' of Type '").concat(f.Type, "'. Allowed comparisons: ").concat(permitted.sort((a, b) => a - b).join(", "), "."));
+        fail7("Compare ".concat(compare, " is not supported for field '").concat(f.FieldName, "' of Type '").concat(f.Type, "'. Allowed comparisons: ").concat(permitted.sort(function(a, b) {
+          return a - b;
+        }).join(", "), "."));
       const omit = [6, 7, 11, 12].includes(compare), has = r.value != null;
       if (omit && has)
         fail7("Compare ".concat(compare, " for field '").concat(f.FieldName, "' must omit value."));
@@ -1686,7 +1895,9 @@ function configureRowColors(layout2, colors, fields2, listType, layouts, generat
   for (const key2 of ["Read", "Ext2", "Ext3"])
     if (result2[key2] == null)
       delete result2[key2];
-  validateAllLayouts([...layouts.filter((l) => l.LayoutID !== result2.LayoutID), result2], listType, false);
+  validateAllLayouts([...layouts.filter(function(l) {
+    return l.LayoutID !== result2.LayoutID;
+  }), result2], listType, false);
   return result2;
 }
 
@@ -1757,7 +1968,9 @@ async function validateCustomCode(codeType, code, compiler) {
     return { valid: false, diagnostics, compiledCode: null, compilerVersion: "not-run" };
   const compilation = await compiler.compile(codeType, code, fileName);
   diagnostics.push(...compilation.diagnostics);
-  return { valid: compilation.success && diagnostics.every((d) => d.severity !== "error"), diagnostics, compiledCode: compilation.compiledCode, compilerVersion: compilation.compilerVersion };
+  return { valid: compilation.success && diagnostics.every(function(d) {
+    return d.severity !== "error";
+  }), diagnostics, compiledCode: compilation.compiledCode, compilerVersion: compilation.compilerVersion };
 }
 
 // dist/core/domains/workflow/initialization.js
@@ -1766,7 +1979,9 @@ function initializeWorkflowDefinition(input2, resources3) {
   const { workflow: workflow4, variables: variables6 } = input2;
   exact(workflow4, ["key", "name", "description", "workflowType"], [], "workflow");
   assertJson(variables6);
-  const length2 = (value) => typeof value === "string" ? [...value].length : -1;
+  const length2 = function(value) {
+    return typeof value === "string" ? [...value].length : -1;
+  };
   requireValue(typeof workflow4.key === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$/.test(workflow4.key), "workflow_initialization_invalid", "workflow.key");
   requireValue(length2(workflow4.name) >= 1 && length2(workflow4.name) <= 200, "workflow_initialization_invalid", "workflow.name");
   requireValue(length2(workflow4.description) >= 0 && length2(workflow4.description) <= 2e3, "workflow_initialization_invalid", "workflow.description");
@@ -1826,7 +2041,9 @@ function defaultSample(type2, resources3, context3) {
     requireData(false, "Toggle default sample must contain a toggle-panel template.");
   }
   const path = "samples/control/".concat(type2, "/default.json");
-  requireNative(resources3.some((resource8) => resource8.relativePath === path), "InvalidOperationException", "Required control resource '".concat(path, "' was not found."));
+  requireNative(resources3.some(function(resource8) {
+    return resource8.relativePath === path;
+  }), "InvalidOperationException", "Required control resource '".concat(path, "' was not found."));
   const json6 = requireFixedResource(resources3, path, "Sample").content;
   const raw3 = context3 === void 0 ? new NativeJsonElement(json6) : nativeFormParse(json6, context3);
   requireData(!isNativeFormNull(raw3), "Default sample '".concat(path, "' must be a JSON object."));
@@ -1850,7 +2067,9 @@ function regenerate(node2, nextId) {
   if (!children3)
     return node2;
   if (!nativeFormDomNode(children3))
-    return children3.map((child2) => regenerate(child2, nextId));
+    return children3.map(function(child2) {
+      return regenerate(child2, nextId);
+    });
   for (const child2 of children3)
     regenerate(child2, nextId);
   return children3;
@@ -1872,7 +2091,7 @@ function initializeNativeFormControlWithIdAllocator(controlType2, resources3, ne
 }
 function initializeControl(controlType2, resources3, nextId, runContext, replacementControlId, context3) {
   const literal2 = nativeFormLiteral;
-  const fields2 = (items) => {
+  const fields2 = function(items) {
     const value = new Map(items);
     return context3 === void 0 ? value : object14(nativeFormDomView(nativeFormImportDom(value, context3)));
   };
@@ -1880,7 +2099,9 @@ function initializeControl(controlType2, resources3, nextId, runContext, replace
   if (replacementControlId == null && controlType2 === "table-v2") {
     control = fields2([["id", literal2(nextId())], ["type", literal2(controlType2)], ["label", literal2("Table")], ["attrs", fields2([])], ["children", []]]);
   } else if (replacementControlId == null && controlType2 === "kanban") {
-    const region = (type2) => fields2([["id", literal2(nextId())], ["type", literal2(type2)], ["attrs", fields2([])], ["children", []]]);
+    const region = function(type2) {
+      return fields2([["id", literal2(nextId())], ["type", literal2(type2)], ["attrs", fields2([])], ["children", []]]);
+    };
     control = fields2([
       ["id", literal2(nextId())],
       ["type", literal2(controlType2)],
@@ -1919,7 +2140,9 @@ function initializeControl(controlType2, resources3, nextId, runContext, replace
   return new NativeJsonElement(serializeNativeFormDefinition(control), { maxDepth: 224 });
 }
 function initializeFormControlWithIdAllocator(controlType2, resources3, nextId, runContext = {}, replacementControlId) {
-  const context3 = new Map(Object.entries(runContext).map(([key2, value]) => [key2, new NativeJsonElement(JSON.stringify(value))]));
+  const context3 = new Map(Object.entries(runContext).map(function([key2, value]) {
+    return [key2, new NativeJsonElement(JSON.stringify(value))];
+  }));
   const initialized = initializeNativeFormControlWithIdAllocator(controlType2, resources3, nextId, context3, replacementControlId);
   return readFormPropertyResource(initialized.getRawText()).value;
 }
@@ -1931,7 +2154,9 @@ var nativeWorkflowIdentityContextJsonType = {
   kind: "object",
   name: ns2 + "WorkflowIdentityContext",
   constructorParameters: true,
-  members: ["Id", "Name", "Type"].map((name) => ({ name, type: string7 }))
+  members: ["Id", "Name", "Type"].map(function(name) {
+    return { name, type: string7 };
+  })
 };
 var nativeWorkflowControlSchemaContextJsonType = {
   kind: "object",
@@ -1960,7 +2185,9 @@ var nativeControlExpressionArtifactJsonType = {
 };
 
 // dist/core/domains/form/control-query.js
-var record26 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var record26 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 function requiredString2(control, property2) {
   const value = control[property2];
   requireFormMutation(hasNativeFormText(value), "Form object must contain a non-empty ".concat(property2, "."));
@@ -1969,7 +2196,7 @@ function requiredString2(control, property2) {
 function children2(control) {
   if (!Array.isArray(control.children))
     return [];
-  return control.children.map((child2) => {
+  return control.children.map(function(child2) {
     requireFormMutation(record26(child2), "Control '".concat(requiredString2(control, "id"), "' contains a non-object child."));
     return child2;
   });
@@ -1983,18 +2210,26 @@ function projectFormControlSummary(control, recursive = false) {
     binding: structuredClone(control.binding ?? null)
   };
   if (recursive && Array.isArray(control.children))
-    summary.children = children2(control).map((child2) => projectFormControlSummary(child2, true));
+    summary.children = children2(control).map(function(child2) {
+      return projectFormControlSummary(child2, true);
+    });
   return summary;
 }
 function projectFormControlDetails(control, recursiveChildren = false) {
   const details = structuredClone(control);
-  details.children = children2(control).map((child2) => projectFormControlSummary(child2, recursiveChildren));
+  details.children = children2(control).map(function(child2) {
+    return projectFormControlSummary(child2, recursiveChildren);
+  });
   return details;
 }
 
 // dist/core/domains/form/control-upsert.js
-var record27 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var analytics = (type2) => type2 !== null && ["pie-chart", "line-chart", "bar-chart", "dashboard-chart", "funnel-chart", "colorblock-chart", "summary", "pivot-table"].includes(type2);
+var record27 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var analytics = function(type2) {
+  return type2 !== null && ["pie-chart", "line-chart", "bar-chart", "dashboard-chart", "funnel-chart", "colorblock-chart", "summary", "pivot-table"].includes(type2);
+};
 function objectNode(value) {
   if (!record27(value))
     throw new FormMutationError("The node must be of type 'JsonObject'.");
@@ -2003,7 +2238,9 @@ function objectNode(value) {
 function schema2(type2, resources3) {
   requireFormMutation(hasNativeFormText(type2) && !/[\\/]/.test(type2) && type2 !== "." && type2 !== "..", "'".concat(type2, "' is not a valid control type."));
   const path = "schemas/control/" + (type2 === "toggle-panel" ? "toggle" : type2) + "/schema.json";
-  requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), "Required control Schema for '".concat(type2, "' was not found."));
+  requireFormMutation(resources3.some(function(resource8) {
+    return resource8.relativePath === path;
+  }), "Required control Schema for '".concat(type2, "' was not found."));
   let document = objectNode(JSON.parse(requireFixedResource(resources3, path, "Schema").content));
   if (type2 === "toggle-panel") {
     const configurations = objectNode(document.configurations), declaration = objectNode(configurations.children);
@@ -2015,10 +2252,12 @@ function schema2(type2, resources3) {
   requireFormMutation(Array.isArray(document.control_types) && document.control_types.includes(type2), "Control Schema does not declare control type '".concat(type2, "'."));
   return document;
 }
-var nodeText2 = (value) => value == null ? null : typeof value === "string" ? value : JSON.stringify(value);
+var nodeText2 = function(value) {
+  return value == null ? null : typeof value === "string" ? value : JSON.stringify(value);
+};
 function sortingFrame(definition) {
   const ids = [];
-  const visit = (value) => {
+  const visit = function(value) {
     if (Array.isArray(value))
       value.forEach(visit);
     else if (record27(value)) {
@@ -2059,14 +2298,20 @@ function prepareFormControlChildRequest(type2, intent3, initial, definition, res
 }
 
 // dist/core/domains/form/control-build.js
-var record28 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var record28 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 var unsupportedWorkflowFormControlTypes = /* @__PURE__ */ new Set(["pie-chart", "line-chart", "bar-chart", "dashboard-chart", "funnel-chart", "colorblock-chart", "summary", "pivot-table"]);
-var isUnsupportedWorkflowFormControlType = (type2) => unsupportedWorkflowFormControlTypes.has(type2);
-var object15 = (value) => {
+var isUnsupportedWorkflowFormControlType = function(type2) {
+  return unsupportedWorkflowFormControlTypes.has(type2);
+};
+var object15 = function(value) {
   requireFormMutation(record28(value), "The node must be of type 'JsonObject'.");
   return value;
 };
-var optional2 = (value) => hasNativeFormText(value) ? trimNativeFormText(value) : null;
+var optional2 = function(value) {
+  return hasNativeFormText(value) ? trimNativeFormText(value) : null;
+};
 function validType(type2) {
   requireFormMutation(hasNativeFormText(type2) && !/[\\/]/.test(type2) && ![".", ".."].includes(type2), "'".concat(type2, "' is not a valid control type."));
 }
@@ -2075,7 +2320,7 @@ function parse(value) {
   let properties2 = null;
   if (Object.hasOwn(value, "properties")) {
     requireFormMutation(Array.isArray(value.properties), "Control properties must be an array.");
-    properties2 = value.properties.map((property2) => {
+    properties2 = value.properties.map(function(property2) {
       requireFormMutation(record28(property2) && hasNativeFormText(property2.path), "Each control property must specify a non-empty path and exactly one of value or requirement.");
       const fixed2 = Object.hasOwn(property2, "value"), requirement = optional2(property2.requirement), direct2 = record28(property2.formulaDirectSource) ? property2.formulaDirectSource : null;
       requireFormMutation(Number(fixed2) + Number(requirement !== null) + Number(direct2 !== null) === 1, "Each control property must specify exactly one of value, a non-empty requirement, or formulaDirectSource.");
@@ -2094,15 +2339,21 @@ function parse(value) {
 }
 function contract2(type2, resources3) {
   const path = "schemas/control/".concat(type2, "/schema.json");
-  const resource8 = resources3.find((resource9) => resource9.relativePath === path);
+  const resource8 = resources3.find(function(resource9) {
+    return resource9.relativePath === path;
+  });
   if (!resource8)
     return null;
   const schema3 = object15(readFormPropertyResource(resource8.content).value);
   requireFormMutation(Array.isArray(schema3.control_types), "The node must be of type 'JsonArray'.");
-  requireFormMutation(schema3.control_types.some((value) => nativeFormNodeString(value) === type2), "Control Schema '".concat(path, "' does not declare control type '").concat(type2, "'."));
+  requireFormMutation(schema3.control_types.some(function(value) {
+    return nativeFormNodeString(value) === type2;
+  }), "Control Schema '".concat(path, "' does not declare control type '").concat(type2, "'."));
   requireFormMutation(schema3.configurations != null, "Control Schema '".concat(path, "' must contain a configurations object."));
   const configurations = object15(schema3.configurations), rules2 = /* @__PURE__ */ new Map();
-  const encode3 = (name) => name.replace(/~/g, "~0").replace(/\//g, "~1");
+  const encode3 = function(name) {
+    return name.replace(/~/g, "~0").replace(/\//g, "~1");
+  };
   function add(path2, value) {
     if (!record28(value))
       return;
@@ -2115,7 +2366,9 @@ function contract2(type2, resources3) {
         allowDevice: value.allowDevice === true,
         isFormula: value.isFormula === true,
         isCode: value.isCode === true,
-        acceptedValueTypes: Array.isArray(value.acceptedValueTypes) ? value.acceptedValueTypes.map((item3) => nativeFormNodeString(item3)) : null
+        acceptedValueTypes: Array.isArray(value.acceptedValueTypes) ? value.acceptedValueTypes.map(function(item3) {
+          return nativeFormNodeString(item3);
+        }) : null
       });
     }
     if (record28(value.properties))
@@ -2152,13 +2405,21 @@ function overrides(control, request, rules2, required3 = true) {
     const value = property2.value;
     if (rule.allowDevice) {
       requireFormMutation(Array.isArray(value), "Control type '".concat(request.type, "' property '").concat(path, "' must be a device-specific array value."));
-      requireFormMutation(value.every((slot) => slot === null || matches3(slot, rule.valueType)), "Control type '".concat(request.type, "' property '").concat(path, "' contains a device value that must be a ").concat(rule.valueType ?? "", " value."));
+      requireFormMutation(value.every(function(slot) {
+        return slot === null || matches3(slot, rule.valueType);
+      }), "Control type '".concat(request.type, "' property '").concat(path, "' contains a device value that must be a ").concat(rule.valueType ?? "", " value."));
     } else
-      requireFormMutation(matches3(value, rule.valueType) || rule.acceptedValueTypes?.some((type2) => matches3(value, type2)), "Control type '".concat(request.type, "' property '").concat(path, "' must be a ").concat(rule.valueType ?? "", " value."));
+      requireFormMutation(matches3(value, rule.valueType) || rule.acceptedValueTypes?.some(function(type2) {
+        return matches3(value, type2);
+      }), "Control type '".concat(request.type, "' property '").concat(path, "' must be a ").concat(rule.valueType ?? "", " value."));
     formPointerSet(control, path, value);
   }
   if (required3) {
-    const missing2 = [...rules2].filter(([path, rule]) => rule.required && !paths2.has(path)).map(([path]) => path);
+    const missing2 = [...rules2].filter(function([path, rule]) {
+      return rule.required && !paths2.has(path);
+    }).map(function([path]) {
+      return path;
+    });
     requireFormMutation(!missing2.length, "Control type '".concat(request.type, "' requires properties: ").concat(missing2.join(", "), "."));
   }
 }
@@ -2228,9 +2489,15 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
     return { directControl: control, directControlId: nativeFormNodeString(control.id), requests: [] };
   }
   const agentType = request.type === "list" ? "WorkflowSublistControlAgent" : request.type === "gantt" ? "WorkflowGanttControlAgent" : "FormControlAgent";
-  if (agentType === "FormControlAgent" && request.requirement === null && rules2 && request.properties !== null && request.properties.every((property2) => rules2.has(property2.path)) && request.properties.every((property2) => property2.requirement === null && property2.formulaDirectSource === null || rules2.get(property2.path).isCode || rules2.get(property2.path).isFormula)) {
+  if (agentType === "FormControlAgent" && request.requirement === null && rules2 && request.properties !== null && request.properties.every(function(property2) {
+    return rules2.has(property2.path);
+  }) && request.properties.every(function(property2) {
+    return property2.requirement === null && property2.formulaDirectSource === null || rules2.get(property2.path).isCode || rules2.get(property2.path).isFormula;
+  })) {
     const path = "samples/control/".concat(request.type, "/default.json");
-    requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), "Required control resource '".concat(path, "' was not found."));
+    requireFormMutation(resources3.some(function(resource8) {
+      return resource8.relativePath === path;
+    }), "Required control resource '".concat(path, "' was not found."));
     const control = structuredClone(object15(readFormPropertyResource(requireFixedResource(resources3, path, "Sample").content).value));
     regenerateFormSampleIds(control, nextId);
     if (nativeFormNodeString(control.binding)?.startsWith("__filter_"))
@@ -2238,8 +2505,12 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
     if (oneRow)
       setFormControlOneRow(control);
     const label = rules2.get("/label");
-    if (context3.variableLabels && label?.valueType === "string" && !label.allowDevice && !label.isFormula && !label.isCode && !request.properties.some((property2) => property2.path === "/label")) {
-      const binding3 = request.properties.find((property2) => property2.path === "/binding")?.value;
+    if (context3.variableLabels && label?.valueType === "string" && !label.allowDevice && !label.isFormula && !label.isCode && !request.properties.some(function(property2) {
+      return property2.path === "/label";
+    })) {
+      const binding3 = request.properties.find(function(property2) {
+        return property2.path === "/binding";
+      })?.value;
       const name = typeof binding3 === "string" && context3.variableLabels.get(binding3);
       if (name)
         control.label = name;
@@ -2249,7 +2520,9 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
     defaults(control, context3);
     requireFormMutation(hasNativeFormText(control.id), "Default sample for control type '".concat(request.type, "' must contain a non-empty id."));
     const requests = [];
-    for (const property2 of request.properties.filter((property3) => property3.requirement !== null || property3.formulaDirectSource !== null)) {
+    for (const property2 of request.properties.filter(function(property3) {
+      return property3.requirement !== null || property3.formulaDirectSource !== null;
+    })) {
       const rule = rules2.get(property2.path);
       if (property2.formulaDirectSource) {
         requireFormMutation(rule.isFormula && !rule.isCode, "Control property '".concat(property2.path, "' is not a Formula-only property."));
@@ -2300,7 +2573,9 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
   else {
     const path = "schemas/control/".concat(request.type, "/schema.json");
     const schema3 = object15(readFormPropertyResource(requireFixedResource(resources3, path, "Schema").content).value);
-    requireFormMutation(Array.isArray(schema3.control_types) && schema3.control_types.some((value2) => nativeFormNodeString(value2) === request.type), "Control Schema '".concat(path, "' does not declare control type '").concat(request.type, "'."));
+    requireFormMutation(Array.isArray(schema3.control_types) && schema3.control_types.some(function(value2) {
+      return nativeFormNodeString(value2) === request.type;
+    }), "Control Schema '".concat(path, "' does not declare control type '").concat(request.type, "'."));
     intent3.controlSchema = schema3;
     child2 = { agentType, userMessage: intent3, displayTitle: "Create ".concat(request.type, " control"), targetObjectKey: null, initialDefinition: initial, additionalContextFrames: [] };
   }
@@ -2308,12 +2583,14 @@ async function buildFormControlWithIdAllocator(value, displayIndex, target6, par
 }
 
 // dist/core/domains/form/sections.js
-var record29 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var object16 = (value) => {
+var record29 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var object16 = function(value) {
   requireFormMutation(record29(value), "The node must be of type 'JsonObject'.");
   return value;
 };
-var array4 = (value) => {
+var array4 = function(value) {
   requireFormMutation(Array.isArray(value), "The node must be of type 'JsonArray'.");
   return value;
 };
@@ -2330,7 +2607,7 @@ function optional3(value) {
 }
 function parseContents(value) {
   requireFormMutation(Array.isArray(value) && value.length > 0, "contents must be a non-empty JSON array. (Parameter 'contents')");
-  return value.map((item3) => {
+  return value.map(function(item3) {
     if (item3 === null)
       return null;
     requireFormMutation(record29(item3), "Each contents item must be null or an object. (Parameter 'contents')");
@@ -2357,19 +2634,27 @@ function walk2(root, visit, siblings, index2) {
   }
   return void 0;
 }
-var find = (root, key2, value) => root === void 0 ? void 0 : walk2(root, (control) => control[key2] === value);
+var find = function(root, key2, value) {
+  return root === void 0 ? void 0 : walk2(root, function(control) {
+    return control[key2] === value;
+  });
+};
 function id2(control, source2) {
   requireFormMutation(hasNativeFormText(control.id), "".concat(source2, " must contain a non-empty id."));
   return control.id;
 }
 function resource7(resources3, path, message) {
-  requireFormMutation(resources3.some((resource8) => resource8.relativePath === path), message);
+  requireFormMutation(resources3.some(function(resource8) {
+    return resource8.relativePath === path;
+  }), message);
   return readFormPropertyResource(requireFixedResource(resources3, path, path.startsWith("schemas/") ? "Schema" : "Sample").content).value;
 }
 function sectionTemplate(name, resources3, nextId) {
   const path = "samples/workflow/form/section-template.json", raw3 = resource7(resources3, path, "Workflow form section template was not found.");
   requireFormMutation(raw3 !== null, "Workflow form section template must contain a JSON array.");
-  const template = single2(array4(raw3).filter(record29).filter((template2) => template2.id === name));
+  const template = single2(array4(raw3).filter(record29).filter(function(template2) {
+    return template2.id === name;
+  }));
   requireFormMutation(template?.content != null, "Workflow form section template '".concat(name, "' was not found. (Parameter 'id')"));
   const section = structuredClone(object16(template.content));
   regenerateFormSampleIds(section, nextId);
@@ -2385,7 +2670,7 @@ function gridTemplate(columns, resources3, nextId) {
 }
 function configureHeader(column, content) {
   let titleSiblings, titleIndex = -1;
-  const area = walk2(column, (control, siblings, index2) => {
+  const area = walk2(column, function(control, siblings, index2) {
     if (control.nv_label !== "section_title_area")
       return false;
     titleSiblings = siblings;
@@ -2432,23 +2717,31 @@ async function prepareFormSectionWithIdAllocator(value, templateId, contents, se
   const requested = parseContents(contents);
   requireFormMutation(sectionKey === null || sectionKey.startsWith("section_") && sectionKey.length > 8 && !/[^A-Za-z0-9_]/.test(sectionKey), "sectionKey must use the format section_xxx_xxx. (Parameter 'sectionKey')");
   requireFormMutation(value !== null, "Workflow form definition must be initialized before adding a section.");
-  const definition = structuredClone(object16(value)), content = definition.formdef === void 0 ? void 0 : walk2(definition.formdef, (control) => control.type === "container" && control.nv_label === "content");
+  const definition = structuredClone(object16(value)), content = definition.formdef === void 0 ? void 0 : walk2(definition.formdef, function(control) {
+    return control.type === "container" && control.nv_label === "content";
+  });
   const roots = record29(definition.formdef) ? definition.formdef.children : void 0;
-  const index2 = !content && Array.isArray(roots) ? legacySectionIndex(roots.map((child2) => record29(child2) && child2.type)) : -1;
+  const index2 = !content && Array.isArray(roots) ? legacySectionIndex(roots.map(function(child2) {
+    return record29(child2) && child2.type;
+  })) : -1;
   requireFormMutation(content || index2 >= 0, "Workflow form definition does not contain a content container or a recognized approval footer. Use form_upsert_control with an explicit parentControlId, beforeControlId, or afterControlId.");
   requireFormMutation(!content || content.children != null, "Workflow form content container must contain a children array.");
-  const children3 = array4(content ? content.children : roots), existing = sectionKey === null ? void 0 : single2(children3.filter(record29).filter((section2) => section2.nv_label === sectionKey));
+  const children3 = array4(content ? content.children : roots), existing = sectionKey === null ? void 0 : single2(children3.filter(record29).filter(function(section2) {
+    return section2.nv_label === sectionKey;
+  }));
   const reused = existing !== void 0, section = existing ?? sectionTemplate(templateId, resources3, nextId);
   if (!reused && sectionKey !== null)
     section.nv_label = sectionKey;
   const columns = [];
-  walk2(section, (control) => {
+  walk2(section, function(control) {
     if (typeof control.nv_label === "string" && ["content_card_wrapper", "content_card_60_wrapper", "content_card_40_wrapper"].includes(control.nv_label))
       columns.push(control);
     return false;
   });
   requireFormMutation(requested.length === columns.length, "contents must contain exactly ".concat(columns.length, " item(s) for the selected section template. (Parameter 'contents')"));
-  if (requested.some((content2) => content2 !== null && content2.controls.length > 0)) {
+  if (requested.some(function(content2) {
+    return content2 !== null && content2.controls.length > 0;
+  })) {
     const path = "schemas/control/key-controls.json", keys = resource7(resources3, path, "Required control resource '".concat(path, "' was not found."));
     requireFormMutation(keys !== null, "Key control list '".concat(path, "' must contain a JSON array."));
     for (const rawKey of array4(keys)) {
@@ -2471,7 +2764,9 @@ async function prepareFormSectionWithIdAllocator(value, templateId, contents, se
     const ownGrid = onlyControl !== void 0 && Object.hasOwn(onlyControl, "type") && elementString(onlyControl.type) === "flex_grid";
     if (templateId === "1-column" && columnContent !== null && columnContent.controls.length > 0 && !ownGrid) {
       gridColumns = columnContent.controls.length > 8 ? 3 : 2;
-      let grid = reused && area.children != null ? single2(array4(area.children).filter(record29).filter((control) => control.type === "flex_grid")) : void 0;
+      let grid = reused && area.children != null ? single2(array4(area.children).filter(record29).filter(function(control) {
+        return control.type === "flex_grid";
+      })) : void 0;
       if (!grid) {
         grid = gridTemplate(gridColumns, resources3, nextId);
         requireFormMutation(grid.children != null, "Grid template must contain a children array.");
@@ -2541,7 +2836,9 @@ async function prepareFormSectionWithIdAllocator(value, templateId, contents, se
 }
 
 // dist/core/domains/workflow/form-state.js
-var record30 = (value) => value != null && typeof value === "object" && !Array.isArray(value);
+var record30 = function(value) {
+  return value != null && typeof value === "object" && !Array.isArray(value);
+};
 function project(value) {
   requireFormMutation(record30(value), "Every form child must be a control object.");
   const id10 = typeof value.id === "string" && value.id.trim() ? value.id : void 0;
@@ -2581,7 +2878,7 @@ function initializeWorkflowFormWithIdAllocator(input2, nextId) {
       Object.values(value).forEach(collect2);
     }, rewrite = function(value) {
       if (Array.isArray(value)) {
-        value.forEach((child2, index2) => {
+        value.forEach(function(child2, index2) {
           if (typeof child2 === "string" && ids.has(child2))
             value[index2] = ids.get(child2);
           else
@@ -2630,17 +2927,31 @@ function initializeWorkflowFormWithIdAllocator(input2, nextId) {
 }
 
 // dist/core/domains/workflow/designer-lint.js
-var record31 = (value) => value !== void 0 && value !== null && typeof value === "object" && !Array.isArray(value);
-var rows3 = (value) => Array.isArray(value) ? value : [];
-var nonempty7 = (value) => typeof value === "string" && value.trim().length > 0;
-var stencil2 = (node2) => record31(node2) && record31(node2.stencil) && nonempty7(node2.stencil.id) ? node2.stencil.id : null;
-var escape3 = (key2) => key2.replaceAll("~", "~0").replaceAll("/", "~1");
+var record31 = function(value) {
+  return value !== void 0 && value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var rows3 = function(value) {
+  return Array.isArray(value) ? value : [];
+};
+var nonempty7 = function(value) {
+  return typeof value === "string" && value.trim().length > 0;
+};
+var stencil2 = function(node2) {
+  return record31(node2) && record31(node2.stencil) && nonempty7(node2.stencil.id) ? node2.stencil.id : null;
+};
+var escape3 = function(key2) {
+  return key2.replaceAll("~", "~0").replaceAll("/", "~1");
+};
 function lintApprovalDesignerGraph(graph, context3 = {}) {
   const { variables: variables6, fieldNamesByNodeId, pageTypesById } = context3;
   assertJson(graph);
   const diagnostics = [];
-  const registry = record31(variables6) && Array.isArray(variables6.basic) ? new Set(variables6.basic.filter(record31).map((value) => value.id)) : void 0;
-  const rootById = new Map(graph.filter(record31).map((node2) => [node2.id, node2]));
+  const registry = record31(variables6) && Array.isArray(variables6.basic) ? new Set(variables6.basic.filter(record31).map(function(value) {
+    return value.id;
+  })) : void 0;
+  const rootById = new Map(graph.filter(record31).map(function(node2) {
+    return [node2.id, node2];
+  }));
   const flowTargets = /* @__PURE__ */ new Map();
   for (const node2 of graph) {
     if (!record31(node2) || stencil2(node2) !== "SequenceFlow" || !record31(node2.source) || !record31(node2.target) || !record31(node2.properties) || node2.properties.name !== "body")
@@ -2657,7 +2968,7 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
   function check(item3, nodeIndex, path) {
     const node2 = record31(item3) ? item3 : {}, nodeType = stencil2(item3);
     const nodeId = nonempty7(node2.id) ? node2.id : null;
-    const report2 = (pointer2, expected, actual, hint, severity = "error") => {
+    const report2 = function(pointer2, expected, actual, hint, severity = "error") {
       diagnostics.push({
         nodeIndex,
         nodeId,
@@ -2714,7 +3025,7 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
       if (nodeId && Array.isArray(fieldValue)) {
         checkedContentListNodeIds.push(nodeId);
         const fields2 = new Set(fieldValue);
-        rows3(props.listdatas).forEach((entry, i) => {
+        rows3(props.listdatas).forEach(function(entry, i) {
           if (record31(entry) && (!nonempty7(entry.Columns) || !fields2.has(entry.Columns)))
             report2("".concat(propertyPath2, "/listdatas/").concat(i, "/Columns"), "FieldName from the target list", entry.Columns, "Use a FieldName from the target list metadata, including its original casing.");
         });
@@ -2722,7 +3033,9 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
     }
     function inspect(value, pointer2, inArray = false) {
       if (Array.isArray(value)) {
-        value.forEach((child2, i) => inspect(child2, pointer2 + "/" + i, true));
+        value.forEach(function(child2, i) {
+          return inspect(child2, pointer2 + "/" + i, true);
+        });
       } else if (record31(value)) {
         if (value.type === "expr" && nonempty7(value.exprType)) {
           if ((inArray || nodeType === "GenerateDocument" && /^\/templateFiles\/\d+\/fields\/\d+\/value\/value$/.test(pointer2.slice(propertyPath2.length))) && !nonempty7(value.name))
@@ -2737,11 +3050,17 @@ function lintApprovalDesignerGraph(graph, context3 = {}) {
       }
     }
     inspect(props, propertyPath2);
-    rows3(node2.children).forEach((child2, i) => check(child2, nodeIndex, "".concat(path, "/children/").concat(i)));
+    rows3(node2.children).forEach(function(child2, i) {
+      return check(child2, nodeIndex, "".concat(path, "/children/").concat(i));
+    });
   }
-  graph.forEach((node2, i) => check(node2, i, "/childshapes/" + i));
+  graph.forEach(function(node2, i) {
+    return check(node2, i, "/childshapes/" + i);
+  });
   return {
-    valid: diagnostics.every((issue3) => issue3.severity !== "error"),
+    valid: diagnostics.every(function(issue3) {
+      return issue3.severity !== "error";
+    }),
     diagnostics,
     nodeTypeCounts: Object.fromEntries(nodeTypeCounts),
     coverage: { variables: registry !== void 0, checkedContentListNodeIds }
@@ -2768,7 +3087,9 @@ var nativeSublistFieldReferenceJsonType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.SublistConfigureTool+FieldReference",
   constructorParameters: true,
-  members: ["Id", "Name", "Type", "ControlId", "ControlType"].map((name) => ({ name, type: { kind: "string" } }))
+  members: ["Id", "Name", "Type", "ControlId", "ControlType"].map(function(name) {
+    return { name, type: { kind: "string" } };
+  })
 };
 var nativeSublistFieldControlMappings = /* @__PURE__ */ new Map([
   ["text", new NativeSublistFieldControlMapping("input", ["input", "textarea", "richtext", "radio", "checkbox", "hyperlink", "rate", "calculated"])],
@@ -2788,7 +3109,9 @@ var nativeSublistFieldControlMappings = /* @__PURE__ */ new Map([
   ["vacation", new NativeSublistFieldControlMapping("vacation", ["vacation"])]
 ]);
 var nativeSublistSupportedFieldTypes = [...nativeSublistFieldControlMappings.keys()];
-var nativeSublistSupportedControlTypes = [...new Set([...nativeSublistFieldControlMappings.values()].flatMap((mapping2) => [...nativeListObject(mapping2.Allowed)]))];
+var nativeSublistSupportedControlTypes = [...new Set([...nativeSublistFieldControlMappings.values()].flatMap(function(mapping2) {
+  return [...nativeListObject(mapping2.Allowed)];
+}))];
 
 // dist/core/domains/workflow/standard-sublist.js
 var standaloneFieldTypes = /* @__PURE__ */ new Set(["text", "number", "boolean", "date", "file"]);
@@ -2797,15 +3120,19 @@ function buildStandardWorkflowSublist(configuration2, variables6, resources3, ne
   const binding3 = text(input2.binding, "sublist.binding");
   const label = text(input2.label, "sublist.label");
   requireValue(input2.readonly === void 0 || typeof input2.readonly === "boolean", "InvalidSublistReadonly", binding3);
-  const variable5 = variables6.basic.find((entry) => entry.id === binding3 && entry.type === "list");
-  const reference = variable5 && variables6.listref.find((entry) => entry.id === variable5.value);
+  const variable5 = variables6.basic.find(function(entry) {
+    return entry.id === binding3 && entry.type === "list";
+  });
+  const reference = variable5 && variables6.listref.find(function(entry) {
+    return entry.id === variable5.value;
+  });
   requireValue(reference && reference.fields.length > 0 && reference.fields.length <= 50, "WorkflowSublistBindingRequired", binding3);
   const readonly = input2.readonly === true;
   const control = initializeFormControlWithIdAllocator("list", resources3, nextId);
   const id10 = text(control.id, "sublist.id");
   Object.assign(control, { binding: binding3, label, readonly, displayLabel: [null, true] });
   const attrs = object(control.attrs, "sublist.attrs");
-  const listFields = reference.fields.map((field3) => {
+  const listFields = reference.fields.map(function(field3) {
     const controlType2 = nativeSublistFieldControlMappings.get(field3.type)?.Default;
     requireValue(controlType2 && standaloneFieldTypes.has(field3.type), "WorkflowSublistFieldRequiresDedicatedConfiguration", field3.id);
     const editor = initializeFormControlWithIdAllocator(controlType2, resources3, nextId);
@@ -2816,13 +3143,17 @@ function buildStandardWorkflowSublist(configuration2, variables6, resources3, ne
       list_control_id: id10
     });
     const result2 = validateCompactControlSubtree(editor, { resources: resources3 });
-    requireValue(result2.valid, "WorkflowSublistEditorInvalid", "".concat(field3.id, ": ").concat(result2.issues.map((issue3) => issue3.message).join(", ")));
+    requireValue(result2.valid, "WorkflowSublistEditorInvalid", "".concat(field3.id, ": ").concat(result2.issues.map(function(issue3) {
+      return issue3.message;
+    }).join(", ")));
     return { idx: nextId(), id: field3.id, name: field3.name, type: field3.type, editable: !readonly, control: editor };
   });
   Object.assign(attrs, {
     "list-pattern": "standard",
     "list-fields": listFields,
-    "list-variables": listFields.map(({ control: editor, ...metadata2 }) => metadata2),
+    "list-variables": listFields.map(function({ control: editor, ...metadata2 }) {
+      return metadata2;
+    }),
     list_row_disable_add: readonly,
     list_row_disable_remove: readonly
   });
@@ -2831,7 +3162,9 @@ function buildStandardWorkflowSublist(configuration2, variables6, resources3, ne
 
 // dist/core/domains/workflow/local-draft.js
 var guid = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
-var optionalText = (value, path) => value === void 0 ? void 0 : text(value, path);
+var optionalText = function(value, path) {
+  return value === void 0 ? void 0 : text(value, path);
+};
 async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileComponent) {
   assertJson(input2);
   const { workflow: workflow4, variables: variables6, forms, childshapes, graphMode, approvalSteps } = exact(input2, ["workflow", "variables", "forms"], ["childshapes", "graphMode", "approvalSteps"], "workflowInput");
@@ -2849,14 +3182,16 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
     variables: inputVariables
   }, resources3);
   const registry = root.definitionJson.variables;
-  const variableLabels = new Map(registry.basic.map((variable5) => [variable5.id, variable5.name]));
+  const variableLabels = new Map(registry.basic.map(function(variable5) {
+    return [variable5.id, variable5.name];
+  }));
   requireValue(Array.isArray(forms) && forms.length >= (designer ? 1 : 2) && forms.length <= 64, "WorkflowApprovalFormsRequired", "workflowInput.forms");
   requireValue(childshapes === void 0 || Array.isArray(childshapes) && childshapes.length > 0, "InvalidWorkflowGraph", "workflowInput.childshapes");
   const pages = [];
   const omittedControls = [];
   const omissionKeys = /* @__PURE__ */ new Set();
   const reservedIds = /* @__PURE__ */ new Set();
-  const formInputs = forms.map((entry, index2) => {
+  const formInputs = forms.map(function(entry, index2) {
     const path = "workflowInput.forms[" + index2 + "]";
     const { id: id10, name, type: type2, sampleFile, description, sections, copyFrom } = exact(entry, ["name", "type"], ["id", "description", "sampleFile", "sections", "copyFrom"], path);
     requireValue(type2 === 1 || type2 === 2 || type2 === 5, "InvalidWorkflowFormType", path + ".type");
@@ -2877,11 +3212,17 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
       sections: sections ?? []
     };
   });
-  requireValue(formInputs.filter((form3) => form3.type === 1).length === 1 && (designer || formInputs.some((form3) => form3.type === 2)), "WorkflowApprovalFormsRequired", designer ? "provide one request form" : "provide one request form and at least one task form");
+  requireValue(formInputs.filter(function(form3) {
+    return form3.type === 1;
+  }).length === 1 && (designer || formInputs.some(function(form3) {
+    return form3.type === 2;
+  })), "WorkflowApprovalFormsRequired", designer ? "provide one request form" : "provide one request form and at least one task form");
   for (const form3 of formInputs) {
     let definition;
     if (form3.copyFrom !== void 0) {
-      const source2 = pages.find((page2) => page2.id === form3.copyFrom);
+      const source2 = pages.find(function(page2) {
+        return page2.id === form3.copyFrom;
+      });
       requireValue(source2 && form3.type !== 1, "WorkflowFormCopySourceRequired", form3.path + ".copyFrom");
       const copied = copyWorkflowForm(source2, form3.name.trim(), form3.type, form3.formId);
       assertJson(copied);
@@ -2905,12 +3246,16 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
       if (key2 !== null)
         sectionKeys.add(key2);
       const checked = checkSectionInput(contents, form3.path, registry);
-      omittedControls.push(...checked.omitted.map((item3) => ({ formName: form3.name, ...item3 })));
+      omittedControls.push(...checked.omitted.map(function(item3) {
+        return { formName: form3.name, ...item3 };
+      }));
       const prepared = await prepareFormSectionWithIdAllocator(definition, text(templateId, form3.path + ".templateId"), checked.contents, key2, resources3, nextId, {
         workflowContext: { kind: "workflow", workflowVariables: registry },
         variableLabels,
         compileComponent,
-        buildStandardSublist: (configuration2) => buildStandardWorkflowSublist(configuration2, registry, resources3, nextId)
+        buildStandardSublist: function(configuration2) {
+          return buildStandardWorkflowSublist(configuration2, registry, resources3, nextId);
+        }
       });
       requireValue(!prepared.error, "WorkflowFormConstructionFailed", prepared.error?.message ?? form3.path);
       definition = prepared.definition;
@@ -2941,8 +3286,10 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
   let graph = childshapes;
   if (approvalSteps !== void 0) {
     requireValue(Array.isArray(approvalSteps) && approvalSteps.length > 0 && approvalSteps.length <= 64, "InvalidApprovalSteps", "workflowInput.approvalSteps");
-    const template = (type2) => JSON.parse(requireFixedResource(resources3, "samples/workflow/node/".concat(type2, "/default.json"), "Sample").content);
-    const make = (type2) => {
+    const template = function(type2) {
+      return JSON.parse(requireFixedResource(resources3, "samples/workflow/node/".concat(type2, "/default.json"), "Sample").content);
+    };
+    const make = function(type2) {
       const node2 = template(type2), id10 = nextId();
       node2.id = id10;
       node2.resourceid = id10;
@@ -2953,11 +3300,15 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
       return node2;
     };
     const start = make("StartNoneEvent"), end = make("EndNoneEvent");
-    start.properties.taskurl = pages.find((page2) => page2.type === 1).id;
-    const tasks = approvalSteps.map((raw3, index2) => {
+    start.properties.taskurl = pages.find(function(page2) {
+      return page2.type === 1;
+    }).id;
+    const tasks = approvalSteps.map(function(raw3, index2) {
       const step = exact(raw3, ["name", "taskFormId", "assignments"], [], "approvalSteps[".concat(index2, "]"));
       const taskFormId = text(step.taskFormId, "taskFormId");
-      requireValue(pages.some((page2) => page2.type === 2 && page2.id === taskFormId), "WorkflowTaskFormRequired", taskFormId);
+      requireValue(pages.some(function(page2) {
+        return page2.type === 2 && page2.id === taskFormId;
+      }), "WorkflowTaskFormRequired", taskFormId);
       requireValue(Array.isArray(step.assignments) && step.assignments.length > 0, "WorkflowAssignmentRequired", "approvalSteps[".concat(index2, "]"));
       const task2 = make("MultiAssignmentTask");
       task2.properties.name = text(step.name, "name");
@@ -2966,11 +3317,13 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
       return task2;
     });
     const nodes2 = [start, ...tasks, end];
-    nodes2.forEach((node2, index2) => {
+    nodes2.forEach(function(node2, index2) {
       node2.position = { x: index2 * 200, y: 0 };
     });
-    const refs2 = (node2) => ({ id: node2.id, resourceid: node2.resourceid });
-    const routes = nodes2.slice(1).map((target6, index2) => {
+    const refs2 = function(node2) {
+      return { id: node2.id, resourceid: node2.resourceid };
+    };
+    const routes = nodes2.slice(1).map(function(target6, index2) {
       const source2 = nodes2[index2], route = make("SequenceFlow");
       source2.outgoing = [refs2(route)];
       target6.incoming = [refs2(route)];
@@ -2990,7 +3343,9 @@ async function prepareLocalApprovalWorkflow(input2, resources3, nextId, compileC
   normalizeWorkflowAgentInputs(body.childshapes, resources3);
   const lint = designer ? lintApprovalDesignerGraph(childshapes, {
     variables: registry,
-    pageTypesById: new Map(pages.map((page2) => [page2.id.toLowerCase(), page2.type]))
+    pageTypesById: new Map(pages.map(function(page2) {
+      return [page2.id.toLowerCase(), page2.type];
+    }))
   }) : void 0;
   if (lint && !lint.valid)
     throw new WorkflowGraphValidationError("WorkflowDesignerLintFailed", lint.diagnostics, "The supplied Designer graph failed local lint checks.");
@@ -3040,10 +3395,18 @@ function checkSectionInput(contents, path, variables6) {
         requireValue(Array.isArray(properties2), "InvalidWorkflowFormControlProperties", path);
         for (const rawProperty of properties2) {
           const { path: pointer2, value } = exact(rawProperty, ["path", "value"], [], path + ".properties");
-          requireValue(typeof pointer2 === "string" && !pointer2.split("/").some((part2) => ["__proto__", "prototype", "constructor"].includes(part2)), "UnsafeWorkflowFormProperty", path + ".properties");
+          requireValue(typeof pointer2 === "string" && !pointer2.split("/").some(function(part2) {
+            return ["__proto__", "prototype", "constructor"].includes(part2);
+          }), "UnsafeWorkflowFormProperty", path + ".properties");
           if (pointer2 === "/binding") {
             const binding3 = text(value, path + ".control.binding");
-            const registered = binding3.startsWith("__filter_") ? variables6.filter.some((variable5) => variable5.id === binding3.slice(9)) : binding3.startsWith("__temp_") ? variables6.tempVars.some((variable5) => variable5.id === binding3.slice(7)) : [...variables6.basic, ...variables6.listref].some((variable5) => variable5.id === binding3);
+            const registered = binding3.startsWith("__filter_") ? variables6.filter.some(function(variable5) {
+              return variable5.id === binding3.slice(9);
+            }) : binding3.startsWith("__temp_") ? variables6.tempVars.some(function(variable5) {
+              return variable5.id === binding3.slice(7);
+            }) : [...variables6.basic, ...variables6.listref].some(function(variable5) {
+              return variable5.id === binding3;
+            });
             requireValue(registered, "WorkflowFormVariableNotFound", path + ".control.binding");
           }
         }
@@ -3075,7 +3438,9 @@ function checkSectionInput(contents, path, variables6) {
 function controlProperty(control, pointer2) {
   if (!Array.isArray(control.properties))
     return void 0;
-  const match = control.properties.find((value) => value !== null && typeof value === "object" && !Array.isArray(value) && value.path === pointer2 && Object.hasOwn(value, "value"));
+  const match = control.properties.find(function(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value) && value.path === pointer2 && Object.hasOwn(value, "value");
+  });
   return match?.value;
 }
 function validateLookupControl(control, type2, path, variables6) {
@@ -3083,14 +3448,20 @@ function validateLookupControl(control, type2, path, variables6) {
   const listSetId = controlProperty(control, "/attrs/listsetid"), listId = controlProperty(control, "/attrs/listid");
   const listField = controlProperty(control, "/attrs/listfield");
   requireValue(typeof binding3 === "string" && typeof appId === "number" && Number.isInteger(appId) && appId > 0 && typeof listSetId === "string" && listSetId.length > 0 && typeof listId === "string" && typeof listField === "string" && listField.length > 0, "WorkflowFormLookupMetadataRequired", path + ".properties");
-  const source2 = variables6.basic.find((variable5) => variable5.id === binding3);
+  const source2 = variables6.basic.find(function(variable5) {
+    return variable5.id === binding3;
+  });
   requireValue(source2?.type === "lookup" && source2.value !== void 0 && source2.value !== null && typeof source2.value === "object" && !Array.isArray(source2.value) && source2.value.ListID === listId, "WorkflowFormLookupBindingInvalid", path + ".properties");
   const reference = source2.value;
   requireValue(reference.AppID === appId && reference.ListSetID === listSetId, "WorkflowFormLookupBindingInvalid", path + ".properties");
   if (type2 === "lookup-list") {
     const additionList = controlProperty(control, "/attrs/addition-list");
-    const receiving = variables6.basic.find((variable5) => variable5.id === additionList);
-    requireValue(typeof additionList === "string" && receiving?.type === "list" && typeof receiving.value === "string" && variables6.listref.some((list5) => list5.id === receiving.value), "WorkflowFormLookupListBindingInvalid", path + ".properties");
+    const receiving = variables6.basic.find(function(variable5) {
+      return variable5.id === additionList;
+    });
+    requireValue(typeof additionList === "string" && receiving?.type === "list" && typeof receiving.value === "string" && variables6.listref.some(function(list5) {
+      return list5.id === receiving.value;
+    }), "WorkflowFormLookupListBindingInvalid", path + ".properties");
   }
 }
 function removeControlById(root, id10) {
@@ -3123,15 +3494,21 @@ var displayActions = Object.freeze({
   C: presets,
   CR: [...presets, "readonly", "editable"]
 });
-var ordinal3 = (left, right) => left < right ? -1 : left > right ? 1 : 0;
-var child = (value, key2) => {
+var ordinal3 = function(left, right) {
+  return left < right ? -1 : left > right ? 1 : 0;
+};
+var child = function(value, key2) {
   if (value == null)
     return void 0;
   requireValue(typeof value === "object" && !Array.isArray(value), "InvalidControlSchemaStructure", key2);
   return value[key2];
 };
-var attributeProperties = (schema3) => child(child(child(schema3, "configurations"), "attrs"), "properties");
-var displaySetting = (properties2) => child(properties2, "control_display") ?? child(properties2, "control_display_lite");
+var attributeProperties = function(schema3) {
+  return child(child(child(schema3, "configurations"), "attrs"), "properties");
+};
+var displaySetting = function(properties2) {
+  return child(properties2, "control_display") ?? child(properties2, "control_display_lite");
+};
 function inlineDeclaration(schema3) {
   const description = child(child(child(schema3, "configurations"), "children"), "description");
   if (typeof description !== "string" || !description.trimStart().startsWith("{"))
@@ -3153,7 +3530,7 @@ function readControlSchemaBehavior(schema3) {
 }
 function collectCapabilities(schemas2, current) {
   const capabilities2 = /* @__PURE__ */ new Map();
-  const add = (type2, properties2, inline = false) => {
+  const add = function(type2, properties2, inline = false) {
     const actions2 = current ? readAllowedDynamicDisplayActions(properties2, inline) : [];
     const marker2 = current ? null : child(displaySetting(properties2), "displayRuleType");
     const validation2 = child(child(properties2, "control_validation"), "isControlValidation");
@@ -3161,7 +3538,9 @@ function collectCapabilities(schemas2, current) {
     requireValue(validation2 == null || typeof validation2 === "boolean", "InvalidControlBehaviorMarker", type2 + "/isControlValidation");
     if (!actions2.length && marker2 == null && validation2 !== true)
       return;
-    const profile = current ? actions2.map((action2) => "`" + action2 + "`").join(", ") || "None" : marker2 ?? "N";
+    const profile = current ? actions2.map(function(action2) {
+      return "`" + action2 + "`";
+    }).join(", ") || "None" : marker2 ?? "N";
     capabilities2.set(type2, { profile, validation: validation2 === true });
   };
   for (const { type: type2, schema: schema3 } of schemas2) {
@@ -3184,15 +3563,21 @@ function renderControlBehaviorSummary(schemas2, newline, current) {
   requireValue(newline === "\n" || newline === "\r\n", "InvalidNewline", "newline");
   const capabilities2 = collectCapabilities(schemas2, current);
   const groups = /* @__PURE__ */ new Map();
-  for (const [type2, capability] of [...capabilities2].sort(([a], [b]) => ordinal3(a, b))) {
+  for (const [type2, capability] of [...capabilities2].sort(function([a], [b]) {
+    return ordinal3(a, b);
+  })) {
     const key2 = JSON.stringify([capability.profile, capability.validation]);
     const group2 = groups.get(key2) ?? { capability, types: [] };
     group2.types.push(type2);
     groups.set(key2, group2);
   }
   let summary = "## Control capabilities derived from Schema markers\n\n" + (current ? "This snapshot lists the exact actions allowed by the control Schemas and rule tool. Custom validation still requires a nonempty binding.\n\n| Control types | Allowed dynamic display actions | Custom validation |\n| --- | --- | --- |\n" : "This snapshot summary is generated from the control Schemas, not maintained separately. Use it to resolve each target's displayRuleType and custom validation support during planning; the display type table above defines the exact allowed actions. Validation still requires a nonempty binding.\n\n| displayRuleType | Custom validation | Control types |\n| --- | --- | --- |\n");
-  for (const { capability, types: types2 } of [...groups.values()].sort((a, b) => ordinal3(a.capability.profile, b.capability.profile) || Number(a.capability.validation) - Number(b.capability.validation))) {
-    const labels = types2.map((type2) => "`" + type2 + "`").join(", "), validation2 = capability.validation ? "yes" : "no";
+  for (const { capability, types: types2 } of [...groups.values()].sort(function(a, b) {
+    return ordinal3(a.capability.profile, b.capability.profile) || Number(a.capability.validation) - Number(b.capability.validation);
+  })) {
+    const labels = types2.map(function(type2) {
+      return "`" + type2 + "`";
+    }).join(", "), validation2 = capability.validation ? "yes" : "no";
     summary += "| ".concat((current ? [labels, capability.profile, validation2] : [capability.profile, validation2, labels]).join(" | "), " |").concat(newline);
   }
   return summary;
@@ -3215,13 +3600,17 @@ var actionKinds = Object.keys(actionParameters);
 // dist/core/builder-instructions.js
 var paragraph = "\r\n\r\n";
 function buildBuilderInstructions(binding3, documents, outputSchemaJson) {
-  const source2 = new Map(documents.map((document) => [ordinalIgnoreCaseKey(document.relativePath), document.content]));
-  const get2 = (path) => {
+  const source2 = new Map(documents.map(function(document) {
+    return [ordinalIgnoreCaseKey(document.relativePath), document.content];
+  }));
+  const get2 = function(path) {
     const value = source2.get(ordinalIgnoreCaseKey(path));
     requireValue(value !== void 0, "MissingInstructionDocument", path);
     return value;
   };
-  const outputContract = outputSchemaJson === null ? "# Output Contract\n\nRespond directly to the user in natural language. Do not return JSON, an outcome envelope, or protocol fields." : get2("prompts/common/output-contract.md").replaceAll("{{OUTPUT_SCHEMA}}", () => outputSchemaJson);
+  const outputContract = outputSchemaJson === null ? "# Output Contract\n\nRespond directly to the user in natural language. Do not return JSON, an outcome envelope, or protocol fields." : get2("prompts/common/output-contract.md").replaceAll("{{OUTPUT_SCHEMA}}", function() {
+    return outputSchemaJson;
+  });
   let outputProtocol = outputSchemaJson === null ? "# User-facing Response\n\nYour response is the visible main-chat reply. Write only natural language suitable for the user and allow it to stream normally. Use authorized Tools for internal control state; never describe Tool payloads or runtime protocol fields in the reply." : get2("prompts/common/output-protocol.md");
   let stateProtocol = outputProtocol;
   if (outputSchemaJson !== null) {
@@ -3234,15 +3623,35 @@ function buildBuilderInstructions(binding3, documents, outputSchemaJson) {
     authoritative += paragraph + summary;
   let instructions = get2(binding3.instructionPath);
   if (binding3.preloadedResourcePaths.length && binding3.toolNames.includes("get_builder_resource"))
-    instructions += paragraph + "## Preloaded resource paths" + paragraph + "These exact resource-relative paths are included in this execution snapshot. Use authorized resource tools to read their content when needed; do not guess alternative paths." + paragraph + [...new Set(binding3.preloadedResourcePaths)].map((path) => "- `" + path + "`").join("\n");
+    instructions += paragraph + "## Preloaded resource paths" + paragraph + "These exact resource-relative paths are included in this execution snapshot. Use authorized resource tools to read their content when needed; do not guess alternative paths." + paragraph + [...new Set(binding3.preloadedResourcePaths)].map(function(path) {
+      return "- `" + path + "`";
+    }).join("\n");
   const todos = source2.get(ordinalIgnoreCaseKey("prompts/capabilities/todos.md"));
   if (todos !== void 0)
     instructions += paragraph + todos;
   if (!isBuilderWhitespace(authoritative))
     instructions += paragraph + "## Preloaded authoritative resources" + paragraph + authoritative;
-  const render = (contract3, protocol) => get2("prompts/common/main-instructions.md").replaceAll("{{COMMON_CORE_POLICY}}", () => binding3.includeSharedExecutionInstructions === false ? "" : get2("prompts/common/core-policy.md")).replaceAll("{{UNIFIED_OUTPUT_PROTOCOL}}", () => protocol).replaceAll("{{EXECUTION_SOP}}", () => binding3.includeSharedExecutionInstructions === false ? "" : get2("prompts/common/execution-sop.md")).replaceAll("{{AGENT_ROLE}}", () => binding3.role).replaceAll("{{AGENT_INSTRUCTION}}", () => instructions).replaceAll("{{RUN_CONTEXT}}", () => "Runtime identity, task input, dependencies, and authorized resources are supplied by AIContextProviders.").replaceAll("{{OUTPUT_CONTRACT}}", () => contract3);
+  const render = function(contract3, protocol) {
+    return get2("prompts/common/main-instructions.md").replaceAll("{{COMMON_CORE_POLICY}}", function() {
+      return binding3.includeSharedExecutionInstructions === false ? "" : get2("prompts/common/core-policy.md");
+    }).replaceAll("{{UNIFIED_OUTPUT_PROTOCOL}}", function() {
+      return protocol;
+    }).replaceAll("{{EXECUTION_SOP}}", function() {
+      return binding3.includeSharedExecutionInstructions === false ? "" : get2("prompts/common/execution-sop.md");
+    }).replaceAll("{{AGENT_ROLE}}", function() {
+      return binding3.role;
+    }).replaceAll("{{AGENT_INSTRUCTION}}", function() {
+      return instructions;
+    }).replaceAll("{{RUN_CONTEXT}}", function() {
+      return "Runtime identity, task input, dependencies, and authorized resources are supplied by AIContextProviders.";
+    }).replaceAll("{{OUTPUT_CONTRACT}}", function() {
+      return contract3;
+    });
+  };
   const normal = render(outputContract, outputProtocol);
-  return { instructions: normal, stateBackedInstructions: outputSchemaJson === null ? normal : render(get2("prompts/common/output-contract.md").replaceAll("{{OUTPUT_SCHEMA}}", () => outputSchemaJson), stateProtocol) };
+  return { instructions: normal, stateBackedInstructions: outputSchemaJson === null ? normal : render(get2("prompts/common/output-contract.md").replaceAll("{{OUTPUT_SCHEMA}}", function() {
+    return outputSchemaJson;
+  }), stateProtocol) };
 }
 
 // dist/core/domains/agent-copilot/access-resources-json.js
@@ -3279,4 +3688,88 @@ function deserializeNativeAccessResourcesJson(text36, type2, options = "default"
 function serializeNativeAccessResourcesJson(value, type2, options = "default") {
   return serializeNativeJson(value, nativeAccessResourcesJsonTypes[type2], options);
 }
-export { deserializeNativeAccessResourcesJson, nativeAccessResourcesJsonTypes, serializeNativeAccessResourcesJson, configureRowColors, anyNativeListSequence, filterSequence, nativeDataListMetadataJsonTypes, normalizeNativeDataListFieldRules, nativeListObject, nativeDataListFieldDefinitionJsonType, nativeListEnumerable, mapNativeListSequence, concatNativeListSequence, nativeDataListInfoDefinitionJsonType, allNativeListSequence, checkCustomCode, initializeWorkflowDefinition, copyWorkflowForm, prepareDataReportGraphSaveDefinition, generateControlBehaviorSummary, buildBuilderInstructions, native_form_report_generated_default, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, projectReportVariables, validateRealSourceFormReportResources, formReportSourceAppId, fixedFormReportSource, realSourceFormReportSchema, prepareRealSourceFormReport, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, frame, nativeListAgentFrameFromDefinition, inactiveReportSchedule, dataReportGraphSaveRequirements, validateCustomCode, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, nativeControlFormulaArtifactJsonType, nativeControlExpressionArtifactJsonType, NativeControlOperationKind, prepareLocalApprovalWorkflow, readControlSchemaBehavior };
+
+// dist/core/domains/agent-copilot/native-access-resources.js
+function invalid2(message) {
+  throw new AkAgentInitializationError("agent_definition_invalid", message);
+}
+var masks2 = [["approvalForms", 57], ["dataLists", 15], ["documentLibraries", 15], ["formReports", 8], ["dataReports", 8], ["aiAgents", 1]];
+var nil = function(value) {
+  return value == null || value instanceof NativeJsonElement && value.valueKind === "Null";
+};
+function initializeCompleteNativeAkAgentAccessAppResources(input2) {
+  const settings3 = new Map([...input2].map(function([key2, value]) {
+    return [key2, cloneNativeJsonNode(value)];
+  }));
+  const node2 = settings3.get("Data"), data2 = nil(node2) ? null : deserializeNativeAccessResourcesJson(writeNativeJsonNode(node2, "basic-latin", 64), "AccessApplication");
+  if (data2 === null)
+    invalid2("Access App Resources requires Settings.Data for the selected application.");
+  if (data2.WorkspaceID === null || isBuilderWhitespace(data2.WorkspaceID) || data2.AppID < 0 || data2.ListSetID === null || isBuilderWhitespace(data2.ListSetID))
+    invalid2("Access App Resources requires non-empty Data.WorkspaceID/ListSetID and a non-negative AppID.");
+  if (data2.Value !== null && data2.Value !== data2.ListSetID)
+    invalid2("Access App Resources Data.Value must equal the selected application's ListSetID.");
+  const mutable = nativeNodeObject(node2);
+  mutable.set("Value", new NativeJsonElement(serializeProviderJsonNode(data2.ListSetID)));
+  settings3.set("Data", mutable);
+  const inputs = settings3.get("Inputs");
+  if (!nil(inputs) && !(Array.isArray(inputs) && !inputs.length || inputs instanceof NativeJsonElement && inputs.valueKind === "Array" && ![...inputs.enumerateArray()].length))
+    invalid2("Access App Resources has no input parameters; use Inputs: [].");
+  const resources3 = settings3.has("resources") ? nil(settings3.get("resources")) ? null : deserializeNativeAccessResourcesJson(writeNativeJsonNode(settings3.get("resources"), "basic-latin", 64), "Resources") : new NativeJsonDictionary(nativeAccessResourcesJsonTypes.AccessResourceConfig);
+  if (resources3 === null)
+    invalid2("Access App Resources resources must be an object.");
+  if ([...resources3.keys()].some(function(key2) {
+    return !masks2.some(function([name]) {
+      return name === key2;
+    });
+  }))
+    invalid2("Access App Resources contains an unsupported resource category.");
+  for (const [key2, mask] of masks2)
+    resources3.set(key2, normalize3(key2, resources3.get(key2) ?? null, mask));
+  settings3.set("resources", new NativeJsonElement(serializeNativeAccessResourcesJson(resources3, "Resources")));
+  return settings3;
+}
+function normalize3(key2, config3, mask) {
+  if (config3 === null)
+    return null;
+  if (config3.AdditionalProperties.has("permissions"))
+    invalid2("Access App Resources ".concat(key2, ".permissions must be inside all or items."));
+  const validateMask = function(permissions2) {
+    if (permissions2 < 0 || (permissions2 & ~mask) !== 0)
+      invalid2("Access App Resources ".concat(key2, " has unsupported permissions ").concat(permissions2, "; allowed mask is ").concat(mask, "."));
+  };
+  if (config3.All !== null)
+    validateMask(config3.All.Permissions);
+  const ids = /* @__PURE__ */ new Set();
+  for (const item3 of config3.Items ?? []) {
+    if (item3 === null || item3.Id === null || isBuilderWhitespace(item3.Id) || ids.has(item3.Id))
+      invalid2("Access App Resources ".concat(key2, ".items requires non-empty, unique resource IDs."));
+    ids.add(item3.Id);
+    validateMask(item3.Permissions);
+  }
+  if (config3.All !== null && config3.All.Permissions > 0) {
+    if (config3.Items?.length)
+      invalid2("Access App Resources ".concat(key2, " must select either all or items, not both."));
+    return { ...config3, Items: null };
+  }
+  const preserveAll = (config3.All?.AdditionalProperties.size ?? 0) > 0;
+  if (config3.Items?.length)
+    return preserveAll ? config3 : { ...config3, All: null };
+  return config3.AdditionalProperties.size > 0 || preserveAll ? config3 : null;
+}
+function validateCompleteNativeAkAgentAccessAppResources(settings3) {
+  try {
+    const parsed = new NativeJsonElement(settings3.getRawText());
+    if (parsed.valueKind === "Null")
+      throw Object.assign(new Error("Object reference not set to an instance of an object."), { exceptionType: "NullReferenceException" });
+    const object24 = nativeNodeObject(parsed);
+    if (!object24)
+      throw new NativeJsonValueError("InvalidOperationException", "The node must be of type 'JsonObject'.");
+    initializeCompleteNativeAkAgentAccessAppResources(object24);
+    return [];
+  } catch (error2) {
+    if (error2 instanceof AkAgentInitializationError || error2 instanceof NativeJsonParseError || error2 instanceof NativeJsonValueError && ["InvalidOperationException", "ObjectDisposedException"].includes(error2.exceptionType) || error2 instanceof NativeJsonSerializerError && ["JsonException", "JsonReaderException", "InvalidOperationException"].includes(error2.exceptionType))
+      return [error2.message];
+    throw error2;
+  }
+}
+export { validateCompleteNativeAkAgentAccessAppResources, configureRowColors, anyNativeListSequence, filterSequence, nativeDataListMetadataJsonTypes, normalizeNativeDataListFieldRules, nativeListObject, nativeDataListFieldDefinitionJsonType, nativeListEnumerable, mapNativeListSequence, concatNativeListSequence, nativeDataListInfoDefinitionJsonType, allNativeListSequence, checkCustomCode, initializeWorkflowDefinition, copyWorkflowForm, prepareDataReportGraphSaveDefinition, generateControlBehaviorSummary, buildBuilderInstructions, native_form_report_generated_default, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, projectReportVariables, validateRealSourceFormReportResources, formReportSourceAppId, fixedFormReportSource, realSourceFormReportSchema, prepareRealSourceFormReport, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, frame, nativeListAgentFrameFromDefinition, inactiveReportSchedule, dataReportGraphSaveRequirements, validateCustomCode, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, nativeControlFormulaArtifactJsonType, nativeControlExpressionArtifactJsonType, NativeControlOperationKind, prepareLocalApprovalWorkflow, readControlSchemaBehavior };

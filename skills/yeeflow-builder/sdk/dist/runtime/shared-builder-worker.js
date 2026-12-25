@@ -1,6 +1,6 @@
 import {
   executeSharedCoreRequest
-} from "../shared/chunk-DRNITYI6.js";
+} from "../shared/chunk-POUN2SRS.js";
 
 // dist/runtime/shared-builder-worker.js
 import { createInterface } from "node:readline";
@@ -35,7 +35,9 @@ async function runSharedBuilderWorker() {
         error: { code: "SharedCoreMessageTooLarge", path: "$" }
       });
     if (!process.stdout.write(text + "\n"))
-      await new Promise((resolve) => process.stdout.once("drain", resolve));
+      await new Promise(function(resolve) {
+        return process.stdout.once("drain", resolve);
+      });
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

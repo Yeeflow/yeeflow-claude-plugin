@@ -1,1875 +1,235 @@
 import "./main-part2.js";
-import { exact, object, parseMcpBody, requireValue, int64, text, workflowGraphElements, assertJson, canonicalJson, WORKFLOW_SAVE_CONTRACT, isScheduledWorkflowExecutionInput, sha256, pinnedTool, checkedWorkflowExecutionInput, matchesMcpEndpoint, isNativeHost, normalizedScopes, WORKFLOW_RESOURCE_PATHS, scopeAllows, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflow, deepFreeze, listWorkflowInitialLayout, decodeNotificationRules, validateListWorkflowBundle, validateWorkflowBundleCarrier, replaceListWorkflowConditions, editListWorkflowTrigger, prepareListWorkflowTrigger, encodeWorkflowTriggerCandidate, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowCaseLabel, LIST_WORKFLOW_NAME, checkedListWorkflowExecutionInput, listWorkflowLogicalTarget, prepareListWorkflowBundle, native_app_generated_default, dashboardStepTypes, dashboardControlTypes, dashboardCollectionStepTypes, ProtocolError, canonicalFormControlType, isNativeGuid, resourcePath, SDK_VERSION, PROTOCOL_VERSION, product, logicalTool, native_form_generated_default, checkedAppExecutionInput, prepareAppCreate, prepareAppSettings, prepareAppResources, encodeAppResources, encodeApp, submittedAppIds } from "./main-part0.js";
-import { contentHash, bytesHash, native_agent_copilot_generated_default, resourceDigest, canonicalReleaseJson, LocalResourceCatalog, catalogKind, readReleaseText, productionListObjectWriteHash, productionViewToolHashes } from "./main-part1.js";
-import { SCHEDULED_WORKFLOW_EXECUTION_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, SCHEDULED_WORKFLOW_DRAFT_BINDING, isNativeScheduledDraftInput, native_workflow_generated_default, scheduledDraftExecutionArguments, scheduledWorkflowExecutionArguments, scheduledConstructionExecutionArguments, rebuildPreservedFinalizedApprovalCreate, encodeApprovalDraftEdit, prepareNativeApprovalRename, workflowNativeFactsHash, workflowNodeContextSnapshot, assertWorkflowNodeContextResourceSource, assertWorkflowNodeContextDefinition, workflowNodeFinalizedContext, workflowNodeRunValidation, prepareNativeApprovalCreate, readNativeApprovalBaseline, WORKFLOW_RESOURCE_MARKER, compressMarkedWorkflowResource, readWorkflowResource, openCurrentResourceAuthority, native_basic_list_generated_default } from "./main-part2.js";
+import { requireValue, deepFreeze, resourcePath, scopeAllows, normalizedScopes, DATA_REPORT_RESOURCE_REQUIREMENTS, validateDataReportResources, assertJson, exact, object, DATA_REPORT_GRAPH_REQUIREMENTS, prepareCompleteDataReportGraph, DataReportValidationError, dataReportGraphSaveRequirements, prepareDataReportGraphSaveDefinition, canonicalJson, prepareDataReportDraftDomain, registeredTool, int64, checkedDataReportExecutionInput, assertResourceReleaseIdentity, sha256, text, isNativeHost, matchesMcpEndpoint, prepareDataReportParentDomain, validateDataReportParentDomain, native_form_report_generated_default, validateOfflineFormReportCandidate, prepareRealSourceFormReport, realSourceFormReportSchema, prepareFormReportUpdate, buildFormReportListView, prepareFormReportMapping, allocateReportBackingField, reportStorageType, formReportBackingRules, validateCompleteFormReportSettings, checkedFormReportExecutionInput, FORM_REPORT_RESOURCE_REQUIREMENTS, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, formReportSourceAppId, ProtocolError, validateFormReportDraftResources, validateFormReportStatusRepairResources, fixedFormReportSource, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, FORM_REPORT_DRAFT_REQUIREMENTS, checkScheduledWorkflowTarget, validateScheduledWorkflowResources, checkedWorkflowExecutionInput, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, SCHEDULED_WORKFLOW_NAME, validateScheduledWorkflowConstructionResources, prepareScheduledWorkflow, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, scheduledDraftContractHash, validateScheduledWorkflowDraftResources, configureScheduledWorkflowSettings, parseNativeGuidExact, validateScheduledWorkflow, validateEditedVariableBindings, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, pinnedTool, validateOfflineDashboardCandidate, checkedDashboardExecutionInput, validateOfflineDataReportCandidate, WorkflowExpressionSubmitValidator, serializeWorkflowExpression, requireFixedResource, WorkflowFormulaValidator, workflowGraphElements, WorkflowNodeContracts, WORKFLOW_EXPRESSION_RESOURCES, workflowPathValues, workflowNodeSemanticErrors, workflowDocumentReferenceErrors, buildWorkflowExpressionCatalog, enumerateWorkflowEmailReferences, createWorkflowDefinitionValidationContext, validateFinalizedApprovalDefinition, nativeWorkflowSupportedStencilTypes, nativeWorkflowGatewayWidth, nativeWorkflowDefaultNodeWidth, nativeWorkflowGatewayHeight, nativeWorkflowDefaultNodeHeight, validateApprovalWorkflow, validateFinalizedApprovalDefinitionStages } from "./main-part0.js";
+import { LocalResourceCatalog, resourceDigest, canonicalReleaseJson, catalogKind, data_report_native_schema_generated_default, projectDataReportGraphUpdate, projectDataReportParent, contentHash, native_data_report_generated_default, inspectDataReportDraftBaseline, bindDataReportNativeBaseline, dataReportDraftBaselineDefinition, formReportDraftWireProjection, bytesHash, dashboard_native_schema_generated_default, native_dashboard_generated_default, isNativeDashboardSaveInput, dashboardSaveExecutionArguments, DASHBOARD_SAVE_BINDING } from "./main-part2.js";
+import { decodeDataReportCarrier, parseMcpBody, decodeFormReportCarrier, encodeFormReportCarrier, renameScheduledComponentCarrier, validateScheduledComponentCarrier, encodeScheduledWorkflowSettings, decodeScheduledWorkflowSettings, encodeDashboardCandidate, encodeDataReportCarrier, workflow_native_codec_generated_default, validateApprovalComponentCarrier, normalizeApprovalComponentRead, prepareApprovalComponentRename } from "./main-part1.js";
 
 
-// dist/runtime/workflow-native-reads.js
-function workflowPrincipalFromReads(reads, target2) {
-  exact(reads, ["contract", "components", "principal", "keyCheck"], ["listMetadata"], "reads");
-  object(parseMcpBody(reads.contract), "contract");
-  const components = object(parseMcpBody(reads.components), "components");
-  requireValue(components.Status === 0 && Array.isArray(components.Data), "WorkflowComponentsUnavailable", "components");
-  requireValue(components.TotalCount === void 0 || components.TotalCount === null || components.TotalCount === components.Data.length, "WorkflowComponentsUnavailable", "TotalCount");
-  const seen = /* @__PURE__ */ new Set();
-  for (const item of components.Data) {
-    const value = object(item, "component"), id2 = int64(value.ID, "component/ID");
-    requireValue(typeof value.Name === "string" && !seen.has(id2), "WorkflowComponentsUnavailable", "components");
-    seen.add(id2);
-    requireValue(id2 !== target2.workflowId, "WorkflowIdentityAlreadyExists", "components");
-  }
-  const check2 = exact(parseMcpBody(reads.keyCheck), ["Exists", "Key"], [], "keyCheck");
-  requireValue(check2.Key === target2.key && check2.Exists === false, "WorkflowKeyUnavailable", "keyCheck");
-  return workflowPrincipalFromCurrentUser(reads.principal);
-}
-function workflowPrincipalFromCurrentUser(response3) {
-  const current = object(parseMcpBody(response3), "principal"), user = object(current.Data, "user");
-  requireValue(response3.isError !== true && current.Status === 0 && user.Status === "Enabled" && user.Deleted !== true, "UntrustedWorkflowPrincipal", "principal");
-  return { id: int64(user.AccountID), name: text(user.Name, "Name"), source: "McpCurrentUser", sourceHash: contentHash(current) };
-}
-function validateStandaloneWorkflowListMappings(body, reads) {
-  requireValue(Array.isArray(reads), "WorkflowListMetadataRequired", "listMetadata");
-  const lists = /* @__PURE__ */ new Map();
-  for (const read3 of reads) {
-    exact(read3, ["toolName", "arguments", "response"], [], "listMetadata");
-    exact(read3.arguments, ["applicationId", "listId"], [], "listMetadata.arguments");
-    const app = int64(read3.arguments.applicationId), id2 = int64(read3.arguments.listId);
-    const result = object(parseMcpBody(read3.response), "listMetadata.response");
-    const data3 = object(result.Data, "listMetadata.response.Data");
-    const key2 = app + "/" + id2;
-    requireValue(read3.toolName === "appbuilder_list_metadata_get" && read3.response.isError !== true && result.Status === 0 && data3.ListId === id2 && data3.ListSetId === app && typeof data3.AppId === "number" && Number.isInteger(data3.AppId) && Array.isArray(data3.Fields) && !lists.has(key2), "WorkflowListMetadataMismatch", key2);
-    const columns = /* @__PURE__ */ new Map();
-    for (const field of data3.Fields) {
-      const { Definition } = object(field, "listMetadata.Fields");
-      const definition = object(Definition, "listMetadata.Fields.Definition"), name = text(definition.FieldName, "FieldName");
-      requireValue(!columns.has(name), "WorkflowListMetadataMismatch", key2 + "/" + name);
-      columns.set(name, definition.FieldType);
-    }
-    lists.set(key2, { appId: data3.AppId, columns });
-  }
-  for (const node of workflowGraphElements(body.childshapes)) {
-    if (node.stencil.id !== "ContentList")
-      continue;
-    requireValue(node.properties.listtype === "select", "WorkflowTargetListRequired", node.id);
-    const { appid, listsetid, listid, listdatas, type: type3 } = node.properties;
-    const key2 = int64(listsetid) + "/" + int64(listid);
-    const destination = lists.get(key2);
-    requireValue(destination && destination.appId === appid, "WorkflowListMetadataRequired", key2);
-    if (!Array.isArray(listdatas))
-      continue;
-    const assigned = /* @__PURE__ */ new Set();
-    for (const entry of listdatas) {
-      const { Columns, Per } = object(entry, "ContentList.listdatas"), name = text(Columns, "Columns");
-      requireValue(destination.columns.has(name) && !assigned.has(name), "WorkflowListMappingFieldInvalid", key2 + "/" + name);
-      assigned.add(name);
-      const fieldType = String(destination.columns.get(name)).toLowerCase();
-      requireValue(Per === "0" || type3 === "edit" && ["bigint", "int", "integer", "number", "decimal", "double", "float"].includes(fieldType), "WorkflowListMappingOperatorInvalid", key2 + "/" + name);
-    }
-  }
+// dist/runtime/current-resource-authority.js
+async function openCurrentResourceAuthority(catalog, signal) {
+  signal?.throwIfAborted();
+  requireValue(catalog instanceof LocalResourceCatalog, "VerifiedResourceCatalogRequired", "catalog");
+  const release = catalog.lock, releaseDirectory = catalog.releaseDirectory;
+  const checkBinding2 = function() {
+    return requireValue(catalog.lock === release && catalog.releaseDirectory === releaseDirectory, "MixedResourceRelease", "catalog");
+  };
+  const manifest = await LocalResourceCatalog.prototype.getReleaseManifest.call(catalog, signal);
+  checkBinding2();
+  const inventory = manifest.sourceInventory?.resources;
+  requireValue(inventory, "CompleteCurrentResourcePublicationRequired", "resources");
+  requireValue(manifest.resourceVersion === release.resourceVersion && manifest.source.revision === release.sourceRevision && resourceDigest(canonicalReleaseJson(manifest)) === release.manifestSha256, "MixedResourceRelease", "catalog");
+  const sourceByPath = new Map(inventory.map(function(file) {
+    return [file.path, file];
+  }));
+  return deepFreeze({ release, manifest, async read(relativePath, allowedScopes, readSignal = signal) {
+    readSignal?.throwIfAborted();
+    const path = resourcePath(relativePath), kind = catalogKind(path), scopes = Object.freeze([...allowedScopes]);
+    requireValue(kind && scopeAllows(path, normalizedScopes(scopes)), "ResourceScopeDenied", path);
+    checkBinding2();
+    const source3 = sourceByPath.get(path);
+    requireValue(source3, "MissingRequiredResource", path);
+    const document = await LocalResourceCatalog.prototype.get.call(catalog, path, scopes, readSignal);
+    readSignal?.throwIfAborted();
+    checkBinding2();
+    requireValue(document.relativePath === path && document.kind === kind && document.length === source3.length && Buffer.byteLength(document.content) === source3.length && document.contentHash === source3.sha256 && resourceDigest(document.content) === source3.sha256, "FixedResourceIdentityMismatch", path);
+    return document;
+  } });
 }
 
-// dist/runtime/workflow-draft-edit-authority.js
-var authorities = /* @__PURE__ */ new WeakMap();
-async function withWorkflowDraftEditAuthority(input2, use) {
+// dist/runtime/data-report-resources.js
+function dataReportScopes(allowedScopes, signal) {
+  signal?.throwIfAborted();
+  requireValue(Array.isArray(allowedScopes) && allowedScopes.every(function(scope2) {
+    return typeof scope2 === "string";
+  }), "DataReportAllowedScopesRequired", "allowedScopes");
+  const fixed = deepFreeze([...allowedScopes]), normalized = normalizedScopes(fixed);
+  for (const [path] of DATA_REPORT_RESOURCE_REQUIREMENTS)
+    requireValue(scopeAllows(path, normalized), "ResourceScopeDenied", path);
+  return fixed;
+}
+async function dataReportResources(resourceCatalog, allowedScopes, signal) {
+  const scopes = dataReportScopes(allowedScopes, signal), source3 = await openCurrentResourceAuthority(resourceCatalog, signal);
+  const resources = [];
+  for (const [path, kind] of DATA_REPORT_RESOURCE_REQUIREMENTS) {
+    const document = await source3.read(path, scopes, signal);
+    requireValue(document.kind === kind, "DataReportResourceMetadataMismatch", path);
+    resources.push({ relativePath: path, content: document.content, contentHash: document.contentHash, kind });
+  }
+  validateDataReportResources(resources);
+  return deepFreeze(resources);
+}
+async function prepareCurrentDataReportGraph(catalog, input2, allowedScopes, signal) {
   assertJson(input2);
-  const authority = Object.freeze({});
-  authorities.set(authority, contentHash(input2));
+  const fixed = structuredClone(input2);
+  exact(fixed, ["graph", "sourceConditionFields"], ["throughNodeId"], "dataReportGraphInput");
+  requireValue(Array.isArray(fixed.graph?.childshapes), "InvalidDataReportGraph", "graph.childshapes");
+  for (const [index, shape] of fixed.graph.childshapes.entries()) {
+    const path = "graph.childshapes/".concat(index), node = object(shape, path);
+    requireValue(typeof object(node.stencil, path + "/stencil").id === "string", "InvalidDataReportGraph", path + "/stencil/id");
+    object(node.properties, path + "/properties");
+  }
+  requireValue(Object.values(object(fixed.sourceConditionFields, "sourceConditionFields")).every(function(fields) {
+    return Array.isArray(fields) && fields.every(function(field) {
+      return typeof field === "string";
+    });
+  }), "InvalidDataReportGraphSourceFields", "sourceConditionFields");
+  if (fixed.throughNodeId !== void 0)
+    requireValue(typeof fixed.throughNodeId === "string" && fixed.graph.childshapes.some(function(shape) {
+      return shape.id === fixed.throughNodeId && shape.stencil.id !== "SequenceFlow";
+    }), "InvalidDataReportGraph", "throughNodeId");
+  const authority = await openCurrentResourceAuthority(catalog, signal);
+  const resources = await Promise.all(DATA_REPORT_GRAPH_REQUIREMENTS.map(async function(path) {
+    const { relativePath, content, contentHash: contentHash2, kind } = await authority.read(path, allowedScopes, signal);
+    return { relativePath, content, contentHash: contentHash2, kind };
+  }));
+  signal?.throwIfAborted();
   try {
-    return await use(authority);
-  } finally {
-    authorities.delete(authority);
+    return { valid: true, ...prepareCompleteDataReportGraph(fixed.graph, resources, fixed.sourceConditionFields, fixed.throughNodeId) };
+  } catch (error2) {
+    if (!(error2 instanceof DataReportValidationError))
+      throw error2;
+    return { valid: false, message: error2.message };
   }
 }
-function assertWorkflowDraftEditAuthority(input2, authority) {
+async function prepareCurrentDataReportGraphSave(catalog, input2, allowedScopes, signal) {
   assertJson(input2);
-  requireValue(authority && authorities.get(authority) === contentHash(input2), "WorkflowExecutionAuthorityRequired", "draftEdit");
+  const fixed = deepFreeze(structuredClone(input2)), scopes = dataReportScopes(allowedScopes, signal);
+  const requirements2 = dataReportGraphSaveRequirements(fixed);
+  const normalized = normalizedScopes(scopes);
+  for (const [path] of requirements2)
+    requireValue(scopeAllows(path, normalized), "ResourceScopeDenied", path);
+  const authority = await openCurrentResourceAuthority(catalog, signal);
+  const resources = await Promise.all(requirements2.map(async function([path, expectedKind]) {
+    const { relativePath, content, contentHash: contentHash2, kind } = await authority.read(path, scopes, signal);
+    requireValue(kind === expectedKind, "DataReportResourceMetadataMismatch", path);
+    return { relativePath, content, contentHash: contentHash2, kind };
+  }));
+  signal?.throwIfAborted();
+  const prepared2 = prepareDataReportGraphSaveDefinition(fixed, resources);
+  const schema = data_report_native_schema_generated_default.Schema;
+  const proposed = fixed.baseline ? projectDataReportGraphUpdate(prepared2.definition, fixed.baseline.definition, fixed.baseline.carrier, schema, fixed.schedule !== void 0) : projectDataReportParent(prepared2);
+  if (!fixed.baseline && fixed.schedule === void 0) {
+    delete proposed.Model.Schedules;
+    delete proposed.Model.ScheduleTimes;
+  }
+  const detail = decodeDataReportCarrier(proposed, schema);
+  const request = { applicationId: fixed.target.applicationId, componentType: "DataReport", deleteMissing: false, detail };
+  return deepFreeze({
+    ...prepared2,
+    request,
+    requestHash: contentHash(request),
+    resources,
+    saveSemantics: "Unconfirmed",
+    nativeSubmit: false,
+    formalIdentity: null
+  });
 }
 
-// dist/runtime/workflow-execution.js
-var json13 = (value) => {
-  assertJson(value);
-  return value;
+// dist/runtime/data-report-draft.js
+var json7 = function(v) {
+  assertJson(v);
+  return v;
 };
-var same22 = (a, b) => canonicalJson(json13(a)) === canonicalJson(json13(b));
-var WORKFLOW_EXECUTION_BINDING = "codex-local-workflow-t20-v1";
-var WORKFLOW_NATIVE_SAVE_BINDING = "codex-native-workflow-t20-preserved-save-v1";
-var workflowSaveContractHash = contentHash(json13(WORKFLOW_SAVE_CONTRACT));
-function isLocalWorkflowBinding(binding) {
-  return binding === WORKFLOW_EXECUTION_BINDING || binding === SCHEDULED_WORKFLOW_EXECUTION_BINDING || binding === SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING;
+var same10 = function(a, b) {
+  return canonicalJson(json7(a)) === canonicalJson(json7(b));
+};
+var DATA_REPORT_DRAFT_BINDING = "codex-native-data-report-t23-draft-v1";
+var dataReportDraftContractHash = contentHash({ binding: DATA_REPORT_DRAFT_BINDING, schema: native_data_report_generated_default.nativeContractHash, listStatus: 1, refresh: false });
+function isNativeDataReportDraftInput(value) {
+  return value?.objectKind === "DataReport" && "definition" in value && value.definition?.kind === "NativeDataReportDraftCandidate";
 }
-function isWorkflowStoreBinding(binding) {
-  return isLocalWorkflowBinding(binding) || binding === WORKFLOW_NATIVE_SAVE_BINDING || binding === SCHEDULED_WORKFLOW_DRAFT_BINDING;
+async function dataReportDraftResources(catalog, allowedScopes, signal) {
+  return dataReportResources(catalog, allowedScopes, signal);
 }
-function isNativeWorkflowExecutionInput(input2) {
-  return input2?.objectKind === "Workflow" && "nativeSaveContractHash" in input2 && input2.nativeSaveContractHash === workflowSaveContractHash;
-}
-function workflowExecutionBinding(input2) {
-  if (isNativeScheduledDraftInput(input2))
-    return SCHEDULED_WORKFLOW_DRAFT_BINDING;
-  if (isScheduledWorkflowExecutionInput(input2))
-    return input2.preparation.kind === "ScheduledRename" ? SCHEDULED_WORKFLOW_EXECUTION_BINDING : SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING;
-  return input2.nativeSaveContractHash !== void 0 ? WORKFLOW_NATIVE_SAVE_BINDING : WORKFLOW_EXECUTION_BINDING;
-}
-var workflowSaveToolHash = sha256(native_workflow_generated_default.tools[pinnedTool("appbuilder_component_save")].declarationHash);
-function rebuildPreservedWorkflowExecutionArguments(value) {
-  if (isNativeScheduledDraftInput(value))
-    return scheduledDraftExecutionArguments(value);
-  if (isScheduledWorkflowExecutionInput(value))
-    return value.preparation.kind === "ScheduledRename" ? scheduledWorkflowExecutionArguments(value) : scheduledConstructionExecutionArguments(value);
-  const input2 = checkedWorkflowExecutionInput(value), pub = input2.publication;
-  if (input2.nativeSaveContractHash !== void 0)
-    requireValue(input2.nativeSaveContractHash === workflowSaveContractHash, "WorkflowSaveContractMismatch", "nativeSaveContractHash");
-  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
-  exact(pub.parameters, ["appId"], [], "publication.parameters");
-  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && matchesMcpEndpoint(pub) && isNativeHost(pub.host) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0", "WorkflowPublicationMismatch", "publication");
-  text(pub.pluginVersion, "pluginVersion");
-  sha256(pub.manifestHash);
-  sha256(pub.configurationHash);
-  const scopes = normalizedScopes(input2.allowedScopes);
-  for (const path of WORKFLOW_RESOURCE_PATHS)
-    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
-  const { kind: _kind, workspaceId: _workspaceId, appId: _appId, ...target2 } = input2.target;
-  const preparation = input2.preparation;
-  let rebuilt;
-  if (input2.operation === "Create") {
-    exact(preparation, ["kind", "input", "nativeIds", "reads"], [], "preparation");
-    requireValue(preparation.kind === "Create", "WorkflowPreparationMismatch", "preparation");
-    const reads = preparation.reads;
-    const principal = workflowPrincipalFromReads(reads, target2);
-    requireValue(same22(principal, preparation.input.principal) && same22(preparation.input.target, target2), "WorkflowPreparationMismatch", "source");
-    const snapshot = input2.nodeContextSnapshot;
-    requireValue(same22(snapshot.material.identity.target, target2) && snapshot.material.identity.principalId === principal.id && same22(snapshot.material.context, preparation.input.finalizedContext) && same22(snapshot.material.graph.nodes, preparation.input.definitionJson?.childshapes), "WorkflowNodeContextDefinitionMismatch", "preservedSource");
-    const prepared2 = rebuildPreservedFinalizedWorkflow({ ...preparation.input, resources: input2.resources });
-    if (snapshot.kind === "StandaloneWorkflowNodeSnapshot")
-      validateStandaloneWorkflowListMappings(prepared2.definition.definitionJson, reads.listMetadata ?? []);
-    rebuilt = rebuildPreservedFinalizedApprovalCreate(prepared2, pub, preparation.nativeIds);
-  } else if (preparation.kind === "ApprovalDraftEdit") {
-    exact(preparation, ["kind", "baseline", "principal", "actionPermissionsHash"], ["confirmedCreate", "forms", "listFieldAdditions", "variables"], "preparation");
-    sha256(preparation.actionPermissionsHash);
-    const snapshot = input2.nodeContextSnapshot;
-    requireValue(same22(snapshot.material.identity.target, target2) && snapshot.material.identity.principalId === preparation.principal.id, "WorkflowNodeContextDefinitionMismatch", "preservedSource");
-    const edit = encodeApprovalDraftEdit(preparation.baseline, target2, pub, snapshot.material.graph.nodes, preparation.forms, void 0, preparation.listFieldAdditions, preparation.variables);
-    requireValue(same22(edit.candidate.definition.variables, snapshot.material.context.workflow.variables), "WorkflowParentFrameMismatch", "variables");
-    requireValue(same22(edit.changedPaths, input2.changedPaths), "WorkflowCandidateMismatch", "changedPaths");
-    rebuilt = edit.candidate;
+function prepareDataReportDraft(construction, resources) {
+  assertJson(construction);
+  exact(construction, construction.kind === "DataReportDraftCreate" ? ["kind", "input", "allocation", "components"] : ["kind", "input", "baselineRead", "confirmedCreate"], [], "construction");
+  requireValue(construction.kind === "DataReportDraftCreate" || construction.kind === "DataReportDraftRename", "DataReportDraftConstructionInvalid", "kind");
+  requireValue(construction.input.kind === (construction.kind === "DataReportDraftCreate" ? "DataReportParentCreate" : "DataReportParentRename"), "DataReportDraftConstructionInvalid", "input");
+  const domain = prepareDataReportDraftDomain(construction, resources);
+  requireValue(domain.source.proof === "McpListMetadata", "DataReportDraftRealSourceRequired", "source");
+  let detail;
+  if (construction.kind === "DataReportDraftCreate") {
+    const p = construction.input.input, a = construction.allocation;
+    exact(a, ["registeredToolName", "rawResponse", "responseHash"], [], "allocation");
+    const raw2 = a.rawResponse, b = object(raw2.structuredContent, "allocation");
+    const ids = [
+      p.target.reportId,
+      ...p.fieldIds,
+      p.viewId,
+      ...p.nodeIds.map(function(id2) {
+        return id2.replace(/^s_/, "");
+      }),
+      ...p.flowIds.map(function(id2) {
+        return id2.replace(/^s_/, "");
+      }),
+      ...p.selections.map(function(s) {
+        return s.componentFieldId.replace(/^f_/, "");
+      }),
+      ...p.selections.filter(function(s) {
+        return s.kind === "IdentityExpression";
+      }).map(function(s) {
+        return s.outputFieldId.replace(/^f_/, "");
+      })
+    ];
+    requireValue(a.registeredToolName === registeredTool("utils_generate_ids") && raw2.isError !== true && a.responseHash === contentHash(a.rawResponse) && same10(b.result, ids) && same10(parseMcpBody({ content: raw2.content ?? [] }), ids) && new Set(ids).size === ids.length, "DataReportDraftAllocationMismatch", "allocation");
+    for (const id2 of ids) {
+      int64(id2);
+      requireValue(id2.length >= 16 && id2 !== domain.target.applicationId && id2 !== domain.source.listId, "DataReportDraftAllocationMismatch", "ids");
+    }
+    const c = construction.components;
+    exact(c, ["applicationId", "componentType", "rawResponse"], [], "components");
+    const body = object(parseMcpBody(c.rawResponse), "components");
+    requireValue(c.applicationId === p.target.applicationId && c.componentType === "DataReport" && c.rawResponse.isError !== true && body.Status === 0 && Array.isArray(body.Data), "DataReportDraftComponentsMismatch", "components");
+    for (const raw3 of body.Data) {
+      const entry = object(raw3, "entry");
+      requireValue(entry.ID !== p.target.reportId && String(entry.Name).trim().toLowerCase() !== p.name.trim().toLowerCase(), "DataReportDraftAlreadyExists", "components");
+    }
+    detail = projectDataReportParent(domain);
   } else {
-    exact(preparation, ["kind", "baseline", "name", "principal"], [], "preparation");
-    requireValue(preparation.kind === "Rename", "WorkflowPreparationMismatch", "preparation");
-    rebuilt = prepareNativeApprovalRename(preparation.baseline, preparation.name, target2, pub);
+    const raw2 = construction.baselineRead, b = object(parseMcpBody(raw2), "baselineRead");
+    requireValue(raw2.isError !== true && b.Status === 0 && same10(b.Data, construction.input.baseline.carrier), "DataReportDraftBaselineReadMismatch", "baseline");
+    const normalized = inspectDataReportDraftBaseline(construction.input.baseline.carrier, data_report_native_schema_generated_default.Schema);
+    bindDataReportNativeBaseline(construction.input.baseline.definition, normalized, data_report_native_schema_generated_default.Schema, true);
+    detail = structuredClone(construction.input.baseline.carrier);
+    detail.Model.Name = construction.input.name;
+    detail.List.Title = construction.input.name;
+    requireValue(!same10(detail, construction.input.baseline.carrier), "DataReportDraftRenameUnchanged", "Name");
+    detail.List.IsItemPerm = domain.definition.listInfo.IsItemPerm;
   }
-  requireValue(same22(rebuilt, input2.definition), "WorkflowNativeCandidateMismatch", "definition");
-  requireValue(input2.nativeFactsHash === workflowNativeFactsHash, "WorkflowNativeFactsMismatch", "facts");
-  return json13(rebuilt.request);
-}
-var workflowExecutionArguments = rebuildPreservedWorkflowExecutionArguments;
-var executionAuthorities = /* @__PURE__ */ new WeakMap();
-function isWorkflowDraftEdit(input2) {
-  if (input2.objectKind !== "Workflow" || !input2.preparation || typeof input2.preparation !== "object" || !("kind" in input2.preparation))
-    return false;
-  return input2.preparation.kind === "ApprovalDraftEdit" || input2.preparation.kind === "ScheduledDraftEdit";
-}
-function requiresWorkflowExecutionAuthority(input2) {
-  return isWorkflowDraftEdit(input2) || input2.objectKind === "Workflow" && input2.operation === "Create" && input2.builderBindings !== void 0;
-}
-function issueWorkflowExecutionAuthority(value, capability2, services) {
-  const input2 = checkedWorkflowExecutionInput(value);
-  requireValue(requiresWorkflowExecutionAuthority(input2) && input2.preparation.kind === "Create", "WorkflowAuthorityOutsideCompleteCreate", "input");
-  const snapshot = workflowNodeContextSnapshot(capability2), binding = input2.builderBindings.find((item) => item.agentType === "WorkflowNodeAgent");
-  requireValue(same22(input2.nodeContextSnapshot, snapshot), "WorkflowNodeContextDefinitionMismatch", "snapshot");
-  requireValue(snapshot.material.identity.environment === input2.publication.environment && snapshot.material.identity.host === input2.publication.host && snapshot.material.identity.endpoint === input2.publication.endpoint, "WorkflowNodeContextIdentityMismatch", "publication");
-  const { kind: _kind, workspaceId: _workspaceId, appId: _appId, ...target2 } = input2.target;
-  assertWorkflowNodeContextResourceSource(capability2, input2.resourceRelease, binding);
-  assertWorkflowNodeContextDefinition(capability2, target2, json13(input2.preparation.input.definitionJson.childshapes));
-  requireValue(same22(input2.preparation.input.finalizedContext, workflowNodeFinalizedContext(capability2)), "WorkflowNodeContextDefinitionMismatch", "finalizedContext");
-  const validation = workflowNodeRunValidation(capability2, services);
-  const rebuilt = prepareNativeApprovalCreate(prepareApprovalWorkflow({ ...input2.preparation.input, resources: input2.resources }, validation), input2.preparation.input.principal, input2.publication, input2.preparation.nativeIds, void 0, validation);
-  requireValue(same22(rebuilt, input2.definition), "WorkflowNativeCandidateMismatch", "definition");
-  rebuildPreservedWorkflowExecutionArguments(input2);
-  const authority = Object.freeze({});
-  executionAuthorities.set(authority, contentHash(json13(input2)));
-  return authority;
-}
-function assertWorkflowExecutionAuthority(input2, authority) {
-  if (isWorkflowDraftEdit(input2))
-    return assertWorkflowDraftEditAuthority(input2, authority);
-  if (!requiresWorkflowExecutionAuthority(input2))
-    return;
-  requireValue(authority && executionAuthorities.get(authority) === contentHash(json13(input2)), "WorkflowExecutionAuthorityRequired", "completeCreate");
-}
-function validateWorkflowResult(result) {
-  requireValue(result.status !== "Succeeded" && result.receipt === void 0, "WorkflowIdentityReceiptUnconfirmed", "result");
-  for (const receipt of result.partialReceipts) {
-    requireValue(receipt.kind === "McpBoolean" || receipt.kind === "HostAcknowledged", "WorkflowIdentityReceiptUnconfirmed", "partialReceipts");
-    exact(receipt, receipt.kind === "McpBoolean" ? ["kind", "acknowledged"] : ["kind"], [], "acknowledgement");
-    requireValue(receipt.kind !== "McpBoolean" || receipt.acknowledged === true, "InvalidWorkflowAcknowledgement", "acknowledgement");
-  }
-}
-function workflowSimulationResponse(response3) {
-  assertJson(response3);
-  const result = {
-    status: "Unknown",
-    partialReceipts: [],
-    error: { code: "WorkflowIdentityReceiptUnconfirmed", paths: [], source: "Transport", disposition: "manual" }
+  const validated = construction.kind === "DataReportDraftCreate" ? decodeDataReportCarrier(detail, data_report_native_schema_generated_default.Schema) : inspectDataReportDraftBaseline(detail, data_report_native_schema_generated_default.Schema);
+  requireValue(validated.Model.Status === 1 && validated.List.Status === 1 && validated.Model.Ver === 1 && (construction.kind !== "DataReportDraftCreate" || validated.Model.Settings === "{}") && detail.List.IsItemPerm === true, "DataReportDraftDefaultsMismatch", "parent");
+  const request = {
+    applicationId: domain.target.applicationId,
+    componentType: "DataReport",
+    deleteMissing: false,
+    detail
   };
-  const raw2 = response3;
-  try {
-    const body = parseMcpBody(raw2);
-    if (typeof body.Status === "number" || typeof body.Status === "string")
-      result.actualStatus = body.Status;
-    const observations = [...Array.isArray(body.PartialReceipts) ? body.PartialReceipts : [], ...body.Receipt ? [body.Receipt] : []];
-    if (body.Status === 0 && body.Data === true)
-      observations.unshift({ kind: "McpBoolean", acknowledged: true });
-    for (const value of observations) {
-      try {
-        const r = value;
-        validateWorkflowResult({ ...result, partialReceipts: [r] });
-        if (!result.partialReceipts.some((prior) => same22(prior, r)))
-          result.partialReceipts.push(structuredClone(r));
-      } catch {
-      }
-    }
-  } catch {
-  }
-  if (typeof raw2.serverRequestId === "string" && raw2.serverRequestId.trim().length > 0)
-    result.serverRequestId = raw2.serverRequestId;
-  return { result, observation: { kind: "WorkflowSimulationResponse", rawResponse: response3, responseHash: contentHash(response3) } };
-}
-function validateWorkflowSimulationObservation(result, observation) {
-  requireValue(observation, "WorkflowSimulationObservationRequired", "observation");
-  exact(observation, ["kind", "rawResponse", "responseHash"], [], "observation");
-  const rebuilt = workflowSimulationResponse(observation.rawResponse);
-  requireValue(same22(rebuilt.observation, observation) && same22(rebuilt.result, result), "WorkflowSimulationObservationMismatch", "observation");
-}
-function validateApprovalDraftEditReadback(input2, response3) {
-  requireValue(input2.preparation.kind === "ApprovalDraftEdit", "WorkflowDraftReadbackOutsideEdit", "preparation");
-  const raw2 = response3;
-  const body = object(parseMcpBody(raw2), "readback");
-  assertJson(body);
-  requireValue(raw2.isError !== true && body.Status === 0, "WorkflowDraftReadbackUnconfirmed", "Status");
-  const data3 = object(body.Data, "readback.Data");
-  const current = readNativeApprovalBaseline(data3, input2.target, input2.publication);
-  const args = object(workflowExecutionArguments(input2), "arguments"), submitted = object(args.detail, "detail");
-  requireValue(same22({ ...current.normalized, Deployed: false }, submitted) && same22(current.definition, input2.definition.definition), "WorkflowDraftReadbackMismatch", "definition");
-  return contentHash(response3);
-}
-function workflowNativeSaveResponse(input2, requestHash, rawResponse) {
-  return buildWorkflowSaveOutcome(input2, requestHash, rawResponse);
-}
-function buildWorkflowSaveOutcome(input2, requestHash, rawResponse, readbackResponse) {
-  requireValue(input2.target.workflowType === 2 && input2.nativeSaveContractHash === workflowSaveContractHash, "WorkflowSaveContractMismatch", "input");
-  const args = workflowExecutionArguments(input2);
-  const detail = args.detail;
-  const result = {
-    status: "Unknown",
-    partialReceipts: [],
-    error: { code: "WorkflowSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" }
-  };
-  try {
-    const raw2 = rawResponse, body = parseMcpBody(raw2);
-    if (typeof body.Status === "number" || typeof body.Status === "string")
-      result.actualStatus = body.Status;
-    if (raw2.isError !== true && body.Status === 0 && (body.Data === void 0 || body.Data === true) && (input2.preparation.kind !== "ApprovalDraftEdit" || Object.keys(body).every((key2) => ["Status", "Data", "Message", "PartialReceipts", "TotalCount"].includes(key2)) && (body.TotalCount == null || body.TotalCount === 0)) && body.Receipt === void 0 && (body.PartialReceipts === void 0 || Array.isArray(body.PartialReceipts) && body.PartialReceipts.length === 0)) {
-      const readbackHash = input2.preparation.kind === "ApprovalDraftEdit" && readbackResponse !== void 0 ? validateApprovalDraftEditReadback(input2, readbackResponse) : void 0;
-      result.status = "Succeeded";
-      delete result.error;
-      const t = input2.target;
-      result.receipt = {
-        kind: "WorkflowSaveAcknowledgement",
-        source: "CompletedSaveAndPreservedRequest",
-        applicationId: t.applicationId,
-        appId: t.appId,
-        workspaceId: t.workspaceId,
-        workflowId: t.workflowId,
-        key: t.key,
-        workflowType: 2,
-        definitionResourceId: String(detail.DefResourceID),
-        requestHash: sha256(requestHash),
-        responseHash: contentHash(rawResponse),
-        saveContractHash: sha256(workflowSaveContractHash),
-        ...readbackHash ? { readbackHash: sha256(readbackHash) } : {}
-      };
-    }
-    if (typeof raw2.serverRequestId === "string" && (raw2.serverRequestId.length > 0 || input2.preparation.kind !== "ApprovalDraftEdit"))
-      result.serverRequestId = raw2.serverRequestId;
-  } catch {
-  }
-  const workflowSaveResponse = {
-    kind: "WorkflowSaveResponse",
-    rawResponse: structuredClone(rawResponse),
-    responseHash: contentHash(rawResponse),
-    ...readbackResponse === void 0 ? {} : { readbackResponse: structuredClone(readbackResponse) }
-  };
-  return { result, workflowSaveResponse };
-}
-function validateNativeWorkflowResult(input2, requestHash, result) {
-  requireValue(input2.nativeSaveContractHash === workflowSaveContractHash && input2.target.workflowType === 2, "WorkflowSaveContractMismatch", "input");
-  requireValue(result.partialReceipts.length === 0 && (!result.receipt || result.receipt.kind === "WorkflowSaveAcknowledgement"), "WorkflowSaveReceiptMismatch", "receipt");
-  if (result.receipt?.kind === "WorkflowSaveAcknowledgement") {
-    const r = result.receipt, t = input2.target, args = workflowExecutionArguments(input2);
-    requireValue(r.source === "CompletedSaveAndPreservedRequest" && r.applicationId === t.applicationId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.workflowId === t.workflowId && r.key === t.key && r.workflowType === 2 && r.definitionResourceId === args.detail.DefResourceID && r.requestHash === requestHash && r.saveContractHash === workflowSaveContractHash, "WorkflowSaveReceiptMismatch", "receipt");
-    if (input2.preparation.kind !== "ApprovalDraftEdit")
-      requireValue(r.readbackHash === void 0, "WorkflowSaveReadbackOutsideEdit", "receipt.readbackHash");
-  }
-  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && result.receipt?.kind === "WorkflowSaveAcknowledgement", "WorkflowSaveReceiptRequired", "result");
-}
-function validateWorkflowSaveResponse(input2, requestHash, result, response3) {
-  requireValue(response3, "WorkflowSaveResponseRequired", "response");
-  exact(response3, ["kind", "rawResponse", "responseHash"], ["readbackResponse"], "response");
-  const rebuilt = buildWorkflowSaveOutcome(input2, requestHash, response3.rawResponse, response3.readbackResponse);
-  requireValue(same22(result, rebuilt.result) && same22(response3, rebuilt.workflowSaveResponse), "WorkflowSaveResponseMismatch", "response/result");
-  validateNativeWorkflowResult(input2, requestHash, result);
-}
-
-// dist/contracts/list-workflow-store-policies.generated.js
-var policies = [
-  {
-    "relativePath": "defaults/datalist/workflow-bundle/submission.json",
-    "sourcePath": "docs/plugins/shared-builder/List-workflow-native-submit.uat.20261109.json",
-    "content": '{\n  "formatVersion": "T15-NativeSubmit-1.0",\n  "capturedAt": "2026-11-09",\n  "prohibitedResourceRootKeys": [\n    "listInfo",\n    "listFields"\n  ],\n  "source": {\n    "kind": "DirectUserClarification",\n    "questionRef": "call_hiv7iulgmwLv2iI94FvZYANb",\n    "statement": "listInfo, listFields不应该在提交的请求里."\n  },\n  "readContext": "Validate and retain in local hostReads; omit from native submission definition",\n  "updateProjection": "Preserve original baseline; strip only these read-context keys and recompress when present; otherwise preserve original DefResource bytes",\n  "originalSaveOutcome": "Unknown; clarification alone does not confirm NoWrite"\n}\n',
-    "contentHash": "399f7007c7cb0f271f87d872187a4a82b4fcdc45faf837964e97cd113fdfbe83",
-    "kind": "Default"
-  },
-  {
-    "relativePath": "defaults/datalist/workflow-bundle/layout.json",
-    "sourcePath": "docs/plugins/shared-builder/List-workflow-layout.uat.20261109.json",
-    "content": '{\n  "formatVersion": "T15-LayoutRepair-1.0",\n  "capturedAt": "2026-11-09",\n  "source": "Direct user manual-save attachment; retained in start-layout comparison",\n  "knownBroken": {\n    "start": {"x": 0, "y": 0},\n    "end": {"x": 0, "y": 0},\n    "graphposition": {"x": 889.5, "y": 278.5, "width": 473, "height": 61}\n  },\n  "repair": {\n    "start": {"x": 200, "y": 200},\n    "end": {"x": 465, "y": 200},\n    "graphposition": {"x": 200, "y": 200, "width": 475, "height": 60}\n  },\n  "changedDecodedPaths": ["/childshapes/0/position", "/childshapes/1/position", "/graphposition"],\n  "eventDiameter": 60,\n  "command": "SaveOnly",\n  "runtimeProven": false\n}\n',
-    "contentHash": "e8034560f920128f886e8caddf44622cfed7813de65226dad86eb66e60125147",
-    "kind": "Default"
-  },
-  {
-    "relativePath": "defaults/datalist/workflow-bundle/deployment-sentinel.json",
-    "sourcePath": "docs/plugins/shared-builder/List-workflow-deployment-sentinel.uat.20261109.json",
-    "content": '{\n  "formatVersion": "T15-RetainedDeploymentSentinel-1.0",\n  "scope": "Local compatibility for an unchanged undeployed read baseline; native write acceptance unproven",\n  "writeSchema": {\n    "tool": "appbuilder_list_contract",\n    "target": "WorkflowBundle",\n    "mode": "Update",\n    "responsePath": ".ai-builder/test-runs/shared-builder/t15/start-layout-20261109/layout-update-contract.response.safe.json",\n    "sha256": "98e5f0c8fd19bd2c61b680c9926b7dbaf469efba07f0cba7f28760eb32789a60",\n    "pointer": "/InputSchema/properties/input/properties/Definition/properties/WorkflowBundle/properties/Workflow/properties/DeployedDefID",\n    "definition": {\n      "type": "string",\n      "format": "int64"\n    },\n    "minimumDeclared": false,\n    "originalSchemaPreserved": true\n  },\n  "actualReadBaseline": {\n    "tool": "appbuilder_list_object_get",\n    "responsePath": ".ai-builder/test-runs/shared-builder/t15/start-layout-20261109/layout-update-baseline.response.safe.json",\n    "sha256": "5fa3c946f2faf21edddd9aab29112ada29120a059895e3d336268073efac05ca",\n    "pointer": "/Data/WorkflowBundle/Workflow",\n    "DeployedDefID": "0",\n    "Deployed": false,\n    "AppID": 41,\n    "ListID": "2115956900214738944",\n    "ProcModelID": "2119610506003079169",\n    "MappingID": "2119610506003079168"\n  },\n  "compatibilityPolicy": {\n    "sourcePath": "docs/plugins/shared-builder/Schema-validation-compatibility.md",\n    "sha256": "e34198463a0911582851625a8a5afccf05e13d861becb593379b093564b9a2e7",\n    "basis": "Preserve trusted unchanged baseline; use the unchanged actual schema, type/enum/required/unknown member checks. No global ID relaxation.",\n    "allowedOnly": "WorkflowBundle Update, request and complete same-target baseline both Deployed=false/DeployedDefID=\\"0\\"",\n    "forbidden": [\n      "Missing baseline",\n      "Positive deployed definition changed to zero",\n      "Published baseline changed to undeployed zero",\n      "Create",\n      "Other zero IDs",\n      "Cross-owner baseline"\n    ]\n  },\n  "productLongSourceRead": false,\n  "nativeWriteWithRetainedZeroPerformed": false,\n  "formalStoreReceiptProven": false\n}\n',
-    "contentHash": "0e3cce8ad892d3ac7dedc1609b626ca2ae63f65d86f0fcc899a9168ca22cf632",
-    "kind": "Default"
-  }
-];
-var list_workflow_store_policies_generated_default = policies;
-
-// dist/contracts/list-workflow-native-codec.generated.js
-var facts = {
-  "formatVersion": "T15-NativeCodec-1.0",
-  "capturedAt": "2026-11-09",
-  "scope": "Finite Type1 local SaveOnly preflight; no native submission or saved identity",
-  "marker": "::brotli::",
-  "readFormats": [
-    "Base64Utf8Json",
-    "MarkedBrotli"
-  ],
-  "writeFormat": "Base64(marker+Brotli UTF-8 JSON)",
-  "rootTemplate": {
-    "flowPage": [],
-    "iconURL": "",
-    "lineType": "rounded",
-    "graphposition": {
-      "x": 889.5,
-      "y": 278.5,
-      "width": 473,
-      "height": 61
-    },
-    "graphzoom": 1
-  },
-  "descriptionProjection": "Native Mapping omits the unsupported Description member; domain-derived Description and Workflow.Description remain. Persistence not proven.",
-  "publicationRule": {
-    "source": "Human clarification in current T15 chat",
-    "unpublishedCannotExecute": true,
-    "saveOnlyCommand": {
-      "Status": 0,
-      "Deployed": false
-    },
-    "commandAcceptedByServer": false
-  },
-  "humanCompressionSource": {
-    "userMessage": "01a1be03-9e79-75a1-80de-c535dd74698c",
-    "sourceKind": "HumanMessageWithExternalWindowsReferences",
-    "windowsSourcesReadLocally": false,
-    "lengthEqualityFallbackBugReproduced": false
-  },
-  "references": [
-    {
-      "key": "test2task",
-      "responsePath": ".ai-builder/test-runs/shared-builder/t15/service-facts-20261109/reference-test2task.response.local.json",
-      "responseSha256": "2679572b4868a1509f6352328f149641888204578165d1c4282cdf0421c5bf27",
-      "decodedRootKeys": [
-        "childshapes",
-        "pageurls",
-        "variables",
-        "flowPage",
-        "ProcModelListID",
-        "ProcModelAppID",
-        "ProcModelListSetID",
-        "AppListSetID",
-        "iconURL",
-        "listInfo",
-        "listFields",
-        "lineType",
-        "graphposition",
-        "graphzoom"
-      ],
-      "mappingKeys": [
-        "ID",
-        "ListID",
-        "Method",
-        "Setting",
-        "Title",
-        "DefKey",
-        "FieldName"
-      ],
-      "readEncoding": "Base64Utf8Json",
-      "nativeType": 1,
-      "nodeTypes": [
-        "StartNoneEvent",
-        "SequenceFlow",
-        "MultiAssignmentTask"
-      ]
-    },
-    {
-      "key": "tdtc",
-      "responsePath": ".ai-builder/test-runs/shared-builder/t15/service-facts-20261109/reference-tdtc.response.local.json",
-      "responseSha256": "e23f2297d839bb42ef3d5f6d344ea46c2c2c8e8c60fe71de50757fecfa7dc285",
-      "decodedRootKeys": [
-        "childshapes",
-        "pageurls",
-        "variables",
-        "flowPage",
-        "ProcModelListID",
-        "ProcModelAppID",
-        "ProcModelListSetID",
-        "AppListSetID",
-        "iconURL",
-        "defkey",
-        "listInfo",
-        "listFields",
-        "listCraft",
-        "lineType",
-        "graphposition",
-        "graphzoom"
-      ],
-      "mappingKeys": [
-        "ID",
-        "ListID",
-        "Method",
-        "Setting",
-        "Title",
-        "DefKey",
-        "FieldName"
-      ],
-      "readEncoding": "Base64Utf8Json",
-      "nativeType": 1,
-      "nodeTypes": [
-        "StartNoneEvent",
-        "SequenceFlow",
-        "MultiAssignmentTask"
-      ]
-    }
-  ],
-  "originalPinsSha256": "8f51960a576b741eb96d732f85c1a06fafd708d3fc0df21d5467923acc8a36d3",
-  "T20Input": {
-    "commit": "c905120636c83e7c4609b5006cc24467447b710d",
-    "path": "docs/plugins/shared-builder/task-results/T20-follow-up-inputs.native-codec-20261109.md",
-    "sha256": "7711b362bdc2b83511506395141b91cf6efa9ef7759fb0def565a07a67a23e33"
-  },
-  "unknownCase": {
-    "status": "Unknown",
-    "applicationId": "2115949048789471233",
-    "listId": "2115956900214738944",
-    "key": "t15-uat-list-workflow-20261106",
-    "mappingId": "2119610506003079168",
-    "workflowId": "2119610506003079169",
-    "definitionResourceId": "2119610506003079170",
-    "triggerIds": [
-      "2119610506003079171",
-      "2119610506003079172"
+  return deepFreeze({
+    kind: "NativeDataReportDraftCandidate",
+    operation: domain.operation,
+    target: domain.target,
+    construction: structuredClone(construction),
+    domain,
+    request,
+    requestHash: contentHash(request),
+    wireOmissions: [
+      ...domain.definition.fields.map(function(_, i) {
+        return "/fields/" + i + "/IsFilter";
+      }),
+      ...domain.definition.views.map(function(_, i) {
+        return "/views/" + i + "/Read";
+      })
     ],
-    "requestPath": ".ai-builder/test-runs/shared-builder/t15/native-mcp-20261109/create-request.local.json",
-    "requestFileSha256": "36d56f8195f0fbd56152082c0f6f3d60c6f87ff51b9db0d6834287fc29c73b67",
-    "responseSha256": "9af0be68f6b201bd5c451216be91f60e573e3f73d6ab197a1f715fbc59ed1d43",
-    "nativeSaveCalls": 1,
-    "updateCalls": 0,
-    "formalIdentity": null,
-    "automaticReplay": false
-  },
-  "systemFieldSentinels": [
-    {
-      "FieldID": "-1",
-      "FieldName": "ListDataID",
-      "FieldType": "Bigint",
-      "FieldIndex": 0,
-      "ListID": "0",
-      "Status": 2,
-      "Category": 0,
-      "DisplayName": "Id",
-      "InternalName": "ListDataID",
-      "Type": "input",
-      "Rules": {
-        "displayLabel": true,
-        "readonly": true
-      },
-      "IsSort": true,
-      "IsIndex": false,
-      "IsSystem": true,
-      "IsUnique": false,
-      "Created": "2026-10-30T00:02:47.0000000+00:00",
-      "Modified": "0001-01-01T00:00:00.0000000+00:00"
-    },
-    {
-      "FieldID": "-2",
-      "FieldName": "CreatedBy",
-      "FieldType": "Bigint",
-      "FieldIndex": 0,
-      "ListID": "0",
-      "Status": 2,
-      "Category": 0,
-      "DisplayName": "Created By",
-      "InternalName": "CreatedBy",
-      "Type": "identity-picker",
-      "Rules": {
-        "displayLabel": true,
-        "readonly": true
-      },
-      "IsSort": true,
-      "IsIndex": false,
-      "IsSystem": true,
-      "IsUnique": false,
-      "Created": "2026-10-30T00:02:47.0000000+00:00",
-      "Modified": "0001-01-01T00:00:00.0000000+00:00"
-    },
-    {
-      "FieldID": "-3",
-      "FieldName": "ModifiedBy",
-      "FieldType": "Bigint",
-      "FieldIndex": 0,
-      "ListID": "0",
-      "Status": 2,
-      "Category": 0,
-      "DisplayName": "Modified By",
-      "InternalName": "ModifiedBy",
-      "Type": "identity-picker",
-      "Rules": {
-        "displayLabel": true,
-        "readonly": true
-      },
-      "IsSort": true,
-      "IsIndex": false,
-      "IsSystem": true,
-      "IsUnique": false,
-      "Created": "2026-10-30T00:02:47.0000000+00:00",
-      "Modified": "0001-01-01T00:00:00.0000000+00:00"
-    },
-    {
-      "FieldID": "-4",
-      "FieldName": "Created",
-      "FieldType": "Datetime",
-      "FieldIndex": 0,
-      "ListID": "0",
-      "Status": 2,
-      "Category": 0,
-      "DisplayName": "Created Time",
-      "InternalName": "Created",
-      "Type": "datepicker",
-      "Rules": {
-        "displayLabel": true,
-        "readonly": true,
-        "showtime": true,
-        "dateformat": "0"
-      },
-      "IsSort": true,
-      "IsIndex": false,
-      "IsSystem": true,
-      "IsUnique": false,
-      "Created": "2026-10-30T00:02:47.0000000+00:00",
-      "Modified": "0001-01-01T00:00:00.0000000+00:00"
-    },
-    {
-      "FieldID": "-5",
-      "FieldName": "Modified",
-      "FieldType": "Datetime",
-      "FieldIndex": 0,
-      "ListID": "0",
-      "Status": 2,
-      "Category": 0,
-      "DisplayName": "Modified Time",
-      "InternalName": "Modified",
-      "Type": "datepicker",
-      "Rules": {
-        "displayLabel": true,
-        "readonly": true,
-        "showtime": true,
-        "dateformat": "0"
-      },
-      "IsSort": true,
-      "IsIndex": false,
-      "IsSystem": true,
-      "IsUnique": false,
-      "Created": "2026-10-30T00:02:47.0000000+00:00",
-      "Modified": "0001-01-01T00:00:00.0000000+00:00"
-    }
-  ]
-};
-var list_workflow_native_codec_generated_default = facts;
-
-// dist/contracts/list-workflow-native-submit.generated.js
-var policy = {
-  "formatVersion": "T15-NativeSubmit-1.0",
-  "capturedAt": "2026-11-09",
-  "prohibitedResourceRootKeys": [
-    "listInfo",
-    "listFields"
-  ],
-  "source": {
-    "kind": "DirectUserClarification",
-    "questionRef": "call_hiv7iulgmwLv2iI94FvZYANb",
-    "statement": "listInfo, listFields不应该在提交的请求里."
-  },
-  "readContext": "Validate and retain in local hostReads; omit from native submission definition",
-  "updateProjection": "Preserve original baseline; strip only these read-context keys and recompress when present; otherwise preserve original DefResource bytes",
-  "originalSaveOutcome": "Unknown; clarification alone does not confirm NoWrite"
-};
-var list_workflow_native_submit_generated_default = policy;
-
-// dist/contracts/native-bundle.generated.js
-var pins7 = {
-  "adapterBinding": "codex-native-list-workflow-bundle-v1",
-  "capturedAt": "2026-11-06",
-  "contractHash": "a0305590189bf052c39fd4ccc0036b76229a6ecc1059bc978bd6eebadd162c12",
-  "createOperation": {
-    "DefinitionMember": "WorkflowBundle",
-    "InputSchema": {
-      "properties": {
-        "applicationId": {
-          "type": "string"
-        },
-        "input": {
-          "properties": {
-            "Definition": {
-              "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.",
-              "properties": {
-                "Layout": {
-                  "properties": {
-                    "Ext1": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Ext2": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Ext3": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "IsDefault": {
-                      "type": "boolean"
-                    },
-                    "IsItemPerm": {
-                      "type": "boolean"
-                    },
-                    "LayoutID": {
-                      "description": "ID generated using the Snowflake algorithm.",
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "LayoutInResources": {
-                      "items": {
-                        "properties": {
-                          "ID": {
-                            "description": "ID generated using the Snowflake algorithm.",
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "RefId": {
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "Resource": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": [
-                        "array",
-                        "null"
-                      ]
-                    },
-                    "LayoutView": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "ListID": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Perms": {
-                      "items": {
-                        "properties": {
-                          "Perm": {
-                            "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
-                            "type": "integer"
-                          },
-                          "PermObjID": {
-                            "description": "ID of the permission subject identified by PermType.",
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "PermType": {
-                            "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
-                            "type": "integer"
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": [
-                        "array",
-                        "null"
-                      ]
-                    },
-                    "Title": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Type": {
-                      "type": "integer"
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                },
-                "Notification": {
-                  "properties": {
-                    "CategoryID": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Content": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "From": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "ID": {
-                      "description": "ID generated using the Snowflake algorithm.",
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "ListID": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Receiver": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Rules": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "SendType": {
-                      "type": "integer"
-                    },
-                    "Status": {
-                      "type": "integer"
-                    },
-                    "Subject": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Title": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Type": {
-                      "type": "integer"
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                },
-                "PublicForm": {
-                  "properties": {
-                    "Code": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Desc": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Ext": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "ID": {
-                      "description": "ID generated using the Snowflake algorithm.",
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "ListID": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Name": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "RefId": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Resource": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Status": {
-                      "type": "integer"
-                    },
-                    "Type": {
-                      "type": "integer"
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                },
-                "WorkflowBundle": {
-                  "properties": {
-                    "Mapping": {
-                      "properties": {
-                        "DefKey": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext1": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext2": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext3": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "FieldName": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "ID": {
-                          "description": "ID generated using the Snowflake algorithm.",
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "ListID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Method": {
-                          "type": "integer"
-                        },
-                        "Setting": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Title": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    },
-                    "Triggers": {
-                      "items": {
-                        "properties": {
-                          "CategoryID": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Content": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "From": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "ID": {
-                            "description": "ID generated using the Snowflake algorithm.",
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "ListID": {
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "Receiver": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Rules": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "SendType": {
-                            "type": "integer"
-                          },
-                          "Status": {
-                            "type": "integer"
-                          },
-                          "Subject": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Title": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Type": {
-                            "type": "integer"
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": [
-                        "array",
-                        "null"
-                      ]
-                    },
-                    "Workflow": {
-                      "properties": {
-                        "AppID": {
-                          "type": "integer"
-                        },
-                        "Category": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "DefResource": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "DefResourceID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Deployed": {
-                          "type": "boolean"
-                        },
-                        "DeployedDefID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Description": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "IsItemPerm": {
-                          "type": "boolean"
-                        },
-                        "Key": {
-                          "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "ListID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Name": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "NoRule": {
-                          "properties": {
-                            "AutoIncrement": {
-                              "type": "integer"
-                            },
-                            "CustomLength": {
-                              "type": "integer"
-                            },
-                            "Prefix": {
-                              "type": [
-                                "string",
-                                "null"
-                              ]
-                            },
-                            "StartIndex": {
-                              "type": "integer"
-                            }
-                          },
-                          "type": [
-                            "object",
-                            "null"
-                          ]
-                        },
-                        "Perms": {
-                          "items": {
-                            "properties": {
-                              "Perm": {
-                                "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
-                                "type": "integer"
-                              },
-                              "PermObjID": {
-                                "description": "ID of the permission subject identified by PermType.",
-                                "format": "int64",
-                                "type": "string"
-                              },
-                              "PermType": {
-                                "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
-                                "type": "integer"
-                              }
-                            },
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
-                        "ProcModelID": {
-                          "description": "ID generated using the Snowflake algorithm.",
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Settings": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Status": {
-                          "type": "integer"
-                        },
-                        "WorkflowType": {
-                          "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.",
-                          "type": "integer"
-                        }
-                      },
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                }
-              },
-              "type": [
-                "object",
-                "null"
-              ]
-            },
-            "DeleteIds": {
-              "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.",
-              "items": {
-                "type": "string"
-              },
-              "type": [
-                "array",
-                "null"
-              ]
-            },
-            "Mode": {
-              "enum": [
-                "Create",
-                "Update",
-                "Delete"
-              ],
-              "type": "string"
-            },
-            "ObjectId": {
-              "description": "Required for Create/Update. ID must match the definition. Omit on Delete.",
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          "required": [
-            "Mode"
-          ],
-          "type": "object"
-        },
-        "kind": {
-          "enum": [
-            "View",
-            "Form",
-            "Notification",
-            "WorkflowBundle",
-            "PublicForm"
-          ],
-          "type": "string"
-        },
-        "listId": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "applicationId",
-        "listId",
-        "kind",
-        "input"
-      ],
-      "type": "object"
-    },
-    "Mode": "Create",
-    "Rules": "input.Definition.WorkflowBundle requires matching Workflow and Mapping plus a complete Triggers array ([] clears). ObjectId is Mapping.ID; Workflow.ListID and Mapping.ListID match listId; Workflow.Key equals Mapping.DefKey. Trigger.CategoryID is the mapping ID. Saves atomically; publishing is separate. Delete removes mapping, workflow and triggers. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract.",
-    "Target": "WorkflowBundle",
-    "ToolName": "appbuilder_list_object_write"
-  },
-  "endpoint": "disabled:test-endpoint",
-  "fieldBindingHash": "dcc9f757aa44b42205999d8c685eef06e4ac15434fff05d6158040385a0a6d1a",
-  "formatVersion": "1.0",
-  "release": {
-    "formatVersion": "1.0",
-    "manifestSha256": "96a6b212a470d6b7138cd581e8d398e603b8f2b3a561ba0db6fa43ddc23f5701",
-    "packageSha256": "1154f38d6db8edd8d372c5a15bf1d5730ea8dca749a29e570a72c071d66476e5",
-    "protocolVersion": "1.0",
-    "resourceVersion": "historical-562f399d18b4afc33de21c5c06d43d4259a8610d5618a0540bbde5110bc7a43d",
-    "sdkVersion": "0.1.0",
-    "sourceRevision": "c3c74c42b79ee320ca25d8d7b79059793b23fbb3"
-  },
-  "resourceHashes": {
-    "samples/datalist/listflowmapping/new-item.json": "645be6ddb768c3fdce6402cf417190413f6378042a6e53c0041aa9a4ce35c9d4",
-    "samples/datalist/notification/workflow-date-field.json": "3a2ad15249d4f1cdf563ea4f00edf39337639542d6e6072af9bb4f1d2239513e",
-    "samples/datalist/notification/workflow-item-added.json": "4e5ad585132449bbf4b05a123869a76862d0f25926385f46d70ed5bef12abf56",
-    "samples/datalist/notification/workflow-item-changed.json": "abbc48abccd5575fec184630840755263c747f97ce79ebdd6aa69461fc41c234",
-    "samples/workflow/node/EndNoneEvent/without-email.json": "3e2d70df51532e295ff71f06d5ce38310d2bbb7d671f520a8c38f97abcd0d41d",
-    "samples/workflow/node/SequenceFlow/default.json": "5e4bae8f4029e92fc00bfdcb13059860101b3bdee09c8ea37c805e9775b4d34d",
-    "samples/workflow/node/StartNoneEvent/default.json": "7bb310b5a9f9218f63a99bc08cab8bb5a63a5368c0648df81b87d8af4318a179",
-    "schemas/datalist/listflowmapping/schema.json": "e6db73698c1a30ee1b2d8ca1d99658c373ad8d0e08934dee6a320ce1591bffea",
-    "schemas/datalist/notification/schema.json": "dd200955e11c0d24b9c6987d7b6c2c62e6eb73456eb58a38e3bd71a049e1c42f",
-    "schemas/workflow/node/EndNoneEvent/schema.json": "5de495f60757a1e03b8cfed33f8db9de3626c43ec7ed4c919e6e99fb5a06d16d",
-    "schemas/workflow/node/SequenceFlow/schema.json": "410123f6dc11d8ae860200d7b307793881c576b8830ead64c5f12879c97cfeba",
-    "schemas/workflow/node/StartNoneEvent/schema.json": "9ac5ff46b9a2377d3c7ad86bd4a6026d9bb3a5d2766a8dd161aba63fe08fa8a7",
-    "schemas/workflow/variables/schema.json": "ccea5f4ee60955f693b00b9a543bfc478e9dbc1bc1277ce83e34b0337978cf7e"
-  },
-  "saveSemantics": {
-    "atomicBundle": "confirmed by actual contract",
-    "completeTriggers": "replacement; omitted prior triggers removed",
-    "compressedDefinitionAndOwnership": "unconfirmed",
-    "draftOnlySave": "unconfirmed",
-    "mappingDescription": "domain property absent from native input",
-    "publishing": "separate",
-    "triggerStatus": "product requires 1 enabled",
-    "workflowIdentityReceipt": "not explicitly specified in Bundle Receipt"
-  },
-  "tools": {
-    "mcp__yeeflow_mcp__appbuilder_component_publish": {
-      "declaration": 'Publishes the current saved Workflow, DataReport, AIAgent, Copilot or CustomService in an application after administration/ownership checks. Workflow subtype is read from storage; types 1/2/3 are supported. Inspect Status: Published confirms definition publication; Failed is a known failure; Unknown requires state reconciliation before retrying. Publishing does not run workflows, refresh report data or deploy a Copilot to another app. CopilotDeployment publishing is not supported here.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_publish(args: { applicationId: string; kind: "Workflow" | "DataReport" | "AIAgent" | "Copilot" | "CustomService"; resourceId: string; }): Promise<CallToolResult<{ Code?: string | null; Message?: string | null; ResourceId: string | null; Status: "Published" | "Failed" | "Unknown"; }>>; };\n```',
-      "declarationHash": "e552953cf80a49010231a628bdf984800240d56da0d1705ba8d5fe4f845dcd26"
-    },
-    "mcp__yeeflow_mcp__appbuilder_list_contract": {
-      "declaration": 'Returns the actual write-tool input schema and target/mode rules for List, Fields, View, Form, Notification, WorkflowBundle, PublicForm or SampleRecords. Available before objects exist. IDs are positive numeric strings; use utils_generate_ids for new IDs. List supports Create/Update only; SampleRecords supports Create only.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_contract(args: { mode: "Create" | "Update" | "Delete"; target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; }): Promise<CallToolResult<{ DefinitionMember: string | null; InputSchema: unknown; Mode: "Create" | "Update" | "Delete"; Rules: string | null; Target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; ToolName: string | null; }>>; };\n```',
-      "declarationHash": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8"
-    },
-    "mcp__yeeflow_mcp__appbuilder_list_object_get": {
-      "declaration": 'Reads one complete child object by kind and ID. WorkflowBundle objectId is its mapping ID and includes Workflow, Mapping and all Triggers.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_object_get(args: { applicationId: string; kind: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; listId: string; objectId: string; }): Promise<CallToolResult<{ Data?: { Layout?: {\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  IsDefault?: boolean;\n  IsItemPerm?: boolean;\n  // ID generated using the Snowflake algorithm.\n  LayoutID?: string;\n  LayoutInResources?: Array<{\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  RefId?: string;\n  Resource?: string | null;\n}> | null;\n  LayoutView?: string | null;\n  ListID?: string;\n  Perms?: Array<{\n  // Permission flags: 1 = Read, 2 = Write, 4 = Manage.\n  Perm?: number;\n  // ID of the permission subject identified by PermType.\n  PermObjID?: string;\n  // Permission subject type: 1 = User, 2 = Organization, 3 = Group.\n  PermType?: number;\n}> | null;\n  Title?: string | null;\n  Type?: number;\n} | null; Notification?: {\n  CategoryID?: string | null;\n  Content?: string | null;\n  From?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Receiver?: string | null;\n  Rules?: string | null;\n  SendType?: number;\n  Status?: number;\n  Subject?: string | null;\n  Title?: string | null;\n  Type?: number;\n} | null; PublicForm?: {\n  Code?: string | null;\n  Desc?: string | null;\n  Ext?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Name?: string | null;\n  RefId?: string;\n  Resource?: string | null;\n  Status?: number;\n  Type?: number;\n} | null; WorkflowBundle?: { Mapping?: {\n  DefKey?: string | null;\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  FieldName?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Method?: number;\n  Setting?: string | null;\n  Title?: string | null;\n} | null; Triggers?: Array<{\n  CategoryID?: string | null;\n  Content?: string | null;\n  From?: string | null;\n  // ID generated using the Snowflake algorithm.\n  ID?: string;\n  ListID?: string;\n  Receiver?: string | null;\n  Rules?: string | null;\n  SendType?: number;\n  Status?: number;\n  Subject?: string | null;\n  Title?: string | null;\n  Type?: number;\n}> | null; Workflow?: {\n  AppID?: number;\n  Category?: string | null;\n  DefResource?: string | null;\n  DefResourceID?: string;\n  Deployed?: boolean;\n  DeployedDefID?: string;\n  Description?: string | null;\n  Ext?: string | null;\n  IsItemPerm?: boolean;\n  // Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.\n  Key?: string | null;\n  ListID?: string;\n  Name?: string | null;\n  NoRule?: { AutoIncrement?: number; CustomLength?: number; Prefix?: string | null; StartIndex?: number; } | null;\n  Perms?: Array<{\n  // Permission flags: 1 = Read, 2 = Write, 4 = Manage.\n  Perm?: number;\n  // ID of the permission subject identified by PermType.\n  PermObjID?: string;\n  // Permission subject type: 1 = User, 2 = Organization, 3 = Group.\n  PermType?: number;\n}> | null;\n  // ID generated using the Snowflake algorithm.\n  ProcModelID?: string;\n  Settings?: string | null;\n  Status?: number;\n  // Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.\n  WorkflowType?: number;\n} | null; } | null; } | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "0ae590a69d012f881cddbfca52c9b70974f9015c09256d5471f6cec891779ef0"
-    },
-    "mcp__yeeflow_mcp__appbuilder_list_object_write": {
-      "declaration": 'Creates, updates or explicitly deletes child objects. Data Lists and Document Libraries use their supported kinds; bound Portal user lists support only View/Form. Reports are read-only on this surface. Call appbuilder_list_contract for the target kind/mode first. Update replaces the complete target object: read it first and preserve unedited properties. Other objects remain unchanged except that setting a default View retires the previous default. WorkflowBundle commits Workflow, Mapping and the complete Triggers array atomically; omitted prior triggers are removed. Publishing is separate. DeleteIds explicitly selects objects; deleting a WorkflowBundle also removes its workflow and triggers.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_object_write(args: { applicationId: string; input: { Definition?: { Layout?: { Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; IsDefault?: boolean; IsItemPerm?: boolean; LayoutID?: string; LayoutInResources?: Array<{ ID?: string; RefId?: string; Resource?: string | null; }> | null; LayoutView?: string | null; ListID?: string; Perms?: Array<{ Perm?: number; PermObjID?: string; PermType?: number; }> | null; Title?: string | null; Type?: number; } | null; Notification?: { CategoryID?: string | null; Content?: string | null; From?: string | null; ID?: string; ListID?: string; Receiver?: string | null; Rules?: string | null; SendType?: number; Status?: number; Subject?: string | null; Title?: string | null; Type?: number; } | null; PublicForm?: { Code?: string | null; Desc?: string | null; Ext?: string | null; ID?: string; ListID?: string; Name?: string | null; RefId?: string; Resource?: string | null; Status?: number; Type?: number; } | null; WorkflowBundle?: { Mapping?: { DefKey?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldName?: string | null; ID?: string; ListID?: string; Method?: number; Setting?: string | null; Title?: string | null; } | null; Triggers?: Array<{ CategoryID?: string | null; Content?: string | null; From?: string | null; ID?: string; ListID?: string; Receiver?: string | null; Rules?: string | null; SendType?: number; Status?: number; Subject?: string | null; Title?: string | null; Type?: number; }> | null; Workflow?: { AppID?: number; Category?: string | null; DefResource?: string | null; DefResourceID?: string; Deployed?: boolean; DeployedDefID?: string; Description?: string | null; Ext?: string | null; IsItemPerm?: boolean; Key?: string | null; ListID?: string; Name?: string | null; NoRule?: { AutoIncrement?: number; CustomLength?: number; Prefix?: string | null; StartIndex?: number; } | null; Perms?: Array<{ Perm?: number; PermObjID?: string; PermType?: number; }> | null; ProcModelID?: string; Settings?: string | null; Status?: number; WorkflowType?: number; } | null; } | null; } | null; DeleteIds?: Array<string> | null; Mode: "Create" | "Update" | "Delete"; ObjectId?: string | null; }; kind: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; listId: string; }): Promise<CallToolResult<{\n  Data?: boolean;\n  Message?: string | null;\n  // Only populated after a successful save and identity/existence read-back. Does not assert full definition equivalence.\n  Receipt?: { Deleted: boolean; DeletedIds?: Array<string> | null; Kind: string | null; ListId: string | null; ObjectIds: Array<string> | null; } | null;\n  Status?: number;\n  TotalCount?: number | null;\n}>>; };\n```',
-      "declarationHash": "45bc5969754df0a3d9c4fedac111d3a69e0d8db0ff8878757c7c3d622ec2bbf5"
-    },
-    "mcp__yeeflow_mcp__appbuilder_list_objects_list": {
-      "declaration": 'Returns child View, Form, Notification, WorkflowBundle and PublicForm summaries without definition bodies. Use appbuilder_list_object_get to read a target before editing.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_objects_list(args: { applicationId: string; listId: string; }): Promise<CallToolResult<{ Data?: { Items?: Array<{ IsDefault?: boolean; Kind?: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; MappingID?: string | null; ObjectID?: string; Title?: string | null; Type?: number; Url?: string | null; WorkflowID?: string | null; WorkflowKey?: string | null; }> | null; } | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
-      "declarationHash": "9e8516d22473d879a40c936c9033c53c20ac13f86ab0c44aa2b0a46a2875920f"
-    },
-    "mcp__yeeflow_mcp__appbuilder_workflow_key_check": {
-      "declaration": "Checks tenant-wide Workflow key existence after authorizing the requested application. Exists=true means the key is already used, including another application; foreign object details are not returned. Lookup errors never imply availability. This check does not reserve the key or eliminate concurrent save conflicts.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_workflow_key_check(args: { applicationId: string; key: string; }): Promise<CallToolResult<{\n  // Tenant-level conflict check; no foreign application details are returned. A lookup failure never means available.\n  Exists: boolean;\n  Key: string | null;\n}>>; };\n```",
-      "declarationHash": "4e5b55c98b1c474a30a4e43e44661593966c389976a7ece25dd38ec832c5e4b6"
-    }
-  },
-  "updateOperation": {
-    "DefinitionMember": "WorkflowBundle",
-    "InputSchema": {
-      "properties": {
-        "applicationId": {
-          "type": "string"
-        },
-        "input": {
-          "properties": {
-            "Definition": {
-              "description": "Complete target object. Supply exactly one matching member: Layout, Notification, WorkflowBundle or PublicForm. Omit on Delete. WorkflowBundle requires the complete Triggers array, including [] to clear triggers. Publishing is separate.",
-              "properties": {
-                "Layout": {
-                  "properties": {
-                    "Ext1": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Ext2": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Ext3": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "IsDefault": {
-                      "type": "boolean"
-                    },
-                    "IsItemPerm": {
-                      "type": "boolean"
-                    },
-                    "LayoutID": {
-                      "description": "ID generated using the Snowflake algorithm.",
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "LayoutInResources": {
-                      "items": {
-                        "properties": {
-                          "ID": {
-                            "description": "ID generated using the Snowflake algorithm.",
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "RefId": {
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "Resource": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": [
-                        "array",
-                        "null"
-                      ]
-                    },
-                    "LayoutView": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "ListID": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Perms": {
-                      "items": {
-                        "properties": {
-                          "Perm": {
-                            "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
-                            "type": "integer"
-                          },
-                          "PermObjID": {
-                            "description": "ID of the permission subject identified by PermType.",
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "PermType": {
-                            "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
-                            "type": "integer"
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": [
-                        "array",
-                        "null"
-                      ]
-                    },
-                    "Title": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Type": {
-                      "type": "integer"
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                },
-                "Notification": {
-                  "properties": {
-                    "CategoryID": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Content": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "From": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "ID": {
-                      "description": "ID generated using the Snowflake algorithm.",
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "ListID": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Receiver": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Rules": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "SendType": {
-                      "type": "integer"
-                    },
-                    "Status": {
-                      "type": "integer"
-                    },
-                    "Subject": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Title": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Type": {
-                      "type": "integer"
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                },
-                "PublicForm": {
-                  "properties": {
-                    "Code": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Desc": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Ext": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "ID": {
-                      "description": "ID generated using the Snowflake algorithm.",
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "ListID": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Name": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "RefId": {
-                      "format": "int64",
-                      "type": "string"
-                    },
-                    "Resource": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "Status": {
-                      "type": "integer"
-                    },
-                    "Type": {
-                      "type": "integer"
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                },
-                "WorkflowBundle": {
-                  "properties": {
-                    "Mapping": {
-                      "properties": {
-                        "DefKey": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext1": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext2": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext3": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "FieldName": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "ID": {
-                          "description": "ID generated using the Snowflake algorithm.",
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "ListID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Method": {
-                          "type": "integer"
-                        },
-                        "Setting": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Title": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    },
-                    "Triggers": {
-                      "items": {
-                        "properties": {
-                          "CategoryID": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Content": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "From": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "ID": {
-                            "description": "ID generated using the Snowflake algorithm.",
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "ListID": {
-                            "format": "int64",
-                            "type": "string"
-                          },
-                          "Receiver": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Rules": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "SendType": {
-                            "type": "integer"
-                          },
-                          "Status": {
-                            "type": "integer"
-                          },
-                          "Subject": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Title": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "Type": {
-                            "type": "integer"
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "type": [
-                        "array",
-                        "null"
-                      ]
-                    },
-                    "Workflow": {
-                      "properties": {
-                        "AppID": {
-                          "type": "integer"
-                        },
-                        "Category": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "DefResource": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "DefResourceID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Deployed": {
-                          "type": "boolean"
-                        },
-                        "DeployedDefID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Description": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Ext": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "IsItemPerm": {
-                          "type": "boolean"
-                        },
-                        "Key": {
-                          "description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "ListID": {
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Name": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "NoRule": {
-                          "properties": {
-                            "AutoIncrement": {
-                              "type": "integer"
-                            },
-                            "CustomLength": {
-                              "type": "integer"
-                            },
-                            "Prefix": {
-                              "type": [
-                                "string",
-                                "null"
-                              ]
-                            },
-                            "StartIndex": {
-                              "type": "integer"
-                            }
-                          },
-                          "type": [
-                            "object",
-                            "null"
-                          ]
-                        },
-                        "Perms": {
-                          "items": {
-                            "properties": {
-                              "Perm": {
-                                "description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
-                                "type": "integer"
-                              },
-                              "PermObjID": {
-                                "description": "ID of the permission subject identified by PermType.",
-                                "format": "int64",
-                                "type": "string"
-                              },
-                              "PermType": {
-                                "description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
-                                "type": "integer"
-                              }
-                            },
-                            "type": "object"
-                          },
-                          "type": [
-                            "array",
-                            "null"
-                          ]
-                        },
-                        "ProcModelID": {
-                          "description": "ID generated using the Snowflake algorithm.",
-                          "format": "int64",
-                          "type": "string"
-                        },
-                        "Settings": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "Status": {
-                          "type": "integer"
-                        },
-                        "WorkflowType": {
-                          "description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.",
-                          "type": "integer"
-                        }
-                      },
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    }
-                  },
-                  "type": [
-                    "object",
-                    "null"
-                  ]
-                }
-              },
-              "type": [
-                "object",
-                "null"
-              ]
-            },
-            "DeleteIds": {
-              "description": "Delete only: explicit nonempty array of unique numeric-string IDs. Unmentioned objects are retained.",
-              "items": {
-                "type": "string"
-              },
-              "type": [
-                "array",
-                "null"
-              ]
-            },
-            "Mode": {
-              "enum": [
-                "Create",
-                "Update",
-                "Delete"
-              ],
-              "type": "string"
-            },
-            "ObjectId": {
-              "description": "Required for Create/Update. ID must match the definition. Omit on Delete.",
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          "required": [
-            "Mode"
-          ],
-          "type": "object"
-        },
-        "kind": {
-          "enum": [
-            "View",
-            "Form",
-            "Notification",
-            "WorkflowBundle",
-            "PublicForm"
-          ],
-          "type": "string"
-        },
-        "listId": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "applicationId",
-        "listId",
-        "kind",
-        "input"
-      ],
-      "type": "object"
-    },
-    "Mode": "Update",
-    "Rules": "input.Definition.WorkflowBundle requires matching Workflow and Mapping plus a complete Triggers array ([] clears). ObjectId is Mapping.ID; Workflow.ListID and Mapping.ListID match listId; Workflow.Key equals Mapping.DefKey. Trigger.CategoryID is the mapping ID. Saves atomically; publishing is separate. Delete removes mapping, workflow and triggers. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract.",
-    "Target": "WorkflowBundle",
-    "ToolName": "appbuilder_list_object_write"
-  }
-};
-var native_bundle_generated_default = pins7;
-
-// dist/runtime/list-workflow-native-codec.js
-deepFreeze(list_workflow_native_codec_generated_default);
-deepFreeze(native_bundle_generated_default);
-deepFreeze(list_workflow_native_submit_generated_default);
-requireValue(list_workflow_native_codec_generated_default.marker === WORKFLOW_RESOURCE_MARKER, "WorkflowNativeMarker", "facts.marker");
-var listWorkflowNativeFactsHash = contentHash({ codec: list_workflow_native_codec_generated_default, submission: list_workflow_native_submit_generated_default, layout: listWorkflowInitialLayout });
-var json14 = (value) => {
-  assertJson(value);
-  return value;
-};
-var same23 = (a, b) => canonicalJson(json14(a)) === canonicalJson(json14(b));
-var nullableSystemFieldProperties = /* @__PURE__ */ new Set(["CreatedBy", "ModifiedBy", "DefaultValue", "Ext1", "Ext2", "Ext3"]);
-function appId(publication2) {
-  exact(publication2, [
+    saveContractHash: dataReportDraftContractHash,
+    saveSemantics: "CompletedDataReportSaveAndPreservedRequest",
+    formalIdentity: null,
+    nativeSubmit: true
+  });
+}
+function dataReportDraftExecutionArguments(value) {
+  const input2 = checkedDataReportExecutionInput(value), pub = input2.publication;
+  assertResourceReleaseIdentity(input2.resourceRelease);
+  exact(pub, [
     "kind",
     "formatVersion",
     "environment",
@@ -1882,1514 +242,2827 @@ function appId(publication2) {
     "configurationHash",
     "parameters"
   ], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  text(pub.pluginVersion, "pluginVersion");
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && input2.target.applicationId === input2.target.listSetId && input2.target.appId === pub.parameters.appId && input2.nativeFactsHash === native_data_report_generated_default.nativeContractHash, "DataReportDraftPublicationMismatch", "publication/release");
+  const scopes = normalizedScopes(input2.allowedScopes);
+  for (const r of input2.resources)
+    requireValue(scopeAllows(r.relativePath, scopes), "ResourceScopeDenied", r.relativePath);
+  const rebuilt = prepareDataReportDraft(input2.definition.construction, input2.resources);
+  requireValue(same10(rebuilt, input2.definition), "DataReportDraftCandidateMismatch", "candidate");
+  return json7(rebuilt.request);
+}
+function dataReportDraftSaveResponse(input2, requestHash, rawResponse) {
+  dataReportDraftExecutionArguments(input2);
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: {
+      code: "DataReportDraftSaveNotConfirmed",
+      paths: [],
+      source: "Transport",
+      disposition: "manual"
+    }
+  };
+  try {
+    const raw2 = rawResponse, b = object(parseMcpBody(raw2), "response");
+    if (typeof b.Status === "number" || typeof b.Status === "string")
+      result.actualStatus = b.Status;
+    exact(b, ["Status", "Data"], ["Message", "TotalCount"], "response");
+    if (raw2.isError !== true && b.Status === 0 && b.Data === true) {
+      const t = input2.target;
+      result.status = "Succeeded";
+      delete result.error;
+      result.receipt = {
+        kind: "DataReportSaveAcknowledgement",
+        source: "CompletedDataReportSaveAndPreservedRequest",
+        applicationId: int64(t.applicationId),
+        listSetId: int64(t.listSetId),
+        appId: t.appId,
+        workspaceId: t.workspaceId,
+        reportId: int64(t.reportId),
+        listType: 64,
+        requestHash: sha256(requestHash),
+        responseHash: contentHash(rawResponse),
+        saveContractHash: dataReportDraftContractHash
+      };
+    }
+  } catch {
+  }
+  return deepFreeze({
+    result,
+    dataReportDraftResponse: {
+      kind: "DataReportDraftSaveResponse",
+      rawResponse: structuredClone(rawResponse),
+      responseHash: contentHash(rawResponse)
+    }
+  });
+}
+function validateDataReportDraftResult(input2, requestHash, result) {
+  dataReportDraftExecutionArguments(input2);
+  const r = result.receipt, t = input2.target;
+  requireValue(result.partialReceipts.length === 0 && (!r || r.kind === "DataReportSaveAcknowledgement"), "DataReportDraftReceiptMismatch", "receipt");
+  if (r?.kind === "DataReportSaveAcknowledgement")
+    requireValue(r.source === "CompletedDataReportSaveAndPreservedRequest" && r.listType === 64 && r.applicationId === t.applicationId && r.listSetId === t.listSetId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.reportId === t.reportId && r.requestHash === requestHash && r.saveContractHash === dataReportDraftContractHash, "DataReportDraftReceiptMismatch", "receipt");
+  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && r?.kind === "DataReportSaveAcknowledgement", "DataReportDraftReceiptRequired", "result");
+}
+function validateDataReportDraftResponse(input2, requestHash, result, response3) {
+  requireValue(response3, "DataReportDraftResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
+  const rebuilt = dataReportDraftSaveResponse(input2, requestHash, response3.rawResponse);
+  requireValue(same10(result, rebuilt.result) && same10(response3, rebuilt.dataReportDraftResponse), "DataReportDraftResponseMismatch", "response");
+  validateDataReportDraftResult(input2, requestHash, result);
+}
+function validateDataReportDraftParent(input2, own) {
+  if (input2.operation === "Create")
+    return;
+  const c = input2.definition.construction;
+  requireValue(c.kind === "DataReportDraftRename", "DataReportDraftOwnCreateRequired", "construction");
+  const p = c.confirmedCreate;
+  exact(p, ["stepKey", "attempt", "requestHash"], [], "confirmedCreate");
+  text(p.stepKey, "stepKey");
+  sha256(p.requestHash);
+  requireValue(own && own.definition.operation === "Create" && own.definition.objectKind === "DataReport" && own.definition.stepKey === p.stepKey && own.attempt === p.attempt && own.requestHash === p.requestHash && same10(own.definition.target, input2.target) && same10(own.confirmedIds, [input2.target.reportId]), "DataReportDraftOwnCreateRequired", "parent");
+  const prior = own.sourceSchema;
+  requireValue(prior.kind === "NativeDataReportDraftCandidate" && prior.saveContractHash === dataReportDraftContractHash, "DataReportDraftOwnBaselineMismatch", "prior");
+  requireValue(same10(c.input.baseline.definition, dataReportDraftBaselineDefinition(prior.domain, c.input.baseline.carrier, data_report_native_schema_generated_default.Schema)), "DataReportDraftOwnBaselineMismatch", "domain");
+}
+
+// dist/runtime/data-report-parent.js
+deepFreeze(data_report_native_schema_generated_default);
+var DATA_REPORT_PARENT_BINDING = "codex-local-data-report-parent-t23-v1";
+var same11 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+function renameCarrier(p, domain) {
+  const carrier2 = bindDataReportNativeBaseline(p.baseline.definition, p.baseline.carrier, data_report_native_schema_generated_default.Schema, true);
+  carrier2.Model.Name = domain.definition.datareport.Name;
+  carrier2.List.Title = domain.definition.listInfo.Title;
+  carrier2.List.IsItemPerm = domain.definition.listInfo.IsItemPerm;
+  return carrier2;
+}
+function prepareDataReportParent(preparation, resources) {
+  const domain = prepareDataReportParentDomain(preparation, resources);
+  const detail = decodeDataReportCarrier(preparation.kind === "DataReportParentCreate" ? projectDataReportParent(domain) : renameCarrier(preparation, domain), data_report_native_schema_generated_default.Schema);
+  const request = { applicationId: domain.target.applicationId, componentType: "DataReport", deleteMissing: false, detail };
+  const unmappedDomainPaths = [
+    ...domain.definition.fields.flatMap(function(f, i) {
+      return Object.hasOwn(f, "IsFilter") ? ["/fields/" + i + "/IsFilter"] : [];
+    }),
+    ...domain.definition.views.flatMap(function(v, i) {
+      return Object.hasOwn(v, "Read") ? ["/views/" + i + "/Read"] : [];
+    })
+  ];
+  return deepFreeze({
+    kind: "DataReportParentCandidate",
+    operation: domain.operation,
+    target: domain.target,
+    construction: structuredClone(preparation),
+    domain,
+    request,
+    requestHash: contentHash(request),
+    constructionMetadata: { display: "Type0OutputColumns", wireMapping: "SupportedPropertiesWithDomainSidecar", unmappedDomainPaths },
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false
+  });
+}
+function validateDataReportParent(value) {
+  assertJson(value);
+  exact(value, ["kind", "operation", "target", "construction", "domain", "request", "requestHash", "constructionMetadata", "saveSemantics", "formalIdentity", "nativeSubmit"], [], "parent");
+  object(value.domain, "domain");
+  validateDataReportParentDomain(value.construction, value.domain);
+  requireValue(same11(prepareDataReportParent(value.construction, value.domain.resources), value), "DataReportParentCandidateMismatch", "parent");
+}
+
+// dist/runtime/catalog-binding.js
+function checkedResourceReleaseLock(value) {
+  assertResourceReleaseIdentity(value);
+  return deepFreeze(structuredClone(value));
+}
+function captureCatalogLock(resourceCatalog, changedCode, signal) {
+  const original = resourceCatalog.lock, release = checkedResourceReleaseLock(original);
+  const bytes = canonicalJson(release);
+  const check2 = function() {
+    signal?.throwIfAborted();
+    requireValue(resourceCatalog.lock === original && canonicalJson(resourceCatalog.lock) === bytes, changedCode, "catalog.lock");
+  };
+  check2();
+  return { release, check: check2 };
+}
+
+// dist/runtime/form-report-execution.js
+var same12 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+var FORM_REPORT_EXECUTION_BINDING = "codex-local-form-report-t22-v1";
+var formReportSaveToolHash = sha256(native_form_report_generated_default.tools.appbuilder_component_save.declarationHash);
+var formReportNativeFactsHash = contentHash(native_form_report_generated_default.contract);
+function encodeFormReportUpdate(prepared2, baseline, schema) {
+  validateOfflineFormReportCandidate(prepared2);
+  return encodeValidatedUpdate(prepared2, baseline, schema);
+}
+function encodeRealSourceFormReportUpdate(preparation, resources) {
+  requireValue(preparation.kind === "RealSourceUpdate", "ReportRealUpdateRequired", "preparation");
+  return encodeValidatedUpdate(prepareRealSourceFormReport(preparation, resources), preparation.input.baseline, realSourceFormReportSchema(resources));
+}
+function projectFormReportBackingField(listId, field) {
+  return {
+    ListID: listId,
+    FieldID: field.FieldID,
+    FieldName: field.FieldName,
+    FieldType: field.FieldType,
+    FieldIndex: field.FieldIndex,
+    DisplayName: field.DisplayName,
+    InternalName: field.InternalName,
+    Type: field.Type,
+    Status: field.Status,
+    IsSystem: field.IsSystem,
+    IsUnique: field.IsUnique,
+    Rules: canonicalJson(field.Rules)
+  };
+}
+function encodeValidatedUpdate(prepared2, baseline, schema) {
+  requireValue(prepared2.operation === "Update" && prepared2.baseline, "ReportUpdateBaselineRequired", "prepared");
+  const d = decodeFormReportCarrier(baseline, schema), prior = prepared2.baseline.definition;
+  object(prior, "baseline/definition");
+  object(prior.formreport, "baseline/formreport");
+  object(prior.listInfo, "baseline/listInfo");
+  requireValue(Array.isArray(prepared2.diff) && Array.isArray(prior.fields) && Array.isArray(prior.views), "ReportUpdateBaselineRequired", "baseline/diff/children");
+  requireValue(canonicalJson(d.Model) === canonicalJson(prior.formreport) && d.List.ListID === prior.listInfo.ListID && d.List.Title === prior.listInfo.Title && d.List.Description === prior.listInfo.Description, "ReportNativeBaselineMismatch", "Model/List");
+  requireValue(d.Fields.length === prior.fields.length, "ReportNativeChildMismatch", "Fields");
+  const appendsFields = prepared2.definition.fields.length > prior.fields.length;
+  for (const original of prior.fields) {
+    const matches = d.Fields.filter(function(f) {
+      return f.FieldID === original.FieldID;
+    });
+    requireValue(matches.length === 1, "ReportNativeChildMismatch", "Fields/FieldID");
+    const field = matches[0];
+    for (const key of ["FieldName", "FieldType", "InternalName", "Type", "DisplayName"])
+      requireValue(field[key] === original[key], "ReportNativeBaselineMismatch", "Fields/" + original.FieldID + "/" + key);
+    if (appendsFields)
+      requireValue(field.FieldIndex === original.FieldIndex, "ReportNativeBaselineMismatch", "Fields/" + original.FieldID + "/FieldIndex");
+    requireValue(canonicalJson(JSON.parse(text(field.Rules, "Fields/Rules"))) === canonicalJson(original.Rules), "ReportNativeBaselineMismatch", "Fields/Rules");
+  }
+  for (const original of prior.views) {
+    const matches = d.Layouts.filter(function(v) {
+      return v.LayoutID === original.LayoutID;
+    });
+    requireValue(matches.length === 1 && matches[0].Type === original.Type && matches[0].Title === original.Title, "ReportNativeBaselineMismatch", "Layouts/" + original.LayoutID);
+  }
+  let settingsChanged = false;
+  for (const diff of prepared2.diff) {
+    object(diff, "diff");
+    text(diff.path, "diff/path");
+    if (diff.path === "/formreport/Settings") {
+      settingsChanged = true;
+      continue;
+    }
+    const property = /^\/fields\/(\d+)\/(Rules|Type)$/.exec(diff.path);
+    if (property) {
+      const original = prior.fields[Number(property[1])], field2 = d.Fields.find(function(f) {
+        return f.FieldID === original.FieldID;
+      });
+      requireValue(field2, "ReportNativeChildMismatch", diff.path);
+      if (property[2] === "Rules")
+        field2.Rules = canonicalJson(diff.after);
+      else
+        field2.Type = text(diff.after, diff.path);
+      continue;
+    }
+    if (/^\/formreport\/Settings\/Fields\/\d+$/.test(diff.path)) {
+      settingsChanged = true;
+      continue;
+    }
+    const appendedField = /^\/fields\/(\d+)$/.exec(diff.path);
+    if (appendedField) {
+      const index = Number(appendedField[1]), field2 = prepared2.definition.fields[index];
+      requireValue(field2 && index === d.Fields.length && !d.Layouts.some(function(layout) {
+        return layout.LayoutID === field2.FieldID;
+      }), "ReportNativeChildMismatch", diff.path);
+      d.Fields.push(projectFormReportBackingField(prior.listInfo.ListID, field2));
+      continue;
+    }
+    const model = /^\/formreport\/(Name|Description)$/.exec(diff.path), list = /^\/listInfo\/(Title|Description)$/.exec(diff.path);
+    const field = /^\/fields\/(\d+)\/DisplayName$/.exec(diff.path), view = /^\/views\/(\d+)\/Title$/.exec(diff.path);
+    const label2 = /^\/formreport\/Settings\/Fields\/(\d+)\/Label$/.exec(diff.path);
+    if (model?.[1] === "Description" || list?.[1] === "Description")
+      requireValue(typeof diff.after === "string", "InvalidString", "diff/after");
+    else
+      text(diff.after, "diff/after");
+    let carrier2, key;
+    if (label2) {
+      settingsChanged = true;
+      continue;
+    }
+    if (model) {
+      carrier2 = d.Model;
+      key = model[1];
+    } else if (list) {
+      carrier2 = d.List;
+      key = list[1];
+    } else if (field || view) {
+      const index = Number((field ?? view)[1]), originals = field ? prior.fields : prior.views;
+      const original = object(originals[index], "baseline/child");
+      const idKey = field ? "FieldID" : "LayoutID", entries = field ? d.Fields : d.Layouts;
+      const matches = entries.filter(function(v) {
+        return v[idKey] === original[idKey];
+      });
+      requireValue(matches.length === 1, "ReportNativeChildMismatch", diff.path);
+      carrier2 = matches[0];
+      key = field ? "DisplayName" : "Title";
+    } else {
+      requireValue(false, "ReportNativeEditNotExpressible", diff.path);
+    }
+    requireValue(canonicalJson(carrier2[key]) === canonicalJson(diff.before), "ReportNativeBaselineMismatch", diff.path);
+    carrier2[key] = diff.after;
+  }
+  if (settingsChanged)
+    d.Model.Settings = prepared2.definition.formreport.Settings;
+  return encodeFormReportCarrier(d, schema);
+}
+function prepareNativeFormReportUpdate(prepared2, baseline) {
+  return packageFormReportUpdate(prepared2.target, baseline, encodeFormReportUpdate(prepared2, baseline, native_form_report_generated_default.contract.Schema));
+}
+function prepareScopedFormReportUpdate(input2, baseline) {
+  requireValue(input2.source.proof === "McpSavedApprovalMetadata", "ReportRealSourceBindingMismatch", "source");
+  const prepared2 = prepareFormReportUpdate(input2);
+  const detail = encodeValidatedUpdate(prepared2, baseline, native_form_report_generated_default.contract.Schema);
+  return { prepared: prepared2, candidate: packageFormReportUpdate(prepared2.target, baseline, detail) };
+}
+function prepareScopedFormReportViews(target2, baseline, inputs2, layoutIds, resources) {
+  requireValue(inputs2.length > 0 && inputs2.length === layoutIds.length, "ReportLayoutAllocationMismatch", "layouts");
+  const report = { ...baseline, Layouts: [...baseline.Layouts] };
+  const prepared2 = inputs2.map(function(input2, index) {
+    const view = buildFormReportListView(report, input2, layoutIds[index], resources);
+    report.Layouts.push({
+      ListID: target2.reportId,
+      LayoutID: view.LayoutID,
+      Type: view.Type,
+      Title: view.Title,
+      LayoutView: JSON.stringify(view.LayoutView),
+      Ext1: JSON.stringify(view.Ext1),
+      IsDefault: false,
+      IsItemPerm: false
+    });
+    return view;
+  });
+  const detail = encodeFormReportCarrier(report, native_form_report_generated_default.contract.Schema);
+  return { prepared: prepared2, candidate: packageFormReportUpdate(target2, baseline, detail) };
+}
+function appendColumnMappings(report, selections, context2) {
+  const { source: source3, resources, fieldIds } = context2;
+  requireValue(source3.proof === "McpSavedApprovalMetadata" && source3.identity.key === report.Model.DefKey && selections.length === fieldIds.length, "ReportRealSourceBindingMismatch", "appendMappings");
+  const settings = JSON.parse(report.Model.Settings);
+  const paths = [];
+  if (settings.Filters === null) {
+    delete settings.Filters;
+    paths.push("/Model/Settings/Filters");
+  }
+  for (const [index, field] of settings.Fields.entries()) {
+    const path = "/Model/Settings/Fields/" + index;
+    requireValue(field && typeof field === "object" && !Array.isArray(field), "ReportSettingsInvalid", path);
+    if (field.Attr === null) {
+      delete field.Attr;
+      paths.push(path + "/Attr");
+    }
+    if (!Object.hasOwn(field, "Error")) {
+      field.Error = {};
+      paths.push(path + "/Error");
+    }
+    requireValue(typeof field.Label === "string", "ReportSettingsInvalid", path + "/Label");
+  }
+  for (const [i, selection] of selections.entries()) {
+    const entry = prepareFormReportMapping(selection, source3, { resources });
+    requireValue(entry.Key !== "RequestTitle" && (!entry.PropName || settings.SubListID === "vlist_" + entry.ID), "ReportMappingOutsideScope", "appendMappings");
+    requireValue(!settings.Fields.some(function(old) {
+      return old.Key === entry.Key || old.Label.toLowerCase() === entry.Label.toLowerCase();
+    }) && !report.Fields.some(function(old) {
+      return old.InternalName === entry.Key || text(old.DisplayName, "DisplayName").toLowerCase() === entry.Label.toLowerCase();
+    }), "DuplicateReportMapping", "appendMappings");
+    const field = allocateReportBackingField(function() {
+      return fieldIds[i];
+    }, {
+      internalName: entry.Key,
+      displayName: entry.Label,
+      type: entry.L_Type,
+      fieldType: reportStorageType(entry.L_Type, false),
+      rules: formReportBackingRules(entry, entry.L_Type)
+    }, report.Fields);
+    paths.push("/Model/Settings/Fields/" + settings.Fields.length, "/Fields/" + report.Fields.length);
+    settings.Fields.push(entry);
+    report.Fields.push(projectFormReportBackingField(report.Model.ID, field));
+  }
+  const validation = validateCompleteFormReportSettings(settings, resources);
+  requireValue(validation.valid, "ReportSettingsInvalid", "/Model/Settings" + (validation.issues[0]?.path ?? ""));
+  report.Model.Settings = JSON.stringify(settings);
+  return paths;
+}
+function prepareScopedFormReportViewColumns(target2, baseline, input2, resources, context2) {
+  exact(input2, ["viewId", "columnFieldIds"], ["title", "appendMappings", "restoreImplicit"], "updateListView");
+  requireValue(Array.isArray(input2.columnFieldIds), "ReportViewColumnsInvalid", "columnFieldIds");
+  const index = baseline.Layouts.findIndex(function(view2) {
+    return view2.LayoutID === input2.viewId;
+  });
+  requireValue(index >= 0 && baseline.Layouts.filter(function(view2) {
+    return view2.LayoutID === input2.viewId;
+  }).length === 1, "ReportViewMissing", "viewId");
+  const view = baseline.Layouts[index];
+  requireValue(Number(view.Type) === 0, "ReportViewTypeInvalid", "viewId");
+  const original = view.LayoutView == null || view.LayoutView === "" ? {} : object(JSON.parse(text(view.LayoutView, "Layouts/LayoutView")), "Layouts/LayoutView");
+  const report = structuredClone(baseline);
+  const changedPaths = ["/Layouts/" + index + "/LayoutView/layout"];
+  const columnFieldIds = [...input2.columnFieldIds];
+  if (input2.restoreImplicit !== void 0) {
+    requireValue(input2.restoreImplicit === true && !columnFieldIds.length && input2.appendMappings === void 0 && input2.title === void 0 && Array.isArray(original.layout), "ReportImplicitRestoreInvalid", "restoreImplicit");
+    delete original.layout;
+  } else {
+    if (input2.appendMappings !== void 0) {
+      requireValue(context2 && Array.isArray(input2.appendMappings) && input2.appendMappings.length > 0, "ReportMappingsInvalid", "appendMappings");
+      changedPaths.push(...appendColumnMappings(report, input2.appendMappings, context2));
+      columnFieldIds.push(...context2.fieldIds);
+    }
+    const built = buildFormReportListView(report, { title: "__column_validation__", columnFieldIds }, "9223372036854775807", resources);
+    const existing = Array.isArray(original.layout) ? original.layout.map(function(c) {
+      return object(c, "column");
+    }) : [];
+    const layout = object(built.LayoutView, "LayoutView");
+    original.layout = layout.layout.map(function(column, i) {
+      const fresh = object(column, "column");
+      const prior = existing.find(function(c) {
+        return c.FieldID === fresh.FieldID;
+      });
+      return prior ? { ...prior, Order: i + 1, Show: true } : fresh;
+    });
+  }
+  const layouts = report.Layouts;
+  const title = input2.title === void 0 ? void 0 : text(input2.title, "title").trim();
+  if (title !== void 0)
+    requireValue(title && !layouts.some(function(other, i) {
+      return i !== index && String(other.Title ?? "").trim().toLowerCase() === title.toLowerCase();
+    }), "ReportViewTitleInvalid", "title");
+  layouts[index] = { ...view, ...title !== void 0 ? { Title: title } : {}, LayoutView: JSON.stringify(original) };
+  if (title !== void 0)
+    changedPaths.push("/Layouts/" + index + "/Title");
+  const detail = encodeFormReportCarrier(report, native_form_report_generated_default.contract.Schema);
+  return { changedPaths, prepared: { viewId: input2.viewId, columnFieldIds }, candidate: packageFormReportUpdate(target2, baseline, detail) };
+}
+function packageFormReportUpdate(target2, baseline, detail) {
+  const request = { applicationId: target2.applicationId, componentType: "FormNewReport", deleteMissing: false, detail };
+  return deepFreeze({
+    kind: "NativeFormReportUpdateCandidate",
+    operation: "Update",
+    target: structuredClone(target2),
+    baseline: structuredClone(baseline),
+    request,
+    requestHash: contentHash(request),
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false
+  });
+}
+function formReportExecutionArguments(value) {
+  const input2 = checkedFormReportExecutionInput(value), pub = input2.publication;
+  assertResourceReleaseIdentity(input2.resourceRelease);
+  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  text(pub.pluginVersion, "pluginVersion");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && input2.nativeFactsHash === formReportNativeFactsHash, "ReportExecutionPublicationMismatch", "publication/release/facts");
+  const scopes = normalizedScopes(input2.allowedScopes);
+  for (const [path] of FORM_REPORT_RESOURCE_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  const rebuilt = prepareNativeFormReportUpdate(input2.preparation, input2.definition.baseline);
+  requireValue(same12(rebuilt, input2.definition), "ReportNativeCandidateMismatch", "definition");
+  return rebuilt.request;
+}
+function formReportSimulationResponse(rawResponse) {
+  assertJson(rawResponse);
+  const b = object(rawResponse, "response");
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: { code: "FormReportIdentityReceiptUnconfirmed", paths: [], source: "Transport", disposition: "manual" },
+    ...typeof b.Status === "number" || typeof b.Status === "string" ? { actualStatus: b.Status } : {}
+  };
+  return deepFreeze({ result, formReportResponse: { kind: "FormReportSimulationResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) } });
+}
+function validateFormReportResult(result) {
+  requireValue(result.status !== "Succeeded" && result.receipt === void 0 && result.partialReceipts.length === 0, "FormReportIdentityReceiptUnconfirmed", "result");
+}
+function validateFormReportSimulationResponse(result, response3) {
+  requireValue(response3, "ReportSimulationResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
+  const rebuilt = formReportSimulationResponse(response3.rawResponse);
+  requireValue(same12(rebuilt.result, result) && same12(rebuilt.formReportResponse, response3), "ReportSimulationResponseMismatch", "response");
+}
+
+// dist/runtime/form-report-real-source.js
+var same13 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+var REAL_SOURCE_FORM_REPORT_BINDING = "codex-local-form-report-t22-real-source-v1";
+var realSourceFormReportFactsHash = formReportNativeFactsHash;
+function prepareNativeRealSourceFormReport(preparation, resources) {
+  const domain = prepareRealSourceFormReport(preparation, resources), schema = realSourceFormReportSchema(resources), d = domain.definition;
+  let detail;
+  if (preparation.kind === "RealSourceUpdate")
+    detail = encodeRealSourceFormReportUpdate(preparation, resources);
+  else
+    detail = encodeFormReportCarrier({
+      Model: structuredClone(d.formreport),
+      List: { ...structuredClone(d.listInfo), LayoutView: canonicalJson(d.listInfo.LayoutView) },
+      Fields: d.fields.map(function(field) {
+        return projectFormReportBackingField(d.listInfo.ListID, field);
+      }),
+      Layouts: d.views.map(function(v) {
+        return {
+          ListID: d.listInfo.ListID,
+          LayoutID: v.LayoutID,
+          Type: v.Type,
+          Title: v.Title,
+          LayoutView: canonicalJson(v.LayoutView),
+          Ext1: canonicalJson(v.Ext1),
+          IsDefault: v.IsDefault,
+          IsItemPerm: v.IsItemPerm
+        };
+      })
+    }, schema);
+  const request = { applicationId: domain.target.applicationId, componentType: "FormNewReport", deleteMissing: false, detail };
+  return deepFreeze({
+    kind: "NativeRealSourceFormReportCandidate",
+    operation: domain.operation,
+    target: structuredClone(domain.target),
+    source: domain.source,
+    domain,
+    request,
+    requestHash: contentHash(request),
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false,
+    baselineAuthority: preparation.kind === "RealSourceUpdate" ? "LocalPreparedParent" : "None",
+    nativeBaselineRead: false,
+    unmappedDomainProperties: ["fields.IsFilter", "views.Read"]
+  });
+}
+function anyFormReportExecutionArguments(value) {
+  if (value.definition.kind === "NativeFormReportUpdateCandidate")
+    return formReportExecutionArguments(value);
+  const input2 = checkedFormReportExecutionInput(value);
+  checkedResourceReleaseLock(input2.resourceRelease);
+  requireValue(input2.definition.kind === "NativeRealSourceFormReportCandidate" && input2.preparation.kind !== "FormReportCandidate", "ReportRealExecutionMismatch", "input");
+  const pub = input2.publication;
+  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  text(pub.pluginVersion, "pluginVersion");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && input2.nativeFactsHash === realSourceFormReportFactsHash, "ReportRealPublicationMismatch", "publication/release/facts");
+  const scopes = normalizedScopes(input2.allowedScopes);
+  for (const [path] of REAL_SOURCE_FORM_REPORT_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  const createInput = input2.preparation.kind === "RealSourceCreate" ? input2.preparation.input : input2.preparation.input.createInput;
+  requireValue(pub.parameters.appId === formReportSourceAppId(input2.resources, createInput.sourceMetadata), "ReportRealPublicationMismatch", "source/AppId");
+  const rebuilt = prepareNativeRealSourceFormReport(input2.preparation, input2.resources);
+  requireValue(same13(rebuilt, input2.definition), "ReportRealCandidateMismatch", "definition");
+  return rebuilt.request;
+}
+
+// dist/runtime/form-report-draft.js
+var json8 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same14 = function(a, b) {
+  return canonicalJson(json8(a)) === canonicalJson(json8(b));
+};
+var FormReportParentStatusError = class extends ProtocolError {
+  expectedStatus;
+  actualStatus;
+  constructor(expectedStatus, actual) {
+    super("ReportDraftParentMismatch", "/List/Status");
+    this.expectedStatus = expectedStatus;
+    this.actualStatus = typeof actual === "number" || typeof actual === "string" && /^[0-9]{1,10}$/.test(actual) ? actual : null;
+  }
+};
+var FORM_REPORT_DRAFT_BINDING = "codex-native-form-report-t22-draft-v1";
+var FORM_REPORT_STATUS_REPAIR_BINDING = "codex-native-form-report-t22-status-repair-v1";
+var formReportStatusRepairContractHash = contentHash({ binding: FORM_REPORT_STATUS_REPAIR_BINDING, schema: realSourceFormReportFactsHash, fromStatus: 0, toStatus: 1 });
+var isFormReportNativeBinding = function(binding) {
+  return [FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING].includes(binding);
+};
+var formReportNativeBinding = function(input2) {
+  return input2.preparation.kind === "FormReportStatusRepair" ? FORM_REPORT_STATUS_REPAIR_BINDING : FORM_REPORT_DRAFT_BINDING;
+};
+var formReportDraftContractHash = contentHash({ binding: FORM_REPORT_DRAFT_BINDING, schema: realSourceFormReportFactsHash, listStatus: 0, listItemPermissions: true });
+function isNativeFormReportDraftInput(input2) {
+  return input2?.objectKind === "FormReport" && "formReportDraftContractHash" in input2 && (input2.formReportDraftContractHash === formReportDraftContractHash || input2.formReportDraftContractHash === formReportStatusRepairContractHash);
+}
+function publication(pub) {
+  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  text(pub.pluginVersion, "value");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && matchesMcpEndpoint(pub) && isNativeHost(pub.host) && Number.isInteger(pub.parameters.appId) && pub.parameters.appId > 0 && pub.parameters.appId <= 999 && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0", "ReportDraftPublicationMismatch", "publication");
+}
+function validateFormReportDraftAllocation(a, ids) {
+  exact(a, ["registeredToolName", "rawResponse", "responseHash"], [], "allocation");
+  requireValue(a.registeredToolName === registeredTool("utils_generate_ids") && a.responseHash === contentHash(a.rawResponse), "ReportDraftAllocationMismatch", "allocation");
+  const raw2 = a.rawResponse, b = object(raw2.structuredContent, "allocation");
+  requireValue(raw2.isError !== true && same14(b.result, ids) && ids.length > 0 && new Set(ids).size === ids.length && same14(parseMcpBody({ content: raw2.content ?? [] }), ids), "ReportDraftAllocationMismatch", "ids");
+  for (const id2 of ids) {
+    int64(id2);
+    requireValue(id2.length >= 16, "ReportDraftAllocationMismatch", "ids");
+  }
+}
+function validateParent(detail, target2, source3, resources, status = 0) {
+  const model = object(detail.Model, "Model"), list = object(detail.List, "List");
+  for (const [valid, path] of [
+    [model.ID === target2.reportId, "/Model/ID"],
+    [list.ListID === target2.reportId, "/List/ListID"],
+    [list.Type === 32 || list.Type === "32", "/List/Type"],
+    [model.DefKey === source3.identity.key, "/Model/DefKey"],
+    [model.Name === list.Title, "/Model/Name"],
+    [list.IsItemPerm === true, "/List/IsItemPerm"]
+  ])
+    requireValue(valid, "ReportDraftParentMismatch", path);
+  if (list.Status !== status && list.Status !== String(status))
+    throw new FormReportParentStatusError(status, list.Status);
+  text(model.Name, "value");
+  const settings = object(JSON.parse(text(model.Settings, "Settings")), "Settings");
+  requireValue(Array.isArray(settings.Fields) && settings.Fields.length > 0 && typeof settings.SubListID === "string", "ReportDraftMappingMismatch", "Settings");
+  const mappings = settings.Fields.map(function(raw2) {
+    return object(raw2, "mapping");
+  });
+  const required3 = resources.filter(function(r) {
+    return FORM_REPORT_RESOURCE_REQUIREMENTS.some(function([path]) {
+      return path === r.relativePath;
+    });
+  });
+  const keys2 = /* @__PURE__ */ new Set();
+  for (const m of mappings) {
+    const expected = prepareFormReportMapping(m.IsSystem ? { kind: "System", key: m.Key, label: String(m.Label) } : { kind: "Variable", variableId: String(m.ID), label: String(m.Label), ...m.PropName ? { childId: String(m.PropName) } : {} }, source3, { resources: required3 });
+    requireValue(!keys2.has(String(m.Key)) && Object.entries(expected).every(function([key, value]) {
+      return same14(m[key], value);
+    }), "ReportDraftMappingMismatch", "Settings/Fields");
+    keys2.add(String(m.Key));
+  }
+  requireValue(mappings.some(function(m) {
+    return m.Key === "FormID" && m.ID === "FormID" && m.IsSystem === true && m.Required === true;
+  }), "ReportDraftMappingMismatch", "Settings/Fields");
+  requireValue(Array.isArray(detail.Fields) && detail.Fields.length > 0 && Array.isArray(detail.Layouts) && detail.Layouts.length > 0, "ReportDraftChildrenRequired", "children");
+  const ids = /* @__PURE__ */ new Set([target2.reportId]), names = /* @__PURE__ */ new Set();
+  for (const f of detail.Fields) {
+    object(f, "field");
+    const id2 = int64(f.FieldID);
+    text(f.InternalName, "value");
+    requireValue(f.ListID === target2.reportId && !ids.has(id2) && !names.has(String(f.InternalName)), "ReportDraftChildMismatch", "Fields");
+    ids.add(id2);
+    names.add(String(f.InternalName));
+  }
+  for (const m of mappings) {
+    const matches = detail.Fields.filter(function(f) {
+      return f.InternalName === m.Key;
+    });
+    requireValue(matches.length === 1 && matches[0].DisplayName === m.Label && matches[0].Type === m.L_Type && matches[0].FieldType === reportStorageType(String(m.L_Type), false), "ReportDraftBackingMismatch", "Fields");
+  }
+  const title = detail.Fields.filter(function(f) {
+    return f.InternalName === "RequestTitle";
+  });
+  requireValue(title.length === 1 && title[0].FieldName === "Title" && title[0].Type === "input" && title[0].FieldType === "Text" && title[0].IsSystem === true, "ReportDraftBackingMismatch", "Title");
+  for (const v of detail.Layouts) {
+    object(v, "layout");
+    const id2 = int64(v.LayoutID);
+    requireValue(v.ListID === target2.reportId && !ids.has(id2) && v.IsItemPerm === false, "ReportDraftChildMismatch", "Layouts");
+    ids.add(id2);
+  }
+}
+function prepareFormReportDraft(preparation, pub, resources) {
+  assertJson(preparation);
+  publication(pub);
+  const repair = preparation.kind === "FormReportStatusRepair", original = validateFormReportDraftResources(repair ? validateFormReportStatusRepairResources(resources) : resources), source3 = fixedFormReportSource(original, preparation.kind === "FormReportDraftCreate" ? preparation.input.sourceMetadata : preparation.sourceMetadata), schema = realSourceFormReportSchema(original);
+  exact(preparation, preparation.kind === "FormReportDraftCreate" ? ["kind", "input", "components", "allocation"] : repair ? ["kind", "target", "baseline", "baselineRead", "confirmedSaved"] : ["kind", "target", "baseline", "name", "baselineRead", "confirmedCreate"], ["sourceMetadata"], "preparation");
+  requireValue(pub.parameters.appId === formReportSourceAppId(original, preparation.kind === "FormReportDraftCreate" ? preparation.input.sourceMetadata : preparation.sourceMetadata), "ReportDraftPublicationMismatch", "source/AppId");
+  let target2, parent, domainSidecar;
+  if (preparation.kind === "FormReportDraftCreate") {
+    const base3 = prepareNativeRealSourceFormReport({ kind: "RealSourceCreate", input: preparation.input }, original);
+    target2 = base3.target;
+    validateFormReportDraftAllocation(preparation.allocation, [target2.reportId, ...preparation.input.fieldIds, ...base3.domain.definition.views.map(function(view) {
+      return view.LayoutID;
+    })]);
+    const read3 = exact(preparation.components, ["applicationId", "componentType", "rawResponse"], [], "components"), raw2 = read3.rawResponse, b = object(parseMcpBody(raw2), "components");
+    requireValue(read3.applicationId === target2.applicationId && read3.componentType === "FormNewReport" && raw2.isError !== true && b.Status === 0 && Array.isArray(b.Data), "ReportDraftComponentsMismatch", "components");
+    for (const entry of b.Data) {
+      const c = object(entry, "component");
+      requireValue(c.ID !== target2.reportId && String(c.Name).trim().toLowerCase() !== preparation.input.name.trim().toLowerCase(), "ReportDraftAlreadyExists", "components");
+    }
+    parent = structuredClone(base3.request.detail);
+    parent.List.Status = 0;
+    domainSidecar = structuredClone(base3.domain);
+    domainSidecar.definition.listInfo.Status = 0;
+    domainSidecar.diff = [{ path: "/FormReport", after: domainSidecar.definition }];
+    parent.Fields.forEach(function(f, i) {
+      f.IsFilter = domainSidecar.definition.fields[i].IsFilter;
+    });
+    parent.Layouts.forEach(function(v, i) {
+      v.Read = domainSidecar.definition.views[i].Read;
+    });
+  } else {
+    requireValue(preparation.kind === "FormReportDraftRename" || preparation.kind === "FormReportStatusRepair", "ReportDraftPreparationMismatch", "kind");
+    target2 = preparation.target;
+    const raw2 = preparation.baselineRead, b = object(parseMcpBody(raw2), "baselineRead");
+    requireValue(raw2.isError !== true && b.Status === 0 && same14(b.Data, preparation.baseline), "ReportDraftBaselineReadMismatch", "baseline");
+    exact(target2, ["applicationId", "listSetId", "reportId"], [], "target");
+    requireValue(target2.applicationId === source3.identity.applicationId && target2.listSetId === source3.identity.listSetId, "ReportDraftSourceMismatch", "target");
+    int64(target2.reportId);
+    parent = structuredClone(preparation.baseline);
+    validateParent(parent, target2, source3, original);
+    if (preparation.kind === "FormReportStatusRepair") {
+      parent.List.Status = typeof preparation.baseline.List.Status === "string" ? "1" : 1;
+      requireValue(same14({ ...parent, List: { ...parent.List, Status: preparation.baseline.List.Status } }, preparation.baseline), "ReportRepairChangeOutsideScope", "parent");
+    } else {
+      text(preparation.name, "Name");
+      requireValue(preparation.name !== parent.Model.Name, "ReportDraftRenameUnchanged", "Name");
+      parent.Model.Name = preparation.name;
+      parent.List.Title = preparation.name;
+      requireValue(same14({ ...parent, Model: { ...parent.Model, Name: preparation.baseline.Model.Name }, List: { ...parent.List, Title: preparation.baseline.List.Title } }, preparation.baseline), "ReportDraftChangeOutsideScope", "parent");
+    }
+  }
+  const projection2 = formReportDraftWireProjection(parent, schema, preparation.kind === "FormReportDraftCreate" ? "Create" : "Update");
+  validateParent(projection2.detail, target2, source3, original, repair ? 1 : 0);
+  const request = { applicationId: target2.applicationId, componentType: "FormNewReport", deleteMissing: false, detail: projection2.detail };
+  return deepFreeze({
+    kind: "NativeFormReportDraftCandidate",
+    operation: preparation.kind === "FormReportDraftCreate" ? "Create" : "Update",
+    target: structuredClone(target2),
+    source: source3,
+    request,
+    ...domainSidecar ? { domainSidecar } : {},
+    wireOmissions: projection2.omissions,
+    requestHash: contentHash(request),
+    saveSemantics: "CompletedFormReportSaveAndPreservedRequest",
+    nativeSubmit: true,
+    saveContractHash: repair ? formReportStatusRepairContractHash : formReportDraftContractHash
+  });
+}
+function formReportDraftExecutionArguments(value) {
+  const input2 = checkedFormReportExecutionInput(value), scopes = normalizedScopes(input2.allowedScopes);
+  const repair = input2.preparation.kind === "FormReportStatusRepair";
+  checkedResourceReleaseLock(input2.resourceRelease);
+  for (const [path] of repair ? FORM_REPORT_STATUS_REPAIR_REQUIREMENTS : FORM_REPORT_DRAFT_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  requireValue(input2.nativeFactsHash === realSourceFormReportFactsHash && input2.formReportDraftContractHash === (repair ? formReportStatusRepairContractHash : formReportDraftContractHash), "ReportDraftReleaseMismatch", "release");
+  const rebuilt = prepareFormReportDraft(input2.preparation, input2.publication, input2.resources);
+  const { kind: _kind, workspaceId: _workspace, appId: _app, ...target2 } = input2.target;
+  requireValue(same14(rebuilt, input2.definition) && same14(rebuilt.target, target2), "ReportDraftCandidateMismatch", "candidate");
+  return json8(rebuilt.request);
+}
+function formReportDraftSaveResponse(input2, requestHash, rawResponse) {
+  formReportDraftExecutionArguments(input2);
+  const result = { status: "Unknown", partialReceipts: [], error: { code: "FormReportDraftSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" } };
+  try {
+    const raw2 = rawResponse, b = object(parseMcpBody(raw2), "response");
+    if (typeof b.Status === "number" || typeof b.Status === "string")
+      result.actualStatus = b.Status;
+    exact(b, ["Status"], ["Data", "Message", "TotalCount", "Receipt", "PartialReceipts"], "response");
+    if (raw2.isError !== true && b.Status === 0 && (b.Data === void 0 || b.Data === true) && b.Receipt === void 0 && (b.PartialReceipts === void 0 || Array.isArray(b.PartialReceipts) && b.PartialReceipts.length === 0)) {
+      result.status = "Succeeded";
+      delete result.error;
+      const t = input2.target;
+      result.receipt = {
+        kind: "FormReportSaveAcknowledgement",
+        source: "CompletedFormReportSaveAndPreservedRequest",
+        applicationId: t.applicationId,
+        listSetId: t.listSetId,
+        appId: t.appId,
+        workspaceId: t.workspaceId,
+        reportId: t.reportId,
+        listType: 32,
+        requestHash: sha256(requestHash),
+        responseHash: contentHash(rawResponse),
+        saveContractHash: input2.formReportDraftContractHash
+      };
+    }
+  } catch {
+  }
+  const formReportDraftResponse = { kind: "FormReportDraftSaveResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) };
+  return { result, formReportDraftResponse };
+}
+function validateFormReportDraftResult(input2, requestHash, result) {
+  formReportDraftExecutionArguments(input2);
+  const r = result.receipt, t = input2.target;
+  requireValue(result.partialReceipts.length === 0 && (!r || r.kind === "FormReportSaveAcknowledgement"), "ReportDraftReceiptMismatch", "receipt");
+  if (r?.kind === "FormReportSaveAcknowledgement")
+    requireValue(r.source === "CompletedFormReportSaveAndPreservedRequest" && r.applicationId === t.applicationId && r.listSetId === t.listSetId && r.reportId === t.reportId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.listType === 32 && r.requestHash === requestHash && r.saveContractHash === input2.formReportDraftContractHash, "ReportDraftReceiptMismatch", "receipt");
+  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && r?.kind === "FormReportSaveAcknowledgement", "ReportDraftReceiptRequired", "result");
+}
+function validateFormReportDraftResponse(input2, requestHash, result, response3) {
+  requireValue(response3, "ReportDraftResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
+  const rebuilt = formReportDraftSaveResponse(input2, requestHash, response3.rawResponse);
+  requireValue(same14(result, rebuilt.result) && same14(response3, rebuilt.formReportDraftResponse), "ReportDraftResponseMismatch", "response");
+  validateFormReportDraftResult(input2, requestHash, result);
+}
+function validateFormReportDraftParent(input2, own) {
+  if (input2.operation === "Create")
+    return;
+  if (input2.preparation.kind === "FormReportStatusRepair") {
+    const p2 = input2.preparation.confirmedSaved;
+    exact(p2, ["stepKey", "attempt", "requestHash"], [], "parent");
+    text(p2.stepKey, "value");
+    sha256(p2.requestHash);
+    requireValue(Number.isInteger(p2.attempt) && p2.attempt > 0 && own && own.definition.operation === "Update" && own.definition.objectKind === "FormReport" && own.definition.stepKey === p2.stepKey && own.attempt === p2.attempt && own.requestHash === p2.requestHash && same14(own.definition.target, input2.target) && same14(own.confirmedIds, [input2.target.reportId]), "ReportRepairOwnSavedRequired", "parent");
+    const prior2 = own.sourceSchema;
+    requireValue(prior2.kind === "NativeFormReportDraftCandidate" && prior2.saveContractHash === formReportDraftContractHash && same14(prior2.request.detail, input2.preparation.baseline), "ReportRepairOwnBaselineMismatch", "baseline");
+    return;
+  }
+  requireValue(input2.preparation.kind === "FormReportDraftRename", "ReportDraftOwnCreateRequired", "preparation");
+  const p = input2.preparation.confirmedCreate;
+  exact(p, ["stepKey", "attempt", "requestHash"], [], "parent");
+  text(p.stepKey, "value");
+  sha256(p.requestHash);
+  requireValue(Number.isInteger(p.attempt) && p.attempt > 0, "ReportDraftOwnCreateRequired", "attempt");
+  requireValue(own && own.definition.operation === "Create" && own.definition.objectKind === "FormReport" && own.definition.stepKey === p.stepKey && own.attempt === p.attempt && own.requestHash === p.requestHash && same14(own.definition.target, input2.target) && same14(own.confirmedIds, [input2.target.reportId]) && object(own.sourceSchema, "sourceSchema").kind === "NativeFormReportDraftCandidate", "ReportDraftOwnCreateRequired", "parent");
+  const prior = own.sourceSchema, b = input2.preparation.baseline;
+  for (const key of ["ID", "DefKey", "Name"])
+    requireValue(same14(b.Model[key], prior.request.detail.Model[key]), "ReportDraftOwnBaselineMismatch", "Model/" + key);
+  requireValue(same14(b.Fields.map(function(f) {
+    return f.FieldID;
+  }), prior.request.detail.Fields.map(function(f) {
+    return f.FieldID;
+  })) && same14(b.Layouts.map(function(v) {
+    return v.LayoutID;
+  }), prior.request.detail.Layouts.map(function(v) {
+    return v.LayoutID;
+  })), "ReportDraftOwnBaselineMismatch", "children");
+  requireValue(same14(JSON.parse(text(b.Model.Settings, "Settings")), JSON.parse(text(prior.request.detail.Model.Settings, "Settings"))), "ReportDraftOwnBaselineMismatch", "Settings");
+}
+function permitsFormReportStatusRepairSnapshots(left, right, leftRelease, rightRelease) {
+  const a = left, b = right;
+  if (!isNativeFormReportDraftInput(a) || !isNativeFormReportDraftInput(b))
+    return false;
+  const repair = a.preparation.kind === "FormReportStatusRepair" ? a : b.preparation.kind === "FormReportStatusRepair" ? b : void 0;
+  const original = repair === a ? b : a;
+  if (!repair || original.preparation.kind === "FormReportStatusRepair" || !same14(a.target, b.target))
+    return false;
+  formReportDraftExecutionArguments(a);
+  formReportDraftExecutionArguments(b);
+  return same14(leftRelease, a.resourceRelease) && same14(rightRelease, b.resourceRelease);
+}
+
+// dist/contracts/native-scheduled-workflow.generated.js
+var pins4 = {
+  "task": "T21",
+  "date": "2026-11-07",
+  "endpoint": "disabled:test-endpoint",
+  "connector": "yeeflow_mcp",
+  "applicationId": "2115949048789471233",
+  "contract": {
+    "Type": "ScheduleForm",
+    "PayloadProperty": "detail",
+    "PayloadType": "ProcessFormInfo",
+    "Schema": {
+      "Type": "object",
+      "Properties": {
+        "Category": {
+          "Type": "string",
+          "Format": "String"
+        },
+        "Name": {
+          "Type": "string",
+          "Format": "String"
+        },
+        "Key": {
+          "Type": "string",
+          "Format": "String",
+          "Description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}."
+        },
+        "IsItemPerm": {
+          "Type": "boolean"
+        },
+        "AppID": {
+          "Type": "number",
+          "Format": "Int32"
+        },
+        "ListID": {
+          "Type": "string",
+          "Format": "Int64"
+        },
+        "ProcModelID": {
+          "Type": "string",
+          "Format": "Int64",
+          "Description": "ID generated using the Snowflake algorithm."
+        },
+        "Description": {
+          "Type": "string",
+          "Format": "String"
+        },
+        "Ext": {
+          "Type": "string",
+          "Format": "String"
+        },
+        "DefResourceID": {
+          "Type": "string",
+          "Format": "Int64"
+        },
+        "DefResource": {
+          "Type": "string",
+          "Format": "byte",
+          "ContentEncoding": "base64",
+          "ContentMediaType": "application/octet-stream",
+          "Description": "Base64-encoded Brotli definition. Use 'utils_compress_resource' to create it and 'utils_decompress_resource' to read it."
+        },
+        "Status": {
+          "Type": "number",
+          "Format": "Int32"
+        },
+        "DeployedDefID": {
+          "Type": "string",
+          "Format": "Int64"
+        },
+        "WorkflowType": {
+          "Type": "number",
+          "Format": "Int32",
+          "Description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow."
+        },
+        "Settings": {
+          "Type": "string",
+          "Format": "String"
+        },
+        "Deployed": {
+          "Type": "boolean"
+        },
+        "NoRule": {
+          "Type": "object",
+          "Properties": {
+            "Prefix": {
+              "Type": "string",
+              "Format": "String"
+            },
+            "StartIndex": {
+              "Type": "number",
+              "Format": "Int32"
+            },
+            "CustomLength": {
+              "Type": "number",
+              "Format": "Int32"
+            },
+            "AutoIncrement": {
+              "Type": "number",
+              "Format": "Int32"
+            }
+          }
+        },
+        "Perms": {
+          "Type": "array",
+          "Items": {
+            "Type": "object",
+            "Properties": {
+              "Perm": {
+                "Type": "number",
+                "Format": "Int32",
+                "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage."
+              },
+              "PermType": {
+                "Type": "number",
+                "Format": "Int32",
+                "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group."
+              },
+              "PermObjID": {
+                "Type": "string",
+                "Format": "Int64",
+                "Description": "ID of the permission subject identified by PermType."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "contractHash": "d35c455ec1abb18fa709c15c14b72d8d98df8825d9f2ef71a612e1b25706cbe7",
+  "tools": {
+    "appbuilder_component_contract": {
+      "declaration": 'declare const tools: { mcp__yeeflow_mcp__appbuilder_component_contract(args: { componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };',
+      "declarationHash": "b1e480d9c33e9f97f0f56c34715c841e8c60a811c63f709db163da2f09d185d5"
+    },
+    "appbuilder_component_list": {
+      "declaration": 'declare const tools: { mcp__yeeflow_mcp__appbuilder_component_list(args: { applicationId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: Array<{\n  // Component ID.\n  ID?: string;\n  // Component name.\n  Name?: string | null;\n}> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };',
+      "declarationHash": "d6aa221bb72ee8de59d7be4daeb554ce22eb8313f3c023d12a09e3abfebadee5"
+    },
+    "appbuilder_component_publish": {
+      "declaration": 'declare const tools: { mcp__yeeflow_mcp__appbuilder_component_publish(args: { applicationId: string; kind: "Workflow" | "DataReport" | "AIAgent" | "Copilot" | "CustomService"; resourceId: string; }): Promise<CallToolResult<{ Code?: string | null; Message?: string | null; ResourceId: string | null; Status: "Published" | "Failed" | "Unknown"; }>>; };',
+      "declarationHash": "28d28325b58805819935d506ae3d679be4f96443432cfe4bf2ab5c0df637f40b"
+    },
+    "appbuilder_component_save": {
+      "declaration": 'declare const tools: { mcp__yeeflow_mcp__appbuilder_component_save(args: {\n  applicationId: string;\n  componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService";\n  deleteMissing?: boolean;\n  // Component definition. Fields must be a non-empty array for DataList, Document, FormNewReport, and DataReport.\n  detail: { [key: string]: unknown; };\n}): Promise<CallToolResult<{ Data?: boolean; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };',
+      "declarationHash": "83efc9d1e81cd459b1dc33c742a6860802cf24e774111dd093c757cad8e0c276"
+    },
+    "appbuilder_component_types": {
+      "declaration": "declare const tools: { mcp__yeeflow_mcp__appbuilder_component_types(args: { [key: string]: unknown; }): Promise<CallToolResult<{ result: Array<string>; }>>; };",
+      "declarationHash": "c9acc432ee7acea7e156f65d9b12ed40cc5f8a996112de99ae841caddb732989"
+    },
+    "appbuilder_workflow_key_check": {
+      "declaration": "declare const tools: { mcp__yeeflow_mcp__appbuilder_workflow_key_check(args: { applicationId: string; key: string; }): Promise<CallToolResult<{\n  // Tenant-level conflict check; no foreign application details are returned. A lookup failure never means available.\n  Exists: boolean;\n  Key: string | null;\n}>>; };",
+      "declarationHash": "d16a8c2dd46febe49581da47e1817cf66bf2b3f9da4a5131699d1d536d034907"
+    },
+    "appbuilder_workflow_metadata_get": {
+      "declaration": "declare const tools: { mcp__yeeflow_mcp__appbuilder_workflow_metadata_get(args: { applicationId: string; key: string; }): Promise<CallToolResult<{ AppId: number; Forms: Array<{ Id: string | null; Name: string | null; Type: number; }> | null; Key: string | null; ListId: string | null; ListSetId: string | null; Name: string | null; ProcessModelId: string | null; Published: boolean; Variables: unknown; WorkflowType: number; WorkflowTypeName: string | null; }>>; };",
+      "declarationHash": "96d3b7f310cfe36e35349d1840bf2188f6bbb70b505c7e7a4a2f1bad2442a17a"
+    },
+    "appbuilder_component_get": {
+      "declaration": 'declare const tools: { mcp__yeeflow_mcp__appbuilder_component_get(args: { applicationId: string; componentId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: unknown; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };',
+      "declarationHash": "eb3aaefa77542e5e4c6cd86ccfa60b908e674542cb882e2e284afa9e14213d9e"
+    }
+  },
+  "release": {
+    "formatVersion": "1.0",
+    "resourceVersion": "historical-03d6b3f46d3053055451191ac7375dd98083643a96653a9d64e1e17e053ebc66",
+    "packageSha256": "1809462c765493d8ca988556e1c9bf0ef208ea37e254840b8a8197058a44a38e",
+    "manifestSha256": "75980dee82061c463c5788b45c81b2afe51d31ffac681aeb5f9aa74d7cb77c36",
+    "sourceRevision": "4c840cdd42359875095ee1ed535ebe3546c47047",
+    "sdkVersion": "0.1.0",
+    "protocolVersion": "1.0"
+  },
+  "resourceHashes": {
+    "samples/workflow/node/EndNoneEvent/without-email.json": "3e2d70df51532e295ff71f06d5ce38310d2bbb7d671f520a8c38f97abcd0d41d",
+    "samples/workflow/node/SequenceFlow/default.json": "5e4bae8f4029e92fc00bfdcb13059860101b3bdee09c8ea37c805e9775b4d34d",
+    "samples/workflow/node/StartNoneEvent/default.json": "7bb310b5a9f9218f63a99bc08cab8bb5a63a5368c0648df81b87d8af4318a179",
+    "schemas/workflow/node/EndNoneEvent/schema.json": "5de495f60757a1e03b8cfed33f8db9de3626c43ec7ed4c919e6e99fb5a06d16d",
+    "schemas/workflow/node/SequenceFlow/schema.json": "410123f6dc11d8ae860200d7b307793881c576b8830ead64c5f12879c97cfeba",
+    "schemas/workflow/node/StartNoneEvent/schema.json": "9ac5ff46b9a2377d3c7ad86bd4a6026d9bb3a5d2766a8dd161aba63fe08fa8a7",
+    "schemas/workflow/scheduled-settings/schema.json": "a9eaf441ddf8a973e2f47c83f0f6ad0a10ea44189aa82e9be6b99d182da3698a",
+    "schemas/workflow/variables/schema.json": "ccea5f4ee60955f693b00b9a543bfc478e9dbc1bc1277ce83e34b0337978cf7e",
+    "timezone/timezone.json": "0d2a7f903d3d7f26deb6f398e2f4a46bc41724ec109f231d9428fd89a02fbcae"
+  },
+  "saveSemantics": {
+    "scheduledDraftOnly": "unconfirmed",
+    "compressedDefinitionMapping": "unconfirmed",
+    "formalIdentityReceipt": "unconfirmed",
+    "scheduleEnablement": "unconfirmed",
+    "definitionPublication": "separate component_publish; not authorized in T21"
+  }
+};
+var native_scheduled_workflow_generated_default = pins4;
+
+// dist/contracts/scheduled-workflow-construction.generated.js
+var pins5 = {
+  "task": "T21",
+  "date": "2026-11-10",
+  "endpoint": "disabled:test-endpoint",
+  "contractHash": "d35c455ec1abb18fa709c15c14b72d8d98df8825d9f2ef71a612e1b25706cbe7",
+  "factPath": "sdk/workflow/scheduled-construction-facts.json",
+  "factDoc": "docs/plugins/shared-builder/Scheduled-workflow-construction-facts.20261110.json",
+  "release": {
+    "formatVersion": "1.0",
+    "resourceVersion": "historical-d7ef1b68d1e530605f6ba57927cf28045101b64de2f707d45a1d08dd27745c49",
+    "packageSha256": "f2a331b7ad6684f5e802197bf074410c37bc2a7cfcb9859c45dd715311079c72",
+    "manifestSha256": "b5d38e1adc3d2e55691edf28b606785b6c1c98fae74620d062aee210e131a335",
+    "sourceRevision": "2d9aed04e3cc14135a754f36c7737a964494d14a",
+    "sdkVersion": "0.1.0",
+    "protocolVersion": "1.0"
+  },
+  "resourceHashes": {
+    "samples/workflow/node/EndNoneEvent/without-email.json": "3e2d70df51532e295ff71f06d5ce38310d2bbb7d671f520a8c38f97abcd0d41d",
+    "samples/workflow/node/SequenceFlow/default.json": "5e4bae8f4029e92fc00bfdcb13059860101b3bdee09c8ea37c805e9775b4d34d",
+    "samples/workflow/node/StartNoneEvent/default.json": "7bb310b5a9f9218f63a99bc08cab8bb5a63a5368c0648df81b87d8af4318a179",
+    "schemas/workflow/node/EndNoneEvent/schema.json": "5de495f60757a1e03b8cfed33f8db9de3626c43ec7ed4c919e6e99fb5a06d16d",
+    "schemas/workflow/node/SequenceFlow/schema.json": "410123f6dc11d8ae860200d7b307793881c576b8830ead64c5f12879c97cfeba",
+    "schemas/workflow/node/StartNoneEvent/schema.json": "9ac5ff46b9a2377d3c7ad86bd4a6026d9bb3a5d2766a8dd161aba63fe08fa8a7",
+    "schemas/workflow/scheduled-settings/schema.json": "a9eaf441ddf8a973e2f47c83f0f6ad0a10ea44189aa82e9be6b99d182da3698a",
+    "schemas/workflow/variables/schema.json": "ccea5f4ee60955f693b00b9a543bfc478e9dbc1bc1277ce83e34b0337978cf7e",
+    "sdk/workflow/scheduled-construction-facts.json": "6184de43444f8e5730d1ea1fc2c5288908cb641c09c22903816a41b6bc80f728",
+    "timezone/timezone.json": "0d2a7f903d3d7f26deb6f398e2f4a46bc41724ec109f231d9428fd89a02fbcae"
+  }
+};
+var scheduled_workflow_construction_generated_default = pins5;
+
+// dist/runtime/workflow-resource-container.js
+import { brotliCompressSync, brotliDecompressSync } from "node:zlib";
+var WORKFLOW_RESOURCE_MARKER = "::brotli::";
+var maximum = 2e6;
+function workflowResourceBytes(encoded, signal) {
+  signal?.throwIfAborted();
+  requireValue(typeof encoded === "string" && encoded.length > 0 && encoded.length <= 3e6 && encoded.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(encoded), "WorkflowNativeEncoding", "DefResource");
+  const bytes = Buffer.from(encoded, "base64");
+  requireValue(bytes.toString("base64") === encoded, "WorkflowNativeEncoding", "DefResource");
+  return bytes;
+}
+function compressMarkedWorkflowResource(text6, signal) {
+  signal?.throwIfAborted();
+  const bytes = Buffer.from(text6, "utf8");
+  requireValue(bytes.length <= maximum, "WorkflowNativeResourceTooLarge", "DefResource");
+  const encoded = Buffer.concat([Buffer.from(WORKFLOW_RESOURCE_MARKER, "ascii"), brotliCompressSync(bytes)]).toString("base64");
+  signal?.throwIfAborted();
+  return encoded;
+}
+function decompressMarkedWorkflowResource(encoded, signal) {
+  const bytes = workflowResourceBytes(encoded, signal), marker = Buffer.from(WORKFLOW_RESOURCE_MARKER, "ascii");
+  requireValue(bytes.subarray(0, marker.length).equals(marker), "WorkflowNativeMarker", "DefResource");
+  const compressed = bytes.subarray(marker.length);
+  const options = { info: true, maxOutputLength: maximum };
+  let decoded;
+  try {
+    decoded = brotliDecompressSync(compressed, options);
+  } catch (error2) {
+    const tooLarge = error2.code === "ERR_BUFFER_TOO_LARGE";
+    throw new ProtocolError(tooLarge ? "WorkflowNativeResourceTooLarge" : "WorkflowNativeBrotli", "DefResource");
+  }
+  requireValue(decoded.engine.bytesWritten === compressed.length, "WorkflowNativeTrailingBytes", "DefResource");
+  let text6;
+  try {
+    text6 = new TextDecoder("utf-8", { fatal: true }).decode(decoded.buffer);
+  } catch {
+    throw new ProtocolError("WorkflowNativeUtf8", "DefResource");
+  }
+  signal?.throwIfAborted();
+  return text6;
+}
+function readWorkflowResource(encoded, signal) {
+  const bytes = workflowResourceBytes(encoded, signal);
+  if (bytes.subarray(0, WORKFLOW_RESOURCE_MARKER.length).toString("ascii") === WORKFLOW_RESOURCE_MARKER)
+    return { encoding: "MarkedBrotli", text: decompressMarkedWorkflowResource(encoded, signal) };
+  requireValue(bytes.length <= maximum, "WorkflowNativeResourceTooLarge", "DefResource");
+  let text6;
+  try {
+    text6 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new ProtocolError("WorkflowNativeUtf8", "DefResource");
+  }
+  signal?.throwIfAborted();
+  return { encoding: "Base64Utf8Json", text: text6 };
+}
+
+// dist/runtime/scheduled-workflow-native-codec.js
+var same15 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+deepFreeze(native_scheduled_workflow_generated_default);
+var scheduledNativeContractHash = sha256(native_scheduled_workflow_generated_default.contractHash);
+function validateScheduledWorkflowPublication(publication2) {
+  exact(publication2, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(publication2.parameters, ["appId"], [], "parameters");
+  requireValue(publication2.kind === "AppPluginPublication" && publication2.formatVersion === "1.0" && isNativeHost(publication2.host) && matchesMcpEndpoint(publication2) && publication2.sdkVersion === "0.1.0" && publication2.protocolVersion === "1.0" && Number.isInteger(publication2.parameters.appId) && publication2.parameters.appId >= 1 && publication2.parameters.appId <= 999, "ScheduledPublicationMismatch", "publication");
   text(publication2.pluginVersion, "pluginVersion");
   sha256(publication2.manifestHash);
   sha256(publication2.configurationHash);
-  exact(publication2.parameters, ["appId"], [], "parameters");
-  requireValue(publication2.kind === "AppPluginPublication" && publication2.formatVersion === "1.0" && matchesMcpEndpoint(publication2) && isNativeHost(publication2.host) && publication2.sdkVersion === "0.1.0" && publication2.protocolVersion === "1.0" && Number.isInteger(publication2.parameters.appId) && publication2.parameters.appId > 0 && publication2.parameters.appId <= 999, "BundlePublicationMismatch", "publication");
-  return publication2.parameters.appId;
 }
-function unknownGuard(target2, bundle, definitionResourceId) {
-  const blocked = [list_workflow_native_codec_generated_default.unknownCase.mappingId, list_workflow_native_codec_generated_default.unknownCase.workflowId, list_workflow_native_codec_generated_default.unknownCase.definitionResourceId, ...list_workflow_native_codec_generated_default.unknownCase.triggerIds];
-  const ids = [target2.objectId, target2.workflowId, definitionResourceId, ...bundle.Triggers.map((t) => t.ID)];
-  requireValue(!ids.some((id2) => id2 !== void 0 && blocked.includes(id2)), "BundleUnknownActionLocked", "originalUnknownIdentifiers");
-}
-function hostContext(reads, target2, fields, publication2) {
-  exact(reads, ["metadata", "listInfo"], [], "hostReads");
-  const metadata2 = object(parseMcpBody(reads.metadata), "metadata"), info = object(metadata2.Data, "metadata.Data");
-  const list = object(parseMcpBody(reads.listInfo), "listInfo"), definition = object(list.Data, "listInfo.Data");
-  const configured = appId(publication2);
-  requireValue(metadata2.Status === 0 && list.Status === 0 && info.AppId === configured && definition.AppID === configured && info.ListSetId === target2.applicationId && info.ListId === target2.listId && definition.ListID === target2.listId && [1, 16].includes(target2.listType) && info.Type === target2.listType && definition.Type === target2.listType && Array.isArray(info.Fields), "BundleHostContextMismatch", "metadata/listInfo");
-  const seen = /* @__PURE__ */ new Set();
-  const nativeFields = info.Fields.map((value) => {
-    const field = structuredClone(object(object(value, "field").Definition, "field.Definition"));
-    if (typeof field.Rules === "string")
-      field.Rules = JSON.parse(field.Rules);
-    if (field.Rules === null)
-      field.Rules = {};
-    object(field.Rules, "Rules");
-    assertJson(field);
-    const system = list_workflow_native_codec_generated_default.systemFieldSentinels.find((value2) => value2.FieldID === field.FieldID);
-    const id2 = system ? system.FieldID : int64(field.FieldID, "FieldID");
-    requireValue(!seen.has(id2), "BundleHostFieldMismatch", "FieldID=".concat(id2, ", duplicate FieldID"));
-    if (system) {
-      const sentinel = system;
-      const differences = [.../* @__PURE__ */ new Set([...Object.keys(field), ...Object.keys(sentinel)])].sort().filter((key2) => {
-        if (key2 === "Created" || nullableSystemFieldProperties.has(key2) && field[key2] === null && !Object.hasOwn(sentinel, key2))
-          return false;
-        return !Object.hasOwn(field, key2) || !Object.hasOwn(sentinel, key2) || !same23(field[key2], sentinel[key2]);
-      });
-      requireValue(differences.length === 0, "BundleHostFieldMismatch", "FieldID=".concat(id2, ", properties=").concat(differences.join(",")));
-    } else {
-      requireValue(field.ListID === target2.listId, "BundleHostFieldMismatch", "FieldID=".concat(id2, ", properties=ListID"));
-    }
-    seen.add(id2);
-    return field;
+function prepareNativeScheduledRename(baseline, name, target2, publication2, resources, signal) {
+  signal?.throwIfAborted();
+  assertJson(baseline);
+  object(baseline, "baseline");
+  checkScheduledWorkflowTarget(target2);
+  validateScheduledWorkflowResources(resources);
+  validateScheduledWorkflowPublication(publication2);
+  for (const key of ["AppID", "ListID", "ProcModelID", "Name", "Key", "WorkflowType", "Settings", "DefResource", "Deployed"])
+    requireValue(Object.hasOwn(baseline, key), "IncompleteScheduledCarrier", key);
+  int64(baseline.ListID, "ListID");
+  requireValue(baseline.AppID === publication2.parameters.appId && baseline.ProcModelID === target2.workflowId && baseline.Key === target2.key && baseline.WorkflowType === 3, "ScheduledNativeBindingMismatch", "AppID/ProcModelID/Key/WorkflowType");
+  const detail = renameScheduledComponentCarrier(baseline, name, native_scheduled_workflow_generated_default.contract.Schema);
+  text(detail.DefResource, "DefResource");
+  requireValue(same15({ ...detail, Name: baseline.Name }, baseline), "ScheduledNativeRenameOutsideScope", "detail");
+  const request = { applicationId: target2.applicationId, componentType: "ScheduleForm", deleteMissing: false, detail };
+  signal?.throwIfAborted();
+  return deepFreeze({
+    kind: "NativeScheduledRenameCandidate",
+    operation: "Rename",
+    target: structuredClone(target2),
+    baseline: structuredClone(baseline),
+    request,
+    requestHash: contentHash(request),
+    opaqueDefinitionHash: bytesHash(detail.DefResource),
+    settingsHash: bytesHash(detail.Settings),
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false
   });
-  for (const bound of fields) {
-    const matches = nativeFields.filter((field) => field.FieldID === bound.field.FieldID);
-    requireValue(matches.length === 1, "BundleHostFieldMismatch", bound.field.FieldID);
-    if (bound.proof === "ListMetadata") {
-      requireValue(same23(matches[0], bound.field) && nativeFields.filter((f) => f.InternalName === bound.field.InternalName).length === 1, "BundleHostFieldMismatch", bound.field.FieldID);
+}
+var SCHEDULED_WORKFLOW_EXECUTION_BINDING = "codex-local-scheduled-workflow-t21-v1";
+var scheduledWorkflowSaveToolHash = sha256(native_scheduled_workflow_generated_default.tools.appbuilder_component_save.declarationHash);
+function scheduledWorkflowExecutionArguments(input2) {
+  const fixed = checkedWorkflowExecutionInput(input2), scopes = normalizedScopes(fixed.allowedScopes);
+  for (const [path] of SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  const { kind: _kind, workspaceId: _workspaceId, appId: _appId, ...target2 } = fixed.target;
+  const rebuilt = prepareNativeScheduledRename(fixed.preparation.baseline, fixed.preparation.name, target2, fixed.publication, fixed.resources);
+  requireValue(same15(rebuilt, fixed.definition) && fixed.nativeFactsHash === scheduledNativeContractHash, "ScheduledNativeCandidateMismatch", "definition/facts");
+  return rebuilt.request;
+}
+
+// dist/runtime/scheduled-workflow-construction.js
+var same16 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+function validateScheduledCreateReads(reads, target2, name = SCHEDULED_WORKFLOW_NAME) {
+  exact(reads, ["contract", "components", "keyCheck"], [], "reads");
+  checkScheduledWorkflowTarget(target2);
+  const contract3 = object(parseMcpBody(reads.contract), "contract");
+  requireValue(reads.contract.isError !== true && contract3.Type === "ScheduleForm", "ScheduledCreateContractMismatch", "contract.Type");
+  const components = object(parseMcpBody(reads.components), "components");
+  requireValue(components.Status === 0 && Array.isArray(components.Data), "ScheduledComponentsUnavailable", "components");
+  for (const item of components.Data) {
+    const value = object(item, "component");
+    int64(value.ID, "component/ID");
+    requireValue(value.ID !== target2.workflowId && String(value.Name).trim().toLowerCase() !== name.trim().toLowerCase(), "DedicatedScheduledWorkflowAlreadyExists", "components");
+  }
+  const check2 = exact(parseMcpBody(reads.keyCheck), ["Exists", "Key"], [], "keyCheck");
+  requireValue(check2.Key === target2.key && check2.Exists === false, "ScheduledKeyUnavailable", "keyCheck");
+}
+deepFreeze(scheduled_workflow_construction_generated_default);
+var SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING = "codex-local-scheduled-workflow-t21-construction-v1";
+var scheduledConstructionFactsHash = scheduled_workflow_construction_generated_default.contractHash;
+function decodeScheduledDefinition(encoded, resources, signal) {
+  validateScheduledWorkflowConstructionResources(resources);
+  const decoded = object(JSON.parse(readWorkflowResource(encoded, signal).text), "definitionJson");
+  assertJson(decoded);
+  requireValue(decoded.workflowType === 3 && decoded.graphver === 2 && Array.isArray(decoded.pageurls) && Array.isArray(decoded.childshapes), "ScheduledDefinitionRootMismatch", "definitionJson");
+  object(decoded.variables, "variables");
+  for (const node of decoded.childshapes)
+    object(node, "node");
+  signal?.throwIfAborted();
+  return deepFreeze(structuredClone(decoded));
+}
+function finish(operation4, target2, detail, signal) {
+  validateScheduledComponentCarrier(detail, native_scheduled_workflow_generated_default.contract.Schema);
+  const encoded = text(detail.DefResource, "DefResource"), settings = text(detail.Settings, "Settings");
+  text(detail.Name, "Name");
+  const request = { applicationId: target2.applicationId, componentType: "ScheduleForm", deleteMissing: false, detail };
+  signal?.throwIfAborted();
+  return deepFreeze({
+    kind: "NativeScheduledConstructionCandidate",
+    operation: operation4,
+    target: structuredClone(target2),
+    request,
+    requestHash: contentHash(request),
+    definitionHash: bytesHash(encoded),
+    settingsHash: bytesHash(settings),
+    definitionAuthority: "ProductSchemaOnly",
+    nativeRootMapping: "Unconfirmed",
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false
+  });
+}
+function prepareNativeScheduledCreate(source3, pub, resources, signal) {
+  signal?.throwIfAborted();
+  assertJson(source3);
+  exact(source3, ["input", "controls"], [], "source");
+  exact(source3.input, ["target", "settings"], ["nodeIds", "name", "description", "definitionJson"], "input");
+  checkScheduledWorkflowTarget(source3.input.target);
+  validateScheduledWorkflowPublication(pub);
+  exact(source3.controls, ["DefResourceID", "Status", "Deployed", "DeployedDefID"], ["ListID"], "controls");
+  int64(source3.controls.DefResourceID, "DefResourceID");
+  requireValue(source3.controls.DefResourceID !== source3.input.target.workflowId, "ScheduledDefinitionIdentityMismatch", "DefResourceID");
+  const prepared2 = prepareScheduledWorkflow({ ...source3.input, resources: validateScheduledWorkflowConstructionResources(resources) });
+  const definition = prepared2.definition;
+  const encoded = compressMarkedWorkflowResource(JSON.stringify(definition.definitionJson, null, 2) + "\n", signal);
+  requireValue(same16(decodeScheduledDefinition(encoded, resources, signal), definition.definitionJson), "ScheduledDefinitionRoundtripMismatch", "definitionJson");
+  const detail = {
+    ...structuredClone(source3.controls),
+    AppID: pub.parameters.appId,
+    ProcModelID: source3.input.target.workflowId,
+    Name: definition.Name,
+    Description: definition.Description,
+    Key: source3.input.target.key,
+    WorkflowType: 3,
+    Settings: encodeScheduledWorkflowSettings(definition.Settings),
+    DefResource: encoded
+  };
+  return finish("Create", source3.input.target, detail, signal);
+}
+function prepareNativeScheduledCarrierRename(source3, pub, resources, signal) {
+  signal?.throwIfAborted();
+  assertJson(source3);
+  exact(source3, ["target", "baseline", "name"], [], "source");
+  validateScheduledWorkflowConstructionResources(resources);
+  validateScheduledWorkflowPublication(pub);
+  checkScheduledWorkflowTarget(source3.target);
+  object(source3.baseline, "baseline");
+  text(source3.name, "Name");
+  for (const k of ["AppID", "ProcModelID", "Name", "Key", "WorkflowType", "Settings", "DefResource", "Deployed"])
+    requireValue(Object.hasOwn(source3.baseline, k), "IncompleteScheduledCarrier", k);
+  const baseline = source3.baseline;
+  requireValue(baseline.AppID === pub.parameters.appId && baseline.ProcModelID === source3.target.workflowId && baseline.Key === source3.target.key && baseline.WorkflowType === 3, "ScheduledNativeBindingMismatch", "baseline");
+  validateScheduledComponentCarrier(baseline, native_scheduled_workflow_generated_default.contract.Schema);
+  return finish("Rename", source3.target, { ...structuredClone(baseline), Name: source3.name }, signal);
+}
+function scheduledConstructionExecutionArguments(input2) {
+  const fixed = checkedWorkflowExecutionInput(input2), scopes = normalizedScopes(fixed.allowedScopes);
+  for (const [path] of SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  if (fixed.preparation.kind === "ScheduledCreate")
+    validateScheduledCreateReads(fixed.preparation.reads, fixed.preparation.source.input.target, fixed.preparation.source.input.name);
+  const rebuilt = fixed.preparation.kind === "ScheduledCreate" ? prepareNativeScheduledCreate(fixed.preparation.source, fixed.publication, fixed.resources) : prepareNativeScheduledCarrierRename(fixed.preparation.source, fixed.publication, fixed.resources);
+  requireValue(same16(rebuilt.target, { applicationId: fixed.target.applicationId, workflowId: fixed.target.workflowId, key: fixed.target.key, workflowType: 3 }) && same16(rebuilt, fixed.definition) && fixed.nativeFactsHash === scheduledConstructionFactsHash, "ScheduledNativeCandidateMismatch", "definition/facts/target");
+  return rebuilt.request;
+}
+
+// dist/runtime/scheduled-workflow-draft.js
+var json9 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same17 = function(a, b) {
+  return canonicalJson(json9(a)) === canonicalJson(json9(b));
+};
+var SCHEDULED_WORKFLOW_DRAFT_BINDING = "codex-native-scheduled-workflow-t21-disabled-draft-v1";
+function isNativeScheduledDraftInput(input2) {
+  return input2?.objectKind === "Workflow" && "scheduledDraftContractHash" in input2 && input2.scheduledDraftContractHash === scheduledDraftContractHash;
+}
+function validateScheduledDraftAllocation(allocation, workflowId, definitionId) {
+  exact(allocation, ["registeredToolName", "rawResponse", "responseHash"], [], "allocation");
+  requireValue(allocation.registeredToolName === registeredTool("utils_generate_ids") && allocation.responseHash === contentHash(allocation.rawResponse), "ScheduledAllocationMismatch", "allocation");
+  const raw2 = allocation.rawResponse;
+  const structured = raw2.structuredContent;
+  const ids = Array.isArray(structured) ? structured : object(structured, "allocation.structuredContent").result;
+  requireValue(raw2.isError !== true && Array.isArray(ids) && ids.length === 2 && ids[0] === workflowId && ids[1] === definitionId && workflowId !== definitionId && workflowId !== "900000000021", "ScheduledAllocationMismatch", "ids");
+  int64(workflowId, "workflowId");
+  int64(definitionId, "definitionId");
+  if (raw2.content !== void 0 && raw2.content.length !== 0) {
+    requireValue(same17(parseMcpBody({ content: raw2.content }), ids), "ScheduledAllocationResponseMismatch", "content");
+  }
+}
+function finish2(base3) {
+  return deepFreeze({
+    ...base3,
+    kind: "NativeScheduledDraftCandidate",
+    saveSemantics: "CompletedScheduledDraftSaveAndPreservedRequest",
+    nativeSubmit: true,
+    draftContractHash: scheduledDraftContractHash
+  });
+}
+function prepareScheduledDraftCreate(source3, allocation, pub, resources, signal) {
+  signal?.throwIfAborted();
+  assertJson(source3);
+  const construction = validateScheduledWorkflowDraftResources(resources);
+  requireValue(source3.controls.Deployed === false && source3.controls.Status === 0 && source3.controls.DeployedDefID === "0", "ScheduledDisabledDraftRequired", "controls");
+  validateScheduledDraftAllocation(allocation, source3.input.target.workflowId, source3.controls.DefResourceID);
+  const candidate3 = prepareNativeScheduledCreate(source3, pub, construction, signal);
+  return finish2(candidate3);
+}
+function readScheduledDraftBaseline(read3, target2, pub, existing = false) {
+  validateScheduledWorkflowPublication(pub);
+  checkScheduledWorkflowTarget(target2);
+  const body = object(parseMcpBody(read3), "baselineRead");
+  requireValue(read3.isError !== true && body.Status === 0, "ScheduledBaselineReadMismatch", "baseline");
+  const b = object(body.Data, "baseline");
+  assertJson(b);
+  for (const k of ["AppID", "ProcModelID", "Name", "Key", "WorkflowType", "Settings", "DefResource", "DefResourceID", "Deployed"])
+    requireValue(Object.hasOwn(b, k), "IncompleteScheduledCarrier", k);
+  requireValue(String(b.AppID) === String(pub.parameters.appId) && b.ProcModelID === target2.workflowId && b.Key === target2.key && String(b.WorkflowType) === "3" && (existing ? typeof b.Deployed === "boolean" : b.Deployed === false), "ScheduledNativeBindingMismatch", "baseline");
+  int64(b.DefResourceID, "DefResourceID");
+  const schema = object(native_scheduled_workflow_generated_default.contract.Schema, "Schema"), properties2 = object(schema.Properties, "properties");
+  requireValue(Object.keys(b).every(function(k) {
+    return Object.hasOwn(properties2, k);
+  }), "ScheduledUnknownCarrierField", "baseline");
+  return { baseline: b, Name: text(b.Name, "baseline.Name"), Settings: text(b.Settings, "Settings"), DefResource: text(b.DefResource, "DefResource") };
+}
+function prepareScheduledDraftRename(source3, baselineRead, pub, resources, signal) {
+  signal?.throwIfAborted();
+  assertJson(source3);
+  exact(source3, ["target", "baseline", "name"], [], "source");
+  validateScheduledWorkflowDraftResources(resources);
+  const { baseline: b, Name, Settings, DefResource } = readScheduledDraftBaseline(baselineRead, source3.target, pub);
+  requireValue(same17(b, source3.baseline), "ScheduledBaselineReadMismatch", "baseline");
+  text(source3.name, "Name");
+  requireValue(source3.name !== Name, "ScheduledRenameUnchanged", "Name");
+  const detail = { ...structuredClone(source3.baseline), Name: source3.name };
+  requireValue(same17({ ...detail, Name }, b), "ScheduledRenameOutsideScope", "detail");
+  const request = { applicationId: source3.target.applicationId, componentType: "ScheduleForm", deleteMissing: false, detail };
+  signal?.throwIfAborted();
+  return finish2({
+    operation: "Rename",
+    target: structuredClone(source3.target),
+    request,
+    requestHash: contentHash(request),
+    definitionHash: bytesHash(DefResource),
+    settingsHash: bytesHash(Settings),
+    definitionAuthority: "ProductSchemaOnly",
+    nativeRootMapping: "Unconfirmed",
+    formalIdentity: null
+  });
+}
+function prepareScheduledDraftEdit(input2, pub, resources, signal, existing = false) {
+  signal?.throwIfAborted();
+  assertJson(input2);
+  exact(input2, ["target", "baselineRead"], ["name", "description", "settings", "nodes", "variables", "pageurls"], "input");
+  const { target: target2, baselineRead, settings, nodes, variables, pageurls } = structuredClone(input2);
+  const sources = { resources: validateScheduledWorkflowDraftResources(resources) };
+  const { baseline, Name, Settings, DefResource } = readScheduledDraftBaseline(baselineRead, target2, pub, existing);
+  if (existing)
+    requireValue(baseline.DefResourceID !== target2.workflowId && baseline.DefResourceID !== target2.applicationId, "ScheduledDefinitionIdentityMismatch", "DefResourceID");
+  if (existing && baseline.DeployedDefID !== "0") {
+    int64(baseline.DeployedDefID, "DeployedDefID");
+    requireValue([0, 1, 2, "0", "1", "2"].includes(baseline.Status), "ScheduledPublishedStateMismatch", "Status");
+  } else
+    requireValue(baseline.Deployed === false && baseline.DeployedDefID === "0" && String(baseline.Status) === "0", "ScheduledDisabledDraftRequired", "baseline");
+  const name = input2.name === void 0 ? Name : text(input2.name, "Name");
+  requireValue(input2.description === void 0 || typeof input2.description === "string", "InvalidDescription", "Description");
+  requireValue((nodes === void 0 || Array.isArray(nodes)) && variables !== null, "InvalidScheduledGraph", "definitionJson");
+  const original = decodeScheduledDefinition(DefResource, resources, signal);
+  const originalSettings = decodeScheduledWorkflowSettings(Settings);
+  const configured = settings === void 0 ? void 0 : configureScheduledWorkflowSettings(json9(settings), resources);
+  if (configured)
+    requireValue(configured.configured, configured.configured ? "" : configured.code, configured.configured ? "Settings" : configured.message);
+  const newSettings = configured?.settings ?? originalSettings;
+  if (configured)
+    requireValue(Object.keys(originalSettings).every(function(key) {
+      return ["TimeZone", "Times", "StartDate", "EndDate", "Frequency", "Interval", "Values", "IsWorkday"].includes(key);
+    }), "ScheduledTriggerExtensionsUnconfirmed", "Settings");
+  if (pageurls !== void 0) {
+    requireValue(Array.isArray(pageurls), "InvalidWorkflowForms", "pageurls");
+    requireValue(Array.isArray(original.pageurls), "InvalidWorkflowForms", "baseline.pageurls");
+    const prior = new Map(original.pageurls.map(function(value) {
+      const page = object(value, "baseline.pageurls");
+      return [text(page.id, "baseline.pageurls.id"), page.type];
+    }));
+    const ids = /* @__PURE__ */ new Set();
+    for (const page of pageurls) {
+      const id2 = parseNativeGuidExact(text(page?.id, "pageurls.id"), "D");
+      requireValue(id2 && id2 !== "00000000-0000-0000-0000-000000000000", "InvalidWorkflowFormId", page.id);
+      requireValue(!ids.has(id2), "DuplicateWorkflowForm", page.id);
+      ids.add(id2);
+      requireValue((!prior.has(page.id) || prior.get(page.id) === page.type) && page.formdef?.pagetype === page.type, "InvalidWorkflowFormType", page.id);
+      prior.delete(page.id);
+    }
+    requireValue(!prior.size, "WorkflowFormRemovalUnsupported", "pageurls");
+  }
+  const definitionJson = { ...original, pageurls: pageurls ?? original.pageurls, childshapes: nodes ?? original.childshapes, variables: variables ?? original.variables };
+  validateScheduledWorkflow({
+    id: target2.workflowId,
+    key: target2.key,
+    Name: name,
+    Description: input2.description ?? String(baseline.Description ?? ""),
+    workflowType: 3,
+    Settings: newSettings,
+    definitionJson
+  }, target2, sources);
+  if (variables !== void 0)
+    validateEditedVariableBindings(definitionJson.pageurls, original.variables, variables);
+  const detail = {
+    ...baseline,
+    Name: name,
+    Deployed: false,
+    ...input2.description === void 0 ? {} : { Description: input2.description },
+    Settings: configured ? encodeScheduledWorkflowSettings(newSettings, Settings) : Settings,
+    DefResource: same17(definitionJson, original) ? DefResource : compressMarkedWorkflowResource(JSON.stringify(definitionJson, null, 2) + "\n", signal)
+  };
+  const changedPaths = ["Name", "Description", "Settings", "DefResource"].filter(function(k) {
+    return detail[k] !== baseline[k];
+  }).map(function(k) {
+    return "/".concat(k);
+  });
+  requireValue(changedPaths.length > 0, "ScheduledEditUnchanged", "definition");
+  const request = { applicationId: target2.applicationId, componentType: "ScheduleForm", deleteMissing: false, detail };
+  signal?.throwIfAborted();
+  return deepFreeze({
+    kind: "ScheduledDraftDefinitionEdit",
+    operation: "Update",
+    target: target2,
+    changedPaths,
+    request,
+    requestHash: contentHash(request),
+    baselineReadHash: contentHash(json9(baselineRead)),
+    nativeSubmit: false
+  });
+}
+function encodeScheduledDraftSettingsEdit(input2, pub, resources, signal) {
+  const prepared2 = prepareScheduledDraftEdit(input2, pub, resources, signal);
+  requireValue(same17(prepared2.changedPaths, ["/Settings"]), "ScheduledGraphWriteContractUnconfirmed", "changedPaths");
+  return encodeEdit(prepared2, pub);
+}
+function encodeExistingSchedule(input2, pub, resources, signal) {
+  const prepared2 = prepareScheduledDraftEdit(input2, pub, resources, signal, true);
+  return { definition: encodeEdit(prepared2, pub), changedPaths: prepared2.changedPaths };
+}
+function encodeEdit(prepared2, pub) {
+  const { ListID, ...detail } = prepared2.request.detail;
+  requireValue(ListID === "0", "ScheduledDisabledDraftRequired", "ListID");
+  const projection2 = { ...detail, AppID: pub.parameters.appId, WorkflowType: 3, Status: Number(detail.Status) };
+  for (const name of ["Category", "Description", "Ext", "NoRule", "Perms"])
+    if (projection2[name] === null)
+      delete projection2[name];
+  validateScheduledComponentCarrier(projection2, native_scheduled_workflow_generated_default.contract.Schema);
+  return finish2({
+    operation: "DraftEdit",
+    target: prepared2.target,
+    request: prepared2.request,
+    requestHash: prepared2.requestHash,
+    definitionHash: bytesHash(text(prepared2.request.detail.DefResource, "DefResource")),
+    settingsHash: bytesHash(text(prepared2.request.detail.Settings, "Settings")),
+    definitionAuthority: "ProductSchemaOnly",
+    nativeRootMapping: "Unconfirmed",
+    formalIdentity: null
+  });
+}
+function scheduledDraftExecutionArguments(value) {
+  const input2 = checkedWorkflowExecutionInput(value), scopes = normalizedScopes(input2.allowedScopes);
+  for (const [path] of SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  let rebuilt;
+  if (input2.preparation.kind === "ScheduledCreate") {
+    requireValue(input2.allocation, "ScheduledAllocationRequired", "allocation");
+    validateScheduledCreateReads(input2.preparation.reads, input2.preparation.source.input.target, input2.preparation.source.input.name);
+    rebuilt = prepareScheduledDraftCreate(input2.preparation.source, input2.allocation, input2.publication, input2.resources);
+  } else if (input2.preparation.kind === "ScheduledDraftEdit" && "changes" in input2.preparation) {
+    exact(input2.preparation.changes, [], ["name", "description", "settings", "nodes", "variables", "pageurls"], "changes");
+    const result = encodeExistingSchedule({
+      ...input2.preparation.changes,
+      target: input2.definition.target,
+      baselineRead: input2.baselineRead
+    }, input2.publication, input2.resources);
+    requireValue(same17(result.changedPaths, input2.changedPaths), "ScheduledCandidateMismatch", "changedPaths");
+    rebuilt = result.definition;
+  } else {
+    requireValue(input2.confirmedCreate && input2.baselineRead !== void 0, "ScheduledOwnCreateRequired", "confirmedCreate");
+    exact(input2.confirmedCreate, ["stepKey", "attempt", "requestHash"], [], "confirmedCreate");
+    text(input2.confirmedCreate.stepKey, "stepKey");
+    sha256(input2.confirmedCreate.requestHash);
+    requireValue(Number.isInteger(input2.confirmedCreate.attempt) && input2.confirmedCreate.attempt > 0, "ScheduledOwnCreateRequired", "attempt");
+    rebuilt = input2.preparation.kind === "ScheduledDraftEdit" ? encodeScheduledDraftSettingsEdit({
+      target: input2.definition.target,
+      baselineRead: input2.baselineRead,
+      settings: input2.preparation.settings
+    }, input2.publication, input2.resources) : prepareScheduledDraftRename(input2.preparation.source, input2.baselineRead, input2.publication, input2.resources);
+  }
+  requireValue(same17(rebuilt, input2.definition) && same17(rebuilt.target, {
+    applicationId: input2.target.applicationId,
+    workflowId: input2.target.workflowId,
+    key: input2.target.key,
+    workflowType: 3
+  }) && input2.nativeFactsHash === scheduledConstructionFactsHash, "ScheduledNativeCandidateMismatch", "definition/facts/target");
+  return json9(rebuilt.request);
+}
+function scheduledDraftSaveResponse(input2, requestHash, rawResponse) {
+  const args = scheduledDraftExecutionArguments(input2), detail = object(args.detail, "detail");
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: { code: "ScheduledDraftSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" }
+  };
+  try {
+    const raw2 = rawResponse, body = object(parseMcpBody(raw2), "response");
+    if (typeof body.Status === "number" || typeof body.Status === "string")
+      result.actualStatus = body.Status;
+    if (raw2.isError !== true && body.Status === 0 && (body.Data === void 0 || body.Data === true) && (input2.preparation.kind !== "ScheduledDraftEdit" || Object.keys(body).every(function(key) {
+      return ["Status", "Data", "Message", "PartialReceipts", "TotalCount"].includes(key);
+    })) && body.Receipt === void 0 && (body.PartialReceipts === void 0 || Array.isArray(body.PartialReceipts) && body.PartialReceipts.length === 0)) {
+      result.status = "Succeeded";
+      delete result.error;
+      const t = input2.target;
+      result.receipt = {
+        kind: "ScheduledWorkflowSaveAcknowledgement",
+        source: "CompletedScheduledDraftSaveAndPreservedRequest",
+        applicationId: t.applicationId,
+        appId: t.appId,
+        workspaceId: t.workspaceId,
+        workflowId: t.workflowId,
+        key: t.key,
+        workflowType: 3,
+        definitionResourceId: String(detail.DefResourceID),
+        requestHash: sha256(requestHash),
+        responseHash: contentHash(rawResponse),
+        saveContractHash: scheduledDraftContractHash
+      };
+    }
+    if (typeof raw2.serverRequestId === "string" && (raw2.serverRequestId.length > 0 || input2.preparation.kind !== "ScheduledDraftEdit"))
+      result.serverRequestId = raw2.serverRequestId;
+  } catch {
+  }
+  const scheduledSaveResponse = { kind: "ScheduledDraftSaveResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) };
+  return { result, scheduledSaveResponse };
+}
+function validateScheduledDraftResult(input2, requestHash, result) {
+  const args = scheduledDraftExecutionArguments(input2), t = input2.target, r = result.receipt;
+  requireValue(result.partialReceipts.length === 0 && (!r || r.kind === "ScheduledWorkflowSaveAcknowledgement"), "ScheduledDraftReceiptMismatch", "receipt");
+  if (r?.kind === "ScheduledWorkflowSaveAcknowledgement")
+    requireValue(r.source === "CompletedScheduledDraftSaveAndPreservedRequest" && r.applicationId === t.applicationId && r.appId === t.appId && r.workspaceId === t.workspaceId && r.workflowId === t.workflowId && r.key === t.key && r.workflowType === 3 && r.definitionResourceId === object(args.detail, "detail").DefResourceID && r.requestHash === requestHash && r.saveContractHash === scheduledDraftContractHash, "ScheduledDraftReceiptMismatch", "receipt");
+  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && r?.kind === "ScheduledWorkflowSaveAcknowledgement", "ScheduledDraftReceiptRequired", "result");
+}
+function validateScheduledDraftSaveResponse(input2, requestHash, result, response3) {
+  requireValue(response3, "ScheduledDraftResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
+  const rebuilt = scheduledDraftSaveResponse(input2, requestHash, response3.rawResponse);
+  requireValue(same17(result, rebuilt.result) && same17(response3, rebuilt.scheduledSaveResponse), "ScheduledDraftResponseMismatch", "response/result");
+  validateScheduledDraftResult(input2, requestHash, result);
+}
+function validateScheduledDraftParent(input2, own) {
+  if (input2.operation === "Create")
+    return;
+  const parent = input2.confirmedCreate;
+  requireValue(parent && (input2.preparation.kind === "ScheduledCarrierRename" || input2.preparation.kind === "ScheduledDraftEdit") && own && own.definition.operation === "Create" && own.definition.objectKind === "Workflow" && own.requestHash === parent.requestHash && own.attempt === parent.attempt && own.definition.stepKey === parent.stepKey && same17(own.definition.target, input2.target) && same17(own.confirmedIds, [input2.target.workflowId]) && object(own.sourceSchema, "sourceSchema").kind === "NativeScheduledDraftCandidate", "ScheduledOwnCreateRequired", "parent");
+  const detail = own.sourceSchema.request.detail;
+  if (input2.preparation.kind === "ScheduledDraftEdit") {
+    const baseline = readScheduledDraftBaseline(input2.baselineRead, input2.definition.target, input2.publication).baseline;
+    requireValue(baseline.ListID === "0", "ScheduledOwnBaselineMismatch", "ListID");
+    for (const key of ["ProcModelID", "Key", "DefResourceID", "Deployed", "DeployedDefID"])
+      requireValue(same17(baseline[key], detail[key]), "ScheduledOwnBaselineMismatch", key);
+    return;
+  }
+  for (const key of ["ProcModelID", "Key", "DefResourceID", "DefResource", "Settings", "Deployed", "Name"])
+    requireValue(same17(input2.preparation.source.baseline[key], detail[key]), "ScheduledOwnBaselineMismatch", key);
+}
+
+// dist/contracts/basic-list-execution.generated.js
+var basic_list_execution_generated_default = { "adapterBinding": "codex-native-basic-list-v1", "operationHash": "92aaf1e51fae562a8ba443a6a3c159fba8765f76dec54a7f91e352927da1c5f7", "schemaHash": "4ea441c33ea2c855e701d055d9832003249c36c073ea20e5d8a3bcea3da5e662", "source": "Mcp-contract-baseline.uat.json:listOperationContracts.List.Create", "currentRules": "input.Metadata is required. Create requires Title; Type defaults to 1 (16 for Document Library). Update: null/omitted properties retain current values; empty Description/IconUrl clears. LayoutView is a complete JSON object string, replaced as a unit. Type is immutable. Status, flags, extensions and permissions are preserved. Optional Fields commit atomically; Create only adds. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract.", "scope": "Type1 Create supports explicit native Title or an opt-in server-default system field initialization; business fields are separate steps", "automaticReplay": false, "titleBaseSampleHash": "e7e6e75dff5082c2fb3f91e584755af3440079e8ab202c056874f4f0a03b8066", "confirmedCreateMinimum": { "source": "Human user confirmation in T17 chat, 2026-11-10; backend updated after completed T17 case", "rule": "List Create may omit Fields: the server initializes default system fields including Title. Explicit Title creation remains supported; legacy metadata-only requests are not re-enabled." } };
+
+// dist/contracts/native-basic-list.generated.js
+var native_basic_list_generated_default = { "version": "codex-native-basic-list-v1", "endpoint": "disabled:test-endpoint", "createOperation": { "ToolName": "appbuilder_list_write", "Target": "List", "Mode": "Create", "DefinitionMember": "Metadata", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update"] }, "Metadata": { "description": "Metadata patch. Null properties preserve existing values. Status, flags, extensions and permissions are retained on Update.", "type": ["object", "null"], "properties": { "Title": { "description": "Required on Create. Omit or null on Update to retain the current title.", "type": ["string", "null"] }, "Description": { "description": "Omit or null to retain; empty string clears the description.", "type": ["string", "null"] }, "Type": { "description": "Create only: 1 = Data List, 16 = Document Library. Default 1; immutable on Update.", "type": ["integer", "null"] }, "IsVerRecord": { "type": ["boolean", "null"] }, "HasComment": { "type": ["boolean", "null"] }, "IsItemPerm": { "type": ["boolean", "null"] }, "LayoutView": { "description": "Complete LayoutView JSON string. Omit or null to retain. This property is replaced, not deep merged.", "type": ["string", "null"] }, "IconUrl": { "type": ["string", "null"] } }, "additionalProperties": false }, "Fields": { "description": "Optional field changes committed atomically with metadata. Create permits additions only. Upserts are complete field definitions; omitted fields are retained.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Metadata is required. Create requires Title; Type defaults to 1 (16 for Document Library). Update: null/omitted properties retain current values; empty Description/IconUrl clears. LayoutView is a complete JSON object string, replaced as a unit. Type is immutable. Status, flags, extensions and permissions are preserved. Optional Fields commit atomically; Create only adds. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "updateOperation": { "ToolName": "appbuilder_list_write", "Target": "List", "Mode": "Update", "DefinitionMember": "Metadata", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update"] }, "Metadata": { "description": "Metadata patch. Null properties preserve existing values. Status, flags, extensions and permissions are retained on Update.", "type": ["object", "null"], "properties": { "Title": { "description": "Required on Create. Omit or null on Update to retain the current title.", "type": ["string", "null"] }, "Description": { "description": "Omit or null to retain; empty string clears the description.", "type": ["string", "null"] }, "Type": { "description": "Create only: 1 = Data List, 16 = Document Library. Default 1; immutable on Update.", "type": ["integer", "null"] }, "IsVerRecord": { "type": ["boolean", "null"] }, "HasComment": { "type": ["boolean", "null"] }, "IsItemPerm": { "type": ["boolean", "null"] }, "LayoutView": { "description": "Complete LayoutView JSON string. Omit or null to retain. This property is replaced, not deep merged.", "type": ["string", "null"] }, "IconUrl": { "type": ["string", "null"] } }, "additionalProperties": false }, "Fields": { "description": "Optional field changes committed atomically with metadata. Create permits additions only. Upserts are complete field definitions; omitted fields are retained.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Metadata is required. Create requires Title; Type defaults to 1 (16 for Document Library). Update: null/omitted properties retain current values; empty Description/IconUrl clears. LayoutView is a complete JSON object string, replaced as a unit. Type is immutable. Status, flags, extensions and permissions are preserved. Optional Fields commit atomically; Create only adds. Mode=Update; target must exist. Read before editing and preserve all unedited target properties. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "safety": { "intermediateState": "unconfirmed", "nativeDefaults": "unconfirmed", "identityReceipt": "contract-only", "issueId": "AUTO-007" }, "tools": { "appbuilder_component_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_component_contract", "declarationHash": "5bf64011cb8f07e4979317824ca22098baa3fe00f085aee99e3a0d22be2aae15" }, "appbuilder_component_list": { "registeredName": "mcp__yeeflow_mcp__appbuilder_component_list", "declarationHash": "2404f23a112f14d7fa91acc73d487d9fb1b39feeaede65943c2d5534d1ff657d" }, "appbuilder_list_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_contract", "declarationHash": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8" }, "appbuilder_list_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_write", "declarationHash": "24080fe2b0d532d13f7e5d2f3567de5f93506c3f983868aeea29528d69963ee7" } }, "sources": { "src/Akmii.AIBuilder.Engine/Context/Agents/DataList/Definitions/DataListInfoDefinitionValidator.cs": "3234282700f853bb035327595ee4ba06e5f79158f9b9e3a79a2125660c4ec6a1", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/ListInitializeTool.cs": "7ca7f40a75943a9ee405cf3f05db20fc1a2a58148bfcfd454f2df8f16de47d73" } };
+
+// dist/runtime/dashboard-execution.js
+deepFreeze(dashboard_native_schema_generated_default);
+deepFreeze(native_dashboard_generated_default);
+var json10 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same18 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+var DASHBOARD_EXECUTION_BINDING = "codex-local-dashboard-t24-v1";
+var dashboardSaveToolHash = sha256(native_dashboard_generated_default.tools[pinnedTool("appbuilder_component_save")].declarationHash);
+var dashboardNativeFactsHash2 = contentHash(native_dashboard_generated_default.contract);
+function encodeDashboardUpdate(prepared2, baseline, schema = dashboard_native_schema_generated_default.Schema) {
+  validateOfflineDashboardCandidate(prepared2);
+  requireValue(prepared2.operation === "Update", "DashboardUpdateBaselineRequired", "prepared");
+  return encodeDashboardCandidate(prepared2, schema, baseline);
+}
+function prepareNativeDashboardUpdate(prepared2, baseline) {
+  const detail = encodeDashboardUpdate(prepared2, baseline);
+  const request = { applicationId: prepared2.target.applicationId, componentType: "Dashboard", deleteMissing: false, detail };
+  return deepFreeze({
+    kind: "NativeDashboardUpdateCandidate",
+    operation: "Update",
+    target: structuredClone(prepared2.target),
+    baseline: structuredClone(baseline),
+    request,
+    requestHash: contentHash(json10(request)),
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false
+  });
+}
+function dashboardExecutionArguments(value) {
+  if (isNativeDashboardSaveInput(value))
+    return dashboardSaveExecutionArguments(value);
+  const input2 = checkedDashboardExecutionInput(value), pub = input2.publication;
+  assertResourceReleaseIdentity(input2.resourceRelease);
+  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  text(pub.pluginVersion, "pluginVersion");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && input2.nativeFactsHash === dashboardNativeFactsHash2, "DashboardExecutionPublicationMismatch", "publication/release/facts");
+  const scopes = normalizedScopes(input2.allowedScopes);
+  for (const { relativePath } of input2.resources)
+    requireValue(scopeAllows(relativePath, scopes), "ResourceScopeDenied", relativePath);
+  const rebuilt = prepareNativeDashboardUpdate(input2.preparation, input2.definition.baseline);
+  requireValue(same18(rebuilt, input2.definition), "DashboardNativeCandidateMismatch", "definition");
+  return json10(rebuilt.request);
+}
+function dashboardSimulationResponse(rawResponse) {
+  assertJson(rawResponse);
+  const b = object(rawResponse, "response");
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: { code: "DashboardIdentityReceiptUnconfirmed", paths: [], source: "Transport", disposition: "manual" },
+    ...typeof b.Status === "number" || typeof b.Status === "string" ? { actualStatus: b.Status } : {}
+  };
+  return deepFreeze({ result, dashboardResponse: { kind: "DashboardSimulationResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) } });
+}
+function validateDashboardResult(result) {
+  requireValue(result.status !== "Succeeded" && result.receipt === void 0 && result.partialReceipts.length === 0, "DashboardIdentityReceiptUnconfirmed", "result");
+}
+function validateDashboardSimulationResponse(result, response3) {
+  requireValue(response3, "DashboardSimulationResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
+  const rebuilt = dashboardSimulationResponse(response3.rawResponse);
+  requireValue(same18(rebuilt.result, result) && same18(rebuilt.dashboardResponse, response3), "DashboardSimulationResponseMismatch", "response");
+}
+function dashboardExecutionBinding(input2) {
+  return isNativeDashboardSaveInput(input2) ? DASHBOARD_SAVE_BINDING : DASHBOARD_EXECUTION_BINDING;
+}
+
+// dist/runtime/data-report-execution.js
+deepFreeze(data_report_native_schema_generated_default);
+deepFreeze(native_data_report_generated_default);
+var same19 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+var DATA_REPORT_EXECUTION_BINDING = "codex-local-data-report-t23-v1";
+var dataReportSaveToolHash = sha256(native_data_report_generated_default.tools.appbuilder_component_save.declarationHash);
+var dataReportNativeFactsHash = native_data_report_generated_default.nativeContractHash;
+function encodeDataReportUpdate(prepared2, baseline, schema) {
+  validateOfflineDataReportCandidate(prepared2);
+  requireValue(prepared2.operation === "Update" && prepared2.baseline, "DataReportUpdateBaselineRequired", "prepared");
+  const d = bindDataReportNativeBaseline(prepared2.baseline.definition, baseline, schema);
+  let graphChanged = false;
+  for (const diff of prepared2.diff) {
+    const modelPath = /^\/datareport\/(Name|Description)$/.exec(diff.path), listPath = /^\/listInfo\/(Title|Description|IsItemPerm)$/.exec(diff.path);
+    const nodePath = /^\/datareport\/Resource\/childshapes\/(\d+)\/properties\/desc$/.exec(diff.path);
+    if (nodePath) {
+      graphChanged = true;
       continue;
     }
-    for (const key2 of ["ListID", "FieldName", "FieldType", "FieldIndex", "InternalName", "DisplayName", "Type", "Rules", "IsSystem", "IsUnique", "Status"])
-      requireValue(same23(matches[0][key2], bound.field[key2]), "BundleHostFieldMismatch", key2);
-    if (Object.hasOwn(matches[0], "IsFilter"))
-      requireValue(typeof matches[0].IsFilter === "boolean" && matches[0].IsFilter === bound.field.IsFilter, "BundleHostFieldMismatch", "IsFilter");
-    if (Object.hasOwn(matches[0], "DefaultValue"))
-      requireValue(same23(matches[0].DefaultValue, bound.field.DefaultValue), "BundleHostFieldMismatch", "DefaultValue");
+    const carrier2 = modelPath ? d.Model : listPath ? d.List : null, key = (modelPath ?? listPath)?.[1];
+    requireValue(carrier2 && key && same19(carrier2[key], diff.before), "DataReportNativeEditNotExpressible", diff.path);
+    carrier2[key] = diff.after;
   }
-  return { listInfo: json14(definition), listFields: nativeFields, appId: configured };
+  if (graphChanged)
+    d.Model.ResourceDraft = prepared2.definition.datareport.Resource;
+  return encodeDataReportCarrier(d, schema);
 }
-function bindListWorkflowTriggerFields(input2, reads, publication2) {
-  const ids = /* @__PURE__ */ new Set();
-  function collect(conditions) {
-    for (const condition of conditions) {
-      if (condition.fieldId)
-        ids.add(condition.fieldId);
-      if (condition.rightFieldId)
-        ids.add(condition.rightFieldId);
-      if (condition.conditions)
-        collect(condition.conditions);
-    }
-  }
-  for (const trigger of input2.triggers) {
-    for (const id2 of trigger.fieldIds ?? [])
-      ids.add(id2);
-    if (trigger.date)
-      ids.add(trigger.date.fieldId);
-    collect(trigger.conditions);
-  }
-  for (const { field } of input2.fields)
-    ids.delete(field.FieldID);
-  const withForms = input2.definitionJson?.pageurls?.length;
-  const initiators = new Set(input2.triggers.map((t) => t.runAsUser).filter((name) => name && !["CreatedBy", "ModifiedBy"].includes(name)));
-  if (!ids.size && !withForms && !initiators.size)
-    return input2;
-  const context2 = hostContext(reads, input2.target, input2.fields, publication2);
-  const fields = [...input2.fields];
-  if (withForms || initiators.size) {
-    for (const field of context2.listFields)
-      if ((withForms || initiators.has(field.InternalName)) && field.ListID === input2.target.listId && !fields.some((item) => item.field.FieldID === field.FieldID))
-        ids.add(field.FieldID);
-  }
-  for (const id2 of ids) {
-    const field = context2.listFields.find((f) => f.FieldID === id2);
-    requireValue(field, "BundleTriggerFieldUnresolved", id2);
-    fields.push({ proof: "ListMetadata", field });
-  }
-  return { ...input2, fields };
+function prepareNativeDataReportUpdate(prepared2, baseline) {
+  const detail = encodeDataReportUpdate(prepared2, baseline, data_report_native_schema_generated_default.Schema);
+  const request = { applicationId: prepared2.target.applicationId, componentType: "DataReport", deleteMissing: false, detail };
+  return deepFreeze({
+    kind: "NativeDataReportUpdateCandidate",
+    operation: "Update",
+    target: structuredClone(prepared2.target),
+    baseline: structuredClone(baseline),
+    request,
+    requestHash: contentHash(request),
+    saveSemantics: "Unconfirmed",
+    formalIdentity: null,
+    nativeSubmit: false
+  });
 }
-function compressListWorkflowDefinition(definition, signal) {
-  signal?.throwIfAborted();
-  assertJson(definition);
-  requireSubmitRoot(definition);
-  requireValue(definition.workflowType === 1 && definition.graphver === 2, "BundleNativeType", "definition");
-  return compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n", signal);
+function dataReportExecutionArguments(value) {
+  if (isNativeDataReportDraftInput(value))
+    return dataReportDraftExecutionArguments(value);
+  const input2 = checkedDataReportExecutionInput(value), pub = input2.publication;
+  assertResourceReleaseIdentity(input2.resourceRelease);
+  exact(pub, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
+  exact(pub.parameters, ["appId"], [], "parameters");
+  text(pub.pluginVersion, "pluginVersion");
+  sha256(pub.manifestHash);
+  sha256(pub.configurationHash);
+  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isNativeHost(pub.host) && matchesMcpEndpoint(pub) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && input2.nativeFactsHash === dataReportNativeFactsHash, "DataReportExecutionPublicationMismatch", "publication/release/facts");
+  const scopes = normalizedScopes(input2.allowedScopes);
+  for (const [path] of DATA_REPORT_RESOURCE_REQUIREMENTS)
+    requireValue(scopeAllows(path, scopes), "ResourceScopeDenied", path);
+  if (input2.definition.kind === "DataReportParentCandidate") {
+    validateDataReportParent(input2.definition);
+    requireValue(same19(input2.definition.domain, input2.preparation), "DataReportParentDomainMismatch", "preparation");
+    return input2.definition.request;
+  }
+  requireValue(input2.definition.kind === "NativeDataReportUpdateCandidate", "DataReportNativeCandidateMismatch", "kind");
+  const rebuilt = prepareNativeDataReportUpdate(input2.preparation, input2.definition.baseline);
+  requireValue(same19(rebuilt, input2.definition), "DataReportNativeCandidateMismatch", "definition");
+  return rebuilt.request;
 }
-function decodeListWorkflowDefinition(encoded, signal) {
-  const decoded = readWorkflowResource(encoded, signal), definition = object(JSON.parse(decoded.text), "definition");
-  assertJson(definition);
-  signal?.throwIfAborted();
-  return deepFreeze({ encoding: decoded.encoding, definition });
-}
-function logicalGraph(definition) {
-  requireValue((definition.workflowType === void 0 || definition.workflowType === 1) && (definition.graphver === void 0 || definition.graphver === 2), "BundleNativeType", "workflowType/graphver");
-  const variables = object(definition.variables, "variables");
-  exact(variables, ["basic", "listref"], ["filter", "tempVars"], "variables");
-  return {
-    childshapes: structuredClone(definition.childshapes),
-    pageurls: structuredClone(definition.pageurls),
-    variables: { ...structuredClone(variables), filter: variables.filter ?? [], tempVars: variables.tempVars ?? [] },
-    workflowType: 1,
-    graphver: 2
+function dataReportSimulationResponse(rawResponse) {
+  assertJson(rawResponse);
+  const b = object(rawResponse, "response");
+  const result = {
+    status: "Unknown",
+    partialReceipts: [],
+    error: { code: "DataReportIdentityReceiptUnconfirmed", paths: [], source: "Transport", disposition: "manual" },
+    ...typeof b.Status === "number" || typeof b.Status === "string" ? { actualStatus: b.Status } : {}
   };
+  return deepFreeze({ result, dataReportResponse: { kind: "DataReportSimulationResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) } });
 }
-function projectCarrier(baseline) {
-  const w = baseline.Workflow, m = baseline.Mapping;
-  const decoded = decodeListWorkflowDefinition(w.DefResource).definition;
+function validateDataReportResult(result) {
+  requireValue(result.status !== "Succeeded" && result.receipt === void 0 && result.partialReceipts.length === 0, "DataReportIdentityReceiptUnconfirmed", "result");
+}
+function validateDataReportSimulationResponse(result, response3) {
+  requireValue(response3, "DataReportSimulationResponseRequired", "response");
+  exact(response3, ["kind", "rawResponse", "responseHash"], [], "response");
+  const rebuilt = dataReportSimulationResponse(response3.rawResponse);
+  requireValue(same19(rebuilt.result, result) && same19(rebuilt.dataReportResponse, response3), "DataReportSimulationResponseMismatch", "response");
+}
+function dataReportExecutionBinding(input2) {
+  if (isNativeDataReportDraftInput(input2))
+    return DATA_REPORT_DRAFT_BINDING;
+  return input2.definition.kind === "DataReportParentCandidate" ? DATA_REPORT_PARENT_BINDING : DATA_REPORT_EXECUTION_BINDING;
+}
+
+// dist/runtime/workflow-node-context.js
+import { createHash as createHash3 } from "node:crypto";
+
+// dist/runtime/standalone-workflow-artifacts.js
+function evaluateStandaloneWorkflowExpression(resources, input2, frames) {
+  return new WorkflowExpressionSubmitValidator(resources).evaluate(input2.segments, input2.expressionMode, { expressionMode: input2.expressionMode }, frames);
+}
+var namedEntities = { amp: "&", quot: '"', lt: "<", gt: ">" };
+function decodeStandaloneWorkflowHtml(value) {
+  return value.replace(/&(amp|quot|lt|gt|#[0-9]{1,7});/gu, function(_, name) {
+    return name.startsWith("#") ? String.fromCodePoint(Number(name.slice(1))) : namedEntities[name];
+  });
+}
+function readReference(data3) {
+  const value = JSON.parse(data3.slice(1));
+  assertJson(value);
+  const reference2 = exact(value, ["type"], ["param", "prop"], "expression/reference");
+  if (Object.hasOwn(reference2, "param")) {
+    const param = exact(reference2.param, [], ["id", "categoryId", "defid"], "expression/reference/param");
+    if (typeof param.id === "string" && param.id.startsWith("${"))
+      param.id = readReference(param.id);
+  }
+  return reference2;
+}
+function parseStandaloneWorkflowFlowHtml(html) {
+  if (typeof html !== "string")
+    return void 0;
+  const button = /<input type="button" data="([^"<>]*)" expr="__" tabindex="-1" value="([^"<>]*)">/uy;
+  const segments = [];
+  let offset = 0;
+  try {
+    while (offset < html.length) {
+      const index = html.indexOf("<", offset);
+      if (index !== offset) {
+        const end = index === -1 ? html.length : index;
+        segments.push({ type: "text", value: decodeStandaloneWorkflowHtml(html.slice(offset, end)) });
+        offset = end;
+        continue;
+      }
+      button.lastIndex = offset;
+      const match = button.exec(html);
+      if (!match)
+        return void 0;
+      const data3 = decodeStandaloneWorkflowHtml(match[1]), label2 = decodeStandaloneWorkflowHtml(match[2]);
+      segments.push(data3.startsWith("${") ? { ...readReference(data3), label: label2 } : { value: data3, label: label2 });
+      offset = button.lastIndex;
+    }
+    return serializeWorkflowExpression(segments, "flow") === html ? segments : void 0;
+  } catch (error2) {
+    if (error2 instanceof SyntaxError || error2 instanceof ProtocolError || error2 instanceof RangeError)
+      return void 0;
+    throw error2;
+  }
+}
+
+// dist/runtime/standalone-workflow-node-validation.js
+var record = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var obj = function(value) {
+  return record(value) ? value : {};
+};
+var rows = function(value) {
+  return Array.isArray(value) ? value.filter(record) : [];
+};
+var scalarText = function(value) {
+  return typeof value === "string" ? value : "";
+};
+var actionTypes = {
+  task: ["CandidateTask", "MultiAssignmentTask"],
+  event: ["SignalEvent"],
+  loop: ["Loop"],
+  datalist: ["ContentList"]
+};
+var entitySchemas = {
+  user: "UserSchema",
+  location: "LocationSchema",
+  costcenter: "CostCenterSchema"
+};
+var fixedDateTime = /^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/u;
+function dateTime(value) {
+  const match = fixedDateTime.exec(value);
+  if (!match || match[1] === "0000")
+    return void 0;
+  const [, year, month, day, hour, minute, second = "00"] = match;
+  const iso = "".concat(year, "-").concat(month, "-").concat(day, "T").concat(hour, ":").concat(minute, ":").concat(second, ".000Z");
+  const time = Date.parse(iso);
+  return Number.isFinite(time) && new Date(time).toISOString() === iso ? time : void 0;
+}
+function delayErrors(node) {
+  const until = obj(node.properties.until);
+  if (node.stencil.id !== "Delay" || node.properties.type !== "until" || until.subType !== "specific")
+    return [];
+  const specific = obj(until.specific);
+  const target2 = dateTime("".concat(scalarText(specific.date).trim(), " ").concat(scalarText(specific.time).trim()));
+  if (target2 === void 0)
+    return ["Delay specific target requires a valid yyyy-MM-dd date and HH:mm[:ss] time."];
+  return target2 > Date.now() + 1e3 * 24 * 60 * 60 * 1e3 ? ["Delay specific target exceeds the maximum of 1000 days."] : [];
+}
+function formulaValidator(resources) {
+  const schema = function(path) {
+    return requireFixedResource(resources, path, "Schema");
+  };
+  const functionSchemas = resources.filter(function(resource) {
+    return /^schemas\/workflow\/function\/[^/]+\/schema\.json$/u.test(resource.relativePath);
+  });
   return {
-    Workflow: {
-      id: w.ProcModelID,
-      key: w.Key,
-      Name: w.Name,
-      Description: w.Description ?? "",
-      workflowType: 1,
-      definitionJson: logicalGraph(decoded)
-    },
-    Mapping: { ...structuredClone(m), Description: w.Description ?? "" },
-    Triggers: baseline.Triggers.map((value) => {
-      const trigger = structuredClone(value);
-      if (trigger.Receiver != null)
-        requireValue(typeof trigger.Receiver === "string" && same23(JSON.parse(trigger.Receiver), { Identities: [], ListDefs: [] }), "BundleNativeReceiverUnsupported", "Receiver");
-      delete trigger.Receiver;
-      trigger.From ??= "";
-      trigger.Rules = decodeNotificationRules(value.Rules);
-      return trigger;
+    validator: new WorkflowFormulaValidator({
+      resultSchema: schema("agents/workflow-agent/formula-agent/schemas/result.schema.json"),
+      catalog: schema("schemas/workflow/formula/schema.json"),
+      functionIndex: schema("schemas/workflow/function/index.json"),
+      functionSchemas
+    }),
+    loadedFunctions: functionSchemas.map(function(resource) {
+      return resource.relativePath.split("/")[3];
     })
   };
 }
-function projectNativeListWorkflowBaseline(baseline, target2, fields, hostReads, publication2) {
-  assertJson(baseline);
-  exact(baseline, ["Workflow", "Mapping", "Triggers"], [], "baseline");
-  unknownGuard(target2, baseline, baseline.Workflow.DefResourceID);
-  const logical = projectCarrier(baseline), context2 = hostContext(hostReads, target2, fields, publication2);
-  requireValue(baseline.Workflow.AppID === context2.appId && baseline.Workflow.WorkflowType === 1 && baseline.Workflow.ListID === target2.listId && baseline.Workflow.ProcModelID === target2.workflowId && baseline.Workflow.Key === target2.key && baseline.Mapping.ID === target2.objectId && baseline.Mapping.ListID === target2.listId && baseline.Mapping.DefKey === target2.key && baseline.Workflow.Deployed === false && [0, 1].includes(baseline.Workflow.Status), "BundleNativeBaselineScope", "Workflow");
-  validateNativeEnvelope(decodeListWorkflowDefinition(baseline.Workflow.DefResource).definition, logical, target2, fields, hostReads, publication2);
-  return logical;
+function expressionPaths(node) {
+  const rules = rows(node.properties.notifyrules);
+  return new Map([
+    ...rows(node.properties.usertaskassignment).map(function(row, index) {
+      return ["usertaskassignment[".concat(index, "]"), row];
+    }),
+    ...rules.flatMap(function(rule2, index) {
+      return rows(rule2.to).map(function(row, recipient) {
+        return ["notifyrules[".concat(index, "].to[").concat(recipient, "]"), row];
+      });
+    })
+  ]);
 }
-function validateNativeEnvelope(definition, logical, target2, fields, hostReads, publication2) {
-  assertJson(definition);
-  const context2 = hostContext(hostReads, target2, fields, publication2);
-  exact(definition, ["childshapes", "pageurls", "variables", "ProcModelAppID", "ProcModelListID", "ProcModelListSetID", "AppListSetID"], ["listInfo", "listFields", "workflowType", "graphver", "defkey", "flowPage", "iconURL", "lineType", "graphposition", "graphzoom", "ext"], "definition");
-  if (definition.ext !== void 0)
-    object(definition.ext, "definition.ext");
-  requireValue(definition.ProcModelAppID === context2.appId && definition.ProcModelListID === target2.listId && definition.ProcModelListSetID === target2.applicationId && definition.AppListSetID === target2.applicationId && (definition.defkey === void 0 || definition.defkey === target2.key), "BundleNativeIdentity", "root");
-  for (const key2 of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
-    if (Object.hasOwn(definition, key2))
-      requireValue(same23(definition[key2], context2[key2]), "BundleNativeHostContextMismatch", key2);
-  requireValue(same23(logicalGraph(definition), logical.Workflow.definitionJson), "BundleNativeGraphMismatch", "graph");
-  for (const key2 of ["flowPage", "iconURL", "lineType", "graphzoom"])
-    if (definition[key2] !== void 0)
-      requireValue(same23(definition[key2], list_workflow_native_codec_generated_default.rootTemplate[key2]), "BundleNativeEnvelopeUnsupported", key2);
-  if (definition.graphposition !== void 0) {
-    const position = exact(definition.graphposition, ["x", "y", "width", "height"], [], "graphposition");
-    requireValue(Object.values(position).every((value) => typeof value === "number" && Number.isFinite(value)), "BundleNativeEnvelopeUnsupported", "graphposition");
-    const { x, y, width, height } = position;
-    requireValue(width > 0 && height > 0, "BundleNativeViewportInvalid", "graphposition");
-    for (const node of logical.Workflow.definitionJson.childshapes)
-      if (node.stencil.id !== "SequenceFlow")
-        requireValue(node.position && node.position.x >= x && node.position.y >= y && node.position.x + listWorkflowInitialLayout.eventDiameter <= x + width && node.position.y + listWorkflowInitialLayout.eventDiameter <= y + height, "BundleNativeEventOutsideViewport", node.id);
+function assignmentExpressionErrors(path, value, assignments) {
+  const match = /^(.*)\.(value|title)$/u.exec(path);
+  const assignment = match && assignments.get(match[1]);
+  if (!assignment)
+    return void 0;
+  const dynamic = ["expression", "positionorgexpr", "positionlocexpr"].includes(String(assignment.method));
+  if (!dynamic)
+    return /[<>]/u.test(value) ? ["Fixed assignee value and title must be plain text."] : [];
+  if (match[2] === "value")
+    return void 0;
+  const expression = scalarText(assignment.value);
+  if (assignment.type === "user")
+    return value === "User: ".concat(expression) ? [] : ["User assignment title must match the applied expression."];
+  const suffix = " By ".concat(assignment.method === "positionorgexpr" ? "department" : "location", " ").concat(expression);
+  const stem = value.slice(0, -suffix.length);
+  return value.endsWith(suffix) && /^Job position: [^<>]+$/iu.test(stem) ? [] : ["Position assignment title must match the applied expression and position."];
+}
+function isAutomaticTaskOutcome(node, path) {
+  const match = /^notifyrules\[(\d+)\]\.content$/u.exec(path);
+  return !!match && rows(node.properties.notifyrules)[Number(match[1])]?.actiontype === "0";
+}
+function listActionErrors(node) {
+  if (node.stencil.id !== "ContentList")
+    return [];
+  const { type: type3, listdatas, wheres } = node.properties;
+  const errors = [];
+  if ((type3 === "add" || type3 === "edit") && !rows(listdatas).length)
+    errors.push("ContentList '".concat(type3, "' requires at least one listdatas field assignment."));
+  if (type3 === "add" && rows(listdatas).some(function(field) {
+    return field.Per !== "0";
+  }))
+    errors.push("ContentList 'add' must use Per '0' for every field assignment.");
+  if ((type3 === "edit" || type3 === "remove") && !rows(wheres).length)
+    errors.push("ContentList '".concat(type3, "' requires a nonempty wheres filter."));
+  return errors;
+}
+function sourceOutcomeErrors(node, source3) {
+  if (node.stencil.id !== "SequenceFlow")
+    return [];
+  const errors = [];
+  for (const [index, condition] of rows(node.properties.conditioninfo).entries()) {
+    if (typeof condition.left !== "string")
+      continue;
+    const left = parseStandaloneWorkflowFlowHtml(condition.left);
+    if (!left || !left.some(function(item) {
+      return obj(item).type === "task" && obj(item).prop === "Outcome";
+    }))
+      continue;
+    const taskType = source3?.properties.tasktype ?? source3?.properties["tasktype "];
+    const expected = taskType === "approve" ? ["Approved", "Rejected"] : taskType === "complete" ? ["Completed"] : [];
+    const sourceName = source3?.properties.name;
+    const label2 = typeof sourceName === "string" ? sourceName.trim() : source3?.stencil.id;
+    const right = typeof condition.right === "string" ? parseStandaloneWorkflowFlowHtml(condition.right) : void 0;
+    const outcome = right?.length === 1 ? scalarText(obj(right[0]).value) : "";
+    const sourceKnown = source3 && actionTypes.task.includes(source3.stencil.id);
+    if (!sourceKnown || condition.op !== "s.=" || condition.group !== "string" || !expected.includes(outcome) || condition.left !== serializeWorkflowExpression([{ type: "task", param: { defid: source3.id }, prop: "Outcome", label: "".concat(label2, ":Outcome") }]) || condition.right !== serializeWorkflowExpression([{ value: outcome, label: "Task outcome:".concat(outcome) }]))
+      errors.push("conditioninfo[".concat(index, "] must compare the source task's Outcome to a compatible task outcome constant."));
   }
+  return errors;
 }
-function requireSubmitRoot(definition) {
-  for (const key2 of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
-    requireValue(!Object.hasOwn(definition, key2), "BundleNativeReadContextInRequest", key2);
+function directConditionErrors(node, context2) {
+  if (node.stencil.id !== "SequenceFlow")
+    return [];
+  const errors = [];
+  for (const [index, condition] of rows(node.properties.conditioninfo).entries()) {
+    const left = obj(condition.left), ref = obj(left.value);
+    if (left.type === 1 && (ref.exprType !== "variable" || !context2.workflow.variables.basic.some(function(variable) {
+      return variable.id === ref.id && variable.type === ref.valueType;
+    })))
+      errors.push("conditioninfo[".concat(index, "].left must use a confirmed variable id and valueType for a direct Approval Workflow reference."));
+  }
+  return errors;
 }
-function validateNativeListWorkflowDefinition(definition, logical, target2, fields, hostReads, publication2, resources) {
-  requireSubmitRoot(definition);
-  validateListWorkflowBundle(logical, target2, fields, resources);
-  validateNativeEnvelope(definition, logical, target2, fields, hostReads, publication2);
+var referenceMembers = /* @__PURE__ */ new Set(["type", "param", "prop", "label"]);
+function unverifiedExpressionReferences(segments, catalog, nodes, context2, isUserAssignee) {
+  const possible = [
+    ...catalog.sources.map(function(entry) {
+      return { entry, schema: void 0 };
+    }),
+    ...Object.entries(catalog.derivedPropertySchemas).flatMap(function([schema, entries]) {
+      return entries.map(function(entry) {
+        return { entry, schema };
+      });
+    })
+  ];
+  const groupTemplate = isUserAssignee && segments.length === 1 ? catalog.sources.find(function(entry) {
+    return entry.path === "UserGroup.AllUsers";
+  }) : void 0;
+  const groupLabelSuffix = scalarText(groupTemplate?.template.label).match(/^\{\{refName\}\}(.+)$/u)?.[1];
+  function prove(reference2, nested = false) {
+    const type3 = String(reference2.type), param = obj(reference2.param);
+    const source3 = typeof param.defid === "string" ? nodes.get(param.defid) : void 0;
+    const sourceName = source3 && Object.hasOwn(actionTypes, type3) && actionTypes[type3].includes(source3.stencil.id) ? scalarText(source3.properties.name).trim() : "";
+    const variable = type3 === "variable" && context2.workflow.variables.basic.find(function(item) {
+      return item.id === param.id;
+    });
+    const labelText = scalarText(reference2.label);
+    const hasGroupLabelSuffix = !!groupLabelSuffix && labelText.endsWith(groupLabelSuffix);
+    const groupName = !nested && type3 === "usergroup" && groupTemplate ? (hasGroupLabelSuffix ? labelText.slice(0, -groupLabelSuffix.length) : labelText).trim() : "";
+    const rootEvidence = [];
+    const match = function(template, actual) {
+      if (template === "{{rootReference}}") {
+        const proved = record(actual) && prove(actual, true);
+        if (!proved)
+          return false;
+        rootEvidence.push(proved);
+        return true;
+      }
+      if (template === "{{defid}}")
+        return !!sourceName && actual === param.defid;
+      if (template === "{{id}}")
+        return groupName ? typeof actual === "string" && /^[0-9]*[1-9][0-9]*$/u.test(actual) : !!variable && actual === variable.id;
+      if (!record(template))
+        return template === actual;
+      return record(actual) && Object.keys(template).length === Object.keys(actual).length && Object.entries(template).every(function([key, value]) {
+        return match(value, actual[key]);
+      });
+    };
+    for (const { entry, schema } of possible) {
+      if (entry.template.type !== reference2.type)
+        continue;
+      if (groupName && entry !== groupTemplate)
+        continue;
+      rootEvidence.length = 0;
+      const templateWire = Object.fromEntries(Object.entries(entry.template).filter(function([name]) {
+        return referenceMembers.has(name) && name !== "label";
+      }));
+      const referenceWire = Object.fromEntries(Object.entries(reference2).filter(function([name]) {
+        return name !== "label";
+      }));
+      if (!match(templateWire, referenceWire) || schema !== void 0 && (!rootEvidence.length || rootEvidence.some(function(root) {
+        return root.derives !== schema;
+      })))
+        continue;
+      const refName = groupName || rootEvidence[0]?.label || sourceName || (variable ? variable.name.replace(/^Workflow Variables:/u, "") : "");
+      const label2 = groupName && !hasGroupLabelSuffix ? groupName : scalarText(entry.template.label).replaceAll("{{refName}}", function() {
+        return refName;
+      });
+      if (!label2 || label2.includes("{{") || !nested && reference2.label !== label2)
+        continue;
+      const derives = entry.derivedPropertySchema ?? (variable && Object.hasOwn(entitySchemas, variable.type) ? entitySchemas[variable.type] : void 0);
+      return { label: label2, ...derives ? { derives } : {} };
+    }
+    return void 0;
+  }
+  return segments.filter(function(reference2) {
+    return Object.hasOwn(reference2, "type") && reference2.type !== "text" && !prove(reference2);
+  }).map(function(reference2) {
+    return "Expression '".concat(scalarText(reference2.label), "' does not match the Workflow Context or an authorized Expression template.");
+  });
 }
-function nativeCandidate(operation4, logical, definition, bundle, baseline, parent) {
-  const Mode = operation4 === "Create" ? "Create" : "Update";
-  const request = {
-    applicationId: logical.target.applicationId,
-    listId: logical.target.listId,
-    kind: "WorkflowBundle",
-    input: { Mode, ObjectId: logical.target.objectId, Definition: { WorkflowBundle: bundle } }
+var same20 = function(a, b) {
+  assertJson(a);
+  assertJson(b);
+  return canonicalJson(a) === canonicalJson(b);
+};
+function preservesExpressionContext(before, after, nodes) {
+  function retained3(old, current, matches = same20) {
+    const byId = new Map(current.map(function(item) {
+      return [item.id, item];
+    }));
+    return old.every(function(item) {
+      const next = byId.get(item.id);
+      return next !== void 0 && matches(item, next);
+    });
+  }
+  const a = before.variables, b = after.variables;
+  return retained3(a.basic, b.basic) && retained3(a.filter, b.filter) && retained3(a.tempVars, b.tempVars) && retained3(a.listref, b.listref, function({ fields, ...list }, { fields: next, ...updated }) {
+    return same20(list, updated) && retained3(fields, next);
+  }) && workflowGraphElements(before.childshapes).every(function(node) {
+    const next = nodes.get(node.id);
+    return next?.stencil.id === node.stencil.id && next.properties.name === node.properties.name;
+  });
+}
+function createStandaloneWorkflowNodeValidation(expressions = [], baseline) {
+  const originals = new Map(workflowGraphElements(baseline?.childshapes ?? []).map(function(node) {
+    return [node.id, node];
+  }));
+  const emailExpressions = structuredClone(expressions);
+  return {
+    validateNodeArtifacts(body, context2, sources) {
+      const nodes = workflowGraphElements(body.childshapes), nodeById = new Map(nodes.map(function(node) {
+        return [node.id, node];
+      }));
+      const reuse = baseline && preservesExpressionContext(baseline, body, nodeById);
+      const contracts2 = new WorkflowNodeContracts(sources.resources), errors = [];
+      const topLevel = new Set(body.childshapes.map(function(node) {
+        return node.id;
+      }));
+      const variables = body.variables;
+      assertJson(variables);
+      const frames = [{ kind: "workflow", data: { WorkflowType: body.workflowType, Variables: variables } }, {
+        kind: "workflow.node.references",
+        data: { Nodes: nodes.map(function(node) {
+          return { Id: node.id, Name: scalarText(node.properties.name), Type: node.stencil.id };
+        }) }
+      }];
+      let formula;
+      let expressionValidator;
+      const expressionResources = sources.resources.filter(function(resource) {
+        return WORKFLOW_EXPRESSION_RESOURCES.some(function([path]) {
+          return path === resource.relativePath;
+        });
+      });
+      const expressionCatalogs = /* @__PURE__ */ new Map();
+      const usedEmailExpressions = /* @__PURE__ */ new Set();
+      for (const node of nodes) {
+        const original = reuse && originals.get(node.id);
+        const unchanged = function(path, value) {
+          if (!original || original.properties.isenabledemail !== node.properties.isenabledemail || isAutomaticTaskOutcome(original, value.path))
+            return false;
+          return workflowPathValues(original.properties, path).some(function(item) {
+            return item.path === value.path && item.value === value.value;
+          });
+        };
+        const contract3 = contracts2.get(node.stencil.id), alias = context2.state.aliasesById[node.id] ?? node.id;
+        const add = function(issues, path) {
+          return errors.push(...issues.map(function(issue3) {
+            return "Element '".concat(alias, "'").concat(path ? " ".concat(path) : "", ": ").concat(issue3);
+          }));
+        };
+        if (!topLevel.has(node.id)) {
+          const properties3 = contracts2.evaluate(node.stencil.id, node.properties);
+          add(properties3.errors);
+          add(properties3.emptyFormulaPaths.map(function(path) {
+            return "Formula path '".concat(path, "' must be populated.");
+          }));
+          errors.push(...workflowNodeSemanticErrors(node, contract3, alias, context2.workflow));
+          add(delayErrors(node));
+        }
+        add(workflowDocumentReferenceErrors(node.stencil.id, node.properties, ""));
+        add(listActionErrors(node));
+        add(sourceOutcomeErrors(node, node.source && nodeById.get(node.source.id)));
+        add(directConditionErrors(node, context2));
+        const assignments = expressionPaths(node);
+        const expressionFrames = [frames[0], { kind: "workflow.node.expression-owner", data: { Type: node.stencil.id } }];
+        const properties2 = Object.values(contract3.properties);
+        const verifyReferences = function(segments, isUserAssignee = false) {
+          let catalog = expressionCatalogs.get(node.stencil.id);
+          if (!catalog) {
+            catalog = buildWorkflowExpressionCatalog(expressionResources, "workflow", node.stencil.id);
+            expressionCatalogs.set(node.stencil.id, catalog);
+          }
+          return unverifiedExpressionReferences(segments, catalog, nodeById, context2, isUserAssignee);
+        };
+        for (const path of new Set(properties2.flatMap(function(property) {
+          return property.formulaPaths;
+        }))) {
+          for (const value of workflowPathValues(node.properties, path)) {
+            if (!Array.isArray(value.value) || !value.value.length)
+              continue;
+            formula ??= formulaValidator(sources.resources);
+            add(formula.validator.validate(value.value, frames, { loadedFunctions: formula.loadedFunctions, intent: "" }).map(function(issue3) {
+              return issue3.message;
+            }), value.path);
+          }
+        }
+        for (const path of new Set(properties2.flatMap(function(property) {
+          return property.flowExpressionPaths;
+        }))) {
+          for (const value of workflowPathValues(node.properties, path)) {
+            if (typeof value.value !== "string" || !value.value.length)
+              continue;
+            const assignmentErrors = assignmentExpressionErrors(value.path, value.value, assignments);
+            if (assignmentErrors) {
+              add(assignmentErrors, value.path);
+              continue;
+            }
+            if (isAutomaticTaskOutcome(node, value.path))
+              continue;
+            const segments = parseStandaloneWorkflowFlowHtml(value.value);
+            if (!segments && ["to", "cc", "subject"].includes(path) && contract3.properties.html?.emailExpressionPaths.length && unchanged(path, value))
+              continue;
+            if (!segments) {
+              add(["Expected a canonical Workflow Expression."], value.path);
+              continue;
+            }
+            expressionValidator ??= new WorkflowExpressionSubmitValidator(expressionResources);
+            const evaluated = expressionValidator.evaluate(segments, "flow", { expressionMode: "flow" }, expressionFrames);
+            if (!evaluated.accepted)
+              add(evaluated.issues.map(function(issue3) {
+                return issue3.message;
+              }), value.path);
+            const assignment = value.path.endsWith(".value") ? assignments.get(value.path.slice(0, -".value".length)) : void 0;
+            const isUserAssignee = assignment?.type === "user" && assignment.method === "expression";
+            add(verifyReferences(rows(segments), isUserAssignee), value.path);
+          }
+        }
+        for (const path of new Set(properties2.flatMap(function(property) {
+          return property.emailExpressionPaths;
+        }))) {
+          for (const value of workflowPathValues(node.properties, path)) {
+            if (typeof value.value !== "string" || !value.value.length || isAutomaticTaskOutcome(node, value.path))
+              continue;
+            const matches = emailExpressions.filter(function(input3) {
+              return input3.nodeId === node.id && input3.path === value.path;
+            });
+            if (!matches.length && unchanged(path, value))
+              continue;
+            if (matches.length !== 1) {
+              add(["Email Expression requires exactly one submitted structured expression for this target."], value.path);
+              continue;
+            }
+            const input2 = matches[0];
+            usedEmailExpressions.add(input2);
+            expressionValidator ??= new WorkflowExpressionSubmitValidator(expressionResources);
+            const evaluated = expressionValidator.evaluate(input2.segments, "email", { expressionMode: "email" }, expressionFrames);
+            if (!evaluated.accepted)
+              add(evaluated.issues.map(function(issue3) {
+                return issue3.message;
+              }), value.path);
+            else if (evaluated.html !== value.value)
+              add(["Email Expression HTML does not match the validated segments."], value.path);
+            add(verifyReferences(Array.isArray(input2.segments) ? rows(input2.segments) : enumerateWorkflowEmailReferences(input2.segments)), value.path);
+          }
+        }
+      }
+      for (const expression of emailExpressions.filter(function(input2) {
+        return !usedEmailExpressions.has(input2);
+      }))
+        errors.push("Email Expression target '".concat(expression.nodeId, ":").concat(expression.path, "' was not found."));
+      return errors;
+    },
+    validateDelaySpecificTarget: delayErrors
   };
-  const schema = Mode === "Create" ? native_bundle_generated_default.createOperation.InputSchema : native_bundle_generated_default.updateOperation.InputSchema;
-  const projected = structuredClone(request), b = projected.input.Definition.WorkflowBundle;
-  for (const t of b.Triggers) {
-    if (t.From == null)
-      t.From = "";
-    delete t.Receiver;
+}
+var standaloneWorkflowNodeValidation = createStandaloneWorkflowNodeValidation();
+
+// dist/runtime/workflow-node-run-evidence.js
+var ownedWorkflowNodeHosts = /* @__PURE__ */ new WeakSet();
+var validatedWorkflowNodeMaterials = /* @__PURE__ */ new WeakMap();
+
+// dist/runtime/workflow-node-context.js
+var retained = /* @__PURE__ */ new WeakMap();
+var validatedRuns = /* @__PURE__ */ new WeakMap();
+var json11 = function(value) {
+  assertJson(value);
+  return value;
+};
+var same21 = function(left, right) {
+  return canonicalJson(json11(left)) === canonicalJson(json11(right));
+};
+function hasOwnedWorkflowNodeRunValidation(host) {
+  return host !== void 0 && ownedWorkflowNodeHosts.has(host);
+}
+function workflowNodeRunValidation(capability2, legacy) {
+  const resources = capability2 && validatedRuns.get(capability2);
+  if (!capability2 || !resources)
+    return legacy;
+  const { graph, context: context2 } = required(capability2).material;
+  return {
+    validateNodeArtifacts: function(body, candidateContext, sources) {
+      return same21(body.childshapes, graph.nodes) && same21(candidateContext, context2) && same21(sources.resources, resources) ? [] : ["Original node run validation does not match the graph, context or resources."];
+    },
+    validateDelaySpecificTarget: function(node) {
+      return graph.nodes.some(function(original) {
+        return same21(original, node);
+      }) ? [] : ["Delay node is not part of the validated node run."];
+    }
+  };
+}
+function checkedIdentity(identity2) {
+  exact(identity2, ["environment", "host", "endpoint", "connectionIdentity", "tenantId", "planId", "nodeRunId", "principalId", "target"], [], "nodeContextIdentity");
+  requireValue(["uat", "production"].includes(identity2.environment) && ["codex", "claude", "workbuddy", "product"].includes(identity2.host), "WorkflowNodeContextIdentityMismatch", "host/environment");
+  text(identity2.endpoint, "endpoint");
+  text(identity2.connectionIdentity, "connectionIdentity");
+  int64(identity2.tenantId);
+  int64(identity2.planId);
+  int64(identity2.nodeRunId);
+  int64(identity2.principalId);
+  const target2 = exact(identity2.target, ["applicationId", "workflowId", "key", "workflowType"], [], "nodeContextTarget");
+  int64(target2.applicationId);
+  int64(target2.workflowId);
+  text(target2.key, "target.key");
+  requireValue(target2.workflowType === 2, "WorkflowNodeContextIdentityMismatch", "workflowType");
+}
+function checkedSource(source3) {
+  const values = exact(source3, ["hostId", "runtimeIdentity", "sourceIdentity"], [], "sourceHostIdentity");
+  for (const value of Object.values(values))
+    text(value, "sourceHostIdentity");
+}
+function service(value) {
+  requireValue(value && typeof value.capture === "function" && typeof value.restore === "function", "WorkflowNodeContextHostUnavailable", "trustedHostService");
+  return value;
+}
+function issue(material2, identity2, source3, original) {
+  assertJson(material2);
+  exact(material2, ["identity", "sourceHostIdentity", "resourceRelease", "nodeAgentBinding", "context", "graph", "hostProof"], [], "nodeContextMaterial");
+  checkedIdentity(material2.identity);
+  checkedSource(material2.sourceHostIdentity);
+  assertResourceReleaseIdentity(material2.resourceRelease);
+  exact(material2.nodeAgentBinding, ["agentType", "sourcePath", "sourceHash", "snapshotId", "allowedScopes"], [], "nodeAgentBinding");
+  requireValue(material2.nodeAgentBinding.agentType === "WorkflowNodeAgent" && material2.nodeAgentBinding.sourcePath === "agents/workflow-agent/node-agent/definition.json", "WorkflowNodeContextResourceMismatch", "nodeAgentBinding");
+  sha256(material2.nodeAgentBinding.sourceHash);
+  sha256(material2.nodeAgentBinding.snapshotId);
+  normalizedScopes(material2.nodeAgentBinding.allowedScopes);
+  requireValue(same21(material2.identity, identity2) && same21(material2.sourceHostIdentity, source3), "WorkflowNodeContextIdentityMismatch", "material");
+  const proof = exact(material2.hostProof, ["format", "encoding", "content", "contentHash"], [], "hostProof");
+  text(proof.format, "hostProof.format");
+  text(proof.content, "hostProof.content");
+  sha256(proof.contentHash);
+  requireValue(proof.encoding === "base64" && typeof proof.content === "string", "WorkflowNodeContextProofInvalid", "hostProof.encoding");
+  const bytes = Buffer.from(proof.content, "base64");
+  requireValue(bytes.toString("base64") === proof.content, "WorkflowNodeContextProofInvalid", "hostProof.content");
+  requireValue(createHash3("sha256").update(bytes).digest("hex") === proof.contentHash, "WorkflowNodeContextProofInvalid", "hostProof.contentHash");
+  exact(material2.graph, ["nodes"], [], "nodeContextGraph");
+  requireValue(Array.isArray(material2.graph.nodes), "WorkflowNodeContextInvalid", "graph.nodes");
+  const body = { kind: "WorkflowNodeContextSnapshot", formatVersion: "1.0", material: structuredClone(material2) };
+  const snapshot = deepFreeze({ ...body, snapshotHash: contentHash(json11(body)) });
+  if (original)
+    requireValue(same21(snapshot, original), "WorkflowNodeContextRestorationMismatch", "snapshot");
+  return retain(snapshot, validatedWorkflowNodeMaterials.get(material2));
+}
+function retain(snapshot, resources) {
+  const capability2 = Object.freeze({});
+  retained.set(capability2, snapshot);
+  if (resources)
+    validatedRuns.set(capability2, resources);
+  return capability2;
+}
+function finalizeStandaloneWorkflowNodes(identity2, body, source3, emailExpressions = [], original, baseline) {
+  const nodeAgentBinding = source3.builderBindings.find(function(binding) {
+    return binding.agentType === "WorkflowNodeAgent";
+  });
+  requireValue(nodeAgentBinding, "WorkflowBuilderSnapshotRequired", "WorkflowNodeAgent");
+  requireValue(Array.isArray(emailExpressions), "WorkflowExpressionArtifactInvalid", "emailExpressions");
+  for (const expression of emailExpressions) {
+    exact(expression, ["nodeId", "path", "segments"], [], "emailExpression");
+    text(expression.nodeId, "nodeId");
+    text(expression.path, "path");
+    assertJson(expression.segments);
   }
-  validateWorkflowBundleCarrier(projected, logical.target, Mode, schema, baseline ?? void 0);
-  requireValue(bundle.Workflow.Deployed === false, "BundleSaveOnlyRequired", "Deployed");
-  int64(bundle.Workflow.DefResourceID, "DefResourceID");
-  requireValue(![
-    logical.target.applicationId,
-    logical.target.listId,
-    logical.target.objectId,
-    logical.target.workflowId,
-    ...bundle.Triggers.map((t) => t.ID)
-  ].includes(bundle.Workflow.DefResourceID), "BundleNativeIdentity", "DefResourceID");
-  if (parent)
-    checkListWorkflowSavedParent(parent, logical.target, baseline);
-  else
-    unknownGuard(logical.target, bundle, bundle.Workflow.DefResourceID);
+  const context2 = createWorkflowDefinitionValidationContext(body, source3);
+  validateFinalizedApprovalDefinition(body, source3, context2, createStandaloneWorkflowNodeValidation(emailExpressions, baseline));
+  const snapshot = {
+    kind: "StandaloneWorkflowNodeSnapshot",
+    formatVersion: "1.0",
+    material: {
+      identity: identity2,
+      resourceRelease: source3.release,
+      nodeAgentBinding,
+      context: context2,
+      graph: { nodes: json11(body.childshapes) },
+      ...emailExpressions.length ? { emailExpressions } : {}
+    }
+  };
+  const fixed = deepFreeze(structuredClone({ ...snapshot, snapshotHash: contentHash(json11(snapshot)) }));
+  requireValue(!original || same21(original, fixed), "WorkflowNodeContextRestorationMismatch", "standaloneSnapshot");
+  return retain(fixed, source3.resources);
+}
+async function captureWorkflowNodeContext(host, identity2, signal) {
+  signal?.throwIfAborted();
+  const source3 = service(host), fixed = deepFreeze(structuredClone(identity2));
+  checkedIdentity(fixed);
+  checkedSource(source3.sourceHostIdentity);
+  const hostIdentity = deepFreeze(structuredClone(source3.sourceHostIdentity));
+  const material2 = await source3.capture(fixed, signal);
+  signal?.throwIfAborted();
+  return issue(material2, fixed, hostIdentity);
+}
+async function restoreWorkflowNodeContext(host, identity2, snapshot, signal) {
+  signal?.throwIfAborted();
+  const source3 = service(host), fixed = deepFreeze(structuredClone({ identity: identity2, snapshot }));
+  checkedIdentity(fixed.identity);
+  checkedSource(source3.sourceHostIdentity);
+  exact(fixed.snapshot, ["kind", "formatVersion", "material", "snapshotHash"], [], "nodeContextSnapshot");
+  requireValue(fixed.snapshot.kind === "WorkflowNodeContextSnapshot" && fixed.snapshot.formatVersion === "1.0", "WorkflowNodeContextInvalid", "snapshot");
+  sha256(fixed.snapshot.snapshotHash);
+  requireValue(same21(object(fixed.snapshot.material, "snapshot.material").identity, fixed.identity), "WorkflowNodeContextIdentityMismatch", "snapshot.identity");
+  const hostIdentity = deepFreeze(structuredClone(source3.sourceHostIdentity));
+  const material2 = await source3.restore(fixed.snapshot, signal);
+  signal?.throwIfAborted();
+  return issue(material2, fixed.identity, hostIdentity, fixed.snapshot);
+}
+function required(capability2) {
+  const value = capability2 && retained.get(capability2);
+  requireValue(value, "WorkflowNodeContextCapabilityRequired", "nodeContext");
+  return value;
+}
+function workflowNodeContextSnapshot(capability2) {
+  return deepFreeze(structuredClone(required(capability2)));
+}
+function workflowNodeFinalizedContext(capability2) {
+  return deepFreeze(structuredClone(required(capability2).material.context));
+}
+function assertWorkflowNodeContextDefinition(capability2, target2, nodes) {
+  const snapshot = required(capability2);
+  requireValue(same21(snapshot.material.identity.target, target2) && same21(snapshot.material.graph.nodes, nodes), "WorkflowNodeContextDefinitionMismatch", "target/graph");
+}
+function assertWorkflowNodeContextResourceSource(capability2, release, nodeAgentBinding) {
+  const material2 = required(capability2).material;
+  requireValue(same21(material2.resourceRelease, release) && same21(material2.nodeAgentBinding, nodeAgentBinding), "WorkflowNodeContextResourceMismatch", "release/nodeAgentBinding");
+}
+
+// dist/contracts/native-workflow.generated.js
+var pins6 = {
+  "adapterBinding": "codex-native-workflow-v1",
+  "capturedAt": "2026-11-06",
+  "contract": {
+    "PayloadProperty": "detail",
+    "PayloadType": "ProcessFormInfo",
+    "Schema": {
+      "Properties": {
+        "AppID": {
+          "Format": "Int32",
+          "Type": "number"
+        },
+        "Category": {
+          "Format": "String",
+          "Type": "string"
+        },
+        "DefResource": {
+          "ContentEncoding": "base64",
+          "ContentMediaType": "application/octet-stream",
+          "Description": "Base64-encoded Brotli definition. Use 'utils_compress_resource' to create it and 'utils_decompress_resource' to read it.",
+          "Format": "byte",
+          "Type": "string"
+        },
+        "DefResourceID": {
+          "Format": "Int64",
+          "Type": "string"
+        },
+        "Deployed": {
+          "Type": "boolean"
+        },
+        "DeployedDefID": {
+          "Format": "Int64",
+          "Type": "string"
+        },
+        "Description": {
+          "Format": "String",
+          "Type": "string"
+        },
+        "Ext": {
+          "Format": "String",
+          "Type": "string"
+        },
+        "IsItemPerm": {
+          "Type": "boolean"
+        },
+        "Key": {
+          "Description": "Process form key containing 1–200 letters, digits, underscores, or hyphens; pattern: [a-zA-Z0-9_-]{1,200}.",
+          "Format": "String",
+          "Type": "string"
+        },
+        "ListID": {
+          "Format": "Int64",
+          "Type": "string"
+        },
+        "Name": {
+          "Format": "String",
+          "Type": "string"
+        },
+        "NoRule": {
+          "Properties": {
+            "AutoIncrement": {
+              "Format": "Int32",
+              "Type": "number"
+            },
+            "CustomLength": {
+              "Format": "Int32",
+              "Type": "number"
+            },
+            "Prefix": {
+              "Format": "String",
+              "Type": "string"
+            },
+            "StartIndex": {
+              "Format": "Int32",
+              "Type": "number"
+            }
+          },
+          "Type": "object"
+        },
+        "Perms": {
+          "Items": {
+            "Properties": {
+              "Perm": {
+                "Description": "Permission flags: 1 = Read, 2 = Write, 4 = Manage.",
+                "Format": "Int32",
+                "Type": "number"
+              },
+              "PermObjID": {
+                "Description": "ID of the permission subject identified by PermType.",
+                "Format": "Int64",
+                "Type": "string"
+              },
+              "PermType": {
+                "Description": "Permission subject type: 1 = User, 2 = Organization, 3 = Group.",
+                "Format": "Int32",
+                "Type": "number"
+              }
+            },
+            "Type": "object"
+          },
+          "Type": "array"
+        },
+        "ProcModelID": {
+          "Description": "ID generated using the Snowflake algorithm.",
+          "Format": "Int64",
+          "Type": "string"
+        },
+        "Settings": {
+          "Format": "String",
+          "Type": "string"
+        },
+        "Status": {
+          "Format": "Int32",
+          "Type": "number"
+        },
+        "WorkflowType": {
+          "Description": "Workflow type: 0 = manual adjustment, 1 = list workflow, 2 = approval workflow, 3 = scheduled workflow.",
+          "Format": "Int32",
+          "Type": "number"
+        }
+      },
+      "Type": "object"
+    },
+    "Type": "ApprovalForm"
+  },
+  "contractHash": "4cf1a0cb094cc3f3cb595eb0376ca680e43ac1c82a2072429f7da85689ca7ea4",
+  "endpoint": "disabled:test-endpoint",
+  "formatVersion": "1.0",
+  "resourceHashes": {
+    "samples/control/input/default.json": "e292308680ccdc0549a90656e9ca2f687435ece22c000051f515eb3843e0a80f",
+    "samples/workflow/form/default.json": "03b38277e4d3891d20ed4922f30637db41a21c1c3b1fc8fc8011283fa3be3f84",
+    "samples/workflow/node/EndNoneEvent/without-email.json": "3e2d70df51532e295ff71f06d5ce38310d2bbb7d671f520a8c38f97abcd0d41d",
+    "samples/workflow/node/MultiAssignmentTask/default.json": "0fef3125c123fee45a5815472f31d7c12e23c4f4a2eae29fb4dfd58aa5ce1d09",
+    "samples/workflow/node/MultiAssignmentTask/direct-assignment-approval.json": "97e39fa7f7ddedcab91c52130100a5c2c949e5a12e5215254c8019192ff58b7b",
+    "samples/workflow/node/SequenceFlow/conditional.json": "fc34a14e4ccf3e9c8e150fe595b04cca23a1f1b61337bfd391067c9ebe27c75e",
+    "samples/workflow/node/SequenceFlow/default.json": "5e4bae8f4029e92fc00bfdcb13059860101b3bdee09c8ea37c805e9775b4d34d",
+    "samples/workflow/node/StartNoneEvent/default.json": "7bb310b5a9f9218f63a99bc08cab8bb5a63a5368c0648df81b87d8af4318a179",
+    "schemas/control/input/schema.json": "8a9f4cb03bff47d51cb9bf596b780a72b17b75dc740934e5aadd6c3634ba3a4e",
+    "schemas/workflow/form/schema.json": "5487850e426e760b5cff0a1c40129ee8534cdd592c6a3168e091e0b6a40d5792",
+    "schemas/workflow/node/EndNoneEvent/schema.json": "5de495f60757a1e03b8cfed33f8db9de3626c43ec7ed4c919e6e99fb5a06d16d",
+    "schemas/workflow/node/MultiAssignmentTask/schema.json": "2f82d79bb4a107d08c8f7b88d5b2afa89a15fab057dc4bafc4b352ce9ef8606f",
+    "schemas/workflow/node/SequenceFlow/schema.json": "410123f6dc11d8ae860200d7b307793881c576b8830ead64c5f12879c97cfeba",
+    "schemas/workflow/node/StartNoneEvent/schema.json": "9ac5ff46b9a2377d3c7ad86bd4a6026d9bb3a5d2766a8dd161aba63fe08fa8a7",
+    "schemas/workflow/variables/schema.json": "ccea5f4ee60955f693b00b9a543bfc478e9dbc1bc1277ce83e34b0337978cf7e"
+  },
+  "saveSemantics": {
+    "compressedDefinitionMapping": "unconfirmed",
+    "draftOnlySave": "unconfirmed",
+    "formalIdentity": "unconfirmed",
+    "receiptContract": "Boolean declaration only"
+  },
+  "tools": {
+    "mcp__yeeflow_mcp__appbuilder_component_contract": {
+      "declaration": 'Returns the static JSON payload contract required by appbuilder_component_save for a component type. It does not depend on application data, so it is available when the application has no components.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_contract(args: { componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ PayloadProperty: string | null; PayloadType: string | null; Schema: unknown; Type: string | null; }>>; };\n```',
+      "declarationHash": "5bf64011cb8f07e4979317824ca22098baa3fe00f085aee99e3a0d22be2aae15"
+    },
+    "mcp__yeeflow_mcp__appbuilder_component_get": {
+      "declaration": 'Gets the complete definition of one App Builder component. The response data is a JSON object.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_get(args: { applicationId: string; componentId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: unknown; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
+      "declarationHash": "cfa5fb3a3c5e6239ca8188d6f7b050082e9a4ff7d6c02c8e84dc9f99fd2e61e6"
+    },
+    "mcp__yeeflow_mcp__appbuilder_component_list": {
+      "declaration": 'Lists components in an application for one component type.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_list(args: { applicationId: string; componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService"; }): Promise<CallToolResult<{ Data?: Array<{\n  // Component ID.\n  ID?: string;\n  // Component name.\n  Name?: string | null;\n}> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
+      "declarationHash": "2404f23a112f14d7fa91acc73d487d9fb1b39feeaede65943c2d5534d1ff657d"
+    },
+    "mcp__yeeflow_mcp__appbuilder_component_save": {
+      "declaration": 'Creates or saves an App Builder component. detail must be a JSON object. For creation, first call appbuilder_component_contract to obtain the type contract; it is available even when no component exists. For updates, first call appbuilder_component_get and preserve fields not being changed. When deleteMissing is true, existing data missing from the submitted component is deleted; the default is false.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_component_save(args: {\n  applicationId: string;\n  componentType: "ApprovalForm" | "ScheduleForm" | "Dashboard" | "DataList" | "Document" | "DataReport" | "FormNewReport" | "Knowledge" | "AIAgent" | "Copilot" | "CustomService";\n  deleteMissing?: boolean;\n  // Component definition. Fields must be a non-empty array for DataList, Document, FormNewReport, and DataReport.\n  detail: { [key: string]: unknown; };\n}): Promise<CallToolResult<{ Data?: boolean; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
+      "declarationHash": "59c84c2f73195266bc71b9a458ec762050b3d7a85571ebd980c217fe04f3dc1a"
+    },
+    "mcp__yeeflow_mcp__appbuilder_workflow_key_check": {
+      "declaration": "Checks tenant-wide Workflow key existence after authorizing the requested application. Exists=true means the key is already used, including another application; foreign object details are not returned. Lookup errors never imply availability. This check does not reserve the key or eliminate concurrent save conflicts.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_workflow_key_check(args: { applicationId: string; key: string; }): Promise<CallToolResult<{\n  // Tenant-level conflict check; no foreign application details are returned. A lookup failure never means available.\n  Exists: boolean;\n  Key: string | null;\n}>>; };\n```",
+      "declarationHash": "4e5b55c98b1c474a30a4e43e44661593966c389976a7ece25dd38ec832c5e4b6"
+    },
+    "mcp__yeeflow_mcp__appbuilder_workflow_metadata_get": {
+      "declaration": "Reads saved Workflow identity, persisted WorkflowType, variables, page metadata and whether a published definition exists. Requires application access and matching persisted application ownership. Returns null only after a successful lookup finds no Workflow. Lookup/resource errors are errors, not empty metadata. Published does not mean the current draft is published.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_workflow_metadata_get(args: { applicationId: string; key: string; }): Promise<CallToolResult<{ AppId: number; Forms: Array<{ Id: string | null; Name: string | null; Type: number; }> | null; Key: string | null; ListId: string | null; ListSetId: string | null; Name: string | null; ProcessModelId: string | null; Published: boolean; Variables: unknown; WorkflowType: number; WorkflowTypeName: string | null; }>>; };\n```",
+      "declarationHash": "bd72db6b884597be94eb7301627c5d53a70221e19300a2546376ab7bbb65bd0b"
+    },
+    "mcp__yeeflow_mcp__current_user_get": {
+      "declaration": 'Gets profile information for the authenticated user.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__current_user_get(args: { [key: string]: unknown; }): Promise<CallToolResult<{ Data?: { AccountID?: string; Attrs?: { [key: string]: string; } | null; Created?: string; CreatedBy?: string; Deleted?: boolean; DepartmentID?: string; Email?: string | null; EmployeeNo?: string | null; Extends1?: string | null; Extends2?: string | null; Extends3?: string | null; IsAdmin?: boolean; JobGrade?: number; JobTitle?: string | null; LastLoginTime?: string; LatestHireDate?: string; LineManager?: string; LocationID?: string; Mobile?: string | null; Modified?: string; ModifiedBy?: string; Name?: string | null; OfficeAddress?: string | null; Phone?: string | null; Photo?: string | null; Remark?: string | null; SPAccount?: string | null; ServiceStartDate?: string; Status?: "Enabled" | "Disabled" | "Deleted"; Telephone?: string | null; } | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```',
+      "declarationHash": "df4f2768383cbed26d22305ddbb5ac91d1c95bcf1a8745d3c1893d4cbb776c15"
+    }
+  }
+};
+var native_workflow_generated_default = pins6;
+
+// dist/runtime/workflow-initial-viewport.js
+function approvalWorkflowInitialViewport(nodes) {
+  const cards = nodes.filter(function(node) {
+    return node.stencil.id !== "SequenceFlow";
+  });
+  requireValue(cards.length > 0, "WorkflowLayoutEmpty", "childshapes");
+  const routePoints = nodes.filter(function(node) {
+    return node.stencil.id === "SequenceFlow";
+  }).flatMap(function(node) {
+    return node.vertices ?? [];
+  });
+  for (const point of routePoints)
+    requireValue(Number.isFinite(point.x) && Number.isFinite(point.y), "InvalidWorkflowRoutePoint", "vertices");
+  const boxes = cards.map(function(node) {
+    const position = node.position;
+    requireValue(position !== void 0 && Number.isFinite(position.x) && Number.isFinite(position.y), "InvalidWorkflowPosition", node.stencil.id);
+    const type3 = node.stencil.id;
+    requireValue(nativeWorkflowSupportedStencilTypes.includes(type3), "WorkflowLayoutUnsupportedNode", type3);
+    const gateway = type3 === "InclusiveGateway" || type3 === "Connector";
+    let width = gateway ? nativeWorkflowGatewayWidth : nativeWorkflowDefaultNodeWidth;
+    let height = gateway ? nativeWorkflowGatewayHeight : nativeWorkflowDefaultNodeHeight;
+    if (type3 === "LoopBody") {
+      const size = node.size;
+      requireValue(typeof size?.width === "number" && Number.isFinite(size.width) && size.width > 0 && typeof size.height === "number" && Number.isFinite(size.height) && size.height > 0, "InvalidWorkflowNodeSize", type3);
+      ({ width, height } = size);
+    }
+    return { x: position.x, y: position.y, right: position.x + width, bottom: position.y + height };
+  });
+  const x = Math.min(...boxes.map(function(box) {
+    return box.x;
+  }), ...routePoints.map(function(point) {
+    return point.x;
+  }));
+  const y = Math.min(...boxes.map(function(box) {
+    return box.y;
+  }), ...routePoints.map(function(point) {
+    return point.y;
+  }));
+  return {
+    x: Math.max(90, x + 90),
+    y: Math.max(45, y + 45),
+    width: Math.max(470, Math.max(...boxes.map(function(box) {
+      return box.right;
+    }), ...routePoints.map(function(point) {
+      return point.x;
+    })) - x),
+    height: Math.max(185, Math.max(...boxes.map(function(box) {
+      return box.bottom;
+    }), ...routePoints.map(function(point) {
+      return point.y;
+    })) - y)
+  };
+}
+
+// dist/runtime/workflow-native-codec.js
+deepFreeze(workflow_native_codec_generated_default);
+requireValue(workflow_native_codec_generated_default.marker === WORKFLOW_RESOURCE_MARKER, "WorkflowNativeMarker", "facts.marker");
+var workflowNativeFactsHash = contentHash(workflow_native_codec_generated_default);
+var json12 = function(value) {
+  assertJson(value);
+  return value;
+};
+var equal2 = function(a, b) {
+  return canonicalJson(json12(a)) === canonicalJson(json12(b));
+};
+function publicationAppId(publication2) {
+  requireValue(publication2.kind === "AppPluginPublication" && matchesMcpEndpoint(publication2) && isNativeHost(publication2.host) && Number.isInteger(publication2.parameters.appId) && publication2.parameters.appId > 0 && publication2.parameters.appId <= 999, "WorkflowPublicationMismatch", "publication");
+  return publication2.parameters.appId;
+}
+function compressApprovalWorkflowDefinition(definition, signal) {
+  signal?.throwIfAborted();
+  assertJson(definition);
+  requireValue(definition.workflowType === 2 && definition.graphver === 2, "WorkflowNativeType", "definition");
+  return compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n", signal);
+}
+function decompressApprovalWorkflowDefinition(encoded, signal) {
+  const raw2 = decompressMarkedWorkflowResource(encoded, signal);
+  let parsed;
+  try {
+    parsed = JSON.parse(raw2);
+  } catch {
+    throw new ProtocolError("WorkflowNativeJson", "DefResource");
+  }
+  const definition = object(parsed, "definition");
+  assertJson(definition);
+  requireValue(definition.workflowType === 2 && definition.graphver === 2, "WorkflowNativeType", "definition");
+  signal?.throwIfAborted();
+  return definition;
+}
+function validateNativeApprovalDefinition(definition, target2, _principal, sources, publication2, signal, services) {
+  signal?.throwIfAborted();
+  assertJson(definition);
+  requireValue(definition.workflowType === 2 && definition.graphver === 2 && definition.ProcModelAppID === publicationAppId(publication2) && definition.AppListSetID === target2.applicationId && definition.defkey === target2.key && definition.ProcModelListID === null && definition.ProcModelListSetID === null, "WorkflowNativeIdentity", "definition");
+  for (const key of ["flowPage", "iconURL", "lineType", "graphzoom", "properties"])
+    requireValue(equal2(definition[key], workflow_native_codec_generated_default.rootTemplate[key]), "WorkflowNativeEnvelope", key);
+  const position = exact(definition.graphposition, ["x", "y", "width", "height"], [], "graphposition");
+  requireValue(Object.values(position).every(function(value) {
+    return typeof value === "number" && Number.isFinite(value);
+  }), "WorkflowNativeEnvelope", "graphposition");
+  object(definition.ext, "ext");
+  requireValue(sources.finalizedContext, "WorkflowFinalizedContextRequired", "finalizedContext");
+  validateFinalizedApprovalDefinition(definition, sources, sources.finalizedContext, services);
+  signal?.throwIfAborted();
+}
+function candidate2(operation4, target2, definition, detail, baseline) {
+  validateApprovalComponentCarrier(detail, native_workflow_generated_default.contract.Schema);
+  requireValue(detail.Deployed === false, "WorkflowSaveOnlyRequired", "Deployed");
+  const request = { applicationId: target2.applicationId, componentType: "ApprovalForm", deleteMissing: false, detail };
   return deepFreeze(structuredClone({
-    kind: "NativeListWorkflowCandidate",
+    kind: "NativeApprovalCandidate",
     operation: operation4,
-    logical,
+    target: target2,
     definition,
-    resourceEncoding: decodeListWorkflowDefinition(bundle.Workflow.DefResource).encoding,
     request,
     baseline,
-    requestHash: contentHash(json14(request)),
-    definitionHash: contentHash(json14(definition)),
+    requestHash: contentHash(json12(request)),
+    definitionHash: contentHash(json12(definition)),
     publicationCommand: "SaveOnly",
     formalIdentity: null,
     nativeSubmit: false
   }));
 }
-function fitListGraph(definition, graph) {
-  const positions = graph.childshapes.filter((n) => n.stencil.id !== "SequenceFlow" && n.position).map((n) => n.position);
-  if (!positions.length)
-    return;
-  const viewport = object(definition.graphposition ?? listWorkflowInitialLayout.graphposition, "graphposition");
-  const x = Math.min(Number(viewport.x), ...positions.map((p) => p.x));
-  const y = Math.min(Number(viewport.y), ...positions.map((p) => p.y));
-  const edge = listWorkflowInitialLayout.eventDiameter;
-  definition.graphposition = {
-    x,
-    y,
-    width: Math.max(Number(viewport.x) + Number(viewport.width), ...positions.map((p) => p.x + edge)) - x,
-    height: Math.max(Number(viewport.y) + Number(viewport.height), ...positions.map((p) => p.y + edge)) - y
-  };
-}
-function prepareListWorkflowDefinitionEdit(target2, edit, resources, reads, publication2, published) {
-  const { baseline } = edit;
-  const context2 = hostContext(reads, target2, edit.fields, publication2);
-  const fields = [...edit.fields];
-  const known = new Set(fields.map((item) => item.field.FieldID));
-  for (const field of context2.listFields) {
-    if (!known.has(field.FieldID) && field.ListID === target2.listId)
-      fields.push({ proof: "ListMetadata", field });
-  }
-  exact(baseline, ["Workflow", "Mapping", "Triggers"], [], "baseline");
-  const w = baseline.Workflow;
-  if (published)
-    int64(w.DeployedDefID, "DeployedDefID");
-  requireValue(w.AppID === context2.appId && w.WorkflowType === 1 && w.ListID === target2.listId && w.ProcModelID === target2.workflowId && w.Key === target2.key && typeof w.Deployed === "boolean" && (published ? w.Status === 1 : w.Deployed === false && w.Status === 0 && w.DeployedDefID === "0"), "BundleNativeBaselineScope", "Workflow");
-  const bundle = structuredClone(baseline);
-  const original = projectCarrier(baseline);
-  const next = structuredClone(original);
-  const graph = next.Workflow.definitionJson;
-  const definition = structuredClone(decodeListWorkflowDefinition(w.DefResource).definition);
-  const enriched = list_workflow_native_submit_generated_default.prohibitedResourceRootKeys.some((key2) => Object.hasOwn(definition, key2));
-  if (definition.listInfo != null)
-    requireValue(object(definition.listInfo, "listInfo").ListID === target2.listId, "BundleNativeHostContextMismatch", "listInfo");
-  for (const key2 of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
-    delete definition[key2];
-  requireSubmitRoot(definition);
-  const diff = [];
-  function record3(path, before, after) {
-    requireValue(!same23(before, after), "BundleEditUnchanged", path);
-    diff.push({ path, before: json14(before), after: json14(after) });
-  }
-  if (edit.nodes !== void 0) {
-    record3("/childshapes", graph.childshapes, edit.nodes);
-    graph.childshapes = structuredClone(edit.nodes);
-    definition.childshapes = json14(graph.childshapes);
-    fitListGraph(definition, graph);
-  }
-  if (edit.variables !== void 0) {
-    record3("/variables", graph.variables, edit.variables);
-    graph.variables = structuredClone(edit.variables);
-    definition.variables = json14(graph.variables);
-  }
-  if (edit.pageurls !== void 0) {
-    record3("/pageurls", graph.pageurls, edit.pageurls);
-    graph.pageurls = structuredClone(edit.pageurls);
-    definition.pageurls = json14(graph.pageurls);
-  }
-  if (edit.name !== void 0) {
-    const name = text(edit.name, "name").trim();
-    record3("/Workflow/Name", next.Workflow.Name, name);
-    next.Workflow.Name = bundle.Workflow.Name = name;
-    if (next.Mapping.Title !== name)
-      record3("/Mapping/Title", next.Mapping.Title, name);
-    next.Mapping.Title = bundle.Mapping.Title = name;
-  }
-  if (edit.description !== void 0) {
-    requireValue(typeof edit.description === "string", "InvalidDescription", "description");
-    record3("/Workflow/Description", next.Workflow.Description, edit.description);
-    next.Workflow.Description = next.Mapping.Description = bundle.Workflow.Description = edit.description;
-  }
-  const seen = /* @__PURE__ */ new Set();
-  requireValue(edit.triggerConditions === void 0 || Array.isArray(edit.triggerConditions), "InvalidBundleConditions", "triggerConditions");
-  for (const update of edit.triggerConditions ?? []) {
-    exact(update, ["triggerId", "conditions"], [], "triggerConditions");
-    const index = next.Triggers.findIndex((t) => t.ID === update.triggerId);
-    requireValue(index >= 0 && !seen.has(update.triggerId), "BundleTriggerUpdateUnresolved", "triggerId");
-    seen.add(update.triggerId);
-    const trigger = next.Triggers[index];
-    const conditions = replaceListWorkflowConditions(trigger, target2, fields, update.conditions);
-    record3("/Triggers/" + index + "/Rules/Conditions", trigger.Rules.Conditions, conditions);
-    trigger.Rules.Conditions = conditions;
-    bundle.Triggers[index].Rules = JSON.stringify(trigger.Rules);
-  }
-  requireValue(edit.triggerEdits === void 0 || Array.isArray(edit.triggerEdits), "InvalidBundleTriggers", "triggerEdits");
-  for (const update of edit.triggerEdits ?? []) {
-    const { triggerId, ...patch } = update;
-    const index = next.Triggers.findIndex((t) => t.ID === triggerId);
-    requireValue(index >= 0 && !seen.has(triggerId), "BundleTriggerUpdateUnresolved", "triggerId");
-    seen.add(triggerId);
-    const prior = next.Triggers[index];
-    const revised = editListWorkflowTrigger(prior, fields, patch);
-    record3("/Triggers/" + index, prior, revised);
-    next.Triggers[index] = revised;
-    const native = bundle.Triggers[index];
-    native.Title = revised.Title;
-    native.Status = revised.Status;
-    if (!same23(prior.Rules, revised.Rules)) {
-      const raw2 = object(JSON.parse(native.Rules), "Rules");
-      for (const key2 of ["Conditions", "RunAsUser", "Rules"])
-        if (!same23(prior.Rules[key2] ?? null, revised.Rules[key2] ?? null))
-          raw2[key2] = revised.Rules[key2];
-      native.Rules = JSON.stringify(raw2);
-    }
-  }
-  requireValue(edit.addTriggers === void 0 || Array.isArray(edit.addTriggers), "InvalidBundleTriggers", "addTriggers");
-  for (const spec of edit.addTriggers ?? []) {
-    const added = prepareListWorkflowTrigger(spec, target2, fields);
-    diff.push({ path: "/Triggers/" + next.Triggers.length, after: json14(added) });
-    next.Triggers.push(added);
-    bundle.Triggers.push(encodeWorkflowTriggerCandidate(added));
-  }
-  requireValue(diff.length, "BundleEditUnchanged", "definition");
-  validateListWorkflowBundle(next, target2, fields, resources, original);
-  validateNativeEnvelope(definition, next, target2, fields, reads, publication2);
-  bundle.Workflow.Deployed = false;
-  if (enriched || edit.nodes || edit.variables || edit.pageurls)
-    bundle.Workflow.DefResource = compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n");
-  const logical = {
-    kind: "ListWorkflowBundleCandidate",
-    operation: "Update",
-    target: target2,
-    baseline: original,
-    definition: next,
-    fields,
-    resources,
-    diff
-  };
-  return nativeCandidate("DefinitionEdit", logical, definition, bundle, baseline);
-}
-function prepareNativeListWorkflowCreate(logical, input2, publication2, signal) {
-  signal?.throwIfAborted();
-  exact(input2, ["definitionResourceId", "hostReads"], [], "nativeInput");
-  int64(input2.definitionResourceId);
-  requireValue(logical.operation === "Create" && same23(logical, rebuildListWorkflowBundleCreate(logical)), "BundleNativeCandidateMismatch", "logical");
-  unknownGuard(logical.target, logical.definition, input2.definitionResourceId);
-  const context2 = hostContext(input2.hostReads, logical.target, logical.fields, publication2);
-  const definition = {
-    ...structuredClone(list_workflow_native_codec_generated_default.rootTemplate),
-    ...structuredClone(logical.definition.Workflow.definitionJson),
-    graphposition: { ...listWorkflowInitialLayout.graphposition },
-    ProcModelAppID: context2.appId,
-    ProcModelListID: logical.target.listId,
-    ProcModelListSetID: logical.target.applicationId,
-    AppListSetID: logical.target.applicationId,
-    defkey: logical.target.key
-  };
-  if (logical.creation?.definitionJson)
-    fitListGraph(definition, logical.definition.Workflow.definitionJson);
-  validateNativeListWorkflowDefinition(definition, logical.definition, logical.target, logical.fields, input2.hostReads, publication2, logical.resources);
-  const { Description, ...mapping } = logical.definition.Mapping;
-  requireValue(Description === logical.definition.Workflow.Description, "BundleDescriptionProjectionMismatch", "Description");
-  const bundle = {
-    Workflow: {
-      AppID: context2.appId,
-      ListID: logical.target.listId,
-      ProcModelID: logical.target.workflowId,
-      Key: logical.target.key,
-      Name: logical.definition.Workflow.Name,
-      Description,
-      WorkflowType: 1,
-      DefResourceID: input2.definitionResourceId,
-      Status: list_workflow_native_codec_generated_default.publicationRule.saveOnlyCommand.Status,
-      Deployed: false,
-      DefResource: compressListWorkflowDefinition(definition, signal)
-    },
-    Mapping: { ...mapping, Method: 0 },
-    Triggers: logical.definition.Triggers.map((t) => encodeWorkflowTriggerCandidate(t))
-  };
-  const candidate3 = nativeCandidate("Create", logical, definition, bundle, null);
-  signal?.throwIfAborted();
-  return candidate3;
-}
-function prepareNativeListWorkflowTitleUpdate(logical, input2, publication2, signal) {
-  signal?.throwIfAborted();
-  exact(input2, ["baseline", "hostReads"], [], "nativeInput");
-  const projected = projectNativeListWorkflowBaseline(input2.baseline, logical.target, logical.fields, input2.hostReads, publication2);
-  requireValue(logical.operation === "Update" && same23(logical.baseline, projected) && logical.diff.length === 1 && /^\/Triggers\/(?:0|[1-9]\d*)\/Title$/.test(logical.diff[0].path), "BundleNativeUpdateOutsideScope", "baseline/diff");
-  const index = Number(logical.diff[0].path.split("/")[2]), original = input2.baseline.Triggers[index];
-  requireValue(original && Number.isSafeInteger(index) && typeof logical.diff[0].after === "string", "BundleNativeUpdateOutsideScope", "index/Title");
-  requireValue(same23(logical, prepareListWorkflowBundleUpdate(logical.target, projected, logical.fields, logical.resources, original.ID, logical.diff[0].after)), "BundleNativeCandidateMismatch", "logical");
-  const readDefinition = decodeListWorkflowDefinition(input2.baseline.Workflow.DefResource).definition;
-  const definition = structuredClone(readDefinition);
-  for (const key2 of list_workflow_native_submit_generated_default.prohibitedResourceRootKeys)
-    delete definition[key2];
-  validateNativeListWorkflowDefinition(definition, projected, logical.target, logical.fields, input2.hostReads, publication2, logical.resources);
-  const bundle = structuredClone(input2.baseline);
-  if (list_workflow_native_submit_generated_default.prohibitedResourceRootKeys.some((key2) => Object.hasOwn(readDefinition, key2)))
-    bundle.Workflow.DefResource = compressMarkedWorkflowResource(JSON.stringify(definition, null, 2) + "\n", signal);
-  bundle.Triggers[index].Title = logical.diff[0].after;
-  const candidate3 = nativeCandidate("TriggerTitleUpdate", logical, definition, bundle, input2.baseline);
-  signal?.throwIfAborted();
-  return candidate3;
-}
-function checkListWorkflowSavedParent(parent, target2, baseline) {
-  exact(parent, ["kind", "request", "response"], parent.kind === "StoreParent" ? ["runId", "stepKey", "attempt", "requestHash", "sourceSchemaHash", "actionRef", "operationId"] : [], "savedParent");
-  requireValue(["ExternalManualParent", "StoreParent"].includes(parent.kind), "BundleSavedParentRequired", "parent");
-  if (parent.kind === "ExternalManualParent")
-    requireValue(contentHash(json14(parent.request)) === "176e99d952eeb044a48f406c4b20ad0f514766c5d8f9db04d7a2314be402ad2b" && contentHash(parent.response) === "b4781946e14b9e0e8070fdcb637d866a62203326ff3b36ab4b2ef008c67d2eac", "BundleManualParentMismatch", "parent");
-  else {
-    text(parent.runId, "runId");
-    text(parent.stepKey, "stepKey");
-    text(parent.actionRef, "actionRef");
-    text(parent.operationId, "operationId");
-    sha256(parent.requestHash);
-    sha256(parent.sourceSchemaHash);
-    requireValue(Number.isSafeInteger(parent.attempt) && parent.attempt > 0, "BundleSavedParentRequired", "attempt");
-  }
-  const response3 = object(parent.response, "parent.response"), body = object(parseMcpBody(response3), "body"), receipt = object(body.Receipt, "Receipt");
-  requireValue(response3.isError !== true && body.Status === 0 && body.Data === true && receipt.ListId === target2.listId && receipt.Kind === "WorkflowBundle" && same23(receipt.ObjectIds, [target2.objectId]) && receipt.Deleted === false && same23(receipt.DeletedIds, []), "BundleSavedParentReceiptMismatch", "Receipt");
-  const request = parent.request;
-  requireValue(request.applicationId === target2.applicationId && request.listId === target2.listId && request.kind === "WorkflowBundle" && request.input.ObjectId === target2.objectId && ["Create", "Update"].includes(request.input.Mode), "BundleSavedParentMismatch", "request");
-  const submitted = request.input.Definition.WorkflowBundle, observed = structuredClone(baseline);
-  for (const [key2, value] of [["IsItemPerm", false], ["DeployedDefID", "0"], ["Perms", []]]) {
-    if (!Object.hasOwn(submitted.Workflow, key2) && Object.hasOwn(observed.Workflow, key2)) {
-      requireValue(same23(observed.Workflow[key2], value), "BundleSavedParentBaselineMismatch", key2);
-      delete observed.Workflow[key2];
-    }
-  }
-  requireValue(same23(observed, submitted), "BundleSavedParentBaselineMismatch", "completeBundle");
-}
-function prepareSavedNativeListWorkflowUpdate(target2, baseline, fields, resources, reads, publication2, parent, change, signal) {
-  signal?.throwIfAborted();
-  const fixed = deepFreeze(structuredClone({ target: target2, baseline, fields, resources, reads, publication: publication2, parent, change }));
-  checkListWorkflowSavedParent(fixed.parent, fixed.target, fixed.baseline);
-  const context2 = hostContext(fixed.reads, fixed.target, fixed.fields, fixed.publication), w = fixed.baseline.Workflow;
-  requireValue(w.AppID === context2.appId && w.WorkflowType === 1 && w.Deployed === false && w.Status === 0 && w.DeployedDefID === "0" && w.ProcModelID === fixed.target.workflowId && w.ListID === fixed.target.listId && w.Key === fixed.target.key, "BundleNativeBaselineScope", "Workflow");
-  const readDefinition = decodeListWorkflowDefinition(w.DefResource).definition;
-  requireSubmitRoot(readDefinition);
-  const bundle = structuredClone(fixed.baseline), definition = structuredClone(readDefinition);
-  const original = projectCarrier(fixed.baseline);
-  let logical;
-  if (fixed.change.kind === "LayoutRepair") {
-    const policy2 = object(JSON.parse(list_workflow_store_policies_generated_default.find((p) => p.relativePath.endsWith("/layout.json")).content), "layoutPolicy"), broken = object(policy2.knownBroken, "knownBroken"), repair = object(policy2.repair, "repair");
-    const nodes = definition.childshapes;
-    requireValue(Array.isArray(nodes) && nodes.length === 3 && nodes[0].stencil.id === "StartNoneEvent" && nodes[1].stencil.id === "EndNoneEvent" && same23(nodes[0].position, broken.start) && same23(nodes[1].position, broken.end) && same23(definition.graphposition, broken.graphposition), "BundleLayoutRepairBaselineMismatch", "knownBroken");
-    nodes[0].position = structuredClone(repair.start);
-    nodes[1].position = structuredClone(repair.end);
-    definition.graphposition = json14(structuredClone(repair.graphposition));
-    bundle.Workflow.DefResource = compressListWorkflowDefinition(definition, signal);
-    const projected = projectCarrier(bundle);
-    validateNativeListWorkflowDefinition(definition, projected, fixed.target, fixed.fields, fixed.reads, fixed.publication, fixed.resources);
-    logical = {
-      kind: "ListWorkflowBundleCandidate",
-      operation: "Update",
-      target: fixed.target,
-      definition: projected,
-      baseline: original,
-      fields: fixed.fields,
-      resources: fixed.resources,
-      diff: [
-        { path: "/childshapes/0/position", before: json14(broken.start), after: json14(repair.start) },
-        { path: "/childshapes/1/position", before: json14(broken.end), after: json14(repair.end) },
-        { path: "/graphposition", before: json14(broken.graphposition), after: json14(repair.graphposition) }
-      ]
-    };
-  } else {
-    exact(fixed.change, ["kind", "triggerId", "title"], [], "change");
-    logical = prepareListWorkflowBundleUpdate(fixed.target, original, fixed.fields, fixed.resources, fixed.change.triggerId, fixed.change.title);
-    const triggerId = fixed.change.triggerId;
-    const index = fixed.baseline.Triggers.findIndex((t) => t.ID === triggerId);
-    bundle.Triggers[index].Title = fixed.change.title;
-    validateNativeListWorkflowDefinition(definition, original, fixed.target, fixed.fields, fixed.reads, fixed.publication, fixed.resources);
-  }
-  const prepared2 = nativeCandidate(fixed.change.kind, logical, definition, bundle, fixed.baseline, fixed.parent);
-  signal?.throwIfAborted();
-  return prepared2;
-}
-
-// dist/runtime/list-workflow-create-reads.js
-function validateListWorkflowCreateReads(reads, input2, definitionResourceId) {
-  exact(reads, ["createContract", "updateContract", "index", "keyCheck"], [], "reads");
-  parseMcpBody(reads.createContract);
-  parseMcpBody(reads.updateContract);
-  const index = object(parseMcpBody(reads.index), "index"), items2 = object(index.Data, "Data").Items;
-  requireValue(index.Status === 0 && Array.isArray(items2), "BundleIndexUnavailable", "index");
-  requireValue(index.TotalCount === void 0 || index.TotalCount === null || index.TotalCount === 0 || index.TotalCount === items2.length, "BundleIndexUnavailable", "TotalCount");
-  const proposed = /* @__PURE__ */ new Set([input2.target.objectId, input2.target.workflowId, ...input2.triggers.map((t) => t.id), ...definitionResourceId ? [int64(definitionResourceId)] : []]);
-  const seen = /* @__PURE__ */ new Set(), keys2 = /* @__PURE__ */ new Set(), mappings = /* @__PURE__ */ new Set(), linkedMappings = [];
-  const expectedName = listWorkflowCaseLabel(input2.target.key)?.name ?? LIST_WORKFLOW_NAME;
-  for (const item of items2) {
-    const value = object(item, "item"), id2 = int64(value.ObjectID, "ObjectID");
-    requireValue(text(value.Kind, "Kind").trim().length > 0 && text(value.Title, "Title").trim().length > 0, "BundleIndexAmbiguous", "Kind/Title");
-    requireValue(!seen.has(id2), "BundleIndexAmbiguous", "ObjectID");
-    seen.add(id2);
-    requireValue(!proposed.has(id2), "BundleIdentityAlreadyExists", "ObjectID");
-    if (value.MappingID != null) {
-      const mapping = int64(value.MappingID, "MappingID");
-      requireValue(value.Kind === "WorkflowBundle" && mapping === id2 || value.Kind === "Notification", "BundleIndexAmbiguous", "MappingID");
-      if (value.Kind === "Notification")
-        linkedMappings.push(mapping);
-    }
-    if (value.Kind === "WorkflowBundle") {
-      mappings.add(id2);
-      const workflowId = int64(value.WorkflowID, "WorkflowID"), key3 = text(value.WorkflowKey, "WorkflowKey");
-      requireValue(key3.trim() === key3 && !seen.has(workflowId) && !keys2.has(key3), "BundleIndexAmbiguous", "WorkflowID/WorkflowKey");
-      seen.add(workflowId);
-      keys2.add(key3);
-      requireValue(!proposed.has(workflowId), "BundleIdentityAlreadyExists", "WorkflowID");
-      requireValue(value.Title.trim().toLowerCase() !== expectedName.toLowerCase() && key3 !== input2.target.key, "DedicatedBundleAlreadyExists", "index");
-    } else
-      requireValue(value.WorkflowID == null && value.WorkflowKey == null, "BundleIndexAmbiguous", "WorkflowID/WorkflowKey");
-  }
-  requireValue(linkedMappings.every((id2) => mappings.has(id2) && !proposed.has(id2)), "BundleIndexAmbiguous", "Notification.MappingID");
-  const key2 = exact(parseMcpBody(reads.keyCheck), ["Key", "Exists"], [], "keyCheck");
-  requireValue(key2.Key === input2.target.key && key2.Exists === false, "BundleKeyUnavailable", "keyCheck");
-}
-
-// dist/runtime/list-workflow-execution.js
-var json15 = (v) => {
-  assertJson(v);
-  return v;
-};
-var same24 = (a, b) => canonicalJson(json15(a)) === canonicalJson(json15(b));
-var LIST_WORKFLOW_EXECUTION_BINDING = "codex-local-list-workflow-t15-v1";
-var listWorkflowSaveToolHash = sha256(native_bundle_generated_default.tools[pinnedTool("appbuilder_list_object_write")].declarationHash);
-var listWorkflowExecutionFactsHash = contentHash(json15({ original: listWorkflowNativeFactsHash, policies: list_workflow_store_policies_generated_default.map((p) => ({ path: p.relativePath, hash: p.contentHash })) }));
-function rebuildListWorkflowExecution(value) {
-  const input2 = checkedListWorkflowExecutionInput(value), prep = input2.preparation;
-  requireValue(input2.nativeFactsHash === listWorkflowExecutionFactsHash && matchesMcpEndpoint(input2.publication) && isNativeHost(input2.publication.host), "BundleStorePublicationMismatch", "publication/facts");
-  const scopes = normalizedScopes(input2.allowedScopes);
-  requireValue(input2.resources.every((r) => scopeAllows(r.relativePath, scopes)), "BundleStoreScopeMismatch", "resources");
-  const resources = input2.resources.filter((r) => r.kind !== "Default");
-  if (prep.kind === "Create") {
-    exact(prep, ["kind", "workflow", "nativeInput", "reads"], [], "preparation");
-    exact(prep.nativeInput, ["definitionResourceId", "hostReads"], [], "nativeInput");
-    requireValue(input2.operation === "Create" && same24(prep.workflow.target, listWorkflowLogicalTarget(input2.target)) && object(object(parseMcpBody(prep.nativeInput.hostReads.listInfo), "listInfo").Data, "listInfo.Data").WorkspaceID === input2.target.workspaceId, "BundleStoreNecessaryReadMismatch", "target/listInfo");
-    validateListWorkflowCreateReads(prep.reads, prep.workflow, prep.nativeInput.definitionResourceId);
-    const hostReads = { metadata: prep.nativeInput.hostReads.metadata, listInfo: prep.nativeInput.hostReads.listInfo };
-    const workflow = bindListWorkflowTriggerFields(prep.workflow, hostReads, input2.publication);
-    const logical = prepareListWorkflowBundle({ ...workflow, resources });
-    const built2 = prepareNativeListWorkflowCreate(logical, {
-      definitionResourceId: prep.nativeInput.definitionResourceId,
-      hostReads
-    }, input2.publication);
-    requireValue(same24(input2.changedPaths, logical.diff.map((d) => d.path)), "BundleStoreChangedPathsMismatch", "changedPaths");
-    return built2;
-  }
-  if (prep.kind === "DefinitionEdit")
-    exact(prep, ["kind", "baseline", "reads", "fields"], ["nodes", "variables", "pageurls", "name", "description", "triggerConditions", "triggerEdits", "addTriggers"], "preparation");
-  else
-    exact(prep, ["kind", "baseline", "reads", "parent", "fields"], prep.kind === "TriggerTitleUpdate" ? ["triggerId", "title"] : [], "preparation");
-  exact(prep.reads, ["bundle", "metadata", "listInfo", "workflowMetadata"], [], "reads");
-  const baselineRead = object(parseMcpBody(prep.reads.bundle), "bundle"), metadata2 = object(parseMcpBody(prep.reads.workflowMetadata), "workflowMetadata");
-  const listInfo = object(parseMcpBody(prep.reads.listInfo), "listInfo");
-  requireValue(baselineRead.Status === 0 && same24(object(baselineRead.Data, "bundle.Data").WorkflowBundle, prep.baseline) && object(listInfo.Data, "listInfo.Data").WorkspaceID === input2.target.workspaceId && metadata2.AppId === input2.target.appId && metadata2.ListSetId === input2.target.applicationId && metadata2.ListId === input2.target.listId && metadata2.ProcessModelId === input2.target.workflowId && metadata2.Key === input2.target.key && metadata2.WorkflowType === 1 && (prep.kind === "DefinitionEdit" ? typeof metadata2.Published === "boolean" : metadata2.Published === false), "BundleStoreNecessaryReadMismatch", "reads");
-  if (prep.kind === "DefinitionEdit") {
-    const built2 = prepareListWorkflowDefinitionEdit(listWorkflowLogicalTarget(input2.target), prep, resources, { metadata: prep.reads.metadata, listInfo: prep.reads.listInfo }, input2.publication, metadata2.Published === true);
-    requireValue(same24(input2.changedPaths, built2.logical.diff.map((d) => d.path)), "BundleStoreChangedPathsMismatch", "changedPaths");
-    return built2;
-  }
-  const change = prep.kind === "LayoutRepair" ? { kind: prep.kind } : { kind: prep.kind, triggerId: prep.triggerId, title: prep.title };
-  const built = prepareSavedNativeListWorkflowUpdate(listWorkflowLogicalTarget(input2.target), prep.baseline, prep.fields, resources, { metadata: prep.reads.metadata, listInfo: prep.reads.listInfo }, input2.publication, prep.parent, change);
-  requireValue(same24(input2.changedPaths, built.logical.diff.map((d) => d.path)), "BundleStoreChangedPathsMismatch", "changedPaths");
+function prepareNativeApprovalCreate(prepared2, principal, publication2, input2, signal, services) {
+  validateApprovalWorkflow(prepared2.definition, prepared2.target, principal, prepared2, false, prepared2.createName, services);
+  const built = encodeNativeApprovalCreate(prepared2, publication2, input2, signal);
+  validateNativeApprovalDefinition(built.definition, prepared2.target, principal, prepared2, publication2, signal, services);
   return built;
 }
-function listWorkflowExecutionArguments(input2) {
-  const built = rebuildListWorkflowExecution(input2);
-  requireValue(same24(input2.definition, built), "BundleStoreCandidateMismatch", "definition");
-  return json15(built.request);
+function rebuildPreservedFinalizedApprovalCreate(prepared2, publication2, input2, signal) {
+  requireValue(prepared2.constructionMode === "CompleteFinalized" && prepared2.finalizedContext, "WorkflowFinalizedContextRequired", "preservedCandidate");
+  validateFinalizedApprovalDefinitionStages(prepared2.definition.definitionJson, prepared2, prepared2.finalizedContext);
+  return encodeNativeApprovalCreate(prepared2, publication2, input2, signal);
 }
-function validateListWorkflowResult(input2, result) {
-  requireValue(!result.receipt || result.receipt.kind === "McpList", "BundleStoreReceiptKindMismatch", "receipt");
-  if (result.receipt)
-    requireValue(result.receipt.ListId === input2.target.listId && result.receipt.Kind === "WorkflowBundle" && same24(result.receipt.ObjectIds, [input2.target.objectId]) && result.receipt.Deleted === false && same24(result.receipt.DeletedIds, []), "BundleStoreReceiptTargetMismatch", "receipt");
-  requireValue(result.status !== "Succeeded" || result.actualStatus === 0 && result.receipt?.kind === "McpList" && !result.partialReceipts.length, "BundleStoreReceiptRequired", "result");
-}
-function listWorkflowSaveResponse(input2, rawResponse) {
-  const result = { status: "Unknown", partialReceipts: [], error: { code: "BundleSaveNotConfirmed", paths: [], source: "Transport", disposition: "manual" } };
-  try {
-    const raw2 = object(rawResponse, "response"), body = object(parseMcpBody(raw2), "body"), r = body.Receipt;
-    if (typeof body.Status === "number" || typeof body.Status === "string")
-      result.actualStatus = body.Status;
-    if (raw2.isError !== true && body.Status === 0 && body.Data === true && (body.PartialReceipts === void 0 || Array.isArray(body.PartialReceipts) && body.PartialReceipts.length === 0) && r && typeof r === "object" && !Array.isArray(r)) {
-      const receipt = r;
-      if (receipt.ListId === input2.target.listId && receipt.Kind === "WorkflowBundle" && same24(receipt.ObjectIds, [input2.target.objectId]) && receipt.Deleted === false && same24(receipt.DeletedIds, [])) {
-        result.status = "Succeeded";
-        delete result.error;
-        result.receipt = { kind: "McpList", ListId: input2.target.listId, Kind: "WorkflowBundle", ObjectIds: [input2.target.objectId], Deleted: false, DeletedIds: [] };
-      }
-    }
-    if (typeof raw2.serverRequestId === "string")
-      result.serverRequestId = raw2.serverRequestId;
-  } catch {
-  }
-  const bundleResponse = { kind: "ListWorkflowSaveResponse", rawResponse: structuredClone(rawResponse), responseHash: contentHash(rawResponse) };
-  return { result, bundleResponse };
-}
-function validateListWorkflowSaveResponse(input2, result, response3) {
-  requireValue(response3, "BundleStoreResponseRequired", "bundleResponse");
-  exact(response3, ["kind", "rawResponse", "responseHash"], [], "bundleResponse");
-  const rebuilt = listWorkflowSaveResponse(input2, response3.rawResponse);
-  requireValue(same24(rebuilt.result, result) && same24(rebuilt.bundleResponse, response3), "BundleStoreResponseMismatch", "bundleResponse/result");
-}
-
-// dist/contracts/native-fields.generated.js
-var native_fields_generated_default = { "version": "codex-native-fields-v1", "endpoint": "disabled:test-endpoint", "adapterBinding": "codex-native-fields-v1", "descriptorProvenance": "actual registered declaration; not raw tools/list", "operation": { "ToolName": "appbuilder_list_fields_write", "Target": "Fields", "Mode": "Create", "DefinitionMember": "Fields", "InputSchema": { "type": "object", "properties": { "applicationId": { "type": "string" }, "listId": { "type": "string" }, "input": { "type": "object", "properties": { "Mode": { "type": "string", "enum": ["Create", "Update", "Delete"] }, "Fields": { "description": "Explicit Upserts and Deletes. Create only adds; Update allows mixed changes; Delete accepts only Deletes. Upserts contain complete field definitions.", "type": ["object", "null"], "properties": { "Upserts": { "type": ["array", "null"], "items": { "type": "object", "properties": { "ListID": { "type": "string", "format": "int64" }, "FieldID": { "description": "ID generated using the Snowflake algorithm.", "type": "string", "format": "int64" }, "FieldName": { "description": "Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.", "type": ["string", "null"] }, "FieldType": { "description": "Storage type: Bigint, Text, Bit, Decimal, or Datetime.", "type": ["string", "null"] }, "FieldIndex": { "description": "Storage-type-specific index used with FieldType to form FieldName, such as Text1.", "type": "integer" }, "DisplayName": { "description": "Unique user-facing field name within the list.", "type": ["string", "null"] }, "InternalName": { "description": "Unique field identifier within the list, used by APIs, queries, and mappings.", "type": ["string", "null"] }, "Type": { "description": "Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.", "type": ["string", "null"] }, "Status": { "type": "integer" }, "Category": { "type": "integer" }, "DefaultValue": { "type": ["string", "null"] }, "Rules": { "type": ["string", "null"] }, "IsSort": { "type": "boolean" }, "IsSystem": { "type": "boolean" }, "IsUnique": { "type": "boolean" }, "Ext1": { "type": ["string", "null"] }, "Ext2": { "type": ["string", "null"] }, "Ext3": { "type": ["string", "null"] } } } }, "Deletes": { "type": ["array", "null"], "items": { "type": "string" } } } } }, "required": ["Mode"] } }, "required": ["applicationId", "listId", "input"] }, "Rules": "input.Fields must contain changes. Upserts are complete fields with matching ListID, FieldID, FieldName, FieldType, FieldIndex, InternalName, DisplayName and Type. Read existing fields first. Unmentioned fields are retained. System fields cannot be edited. Mode=Create; target must not exist. Generate IDs before calling. Deletes are forbidden. Successful saves return Data=true plus an identity/existence read-back Receipt; Receipt does not prove full definition equivalence. If read-back fails the outcome is uncertain; do not automatically retry. Builder Adapter must run domain Hard Validation before submitting definitions. Portal user lists must match the application's bound Portal. Only non-system field changes, View/Form objects and existing root LayoutView bindings are supported; other root properties and account system fields are read-only. Report View/Form reads are supported, but report writes use their parent component contract." }, "operationHash": "b98401e5cfe4308f0313e59756ffc9a39b076e7c36216b965e9cbb09f7734cf1", "tools": { "appbuilder_list_fields_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_fields_write", "declarationHash": "1920893fd389bcd48fe13947a3c3662520f975e23ed22554d4b9386cc82b164b", "description": 'Applies explicit field Upserts/Deletes to a Data List, Document Library or application-bound Portal user list. Read lists_fields_get and appbuilder_list_contract (Fields) first. Each Upsert is the complete target field definition; omitted fields remain unchanged. Create only adds, Update permits mixed changes, Delete only removes explicit IDs. System fields, including Portal account fields, cannot be changed.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_fields_write(args: { applicationId: string; input: {\n  // Explicit Upserts and Deletes. Create only adds; Update allows mixed changes; Delete accepts only Deletes. Upserts contain complete field definitions.\n  Fields?: { Deletes?: Array<string> | null; Upserts?: Array<{\n  Category?: number;\n  DefaultValue?: string | null;\n  // Unique user-facing field name within the list.\n  DisplayName?: string | null;\n  Ext1?: string | null;\n  Ext2?: string | null;\n  Ext3?: string | null;\n  // ID generated using the Snowflake algorithm.\n  FieldID?: string;\n  // Storage-type-specific index used with FieldType to form FieldName, such as Text1.\n  FieldIndex?: number;\n  // Unique physical column name within the list, typically in {FieldType}{FieldIndex} format, such as Text1.\n  FieldName?: string | null;\n  // Storage type: Bigint, Text, Bit, Decimal, or Datetime.\n  FieldType?: string | null;\n  // Unique field identifier within the list, used by APIs, queries, and mappings.\n  InternalName?: string | null;\n  IsSort?: boolean;\n  IsSystem?: boolean;\n  IsUnique?: boolean;\n  ListID?: string;\n  Rules?: string | null;\n  Status?: number;\n  // Field control type using a DefinitionTypeConstants value, such as input, identity-picker, calculated-column, or input_number.\n  Type?: string | null;\n}> | null; } | null;\n  Mode: "Create" | "Update" | "Delete";\n}; listId: string; }): Promise<CallToolResult<{\n  Data?: boolean;\n  Message?: string | null;\n  // Only populated after a successful save and identity/existence read-back. Does not assert full definition equivalence.\n  Receipt?: { Deleted: boolean; DeletedIds?: Array<string> | null; Kind: string | null; ListId: string | null; ObjectIds: Array<string> | null; } | null;\n  Status?: number;\n  TotalCount?: number | null;\n}>>; };\n```' }, "appbuilder_list_metadata_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_metadata_get", "declarationHash": "64ba24483ea1bdf63998bc36218d319ec7f1c6db5d4e4b4c3543ccab847ffcbe", "description": 'Reads Builder metadata, complete field definitions and child object summaries; verifies the list belongs to applicationId. ReadOnly describes definition mutability, not the user\'s effective permission. Does not load child definition bodies.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_metadata_get(args: { applicationId: string; listId: string; }): Promise<CallToolResult<{ Data?: {\n  AppId?: number;\n  Fields?: Array<{ Definition?: { Category?: number; Created?: string; CreatedBy?: string | null; DefaultValue?: string | null; DisplayName?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldID?: string; FieldIndex?: number; FieldName?: string | null; FieldType?: string | null; InternalName?: string | null; IsIndex?: boolean; IsSort?: boolean; IsSystem?: boolean; IsUnique?: boolean; ListID?: string; Modified?: string; ModifiedBy?: string | null; Rules?: string | null; Status?: number; Type?: string | null; } | null; ReadOnly?: boolean; }> | null;\n  IsVerRecord?: boolean;\n  LayoutView?: string | null;\n  ListId?: string | null;\n  ListSetId?: string | null;\n  ObjectIndex?: { Items?: Array<{ IsDefault?: boolean; Kind?: "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm"; MappingID?: string | null; ObjectID?: string; Title?: string | null; Type?: number; Url?: string | null; WorkflowID?: string | null; WorkflowKey?: string | null; }> | null; } | null;\n  // Definition mutability, matching Builder HostService; not a substitute for user permission checks.\n  ReadOnly?: boolean;\n  Title?: string | null;\n  Type?: number;\n  TypeName?: string | null;\n} | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```' }, "appbuilder_list_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_contract", "declarationHash": "8c7f56f19919d8d68b1bb26c1dbb07e4e5ef2e6395ab9a8eb098f593337a81f8", "description": 'Returns the actual write-tool input schema and target/mode rules for List, Fields, View, Form, Notification, WorkflowBundle, PublicForm or SampleRecords. Available before objects exist. IDs are positive numeric strings; use utils_generate_ids for new IDs. List supports Create/Update only; SampleRecords supports Create only.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__appbuilder_list_contract(args: { mode: "Create" | "Update" | "Delete"; target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; }): Promise<CallToolResult<{ DefinitionMember: string | null; InputSchema: unknown; Mode: "Create" | "Update" | "Delete"; Rules: string | null; Target: "List" | "Fields" | "View" | "Form" | "Notification" | "WorkflowBundle" | "PublicForm" | "SampleRecords"; ToolName: string | null; }>>; };\n```' }, "lists_fields_get": { "registeredName": "mcp__yeeflow_mcp__lists_fields_get", "declarationHash": "f0a9f257ad3a132cd7ed5df0827da3e7f66384171f7966d11e4c536b2dd652f7", "description": 'Gets field definitions for a list.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__lists_fields_get(args: {\n  // 64-bit list ID encoded as a string.\n  listID: string;\n  // List hosting scope: settings=30, flowcraft=41.\n  listScope: "Settings" | "Flowcraft";\n}): Promise<CallToolResult<{ Data?: Array<{ Category?: number; Created?: string; CreatedBy?: string | null; DefaultValue?: string | null; DisplayName?: string | null; Ext1?: string | null; Ext2?: string | null; Ext3?: string | null; FieldID?: string; FieldIndex?: number; FieldName?: string | null; FieldType?: string | null; InternalName?: string | null; IsIndex?: boolean; IsSort?: boolean; IsSystem?: boolean; IsUnique?: boolean; ListID?: string; Modified?: string; ModifiedBy?: string | null; Rules?: string | null; Status?: number; Type?: string | null; }> | null; Message?: string | null; Status?: number; TotalCount?: number | null; }>>; };\n```' }, "utils_generate_ids": { "registeredName": "mcp__yeeflow_mcp__utils_generate_ids", "declarationHash": "48acedf10dae5193018556ed85f0408335f36a3f94e3cbcb7d48e061c94d3c5f", "description": "Generates 1–1000 unique numeric-string IDs using the Snowflake algorithm.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__yeeflow_mcp__utils_generate_ids(args: { count?: number; }): Promise<CallToolResult<{ result: Array<string>; }>>; };\n```" } }, "sources": { "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListFieldIdentity.cs": "06c529351e1555545258d45b2d3b4b95082608bcc59dcac2d27942f06f87b7c4", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListFieldConfigureTool.cs": "26e264b743a9c129d331f5c815fc958d4ca413b60655e133d1a3ec157017a144", "src/Akmii.AIBuilder.Engine/Tools/BuiltIn/DataList/DataListFieldRulesValidator.cs": "56ba2da14f892978b8eaa5c7b930f39ea05249dc4d34f272988f6c2ef1aa0303", "resources/samples/datalist/field/input/default.json": "e7e6e75dff5082c2fb3f91e584755af3440079e8ab202c056874f4f0a03b8066", "resources/samples/datalist/field/input_number/default.json": "867cc975e48489d22c3ed7d27aea358c7b7592a690ab01548bcb75afb0e51fa7", "resources/schemas/datalist/field/input/schema.json": "b9790b2a97c2ef94b0d7c5ffd3342fc6d906333416fe1e82af99369eea62192e", "resources/schemas/datalist/field/input_number/schema.json": "c523250842f66cc7f5b6676831c8877f9dd131e3732afcbdd743b1e2d5b23aac" } };
-
-// dist/contracts/native-view.generated.js
-var native_view_generated_default = { "version": "codex-native-view-v1", "endpoint": "disabled:test-endpoint", "operationSnapshotHash": "90e0a0e2ac0123ec21dc119ad4beccc8dab05609b6c5847d2a7c3bae0da87fc6", "snapshotHash": "2727c2faeb09fe2338dcf65a764315f42bf4a49dc3172b283f3c01da3f014a6e", "adapterBinding": "codex-native-view:2727c2faeb09fe2338dcf65a764315f42bf4a49dc3172b283f3c01da3f014a6e", "descriptorProvenance": "actual Codex registered tool declarations; not raw MCP tools/list JSON", "tools": { "appbuilder_list_contract": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_contract", "declarationHash": "b4da2e0d0a2ba47626dc8a06a8fabee82eeb2fd31f6afd68460c774d9694c1d3" }, "appbuilder_list_metadata_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_metadata_get", "declarationHash": "0a56a50e532f9da2a61220cbee26ee90ba60b522fb9982acd038ed10827cb514" }, "appbuilder_list_object_get": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_get", "declarationHash": "918d6849e5bc28fee3fd31873a297647a72196bbfd16f9cb7d5abc85304f2933" }, "appbuilder_list_object_write": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_object_write", "declarationHash": "82872762bddb4b8e660387c6a138249595ecf2f4a2f9bb67ef51cc97a4237455" } }, "status": { "success": 0, "failed": [], "source": "direct human clarification: Status 0 represents success; other codes not classified" }, "cancellation": { "scope": "stop current task", "rollback": false, "remoteCancelMethodRequired": false } };
-var nativeViewReadTools = { "appbuilder_list_objects_list": { "registeredName": "mcp__yeeflow_mcp__appbuilder_list_objects_list", "declarationHash": "c28705a9cf68cf003fcf08320eb82c2c245e2366d7b2b23b72d8bd9d301bc4e5" } };
-
-// dist/runtime/mcp-tool-revisions.js
-var applicationSaveContract = "appbuilder_application_save({workspaceId,application}): omit application.ID to create, supply it to update; LayoutView is serialized JSON; Status=0 returns Data as the application ID";
-var applicationSaveToolHash = bytesHash(applicationSaveContract);
-var copilotDeployment = native_agent_copilot_generated_default.tools[pinnedTool("appbuilder_copilot_deploy")];
-var copilotDeploymentSaveToolHash = bytesHash(copilotDeployment.declaration.replaceAll(pinnedTool("appbuilder_copilot_deploy"), pinnedTool("appbuilder_copilot_deployment_save")));
-var appResourceListToolHash = bytesHash(native_app_generated_default.tools.find((tool2) => tool2.name === pinnedTool("appbuilder_resource_get")).description.replaceAll("appbuilder_resource_get", "appbuilder_resource_list"));
-
-// dist/runtime/form-compose.js
-var profiles = {
-  "workflow.form": { agent: "WorkflowFormAgent", key: "formdef" },
-  "datalist.form": { agent: "ListFormAgent", key: "LayoutView" },
-  publicform: { agent: "PublicFormFormAgent", key: "Resource" }
-};
-var normal = [...dashboardStepTypes, "submit"];
-var publicSteps = ["setvar", "script", "confirm", "redirect", "submit", "otheraction", "barcode", "nfc"];
-var listSteps = ["list_new", "list_update", "list_del", "list_dup", "list_move", "list_import"];
-var formAuthoring = {
-  command: "builder form-compose",
-  input: "formDesign",
-  requiresBuilderFormContext: false,
-  controlTypes: dashboardControlTypes,
-  normalSteps: { "workflow.form": normal, "datalist.form": normal, publicform: publicSteps },
-  listSteps,
-  collectionSteps: dashboardCollectionStepTypes,
-  edits: ["AppendControl", "PatchControl", "UpsertAction", "BindAction"]
-};
-var record2 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
-function child(node, key2) {
-  node[key2] ??= {};
-  return object(node[key2], key2);
-}
-function array(node, key2) {
-  node[key2] ??= [];
-  const items2 = node[key2];
-  requireValue(Array.isArray(items2), "InvalidFormArray", key2);
-  return items2;
-}
-function merge(node, patch) {
-  for (const [key2, value] of Object.entries(patch)) {
-    const prior = node[key2];
-    if (record2(prior) && record2(value))
-      merge(prior, value);
-    else
-      node[key2] = value;
-  }
-}
-var category = (control) => control?.type === "list" ? "list" : control?.type === "collection" || control?.type === "kanban" ? "coll" : void 0;
-async function composeForm(design, catalog, signal) {
-  assertJson(design);
-  exact(design, ["host", "definition", "edits"], [], "formDesign");
-  const { host, definition, edits } = structuredClone(design);
-  requireValue(Object.hasOwn(profiles, host) && Array.isArray(edits) && edits.length, "InvalidFormDesign", "host/edits");
-  const { key: key2, agent } = profiles[host];
-  const root = object(object(definition, "definition")[key2], key2);
-  const controls = /* @__PURE__ */ new Map(), parents = /* @__PURE__ */ new Map();
-  const schemas = /* @__PURE__ */ new Set(), stepChanges = /* @__PURE__ */ new Map();
-  const events = [];
-  const changedBindings = /* @__PURE__ */ new Set(), changedRootActions = /* @__PURE__ */ new Set();
-  const ambiguous = /* @__PURE__ */ new Set();
-  const register = (node, parent, added) => {
-    const id2 = added ? text(node.id, "control.id") : node.id;
-    if (typeof id2 === "string" && id2) {
-      if (controls.has(id2)) {
-        requireValue(!added, "DuplicateControlId", id2);
-        ambiguous.add(id2);
-      }
-      controls.set(id2, node);
-    }
-    parents.set(node, parent);
-    if (added) {
-      changedBindings.add(node);
-      const type3 = text(node.type, "control.type");
-      requireValue(dashboardControlTypes.includes(type3), "UnsupportedFormControl", type3);
-      schemas.add(type3);
-      if (record2(node.attrs) && node.attrs.actions != null) {
-        requireValue(Array.isArray(node.attrs.actions) && !node.attrs.actions.length, "UseUpsertAction", String(id2));
-      }
-    }
-    if (added && node.children != null)
-      requireValue(Array.isArray(node.children), "InvalidFormArray", "children");
-    if (Array.isArray(node.children))
-      for (const item of node.children) {
-        if (added || record2(item))
-          register(object(item, "control"), node, added);
-      }
-  };
-  for (const item of array(root, "children"))
-    if (record2(item))
-      register(item, root, false);
-  function find(id2) {
-    const control = controls.get(text(id2, "controlId"));
-    requireValue(!ambiguous.has(String(id2)), "DuplicateControlId", String(id2));
-    requireValue(control, "UnknownFormControl", String(id2));
-    return control;
-  }
-  function lookup(owner, id2) {
-    const actions3 = owner === root ? root.actions : record2(owner.attrs) ? owner.attrs.actions : null;
-    if (!Array.isArray(actions3))
-      return;
-    const matches = actions3.filter(record2).filter((a) => a.id === id2);
-    requireValue(matches.length <= 1, "DuplicateFormAction", id2);
-    return matches[0];
-  }
-  function resolve10(owner, id2) {
-    for (let node = owner; node; node = parents.get(node)) {
-      const action = lookup(node, id2);
-      if (action)
-        return action;
-    }
-    throw new ProtocolError("UnknownFormAction", id2);
-  }
-  const references = [];
-  function checkSubmit(action, event) {
-    if (event !== "onLoad")
-      requireValue(Array.isArray(action.steps) && action.steps.some((step) => record2(step) && step.type === "submit" && record2(step.attrs) && step.attrs.submitType === (event === "onSubmit" ? "1" : "2")), "MissingSubmitStep", event);
-  }
-  for (const edit of edits) {
-    signal?.throwIfAborted();
-    if (edit.kind === "AppendControl") {
-      exact(edit, ["kind", "control"], ["parentId"], "edit");
-      const parent = edit.parentId === void 0 ? root : find(edit.parentId);
-      register(edit.control, parent, true);
-      array(parent, "children").push(edit.control);
-    } else if (edit.kind === "PatchControl") {
-      exact(edit, ["kind", "controlId", "patch"], [], "edit");
-      const control = find(edit.controlId), patch = edit.patch;
-      object(patch, "patch");
-      requireValue(!["id", "type", "children"].some((k) => Object.hasOwn(patch, k)) && (patch.attrs === void 0 || record2(patch.attrs) && !Object.hasOwn(patch.attrs, "actions")), "FormControlIdentityOrScopeChanged", edit.controlId);
-      const type3 = canonicalFormControlType(text(control.type, "control.type"));
-      requireValue(dashboardControlTypes.includes(type3), "UnsupportedFormControl", type3);
-      schemas.add(type3);
-      if (record2(patch.attrs) && ["control_action", "control_event_rule", "input_change_action"].some((k) => Object.hasOwn(patch.attrs, k)))
-        changedBindings.add(control);
-      merge(control, patch);
-    } else if (edit.kind === "UpsertAction") {
-      exact(edit, ["kind", "action"], ["ownerControlId"], "edit");
-      const owner = edit.ownerControlId === void 0 ? root : find(edit.ownerControlId);
-      const kind = owner === root ? void 0 : category(owner);
-      requireValue(owner === root || kind, "InvalidActionOwner", "ownerControlId");
-      if (owner === root && host === "workflow.form")
-        requireValue([1, 2, 3].includes(Number(definition.type)), "InvalidFormActionHost", "type");
-      const action = edit.action;
-      exact(action, ["id"], ["type", "name", "steps"], "action");
-      const id2 = text(action.id, "action.id"), previous = lookup(owner, id2);
-      requireValue(previous || isNativeGuid(id2), "InvalidActionId", id2);
-      requireValue(action.type === void 0 || action.type === kind, "InvalidActionCategory", id2);
-      if (owner === root && action.steps !== void 0)
-        changedRootActions.add(id2);
-      const next = { ...previous, ...action };
-      if (kind)
-        next.type = kind;
-      else
-        delete next.type;
-      text(next.name, "action.name");
-      requireValue(Array.isArray(next.steps) && next.steps.length, "MissingActionSteps", id2);
-      for (const step of next.steps) {
-        const s = exact(step, ["type"], ["attrs", "condition", "continue", "name"], "step");
-        const type3 = text(s.type, "step.type");
-        requireValue(formAuthoring.normalSteps[host].includes(type3) || kind === "list" && listSteps.includes(type3) || kind === "coll" && dashboardCollectionStepTypes.some((t) => t === type3), "UnsupportedFormStep", type3);
-        requireValue((s.condition === void 0 || Array.isArray(s.condition)) && (s.continue === void 0 || typeof s.continue === "boolean"), "InvalidFormStep", type3);
-        if (s.name !== void 0)
-          text(s.name, "step.name");
-        if (s.attrs !== void 0)
-          object(s.attrs, "step.attrs");
-        if (type3 === "otheraction")
-          references.push({ owner, id: text(object(s.attrs, "attrs").control_action, "control_action") });
-        if (action.steps !== void 0) {
-          const changes = stepChanges.get(type3) ?? [];
-          changes.push(s);
-          stepChanges.set(type3, changes);
-        }
-      }
-      const actions3 = array(owner === root ? root : child(owner, "attrs"), "actions");
-      if (previous)
-        actions3[actions3.indexOf(previous)] = next;
-      else
-        actions3.push(next);
-    } else
-      requireValue(edit.kind === "BindAction", "UnknownFormEdit", "kind");
-  }
-  for (const { owner, id: id2 } of references)
-    resolve10(owner, id2);
-  for (const edit of edits)
-    if (edit.kind === "BindAction") {
-      exact(edit, ["kind", "actionId", "event"], ["controlId"], "edit");
-      const { event, controlId } = edit, id2 = text(edit.actionId, "actionId");
-      if (controlId !== void 0) {
-        const control = find(controlId);
-        resolve10(control, id2);
-        const type3 = canonicalFormControlType(text(control.type, "control.type"));
-        requireValue(dashboardControlTypes.includes(type3), "UnsupportedFormControl", type3);
-        schemas.add(type3);
-        events.push({ type: type3, event });
-        const attrs = child(control, "attrs");
-        requireValue(["control_action", "input_change_action", "control_event_rule"].includes(event), "InvalidControlEvent", event);
-        if (control.type === "timer" && event === "control_action")
-          Object.assign(child(attrs, "gen"), { afterexp: "4", control_action: id2 });
-        else {
-          attrs[event] = id2;
-          if (event === "control_action" && ["action_button", "container"].includes(String(control.type)))
-            attrs["action-type"] = "1";
-        }
-      } else {
-        const action = resolve10(root, id2);
-        requireValue(["onLoad", "onSubmit", "onReject"].includes(event) && (host !== "workflow.form" || [1, 2, 3].includes(Number(definition.type))) && (event !== "onReject" || host === "datalist.form" || host === "workflow.form" && definition.type === 2), "InvalidFormEvent", event);
-        checkSubmit(action, event);
-        child(root, "formAction")[event] = id2;
-      }
-    }
-  if (record2(root.formAction))
-    for (const event of ["onSubmit", "onReject"]) {
-      const id2 = root.formAction[event];
-      if (typeof id2 === "string" && changedRootActions.has(id2))
-        checkSubmit(resolve10(root, id2), event);
-    }
-  for (const control of changedBindings) {
-    if (!record2(control.attrs))
-      continue;
-    for (const key3 of ["control_action", "control_event_rule", "input_change_action"]) {
-      const value = control.attrs[key3];
-      if (typeof value === "string" && value.trim())
-        resolve10(control, value);
-    }
-  }
-  if (catalog) {
-    async function load(profile, prefix2, types2) {
-      const names = [...types2];
-      const result = /* @__PURE__ */ new Map();
-      if (!names.length)
-        return result;
-      const { allowedScopes } = await catalog.resolveInstruction(profile, signal);
-      await Promise.all(names.map(async (type3) => {
-        const path = prefix2 + type3 + "/schema.json";
-        const resource = await catalog.get(path, allowedScopes, signal);
-        const attrs = JSON.parse(resource.content).configurations?.attrs?.properties;
-        result.set(type3, attrs ?? {});
-      }));
-      return result;
-    }
-    const controls2 = await load(agent, "schemas/control/", schemas);
-    for (const { type: type3, event } of events) {
-      requireValue(type3 === "timer" && event === "control_action" || Object.hasOwn(controls2.get(type3), event), "InvalidControlEvent", type3 + "/" + event);
-    }
-    const actions3 = await load("ActionAgent", "schemas/action/step/", stepChanges.keys());
-    for (const [type3, changes] of stepChanges)
-      for (const step of changes) {
-        if (record2(step.attrs))
-          for (const name of Object.keys(step.attrs))
-            requireValue(Object.hasOwn(actions3.get(type3), name), "InvalidFormStepProperty", type3 + "/" + name);
-      }
-  }
-  return { status: "Draft", remoteWrite: false, definition, changedPaths: ["/" + key2] };
-}
-
-// dist/runtime/public-mcp-catalog.generated.js
-var public_mcp_catalog_generated_default = { "tools": ["agents_get", "agents_list", "agents_run", "ai_runs_get", "app_install", "app_package_export", "app_package_manage", "app_template_import", "app_upgrade", "appbuilder_application_delete", "appbuilder_application_get", "appbuilder_application_move_workspace", "appbuilder_application_save", "appbuilder_component_contract", "appbuilder_component_delete", "appbuilder_component_get", "appbuilder_component_list", "appbuilder_component_permissions_apply", "appbuilder_component_permissions_get", "appbuilder_component_publish", "appbuilder_component_save", "appbuilder_component_types", "appbuilder_copilot_deployment_save", "appbuilder_copilot_deployments_list", "appbuilder_group_members_manage", "appbuilder_list_contract", "appbuilder_list_fields_write", "appbuilder_list_metadata_get", "appbuilder_list_object_get", "appbuilder_list_object_write", "appbuilder_list_objects_list", "appbuilder_list_sample_records_create", "appbuilder_list_write", "appbuilder_portal_create", "appbuilder_portal_definition_save", "appbuilder_portal_delete", "appbuilder_portal_domain_check", "appbuilder_portal_get", "appbuilder_portal_section_get", "appbuilder_portal_section_write", "appbuilder_portal_summary_get", "appbuilder_resource_contract", "appbuilder_resource_delete", "appbuilder_resource_list", "appbuilder_resource_save", "appbuilder_resource_types", "appbuilder_workflow_key_check", "appbuilder_workflow_manage", "appbuilder_workflow_metadata_get", "appbuilder_workspace_application_list", "copilots_get_sharing", "copilots_list_shared", "copilots_run", "copilots_set_sharing", "current_user_get", "data_export", "data_fields_get", "data_import", "departments_create", "departments_delete", "departments_list", "departments_update", "files_content_get", "files_upload", "get_profile", "lists_advanced_permissions_change", "lists_advanced_permissions_get", "lists_get", "lists_item_create", "lists_item_delete", "lists_item_file_add", "lists_item_get", "lists_item_update", "lists_item_versions_query", "lists_items_batch_create", "lists_items_batch_delete", "lists_items_batch_update", "lists_items_query", "lists_library_file_add", "lists_library_file_content_get", "lists_library_file_copy", "locations_create", "locations_delete", "locations_get", "locations_list", "locations_update", "metadata_manage", "organization_object_get", "positions_create", "positions_delete", "positions_list", "positions_update", "positions_users_add", "positions_users_list", "positions_users_remove", "public_form_manage", "scheduled_work_manage", "scheduled_work_query", "service_portal_group_create", "service_portal_group_delete", "service_portal_group_update", "service_portal_group_users_add", "service_portal_group_users_list", "service_portal_group_users_remove", "service_portal_groups_list", "service_portal_user_groups_list", "service_portal_users_manage", "service_portal_users_search", "service_portals_search", "tags_manage", "tenant_groups_create", "tenant_groups_delete", "tenant_groups_list", "tenant_groups_update", "tenant_groups_users_add", "tenant_groups_users_list", "tenant_groups_users_remove", "tenant_users_account_key_get", "tenant_users_create", "tenant_users_delete", "tenant_users_disable", "tenant_users_enable", "tenant_users_get", "tenant_users_manage", "tenant_users_search", "tenant_users_update", "utils_apppackage_set_sign", "utils_apppackage_verify_sign", "utils_compress_resource", "utils_decompress_resource", "utils_generate_guid", "utils_generate_ids", "webhooks_create", "webhooks_delete", "webhooks_get", "workflow_application_get", "workflow_applications_list", "workflow_delegations_manage", "workflow_delegations_query", "workflow_drafts_manage", "workflow_drafts_query", "workflow_form_start", "workflow_form_variables_get", "workflow_form_variables_update", "workflow_instance_tasks_list", "workflow_list_instances_list", "workflow_my_requests_list", "workflow_my_requests_manage", "workflow_runtime_manage", "workflow_runtime_query", "workflow_task_handle", "workflow_task_variables_get", "workflow_tasks_manage", "workflow_tasks_query", "workspace_create", "workspace_list"], "renamedTools": { "appbuilder_copilot_deploy": "appbuilder_copilot_deployment_save", "appbuilder_resource_get": "appbuilder_resource_list", "appbuilder_portal_save": "appbuilder_portal_definition_save", "app_import": "app_template_import", "groups_list": "tenant_groups_list", "groups_create": "tenant_groups_create", "groups_update": "tenant_groups_update", "groups_delete": "tenant_groups_delete", "groups_users_add": "tenant_groups_users_add", "groups_users_remove": "tenant_groups_users_remove", "groups_users_list": "tenant_groups_users_list", "users_account_key_get": "tenant_users_account_key_get", "users_search": "tenant_users_search", "users_get": "tenant_users_get", "users_create": "tenant_users_create", "users_update": "tenant_users_update", "users_enable": "tenant_users_enable", "users_disable": "tenant_users_disable", "users_delete": "tenant_users_delete", "workflow_instance_get": "workflow_application_get", "appbuilder_workspace_application_create": "appbuilder_application_save" }, "replacedTools": { "lists_fields_get": "data_fields_get", "service_portal_group_users_count": "service_portal_group_users_list", "service_portal_user_id_delete": "service_portal_users_manage", "workflow_tasks_todo": "workflow_tasks_query", "workflow_delegate_update": "workflow_delegations_manage", "workflow_delegate_enable": "workflow_delegations_manage", "workflow_delegate_disable": "workflow_delegations_manage", "workflow_delegate_get": "workflow_delegations_query", "workflow_delegate_create": "workflow_delegations_manage", "workflow_delegate_delete": "workflow_delegations_manage", "workflow_delegates_list": "workflow_delegations_query" }, "sourceHash": "42ffcb03c3b55ecc0ec8616dde09e0a7f94d7127f136ed419109bf3166505217" };
-
-// dist/runtime/cli-release.js
-import { readFile as readFile2, lstat as lstat3 } from "node:fs/promises";
-import { join as join2, resolve as resolve2 } from "node:path";
-
-// dist/runtime/compact-profiles.js
-var prefix = "<!-- builder-catalog-profile-v1 ";
-function profileReference(agentType, resourceVersion, profile) {
-  return "".concat(prefix).concat(agentType, " ").concat(resourceVersion, " ").concat(profile.contentHash, " ").concat(profile.length, " -->\nRead this profile via `builder profile` with builderAgentType `").concat(agentType, "`.\n");
-}
-async function readProfile(catalog, agentType, root, relativePath, signal, expected) {
-  const file = await catalog.fileCache.read({
-    root,
-    relativePath,
-    namespace: expected ? "profile:" + expected.contentHash : "profile-new-run",
-    authorize: () => resourcePath(relativePath),
-    ...signal ? { signal } : {}
-  });
-  let document = { content: file.content, contentHash: file.contentHash, length: file.length };
-  if (file.content.startsWith(prefix)) {
-    const host = relativePath.split("/")[1];
-    requireValue(isNativeHost(host) && relativePath === "host-profiles/".concat(host, "/current/").concat(agentType, ".md"), "CurrentResourceProfileMismatch", relativePath);
-    const { instructions: content } = await catalog.resolveBuilderInstructions(agentType, signal);
-    document = { content, contentHash: resourceDigest(content), length: Buffer.byteLength(content) };
-    requireValue(file.content === profileReference(agentType, catalog.lock.resourceVersion, document), "CurrentResourceProfileMismatch", relativePath);
-  }
-  if (expected) {
-    requireValue(document.contentHash === expected.contentHash, "FileHashMismatch", relativePath);
-    requireValue(document.length === expected.length, "FileLengthMismatch", relativePath);
-  }
-  return document;
-}
-
-// dist/runtime/resource-snapshot.js
-async function bindingRefs(catalog, agentType, signal) {
-  const instruction = await catalog.resolveInstruction(agentType, signal);
-  const paths = new Map(instruction.preloads.map((entry) => [entry.relativePath, entry]));
-  for (const fragment of instruction.fragments)
-    paths.set(fragment.document.relativePath, fragment.document);
-  const resources = [...paths.values()].sort((a, b) => a.relativePath < b.relativePath ? -1 : 1).map((entry) => ({ relativePath: entry.relativePath, contentHash: entry.contentHash, length: entry.length }));
-  return { resources, scopes: instruction.allowedScopes };
-}
-function fixedReader(catalog, ref, profileContent, scopes) {
-  return Object.freeze({
-    ref,
-    profileContent,
-    get: (path, signal) => catalog.get(path, scopes, signal),
-    resolveSchema: (request, signal) => {
-      requireValue(request.usage === "original" || request.agentType === ref.agentType, "SnapshotAgentMismatch", "schema");
-      return catalog.resolveSchema(request, scopes, signal);
-    },
-    resolveInstruction: (signal) => catalog.resolveInstruction(ref.agentType, signal)
-  });
-}
-async function createResourceSnapshot(catalog, agentType, profile, signal) {
-  const source3 = { root: profile.root, relativePath: resourcePath(profile.relativePath) };
-  const binding = await bindingRefs(catalog, agentType, signal);
-  const document = await readProfile(catalog, agentType, source3.root, source3.relativePath, signal);
-  requireValue(document.content.trim(), "EmptyProfile", source3.relativePath);
-  const material2 = {
-    formatVersion: "1.0",
-    sdkVersion: "0.1.0",
-    protocolVersion: "1.0",
-    release: catalog.lock,
-    agentType,
-    profile: { relativePath: source3.relativePath, contentHash: document.contentHash, length: document.length },
-    resources: binding.resources
-  };
-  const ref = deepFreeze({ ...material2, snapshotHash: resourceDigest(canonicalReleaseJson(material2)) });
-  return fixedReader(catalog, ref, document.content, binding.scopes);
-}
-function validateRef(ref) {
-  exact(ref, ["formatVersion", "sdkVersion", "protocolVersion", "release", "agentType", "profile", "resources", "snapshotHash"], [], "snapshot");
-  exact(ref.profile, ["relativePath", "contentHash", "length"], [], "snapshot.profile");
-  requireValue(ref.formatVersion === "1.0" && ref.sdkVersion === "0.1.0" && ref.protocolVersion === "1.0", "SnapshotVersionMismatch", "snapshot");
-  resourcePath(ref.profile.relativePath);
-  sha256(ref.profile.contentHash);
-  requireValue(Number.isSafeInteger(ref.profile.length) && ref.profile.length > 0, "InvalidProfileLength", "snapshot");
-  for (const resource of ref.resources) {
-    exact(resource, ["relativePath", "contentHash", "length"], [], "snapshot.resources");
-    resourcePath(resource.relativePath);
-    sha256(resource.contentHash);
-  }
-  const { snapshotHash, ...material2 } = ref;
-  requireValue(sha256(snapshotHash) === resourceDigest(canonicalReleaseJson(material2)), "SnapshotHashMismatch", "snapshot");
-  return snapshotHash;
-}
-async function restoreResourceSnapshot(ref, options, profileRoot, signal) {
-  validateRef(ref);
-  const fixed = deepFreeze(structuredClone(ref)), catalog = new LocalResourceCatalog({ ...options, lock: fixed.release });
-  const binding = await bindingRefs(catalog, fixed.agentType, signal);
-  requireValue(canonicalReleaseJson(binding.resources) === canonicalReleaseJson(fixed.resources), "SnapshotResourceMismatch", "snapshot");
-  const profile = await readProfile(catalog, fixed.agentType, profileRoot, fixed.profile.relativePath, signal, fixed.profile);
-  return fixedReader(catalog, fixed, profile.content, binding.scopes);
-}
-async function createCatalogSnapshot(catalog, paths, allowedScopes, signal) {
+function encodeNativeApprovalCreate(prepared2, publication2, input2, signal) {
   signal?.throwIfAborted();
-  const scopes = deepFreeze([...allowedScopes]), fixedPaths = deepFreeze([...paths]), normalized = normalizedScopes(scopes);
-  const lock = catalog.lock, get = catalog.get, verify = catalog.verifyRelease, releaseDirectory = catalog.releaseDirectory;
-  exact(lock, ["formatVersion", "resourceVersion", "packageSha256", "manifestSha256", "sourceRevision", "sdkVersion", "protocolVersion"], [], "catalog.lock");
-  const lockBytes = canonicalReleaseJson(lock), release = deepFreeze(structuredClone(lock));
-  const check2 = () => {
-    signal?.throwIfAborted();
-    requireValue(catalog.lock === lock && catalog.get === get && catalog.verifyRelease === verify && catalog.releaseDirectory === releaseDirectory && canonicalReleaseJson(lock) === lockBytes, "CatalogSourceChanged", "catalog");
+  exact(input2, ["definitionResourceId"], [], "nativeIds");
+  int64(input2.definitionResourceId);
+  requireValue(prepared2.operation === "Create" && input2.definitionResourceId !== prepared2.target.workflowId && input2.definitionResourceId !== prepared2.target.applicationId, "WorkflowNativeIdentity", "definitionResourceId");
+  requireValue(prepared2.constructionMode === "CompleteFinalized" && prepared2.finalizedContext, "WorkflowFinalizedContextRequired", "constructionMode");
+  const graph = structuredClone(prepared2.definition.definitionJson);
+  const appId2 = publicationAppId(publication2);
+  const definition = {
+    ...structuredClone(workflow_native_codec_generated_default.rootTemplate),
+    ...graph,
+    ProcModelAppID: appId2,
+    AppListSetID: prepared2.target.applicationId,
+    defkey: prepared2.target.key,
+    graphposition: approvalWorkflowInitialViewport(graph.childshapes)
   };
-  requireValue(typeof get === "function" && typeof verify === "function" && new Set(fixedPaths).size === fixedPaths.length, "InvalidCatalogSnapshotSource", "catalog/paths");
-  check2();
-  await verify.call(catalog, signal);
-  check2();
-  const resources = [];
-  for (const path of fixedPaths) {
-    resourcePath(path);
-    requireValue(scopeAllows(path, normalized), "ResourceScopeDenied", path);
-    check2();
-    const document = await get.call(catalog, path, scopes, signal);
-    check2();
-    requireValue(document.relativePath === path && document.kind === catalogKind(path) && typeof document.content === "string" && document.contentHash === resourceDigest(document.content) && document.length === Buffer.byteLength(document.content), "CatalogDocumentMismatch", path);
-    resources.push({ relativePath: path, contentHash: document.contentHash, length: document.length });
-  }
-  check2();
-  const material2 = {
-    kind: "Catalog",
-    formatVersion: "1.0",
-    sdkVersion: "0.1.0",
-    protocolVersion: "1.0",
-    release,
-    allowedScopes: scopes,
-    resources
+  const detail = {
+    Name: prepared2.definition.Name,
+    Key: prepared2.target.key,
+    IsItemPerm: false,
+    AppID: appId2,
+    ProcModelID: prepared2.target.workflowId,
+    Description: prepared2.definition.Description,
+    DefResourceID: input2.definitionResourceId,
+    Status: 0,
+    DeployedDefID: "0",
+    WorkflowType: 2,
+    Deployed: false,
+    NoRule: { Prefix: prepared2.target.key + "{date}{index}", StartIndex: 1, CustomLength: 5, AutoIncrement: 1 },
+    DefResource: compressApprovalWorkflowDefinition(definition, signal)
   };
-  check2();
-  return deepFreeze({ ...material2, snapshotHash: resourceDigest(canonicalReleaseJson(material2)) });
+  return candidate2("Create", prepared2.target, definition, detail, null);
 }
-async function restoreCatalogSnapshot(ref, options, signal) {
-  exact(ref, ["kind", "formatVersion", "sdkVersion", "protocolVersion", "release", "allowedScopes", "resources", "snapshotHash"], [], "snapshot");
-  const { snapshotHash, ...material2 } = ref;
-  requireValue(ref.kind === "Catalog" && ref.formatVersion === "1.0" && ref.sdkVersion === "0.1.0" && ref.protocolVersion === "1.0" && sha256(snapshotHash) === resourceDigest(canonicalReleaseJson(material2)), "CatalogSnapshotMismatch", "snapshot");
-  const fixed = deepFreeze(structuredClone(ref)), catalog = new LocalResourceCatalog({ ...options, lock: fixed.release });
-  const actual = await createCatalogSnapshot(catalog, fixed.resources.map((r) => r.relativePath), fixed.allowedScopes, signal);
-  requireValue(canonicalReleaseJson(actual) === canonicalReleaseJson(fixed), "CatalogSnapshotMismatch", "resources");
-  return { ref: fixed, catalog };
+function readNativeApprovalBaseline(baseline, target2, publication2, signal) {
+  signal?.throwIfAborted();
+  const normalized = normalizeApprovalComponentRead(baseline, native_workflow_generated_default.contract.Schema);
+  requireValue(normalized.AppID === publicationAppId(publication2) && normalized.ProcModelID === target2.workflowId && normalized.Key === target2.key && normalized.ListID === "0" && [0, 1].includes(normalized.Status) && normalized.Settings === void 0, "WorkflowNativeBaselineScope", "baseline");
+  int64(normalized.DefResourceID, "DefResourceID");
+  requireValue(normalized.Deployed ? normalized.Status === 1 && typeof normalized.DeployedDefID === "string" && normalized.DeployedDefID !== "0" : normalized.Status === 0 && normalized.DeployedDefID === "0", "WorkflowNativePublicationState", "baseline");
+  if (normalized.Deployed)
+    int64(normalized.DeployedDefID, "DeployedDefID");
+  requireValue(normalized.DefResourceID !== target2.workflowId && normalized.DefResourceID !== target2.applicationId, "WorkflowNativeIdentity", "DefResourceID");
+  const definition = decompressApprovalWorkflowDefinition(normalized.DefResource, signal);
+  requireValue(definition.workflowType === 2 && definition.ProcModelAppID === publicationAppId(publication2) && definition.AppListSetID === target2.applicationId && definition.defkey === target2.key && definition.ProcModelListID === null && definition.ProcModelListSetID === null, "WorkflowNativeIdentity", "preservedBaseline");
+  return { normalized, definition };
 }
-
-// dist/runtime/builder-design-plan-host.js
-var settingsPlanPath = "/_api/ver(3.0)/ai/agents/builder/chats/{chatId}/plans/{revisionId}";
-function builderDesignPlanCapabilities(transport) {
-  return {
-    formalPlanning: {
-      available: false,
-      owner: "BuilderCSharp",
-      reason: "TrustedBuilderChatTransportUnavailable"
-    },
-    planQuery: {
-      sdk: true,
-      transportBound: typeof transport?.get === "function",
-      method: "GET",
-      pathTemplate: settingsPlanPath,
-      permission: "SettingsEndpoint"
-    }
-  };
-}
-
-// dist/runtime/object-routes-release.js
-import { lstat as lstat2, readFile } from "node:fs/promises";
-import { join } from "node:path";
-var OBJECT_ROUTES_PATH = "object-routes.json";
-async function verifyPublishedObjectRoutes(sdkRoot, component, environment, resourceVersion) {
-  if (component === void 0)
-    return;
-  const { path, length, sha256: sha2562 } = exact(component, ["path", "length", "sha256"], [], "objectRoutes");
-  requireValue(path === OBJECT_ROUTES_PATH, "ObjectRoutesPublicationMismatch", "path");
-  const file = join(sdkRoot, path);
-  requireValue((await lstat2(file)).isFile(), "ObjectRoutesPublicationMismatch", path);
-  const bytes = await readFile(file);
-  requireValue(bytes.length === length && resourceDigest(bytes) === sha2562, "ObjectRoutesPublicationMismatch", path);
-  const index = JSON.parse(bytes.toString("utf8"));
-  requireValue(index.formatVersion === "builder-object-routes-1.0" && index.environment === environment && index.resourceVersion === resourceVersion, "ObjectRoutesPublicationMismatch", path);
-  return index;
-}
-
-// dist/runtime/cli-release.js
-var verifiedReleases = /* @__PURE__ */ new WeakMap();
-var verifiedPackageRoots = /* @__PURE__ */ new WeakMap();
-var currentCatalogs = /* @__PURE__ */ new WeakMap();
-var publishedObjectRoutes = /* @__PURE__ */ new WeakMap();
-function cliObjectPlanPublication(release) {
-  if (!release?.commands.includes("plan create"))
-    return;
-  const routes2 = publishedObjectRoutes.get(release), manifestHash = verifiedReleases.get(release);
-  requireValue(routes2 && manifestHash, "ObjectPlanPublicationRequired", "objectRoutes");
-  return { routes: routes2, manifestHash };
-}
-function cliReleaseRoot(release) {
-  const root = verifiedPackageRoots.get(release);
-  requireValue(root, "VerifiedPluginPublicationRequired", "release");
-  return root;
-}
-function selectAppEnvironment(configuration2, environment) {
-  requireValue(["uat", "production"].includes(environment), "AppPublicationConfigurationMismatch", "environment");
-  const root = exact(configuration2, ["formatVersion", "environments"], [], "appEnvironment");
-  requireValue(root.formatVersion === "T18-AppEnvironment-1.0", "AppPublicationConfigurationMismatch", "formatVersion");
-  const environments = exact(root.environments, [], ["uat", "production"], "environments");
-  for (const value of Object.values(environments)) {
-    const parameters2 = exact(value, ["appId"], [], "parameters");
-    requireValue(typeof parameters2.appId === "number" && Number.isInteger(parameters2.appId) && parameters2.appId > 0 && parameters2.appId <= 999, "AppPublicationConfigurationMismatch", "appId");
-  }
-  return environments[environment] === void 0 ? void 0 : deepFreeze(structuredClone(environments[environment]));
-}
-function captureAppPluginPublication(release) {
-  const manifestHash = verifiedReleases.get(release);
-  requireValue(manifestHash && release.appEnvironment, "AppPublicationRequired", "verifiedPluginRelease/appEnvironment");
-  text(release.pluginVersion, "pluginVersion");
-  return deepFreeze({
-    kind: "AppPluginPublication",
-    formatVersion: "1.0",
-    environment: release.environment,
-    endpoint: release.endpoint,
-    host: release.host,
-    pluginVersion: release.pluginVersion,
-    sdkVersion: release.sdkVersion,
-    protocolVersion: release.protocolVersion,
-    manifestHash,
-    configurationHash: release.appEnvironment.sourceHash,
-    parameters: structuredClone(release.appEnvironment.parameters)
-  });
-}
-async function loadCliRelease(packageRoot) {
-  const metadata2 = JSON.parse(await readFile2(join2(packageRoot, "package.json"), "utf8"));
-  if (metadata2.sharedBuilderRelease !== true)
-    return void 0;
-  const bytes = await readReleaseText(join2(packageRoot, "release.manifest.json"), async (path) => {
-    requireValue((await lstat3(path)).isFile(), "InvalidReleaseFile", "release");
-    return readFile2(path, "utf8");
-  });
-  const lock = JSON.parse(await readFile2(join2(packageRoot, "release.lock.json"), "utf8"));
-  requireValue(lock.formatVersion === "plugin-release-1.0" && resourceDigest(bytes) === lock.manifestSha256, "ReleaseManifestMismatch", "release");
-  const manifest = JSON.parse(bytes);
-  requireValue(manifest.formatVersion === "plugin-release-1.0" && manifest.sdkVersion === SDK_VERSION && manifest.protocolVersion === PROTOCOL_VERSION && isNativeHost(manifest.host) && (manifest.product === void 0 ? "yeeflow" : manifest.product) === product.id && manifest.connector === product.connector, "ReleaseVersionMismatch", "release");
-  requireValue(["production", "uat"].includes(manifest.environment) && manifest.endpoint === product.endpoints[manifest.environment], "ReleaseEnvironmentMismatch", "release");
-  requireValue(Array.isArray(manifest.commands) && Array.isArray(manifest.contractHashes), "InvalidReleasePolicy", "release");
-  requireValue(metadata2.version === manifest.sdkVersion && canonicalReleaseJson(manifest) === bytes, "ReleaseVersionMismatch", "release");
-  if (manifest.appEnvironment !== void 0) {
-    const declaration = exact(manifest.appEnvironment, ["sourcePath", "sourceHash", "parameters"], [], "appEnvironment");
-    requireValue(declaration.sourcePath === "config/app-environment.json", "AppPublicationConfigurationMismatch", "sourcePath");
-    const configuration2 = await readFile2(join2(packageRoot, declaration.sourcePath), "utf8");
-    const parameters2 = selectAppEnvironment(JSON.parse(configuration2), manifest.environment);
-    requireValue(resourceDigest(configuration2) === declaration.sourceHash && parameters2 && canonicalReleaseJson(parameters2) === canonicalReleaseJson(declaration.parameters), "AppPublicationConfigurationMismatch", "parameters/sourceHash");
-  }
-  const release = deepFreeze(manifest);
-  const resources = release.components?.resources;
-  requireValue(resources && !Object.hasOwn(resources, "catalogBundles") && Array.isArray(resources.bundles), "CurrentResourcePublicationRequired", "resources");
-  const catalog = new LocalResourceCatalog(currentResourceSource(release, resolve2(packageRoot)));
-  const authority = await openCurrentResourceAuthority(catalog);
-  const inventory = authority.manifest.sourceInventory;
-  const current = resources.current;
-  requireValue(inventory.files === current.files && inventory.agents === current.agents && authority.manifest.source.selectedContentSha256 === current.selectedContentSha256, "CurrentResourcePublicationMismatch", "resources");
-  const agentTypes = new Set(authority.manifest.agents.map((agent) => agent.agentType));
-  const currentLock = canonicalReleaseJson(authority.release);
-  for (const bundle of resources.bundles) {
-    requireValue(agentTypes.delete(bundle.agentType) && /^[A-Za-z][A-Za-z0-9_-]*$/.test(bundle.agentType) && canonicalReleaseJson(bundle.release) === currentLock && bundle.profile.relativePath === "host-profiles/".concat(release.host, "/current/").concat(bundle.agentType, ".md") && Number.isSafeInteger(bundle.profile.length) && bundle.profile.length > 0, "CurrentResourceProfileMismatch", "resources");
-    sha256(bundle.profile.contentHash, bundle.profile.relativePath);
-  }
-  requireValue(agentTypes.size === 0, "CurrentResourceProfileMismatch", "resources");
-  const routes2 = await verifyPublishedObjectRoutes(packageRoot, release.components.objectRoutes, release.environment, current.release.resourceVersion);
-  if (routes2)
-    publishedObjectRoutes.set(release, deepFreeze(routes2));
-  currentCatalogs.set(release, catalog);
-  verifiedReleases.set(release, resourceDigest(bytes));
-  verifiedPackageRoots.set(release, resolve2(packageRoot));
-  return release;
-}
-function currentResourceSource(release, root) {
-  const current = release.components?.resources?.current;
-  requireValue(current?.source === "resources", "CurrentResourcePublicationRequired", "resources");
-  requireValue(/^(?:uat|production)-[a-f0-9]{64}$/.test(current.release?.resourceVersion), "ReleaseVersionMismatch", "resources");
-  requireValue(current.release.resourceVersion.startsWith(release.environment + "-") && (release.environment !== "production" || release.components.resources.productionBinding === true), "ReleaseEnvironmentMismatch", "resources");
-  return { releaseDirectory: join2(root, "resources", current.release.resourceVersion), lock: current.release };
-}
-function currentCliResourceSource(release) {
-  return currentResourceSource(release, cliReleaseRoot(release));
-}
-function currentCliResourceCatalog(release) {
-  const catalog = currentCatalogs.get(release);
-  requireValue(catalog, "VerifiedPluginPublicationRequired", "release");
-  return catalog;
-}
-async function currentCliResourceSnapshot(release, agentType, signal) {
-  const catalog = currentCliResourceCatalog(release), profileRoot = cliReleaseRoot(release);
-  const { releaseDirectory } = currentCliResourceSource(release);
-  const bundle = release.components.resources.bundles.find((entry) => entry.agentType === agentType);
-  requireValue(bundle, "CurrentResourceProfileMismatch", agentType);
-  const { ref } = await createResourceSnapshot(catalog, agentType, { root: profileRoot, relativePath: bundle.profile.relativePath }, signal);
-  requireValue(canonicalReleaseJson(ref.profile) === canonicalReleaseJson(bundle.profile), "CurrentResourceProfileMismatch", agentType);
-  return { ref, releaseDirectory, profileRoot };
-}
-function isNewResourcePreparation(command) {
-  if (["resources", "resources snapshot-create", "list write prepare", "list write claim", "service-portal host-prepare", "service-portal host-claim"].includes(command))
-    return true;
-  const [domain, action] = command.split(" ");
-  if (domain === "builder")
-    return action === "profile" || action === "validate-custom-code" || action === "control-styles";
-  if (/^(?:store-)?prepare(?:-|$)/.test(action ?? "") || action === "bind-reads" || action === "baseline-prepare")
-    return true;
-  return [
-    "run init",
-    "list init",
-    "list attach-defaults",
-    "list initialize-children",
-    "list fields",
-    "list form",
-    "workflow store-lifecycle-initialize",
-    "workflow initialize-definition",
-    "workflow validate-formula",
-    "workflow compile-expression"
-  ].includes(command);
-}
-function resourceSources(input2) {
-  const found = [];
-  for (const [name, value] of Object.entries(input2))
-    if (name.endsWith("Source") && value && typeof value === "object") {
-      const source3 = value;
-      if (source3.releaseDirectory !== void 0 && source3.lock !== void 0)
-        found.push({ releaseDirectory: source3.releaseDirectory, lock: source3.lock });
-    }
-  const snapshots = input2.snapshots ?? (input2.snapshot ? [input2.snapshot] : []);
-  if (Array.isArray(snapshots))
-    for (const value of snapshots) {
-      const source3 = value;
-      if (source3?.ref?.release)
-        found.push({ ...source3.releaseDirectory ? { releaseDirectory: source3.releaseDirectory } : {}, lock: source3.ref.release });
-    }
-  return found;
-}
-async function verifyCliPreparationResources(release, command, input2, projectRoot, signal) {
-  if (!isNewResourcePreparation(command))
-    return;
-  const sources = resourceSources(input2);
-  let catalog;
-  if (release) {
-    catalog = currentCliResourceCatalog(release);
-    const current = release.components.resources.current;
-    for (const source3 of sources)
-      requireValue(canonicalReleaseJson(source3.lock) === canonicalReleaseJson(current.release), "ResourcePublicationOutOfDate", "new preparation");
-    await openCurrentResourceAuthority(catalog, signal);
-  }
-  const resourceRoot = join2(projectRoot, "resources");
-  try {
-    requireValue((await lstat3(resourceRoot)).isDirectory(), "InvalidResourceSourceRoot", "resources");
-  } catch (error2) {
-    if (error2.code === "ENOENT")
-      return;
-    throw error2;
-  }
-  if (catalog)
-    await catalog.verifyCurrentSource(resourceRoot, signal);
-  else
-    for (const source3 of sources) {
-      requireValue(source3.releaseDirectory, "ResourceReleaseDirectoryRequired", "resources");
-      await new LocalResourceCatalog({ releaseDirectory: source3.releaseDirectory, lock: source3.lock }).verifyCurrentSource(resourceRoot, signal);
-    }
-}
-function assertCliRelease(release, command, input2) {
-  if (release.product !== void 0) {
-    requireValue(release.product === product.id && release.connector === product.connector && release.endpoint === product.endpoints[release.environment], "ReleaseConnectionMismatch", "product");
-  }
-  requireValue(release.commands.includes(command), "ReleaseCapabilityUnavailable", "command");
-  const connections = [input2.identity, ...Object.entries(input2).filter(([key2]) => key2.endsWith("Connection")).map(([, value]) => value)];
-  const host = input2.host === void 0 ? void 0 : object(input2.host, "host");
-  if (host) {
-    requireValue(host.connector === release.connector && host.pluginIdentity === product.plugins[release.host], "ReleaseConnectionMismatch", "host");
-    connections.push(host.connection);
-  }
-  requireValue(input2.environment === void 0 || input2.environment === release.environment, "ReleaseEnvironmentMismatch", "input");
-  for (const value of connections)
-    if (value !== void 0) {
-      const connection3 = object(value, "connection");
-      requireValue(connection3.environment === release.environment && connection3.endpoint === release.endpoint && connection3.host === release.host && typeof connection3.connectionIdentity === "string" && connection3.connectionIdentity.length > 0, "ReleaseConnectionMismatch", "connection");
-    }
-  for (const value of [host?.binding, input2.fixedRequest === void 0 ? void 0 : object(input2.fixedRequest, "fixedRequest").binding])
-    if (value !== void 0) {
-      const binding = object(value, "binding");
-      requireValue(binding.environment === release.environment && binding.host === release.host && release.contractHashes.includes(String(binding.contractHash)), "ReleaseContractMismatch", "binding");
-    }
-  for (const key2 of ["snapshot", "snapshots"])
-    if (input2[key2] !== void 0) {
-      const values = key2 === "snapshots" ? input2[key2] : [input2[key2]];
-      requireValue(Array.isArray(values), "InvalidReleaseSnapshot", key2);
-      for (const value of values) {
-        const ref = object(object(value, key2).ref, "ref");
-        const resource = object(ref.release, "release");
-        const publication2 = release.components.resources;
-        requireValue((release.environment === "uat" || publication2.productionBinding === true) && String(resource.resourceVersion).startsWith(release.environment + "-"), "ReleaseEnvironmentMismatch", key2);
-        requireValue(canonicalReleaseJson(publication2.current.release) === canonicalReleaseJson(resource) && publication2.bundles.some((bundle) => bundle.agentType === ref.agentType && canonicalReleaseJson(bundle.profile) === canonicalReleaseJson(ref.profile)), "ReleaseSnapshotMismatch", key2);
-      }
-    }
-}
-function cliReleaseStatus(release, designPlanTransport, availableHostTools) {
-  if (!release)
-    return {
-      status: "Unsupported",
-      error: { code: "UnboundDevelopmentPackage" },
-      builderPlanning: builderDesignPlanCapabilities(designPlanTransport)
-    };
-  const customServiceRoute = publishedObjectRoutes.get(release)?.routes.find((route2) => route2.object === "Custom Service");
-  const permissionRoute = publishedObjectRoutes.get(release)?.routes.find((route2) => route2.object === "Component permissions")?.operations.update;
-  const available = availableHostTools && new Set(availableHostTools.map(logicalTool));
-  const catalog = new Set(public_mcp_catalog_generated_default.tools);
-  const missingCatalogTools = available ? public_mcp_catalog_generated_default.tools.filter((name) => !available.has(name)) : [];
-  const obsoleteTools = available ? Object.entries(public_mcp_catalog_generated_default.renamedTools).filter(([previous]) => available.has(previous)).map(([previous, current]) => ({ previous, current, currentAvailable: available.has(current) })) : [];
-  const replacedTools = available ? Object.entries(public_mcp_catalog_generated_default.replacedTools).filter(([previous]) => available.has(previous)).map(([previous, current]) => ({ previous, current, currentAvailable: available.has(current), requiresNewArguments: true })) : [];
-  const unrecognizedTools = available ? [...available].filter((name) => !catalog.has(name) && !name.startsWith("mcp__") && !Object.hasOwn(public_mcp_catalog_generated_default.renamedTools, name) && !Object.hasOwn(public_mcp_catalog_generated_default.replacedTools, name)).sort() : [];
-  const missingHostActions = available ? (release.hostActions ?? []).filter((action) => !available.has(action.toolName)).map((action) => ({ actionId: action.id, toolName: action.toolName })) : [];
-  const planning = cliObjectPlanPublication(release);
-  const permissionTools = permissionRoute?.requiredHostTools;
-  const designerTools = ["form_get_actions", "form_upsert_action"];
-  const formDefinitionSave = release.hostActions?.find((action) => action.id === "Form/Update");
-  const canCompose = release.commands.includes(formAuthoring.command);
-  const formActionAuthoring = {
-    compose: canCompose ? formAuthoring : null,
-    designerProfile: "ListFormAgent",
-    requiresBuilderFormContext: !canCompose,
-    designerTools,
-    submitConfirmation: formDefinitionSave?.path.prepare.includes("form prepare-update") && release.commands.includes("form prepare-update") ? {
-      command: "form prepare-update",
-      input: "formUpdateInput.submitConfirmation",
-      fields: ["actionId", "question"],
-      listType: 1,
-      requiresBuilderFormContext: false,
-      requiresUnboundOnSubmit: true
-    } : null,
-    registeredSdkCommands: [...designerTools, formAuthoring.command].filter((name) => release.commands.includes(name)),
-    hostToolInventory: available ? "Reported" : "NotProvided",
-    ...available ? { missingHostTools: designerTools.filter((name) => !available.has(name)) } : {},
-    definitionSave: formDefinitionSave ? {
-      actionId: formDefinitionSave.id,
-      toolName: formDefinitionSave.toolName,
-      prepareCommands: formDefinitionSave.path.prepare
-    } : null,
-    recordSubmissionVerified: false
-  };
-  const directMcpOperations = Object.fromEntries([
-    ["publicFormShareLink", "public_form_manage", ["Get", "CreateLink"]],
-    ["applicationGroupMemberImport", "data_import", ["Template", "Preview", "Submit"]],
-    ["applicationGroupMembers", "appbuilder_group_members_manage", ["Query", "Add", "Remove", "Update"]],
-    ["servicePortalUsers", "service_portal_users_manage", ["Create", "Update", "Invite", "SendInvitation", "DeleteBatch"]],
-    ["scheduledWorkflowManagement", "appbuilder_workflow_manage", ["GetStatus", "Enable", "Disable"]],
-    ["approvalWorkflowManagement", "appbuilder_workflow_manage", ["ExportTemplate", "GetStatus", "Enable", "Disable"]],
-    ["workflowApplications", "workflow_applications_list", ["List"]],
-    ["workflowDelegationQuery", "workflow_delegations_query", ["List", "Get"]],
-    ["workflowDelegationManagement", "workflow_delegations_manage", ["Create", "Update", "Delete", "Enable", "Disable"]],
-    ["workflowTaskQuery", "workflow_tasks_query", ["List", "Get", "Claimable", "Active"]],
-    ["workflowTaskManagement", "workflow_tasks_manage", ["Claim", "CancelClaim", "Recall", "Transfer", "AdminTransfer", "Endorse", "Remind"]],
-    ["workflowMyRequests", "workflow_my_requests_list", ["List"]],
-    ["workflowMyRequestManagement", "workflow_my_requests_manage", ["Withdraw", "Cancel"]],
-    ["workflowDraftQuery", "workflow_drafts_query", ["List", "Get", "Fields"]],
-    ["workflowDraftManagement", "workflow_drafts_manage", ["Create", "Update", "Delete", "Submit"]]
-  ].map(([operation4, toolName, actions3]) => [operation4, {
-    toolName,
-    actions: actions3,
-    ...operation4 === "applicationGroupMemberImport" ? { targetType: "ApplicationGroupMembers" } : {},
-    ...available ? { toolAvailable: available.has(toolName) } : {}
-  }]));
-  const customServiceOperations = {};
-  for (const [operation4, { requiredHostTools, hostDependency }] of Object.entries(customServiceRoute?.operations ?? {})) {
-    if (requiredHostTools)
-      customServiceOperations[operation4] = {
-        requiredHostTools,
-        ...available ? { missingHostTools: requiredHostTools.filter((name) => !available.has(name)) } : {}
-      };
-    else if (hostDependency)
-      customServiceOperations[operation4] = { hostDependency };
-  }
-  return {
-    status: "Ready",
-    release,
-    ...available ? { mcpToolInventory: {
-      expectedToolCount: catalog.size,
-      status: obsoleteTools.length || replacedTools.length || missingCatalogTools.length || unrecognizedTools.length || missingHostActions.length ? "Mismatch" : "NamesMatch",
-      missingCatalogTools,
-      obsoleteTools,
-      replacedTools,
-      unrecognizedTools,
-      missingHostActions,
-      evidence: "ReportedToolNamesOnly"
-    } } : {},
-    ...release.formatVersion === "plugin-release-1.0" ? { formActionAuthoring, directMcpOperations } : {},
-    ...Object.keys(customServiceOperations).length ? { customService: { operations: customServiceOperations } } : {},
-    ...permissionTools && planning ? { componentPermissions: {
-      authorizationSource: "ApprovedObjectPlan",
-      requiredHostTools: permissionTools,
-      ...available ? { missingHostTools: permissionTools.filter((name) => !available.has(name)) } : {}
-    } } : permissionRoute ? { componentPermissions: { hostDependency: permissionRoute.hostDependency ?? "Approved object-plan publication" } } : {},
-    ...planning ? { objectPlanning: {
-      approval: ["reviewed", "direct"],
-      commands: ["plan execute", "plan create", "plan show", "plan approve", "plan start", "plan next", "plan prepare", "plan prepare-list-next"].filter((command) => release.commands.includes(command))
-    } } : {},
-    ...verifiedReleases.has(release) ? { builderPlanning: builderDesignPlanCapabilities(designPlanTransport) } : {}
-  };
-}
-
-// dist/runtime/atomic-native-policy.js
-function isAtomicNativeConnection(connection3) {
-  return matchesMcpEndpoint(connection3);
-}
-var productionAtomicContractHashes = Object.freeze([.../* @__PURE__ */ new Set([
-  applicationSaveToolHash,
-  productionListObjectWriteHash,
-  ...Object.values(productionViewToolHashes),
-  ...Object.values(native_basic_list_generated_default.tools).map((t) => t.declarationHash),
-  ...Object.values(native_fields_generated_default.tools).map((t) => t.declarationHash),
-  ...Object.values(native_form_generated_default.tools).map((t) => t.declarationHash),
-  ...Object.values(native_view_generated_default.tools).map((t) => t.declarationHash)
-])].sort());
-function isProductionAtomicSnapshotBound(binding, release, publication2) {
-  requireValue(binding.environment === "production" && isNativeHost(binding.host), "ContractMismatch", "binding");
-  return publication2?.environment === "production" && publication2.host === binding.host && publication2.components.resources.productionBinding === true && canonicalReleaseJson(release) === canonicalReleaseJson(currentCliResourceSource(publication2).lock);
-}
-
-// dist/runtime/app-execution.js
-import { createHash as createHash4 } from "node:crypto";
-var APP_EXECUTION_BINDING = native_app_generated_default.adapterBinding;
-function validateMenuUpdate(before, after, settings) {
-  const reorder = settings.reorderMenus === true;
-  const removed = /* @__PURE__ */ new Set([...settings.removeMenuItemIds ?? [], ...settings.removeEmptyMenuGroupIds ?? []]);
-  function entries(nodes, parent = "") {
-    return nodes.flatMap((raw2) => {
-      const node = object(raw2, "menu");
-      const id2 = text(node.ListID ?? node.ID, "menu/identity");
-      const fixed = { ...node };
-      delete fixed.Icon;
-      if (node.Type !== "link")
-        delete fixed.IsHidden;
-      if (node.Type === "classes") {
-        delete fixed.Title;
-        delete fixed.list;
-      } else
-        delete fixed.DisplayName;
-      return [
-        { id: id2, type: node.Type, fixed: canonicalJson([reorder ? "" : parent, fixed]) },
-        ...entries(Array.isArray(node.list) ? node.list : [], id2)
-      ];
+function appendWorkflowListFields(variables, additions) {
+  if (additions === void 0)
+    return variables;
+  requireValue(Array.isArray(additions), "InvalidWorkflowListFields", "listFieldAdditions");
+  const result = structuredClone(variables);
+  for (const addition of additions) {
+    exact(addition, ["listrefId", "field"], [], "listFieldAdditions");
+    const list = result.listref.find(function(item) {
+      return item.id === addition.listrefId;
     });
+    requireValue(list && addition.field && typeof addition.field.id === "string" && !list.fields.some(function(item) {
+      return item.id === addition.field.id;
+    }), "InvalidWorkflowListField", "listrefId/field.id");
+    list.fields.push(addition.field);
   }
-  const remaining = entries(after);
-  for (const old of entries(before)) {
-    if (removed.has(old.id)) {
-      requireValue(!remaining.some((item) => item.id === old.id), "AppMenuRemovalConflict", old.id);
+  return result;
+}
+var variableGroups = ["basic", "listref", "filter", "tempVars"];
+function editApprovalVariables(original, edits, additions) {
+  if (edits === void 0)
+    return appendWorkflowListFields(original, additions);
+  exact(edits, [], [...variableGroups], "variables");
+  const result = structuredClone(original);
+  for (const key of variableGroups) {
+    const entries = edits[key];
+    if (entries === void 0)
       continue;
+    requireValue(Array.isArray(entries), "InvalidWorkflowVariables", key);
+    const seen = /* @__PURE__ */ new Set();
+    const group = result[key];
+    for (const entry of entries) {
+      requireValue(entry && typeof entry.id === "string" && entry.id.trim(), "InvalidWorkflowIdentifier", key);
+      requireValue(!seen.has(entry.id), "DuplicateWorkflowVariable", key);
+      seen.add(entry.id);
+      const index = group.findIndex(function(item) {
+        return item.id === entry.id;
+      });
+      if (index === -1)
+        group.push(structuredClone(entry));
+      else
+        group[index] = structuredClone(entry);
     }
-    const index = remaining.findIndex((item) => item.fixed === old.fixed);
-    requireValue(index >= 0, "AppMenuProtectedFields", old.id);
-    remaining.splice(index, 1);
   }
-  requireValue(remaining.every((item) => item.type === "classes" || item.type === "process" || typeof item.type === "number"), "AppMenuUnsupportedAddition", "sort");
-  requireValue(canonicalJson(before) !== canonicalJson(after), "AppMenuUnchanged", "sort");
-}
-function validateAppAppearanceGuidSource(input2) {
-  const allocation = input2.appearanceAssembly?.guidAllocation;
-  if (allocation)
-    requireValue(allocation.toolName === "utils_generate_guid", "AppAppearanceGuidSource", "guidAllocation/toolName");
-}
-function appToolHash(toolName, environment = "uat") {
-  requireValue(["production", "uat"].includes(environment), "InvalidEnvironment", "environment");
-  requireValue(!Object.hasOwn(public_mcp_catalog_generated_default.renamedTools, toolName), "AppToolOutsideScope", "toolName");
-  if (toolName === "appbuilder_application_save")
-    return applicationSaveToolHash;
-  if (toolName === "appbuilder_resource_list")
-    return sha256(appResourceListToolHash);
-  const tool2 = native_app_generated_default.tools.find((t) => t.name === pinnedTool(toolName));
-  requireValue(tool2, "AppToolOutsideScope", "toolName");
-  return sha256(createHash4("sha256").update(tool2.description).digest("hex"));
-}
-function appExecutionArguments(input2) {
-  const fixed = checkedAppExecutionInput(input2);
-  const pub = exact(input2.publication, ["kind", "formatVersion", "environment", "endpoint", "host", "pluginVersion", "sdkVersion", "protocolVersion", "manifestHash", "configurationHash", "parameters"], [], "publication");
-  exact(pub.parameters, ["appId"], [], "parameters");
-  sha256(pub.manifestHash);
-  sha256(pub.configurationHash);
-  text(pub.pluginVersion, "pluginVersion");
-  requireValue(pub.kind === "AppPluginPublication" && pub.formatVersion === "1.0" && isAtomicNativeConnection(input2.publication) && isNativeHost(pub.host) && pub.sdkVersion === "0.1.0" && pub.protocolVersion === "1.0" && input2.publication.parameters.appId === input2.target.appId, "AppPublicationBindingMismatch", "publication");
-  let prepared2;
-  if (input2.preparation.kind === "Create") {
-    exact(input2.preparation, ["kind", "input"], [], "preparation");
-    requireValue(input2.operation === "Create" && input2.objectKind === "AppRoot", "AppOperationMismatch", "preparation");
-    prepared2 = prepareAppCreate({ ...input2.preparation.input, resources: input2.resources });
-    requireValue(input2.preparation.input.info.Title === input2.target.title, "AppTargetMismatch", "title");
-  } else if (input2.preparation.kind === "Settings") {
-    exact(input2.preparation, ["kind", "input"], [], "preparation");
-    requireValue(input2.operation === "Update" && input2.objectKind === "AppRoot", "AppOperationMismatch", "preparation");
-    validateAppAppearanceGuidSource(input2.preparation.input);
-    const settings = input2.preparation.input;
-    prepared2 = prepareAppSettings({ ...settings, resources: input2.resources });
-    if (settings.category === "Menus") {
-      const patch = exact(settings.patch, [], ["sort"], "patch");
-      const before = object(settings.baseline.definition.LayoutView ?? {}, "LayoutView").sort ?? [];
-      const after = object(object(prepared2.definition, "application").LayoutView, "LayoutView").sort;
-      requireValue((!!settings.removeMenuItemIds?.length || !!settings.removeEmptyMenuGroupIds?.length || Array.isArray(patch.sort) && patch.sort.length > 0) && Array.isArray(before) && Array.isArray(after), "AppMenuPatchInvalid", "sort");
-      validateMenuUpdate(before, after, settings);
-    }
-  } else {
-    exact(input2.preparation, ["kind", "input", "baseline"], [], "preparation");
-    requireValue(input2.preparation.kind === "Resources" && input2.objectKind === "AppResource" && input2.operation === "Update", "AppOperationMismatch", "preparation");
-    prepared2 = prepareAppResources({ ...input2.preparation.input, resources: input2.resources });
+  for (const list of original.listref) {
+    const updated = result.listref.find(function(item) {
+      return item.id === list.id;
+    });
+    requireValue(updated && Array.isArray(updated.fields) && list.fields.every(function(field) {
+      return updated.fields.some(function(item) {
+        return item?.id === field.id;
+      });
+    }), "WorkflowListFieldRemovalUnsupported", list.id);
   }
-  assertJson(prepared2);
-  assertJson(input2.definition);
-  requireValue(canonicalJson(prepared2) === canonicalJson(input2.definition), "AppCandidateMismatch", "definition");
-  return fixed.preparation.kind === "Resources" ? encodeAppResources(fixed.definition, fixed.preparation.baseline, "ChangedOnly") : encodeApp(fixed.definition, fixed.preparation.kind === "Settings" ? fixed.preparation.input.baseline : void 0);
+  return appendWorkflowListFields(result, additions);
 }
-function validateAppResult(input2, requestHash, result) {
-  requireValue(result.partialReceipts.length === 0 && (!result.receipt || result.receipt.kind === "AppAcknowledgement"), "ReceiptKindMismatch", "app.receipt");
-  if (result.status !== "Succeeded")
-    return;
-  const r = result.receipt;
-  requireValue(r?.kind === "AppAcknowledgement" && result.actualStatus === 0 && r.workspaceId === input2.target.workspaceId && r.appId === input2.target.appId && r.category === input2.target.category && r.requestHash === requestHash && JSON.stringify(r.submittedIds) === JSON.stringify(submittedAppIds(input2)) && (input2.operation === "Create" ? r.data === r.applicationId : r.applicationId === input2.target.applicationId && (input2.objectKind === "AppRoot" ? r.data === r.applicationId : r.data === true)), "ReceiptTargetMismatch", "app.receipt");
+function encodeApprovalDraftEdit(baseline, target2, publication2, nodes, forms, signal, listFieldAdditions, variableEdits) {
+  const { normalized, definition } = readNativeApprovalBaseline(baseline, target2, publication2, signal);
+  const variables = editApprovalVariables(definition.variables, variableEdits, listFieldAdditions);
+  const pageurls = forms ?? definition.pageurls;
+  if (variableEdits !== void 0)
+    validateEditedVariableBindings(pageurls, definition.variables, variables);
+  const changedPaths = [
+    ...equal2(nodes, definition.childshapes) ? [] : ["/childshapes"],
+    ...equal2(pageurls, definition.pageurls) ? [] : ["/pageurls"],
+    ...variableGroups.filter(function(key) {
+      return !equal2(variables[key], definition.variables[key]);
+    }).map(function(key) {
+      return "/variables/" + key;
+    })
+  ];
+  requireValue(changedPaths.length > 0, "WorkflowEditUnchanged", "definitionJson");
+  const edited = { ...definition, childshapes: nodes, pageurls, variables };
+  const detail = { ...normalized, Deployed: false, DefResource: compressApprovalWorkflowDefinition(edited, signal) };
+  return { candidate: candidate2("DraftEdit", target2, edited, detail, baseline), changedPaths };
 }
-export { LIST_WORKFLOW_EXECUTION_BINDING, listWorkflowSaveToolHash, WORKFLOW_EXECUTION_BINDING, WORKFLOW_NATIVE_SAVE_BINDING, workflowSaveToolHash, APP_EXECUTION_BINDING, appToolHash, native_fields_generated_default, native_view_generated_default, listWorkflowExecutionArguments, workflowExecutionBinding, workflowExecutionArguments, appExecutionArguments, isNativeWorkflowExecutionInput, validateNativeWorkflowResult, validateWorkflowSaveResponse, validateAppResult, validateWorkflowResult, validateListWorkflowResult, isWorkflowStoreBinding, validateWorkflowSimulationObservation, validateListWorkflowSaveResponse, restoreCatalogSnapshot, restoreResourceSnapshot, isProductionAtomicSnapshotBound, assertWorkflowExecutionAuthority, isLocalWorkflowBinding, isAtomicNativeConnection, nativeViewReadTools, currentCliResourceSource, captureAppPluginPublication, workflowPrincipalFromCurrentUser, workflowPrincipalFromReads, validateStandaloneWorkflowListMappings, native_bundle_generated_default, bindListWorkflowTriggerFields, prepareNativeListWorkflowCreate, projectNativeListWorkflowBaseline, prepareNativeListWorkflowTitleUpdate, listWorkflowNativeFactsHash, validateListWorkflowCreateReads, currentCliResourceCatalog, currentCliResourceSnapshot, validateAppAppearanceGuidSource, cliReleaseRoot, createResourceSnapshot, createCatalogSnapshot, decodeListWorkflowDefinition, assertCliRelease, cliObjectPlanPublication, verifyCliPreparationResources, workflowSaveContractHash, issueWorkflowExecutionAuthority, workflowNativeSaveResponse, workflowSimulationResponse, listWorkflowExecutionFactsHash, rebuildListWorkflowExecution, listWorkflowSaveResponse, withWorkflowDraftEditAuthority, copilotDeploymentSaveToolHash, cliReleaseStatus, isNewResourcePreparation, composeForm, loadCliRelease };
+function prepareNativeApprovalRename(baseline, name, target2, publication2, signal) {
+  const { definition } = readNativeApprovalBaseline(baseline, target2, publication2, signal);
+  const renamed = prepareApprovalComponentRename(baseline, name, native_workflow_generated_default.contract.Schema);
+  requireValue(renamed.detail.DefResource === baseline.DefResource, "WorkflowBaselinePreservationFailed", "DefResource");
+  return candidate2("Rename", target2, definition, renamed.detail, renamed.baseline);
+}
+export { SCHEDULED_WORKFLOW_EXECUTION_BINDING, SCHEDULED_WORKFLOW_CONSTRUCTION_BINDING, SCHEDULED_WORKFLOW_DRAFT_BINDING, isNativeScheduledDraftInput, native_workflow_generated_default, scheduledDraftExecutionArguments, scheduledWorkflowExecutionArguments, scheduledConstructionExecutionArguments, rebuildPreservedFinalizedApprovalCreate, encodeApprovalDraftEdit, prepareNativeApprovalRename, workflowNativeFactsHash, workflowNodeContextSnapshot, assertWorkflowNodeContextResourceSource, assertWorkflowNodeContextDefinition, workflowNodeFinalizedContext, workflowNodeRunValidation, prepareNativeApprovalCreate, readNativeApprovalBaseline, WORKFLOW_RESOURCE_MARKER, compressMarkedWorkflowResource, readWorkflowResource, openCurrentResourceAuthority, native_basic_list_generated_default, basic_list_execution_generated_default, DASHBOARD_EXECUTION_BINDING, dashboardSaveToolHash, DATA_REPORT_EXECUTION_BINDING, DATA_REPORT_PARENT_BINDING, DATA_REPORT_DRAFT_BINDING, dataReportSaveToolHash, FORM_REPORT_EXECUTION_BINDING, REAL_SOURCE_FORM_REPORT_BINDING, FORM_REPORT_DRAFT_BINDING, FORM_REPORT_STATUS_REPAIR_BINDING, formReportSaveToolHash, scheduledWorkflowSaveToolHash, dashboardExecutionBinding, dashboardExecutionArguments, dataReportExecutionBinding, dataReportExecutionArguments, isNativeFormReportDraftInput, formReportNativeBinding, formReportDraftExecutionArguments, anyFormReportExecutionArguments, isNativeDataReportDraftInput, isFormReportNativeBinding, validateDataReportDraftResult, validateDataReportDraftResponse, validateFormReportDraftResult, validateFormReportDraftResponse, validateScheduledDraftResult, validateScheduledDraftSaveResponse, validateFormReportResult, validateDashboardResult, validateDataReportResult, validateFormReportSimulationResponse, validateDataReportSimulationResponse, validateDashboardSimulationResponse, permitsFormReportStatusRepairSnapshots, validateDataReportDraftParent, validateFormReportDraftParent, validateScheduledDraftParent, parseStandaloneWorkflowFlowHtml, decodeStandaloneWorkflowHtml, hasOwnedWorkflowNodeRunValidation, editApprovalVariables, finalizeStandaloneWorkflowNodes, captureWorkflowNodeContext, validateNativeApprovalDefinition, restoreWorkflowNodeContext, native_scheduled_workflow_generated_default, captureCatalogLock, validateScheduledCreateReads, prepareNativeScheduledRename, scheduledNativeContractHash, prepareNativeScheduledCreate, prepareNativeScheduledCarrierRename, prepareScheduledDraftEdit, scheduledConstructionFactsHash, prepareNativeFormReportUpdate, prepareNativeRealSourceFormReport, formReportStatusRepairContractHash, formReportNativeFactsHash, formReportExecutionArguments, realSourceFormReportFactsHash, prepareFormReportDraft, formReportDraftContractHash, formReportDraftSaveResponse, formReportSimulationResponse, dataReportScopes, dataReportResources, prepareDataReportParent, validateDataReportParent, prepareNativeDataReportUpdate, prepareNativeDashboardUpdate, approvalWorkflowInitialViewport, prepareScheduledDraftCreate, prepareScheduledDraftRename, scheduledDraftSaveResponse, dataReportDraftResources, prepareDataReportDraft, dataReportNativeFactsHash, dataReportDraftSaveResponse, dataReportSimulationResponse, dashboardNativeFactsHash2, dashboardSimulationResponse, encodeExistingSchedule, encodeScheduledDraftSettingsEdit, prepareCurrentDataReportGraphSave, prepareScopedFormReportViewColumns, prepareScopedFormReportViews, prepareScopedFormReportUpdate, evaluateStandaloneWorkflowExpression, prepareCurrentDataReportGraph, FormReportParentStatusError };

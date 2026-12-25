@@ -1,316 +1,21 @@
-import "./chunk-DRNITYI6-part7.js";
-import { deserializeNativeJson, NativeJsonSerializerError, resolveDataListFormField, dataListWorkflowFieldControl, dataListFieldControl, validateConfirmedFields } from "./chunk-DRNITYI6-part6.js";
-import { ProtocolError, NativeJsonElement, readNativeValue, isBuilderWhitespace, parseNativeJson, NativeJsonParseError, materializeProviderJson, ordinalIgnoreCaseKey, serializeProviderJsonNode, assertJson, nativeRecord, validateResourceContents, requireValue, deepFreeze, object, requireFixedResource, ListFieldFormulaError, exact, DOCUMENT_SAMPLE_PATH, requireFixedResources, DOCUMENT_BUILTIN_NAMES, text, int64, canonicalJson, isFieldWriteAcknowledgement, sha256, APP_SCHEMA_PATHS, contentDigest, trimBuilderWhitespace, nativeLayoutTypes } from "./chunk-DRNITYI6-part2.js";
-import { resolveFormulaScopeValues, formulaWorkflowVariables, workflowStorageJsonString, calculationMatchesCatalogReference, requiredFormulaWorkflowVariables, resolveFormulaScope, validateCalculationTokenOrder, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts } from "./chunk-DRNITYI6-part7.js";
-import { compileNativeJsonSchema, compileNativeJsonSchemaRaw, compileJsonSchema } from "./chunk-DRNITYI6-part3.js";
-import { normalizeNewFormDefinition, validateFormControlStructure, requireFormMutation, hasNativeFormText, trimNativeFormText, formRoot, findFormControl, FormMutationError, workflowIdentifier, validateWorkflowVariables } from "./chunk-DRNITYI6-part5.js";
-import { controlTreeNodes, diffViewPaths, compileViewFilterSchema, mutateFilter, resolveFilterMetadata, validateFilterDomain, normalizeFormReportFilterKeys, reportStorageType, formReportBackingRules, createCompleteFormReportFields } from "./chunk-DRNITYI6-part4.js";
+import "./chunk-POUN2SRS-part7.js";
+import { parseNativeJson, NativeJsonParseError, materializeProviderJson, ordinalIgnoreCaseKey, serializeProviderJsonNode, assertJson, isBuilderWhitespace, requireValue, deepFreeze, object, ListFieldFormulaError, exact, DOCUMENT_SAMPLE_PATH, DOCUMENT_BUILTIN_NAMES, text, int64, canonicalJson, isFieldWriteAcknowledgement, sha256, APP_SCHEMA_PATHS, ProtocolError, trimBuilderWhitespace, nativeLayoutTypes } from "./chunk-POUN2SRS-part1.js";
+import { formulaWorkflowVariables, nativeFormulaWorkflowName, formulaNullReference, NativeFormulaContextError, nativeFormulaTargetField, nativeDataReportFieldReference, calculationMatchesCatalogReference, nativeFormulaFormVariableReference, nativeWorkflowFilterReference, nativeWorkflowVariableReference, nativeWorkflowVariableIssue, requiredFormulaWorkflowVariables, resolveFormulaScope, prepareNativeFormulaFrames, validateCalculationTokenOrder, resolveNativeFormulaScope, resolveFormulaContextKind, validateCalculationFunctionSignatures, isFormulaReferenceValid, DATA_LIST_FIELD_METADATA, configureDataListFields, candidate, prepareListViewColumns, layoutResources, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, defaultViewColumns, configureLayout, LAYOUT_CONTRACTS, layoutSettingError, validateAllLayouts } from "./chunk-POUN2SRS-part7.js";
+import { workflowStorageJsonString, resolveDataListFormField, dataListWorkflowFieldControl, dataListFieldControl, validateConfirmedFields, notificationDateFields, evaluateListNotificationMetadata, validateScheduledSettings, validateDateSettings, decodeNotificationConditions, compileNotificationConditions, notificationSamplePath, normalizeListNotificationCreationRules } from "./chunk-POUN2SRS-part6.js";
+import { NativeJsonElement, nativeRecord, readNativeValue, validateResourceContents, requireFixedResource, requireFixedResources, contentDigest } from "./chunk-POUN2SRS-part2.js";
+import { compileNativeJsonSchema, compileNativeJsonSchemaRaw, compileJsonSchema, diffViewPaths, compileViewFilterSchema, normalizeFormReportFilterKeys, reportStorageType, formReportBackingRules, createCompleteFormReportFields } from "./chunk-POUN2SRS-part3.js";
+import { normalizeNewFormDefinition, validateFormControlStructure, controlTreeNodes, mutateFilter, resolveFilterMetadata, validateFilterDomain } from "./chunk-POUN2SRS-part4.js";
+import { requireFormMutation, hasNativeFormText, trimNativeFormText, formRoot, findFormControl, FormMutationError, workflowIdentifier, validateWorkflowVariables } from "./chunk-POUN2SRS-part5.js";
 
-
-// dist/core/domains/workflow/formula-native-context.js
-var NativeFormulaContextError = class extends Error {
-  exceptionType;
-  nativeMessage;
-  constructor(exceptionType, message) {
-    super(message);
-    this.exceptionType = exceptionType;
-    this.nativeMessage = message;
-  }
-};
-function formulaNullReference() {
-  throw new NativeFormulaContextError("NullReferenceException", "Object reference not set to an instance of an object.");
-}
-var ns = "Akmii.AIBuilder.Engine.Context.";
-var string3 = { kind: "string" };
-var int = { kind: "int32" };
-var raw = { kind: "json-element", nullable: true };
-var strings2 = (names3) => names3.map((name) => ({ name, type: string3 }));
-var variable2 = { kind: "object", name: ns + "AIWorkflowVariableContext", constructorParameters: true, extensionData: "ExtensionData", members: [...["Id", "Name", "Type"].map((name) => ({ name, jsonName: name.toLowerCase(), type: string3 })), { name: "Value", jsonName: "value", type: raw }] };
-var list2 = { kind: "object", name: ns + "AIWorkflowListReferenceContext", constructorParameters: true, extensionData: "ExtensionData", members: [
-  { name: "Id", jsonName: "id", type: string3 },
-  { name: "Name", jsonName: "name", type: string3 },
-  { name: "Fields", jsonName: "fields", type: { kind: "array", element: variable2 } }
-] };
-var id = { kind: "object", name: ns + "AIWorkflowIdReferenceContext", constructorParameters: true, extensionData: "ExtensionData", members: [{ name: "Id", jsonName: "id", type: string3 }] };
-var variables4 = { kind: "object", name: ns + "AIWorkflowVariablesContext", constructorParameters: true, extensionData: "ExtensionData", members: [
-  { name: "Basic", jsonName: "basic", type: { kind: "array", element: variable2 } },
-  { name: "ListReferences", jsonName: "listref", type: { kind: "array", element: list2 } },
-  { name: "Filters", jsonName: "filter", type: { kind: "array", element: id } },
-  { name: "TemporaryVariables", jsonName: "tempVars", type: { kind: "array", element: id } }
-] };
-var nativeWorkflowVariablesJsonType = variables4;
-var page = { kind: "object", name: ns + "AIWorkflowPageContext", constructorParameters: true, members: [...strings2(["Id", "Name", "Title"]), { name: "Type", type: int }, { name: "PageType", type: int }] };
-var node = { kind: "object", name: ns + "AIWorkflowNodeContext", constructorParameters: true, members: [...strings2(["Id", "Type", "Name"]), ...strings2(["SourceNodeId", "TargetNodeId"]).map((member8) => ({ ...member8, constructorParameter: false }))] };
-var workflow = { kind: "object", name: ns + "AIWorkflowContextFrame", constructorParameters: true, members: [
-  ...strings2(["Key", "Name", "Description"]),
-  { name: "WorkflowType", type: int },
-  { name: "Variables", type: variables4 },
-  { name: "Id", type: string3 },
-  { name: "Pages", type: { kind: "array", element: page }, defaultValue: [], constructorParameter: false },
-  { name: "Nodes", type: { kind: "array", element: node }, defaultValue: [], constructorParameter: false }
-] };
-var nativeFormulaWorkflowFrameJsonType = workflow;
-var invocation = { kind: "object", name: ns + "AIWorkflowFormulaInvocationContextFrame", constructorParameters: true, members: [
-  { name: "NodeType", jsonName: "nodeType", type: string3 },
-  { name: "Path", jsonName: "path", type: string3 },
-  { name: "FormulaSurface", jsonName: "formulaSurface", type: string3 }
-] };
-var nativeDataReportFormulaFieldContextJsonType = { kind: "object", name: ns + "AIDataReportFormulaFieldContext", constructorParameters: true, members: ["Id", "Name", "ValueType"].map((name) => ({ name, jsonName: name[0].toLowerCase() + name.slice(1), type: string3 })) };
-var report = { kind: "object", name: ns + "AIDataReportFormulaContextFrame", members: [
-  { name: "Fields", jsonName: "fields", type: { kind: "array", element: nativeDataReportFormulaFieldContextJsonType }, defaultValue: [] }
-] };
-var referenceId = (name) => ({
-  kind: "object",
-  name: ns + name,
-  constructorParameters: true,
-  members: [{ name: "Id", jsonName: "id", type: string3 }]
-});
-var action = (name) => ({
-  kind: "object",
-  name: ns + name,
-  constructorParameters: true,
-  members: ["Id", "Name"].map((name2) => ({ name: name2, jsonName: name2.toLowerCase(), type: string3 }))
-});
-var formVariables = (name, idType) => ({
-  kind: "object",
-  name: ns + name,
-  constructorParameters: true,
-  members: [
-    { name: "TempVars", jsonName: "tempVars", type: { kind: "array", element: idType } },
-    { name: "Filter", jsonName: "filter", type: { kind: "array", element: idType } }
-  ]
-});
-var listForm = { kind: "object", name: ns + "AIListFormContextFrame", constructorParameters: true, members: [
-  { name: "Variables", type: formVariables("AIListFormVariablesContext", referenceId("AIListFormIdReferenceContext")) },
-  { name: "Actions", type: { kind: "array", element: action("AIListFormActionContext") } }
-] };
-var filterSource = {
-  kind: "object",
-  name: ns + "AIDashboardFilterSourceContext",
-  constructorParameters: true,
-  members: ["AppId", "ListId", "ListSetId"].map((name) => ({ name, jsonName: name[0].toLowerCase() + name.slice(1), type: string3 }))
-};
-var filterBinding = { kind: "object", name: ns + "AIDashboardFilterBindingContext", constructorParameters: true, members: [
-  ...["FilterVariableId", "FieldName", "Operator"].map((name) => ({ name, jsonName: name[0].toLowerCase() + name.slice(1), type: string3 })),
-  { name: "Source", jsonName: "source", type: filterSource }
-] };
-var sortingOption = {
-  kind: "object",
-  name: ns + "AIDashboardSortingOptionContext",
-  constructorParameters: true,
-  members: ["Value", "FieldName", "Order"].map((name) => ({ name, jsonName: name[0].toLowerCase() + name.slice(1), type: string3 }))
-};
-var sortingBinding = { kind: "object", name: ns + "AIDashboardSortingBindingContext", constructorParameters: true, members: [
-  { name: "FilterVariableId", jsonName: "filterVariableId", type: string3 },
-  { name: "Source", jsonName: "source", type: filterSource },
-  { name: "Options", jsonName: "options", type: { kind: "array", element: sortingOption } }
-] };
-var dashboard = { kind: "object", name: ns + "AIDashboardContextFrame", constructorParameters: true, members: [
-  { name: "Variables", type: formVariables("AIDashboardVariablesContext", referenceId("AIDashboardIdReferenceContext")) },
-  { name: "Actions", type: { kind: "array", element: action("AIDashboardActionContext") } },
-  { name: "FilterBindings", type: { kind: "array", element: filterBinding } },
-  { name: "SortingBindings", type: { kind: "array", element: sortingBinding } }
-] };
-var sourceData = /* @__PURE__ */ new WeakMap();
-var sourceFrames = /* @__PURE__ */ new WeakMap();
-function nativeFormulaFrameData(frame2) {
-  if (sourceFrames.has(frame2)) {
-    const source2 = sourceFrames.get(frame2);
-    return source2 === null ? formulaNullReference() : source2.Data;
-  }
-  return sourceData.get(frame2) ?? null;
-}
-var readNativeFormulaWorkflowFrame = (frame2) => frame2.Data === null ? null : deserializeNativeJson(frame2.Data.getRawText(), workflow, "context");
-var nativeFormulaWorkflowFrameValue = (value) => ({ value, type: workflow });
-function nativeFormulaListFieldContextFrameJsonType(fieldType2) {
-  return { kind: "object", name: ns + "AIListFieldContextFrame", members: [
-    { name: "Intent", jsonName: "intent", type: { kind: "json-element" }, required: true },
-    { name: "TargetField", jsonName: "targetField", type: fieldType2 }
-  ] };
-}
-function readNativeListFieldTargetField(data2, codec) {
-  if (data2?.valueKind !== "Object")
-    return null;
-  if (!codec)
-    throw new ProtocolError("WorkflowDependencyIncomplete", "Formula.NativeDataListFieldDefinitionCodec");
-  if (data2.tryGetProperty("targetField") !== void 0) {
-    const frameType2 = nativeFormulaListFieldContextFrameJsonType(codec.jsonType);
-    const result2 = deserializeNativeJson(data2.getRawText(), frameType2, "context");
-    return codec.normalize(result2?.TargetField);
-  }
-  try {
-    return codec.normalize(deserializeNativeJson(data2.getRawText(), codec.jsonType, "context"));
-  } catch (error2) {
-    if (!(error2 instanceof NativeJsonSerializerError) || error2.exceptionType !== "JsonException")
-      throw error2;
-    return null;
-  }
-}
-function nativeFormulaTargetField(frame2, codec) {
-  return readNativeListFieldTargetField(frame2 === void 0 ? null : nativeFormulaFrameData(frame2), codec);
-}
-function model(value, type2) {
-  if (value instanceof NativeJsonElement)
-    return readNativeValue(value.getRawText());
-  if (value === null || typeof value !== "object")
-    return value;
-  if (type2.kind === "array")
-    return value.map((item3) => model(item3, type2.element));
-  if (type2.kind !== "object")
-    throw new TypeError("Invalid native Formula DTO model.");
-  const record46 = value;
-  const entries2 = type2.members.map((member8) => [member8.jsonName ?? member8.name, model(record46[member8.name], member8.type)]);
-  if (type2.extensionData && record46[type2.extensionData] instanceof Map)
-    for (const [key2, item3] of record46[type2.extensionData])
-      entries2.push([key2, model(item3, raw)]);
-  return Object.fromEntries(entries2);
-}
-function nativeFormulaWorkflowName(value) {
-  if (value === null)
-    throw new NativeFormulaContextError("ArgumentNullException", "Value cannot be null. (Parameter 'contextName')");
-  if (isBuilderWhitespace(value))
-    throw new NativeFormulaContextError("ArgumentException", "The value cannot be an empty string or composed entirely of whitespace. (Parameter 'contextName')");
-  return value.startsWith("Workflow Variables:") ? value : "Workflow Variables:" + value;
-}
-function prepareNativeFormulaFrames(source2) {
-  if (source2 === null || source2.some((frame2) => frame2 === null))
-    formulaNullReference();
-  const lastWorkflow = [...source2].reverse().find((frame2) => frame2.Kind === "workflow");
-  let lastData;
-  if (lastWorkflow?.Data !== null && lastWorkflow?.Data !== void 0) {
-    const parsed = deserializeNativeJson(lastWorkflow.Data.getRawText(), workflow, "context");
-    lastData = model(parsed, workflow);
-    if (lastData !== null) {
-      const vars = lastData.Variables;
-      if (vars === null)
-        formulaNullReference();
-      if (vars.basic === null)
-        throw new NativeFormulaContextError("ArgumentNullException", "Value cannot be null. (Parameter 'source')");
-      const basic = vars.basic, counts = /* @__PURE__ */ new Map();
-      for (const item3 of basic) {
-        if (item3 === null)
-          formulaNullReference();
-        counts.set(item3.id, (counts.get(item3.id) ?? 0) + 1);
-      }
-      if (counts.get(null) === 1)
-        throw new NativeFormulaContextError("ArgumentNullException", "Value cannot be null. (Parameter 'key')");
-      if (vars.listref === null)
-        throw new NativeFormulaContextError("ArgumentNullException", "Value cannot be null. (Parameter 'source')");
-      if (vars.listref.some((item3) => item3 === null))
-        formulaNullReference();
-    }
-  }
-  const frames = source2.map((frame2) => {
-    let data2 = frame2.Data === null ? void 0 : readNativeValue(frame2.Data.getRawText());
-    if (frame2 === lastWorkflow)
-      data2 = lastData;
-    const entry = { kind: frame2.Kind, objectKey: frame2.ObjectKey };
-    sourceData.set(entry, frame2.Data);
-    if (data2 !== void 0)
-      entry.data = data2;
-    if (frame2.Kind === "workflow.formula.invocation" && frame2.Data !== null)
-      Object.defineProperty(entry, "data", { enumerable: true, get: () => model(deserializeNativeJson(frame2.Data.getRawText(), invocation, "context"), invocation) });
-    if (frame2.Kind === "datareport.component-output" && frame2.Data !== null)
-      Object.defineProperty(entry, "data", { enumerable: true, get: () => model(deserializeNativeJson(frame2.Data.getRawText(), report, "context"), report) });
-    if (frame2.Kind === "workflow" && frame2 !== lastWorkflow && frame2.Data !== null)
-      Object.defineProperty(entry, "data", { enumerable: true, get: () => model(deserializeNativeJson(frame2.Data.getRawText(), workflow, "context"), workflow) });
-    if (frame2.Kind === "dashboard" && frame2.Data !== null)
-      Object.defineProperty(entry, "data", { enumerable: true, get: () => model(deserializeNativeJson(frame2.Data.getRawText(), dashboard, "context"), dashboard) });
-    if (frame2.Kind === "datalist.form" && frame2.Data !== null)
-      Object.defineProperty(entry, "data", { enumerable: true, get: () => model(deserializeNativeJson(frame2.Data.getRawText(), listForm, "context"), listForm) });
-    return entry;
-  });
-  return frames;
-}
-function resolveNativeFormulaScope(frames, source2) {
-  if (frames.some((frame2) => frame2.kind === null))
-    formulaNullReference();
-  const data2 = [...source2].reverse().find((frame2) => frame2.Kind === "workflow")?.Data;
-  let workflowType = null;
-  if (data2?.valueKind === "Object") {
-    const type2 = data2.tryGetProperty("WorkflowType") ?? data2.tryGetProperty("workflowType");
-    if (type2?.valueKind === "Number") {
-      try {
-        workflowType = deserializeNativeJson(type2.getRawText(), int, "context");
-      } catch (error2) {
-        if (!(error2 instanceof NativeJsonSerializerError))
-          throw error2;
-      }
-    }
-  }
-  return resolveFormulaScopeValues(frames, workflowType);
-}
-function requiredWorkflowVariables(frames) {
-  const value = frames.find((frame2) => frame2.kind === "workflow")?.data;
-  if (value === void 0 || value === null)
-    throw new NativeFormulaContextError("AIExecutionStateException", "Workflow Context Scope must contain a typed workflow Frame.");
-  const vars = value.Variables;
-  if (vars === null)
-    formulaNullReference();
-  return vars;
-}
-function sequence(value) {
-  if (value === null)
-    throw new NativeFormulaContextError("ArgumentNullException", "Value cannot be null. (Parameter 'source')");
-  return value;
-}
-var any = (value, predicate) => sequence(value).some(predicate);
-var member = (value, key2) => value === null ? formulaNullReference() : value[key2];
-var exact4 = (reference, key2, expected) => typeof reference[key2] === "string" && reference[key2] === expected;
-function nativeFormulaFormVariableReference(frames, reference, kind3) {
-  const data2 = [...frames].reverse().find((frame2) => frame2.kind === kind3)?.data;
-  if (data2 === null || data2 === void 0)
-    return false;
-  const vars = member(data2, "Variables");
-  const match = (prefix4, id10) => exact4(reference, "type", "expr") && exact4(reference, "exprType", "variable") && exact4(reference, "valueType", "string") && exact4(reference, "id", prefix4 + (id10 ?? "")) && exact4(reference, "name", id10) && !Object.hasOwn(reference, "key") && !Object.hasOwn(reference, "ctx");
-  return any(member(vars, "tempVars"), (variable5) => match("__temp_", member(variable5, "id"))) || any(member(vars, "filter"), (variable5) => match("__filter_", member(variable5, "id")));
-}
-function nativeWorkflowVariableReference(frames, reference) {
-  const vars = requiredWorkflowVariables(frames), noPlacement = () => !Object.hasOwn(reference, "key") && !Object.hasOwn(reference, "ctx");
-  return any(vars.basic, (variable5) => exact4(reference, "valueType", member(variable5, "type")) && exact4(reference, "id", member(variable5, "id")) && exact4(reference, "name", nativeFormulaWorkflowName(member(variable5, "name"))) && noPlacement()) || any(vars.listref, (variable5) => !any(vars.basic, (binding3) => member(binding3, "type") === "list" && typeof member(binding3, "value") === "string" && member(binding3, "value") === member(variable5, "id")) && exact4(reference, "valueType", "list") && exact4(reference, "id", member(variable5, "id")) && exact4(reference, "name", nativeFormulaWorkflowName(member(variable5, "name"))) && noPlacement()) || any(vars.tempVars, (variable5) => exact4(reference, "valueType", "string") && exact4(reference, "id", "__temp_" + (member(variable5, "id") ?? "")) && exact4(reference, "name", member(variable5, "id")) && noPlacement());
-}
-function nativeWorkflowFilterReference(frames, reference) {
-  let vars;
-  try {
-    vars = requiredWorkflowVariables(frames);
-  } catch (error2) {
-    if (error2 instanceof NativeJsonSerializerError || error2 instanceof NativeFormulaContextError && error2.exceptionType === "AIExecutionStateException")
-      return false;
-    throw error2;
-  }
-  return any(vars.filter, (variable5) => exact4(reference, "valueType", "string") && exact4(reference, "id", "__filter_" + (member(variable5, "id") ?? "")) && exact4(reference, "name", member(variable5, "id")) && !Object.hasOwn(reference, "key") && !Object.hasOwn(reference, "ctx"));
-}
-function nativeWorkflowVariableIssue(frames, id10) {
-  const vars = requiredWorkflowVariables(frames);
-  const variable5 = sequence(vars.basic).find((variable6) => member(variable6, "id") === id10);
-  const display = (value) => value === null ? "" : String(value);
-  if (variable5) {
-    return "Workflow variable '".concat(id10, "' exists. Reference it exactly as type=expr, exprType=variable, valueType=").concat(display(variable5.type), ", id=").concat(display(variable5.id), ", name=").concat(nativeFormulaWorkflowName(variable5.name), "; do not use the ID as its display name.");
-  }
-  const binding3 = sequence(vars.basic).find((variable6) => member(variable6, "type") === "list" && typeof member(variable6, "value") === "string" && member(variable6, "value") === id10);
-  if (!binding3)
-    return void 0;
-  return "Listref '".concat(id10, "' is bound to Workflow list variable '").concat(display(binding3.id), "'. Reference the list value exactly as type=expr, exprType=variable, valueType=list, id=").concat(display(binding3.id), ", name=").concat(nativeFormulaWorkflowName(binding3.name), "; use the listref only to resolve its field IDs and types.");
-}
-function nativeDataReportFieldReference(frames, reference) {
-  const value = [...frames].reverse().find((frame2) => frame2.kind === "datareport.component-output")?.data;
-  if (value === void 0 || value === null)
-    return false;
-  const allowed2 = ["id", "exprType", "type", "name"];
-  if (Object.keys(reference).length !== allowed2.length || Object.keys(reference).some((key2) => !allowed2.includes(key2)))
-    return false;
-  return any(value.fields, (field3) => {
-    const id10 = member(field3, "id"), name = member(field3, "name"), type2 = member(field3, "valueType");
-    return typeof id10 === "string" && !isBuilderWhitespace(id10) && typeof name === "string" && !isBuilderWhitespace(name) && typeof type2 === "string" && !isBuilderWhitespace(type2) && exact4(reference, "id", id10) && exact4(reference, "exprType", "list_field") && exact4(reference, "type", "expr") && exact4(reference, "name", name);
-  });
-}
 
 // dist/core/domains/workflow/formula-normalization.js
 function validateWorkflowFormulaUniqueProperties(node2, path = "$") {
   const issues = [];
-  const visit = (node3, path2) => {
+  const visit = function(node3, path2) {
     if (Array.isArray(node3))
-      node3.forEach((child2, index2) => visit(child2, path2 + "/" + index2));
+      node3.forEach(function(child2, index2) {
+        return visit(child2, path2 + "/" + index2);
+      });
     else if (node3 !== null && typeof node3 === "object" && "properties" in node3) {
       const names3 = /* @__PURE__ */ new Set();
       for (const [name, child2] of node3.properties) {
@@ -328,7 +33,7 @@ function validateWorkflowFormulaUniqueProperties(node2, path = "$") {
   visit(node2, path);
   return issues;
 }
-var readString2 = (node2, key2) => {
+var readString2 = function(node2, key2) {
   const value = node2.get(key2);
   return typeof value === "string" ? value : void 0;
 };
@@ -380,7 +85,9 @@ function normalizeSingletons(node2) {
 }
 function normalizeBasicVariables(node2, frames, native2 = false) {
   const variables6 = formulaWorkflowVariables(frames), basic = Array.isArray(variables6.basic) ? variables6.basic : [];
-  const rows5 = basic.filter((value) => value !== null && typeof value === "object" && !Array.isArray(value));
+  const rows5 = basic.filter(function(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  });
   const unique3 = /* @__PURE__ */ new Map(), duplicates = /* @__PURE__ */ new Set();
   for (const row of rows5)
     if (typeof row.id === "string") {
@@ -391,8 +98,10 @@ function normalizeBasicVariables(node2, frames, native2 = false) {
     }
   for (const id10 of duplicates)
     unique3.delete(id10);
-  const listIds = new Set((Array.isArray(variables6.listref) ? variables6.listref : []).flatMap((value) => value !== null && typeof value === "object" && !Array.isArray(value) && typeof value.id === "string" ? [value.id] : []));
-  const visit = (node3) => {
+  const listIds = new Set((Array.isArray(variables6.listref) ? variables6.listref : []).flatMap(function(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value) && typeof value.id === "string" ? [value.id] : [];
+  }));
+  const visit = function(node3) {
     if (Array.isArray(node3)) {
       node3.forEach(visit);
       return;
@@ -421,7 +130,9 @@ var WorkflowFormulaSubmissionError = class extends Error {
 };
 function storageJson(node2) {
   if (node2 instanceof Map)
-    return "{" + [...node2].map(([key2, value]) => workflowStorageJsonString(key2) + ":" + storageJson(value)).join(",") + "}";
+    return "{" + [...node2].map(function([key2, value]) {
+      return workflowStorageJsonString(key2) + ":" + storageJson(value);
+    }).join(",") + "}";
   if (Array.isArray(node2))
     return "[" + node2.map(storageJson).join(",") + "]";
   if (typeof node2 === "string")
@@ -457,17 +168,33 @@ function normalizeTypedWorkflowFormula(expressionJson, frames) {
 var marker = Symbol("NativeUriHost");
 
 // dist/core/domains/workflow/formula-native-references.js
-var record21 = (value) => value !== void 0 && nativeRecord(value);
-var text6 = (value) => typeof value === "string" && !isBuilderWhitespace(value) ? value : void 0;
-var exact5 = (value, name, expected) => typeof value[name] === "string" && value[name] === expected;
-var noProperty = (value, ...names3) => names3.every((name) => !Object.hasOwn(value, name));
-var firstProperty2 = (value, first, second) => Object.hasOwn(value, first) ? value[first] : value[second];
-var last2 = (frames, kind3) => [...frames].reverse().find((frame2) => frame2.kind === kind3);
-var objectData = (frames, kind3) => {
+var record21 = function(value) {
+  return value !== void 0 && nativeRecord(value);
+};
+var text6 = function(value) {
+  return typeof value === "string" && !isBuilderWhitespace(value) ? value : void 0;
+};
+var exact5 = function(value, name, expected) {
+  return typeof value[name] === "string" && value[name] === expected;
+};
+var noProperty = function(value, ...names3) {
+  return names3.every(function(name) {
+    return !Object.hasOwn(value, name);
+  });
+};
+var firstProperty2 = function(value, first, second) {
+  return Object.hasOwn(value, first) ? value[first] : value[second];
+};
+var last2 = function(frames, kind3) {
+  return [...frames].reverse().find(function(frame2) {
+    return frame2.kind === kind3;
+  });
+};
+var objectData = function(frames, kind3) {
   const value = last2(frames, kind3)?.data;
   return record21(value) ? value : void 0;
 };
-var rawFields = (frames) => {
+var rawFields = function(frames) {
   const value = objectData(frames, "datalist")?.fields;
   return Array.isArray(value) ? value.filter(record21) : [];
 };
@@ -536,7 +263,7 @@ function nativeFormulaNodeReference(frames, token) {
   const nodes2 = firstProperty2(data2, "Nodes", "nodes");
   if (!Array.isArray(nodes2))
     return false;
-  return nodes2.some((node2) => {
+  return nodes2.some(function(node2) {
     if (!record21(node2))
       return false;
     const nodeId = text6(node2.Id) ?? text6(node2.id), name = text6(node2.Name) ?? text6(node2.name), type2 = text6(node2.Type) ?? text6(node2.type);
@@ -555,14 +282,18 @@ function currentListField(frames, reference, codec) {
 function nativeFormulaListFieldReference(frames, token, codec) {
   if (currentListField(frames, token, codec))
     return false;
-  return rawFields(frames).some((field3) => text6(field3.Type) && text6(field3.FieldName) && text6(field3.InternalName) && text6(field3.DisplayName) && exact5(token, "type", "expr") && exact5(token, "exprType", "list_field") && exact5(token, "valueType", field3.Type) && exact5(token, "prop", field3.FieldName) && exact5(token, "id", field3.InternalName) && exact5(token, "name", "List Fields:" + field3.DisplayName) && noProperty(token, "key", "ctx"));
+  return rawFields(frames).some(function(field3) {
+    return text6(field3.Type) && text6(field3.FieldName) && text6(field3.InternalName) && text6(field3.DisplayName) && exact5(token, "type", "expr") && exact5(token, "exprType", "list_field") && exact5(token, "valueType", field3.Type) && exact5(token, "prop", field3.FieldName) && exact5(token, "id", field3.InternalName) && exact5(token, "name", "List Fields:" + field3.DisplayName) && noProperty(token, "key", "ctx");
+  });
 }
 function buildNativeFormulaContextReferences(frames, scope, contextKind = "general", codec) {
   const references2 = [];
-  const addSublist = (ctx, id10, name, valueType2) => references2.push({
-    source: "sublistField",
-    token: { type: "expr", exprType: "variable_ctx", valueType: valueType2, id: id10, ctx, name: "Current object:" + (name ?? "") }
-  });
+  const addSublist = function(ctx, id10, name, valueType2) {
+    return references2.push({
+      source: "sublistField",
+      token: { type: "expr", exprType: "variable_ctx", valueType: valueType2, id: id10, ctx, name: "Current object:" + (name ?? "") }
+    });
+  };
   if (scope === "datareport") {
     const data2 = last2(frames, "datareport.component-output")?.data;
     if (data2 === null || data2 === void 0)
@@ -648,7 +379,9 @@ function buildNativeFormulaContextReferences(frames, scope, contextKind = "gener
 function isNativeFormulaReferenceValid(frames, catalog, token, scope, contextKind, codec) {
   if (typeof token.exprType !== "string" || !nativeFormulaNodeReference(frames, token))
     return false;
-  const catalogMatch = () => calculationMatchesCatalogReference(catalog, token, scope, contextKind), id10 = text6(token.id);
+  const catalogMatch = function() {
+    return calculationMatchesCatalogReference(catalog, token, scope, contextKind);
+  }, id10 = text6(token.id);
   if (token.exprType === "variable") {
     if (scope === "dashboard")
       return nativeFormulaFormVariableReference(frames, token, "dashboard") && catalogMatch();
@@ -662,31 +395,61 @@ function isNativeFormulaReferenceValid(frames, catalog, token, scope, contextKin
   }
   if (token.exprType === "agent_ctx") {
     const names3 = ["exprType", "valueType", "id", "ctx", "type", "name"];
-    return scope === "akagent" && Object.keys(token).length === names3.length && noUnexpectedProperties(token, names3) && buildNativeFormulaContextReferences(frames, "akagent").some((item3) => item3.source === "akAgentInputVariable" && names3.every((name) => text6(item3.token[name]) !== void 0 && exact5(token, name, item3.token[name]))) && catalogMatch();
+    return scope === "akagent" && Object.keys(token).length === names3.length && noUnexpectedProperties(token, names3) && buildNativeFormulaContextReferences(frames, "akagent").some(function(item3) {
+      return item3.source === "akAgentInputVariable" && names3.every(function(name) {
+        return text6(item3.token[name]) !== void 0 && exact5(token, name, item3.token[name]);
+      });
+    }) && catalogMatch();
   }
   if (token.exprType === "list_field")
     return (scope === "datareport" ? nativeDataReportFieldReference(frames, token) : nativeFormulaListFieldReference(frames, token, codec)) && catalogMatch();
   if (token.exprType === "variable_ctx" && contextKind === "sublist")
-    return buildNativeFormulaContextReferences(frames, scope, "sublist", codec).some((item3) => item3.source === "sublistField" && ["valueType", "id", "ctx", "name"].every((name) => text6(item3.token[name]) !== void 0) && ["type", "exprType", "valueType", "id", "ctx", "name"].every((name) => exact5(token, name, item3.token[name])) && noProperty(token, "key", "prop")) && catalogMatch();
+    return buildNativeFormulaContextReferences(frames, scope, "sublist", codec).some(function(item3) {
+      return item3.source === "sublistField" && ["valueType", "id", "ctx", "name"].every(function(name) {
+        return text6(item3.token[name]) !== void 0;
+      }) && ["type", "exprType", "valueType", "id", "ctx", "name"].every(function(name) {
+        return exact5(token, name, item3.token[name]);
+      }) && noProperty(token, "key", "prop");
+    }) && catalogMatch();
   return catalogMatch();
 }
-var noUnexpectedProperties = (value, names3) => Object.keys(value).every((name) => names3.includes(name));
+var noUnexpectedProperties = function(value, names3) {
+  return Object.keys(value).every(function(name) {
+    return names3.includes(name);
+  });
+};
 
 // dist/core/domains/workflow/formula-validation.js
-var record22 = (value) => nativeRecord(value);
-var text7 = (value) => typeof value === "string" ? value : void 0;
-var rows2 = (value) => Array.isArray(value) ? value.filter(record22) : [];
-var blank3 = (value) => value === void 0 || isBuilderWhitespace(value);
-var typed2 = (value, name) => value[name];
-var variableName2 = (name) => name.startsWith("Workflow Variables:") ? name : "Workflow Variables:" + name;
+var record22 = function(value) {
+  return nativeRecord(value);
+};
+var text7 = function(value) {
+  return typeof value === "string" ? value : void 0;
+};
+var rows2 = function(value) {
+  return Array.isArray(value) ? value.filter(record22) : [];
+};
+var blank3 = function(value) {
+  return value === void 0 || isBuilderWhitespace(value);
+};
+var typed2 = function(value, name) {
+  return value[name];
+};
+var variableName2 = function(name) {
+  return name.startsWith("Workflow Variables:") ? name : "Workflow Variables:" + name;
+};
 function walk(expression, visit) {
   for (const token of rows2(expression)) {
     visit(token);
     if (token.type === "func" && Array.isArray(token.params))
-      token.params.forEach((parameter) => walk(parameter, visit));
+      token.params.forEach(function(parameter) {
+        return walk(parameter, visit);
+      });
   }
 }
-var collectionField = (token) => token.type === "expr" && token.exprType === "variable_ctx" && token.ctx === "__ctx_coll" && token.id !== "ListDataID" && typeof token.name === "string" && token.name.startsWith("Collection item:");
+var collectionField = function(token) {
+  return token.type === "expr" && token.exprType === "variable_ctx" && token.ctx === "__ctx_coll" && token.id !== "ListDataID" && typeof token.name === "string" && token.name.startsWith("Collection item:");
+};
 function collectionAuthorized(token, state) {
   const id10 = text7(token.id), valueType2 = text7(token.valueType), name = text7(token.name);
   if (blank3(id10) || blank3(valueType2) || blank3(name))
@@ -695,8 +458,10 @@ function collectionAuthorized(token, state) {
     return true;
   let found = false;
   if (state.existingFormula)
-    walk(state.existingFormula, (candidate2) => {
-      if (collectionField(candidate2) && ["id", "valueType", "name"].every((field3) => candidate2[field3] === token[field3]))
+    walk(state.existingFormula, function(candidate2) {
+      if (collectionField(candidate2) && ["id", "valueType", "name"].every(function(field3) {
+        return candidate2[field3] === token[field3];
+      }))
         found = true;
     });
   return found;
@@ -706,10 +471,14 @@ function variableIssue(frames, scope, id10, native2 = false) {
     return void 0;
   if (native2)
     return nativeWorkflowVariableIssue(frames, id10);
-  const vars = requiredFormulaWorkflowVariables(frames), basic = rows2(typed2(vars, "basic")), variable5 = basic.find((variable6) => typed2(variable6, "id") === id10);
+  const vars = requiredFormulaWorkflowVariables(frames), basic = rows2(typed2(vars, "basic")), variable5 = basic.find(function(variable6) {
+    return typed2(variable6, "id") === id10;
+  });
   if (variable5)
     return "Workflow variable '".concat(id10, "' exists. Reference it exactly as type=expr, exprType=variable, valueType=").concat(typed2(variable5, "type"), ", id=").concat(typed2(variable5, "id"), ", name=").concat(variableName2(String(typed2(variable5, "name"))), "; do not use the ID as its display name.");
-  const binding3 = basic.find((variable6) => typed2(variable6, "type") === "list" && typed2(variable6, "value") === id10);
+  const binding3 = basic.find(function(variable6) {
+    return typed2(variable6, "type") === "list" && typed2(variable6, "value") === id10;
+  });
   return binding3 ? "Listref '".concat(id10, "' is bound to Workflow list variable '").concat(typed2(binding3, "id"), "'. Reference the list value exactly as type=expr, exprType=variable, valueType=list, id=").concat(typed2(binding3, "id"), ", name=").concat(variableName2(String(typed2(binding3, "name"))), "; use the listref only to resolve its field IDs and types.") : void 0;
 }
 function listFieldIssue(frames, scope, token) {
@@ -719,8 +488,18 @@ function listFieldIssue(frames, scope, token) {
   for (const candidate2 of frames)
     if (candidate2.kind === "datalist")
       frame2 = candidate2;
-  const fields2 = rows2(record22(frame2?.data) ? frame2.data.fields : void 0).filter((field4) => ["Type", "FieldName", "InternalName", "DisplayName"].every((name) => !blank3(text7(field4[name]))));
-  const matches6 = fields2.filter((field4) => ["id", "prop"].some((name) => !blank3(text7(token[name])) && ["FieldID", "FieldName", "InternalName"].some((fieldName4) => token[name] === field4[fieldName4])) || !blank3(text7(token.name)) && [field4.DisplayName, "List Fields:" + field4.DisplayName].includes(token.name));
+  const fields2 = rows2(record22(frame2?.data) ? frame2.data.fields : void 0).filter(function(field4) {
+    return ["Type", "FieldName", "InternalName", "DisplayName"].every(function(name) {
+      return !blank3(text7(field4[name]));
+    });
+  });
+  const matches6 = fields2.filter(function(field4) {
+    return ["id", "prop"].some(function(name) {
+      return !blank3(text7(token[name])) && ["FieldID", "FieldName", "InternalName"].some(function(fieldName4) {
+        return token[name] === field4[fieldName4];
+      });
+    }) || !blank3(text7(token.name)) && [field4.DisplayName, "List Fields:" + field4.DisplayName].includes(token.name);
+  });
   if (matches6.length !== 1)
     return void 0;
   const field3 = matches6[0];
@@ -755,7 +534,9 @@ var WorkflowFormulaValidator = class {
   constructor(snapshot, targetFieldCodec) {
     this.targetFieldCodec = targetFieldCodec;
     validateResourceContents([snapshot.resultSchema, snapshot.catalog, snapshot.functionIndex, ...snapshot.functionSchemas]);
-    requireValue(snapshot.resultSchema.relativePath === "agents/workflow-agent/formula-agent/schemas/result.schema.json" && snapshot.catalog.relativePath === "schemas/workflow/formula/schema.json" && snapshot.functionIndex.relativePath === "schemas/workflow/function/index.json" && [snapshot.resultSchema, snapshot.catalog, snapshot.functionIndex, ...snapshot.functionSchemas].every((resource8) => resource8.kind === "Schema"), "FormulaSnapshotBindingMismatch", "snapshot");
+    requireValue(snapshot.resultSchema.relativePath === "agents/workflow-agent/formula-agent/schemas/result.schema.json" && snapshot.catalog.relativePath === "schemas/workflow/formula/schema.json" && snapshot.functionIndex.relativePath === "schemas/workflow/function/index.json" && [snapshot.resultSchema, snapshot.catalog, snapshot.functionIndex, ...snapshot.functionSchemas].every(function(resource8) {
+      return resource8.kind === "Schema";
+    }), "FormulaSnapshotBindingMismatch", "snapshot");
     this.schema = compileNativeJsonSchema(JSON.parse(snapshot.resultSchema.content));
     this.rawSchema = compileNativeJsonSchemaRaw(snapshot.resultSchema.content);
     this.catalog = deepFreeze(JSON.parse(snapshot.catalog.content));
@@ -769,8 +550,10 @@ var WorkflowFormulaValidator = class {
       }
     }
     this.functions = functions;
-    this.operators = new Set(rows2(record22(this.catalog) ? objOperators(this.catalog) : void 0).map((item3) => String(item3.op)));
-    this.functionSchemas = deepFreeze(Object.fromEntries(snapshot.functionSchemas.map((resource8) => {
+    this.operators = new Set(rows2(record22(this.catalog) ? objOperators(this.catalog) : void 0).map(function(item3) {
+      return String(item3.op);
+    }));
+    this.functionSchemas = deepFreeze(Object.fromEntries(snapshot.functionSchemas.map(function(resource8) {
       const path = /^schemas\/workflow\/function\/([^/]+)\/schema.json$/.exec(resource8.relativePath);
       requireValue(path, "FormulaFunctionSchemaBindingMismatch", resource8.relativePath);
       return [path[1], JSON.parse(resource8.content)];
@@ -782,7 +565,9 @@ var WorkflowFormulaValidator = class {
     assertJson(state);
     const schema3 = this.schema.evaluateList(expression);
     if (!schema3.valid)
-      return [{ code: "EXPRESSION_SCHEMA_INVALID", path: "$", message: schema3.diagnostics.flatMap((detail) => Object.values(detail.errors)).join("; ") }];
+      return [{ code: "EXPRESSION_SCHEMA_INVALID", path: "$", message: schema3.diagnostics.flatMap(function(detail) {
+        return Object.values(detail.errors);
+      }).join("; ") }];
     return this.validateSemantics(expression, frames, state, resolveFormulaScope(frames));
   }
   /** Native Submit stages; target fields consume the shared complete DataListFieldDefinition codec. */
@@ -799,7 +584,9 @@ var WorkflowFormulaValidator = class {
       return { accepted: false, issues: [{
         code: "EXPRESSION_SCHEMA_INVALID",
         path: "$",
-        message: shape2.diagnostics.flatMap((detail) => Object.values(detail.errors)).join("; ")
+        message: shape2.diagnostics.flatMap(function(detail) {
+          return Object.values(detail.errors);
+        }).join("; ")
       }] };
     const expressionValues = readNativeValue(normalized2.definition.getRawText());
     const order = validateCalculationTokenOrder(expressionValues);
@@ -811,6 +598,7 @@ var WorkflowFormulaValidator = class {
     return issues.length ? { accepted: false, issues } : normalized2;
   }
   validateSemantics(expression, frames, state, scope, native2 = false) {
+    var _this = this;
     if (!native2) {
       const order = validateCalculationTokenOrder(expression);
       if (order.length)
@@ -829,22 +617,26 @@ var WorkflowFormulaValidator = class {
     }
     for (const id10 of duplicates)
       basic.delete(id10);
-    const add = (code, message) => issues.push({ code, path: "$", message });
-    const display = (value) => native2 ? value ?? "" : value;
-    walk(expression, (token) => {
+    const add = function(code, message) {
+      return issues.push({ code, path: "$", message });
+    };
+    const display = function(value) {
+      return native2 ? value ?? "" : value;
+    };
+    walk(expression, function(token) {
       const id10 = text7(token.id), exprType = text7(token.exprType), variable5 = basic.get(id10);
       if (token.type === "expr" && exprType !== "variable" && variable5)
         add("WORKFLOW_VARIABLE_KIND_MISMATCH", "Workflow variable '".concat(id10, "' exists and must be referenced as type=expr, exprType=variable, valueType=").concat(display(typed2(variable5, "type")), ", id=").concat(display(typed2(variable5, "id")), ", name=").concat(native2 ? nativeFormulaWorkflowName(variable5.name) : variableName2(String(typed2(variable5, "name"))), "; do not reinterpret its valueType '").concat(display(typed2(variable5, "type")), "' as exprType '").concat(exprType ?? "", "'."));
       else if (collectionField(token) && !collectionAuthorized(token, state))
         add("COLLECTION_ITEM_FIELD_NOT_AUTHORIZED", "Collection item field references must be backed by exact field metadata from the current Formula intent or preserved unchanged from ExistingFormula. No matching evidence was found for id='".concat(id10 ?? "", "', name='").concat(text7(token.name) ?? "", "', valueType='").concat(text7(token.valueType) ?? "", "'. The caller must provide the exact id, name, and valueType; do not invent field identifiers or infer missing metadata."));
-      else if (token.type === "expr" && !this.referenceValid(frames, token, scope, contextKind, native2)) {
+      else if (token.type === "expr" && !_this.referenceValid(frames, token, scope, contextKind, native2)) {
         const variableMessage = exprType === "variable" ? variableIssue(frames, scope, id10, native2) : void 0;
         const fieldMessage = exprType === "list_field" ? listFieldIssue(frames, scope, token) : void 0;
         add(variableMessage ? "VARIABLE_NOT_AVAILABLE" : fieldMessage ? "LIST_FIELD_REFERENCE_MISMATCH" : exprType === "variable" ? "VARIABLE_NOT_AVAILABLE" : "REFERENCE_SCHEMA_NOT_MATCHED", variableMessage ?? fieldMessage ?? (exprType === "variable" ? "Workflow variable '".concat(id10 ?? "", "' is not available in the inherited Workflow Context.") : "Reference '".concat(id10 ?? "", "' does not match an element template available for Formula scope '").concat(scope, "' and context '").concat(contextKind, "'.")));
-      } else if (token.type === "op" && !this.operators.has(String(token.op)))
+      } else if (token.type === "op" && !_this.operators.has(String(token.op)))
         add("OPERATOR_NOT_AVAILABLE", "Operator '".concat(token.op, "' is not available in the Formula Catalog."));
       else if (token.type === "func") {
-        const name = String(token.func), functionDefinition = this.functions.get(name);
+        const name = String(token.func), functionDefinition = _this.functions.get(name);
         if (!functionDefinition)
           add("FUNCTION_NOT_INDEXED", "Function '".concat(name, "' is not present in the authoritative index."));
         else if (!Array.isArray(functionDefinition.scope) || !functionDefinition.scope.includes(scope))
@@ -878,22 +670,32 @@ function hasCalculatedFieldFormula(intent3) {
     return false;
   const result2 = rules2.calculated_result;
   const type2 = result2 && typeof result2 === "object" && !Array.isArray(result2) ? result2.type : result2;
-  return Array.isArray(rules2.calculated) && rules2.calculated.length > 0 && ["input", "text", "textarea", "number", "currency", "datetime", "boolean"].some((value) => value === type2);
+  return Array.isArray(rules2.calculated) && rules2.calculated.length > 0 && ["input", "text", "textarea", "number", "currency", "datetime", "boolean"].some(function(value) {
+    return value === type2;
+  });
 }
 function validateCalculatedFieldFormulas(formulas, all, resources3) {
   if (!formulas.length)
     return;
-  const schema3 = (path) => requireFixedResource(resources3, path, "Schema");
-  const functionSchemas = resources3.filter((resource8) => /^schemas\/workflow\/function\/[^/]+\/schema\.json$/.test(resource8.relativePath));
+  const schema3 = function(path) {
+    return requireFixedResource(resources3, path, "Schema");
+  };
+  const functionSchemas = resources3.filter(function(resource8) {
+    return /^schemas\/workflow\/function\/[^/]+\/schema\.json$/.test(resource8.relativePath);
+  });
   const validator2 = new WorkflowFormulaValidator({
     resultSchema: schema3("agents/workflow-agent/formula-agent/schemas/result.schema.json"),
     catalog: schema3("schemas/workflow/formula/schema.json"),
     functionIndex: schema3("schemas/workflow/function/index.json"),
     functionSchemas
   });
-  const loadedFunctions = functionSchemas.map((resource8) => resource8.relativePath.split("/")[3]);
+  const loadedFunctions = functionSchemas.map(function(resource8) {
+    return resource8.relativePath.split("/")[3];
+  });
   for (const { fieldId, internalName, expression } of formulas) {
-    const fields2 = all.filter((value) => object(value, "field").FieldID !== fieldId);
+    const fields2 = all.filter(function(value) {
+      return object(value, "field").FieldID !== fieldId;
+    });
     const issues = validator2.validate(expression, [{ kind: "datalist", data: { fields: fields2 } }], { loadedFunctions, intent: "" });
     const issue3 = issues[0];
     if (issue3)
@@ -903,7 +705,7 @@ function validateCalculatedFieldFormulas(formulas, all, resources3) {
 function selectFieldAdditions(definitions, intents) {
   const additions = [], skipped = [];
   for (const intent3 of intents) {
-    const matches6 = definitions.filter((value) => {
+    const matches6 = definitions.filter(function(value) {
       const f = object(value, "field");
       return f.FieldID === intent3.fieldId || String(f.DisplayName).toLowerCase() === intent3.displayName.toLowerCase() || String(f.InternalName).toLowerCase() === intent3.internalName.toLowerCase();
     });
@@ -923,18 +725,30 @@ function prepareFields(input2, lookupSources = []) {
   requireValue(input2.target.listType === 1 || input2.target.listType === 16, "UnsupportedListType", "target");
   exact(input2.baseline, ["definitions", "contentHash"], [], "baseline");
   requireValue(Array.isArray(input2.baseline.definitions) && input2.additions.length > 0, "EmptyFieldsBatch", "additions");
-  const required3 = [...new Set(input2.additions.map((a) => a.type))].flatMap((type2) => [
-    ["samples/datalist/field/".concat(type2, "/default.json"), "Sample"],
-    ["schemas/datalist/field/".concat(type2, "/schema.json"), "Schema"]
-  ]);
+  const required3 = [...new Set(input2.additions.map(function(a) {
+    return a.type;
+  }))].flatMap(function(type2) {
+    return [
+      ["samples/datalist/field/".concat(type2, "/default.json"), "Sample"],
+      ["schemas/datalist/field/".concat(type2, "/schema.json"), "Schema"]
+    ];
+  });
   if (input2.target.listType === 16)
     required3.push([DOCUMENT_SAMPLE_PATH, "Sample"]);
   requireFixedResources(input2.resources, required3);
   const existing = structuredClone(input2.baseline.definitions), all = [...existing], added = [];
   if (input2.target.listType === 16) {
-    requireValue(input2.resources.some((r) => r.relativePath === DOCUMENT_SAMPLE_PATH) && DOCUMENT_BUILTIN_NAMES.every((n) => existing.some((f) => object(f, "field").InternalName === n)), "DocumentNativeFieldContextRequired", "baseline/resources");
+    requireValue(input2.resources.some(function(r) {
+      return r.relativePath === DOCUMENT_SAMPLE_PATH;
+    }) && DOCUMENT_BUILTIN_NAMES.every(function(n) {
+      return existing.some(function(f) {
+        return object(f, "field").InternalName === n;
+      });
+    }), "DocumentNativeFieldContextRequired", "baseline/resources");
   }
-  const seen = new Map(["FieldID", "FieldName", "InternalName", "DisplayName"].map((k) => [k, /* @__PURE__ */ new Set()]));
+  const seen = new Map(["FieldID", "FieldName", "InternalName", "DisplayName"].map(function(k) {
+    return [k, /* @__PURE__ */ new Set()];
+  }));
   for (const f of existing) {
     const value = object(f, "baseline.field");
     for (const [key2, set2] of seen) {
@@ -946,9 +760,11 @@ function prepareFields(input2, lookupSources = []) {
   for (const intent3 of input2.additions) {
     exact(intent3, ["fieldId", "displayName", "internalName", "type"], ["defaultValue", "isUnique", "rules", "generatedIds"], "addition");
     int64(intent3.fieldId);
-    requireValue(input2.target.listType !== 16 || !DOCUMENT_BUILTIN_NAMES.some((n) => n.toLowerCase() === intent3.internalName.toLowerCase()), "DocumentBuiltinFieldProtected", "InternalName");
+    requireValue(input2.target.listType !== 16 || !DOCUMENT_BUILTIN_NAMES.some(function(n) {
+      return n.toLowerCase() === intent3.internalName.toLowerCase();
+    }), "DocumentBuiltinFieldProtected", "InternalName");
     const { fieldId, generatedIds, ...change } = intent3;
-    const approval = input2.approved.filter((value) => {
+    const approval = input2.approved.filter(function(value) {
       const approvedChange = { ...value };
       delete approvedChange.fieldId;
       delete approvedChange.generatedIds;
@@ -978,11 +794,15 @@ function prepareFields(input2, lookupSources = []) {
     all.push(field3);
   }
   requireValue(canonicalJson(existing) === canonicalJson(input2.baseline.definitions), "ExistingFieldsChanged", "baseline");
-  validateCalculatedFieldFormulas(added.filter((field3) => field3.Type === "calculated-column").map((field3) => ({
-    fieldId: field3.FieldID,
-    internalName: field3.InternalName,
-    expression: object(field3.Rules, "Rules").calculated
-  })), all, input2.resources);
+  validateCalculatedFieldFormulas(added.filter(function(field3) {
+    return field3.Type === "calculated-column";
+  }).map(function(field3) {
+    return {
+      fieldId: field3.FieldID,
+      internalName: field3.InternalName,
+      expression: object(field3.Rules, "Rules").calculated
+    };
+  }), all, input2.resources);
   const built = candidate({ objectKind: "Fields", operation: "Create", target: input2.target, definition: { Upserts: added }, changedPaths: ["/Upserts"], references: [], resources: input2.resources });
   return deepFreeze({
     kind: "PreparedFields",
@@ -990,21 +810,33 @@ function prepareFields(input2, lookupSources = []) {
     baseline: structuredClone(input2.baseline),
     existing,
     added,
-    diff: added.map((f, i) => ({ path: "/Upserts/".concat(i), fieldId: f.FieldID, fieldName: f.FieldName }))
+    diff: added.map(function(f, i) {
+      return { path: "/Upserts/".concat(i), fieldId: f.FieldID, fieldName: f.FieldName };
+    })
   });
 }
 
 // dist/core/domains/list/form-validation.js
-var record23 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var string4 = (value) => typeof value === "string" ? value : void 0;
-var nonblank5 = (value) => !!value?.trim();
+var record23 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var string4 = function(value) {
+  return typeof value === "string" ? value : void 0;
+};
+var nonblank5 = function(value) {
+  return !!value?.trim();
+};
 function validateDataListFormDefinition(value, fields2, resources3, publicForm3 = false, isNew = false) {
   assertJson(value);
   const definition = normalizeNewFormDefinition(value, isNew);
   if (!Array.isArray(definition.children))
     return { valid: false, errors: ["Form must contain children."], definition };
   requireFixedResource(resources3, publicForm3 ? "schemas/datalist/publicform/form/schema.json" : "schemas/datalist/form/schema.json", "Schema");
-  const fieldsByName2 = new Map(fields2.map((field3) => [field3.FieldName, field3.FieldID])), fieldIds = new Set(fields2.map((field3) => field3.FieldID));
+  const fieldsByName2 = new Map(fields2.map(function(field3) {
+    return [field3.FieldName, field3.FieldID];
+  })), fieldIds = new Set(fields2.map(function(field3) {
+    return field3.FieldID;
+  }));
   function readSublist(value2) {
     if (typeof value2 === "string") {
       try {
@@ -1015,19 +847,23 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
         return /* @__PURE__ */ new Set();
       }
     }
-    return new Set(record23(value2) && Array.isArray(value2["list-variables"]) ? value2["list-variables"].filter(record23).map((entry) => string4(entry.field) ?? string4(entry.id)).filter(nonblank5) : []);
+    return new Set(record23(value2) && Array.isArray(value2["list-variables"]) ? value2["list-variables"].filter(record23).map(function(entry) {
+      return string4(entry.field) ?? string4(entry.id);
+    }).filter(nonblank5) : []);
   }
   const sublists = /* @__PURE__ */ new Map();
   for (const field3 of fields2)
     if (field3.Type === "list" && !sublists.has(field3.FieldName))
       sublists.set(field3.FieldName, readSublist(field3.Rules));
   function variableIds(property2) {
-    return new Set(Array.isArray(definition[property2]) ? definition[property2].filter(record23).map((variable5) => string4(variable5.id)).filter(nonblank5) : []);
+    return new Set(Array.isArray(definition[property2]) ? definition[property2].filter(record23).map(function(variable5) {
+      return string4(variable5.id);
+    }).filter(nonblank5) : []);
   }
   const temporary = variableIds("tempVars"), filters = variableIds("filterVars");
   const errors = validateFormControlStructure(definition.children, "$['children']");
   function bindings(controls3, path, current) {
-    controls3.forEach((control, index2) => {
+    controls3.forEach(function(control, index2) {
       if (!record23(control))
         return;
       const location = "".concat(path, "[").concat(index2, "]"), binding3 = string4(control.binding), fieldId = string4(control.fieldID);
@@ -1085,7 +921,7 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
           collect2(control.children);
       }
     }, references2 = function(controls3, path) {
-      controls3.forEach((control, index2) => {
+      controls3.forEach(function(control, index2) {
         if (!record23(control))
           return;
         const location = "".concat(path, "[").concat(index2, "]"), action2 = record23(control.attrs) ? string4(control.attrs.control_action) : void 0;
@@ -1101,7 +937,9 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
         if (!record23(action2) || action2.id == null || record23(action2.id) || Array.isArray(action2.id))
           errors.push("Each Action must be an object with an id.");
     }
-    const ids = new Set(actions2?.filter(record23).map((action2) => string4(action2.id)).filter(nonblank5) ?? []);
+    const ids = new Set(actions2?.filter(record23).map(function(action2) {
+      return string4(action2.id);
+    }).filter(nonblank5) ?? []);
     collect2(definition.children);
     references2(definition.children, "$['children']");
     if (record23(definition.formAction)) {
@@ -1110,7 +948,9 @@ function validateDataListFormDefinition(value, fields2, resources3, publicForm3 
         errors.push("Public Forms do not support formAction.onReject.");
       for (const trigger of ["onLoad", "onSubmit", "onReject"]) {
         const id10 = string4(formAction[trigger]);
-        if (nonblank5(id10) && !actions2?.some((action2) => record23(action2) && action2.id === id10))
+        if (nonblank5(id10) && !actions2?.some(function(action2) {
+          return record23(action2) && action2.id === id10;
+        }))
           errors.push("formAction.".concat(trigger, " must reference an Action in actions."));
       }
     }
@@ -1131,7 +971,7 @@ function requireVerifiedWorkflowFormActions(candidate2, baseline) {
             continue;
           const attrs = record23(step.attrs) ? step.attrs : {};
           const fields2 = record23(attrs.wf_fields) ? attrs.wf_fields : {};
-          const rules2 = Array.isArray(fields2.Rules) ? fields2.Rules.map((rule) => {
+          const rules2 = Array.isArray(fields2.Rules) ? fields2.Rules.map(function(rule) {
             if (!record23(rule))
               return canonicalJson(rule);
             const binding3 = { ...rule };
@@ -1173,26 +1013,34 @@ function requireVerifiedWorkflowFormActions(candidate2, baseline) {
 }
 
 // dist/core/domains/form/identities.js
-var record24 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var record24 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
 function formIdAllocator(ids) {
   let index2 = 0;
-  return () => {
+  return function() {
     requireValue(index2 < ids.length, "FormIdAllocationRequired", "ids[".concat(index2, "]"));
     return text(ids[index2++], "allocatedFormId");
   };
 }
 function regenerateFormSampleIds(value, nextId) {
   if (Array.isArray(value))
-    value.forEach((child2) => regenerateFormSampleIds(child2, nextId));
+    value.forEach(function(child2) {
+      return regenerateFormSampleIds(child2, nextId);
+    });
   else if (record24(value)) {
     if (Object.hasOwn(value, "id") && !Object.hasOwn(value, "exprType"))
       value.id = nextId();
-    Object.values(value).forEach((child2) => regenerateFormSampleIds(child2, nextId));
+    Object.values(value).forEach(function(child2) {
+      return regenerateFormSampleIds(child2, nextId);
+    });
   }
 }
 function regenerateInsertedControlIds(value, nextId) {
   if (Array.isArray(value))
-    value.forEach((child2) => regenerateInsertedControlIds(child2, nextId));
+    value.forEach(function(child2) {
+      return regenerateInsertedControlIds(child2, nextId);
+    });
   else if (record24(value)) {
     value.id = nextId();
     if (Array.isArray(value.children))
@@ -1203,8 +1051,12 @@ function regenerateInsertedControlIds(value, nextId) {
 // dist/core/domains/list/form-state.js
 var LIST_FORM_SECTION_SAMPLE = "samples/dashboard/layout/section-template-1-column-w-grid.json";
 var PUBLIC_FORM_SECTION_SAMPLE = "samples/dashboard/layout/section-template-1-column.json";
-var record25 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var optionalString2 = (value) => typeof value === "string" ? value : null;
+var record25 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var optionalString2 = function(value) {
+  return typeof value === "string" ? value : null;
+};
 function summarize(value) {
   if (Array.isArray(value))
     return value.map(summarize);
@@ -1274,7 +1126,9 @@ function insertDataListFormControls(value, controls3, ids, insertion2 = {}) {
   let index2 = target6.length;
   const anchor2 = insertion2.beforeControlId ?? insertion2.afterControlId;
   if (hasNativeFormText(anchor2)) {
-    index2 = target6.findIndex((child2) => record25(child2) && child2.id === trimNativeFormText(anchor2));
+    index2 = target6.findIndex(function(child2) {
+      return record25(child2) && child2.id === trimNativeFormText(anchor2);
+    });
     if (index2 < 0) {
       const owner = findFormControl(children3, trimNativeFormText(anchor2), root)?.parent;
       throw new FormMutationError("Data List Form insertion anchor '".concat(anchor2, "' was not found under the target parent."), "tool_operation_invalid", { retryable: true, hint: listFormPlacementHint(false, owner !== root ? owner?.id : void 0) });
@@ -1326,7 +1180,7 @@ function insertDataListFormFields(value, fields2, references2, allocations, inse
     propertyOverrides.push({ path, value: property2.value });
   }
   const resolved = [];
-  const controls3 = references2.map((reference, index2) => {
+  const controls3 = references2.map(function(reference, index2) {
     const field3 = resolveDataListFormField(fields2, reference), allocation = allocations[index2];
     const control = workflowForm ? dataListWorkflowFieldControl(field3, allocation.controlId) : dataListFieldControl(field3, allocation.controlId, formIdAllocator(allocation.uuids ?? []));
     if (workflowForm) {
@@ -1366,20 +1220,32 @@ function prepareFormFieldInsertion(input2) {
   if (target6.listType === 16)
     required3.push([DOCUMENT_SAMPLE_PATH, "Sample"]);
   const fixed2 = requireFixedResources(input2.resources, required3);
-  const definition = structuredClone(baseline), existing = controlTreeNodes(definition.LayoutView), content = existing.filter((c) => c.id === input2.contentControlId);
+  const definition = structuredClone(baseline), existing = controlTreeNodes(definition.LayoutView), content = existing.filter(function(c) {
+    return c.id === input2.contentControlId;
+  });
   requireValue(content.length === 1 && content[0].type === "container" && content[0].nv_label === "content" && Array.isArray(content[0].children) && content[0].children.length === 0, "FormInsertionRequiresEmptyContent", "contentControlId");
   const section = sample(fixed2, LIST_FORM_SECTION_SAMPLE), sectionItems = controlTreeNodes(section);
-  const grid = sectionItems.filter((c) => c.nv_label === "section_content_grid"), heading = sectionItems.filter((c) => c.nv_label === "section_title_text");
+  const grid = sectionItems.filter(function(c) {
+    return c.nv_label === "section_content_grid";
+  }), heading = sectionItems.filter(function(c) {
+    return c.nv_label === "section_title_text";
+  });
   requireValue(grid.length === 1 && heading.length === 1, "NativeTemplateMismatch", "section");
-  const ids = [...existing.map((c) => String(c.id)), ...input2.controlIds];
-  requireValue(input2.controlIds.length === sectionItems.length + fields2.length && new Set(ids).size === ids.length && input2.controlIds.every((id10) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10)), "InvalidControlIds", "controlIds");
-  sectionItems.forEach((c, i) => c.id = input2.controlIds[i]);
-  grid[0].children = fields2.map((f, i) => {
+  const ids = [...existing.map(function(c) {
+    return String(c.id);
+  }), ...input2.controlIds];
+  requireValue(input2.controlIds.length === sectionItems.length + fields2.length && new Set(ids).size === ids.length && input2.controlIds.every(function(id10) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10);
+  }), "InvalidControlIds", "controlIds");
+  sectionItems.forEach(function(c, i) {
+    return c.id = input2.controlIds[i];
+  });
+  grid[0].children = fields2.map(function(f, i) {
     requireValue(f.field.ListID === target6.listId, "FieldOwnerMismatch", "ListID");
     return fieldControl(f, input2.controlIds[sectionItems.length + i], input2.fieldControlIds?.[i]);
   });
   object(object(object(heading[0].attrs, "attrs").headc, "headc").title, "title").value = baseline.Title;
-  const locate = (value, path2) => {
+  const locate = function(value, path2) {
     if (!value || typeof value !== "object")
       return;
     if (value === content[0])
@@ -1401,7 +1267,9 @@ function prepareFormFieldInsertion(input2) {
     baseline,
     definition,
     changedPaths: [path],
-    references: fields2.map((f) => ({ id: f.field.FieldID, kind: "Field", ownerId: target6.listId })),
+    references: fields2.map(function(f) {
+      return { id: f.field.FieldID, kind: "Field", ownerId: target6.listId };
+    }),
     resources: input2.resources
   }) });
 }
@@ -1415,18 +1283,24 @@ function fieldControl(confirmed, id10, ids = []) {
 function checkedFormLayout(definition, fields2, resources3, trustedValidationFields, isNew = false, isItemPerm = false) {
   requireValue(definition.Type === 1 && definition.IsDefault === false && definition.IsItemPerm === isItemPerm, "FormOutsideScope", "Form");
   requireValue(resources3, "MissingFormSchema", "resources");
-  const result2 = validateDataListFormDefinition(definition.LayoutView, trustedValidationFields ?? fields2.map((value) => value.field), resources3, false, isNew);
+  const result2 = validateDataListFormDefinition(definition.LayoutView, trustedValidationFields ?? fields2.map(function(value) {
+    return value.field;
+  }), resources3, false, isNew);
   requireValue(result2.valid, "datalist_form_validation_failed", result2.errors.join("; "));
   return result2.definition;
 }
 function prepareForm(input2) {
   exact(input2, ["target", "title", "controlIds", "fields", "resources"], ["fieldControlIds", "trustedValidationFields"], "Form");
   requireValue(input2.target.listType === 1 && Array.isArray(input2.fields), "FormOutsideScope", "target/fields");
-  return buildForm(input2, input2.fields.map((value) => value.field), (id10, i) => fieldControl(input2.fields[i], id10, input2.fieldControlIds?.[i]));
+  return buildForm(input2, input2.fields.map(function(value) {
+    return value.field;
+  }), function(id10, i) {
+    return fieldControl(input2.fields[i], id10, input2.fieldControlIds?.[i]);
+  });
 }
 function allocateStandardListDefaultFormControls(title, fields2, resources3, allocate) {
   const controlIds = [];
-  const nextId = () => {
+  const nextId = function() {
     const id10 = allocate();
     controlIds.push(id10);
     return id10;
@@ -1434,9 +1308,9 @@ function allocateStandardListDefaultFormControls(title, fields2, resources3, all
   initializeDataListForm(title, null, false, resources3, nextId);
   const section = requireFixedResource(resources3, LIST_FORM_SECTION_SAMPLE, "Sample");
   controlTreeNodes(JSON.parse(section.content)).forEach(nextId);
-  const fieldControlIds = fields2.map((field3) => {
+  const fieldControlIds = fields2.map(function(field3) {
     const rootId = nextId(), nestedIds = [];
-    dataListFieldControl(field3, rootId, () => {
+    dataListFieldControl(field3, rootId, function() {
       const id10 = allocate();
       nestedIds.push(id10);
       return id10;
@@ -1447,7 +1321,7 @@ function allocateStandardListDefaultFormControls(title, fields2, resources3, all
 }
 function prepareStandardListDefaultForm(input2) {
   requireValue(input2.target.listType === 1, "FormOutsideScope", "target");
-  return buildForm(input2, input2.fields, (id10, i) => {
+  return buildForm(input2, input2.fields, function(id10, i) {
     const field3 = input2.fields[i];
     requireValue(field3.IsSystem === false || field3.FieldName === "Title" && field3.InternalName === "Title", "InvalidStandardListFormField", field3.FieldName);
     const control = dataListFieldControl(field3, id10, formIdAllocator(input2.fieldControlIds?.[i] ?? []));
@@ -1459,27 +1333,35 @@ function prepareStandardListDefaultForm(input2) {
 function buildForm(input2, fields2, buildControl) {
   const fixed2 = requireFixedResources(input2.resources, [["samples/datalist/form/default.json", "Sample"], [LIST_FORM_SECTION_SAMPLE, "Sample"]]);
   const section = sample(fixed2, LIST_FORM_SECTION_SAMPLE);
-  const sectionItems = controlTreeNodes(section), grid = sectionItems.filter((c) => c.nv_label === "section_content_grid");
-  requireValue(new Set(input2.controlIds).size === input2.controlIds.length && input2.controlIds.every((id10) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10)), "InvalidControlIds", "controlIds");
+  const sectionItems = controlTreeNodes(section), grid = sectionItems.filter(function(c) {
+    return c.nv_label === "section_content_grid";
+  });
+  requireValue(new Set(input2.controlIds).size === input2.controlIds.length && input2.controlIds.every(function(id10) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10);
+  }), "InvalidControlIds", "controlIds");
   let allocated = 0;
-  const nextId = () => {
+  const nextId = function() {
     requireValue(allocated < input2.controlIds.length, "InvalidControlIds", "controlIds");
     return input2.controlIds[allocated++];
   };
   const initialized = initializeDataListForm(input2.title, null, false, input2.resources, nextId).definition;
-  const content = controlTreeNodes(initialized).filter((control) => control.nv_label === "content");
+  const content = controlTreeNodes(initialized).filter(function(control) {
+    return control.nv_label === "content";
+  });
   requireValue(content.length === 1 && grid.length === 1, "NativeTemplateMismatch", "placement");
   requireValue(input2.controlIds.length === allocated + sectionItems.length + fields2.length, "InvalidControlIds", "controlIds");
-  sectionItems.forEach((control) => {
+  sectionItems.forEach(function(control) {
     control.id = nextId();
   });
-  const fieldItems = fields2.map((field3, i) => {
+  const fieldItems = fields2.map(function(field3, i) {
     requireValue(field3.ListID === input2.target.listId, "FieldOwnerMismatch", "ListID");
     return buildControl(nextId(), i);
   });
   grid[0].children = fieldItems;
   content[0].children = [section];
-  const titleNodes = sectionItems.filter((c) => c.nv_label === "section_title_text");
+  const titleNodes = sectionItems.filter(function(c) {
+    return c.nv_label === "section_title_text";
+  });
   requireValue(titleNodes.length === 1, "NativeTemplateMismatch", "title");
   object(object(object(titleNodes[0].attrs, "attrs").headc, "headc").title, "title").value = input2.title;
   const definition = {
@@ -1498,25 +1380,33 @@ function buildForm(input2, fields2, buildControl) {
     target: input2.target,
     definition,
     changedPaths: ["/LayoutView"],
-    references: fields2.map((field3) => ({ id: field3.FieldID, kind: "Field", ownerId: input2.target.listId })),
+    references: fields2.map(function(field3) {
+      return { id: field3.FieldID, kind: "Field", ownerId: input2.target.listId };
+    }),
     resources: input2.resources
   });
   return deepFreeze({
     candidate: built,
     definition,
-    bindings: fieldItems.map((c) => ({ controlId: String(c.id), fieldId: String(c.fieldID), binding: String(c.binding), type: String(c.type) })),
+    bindings: fieldItems.map(function(c) {
+      return { controlId: String(c.id), fieldId: String(c.fieldID), binding: String(c.binding), type: String(c.type) };
+    }),
     diff: [{ path: "/LayoutView", after: definition.LayoutView }]
   });
 }
 function prepareFormUpdate(target6, baseline, definition, fields2, changedPaths, resources3, trustedValidationFields) {
-  const updatedControls = new Map(controlTreeNodes(definition.LayoutView).map((control) => [control.id, control]));
+  const updatedControls = new Map(controlTreeNodes(definition.LayoutView).map(function(control) {
+    return [control.id, control];
+  }));
   for (const control of controlTreeNodes(baseline.LayoutView)) {
     const updated = updatedControls.get(control.id);
     requireValue(updated, "ControlIdentityChanged", "controls");
     if (control.fieldID !== void 0 || control.binding !== void 0)
       requireValue(canonicalJson({ fieldID: control.fieldID ?? null, binding: control.binding ?? null }) === canonicalJson({ fieldID: updated.fieldID ?? null, binding: updated.binding ?? null }), "FieldBindingChanged", "controls");
   }
-  return prepareCompleteFormUpdate(target6, baseline, definition, fields2, changedPaths, resources3, trustedValidationFields ?? fields2.map((value) => value.field));
+  return prepareCompleteFormUpdate(target6, baseline, definition, fields2, changedPaths, resources3, trustedValidationFields ?? fields2.map(function(value) {
+    return value.field;
+  }));
 }
 function prepareCompleteForm(target6, definition, fields2, resources3, trustedValidationFields) {
   requireValue((target6.listType === 1 || target6.listType === 16) && definition.LayoutID === target6.objectId && canonicalJson(definition.Ext2 ?? null) === canonicalJson({ src: true }), "FormOutsideScope", "Form");
@@ -1531,13 +1421,17 @@ function prepareCompleteForm(target6, definition, fields2, resources3, trustedVa
     target: target6,
     definition: normalized2,
     changedPaths: ["/LayoutView"],
-    references: fields2.map((field3) => ({ id: field3.field.FieldID, kind: "Field", ownerId: target6.listId })),
+    references: fields2.map(function(field3) {
+      return { id: field3.field.FieldID, kind: "Field", ownerId: target6.listId };
+    }),
     resources: resources3
   });
   return deepFreeze({ candidate: built, definition: structuredClone(normalized2) });
 }
 function prepareCompleteFormUpdate(target6, baseline, definition, fields2, changedPaths, resources3, trustedValidationFields) {
-  requireValue((target6.listType === 1 || target6.listType === 16) && baseline.LayoutID === target6.objectId && definition.LayoutID === target6.objectId && changedPaths.length > 0 && changedPaths.every((path) => path === "/Title" || path === "/LayoutView" || path.startsWith("/LayoutView/")), "FormOutsideScope", "changedPaths");
+  requireValue((target6.listType === 1 || target6.listType === 16) && baseline.LayoutID === target6.objectId && definition.LayoutID === target6.objectId && changedPaths.length > 0 && changedPaths.every(function(path) {
+    return path === "/Title" || path === "/LayoutView" || path.startsWith("/LayoutView/");
+  }), "FormOutsideScope", "changedPaths");
   if (target6.listType === 16)
     requireFixedResource(resources3, DOCUMENT_SAMPLE_PATH, "Sample");
   if (baseline.Title !== definition.Title)
@@ -1551,7 +1445,9 @@ function prepareCompleteFormUpdate(target6, baseline, definition, fields2, chang
     definition,
     baseline,
     changedPaths,
-    references: fields2.map((f) => ({ id: f.field.FieldID, kind: "Field", ownerId: target6.listId })),
+    references: fields2.map(function(f) {
+      return { id: f.field.FieldID, kind: "Field", ownerId: target6.listId };
+    }),
     resources: resources3
   });
 }
@@ -1561,8 +1457,10 @@ function prepareFormDisplay(input2) {
   requireValue((target6.listType === 1 || target6.listType === 16) && target6.objectId === target6.listId && baseline.ListID === target6.listId && baseline.Type === target6.listType && form3.listId === target6.listId && form3.proof === "WriteAcknowledged" && form3.actionRef.length > 0 && form3.requestHash.length === 64, "FormNotReceiptConfirmed", "form");
   int64(form3.formId);
   const display = structuredClone(object(baseline.LayoutView, "LayoutView"));
-  const initializing = ["add", "edit", "view"].every((action2) => !Object.hasOwn(display, action2));
-  const diff = ["add", "edit", "view"].map((action2) => {
+  const initializing = ["add", "edit", "view"].every(function(action2) {
+    return !Object.hasOwn(display, action2);
+  });
+  const diff = ["add", "edit", "view"].map(function(action2) {
     if (!initializing && !(target6.listType === 16 && display[action2] === "default"))
       int64(display[action2], action2);
     const before = initializing ? null : display[action2];
@@ -1576,7 +1474,9 @@ function prepareFormDisplay(input2) {
     target: target6,
     definition,
     baseline,
-    changedPaths: diff.map((d) => d.path),
+    changedPaths: diff.map(function(d) {
+      return d.path;
+    }),
     references: [{ id: int64(form3.formId), kind: "Form", ownerId: target6.listId }],
     resources: input2.resources
   });
@@ -1598,7 +1498,9 @@ function prepareLayoutTitle(target6, kind3, baseline, title, resources3) {
 }
 
 // dist/core/domains/list/notification.js
-var equal5 = (a, b) => canonicalJson(a) === canonicalJson(b);
+var equal5 = function(a, b) {
+  return canonicalJson(a) === canonicalJson(b);
+};
 var NOTIFICATION_CREATE_SUBJECT = "[T14 UAT] Saved definition";
 var NOTIFICATION_UPDATE_SUBJECT = "[T14 UAT] Updated definition";
 var NOTIFICATION_CONTENT = "<p>UAT test notification definition only. This disabled test must not be enabled or sent. No business data is included.</p>";
@@ -1606,11 +1508,15 @@ function confirmedFields(fields2, listId, scope) {
   const confirmed = validateConfirmedFields(fields2, listId);
   if (scope) {
     exact(scope, ["applicationId", "listId", "title", "fieldIds", "fieldActionRef", "fieldRunId"], [], "scope");
-    requireValue(scope.listId === listId && equal5(scope.fieldIds, confirmed.map((v) => v.field.FieldID)), "UnconfirmedNotificationField", "scope");
+    requireValue(scope.listId === listId && equal5(scope.fieldIds, confirmed.map(function(v) {
+      return v.field.FieldID;
+    })), "UnconfirmedNotificationField", "scope");
     text(scope.title, "title");
     text(scope.fieldActionRef, "fieldActionRef");
     text(scope.fieldRunId, "fieldRunId");
-    requireValue(confirmed.every((f) => f.actionRef === scope.fieldActionRef && f.runId === scope.fieldRunId), "UnconfirmedNotificationField", "scope");
+    requireValue(confirmed.every(function(f) {
+      return f.actionRef === scope.fieldActionRef && f.runId === scope.fieldRunId;
+    }), "UnconfirmedNotificationField", "scope");
   }
   return confirmed;
 }
@@ -1628,18 +1534,24 @@ function validateNotificationDelivery(definition, context3, baseline) {
     text(identity2.Name, "Name");
     requireValue(identity2.Type === 1 || identity2.Type === 2 || identity2.Type === 3, "InvalidNotificationPrincipal", "Type");
     const key2 = String(identity2.Type) + "/" + int64(identity2.Id);
-    requireValue(!seen.has(key2) && context3.identities?.some((i) => i.Name === identity2.Name && i.Type === identity2.Type && i.Id === identity2.Id), "InvalidNotificationPrincipal", "Identities");
+    requireValue(!seen.has(key2) && context3.identities?.some(function(i) {
+      return i.Name === identity2.Name && i.Type === identity2.Type && i.Id === identity2.Id;
+    }), "InvalidNotificationPrincipal", "Identities");
     seen.add(key2);
   }
   for (const field3 of receiver.ListDefs) {
-    const selected = context3.fields?.filter((f) => f.InternalName === field3 && f.Type === "identity-picker");
+    const selected = context3.fields?.filter(function(f) {
+      return f.InternalName === field3 && f.Type === "identity-picker";
+    });
     requireValue(typeof field3 === "string" && !seen.has(field3) && selected?.length === 1, "InvalidNotificationPrincipal", "ListDefs");
     const rules2 = object(selected[0].Rules ?? {}, "identity-picker.Rules");
     requireValue(rules2.portalUser !== true && rules2.type !== "portalUser", "InvalidNotificationPrincipal", "ListDefs");
     seen.add(field3);
   }
 }
-function validateNotification(definition, target6, fields2, principal3, scope, dateFields = notificationDateFields(fields2.map((f) => f.field)), context3 = {}) {
+function validateNotification(definition, target6, fields2, principal3, scope, dateFields = notificationDateFields(fields2.map(function(f) {
+  return f.field;
+})), context3 = {}) {
   int64(target6.applicationId);
   int64(target6.objectId);
   int64(target6.listId);
@@ -1654,7 +1566,9 @@ function validateNotification(definition, target6, fields2, principal3, scope, d
   text(principal3.Name, "Name");
   int64(principal3.Id);
   requireValue(principal3.Type === 1, "InvalidNotificationPrincipal", "Type");
-  const refs2 = context3.fields ?? fields2.map((item3) => item3.field);
+  const refs2 = context3.fields ?? fields2.map(function(item3) {
+    return item3.field;
+  });
   confirmedFields(fields2, target6.listId, scope);
   validateNotificationDelivery(definition, { ...context3, fields: refs2, identities: [principal3, ...context3.identities ?? []] });
   validateNotificationRules(definition, refs2, dateFields);
@@ -1665,7 +1579,9 @@ function validateNotificationRules(definition, refs2, dateFields = notificationD
   const changedKeys = ["StartTime", "EndTime", "Time", "WeekDay", "MonthDay", "YearMonth", "Duedate", "Day", "IsCheck"];
   requireValue((rules2.RunAsUser === void 0 || rules2.RunAsUser === null) && (conditions.Type === 1 && conditions.Data === "" || conditions.Type === 2 && Array.isArray(conditions.Data) && conditions.Data.length > 0), "InvalidNotificationConditions", "Rules");
   if (definition.Type !== 2 && definition.Type !== 3)
-    requireValue((settings3.Period === void 0 || settings3.Period === "Daily") && changedKeys.every((k) => settings3[k] === void 0), "InvalidNotificationTriggerRules", "Rules.Rules");
+    requireValue((settings3.Period === void 0 || settings3.Period === "Daily") && changedKeys.every(function(k) {
+      return settings3[k] === void 0;
+    }), "InvalidNotificationTriggerRules", "Rules.Rules");
   if (definition.Type === 2) {
     validateScheduledSettings(settings3);
     requireValue(conditions.Type === 1, "InvalidNotificationConditions", "scheduled reminder");
@@ -1676,11 +1592,15 @@ function validateNotificationRules(definition, refs2, dateFields = notificationD
   } else {
     requireValue(settings3.Type === 1 && settings3.Fields === null || settings3.Type === 2 && Array.isArray(settings3.Fields) && settings3.Fields.length > 0, "InvalidNotificationTriggerRules", "Rules.Rules");
     const selectedFields = Array.isArray(settings3.Fields) ? settings3.Fields : [];
-    const internalNames = new Set(refs2.map((field3) => field3.InternalName));
-    requireValue(selectedFields.every((value) => typeof value === "string" && internalNames.has(value)) && new Set(selectedFields).size === selectedFields.length, "InvalidNotificationTriggerFields", "Rules.Rules.Fields");
+    const internalNames = new Set(refs2.map(function(field3) {
+      return field3.InternalName;
+    }));
+    requireValue(selectedFields.every(function(value) {
+      return typeof value === "string" && internalNames.has(value);
+    }) && new Set(selectedFields).size === selectedFields.length, "InvalidNotificationTriggerFields", "Rules.Rules.Fields");
   }
   if (Array.isArray(conditions.Data)) {
-    const rows5 = conditions.Data.map((item3) => {
+    const rows5 = conditions.Data.map(function(item3) {
       const { key: key2, pre, left, op, right, conditions: conditions2 } = object(item3, "condition");
       return { key: key2, pre, left, op, right, ...conditions2 === void 0 ? {} : { conditions: conditions2 } };
     });
@@ -1688,7 +1608,9 @@ function validateNotificationRules(definition, refs2, dateFields = notificationD
     requireValue(equal5(rows5, compileNotificationConditions(specs, refs2)), "InvalidNotificationConditions", "condition");
   }
 }
-function prepareNotification(input2, dateFields = notificationDateFields(input2.fields.map((f) => f.field)), context3 = {}) {
+function prepareNotification(input2, dateFields = notificationDateFields(input2.fields.map(function(f) {
+  return f.field;
+})), context3 = {}) {
   exact(input2, ["target", "fields", "principal", "conditionIds", "resources"], ["scope", "title", "subject", "content", "conditions", "receiver", "sendType", "from", "status", "triggerType", "changedFields", "ruleSettings"], "Notification");
   requireValue(Array.isArray(input2.conditionIds), "InvalidConditionIdentity", "conditionIds");
   const triggerType = input2.triggerType ?? 1;
@@ -1701,20 +1623,30 @@ function prepareNotification(input2, dateFields = notificationDateFields(input2.
   const schema3 = object(object(JSON.parse(fixed2.get("schemas/datalist/notification/schema.json").content), "schema").configurations, "configurations");
   requireValue(sample2.Status === 0 && sample2.SendType === 1 && sample2.Type === triggerType && object(object(schema3.Status, "Status").enum, "enum")["0"] === "Disabled" && object(object(schema3.SendType, "SendType").enum, "enum")["1"] === "Email" && Object.hasOwn(object(object(schema3.Type, "Type").enum, "enum"), triggerType), "NotificationSourceMismatch", "sample/schema");
   const fields2 = confirmedFields(input2.fields, input2.target.listId, input2.scope);
-  const availableFields = context3.fields ?? fields2.map((f) => f.field);
+  const availableFields = context3.fields ?? fields2.map(function(f) {
+    return f.field;
+  });
   const changedFields = input2.changedFields;
   requireValue(triggerType === 4 ? changedFields === void 0 || Array.isArray(changedFields) && changedFields.length > 0 : changedFields === void 0, "InvalidNotificationTriggerFields", "changedFields");
   if (changedFields !== void 0) {
-    const available = new Set(availableFields.map((field3) => field3.InternalName));
-    requireValue(changedFields.every((name) => typeof name === "string" && available.has(name)) && new Set(changedFields).size === changedFields.length, "InvalidNotificationTriggerFields", "changedFields");
+    const available = new Set(availableFields.map(function(field3) {
+      return field3.InternalName;
+    }));
+    requireValue(changedFields.every(function(name) {
+      return typeof name === "string" && available.has(name);
+    }) && new Set(changedFields).size === changedFields.length, "InvalidNotificationTriggerFields", "changedFields");
   }
-  const specs = input2.conditions ?? (triggerType !== 1 || input2.conditionIds.length === 0 ? [] : fields2.map((f, index2) => ({
-    key: input2.conditionIds[index2],
-    fieldId: f.field.FieldID,
-    operator: f.field.Type === "input" ? "s.=" : "n.>",
-    value: f.field.Type === "input" ? "T14-UAT-ONLY-20261106" : "0"
-  })));
-  requireValue(equal5(input2.conditionIds, specs.map((c) => c.key)), "InvalidConditionIdentity", "conditionIds");
+  const specs = input2.conditions ?? (triggerType !== 1 || input2.conditionIds.length === 0 ? [] : fields2.map(function(f, index2) {
+    return {
+      key: input2.conditionIds[index2],
+      fieldId: f.field.FieldID,
+      operator: f.field.Type === "input" ? "s.=" : "n.>",
+      value: f.field.Type === "input" ? "T14-UAT-ONLY-20261106" : "0"
+    };
+  }));
+  requireValue(equal5(input2.conditionIds, specs.map(function(c) {
+    return c.key;
+  })), "InvalidConditionIdentity", "conditionIds");
   const rows5 = compileNotificationConditions(specs, availableFields);
   const normalized2 = normalizeListNotificationCreationRules(input2.ruleSettings === void 0 ? sample2.Rules : { Rules: input2.ruleSettings }, false, triggerType);
   requireValue(normalized2.normalized, "NotificationSourceMismatch", "Rules");
@@ -1744,14 +1676,18 @@ function prepareNotification(input2, dateFields = notificationDateFields(input2.
     definition,
     changedPaths: ["/Notification"],
     references: [
-      ...fields2.map((f) => ({ id: f.field.FieldID, kind: "Field", ownerId: input2.target.listId })),
+      ...fields2.map(function(f) {
+        return { id: f.field.FieldID, kind: "Field", ownerId: input2.target.listId };
+      }),
       { id: int64(input2.principal.Id), kind: "Principal", ownerId: input2.target.applicationId }
     ],
     resources: input2.resources
   });
   return deepFreeze({ candidate: built, definition, diff: [{ path: "/Notification", after: definition }] });
 }
-function prepareNotificationUpdate(target6, baseline, fields2, principal3, resources3, subject = NOTIFICATION_UPDATE_SUBJECT, dateFields = notificationDateFields(fields2.map((f) => f.field))) {
+function prepareNotificationUpdate(target6, baseline, fields2, principal3, resources3, subject = NOTIFICATION_UPDATE_SUBJECT, dateFields = notificationDateFields(fields2.map(function(f) {
+  return f.field;
+}))) {
   requireValue(subject === NOTIFICATION_UPDATE_SUBJECT && baseline.Subject === NOTIFICATION_CREATE_SUBJECT, "UnapprovedNotificationUpdate", "Subject");
   validateNotification(baseline, target6, fields2, principal3, void 0, dateFields);
   const definition = { ...structuredClone(baseline), Subject: subject };
@@ -1762,15 +1698,21 @@ function prepareNotificationUpdate(target6, baseline, fields2, principal3, resou
     definition,
     baseline,
     changedPaths: ["/Subject"],
-    references: [{ id: int64(principal3.Id), kind: "Principal", ownerId: target6.applicationId }, ...fields2.map((f) => ({ id: f.field.FieldID, kind: "Field", ownerId: target6.listId }))],
+    references: [{ id: int64(principal3.Id), kind: "Principal", ownerId: target6.applicationId }, ...fields2.map(function(f) {
+      return { id: f.field.FieldID, kind: "Field", ownerId: target6.listId };
+    })],
     resources: resources3
   });
   return deepFreeze({ candidate: built, definition, diff: [{ path: "/Subject", before: baseline.Subject, after: subject }] });
 }
 
 // dist/core/domains/list/public-form.js
-var equal6 = (a, b) => canonicalJson(a) === canonicalJson(b);
-var uuid = (id10) => typeof id10 === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10);
+var equal6 = function(a, b) {
+  return canonicalJson(a) === canonicalJson(b);
+};
+var uuid = function(id10) {
+  return typeof id10 === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id10);
+};
 function publicFormControls(value) {
   if (Array.isArray(value))
     return value.flatMap(publicFormControls);
@@ -1783,7 +1725,9 @@ function resource4(resources3, path) {
   return structuredClone(object(JSON.parse(found.content), path));
 }
 function one(nodes2, label) {
-  const found = nodes2.filter((n) => n.nv_label === label);
+  const found = nodes2.filter(function(n) {
+    return n.nv_label === label;
+  });
   requireValue(found.length === 1, "PublicFormTemplateMismatch", label);
   return found[0];
 }
@@ -1801,16 +1745,18 @@ function assemble(input2) {
   const sectionControls = publicFormControls(section);
   requireValue(input2.controlIds.every(uuid) && new Set(input2.controlIds).size === input2.controlIds.length, "InvalidPublicFormControlIds", "controlIds");
   let allocated = 0;
-  const nextId = () => {
+  const nextId = function() {
     requireValue(allocated < input2.controlIds.length, "InvalidPublicFormControlIds", "controlIds");
     return input2.controlIds[allocated++];
   };
   const page2 = initializeDataListForm(input2.name, input2.description, true, input2.resources, nextId).definition;
   requireValue(input2.controlIds.length === allocated + sectionControls.length + input2.fields.length, "InvalidPublicFormControlIds", "controlIds");
-  sectionControls.forEach((node2) => {
+  sectionControls.forEach(function(node2) {
     node2.id = nextId();
   });
-  one(sectionControls, grid ? "section_content_grid" : "section_content_area").children = input2.fields.map((f, i) => fieldNode(f, nextId(), input2.target.listId, input2.fieldControlIds?.[i]));
+  one(sectionControls, grid ? "section_content_grid" : "section_content_area").children = input2.fields.map(function(f, i) {
+    return fieldNode(f, nextId(), input2.target.listId, input2.fieldControlIds?.[i]);
+  });
   one(publicFormControls(page2), "content").children = [section];
   page2.ext = { ...object(page2.ext ?? {}, "ext"), seo: { title: input2.name, desc: input2.description, img: "" } };
   return {
@@ -1834,7 +1780,9 @@ function validatePublicForm(definition, target6, fields2, resources3, _baseline,
   requireValue(typeof definition.Desc === "string" && Array.isArray(fields2), "InvalidPublicFormMetadata", "Desc/fields");
   object(definition.Ext, "Ext");
   object(definition.Resource, "Resource");
-  const result2 = validateDataListFormDefinition(definition.Resource, trustedValidationFields ?? fields2.map((value) => value.field), resources3, true, isNew);
+  const result2 = validateDataListFormDefinition(definition.Resource, trustedValidationFields ?? fields2.map(function(value) {
+    return value.field;
+  }), resources3, true, isNew);
   requireValue(result2.valid, "datalist_form_validation_failed", result2.errors.join("; "));
   requireValue(equal6(definition.Ext, object(definition.Resource, "Resource").ext ?? {}), "PublicFormExtMismatch", "Ext");
   return result2.definition;
@@ -1849,10 +1797,16 @@ function preparePublicForm(input2) {
     target: input2.target,
     definition,
     changedPaths: ["/Resource", "/Ext", ...definition.Status === 0 ? [] : ["/Status"]],
-    references: input2.fields.map((f) => ({ id: f.field.FieldID, kind: "Field", ownerId: input2.target.listId })),
+    references: input2.fields.map(function(f) {
+      return { id: f.field.FieldID, kind: "Field", ownerId: input2.target.listId };
+    }),
     resources: input2.resources
   });
-  return deepFreeze({ candidate: built, definition, bindings: publicFormControls(definition.Resource).filter((n) => n.fieldID !== void 0).map((n) => ({ controlId: String(n.id), fieldId: String(n.fieldID), binding: String(n.binding), type: String(n.type) })) });
+  return deepFreeze({ candidate: built, definition, bindings: publicFormControls(definition.Resource).filter(function(n) {
+    return n.fieldID !== void 0;
+  }).map(function(n) {
+    return { controlId: String(n.id), fieldId: String(n.fieldID), binding: String(n.binding), type: String(n.type) };
+  }) });
 }
 function prepareCompletePublicForm(target6, definition, fields2, resources3, trustedValidationFields) {
   const normalized2 = validatePublicForm(definition, target6, fields2, resources3, void 0, trustedValidationFields, true);
@@ -1863,7 +1817,9 @@ function prepareCompletePublicForm(target6, definition, fields2, resources3, tru
     target: target6,
     definition: approved,
     changedPaths: ["/Resource", "/Ext", ...definition.Status === 0 ? [] : ["/Status"]],
-    references: fields2.map((field3) => ({ id: field3.field.FieldID, kind: "Field", ownerId: target6.listId })),
+    references: fields2.map(function(field3) {
+      return { id: field3.field.FieldID, kind: "Field", ownerId: target6.listId };
+    }),
     resources: resources3
   });
 }
@@ -1873,7 +1829,9 @@ function prepareCompletePublicFormUpdate(target6, baseline, definition, fields2,
 }
 function publicFormUpdateCandidate(target6, baseline, definition, fields2, changedPaths, resources3) {
   requireValue(definition.Status === baseline.Status || changedPaths.includes("/Status"), "PublicFormStatusChangeNotSupported", "Status");
-  requireValue(changedPaths.length > 0 && changedPaths.every((path) => ["/Name", "/Desc", "/Status", "/Ext", "/Resource"].includes(path) || path.startsWith("/Resource/") || path.startsWith("/Ext/")), "PublicFormUpdateOutsideScope", "changedPaths");
+  requireValue(changedPaths.length > 0 && changedPaths.every(function(path) {
+    return ["/Name", "/Desc", "/Status", "/Ext", "/Resource"].includes(path) || path.startsWith("/Resource/") || path.startsWith("/Ext/");
+  }), "PublicFormUpdateOutsideScope", "changedPaths");
   return candidate({
     objectKind: "PublicForm",
     operation: "Update",
@@ -1881,16 +1839,20 @@ function publicFormUpdateCandidate(target6, baseline, definition, fields2, chang
     baseline,
     definition,
     changedPaths,
-    references: fields2.map((f) => ({ id: f.field.FieldID, kind: "Field", ownerId: target6.listId })),
+    references: fields2.map(function(f) {
+      return { id: f.field.FieldID, kind: "Field", ownerId: target6.listId };
+    }),
     resources: resources3
   });
 }
 function requirePublicFormTitlesWithoutReadback(definition, baseline) {
-  const fixedTitle = (control) => {
+  const fixedTitle = function(control) {
     const field3 = control.fieldID;
     return (typeof field3 === "string" || typeof field3 === "number") && !isBuilderWhitespace(String(field3)) && String(field3) !== "0" && !(Array.isArray(control.label_var) && control.label_var.length > 0) && typeof control.label_cus === "string" && !isBuilderWhitespace(control.label_cus) ? control.label_cus : void 0;
   };
-  const prior = new Map(publicFormControls(baseline?.Resource ?? null).map((control) => [control.id, fixedTitle(control)]));
+  const prior = new Map(publicFormControls(baseline?.Resource ?? null).map(function(control) {
+    return [control.id, fixedTitle(control)];
+  }));
   for (const control of publicFormControls(definition.Resource)) {
     const title = fixedTitle(control);
     requireValue(title === void 0 || prior.get(control.id) === title, "PublicFormCanvasTitleReadbackUnavailable", String(control.id));
@@ -1898,13 +1860,23 @@ function requirePublicFormTitlesWithoutReadback(definition, baseline) {
 }
 
 // dist/core/domains/app/menus.js
-var key = (node2) => text(object(node2, "menu").ListID ?? object(node2, "menu").ID, "menu/identity");
-var flatten = (nodes2) => nodes2.flatMap((node2) => [
-  node2,
-  ...flatten(Array.isArray(object(node2, "menu").list) ? object(node2, "menu").list : [])
-]);
-var resource5 = (node2) => typeof object(node2, "menu").Type === "number";
-var movable = (node2) => resource5(node2) || object(node2, "menu").Type === "process";
+var key = function(node2) {
+  return text(object(node2, "menu").ListID ?? object(node2, "menu").ID, "menu/identity");
+};
+var flatten = function(nodes2) {
+  return nodes2.flatMap(function(node2) {
+    return [
+      node2,
+      ...flatten(Array.isArray(object(node2, "menu").list) ? object(node2, "menu").list : [])
+    ];
+  });
+};
+var resource5 = function(node2) {
+  return typeof object(node2, "menu").Type === "number";
+};
+var movable = function(node2) {
+  return resource5(node2) || object(node2, "menu").Type === "process";
+};
 var processRoutes = {
   "/p/todo": ["Process_Waiting_Task", "待办任务"],
   "/p/claim": ["Process_Receive_Task", "待领取任务"],
@@ -1913,16 +1885,22 @@ var processRoutes = {
 };
 function appMenuValidationBaseline(prior, updated) {
   const originals = flatten(prior);
-  const align = (nodes2) => nodes2.map((node2) => {
-    const matches6 = originals.filter((old2) => key(old2) === key(node2));
-    const old = matches6.find((value) => canonicalJson(value) === canonicalJson(node2)) ?? matches6[0];
-    if (old === void 0 && !Array.isArray(object(node2, "menu").list))
-      return null;
-    const baseline = old === void 0 ? {} : structuredClone(object(old, "menu"));
-    if (Array.isArray(object(node2, "menu").list))
-      baseline.list = align(object(node2, "menu").list);
-    return baseline;
-  });
+  const align = function(nodes2) {
+    return nodes2.map(function(node2) {
+      const matches6 = originals.filter(function(old2) {
+        return key(old2) === key(node2);
+      });
+      const old = matches6.find(function(value) {
+        return canonicalJson(value) === canonicalJson(node2);
+      }) ?? matches6[0];
+      if (old === void 0 && !Array.isArray(object(node2, "menu").list))
+        return null;
+      const baseline = old === void 0 ? {} : structuredClone(object(old, "menu"));
+      if (Array.isArray(object(node2, "menu").list))
+        baseline.list = align(object(node2, "menu").list);
+      return baseline;
+    });
+  };
   return align(updated);
 }
 function mergeAppMenus(prior, patches, identity2, references2, reorder = false, removeEmptyGroupIds = [], removeItemIds = []) {
@@ -1932,7 +1910,9 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
   requireValue(removals.size === removeItemIds.length + removeEmptyGroupIds.length, "DuplicateAppMenuRemoval", "Menus");
   for (const id10 of removals) {
     requireValue(text(id10, "menu/removal").trim().length > 0 && !requestedIds.has(id10), "AppMenuRemovalConflict", id10);
-    const matches6 = originals.filter((node2) => key(node2) === id10);
+    const matches6 = originals.filter(function(node2) {
+      return key(node2) === id10;
+    });
     requireValue(matches6.length === 1, "AppMenuRemovalNotUnique", id10);
     const saved = object(matches6[0], "menu");
     requireValue((saved.AppID === void 0 || saved.AppID === identity2.appId || saved.AppID === String(identity2.appId)) && (saved.ListSetID === void 0 || saved.ListSetID === identity2.listSetId), "WrongAppMenuOwner", id10);
@@ -1941,14 +1921,26 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
     } else
       requireValue(saved.Type === "classes", "AppMenuGroupMissing", id10);
   }
-  const oldResources = originals.filter(movable), resources3 = new Map(oldResources.map((node2) => [key(node2), node2]));
-  const duplicates = new Set(oldResources.filter((node2) => oldResources.filter((other) => key(other) === key(node2)).length > 1).map(key));
-  requireValue(![...duplicates].some((id10) => requestedIds.has(id10)), "AmbiguousAppMenuResource", "sort");
-  const moved = new Set(requested.filter((node2) => movable(node2) || resources3.has(key(node2))).map(key));
+  const oldResources = originals.filter(movable), resources3 = new Map(oldResources.map(function(node2) {
+    return [key(node2), node2];
+  }));
+  const duplicates = new Set(oldResources.filter(function(node2) {
+    return oldResources.filter(function(other) {
+      return key(other) === key(node2);
+    }).length > 1;
+  }).map(key));
+  requireValue(![...duplicates].some(function(id10) {
+    return requestedIds.has(id10);
+  }), "AmbiguousAppMenuResource", "sort");
+  const moved = new Set(requested.filter(function(node2) {
+    return movable(node2) || resources3.has(key(node2));
+  }).map(key));
   function validate2(node2, old, id10) {
     requireValue(old === void 0 || object(old, "menu").Type === node2.Type, "AppMenuTypeChanged", "Type");
     if (typeof node2.Type === "number") {
-      const matches6 = references2.filter((r) => r.componentId === id10 && r.applicationId === identity2.applicationId && r.appId === identity2.appId && r.type === node2.Type);
+      const matches6 = references2.filter(function(r) {
+        return r.componentId === id10 && r.applicationId === identity2.applicationId && r.appId === identity2.appId && r.type === node2.Type;
+      });
       requireValue(matches6.length === 1 && matches6[0].proof === "McpComponentOwnerRead", "UnconfirmedAppMenuResource", "ListID");
       sha256(matches6[0].readHash);
       const savedOwner = old === void 0 ? void 0 : object(old, "menu").AppID;
@@ -1969,10 +1961,14 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
   }
   function level(existing, changes) {
     let visibilityChanged = false;
-    const updates = changes.map((raw3) => {
+    const updates = changes.map(function(raw3) {
       const id10 = key(raw3), patch = object(raw3, "menu");
-      const old = existing.find((node2) => key(node2) === id10) ?? resources3.get(id10);
-      const ref = old === void 0 && patch.ListID === id10 && patch.Type !== "process" ? references2.find((r) => r.componentId === id10 && r.applicationId === identity2.applicationId && r.appId === identity2.appId) : void 0;
+      const old = existing.find(function(node2) {
+        return key(node2) === id10;
+      }) ?? resources3.get(id10);
+      const ref = old === void 0 && patch.ListID === id10 && patch.Type !== "process" ? references2.find(function(r) {
+        return r.componentId === id10 && r.applicationId === identity2.applicationId && r.appId === identity2.appId;
+      }) : void 0;
       const route = old === void 0 && patch.Type === "process" && Object.hasOwn(processRoutes, id10) ? processRoutes[id10] : void 0;
       const defaults2 = route ? {
         Path: id10,
@@ -1999,11 +1995,15 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
       validate2(next, old, id10);
       return next;
     });
-    const selected = new Set(changes.map(key)), anchors = new Set(existing.map(key).filter((id10) => selected.has(id10)));
+    const selected = new Set(changes.map(key)), anchors = new Set(existing.map(key).filter(function(id10) {
+      return selected.has(id10);
+    }));
     const result3 = [], queue = [...updates];
     if (!reorder) {
       for (const node2 of existing) {
-        const updated = updates.find((update2) => key(update2) === key(node2));
+        const updated = updates.find(function(update2) {
+          return key(update2) === key(node2);
+        });
         if (updated) {
           result3.push(updated);
           queue.splice(queue.indexOf(updated), 1);
@@ -2028,7 +2028,9 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
     result3.push(...queue);
     if (!reorder && !visibilityChanged)
       return result3;
-    return result3.sort((a, b) => Number(object(a, "menu").IsHidden === true) - Number(object(b, "menu").IsHidden === true));
+    return result3.sort(function(a, b) {
+      return Number(object(a, "menu").IsHidden === true) - Number(object(b, "menu").IsHidden === true);
+    });
   }
   function retain(raw3) {
     const node2 = structuredClone(object(raw3, "menu"));
@@ -2036,15 +2038,19 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
       node2.list = level(node2.list, []);
     return node2;
   }
-  const appendEmptyGroups = !reorder && removeEmptyGroupIds.length === 0 && patches.length > 0 && patches.every((raw3) => {
+  const appendEmptyGroups = !reorder && removeEmptyGroupIds.length === 0 && patches.length > 0 && patches.every(function(raw3) {
     const node2 = object(raw3, "menu");
     return node2.Type === "classes" && Array.isArray(node2.list) && node2.list.length === 0;
-  }) && originals.every((node2) => !requestedIds.has(key(node2)));
+  }) && originals.every(function(node2) {
+    return !requestedIds.has(key(node2));
+  });
   const result2 = appendEmptyGroups ? [...structuredClone(prior), ...level([], patches)] : level(prior, patches);
   function remove2(nodes2, id10) {
-    const index2 = nodes2.findIndex((node3) => key(node3) === id10);
+    const index2 = nodes2.findIndex(function(node3) {
+      return key(node3) === id10;
+    });
     if (index2 < 0)
-      return nodes2.some((node3) => {
+      return nodes2.some(function(node3) {
         const children3 = object(node3, "menu").list;
         return Array.isArray(children3) && remove2(children3, id10);
       });
@@ -2067,11 +2073,13 @@ function mergeAppMenus(prior, patches, identity2, references2, reorder = false, 
 }
 
 // dist/core/domains/app/app.js
-var json5 = (value) => {
+var json5 = function(value) {
   assertJson(value);
   return value;
 };
-var same13 = (a, b) => a === b || a !== void 0 && b !== void 0 && canonicalJson(json5(a)) === canonicalJson(json5(b));
+var same13 = function(a, b) {
+  return a === b || a !== void 0 && b !== void 0 && canonicalJson(json5(a)) === canonicalJson(json5(b));
+};
 function appSchema(resources3, category4) {
   const resource8 = requireFixedResource(resources3, APP_SCHEMA_PATHS[category4], "Schema");
   return json5(JSON.parse(resource8.content));
@@ -2110,7 +2118,9 @@ function mergeItems(prior, patches, key2, nested2) {
     const patch = object(raw3, "upsert"), id10 = text(patch[key2], key2);
     requireValue(!seen.has(id10), "DuplicateAppResourceIdentity", key2);
     seen.add(id10);
-    const index2 = result2.findIndex((v) => object(v, "item")[key2] === id10), old = index2 < 0 ? void 0 : result2[index2];
+    const index2 = result2.findIndex(function(v) {
+      return object(v, "item")[key2] === id10;
+    }), old = index2 < 0 ? void 0 : result2[index2];
     const next = object(merge2(old, raw3), "item");
     if (nested2 && Object.hasOwn(patch, nested2.field)) {
       requireValue(Array.isArray(patch[nested2.field]), "AppResourceCollectionType", nested2.field);
@@ -2145,7 +2155,9 @@ function prepareAppCreate(input2) {
     category: "Info",
     workspaceId: input2.workspace.workspaceId,
     definition: structuredClone(input2.info),
-    changedPaths: Object.keys(input2.info).map((k) => "/" + k),
+    changedPaths: Object.keys(input2.info).map(function(k) {
+      return "/" + k;
+    }),
     resources: structuredClone(input2.resources)
   });
 }
@@ -2163,7 +2175,9 @@ function validateAppBaseline(baseline) {
   requireValue(same13(decoded, baseline.definition), "AppBaselineDefinitionMismatch", "baseline");
 }
 var appearanceCollections = ["CustomColors", "CustomFonts"];
-var normalizedLabel = (label) => label.replace(/\s+/g, "_");
+var normalizedLabel = function(label) {
+  return label.replace(/\s+/g, "_");
+};
 var guidPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 function appearancePlan(patch, prior, labels) {
   exact(labels, ["color1", "color2", "font1", "font2"], [], "translatedLabels");
@@ -2179,10 +2193,14 @@ function appearancePlan(patch, prior, labels) {
       continue;
     const supplied = Object.hasOwn(patch, key2) ? patch[key2] : [];
     requireValue(Array.isArray(supplied), "AppAppearanceCollectionType", key2);
-    const records = previous.map((value) => structuredClone(object(value, key2)));
+    const records = previous.map(function(value) {
+      return structuredClone(object(value, key2));
+    });
     for (const raw3 of supplied) {
       const item3 = object(raw3, key2), id10 = item3.id;
-      const index2 = id10 === void 0 ? -1 : records.findIndex((value) => value.id === id10);
+      const index2 = id10 === void 0 ? -1 : records.findIndex(function(value) {
+        return value.id === id10;
+      });
       requireValue(id10 === void 0 || typeof id10 === "string" && index2 >= 0 && !seen.has(id10), "AppAppearanceExistingIdRequired", key2 + "/id");
       if (id10 !== void 0)
         seen.add(String(id10));
@@ -2196,11 +2214,15 @@ function appearancePlan(patch, prior, labels) {
     if (records.length === 0 || previous.length === 0) {
       if (key2 === "CustomColors") {
         for (const [id10, label, value] of [["extra-color-2", labels.color2, "#F61515"], ["extra-color-1", labels.color1, "#F9C434"]])
-          if (!records.some((record46) => record46.id === id10))
+          if (!records.some(function(record46) {
+            return record46.id === id10;
+          }))
             records.unshift({ id: id10, label, value });
       } else {
         for (const label of [labels.font2, labels.font1])
-          if (!records.some((record46) => record46.label === label)) {
+          if (!records.some(function(record46) {
+            return record46.label === label;
+          })) {
             const record46 = { label };
             records.unshift(record46);
             slots.push(record46);
@@ -2217,7 +2239,7 @@ function appearanceGuidIds(allocation, count2) {
   requireValue(sha256(allocation.responseHash) === contentDigest(canonicalJson(json5(allocation.response))), "AppAppearanceGuidResponseHash", "responseHash");
   const response2 = exact(allocation.response, [], ["isError", "structuredContent", "content"], "guidAllocation/response");
   requireValue(response2.isError === void 0 || response2.isError === false, "AppAppearanceGuidResponseError", "isError");
-  const idsFrom = (value) => {
+  const idsFrom = function(value) {
     if (!Array.isArray(value))
       value = exact(value, ["result"], [], "guidAllocation/result").result;
     requireValue(Array.isArray(value), "AppAppearanceGuidResponse", "result");
@@ -2226,13 +2248,21 @@ function appearanceGuidIds(allocation, count2) {
   let ids = response2.structuredContent === void 0 ? void 0 : idsFrom(response2.structuredContent);
   if (response2.content !== void 0) {
     requireValue(Array.isArray(response2.content), "AppAppearanceGuidResponse", "content");
-    const texts2 = response2.content.map((value) => object(value, "content")).filter((value) => value.type === "text");
+    const texts2 = response2.content.map(function(value) {
+      return object(value, "content");
+    }).filter(function(value) {
+      return value.type === "text";
+    });
     requireValue(texts2.length === 1 && typeof texts2[0].text === "string", "AppAppearanceGuidResponse", "content");
     const fromText = idsFrom(JSON.parse(texts2[0].text));
     requireValue(ids === void 0 || same13(ids, fromText), "AppAppearanceGuidResponseConflict", "content");
     ids = fromText;
   }
-  requireValue(Array.isArray(ids) && ids.length === count2 && ids.every((id10) => typeof id10 === "string" && guidPattern.test(id10)) && new Set(ids.map((id10) => String(id10).toLowerCase())).size === count2, "AppAppearanceGuidResponse", "result");
+  requireValue(Array.isArray(ids) && ids.length === count2 && ids.every(function(id10) {
+    return typeof id10 === "string" && guidPattern.test(id10);
+  }) && new Set(ids.map(function(id10) {
+    return String(id10).toLowerCase();
+  })).size === count2, "AppAppearanceGuidResponse", "result");
   return ids;
 }
 function assembleAppearance(patch, prior, context3) {
@@ -2241,9 +2271,15 @@ function assembleAppearance(patch, prior, context3) {
   if (slots.length > 0) {
     requireValue(context3.guidAllocation, "AppAppearanceGuidAllocationRequired", "appearanceAssembly");
     const ids = appearanceGuidIds(context3.guidAllocation, slots.length);
-    const oldIds = appearanceCollections.flatMap((key2) => (prior[key2] ?? []).map((value) => String(object(value, key2).id).toLowerCase()));
-    requireValue(ids.every((id10) => !oldIds.includes(id10.toLowerCase())), "AppAppearanceGuidAlreadyUsed", "result");
-    slots.forEach((record46, index2) => {
+    const oldIds = appearanceCollections.flatMap(function(key2) {
+      return (prior[key2] ?? []).map(function(value) {
+        return String(object(value, key2).id).toLowerCase();
+      });
+    });
+    requireValue(ids.every(function(id10) {
+      return !oldIds.includes(id10.toLowerCase());
+    }), "AppAppearanceGuidAlreadyUsed", "result");
+    slots.forEach(function(record46, index2) {
       record46.id = ids[index2];
     });
   } else
@@ -2260,13 +2296,29 @@ function assembleAppearance(patch, prior, context3) {
       labels.add(normalized2);
     }
     const previous = prior[key2] ?? [];
-    validationBaseline[key2] = records.map((record46) => previous.find((value) => object(value, key2).id === record46.id) ?? null);
+    validationBaseline[key2] = records.map(function(record46) {
+      return previous.find(function(value) {
+        return object(value, key2).id === record46.id;
+      }) ?? null;
+    });
   }
-  const referenceLabels = (source2, key2) => new Set((source2[key2] ?? []).map((value) => object(value, key2)).filter((value) => key2 !== "CustomColors" || !["extra-color-1", "extra-color-2"].includes(String(value.id))).map((value) => normalizedLabel(text(value.label, key2 + "/label"))));
+  const referenceLabels = function(source2, key2) {
+    return new Set((source2[key2] ?? []).map(function(value) {
+      return object(value, key2);
+    }).filter(function(value) {
+      return key2 !== "CustomColors" || !["extra-color-1", "extra-color-2"].includes(String(value.id));
+    }).map(function(value) {
+      return normalizedLabel(text(value.label, key2 + "/label"));
+    }));
+  };
   const colors = referenceLabels(attrs, "CustomColors"), fonts = referenceLabels(attrs, "CustomFonts");
   const priorColors = referenceLabels(prior, "CustomColors"), priorFonts = referenceLabels(prior, "CustomFonts");
-  const removedLabel = [...priorColors].some((label) => !colors.has(label)) || [...priorFonts].some((label) => !fonts.has(label));
-  const references2 = (value, previous) => {
+  const removedLabel = [...priorColors].some(function(label) {
+    return !colors.has(label);
+  }) || [...priorFonts].some(function(label) {
+    return !fonts.has(label);
+  });
+  const references2 = function(value, previous) {
     const unchanged = same13(value, previous);
     if (unchanged && !removedLabel)
       return;
@@ -2276,7 +2328,9 @@ function assembleAppearance(patch, prior, context3) {
       if (value.startsWith("cus-f--"))
         requireValue(fonts.has(value.slice(7)) || unchanged && !priorFonts.has(value.slice(7)), "AppAppearanceUnknownFontReference", value);
     } else if (Array.isArray(value))
-      value.forEach((child2, index2) => references2(child2, Array.isArray(previous) ? previous[index2] : void 0));
+      value.forEach(function(child2, index2) {
+        return references2(child2, Array.isArray(previous) ? previous[index2] : void 0);
+      });
     else if (value !== null && typeof value === "object")
       for (const [key2, child2] of Object.entries(value))
         references2(child2, previous !== null && previous !== void 0 && !Array.isArray(previous) && typeof previous === "object" ? previous[key2] : void 0);
@@ -2299,7 +2353,11 @@ function prepareAppSettings(input2) {
       requireValue(typeof value === "string", "AppInfoType", key2);
       definition[key2] = value;
     }
-    const info = Object.fromEntries(["Title", "WorkspaceID", "Description", "IconUrl"].filter((k) => typeof definition[k] === "string").map((k) => [k, definition[k]]));
+    const info = Object.fromEntries(["Title", "WorkspaceID", "Description", "IconUrl"].filter(function(k) {
+      return typeof definition[k] === "string";
+    }).map(function(k) {
+      return [k, definition[k]];
+    }));
     validator(input2.resources, "Info").validate(json5(info));
   } else {
     requireValue(["Appearance", "Menus", "Css"].includes(input2.category), "UnsupportedAppCategory", "category");
@@ -2337,8 +2395,16 @@ function prepareAppSettings(input2) {
       for (const key2 of ["sortVer", "closeautoadd"])
         if (Object.hasOwn(patch, key2))
           layout2[key2] = patch[key2];
-      const menus = Object.fromEntries(["sort", "sortVer", "closeautoadd"].filter((k) => Object.hasOwn(layout2, k)).map((k) => [k, layout2[k]]));
-      const priorMenus = Object.fromEntries(["sort", "sortVer", "closeautoadd"].filter((k) => baseline.LayoutView && Object.hasOwn(object(baseline.LayoutView, "LayoutView"), k)).map((k) => [k, object(baseline.LayoutView, "LayoutView")[k]]));
+      const menus = Object.fromEntries(["sort", "sortVer", "closeautoadd"].filter(function(k) {
+        return Object.hasOwn(layout2, k);
+      }).map(function(k) {
+        return [k, layout2[k]];
+      }));
+      const priorMenus = Object.fromEntries(["sort", "sortVer", "closeautoadd"].filter(function(k) {
+        return baseline.LayoutView && Object.hasOwn(object(baseline.LayoutView, "LayoutView"), k);
+      }).map(function(k) {
+        return [k, object(baseline.LayoutView, "LayoutView")[k]];
+      }));
       if (Array.isArray(menus.sort))
         priorMenus.sort = appMenuValidationBaseline(priorMenus.sort ?? [], menus.sort);
       validator(input2.resources, "Menus").validate(json5(menus), json5(priorMenus));
@@ -2373,10 +2439,16 @@ function validateResources(category4, items, baseline, resources3, identity2) {
   const sourceSchema = appSchema(resources3, category4), schema3 = compileJsonSchema(sourceSchema);
   if (category4 !== "Theme")
     schema3.validate(json5({ [names3[category4]]: items }), json5({ [names3[category4]]: baseline }));
-  const allRecords = items.map((v) => object(v, "resource")), key2 = category4 === "Metadata" ? "CategoryID" : "ID";
-  const records = allRecords.filter((record46, index2) => !same13(record46, baseline[index2]));
+  const allRecords = items.map(function(v) {
+    return object(v, "resource");
+  }), key2 = category4 === "Metadata" ? "CategoryID" : "ID";
+  const records = allRecords.filter(function(record46, index2) {
+    return !same13(record46, baseline[index2]);
+  });
   for (const record46 of records)
-    requireValue(allRecords.filter((other) => other[key2] === record46[key2]).length === 1, "DuplicateAppResourceIdentity", key2);
+    requireValue(allRecords.filter(function(other) {
+      return other[key2] === record46[key2];
+    }).length === 1, "DuplicateAppResourceIdentity", key2);
   if (category4 === "Theme") {
     const ids = /* @__PURE__ */ new Set();
     for (const record46 of records) {
@@ -2388,35 +2460,49 @@ function validateResources(category4, items, baseline, resources3, identity2) {
       requireValue(record46.Type === 0 ? id10 === "".concat(identity2.appId, "_").concat(identity2.applicationId) : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id10), "AppThemeIdentity", "ID");
       if (record46.Type === 0) {
         const config3 = object(record46.Config, "Config"), ext = record46.Ext == null ? {} : object(record46.Ext, "Ext");
-        const prior = baseline.find((v) => v.ID === id10), priorRecord = prior ? object(prior, "prior") : void 0;
+        const prior = baseline.find(function(v) {
+          return v.ID === id10;
+        }), priorRecord = prior ? object(prior, "prior") : void 0;
         const priorConfig = priorRecord?.Config === void 0 ? void 0 : object(priorRecord.Config, "prior/Config");
         const oldExt = priorRecord?.Ext == null ? {} : object(priorRecord.Ext, "prior/Ext");
-        const project2 = (config4, extension3) => json5({
-          ...config4,
-          ...Object.hasOwn(extension3, "controlDefaultId") ? { controlDefaultId: extension3.controlDefaultId } : {}
-        });
+        const project2 = function(config4, extension3) {
+          return json5({
+            ...config4,
+            ...Object.hasOwn(extension3, "controlDefaultId") ? { controlDefaultId: extension3.controlDefaultId } : {}
+          });
+        };
         schema3.validate(project2(config3, ext), priorConfig === void 0 ? void 0 : project2(priorConfig, oldExt));
         if (Object.hasOwn(ext, "controlDefaultId") && ext.controlDefaultId !== oldExt.controlDefaultId) {
           const allowed2 = object(object(object(sourceSchema, "styles").$defs, "styles/$defs").systemControlStyleId, "systemControlStyleId").enum;
           requireValue(Array.isArray(allowed2) && allowed2.includes(ext.controlDefaultId), "AppControlStyleNotMigrated", "Ext/controlDefaultId");
         }
       } else
-        requireValue(baseline.some((v) => v.ID === id10 && same13(v, record46)), "AppControlThemeNotMigrated", "Theme");
+        requireValue(baseline.some(function(v) {
+          return v.ID === id10 && same13(v, record46);
+        }), "AppControlThemeNotMigrated", "Theme");
     }
   } else
     resourceIds(records, key2);
   if (category4 === "Metadata")
     for (const record46 of records) {
-      const children3 = record46.Metadatas.map((v) => object(v, "metadata")), ids = resourceIds(children3, "ID"), parents = /* @__PURE__ */ new Map();
+      const children3 = record46.Metadatas.map(function(v) {
+        return object(v, "metadata");
+      }), ids = resourceIds(children3, "ID"), parents = /* @__PURE__ */ new Map();
       for (const child2 of children3) {
         const parent = int64(child2.ParentID);
         requireValue(parent === record46.CategoryID || ids.has(parent), "AppMetadataParentMissing", "ParentID");
         parents.set(String(child2.ID), parent);
       }
-      const previous = baseline.find((v) => v.CategoryID === record46.CategoryID);
+      const previous = baseline.find(function(v) {
+        return v.CategoryID === record46.CategoryID;
+      });
       if (previous)
         for (const child2 of children3) {
-          const old = object(previous, "prior").Metadatas.map((v) => object(v, "metadata")).find((v) => v.ID === child2.ID);
+          const old = object(previous, "prior").Metadatas.map(function(v) {
+            return object(v, "metadata");
+          }).find(function(v) {
+            return v.ID === child2.ID;
+          });
           requireValue(!old || child2.ParentID === old.ParentID, "AppMetadataParentChanged", "ParentID");
         }
       for (const id10 of ids) {
@@ -2430,19 +2516,37 @@ function validateResources(category4, items, baseline, resources3, identity2) {
       }
     }
   if (category4 === "Metadata") {
-    const identities = (values3) => values3.flatMap((r) => [{ ID: r.CategoryID }, ...r.Metadatas.map((v) => ({ ID: object(v, "metadata").ID }))]);
+    const identities = function(values3) {
+      return values3.flatMap(function(r) {
+        return [{ ID: r.CategoryID }, ...r.Metadatas.map(function(v) {
+          return { ID: object(v, "metadata").ID };
+        })];
+      });
+    };
     const changedIds = resourceIds(identities(records), "ID"), contextIds = identities(allRecords);
     for (const id10 of changedIds)
-      requireValue(contextIds.filter((other) => other.ID === id10).length === 1, "DuplicateAppResourceIdentity", "ID");
+      requireValue(contextIds.filter(function(other) {
+        return other.ID === id10;
+      }).length === 1, "DuplicateAppResourceIdentity", "ID");
   }
   if (category4 === "Tag") {
-    const tags = (values3) => values3.flatMap((r) => r.Tags.map((v) => object(v, "tag")));
+    const tags = function(values3) {
+      return values3.flatMap(function(r) {
+        return r.Tags.map(function(v) {
+          return object(v, "tag");
+        });
+      });
+    };
     const changedTags = tags(records), contextTags = tags(allRecords), ids = resourceIds(changedTags, "TagID");
     for (const id10 of ids)
-      requireValue(contextTags.filter((other) => other.TagID === id10).length === 1, "DuplicateAppResourceIdentity", "TagID");
+      requireValue(contextTags.filter(function(other) {
+        return other.TagID === id10;
+      }).length === 1, "DuplicateAppResourceIdentity", "TagID");
     for (const tag of changedTags)
       for (const id10 of tag.TargetTagIDs)
-        requireValue(contextTags.some((other) => other.TagID === int64(id10)), "AppTagTargetMissing", "TargetTagIDs");
+        requireValue(contextTags.some(function(other) {
+          return other.TagID === int64(id10);
+        }), "AppTagTargetMissing", "TargetTagIDs");
   }
 }
 function prepareAppResources(input2) {
@@ -2453,11 +2557,15 @@ function prepareAppResources(input2) {
   sha256(input2.baselineEvidence.responseHash);
   requireValue(input2.baselineEvidence.source === "IndependentMcpRead" && input2.baselineEvidence.complete === true && Array.isArray(input2.baseline) && Array.isArray(input2.upserts) && input2.upserts.length > 0, "IncompleteAppResourceBaseline", "baseline");
   if (input2.category === "Metadata")
-    requireValue(input2.upserts.every((record46) => !Object.hasOwn(object(record46, "metadata"), "Ext")), "AppMetadataCategoryExtensionReadOnly", "upserts/Ext");
+    requireValue(input2.upserts.every(function(record46) {
+      return !Object.hasOwn(object(record46, "metadata"), "Ext");
+    }), "AppMetadataCategoryExtensionReadOnly", "upserts/Ext");
   const nested2 = input2.category === "Metadata" ? { field: "Metadatas", key: "ID" } : input2.category === "Tag" ? { field: "Tags", key: "TagID" } : void 0;
   const definition = mergeItems(json5(input2.baseline), json5(input2.upserts), input2.category === "Metadata" ? "CategoryID" : "ID", nested2);
   if (input2.category === "Metadata") {
-    const previous = new Map(input2.baseline.map((record46) => [record46.CategoryID, object(record46, "metadata")]));
+    const previous = new Map(input2.baseline.map(function(record46) {
+      return [record46.CategoryID, object(record46, "metadata")];
+    }));
     for (const record46 of definition) {
       const category4 = object(record46, "metadata"), prior = previous.get(record46.CategoryID);
       if (!prior) {
@@ -2468,7 +2576,9 @@ function prepareAppResources(input2) {
       }
       if (!Array.isArray(category4.Metadatas))
         continue;
-      const existingIds = new Set(prior?.Metadatas?.map((child2) => object(child2, "metadata").ID));
+      const existingIds = new Set(prior?.Metadatas?.map(function(child2) {
+        return object(child2, "metadata").ID;
+      }));
       for (const child2 of category4.Metadatas) {
         const item3 = object(child2, "metadata");
         if (existingIds.has(item3.ID))
@@ -2482,7 +2592,9 @@ function prepareAppResources(input2) {
     }
   }
   if (input2.category === "Tag")
-    requireValue(input2.upserts.every((v) => v.ID !== "0"), "DefaultAppTagCategoryReadOnly", "ID");
+    requireValue(input2.upserts.every(function(v) {
+      return v.ID !== "0";
+    }), "DefaultAppTagCategoryReadOnly", "ID");
   validateResources(input2.category, definition, input2.baseline, input2.resources, input2.identity);
   const changedPaths = diffViewPaths(json5(input2.baseline), json5(definition));
   requireValue(changedPaths.length > 0, "NoAppResourceDifference", "upserts");
@@ -2501,8 +2613,10 @@ function prepareAppResources(input2) {
 
 // dist/core/domains/list/list-metadata.js
 var actions = ["add", "edit", "view"];
-var isObject4 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var fail4 = (message) => {
+var isObject4 = function(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+};
+var fail4 = function(message) {
   throw new ProtocolError("InvalidListMetadata", message);
 };
 function isUnconfiguredListLayout(value) {
@@ -2566,9 +2680,15 @@ function updateListMetadata(current, patch, formIds = []) {
     updated.LayoutView = layout2;
   }
   validateListInfo(updated, current);
-  const binding3 = (value, action2) => isObject4(value.LayoutView) ? value.LayoutView[action2] : void 0;
-  const same17 = (left, right) => left === void 0 || right === void 0 ? left === right : canonicalJson(left) === canonicalJson(right);
-  if (formIds.length && actions.some((action2) => !same17(binding3(updated, action2), binding3(current, action2)))) {
+  const binding3 = function(value, action2) {
+    return isObject4(value.LayoutView) ? value.LayoutView[action2] : void 0;
+  };
+  const same17 = function(left, right) {
+    return left === void 0 || right === void 0 ? left === right : canonicalJson(left) === canonicalJson(right);
+  };
+  if (formIds.length && actions.some(function(action2) {
+    return !same17(binding3(updated, action2), binding3(current, action2));
+  })) {
     for (const action2 of actions) {
       const id10 = binding3(updated, action2);
       if (id10 !== void 0 && id10 !== "default" && !formIds.includes(id10))
@@ -2590,8 +2710,14 @@ function documentBuiltinShapes(resources3) {
   const resource8 = requireFixedResource(resources3, DOCUMENT_SAMPLE_PATH, "Sample");
   const value = JSON.parse(resource8.content);
   requireValue(Array.isArray(value), "InvalidDocumentSample", DOCUMENT_SAMPLE_PATH);
-  const fields2 = value.map((f) => object(f, "sample.field"));
-  requireValue(fields2.length === DOCUMENT_BUILTIN_NAMES.length && DOCUMENT_BUILTIN_NAMES.every((n) => fields2.filter((f) => f.InternalName === n).length === 1), "InvalidDocumentSample", "InternalName");
+  const fields2 = value.map(function(f) {
+    return object(f, "sample.field");
+  });
+  requireValue(fields2.length === DOCUMENT_BUILTIN_NAMES.length && DOCUMENT_BUILTIN_NAMES.every(function(n) {
+    return fields2.filter(function(f) {
+      return f.InternalName === n;
+    }).length === 1;
+  }), "InvalidDocumentSample", "InternalName");
   return fields2;
 }
 function validateDocumentMetadata(value, target6, resources3) {
@@ -2600,22 +2726,30 @@ function validateDocumentMetadata(value, target6, resources3) {
   const shapes = documentBuiltinShapes(resources3);
   const m = object(value, "metadata");
   requireValue(m.Type === 16 && m.ListId === target6.listId && m.ListSetId === target6.applicationId && Number.isSafeInteger(m.AppId) && Number(m.AppId) > 0 && typeof m.ReadOnly === "boolean" && (m.LayoutView == null || typeof m.LayoutView === "string") && Array.isArray(m.Fields), "DocumentMetadataIncompleteOrWrongOwner", "metadata");
-  const fields2 = m.Fields.map((v, i) => {
+  const fields2 = m.Fields.map(function(v, i) {
     const carrier = object(v, "Fields/" + i), f = object(carrier.Definition, "Definition");
     requireValue(typeof carrier.ReadOnly === "boolean" && typeof f.IsSystem === "boolean" && typeof f.InternalName === "string" && typeof f.FieldName === "string" && typeof f.FieldID === "string", "DocumentFieldIncomplete", "Fields/" + i);
     const contextual = /^-[1-5]$/.test(f.FieldID);
     if (contextual)
-      requireValue(f.ListID === "0" && f.IsSystem && carrier.ReadOnly && f.InternalName === shapes.find((shape2) => shape2.FieldID === f.FieldID)?.InternalName, "DocumentContextualFieldMismatch", "FieldID");
+      requireValue(f.ListID === "0" && f.IsSystem && carrier.ReadOnly && f.InternalName === shapes.find(function(shape2) {
+        return shape2.FieldID === f.FieldID;
+      })?.InternalName, "DocumentContextualFieldMismatch", "FieldID");
     else
       requireValue(int64(f.FieldID) && f.ListID === target6.listId, "DocumentFieldOwnerMismatch", "ListID");
     requireValue(!f.IsSystem || carrier.ReadOnly || f.InternalName === "Title", "DocumentSystemFieldMustBeReadOnly", "ReadOnly");
     return f;
   });
   for (const key2 of ["FieldID", "FieldName", "InternalName"])
-    requireValue(new Set(fields2.map((f) => f[key2])).size === fields2.length, "DuplicateDocumentField", key2);
+    requireValue(new Set(fields2.map(function(f) {
+      return f[key2];
+    })).size === fields2.length, "DuplicateDocumentField", key2);
   for (const shape2 of shapes) {
-    const found = fields2.filter((f) => f.InternalName === shape2.InternalName);
-    requireValue(found.length === 1 && ["FieldName", "FieldType", "Type", "IsSystem"].every((k) => found[0][k] === shape2[k]), "MissingOrReplacedDocumentBuiltin", String(shape2.InternalName));
+    const found = fields2.filter(function(f) {
+      return f.InternalName === shape2.InternalName;
+    });
+    requireValue(found.length === 1 && ["FieldName", "FieldType", "Type", "IsSystem"].every(function(k) {
+      return found[0][k] === shape2[k];
+    }), "MissingOrReplacedDocumentBuiltin", String(shape2.InternalName));
   }
   return deepFreeze(structuredClone(value));
 }
@@ -2624,7 +2758,9 @@ function validateDocumentFieldPreservation(before, after) {
     const f = object(raw3, "baseline.field");
     if (f.IsSystem !== true && !DOCUMENT_BUILTIN_NAMES.includes(f.InternalName))
       continue;
-    const matches6 = after.filter((v) => object(v, "field").FieldID === f.FieldID);
+    const matches6 = after.filter(function(v) {
+      return object(v, "field").FieldID === f.FieldID;
+    });
     requireValue(matches6.length === 1 && canonicalJson(matches6[0]) === canonicalJson(raw3), "DocumentBuiltinFieldProtected", String(f.InternalName));
   }
 }
@@ -2671,7 +2807,11 @@ function prepareDocumentUpdate(input2) {
       definition.LayoutView = native2;
   } else if (typeof native2 === "string")
     definition.LayoutView = canonicalJson(updated.LayoutView);
-  const changedPaths = Object.keys(definition).filter((key2) => input2.baseline[key2] === void 0 || canonicalJson(definition[key2]) !== canonicalJson(input2.baseline[key2])).map((key2) => "/" + key2);
+  const changedPaths = Object.keys(definition).filter(function(key2) {
+    return input2.baseline[key2] === void 0 || canonicalJson(definition[key2]) !== canonicalJson(input2.baseline[key2]);
+  }).map(function(key2) {
+    return "/" + key2;
+  });
   return candidate({
     objectKind: "DocumentLibrary",
     operation: "Update",
@@ -2688,7 +2828,9 @@ var DocumentLibraryFacade = class {
   update = prepareDocumentUpdate;
   fields(input2, metadata2, lookupSources) {
     validateDocumentMetadata(metadata2, input2.target, input2.resources);
-    requireValue(!metadata2.ReadOnly && canonicalJson(input2.baseline.definitions) === canonicalJson(metadata2.Fields.map((c) => c.Definition)), "DocumentFieldBaselineMismatch", "fields");
+    requireValue(!metadata2.ReadOnly && canonicalJson(input2.baseline.definitions) === canonicalJson(metadata2.Fields.map(function(c) {
+      return c.Definition;
+    })), "DocumentFieldBaselineMismatch", "fields");
     const prepared = prepareFields(input2, lookupSources);
     validateDocumentFieldPreservation(prepared.existing, [...prepared.existing, ...prepared.added]);
     return prepared;
@@ -2703,7 +2845,9 @@ var DocumentLibraryFacade = class {
     validateDocumentMetadata(metadata2, target6, resources3);
     requireValue(!metadata2.ReadOnly && Array.isArray(fields2), "DocumentReadOnlyOrMissingFields", "metadata/fields");
     for (const confirmed of fields2) {
-      const matches6 = metadata2.Fields.filter((c) => c.Definition.FieldID === confirmed.field.FieldID);
+      const matches6 = metadata2.Fields.filter(function(c) {
+        return c.Definition.FieldID === confirmed.field.FieldID;
+      });
       requireValue(matches6.length === 1 && !matches6[0].ReadOnly && !matches6[0].Definition.IsSystem, "DocumentFieldNotEditable", "Fields");
       const observed = matches6[0].Definition;
       for (const [key2, value] of Object.entries(confirmed.field)) {
@@ -2717,10 +2861,12 @@ var DocumentLibraryFacade = class {
     return prepareFormFieldInsertion({ ...input2, trustedValidationFields: this.validationFields(metadata2) });
   }
   validationFields(metadata2) {
-    return metadata2.Fields.map(({ Definition: field3 }) => ({
-      ...structuredClone(field3),
-      Rules: typeof field3.Rules === "string" ? JSON.parse(field3.Rules) : field3.Rules
-    }));
+    return metadata2.Fields.map(function({ Definition: field3 }) {
+      return {
+        ...structuredClone(field3),
+        Rules: typeof field3.Rules === "string" ? JSON.parse(field3.Rules) : field3.Rules
+      };
+    });
   }
   formUpdate(target6, baseline, definition, fields2, changedPaths, metadata2, resources3) {
     this.ownFields(target6, fields2, metadata2, resources3);
@@ -2732,14 +2878,16 @@ var DocumentLibraryFacade = class {
   }
   /** Native FieldName/Type/Rules come from this library's necessary metadata, including contextual fields. */
   viewFilter(target6, baseline, fields2, filter2, metadata2, resources3) {
-    requireValue(fields2.listId === target6.listId && fields2.definitionProof === "HardValidatedFixedRequest" && Array.isArray(fields2.fields) && fields2.fields.every((f) => isFieldWriteAcknowledgement(f.proof) && f.definitionProof === "HardValidatedFixedRequest" && f.runId.length > 0 && f.actionRef.length > 0 && f.runId === fields2.fields[0].runId), "DocumentFilterFieldContextMismatch", "fields");
+    requireValue(fields2.listId === target6.listId && fields2.definitionProof === "HardValidatedFixedRequest" && Array.isArray(fields2.fields) && fields2.fields.every(function(f) {
+      return isFieldWriteAcknowledgement(f.proof) && f.definitionProof === "HardValidatedFixedRequest" && f.runId.length > 0 && f.actionRef.length > 0 && f.runId === fields2.fields[0].runId;
+    }), "DocumentFilterFieldContextMismatch", "fields");
     validateDocumentMetadata(metadata2, target6, resources3);
     exact(filter2, ["plan", "mode", "fixedKeys"], ["path"], "filter");
     const layoutPath = layoutResources(baseline.Type).schema;
     const fixed2 = requireFixedResources(resources3, [["schemas/data-filter/schema.json", "Schema"], [layoutPath, "Schema"]]);
     const layout2 = object(JSON.parse(fixed2.get(layoutPath).content), "layoutMetadata");
     requireValue(layout2.type === baseline.Type, "DocumentFilterLayoutIncomplete", "layout");
-    const values3 = metadata2.Fields.map(({ Definition: f }) => {
+    const values3 = metadata2.Fields.map(function({ Definition: f }) {
       return { fieldName: f.FieldName, type: f.Type, rules: typeof f.Rules === "string" ? JSON.parse(f.Rules) : f.Rules };
     });
     const input2 = {
@@ -2759,8 +2907,14 @@ var DocumentLibraryFacade = class {
   }
   notification(input2, metadata2) {
     validateDocumentMetadata(metadata2, input2.target, input2.resources);
-    requireValue(!metadata2.ReadOnly && input2.scope !== void 0 && input2.fields.every((f) => metadata2.Fields.some((c) => c.Definition.FieldID === f.field.FieldID && c.Definition.ListID === input2.target.listId)), "DocumentNotificationFieldMismatch", "fields/scope");
-    return prepareNotification(input2, notificationDateFields(metadata2.Fields.map((f) => f.Definition)));
+    requireValue(!metadata2.ReadOnly && input2.scope !== void 0 && input2.fields.every(function(f) {
+      return metadata2.Fields.some(function(c) {
+        return c.Definition.FieldID === f.field.FieldID && c.Definition.ListID === input2.target.listId;
+      });
+    }), "DocumentNotificationFieldMismatch", "fields/scope");
+    return prepareNotification(input2, notificationDateFields(metadata2.Fields.map(function(f) {
+      return f.Definition;
+    })));
   }
 };
 
@@ -2776,14 +2930,20 @@ function reportViewSettings(type2, fields2) {
   if (type2 === 0 || type2 === 999) {
     const layout2 = defaultViewColumns(fields2);
     if (type2 === 999)
-      layout2.forEach((column) => column.Mobile = 0);
+      layout2.forEach(function(column) {
+        return column.Mobile = 0;
+      });
     return { layout: layout2, sort: [], query: [] };
   }
-  const title = fields2.find((field3) => field3.Type === "input");
+  const title = fields2.find(function(field3) {
+    return field3.Type === "input";
+  });
   requireValue(title, "ReportViewTitleFieldRequired", "columnFieldIds");
   if (type2 === 998)
     return { TitleField: title.FieldName };
-  const dates = fields2.filter((field3) => field3.Type === "datepicker" && (type2 !== 105 || !field3.IsSystem));
+  const dates = fields2.filter(function(field3) {
+    return field3.Type === "datepicker" && (type2 !== 105 || !field3.IsSystem);
+  });
   const start = dates[0];
   requireValue(start, "ReportViewDateFieldRequired", "columnFieldIds");
   if (type2 === 102)
@@ -2798,16 +2958,28 @@ function buildFormReportListView(report2, input2, layoutId, resources3) {
   const type2 = input2.type ?? 0;
   const title = text(input2.title, "appendListView/title").trim();
   requireValue(title.length > 0, "InvalidString", "appendListView/title");
-  const views2 = report2.Layouts.filter((layout2) => Number(layout2.Type) !== 1);
-  const defaults2 = views2.filter((view3) => view3.IsDefault === true);
+  const views2 = report2.Layouts.filter(function(layout2) {
+    return Number(layout2.Type) !== 1;
+  });
+  const defaults2 = views2.filter(function(view3) {
+    return view3.IsDefault === true;
+  });
   requireValue(defaults2.length === 1 && defaults2[0].IsItemPerm !== true, "ReportDefaultViewInvalid", "Layouts");
-  requireValue(!views2.some((view3) => text(view3.Title, "Layouts/Title").trim().toLowerCase() === title.toLowerCase()), "ReportViewTitleAlreadyExists", "appendListView/title");
+  requireValue(!views2.some(function(view3) {
+    return text(view3.Title, "Layouts/Title").trim().toLowerCase() === title.toLowerCase();
+  }), "ReportViewTitleAlreadyExists", "appendListView/title");
   int64(layoutId, "LayoutID");
-  requireValue(layoutId !== report2.Model.ID && !report2.Fields.some((field3) => field3.FieldID === layoutId) && !report2.Layouts.some((layout2) => layout2.LayoutID === layoutId), "ReportLayoutIdentityMismatch", "LayoutID");
+  requireValue(layoutId !== report2.Model.ID && !report2.Fields.some(function(field3) {
+    return field3.FieldID === layoutId;
+  }) && !report2.Layouts.some(function(layout2) {
+    return layout2.LayoutID === layoutId;
+  }), "ReportLayoutIdentityMismatch", "LayoutID");
   const ids = input2.columnFieldIds;
   requireValue(Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length, "ReportViewColumnsInvalid", "appendListView/columnFieldIds");
-  const fields2 = ids.map((id10) => {
-    const stored = report2.Fields.find((field3) => field3.FieldID === int64(id10, "columnFieldIds"));
+  const fields2 = ids.map(function(id10) {
+    const stored = report2.Fields.find(function(field3) {
+      return field3.FieldID === int64(id10, "columnFieldIds");
+    });
     requireValue(stored, "ReportViewFieldMissing", id10);
     return {
       FieldID: id10,
@@ -2819,7 +2991,7 @@ function buildFormReportListView(report2, input2, layoutId, resources3) {
       IsSystem: stored.IsSystem === true
     };
   });
-  const viewIndex = views2.map((view3) => {
+  const viewIndex = views2.map(function(view3) {
     const ext = view3.Ext1 == null || view3.Ext1 === "" ? {} : object(JSON.parse(text(view3.Ext1, "Layouts/Ext1")), "Layouts/Ext1");
     return { LayoutID: int64(view3.LayoutID), Url: typeof ext.Url === "string" ? ext.Url : null };
   });
@@ -2837,17 +3009,23 @@ function buildFormReportListView(report2, input2, layoutId, resources3) {
 function configureReportViews(views2, fields2, edits, type2) {
   requireValue(Array.isArray(edits) && edits.length > 0, "ReportViewEditRequired", "views");
   const touched = /* @__PURE__ */ new Set();
-  const resolve2 = (id10) => {
-    const field3 = fields2.find((f) => f.FieldID === int64(id10));
+  const resolve2 = function(id10) {
+    const field3 = fields2.find(function(f) {
+      return f.FieldID === int64(id10);
+    });
     requireValue(field3, "ReportViewFieldMissing", id10);
     return field3;
   };
   for (const edit of edits) {
     exact(edit, ["viewId"], ["type", "title", "columnFieldIds", "sort", "filter"], "view");
     const id10 = int64(edit.viewId);
-    requireValue(!touched.has(id10) && !fields2.some((f) => f.FieldID === id10), "ReportLayoutIdentityMismatch", id10);
+    requireValue(!touched.has(id10) && !fields2.some(function(f) {
+      return f.FieldID === id10;
+    }), "ReportLayoutIdentityMismatch", id10);
     touched.add(id10);
-    let view3 = views2.find((v) => v.LayoutID === id10);
+    let view3 = views2.find(function(v) {
+      return v.LayoutID === id10;
+    });
     if (!view3) {
       requireValue(edit.columnFieldIds !== void 0, "ReportViewColumnsInvalid", id10);
       const kind3 = edit.type ?? 0;
@@ -2864,7 +3042,9 @@ function configureReportViews(views2, fields2, edits, type2) {
       };
       views2.push(view3);
     }
-    requireValue(Object.keys(edit).some((k) => !["viewId", "type"].includes(k)) && (edit.type === void 0 || view3.Type === edit.type), "ReportViewTypeInvalid", id10);
+    requireValue(Object.keys(edit).some(function(k) {
+      return !["viewId", "type"].includes(k);
+    }) && (edit.type === void 0 || view3.Type === edit.type), "ReportViewTypeInvalid", id10);
     if (edit.title !== void 0)
       view3.Title = text(edit.title, "title");
     const layout2 = object(view3.LayoutView, "LayoutView");
@@ -2873,10 +3053,12 @@ function configureReportViews(views2, fields2, edits, type2) {
       const { plan, fixedKeys } = edit.filter;
       requireValue(Array.isArray(fixedKeys), "ReportFilterKeysInvalid", id10);
       const key2 = LAYOUT_CONTRACTS[view3.Type]?.view.includes("Filter") ? "Filter" : "filter";
-      const available = fields2.map((f) => ({ fieldName: f.FieldName, type: f.Type, rules: f.Rules }));
+      const available = fields2.map(function(f) {
+        return { fieldName: f.FieldName, type: f.Type, rules: f.Rules };
+      });
       const { nodes: nodes2, allocatedKeys } = mutateFilter(layout2[key2], plan, "auto", available, fixedKeys);
       requireValue(allocatedKeys.length === fixedKeys.length, "ReportFilterKeysInvalid", id10);
-      const check = (items) => {
+      const check = function(items) {
         requireValue(items.length <= 50, "FilterSizeSchema", id10);
         for (const item3 of items) {
           requireValue(item3.pre === "and" || item3.pre === "or", "ReportFilterConnectorInvalid", id10);
@@ -2896,11 +3078,11 @@ function configureReportViews(views2, fields2, edits, type2) {
       if (view3.Type !== 0 && view3.Type !== 999) {
         Object.assign(layout2, reportViewSettings(view3.Type, selected));
       } else {
-        const retained = new Map((Array.isArray(layout2.layout) ? layout2.layout : []).map((item3) => {
+        const retained = new Map((Array.isArray(layout2.layout) ? layout2.layout : []).map(function(item3) {
           const column = object(item3, "column");
           return [column.FieldID, column];
         }));
-        layout2.layout = defaultViewColumns(selected).map((column, index2) => {
+        layout2.layout = defaultViewColumns(selected).map(function(column, index2) {
           const prior = retained.get(column.FieldID);
           return { ...column, ...prior, FieldName: selected[index2].FieldName, Order: index2 + 1, Show: true, ...view3.Type === 999 && { Mobile: 0 } };
         });
@@ -2911,7 +3093,7 @@ function configureReportViews(views2, fields2, edits, type2) {
       const sorted = /* @__PURE__ */ new Set();
       const key2 = [0, 999].includes(view3.Type) ? "sort" : "Sort";
       requireValue(LAYOUT_CONTRACTS[view3.Type]?.view.includes(key2), "ReportViewSortInvalid", id10);
-      layout2[key2] = edit.sort.map((s) => {
+      layout2[key2] = edit.sort.map(function(s) {
         exact(s, ["fieldId", "descending"], [], "sort");
         requireValue(!sorted.has(s.fieldId) && typeof s.descending === "boolean", "ReportViewSortInvalid", s.fieldId);
         sorted.add(s.fieldId);
@@ -2920,7 +3102,9 @@ function configureReportViews(views2, fields2, edits, type2) {
     }
     const error2 = layoutSettingError(view3.Type, layout2);
     requireValue(!error2, "ReportViewSettingsInvalid", error2 ?? id10);
-    requireValue(!views2.some((other) => other !== view3 && other.Title.trim().toLowerCase() === view3.Title.trim().toLowerCase()), "ReportViewTitleAlreadyExists", view3.Title);
+    requireValue(!views2.some(function(other) {
+      return other !== view3 && other.Title.trim().toLowerCase() === view3.Title.trim().toLowerCase();
+    }), "ReportViewTitleAlreadyExists", view3.Title);
   }
   validateAllLayouts(views2, type2);
 }
@@ -2932,9 +3116,13 @@ var FORM_REPORT_RESOURCE_PATHS = [
   "schemas/workflow/formreport/fields/schema.json",
   "schemas/workflow/formreport/filters/schema.json",
   "samples/workflow/formreport/canonical.json",
-  ...["text-input", "number-input_number", "boolean-switch", "date-datepicker", "file-file-upload"].map((name) => "samples/workflow/formreport/fields/" + name + ".json")
+  ...["text-input", "number-input_number", "boolean-switch", "date-datepicker", "file-file-upload"].map(function(name) {
+    return "samples/workflow/formreport/fields/" + name + ".json";
+  })
 ];
-var FORM_REPORT_RESOURCE_REQUIREMENTS = deepFreeze(FORM_REPORT_RESOURCE_PATHS.map((path) => [path, path.startsWith("schemas/") ? "Schema" : "Sample"]));
+var FORM_REPORT_RESOURCE_REQUIREMENTS = deepFreeze(FORM_REPORT_RESOURCE_PATHS.map(function(path) {
+  return [path, path.startsWith("schemas/") ? "Schema" : "Sample"];
+}));
 function validateFormReportResources(resources3) {
   requireFixedResources(resources3, FORM_REPORT_RESOURCE_REQUIREMENTS);
   requireValue(resources3.length === FORM_REPORT_RESOURCE_REQUIREMENTS.length, "FormReportResourceSetMismatch", "resources");
@@ -2959,7 +3147,9 @@ function equal7(a, b) {
   return canonicalJson(a) === canonicalJson(b);
 }
 function resource6(sources2, path) {
-  const found = sources2.resources.filter((r) => r.relativePath === path);
+  const found = sources2.resources.filter(function(r) {
+    return r.relativePath === path;
+  });
   requireValue(found.length === 1, "FormReportResourceUnavailable", path);
   return JSON.parse(found[0].content);
 }
@@ -2988,7 +3178,9 @@ function validateFormReportSource(source2, binding3, resources3) {
   assertJson(projection);
   requireValue(contentDigest(canonicalJson(projection)) === source2.schemaHash, "ReportSourceHashMismatch", "source/schemaHash");
   validateWorkflowVariables(source2.variables, true, resources3);
-  requireValue(Array.isArray(source2.forms) && source2.forms.some((f) => f.type === 1), "ApprovalRequestFormMissing", "source/forms");
+  requireValue(Array.isArray(source2.forms) && source2.forms.some(function(f) {
+    return f.type === 1;
+  }), "ApprovalRequestFormMissing", "source/forms");
   const ids = /* @__PURE__ */ new Set();
   for (const f of source2.forms) {
     exact(f, ["id", "name", "type"], [], "source/form");
@@ -3002,7 +3194,7 @@ function systemMapping(key2, label, sources2) {
   requireValue(Object.hasOwn(systemDefs, key2), "UnknownReportSystemField", "key");
   const defs = object(object(resource6(sources2, "schemas/workflow/formreport/fields/schema.json"), "schema").$defs, "$defs");
   const props = {};
-  const collect2 = (raw3) => {
+  const collect2 = function(raw3) {
     const s = object(raw3, "systemSchema");
     if (s.$ref) {
       const ref = text(s.$ref, "$ref");
@@ -3014,7 +3206,7 @@ function systemMapping(key2, label, sources2) {
     Object.assign(props, s.properties ?? {});
   };
   collect2(defs[systemDefs[key2]]);
-  const constants2 = (raw3) => {
+  const constants2 = function(raw3) {
     const s = object(raw3, "systemConstant");
     if (Object.hasOwn(s, "const")) {
       assertJson(s.const);
@@ -3023,21 +3215,33 @@ function systemMapping(key2, label, sources2) {
     if (s.type === "null")
       return null;
     if (s.type === "object")
-      return Object.fromEntries(Object.entries(s.properties ?? {}).map(([k, v]) => [k, constants2(v)]));
+      return Object.fromEntries(Object.entries(s.properties ?? {}).map(function([k, v]) {
+        return [k, constants2(v)];
+      }));
     requireValue(false, "UnsupportedSystemConstant", "systemSchema");
   };
-  const fields2 = Object.fromEntries(Object.entries(props).filter(([k]) => !["Label", "Error"].includes(k)).map(([k, s]) => [k, constants2(s)]));
+  const fields2 = Object.fromEntries(Object.entries(props).filter(function([k]) {
+    return !["Label", "Error"].includes(k);
+  }).map(function([k, s]) {
+    return [k, constants2(s)];
+  }));
   return { ...fields2, Label: text(label, "Label"), Error: {} };
 }
 function sourceVariable(source2, id10, childId) {
-  const matches6 = source2.variables.basic.filter((v) => v.id === id10);
+  const matches6 = source2.variables.basic.filter(function(v) {
+    return v.id === id10;
+  });
   requireValue(matches6.length === 1, "ReportSourceVariableMissing", "ID");
   const parent = matches6[0];
   if (!childId)
     return { variable: parent, key: parent.type === "list" ? "vlist_" + id10 : "v_" + id10 };
   requireValue(parent.type === "list", "ReportChildParentMismatch", "PropName");
-  const lists = source2.variables.listref.filter((l) => l.id === parent.value);
-  const children3 = lists[0]?.fields.filter((v) => v.id === childId) ?? [];
+  const lists = source2.variables.listref.filter(function(l) {
+    return l.id === parent.value;
+  });
+  const children3 = lists[0]?.fields.filter(function(v) {
+    return v.id === childId;
+  }) ?? [];
   requireValue(lists.length === 1 && children3.length === 1, "ReportChildSourceMissing", "PropName");
   return { variable: children3[0], key: "vlist_" + id10 + "_" + childId };
 }
@@ -3087,16 +3291,18 @@ function mappingSelection(mapping2) {
 }
 function validateFilters2(rows5, source2) {
   requireValue(Array.isArray(rows5) && rows5.length, "ReportFiltersInvalid", "Filters");
-  normalizeFormReportFilterKeys({ Fields: [], SubListID: "", Filters: rows5 }, () => {
+  normalizeFormReportFilterKeys({ Fields: [], SubListID: "", Filters: rows5 }, function() {
     requireValue(false, "ReportFilterIdentityInvalid", "key");
   });
-  const types2 = new Map(Object.keys(systemDefs).map((key2) => [
-    key2,
-    ["Submitted", "LastModified"].includes(key2) ? "date" : key2 === "Status" ? "status" : ["FormID", "RequestTitle", "TrackingNo", "EmployeeNo"].includes(key2) ? "text" : "reference"
-  ]));
+  const types2 = new Map(Object.keys(systemDefs).map(function(key2) {
+    return [
+      key2,
+      ["Submitted", "LastModified"].includes(key2) ? "date" : key2 === "Status" ? "status" : ["FormID", "RequestTitle", "TrackingNo", "EmployeeNo"].includes(key2) ? "text" : "reference"
+    ];
+  }));
   for (const variable5 of source2.variables.basic)
     types2.set("v_" + variable5.id, variable5.type);
-  const visit = (items) => {
+  const visit = function(items) {
     const pre = object(items[0], "condition").pre;
     for (const raw3 of items) {
       const row = object(raw3, "condition"), left = text(row.left, "left"), op = text(row.op, "op");
@@ -3122,12 +3328,16 @@ function validateFormReport(definition, binding3, source2, sources2, baseline) {
   target2(binding3);
   validateFormReportSource(source2, binding3, sources2.resources);
   const schemaPath = "schemas/workflow/formreport/schema.json";
-  const readSchema = (path) => JSON.parse(requireFixedResource(sources2.resources, path, "Schema").content);
+  const readSchema = function(path) {
+    return JSON.parse(requireFixedResource(sources2.resources, path, "Schema").content);
+  };
   const baseUri = "https://builder.invalid/" + schemaPath;
-  const references2 = Object.fromEntries(["fields/schema.json", "filters/schema.json"].map((path) => [
-    new URL(path, baseUri).href,
-    readSchema("schemas/workflow/formreport/" + path)
-  ]));
+  const references2 = Object.fromEntries(["fields/schema.json", "filters/schema.json"].map(function(path) {
+    return [
+      new URL(path, baseUri).href,
+      readSchema("schemas/workflow/formreport/" + path)
+    ];
+  }));
   const previous = baseline;
   if (previous !== void 0)
     assertJson(previous);
@@ -3162,14 +3372,20 @@ function validateFormReport(definition, binding3, source2, sources2, baseline) {
   for (const f of s.Fields)
     object(f, "Settings/Fields");
   const keys = /* @__PURE__ */ new Set(), labels = /* @__PURE__ */ new Set();
-  requireValue(s.Fields.filter((f) => f.Key === "FormID" && f.IsSystem).length === 1, "RequiredFormIdMissing", "Settings/Fields");
+  requireValue(s.Fields.filter(function(f) {
+    return f.Key === "FormID" && f.IsSystem;
+  }).length === 1, "RequiredFormIdMissing", "Settings/Fields");
   if (s.SubListID)
-    requireValue(source2.variables.basic.some((v) => v.type === "list" && "vlist_" + v.id === s.SubListID), "ReportSubListMissing", "SubListID");
+    requireValue(source2.variables.basic.some(function(v) {
+      return v.type === "list" && "vlist_" + v.id === s.SubListID;
+    }), "ReportSubListMissing", "SubListID");
   const prior = baseline ? settings(baseline).Fields : [];
   for (const f of s.Fields) {
     object(f, "Settings/Fields");
     const expected = mapping(mappingSelection(f), source2, sources2);
-    const old = prior.find((p) => p.Key === f.Key), unchanged = old && equal7({ ...f, Label: old.Label }, old);
+    const old = prior.find(function(p) {
+      return p.Key === f.Key;
+    }), unchanged = old && equal7({ ...f, Label: old.Label }, old);
     if (old && !f.IsSystem) {
       expected.Rules = f.Rules;
       expected.L_Type = f.L_Type;
@@ -3184,7 +3400,9 @@ function validateFormReport(definition, binding3, source2, sources2, baseline) {
     keys.add(f.Key);
     labels.add(f.Label.toLowerCase());
   }
-  const seen = new Map(["FieldID", "FieldName", "InternalName", "DisplayName"].map((k) => [k, /* @__PURE__ */ new Set()]));
+  const seen = new Map(["FieldID", "FieldName", "InternalName", "DisplayName"].map(function(k) {
+    return [k, /* @__PURE__ */ new Set()];
+  }));
   for (const field3 of definition.fields) {
     int64(field3.FieldID, "FieldID");
     requireValue(field3.FieldID !== binding3.reportId && field3.FieldID !== source2.identity.workflowId, "ReportChildIdentityCollision", "FieldID");
@@ -3200,16 +3418,22 @@ function validateFormReport(definition, binding3, source2, sources2, baseline) {
     if (field3.ListID !== void 0)
       requireValue(field3.ListID === binding3.reportId, "ReportFieldOwnerMismatch", "ListID");
   }
-  const titles = definition.fields.filter((f) => f.InternalName === "RequestTitle");
+  const titles = definition.fields.filter(function(f) {
+    return f.InternalName === "RequestTitle";
+  });
   requireValue(titles.length === 1 && titles[0].FieldName === "Title" && titles[0].IsSystem === true && titles[0].FieldType === "Text" && titles[0].Type === "input", "ReportTitleFieldInvalid", "fields");
   if (!baseline)
     requireValue(definition.fields.length === s.Fields.length + (keys.has("RequestTitle") ? 0 : 1), "ReportUnmappedBackingField", "fields");
   for (const f of s.Fields) {
-    const matched = definition.fields.filter((field4) => field4.InternalName === f.Key);
+    const matched = definition.fields.filter(function(field4) {
+      return field4.InternalName === f.Key;
+    });
     requireValue(matched.length === 1, "ReportBackingMappingMissing", "fields/InternalName");
     const field3 = matched[0];
     requireValue(field3.DisplayName === f.Label && field3.Type === f.L_Type && field3.FieldType === reportStorageType(f.L_Type, false) && field3.IsSystem === (f.Key === "RequestTitle"), "ReportBackingMappingMismatch", "fields");
-    const old = baseline?.fields.find((p) => p.FieldID === field3.FieldID);
+    const old = baseline?.fields.find(function(p) {
+      return p.FieldID === field3.FieldID;
+    });
     requireValue(old && equal7({ ...field3, DisplayName: old.DisplayName }, old) || equal7(field3.Rules, formReportBackingRules(f, f.Key === "RequestTitle" ? void 0 : f.L_Type)), "ReportBackingRulesMismatch", "fields/Rules");
   }
   const viewIds = /* @__PURE__ */ new Set();
@@ -3238,9 +3462,15 @@ function prepareFormReport(input2) {
   assertJson(input2);
   validateFormReportSource(input2.source, input2.target, input2.resources);
   requireValue(Array.isArray(input2.selections) && input2.selections.length > 0, "EmptyReportSelections", "selections");
-  const mappings = input2.selections.map((s) => mapping(s, input2.source, input2));
-  requireValue(mappings.filter((f) => f.IsSystem && f.Key === "FormID").length === 1, "RequiredFormIdMissing", "Settings/Fields");
-  const count2 = mappings.length + (mappings.some((m) => m.Key === "RequestTitle") ? 0 : 1);
+  const mappings = input2.selections.map(function(s) {
+    return mapping(s, input2.source, input2);
+  });
+  requireValue(mappings.filter(function(f) {
+    return f.IsSystem && f.Key === "FormID";
+  }).length === 1, "RequiredFormIdMissing", "Settings/Fields");
+  const count2 = mappings.length + (mappings.some(function(m) {
+    return m.Key === "RequestTitle";
+  }) ? 0 : 1);
   requireValue(Array.isArray(input2.fieldIds) && input2.fieldIds.length === count2 && new Set(input2.fieldIds).size === count2, "ReportFieldIdsInvalid", "fieldIds");
   for (const id10 of [...input2.fieldIds, input2.viewId]) {
     int64(id10);
@@ -3248,7 +3478,9 @@ function prepareFormReport(input2) {
   }
   const canonical = object(resource6(input2, "samples/workflow/formreport/canonical.json"), "sample");
   let nextId = 0;
-  const fields2 = createCompleteFormReportFields(() => int64(input2.fieldIds[nextId++]), { Fields: mappings, SubListID: input2.subListId });
+  const fields2 = createCompleteFormReportFields(function() {
+    return int64(input2.fieldIds[nextId++]);
+  }, { Fields: mappings, SubListID: input2.subListId });
   const listInfo = {
     ...structuredClone(object(canonical.listInfo, "sample/listInfo")),
     ListID: input2.target.reportId,
@@ -3303,7 +3535,7 @@ function applyFormReportUpdate(input2, proofs) {
   const d = structuredClone(b.definition), s = settings(d), diff = [], paths2 = /* @__PURE__ */ new Set();
   const originalMappingCount = s.Fields.length;
   let settingsChanged = false;
-  const change = (obj5, key2, value, path) => {
+  const change = function(obj5, key2, value, path) {
     if (key2 === "Description")
       requireValue(typeof value === "string", "InvalidString", path);
     else
@@ -3326,7 +3558,7 @@ function applyFormReportUpdate(input2, proofs) {
         const rows5 = s.Filters ?? [];
         requireValue(Array.isArray(rows5), "ReportFiltersInvalid", "Filters");
         const index2 = /* @__PURE__ */ new Map();
-        const visit = (items) => {
+        const visit = function(items) {
           for (const item3 of items) {
             const row = object(item3, "condition");
             const key2 = text(row.key, "key");
@@ -3360,12 +3592,22 @@ function applyFormReportUpdate(input2, proofs) {
           delete s.Filters;
       } else if (edit.kind === "reorderFields") {
         exact(edit, ["kind", "keys"], [], "edit");
-        const keys = edit.keys, fields2 = new Map(s.Fields.map((f) => [f.Key, f]));
-        requireValue(Array.isArray(keys) && keys.length === fields2.size && new Set(keys).size === keys.length && keys.every((k) => fields2.has(k)), "ReportFieldOrderInvalid", "keys");
-        s.Fields = keys.map((k) => fields2.get(k));
+        const keys = edit.keys, fields2 = new Map(s.Fields.map(function(f) {
+          return [f.Key, f];
+        }));
+        requireValue(Array.isArray(keys) && keys.length === fields2.size && new Set(keys).size === keys.length && keys.every(function(k) {
+          return fields2.has(k);
+        }), "ReportFieldOrderInvalid", "keys");
+        s.Fields = keys.map(function(k) {
+          return fields2.get(k);
+        });
       } else {
         exact(edit, ["kind", "key", "properties"], [], "edit");
-        const m = s.Fields.find((f) => f.Key === edit.key), index2 = d.fields.findIndex((f) => f.InternalName === edit.key);
+        const m = s.Fields.find(function(f) {
+          return f.Key === edit.key;
+        }), index2 = d.fields.findIndex(function(f) {
+          return f.InternalName === edit.key;
+        });
         requireValue(m && index2 >= 0, "ReportEditMappingMissing", edit.key);
         const field3 = d.fields[index2], props = edit.properties;
         exact(props, [], ["Rules", "L_Type", "Label"], "properties");
@@ -3398,8 +3640,16 @@ function applyFormReportUpdate(input2, proofs) {
       exact(edit, ["kind", "selection", "fieldId"], [], "edit");
       requireValue(b.proof === "LocalPreparedParent" && input2.source.proof === "McpSavedApprovalMetadata" && edit.selection?.kind === (edit.kind === "AppendSystemMapping" ? "System" : "Variable"), "ReportRealVariableMappingRequired", "selection");
       const entry = mapping(edit.selection, input2.source, input2), id10 = int64(edit.fieldId);
-      requireValue(!s.Fields.some((old) => old.Key === entry.Key) && !d.fields.some((field3) => field3.InternalName === entry.Key || field3.FieldID === id10), "DuplicateReportMapping", "selection/fieldId");
-      const addition = createCompleteFormReportFields(() => id10, { Fields: [entry], SubListID: s.SubListID }, d.fields).find((field3) => field3.InternalName === entry.Key);
+      requireValue(!s.Fields.some(function(old) {
+        return old.Key === entry.Key;
+      }) && !d.fields.some(function(field3) {
+        return field3.InternalName === entry.Key || field3.FieldID === id10;
+      }), "DuplicateReportMapping", "selection/fieldId");
+      const addition = createCompleteFormReportFields(function() {
+        return id10;
+      }, { Fields: [entry], SubListID: s.SubListID }, d.fields).find(function(field3) {
+        return field3.InternalName === entry.Key;
+      });
       requireValue(addition, "ReportBackingMappingMissing", "selection");
       diff.push({ path: "/formreport/Settings/Fields/" + s.Fields.length, after: entry }, { path: "/fields/" + d.fields.length, after: addition });
       s.Fields.push(entry);
@@ -3412,14 +3662,20 @@ function applyFormReportUpdate(input2, proofs) {
       change(d.formreport, edit.kind, edit.value, "/formreport/" + edit.kind);
       change(d.listInfo, edit.kind === "Name" ? "Title" : "Description", edit.value, "/listInfo/" + (edit.kind === "Name" ? "Title" : "Description"));
     } else if (edit.kind === "MappingLabel") {
-      const i = s.Fields.findIndex((f) => f.Key === edit.key), fieldIndex = d.fields.findIndex((f) => f.InternalName === edit.key);
+      const i = s.Fields.findIndex(function(f) {
+        return f.Key === edit.key;
+      }), fieldIndex = d.fields.findIndex(function(f) {
+        return f.InternalName === edit.key;
+      });
       requireValue(i >= 0 && i < originalMappingCount && fieldIndex >= 0, "ReportEditMappingMissing", "key");
       change(s.Fields[i], "Label", edit.value, "/formreport/Settings/Fields/" + i + "/Label");
       change(d.fields[fieldIndex], "DisplayName", edit.value, "/fields/" + fieldIndex + "/DisplayName");
       settingsChanged = true;
     } else {
       requireValue(edit.kind === "ViewTitle", "UnsupportedReportEdit", "kind");
-      const i = d.views.findIndex((v) => v.LayoutID === edit.viewId);
+      const i = d.views.findIndex(function(v) {
+        return v.LayoutID === edit.viewId;
+      });
       requireValue(i >= 0, "ReportEditLayoutMissing", "viewId");
       change(d.views[i], "Title", edit.value, "/views/" + i + "/Title");
     }
@@ -3432,7 +3688,9 @@ function applyFormReportUpdate(input2, proofs) {
     operation: "Update",
     target: structuredClone(input2.target),
     source: structuredClone(input2.source),
-    ...b.proof === "OfflineFixture" && diff.some((d2) => d2.path === "/formreport/Settings") && { edits: structuredClone(input2.edits) },
+    ...b.proof === "OfflineFixture" && diff.some(function(d2) {
+      return d2.path === "/formreport/Settings";
+    }) && { edits: structuredClone(input2.edits) },
     definition: d,
     baseline: structuredClone(b),
     diff,
@@ -3452,7 +3710,7 @@ function validateOfflineFormReportCandidate(p) {
     object(p.definition.formreport, "formreport");
     const s = object(JSON.parse(p.definition.formreport.Settings), "Settings");
     requireValue(Array.isArray(s.Fields) && Array.isArray(p.definition.fields) && Array.isArray(p.definition.views) && p.definition.views.length > 0, "ReportCandidateInvalid", "definition");
-    const selections = s.Fields.map((raw3) => {
+    const selections = s.Fields.map(function(raw3) {
       const f = object(raw3, "Settings/Fields");
       return f.IsSystem ? { kind: "System", key: f.Key, label: f.Label } : { kind: "Variable", variableId: f.ID, label: f.Label, ...f.PropName ? { childId: f.PropName } : {} };
     });
@@ -3465,7 +3723,9 @@ function validateOfflineFormReportCandidate(p) {
       ...s.Filters !== void 0 && { filters: s.Filters },
       selections,
       subListId: s.SubListID,
-      fieldIds: p.definition.fields.map((f) => f.FieldID),
+      fieldIds: p.definition.fields.map(function(f) {
+        return f.FieldID;
+      }),
       viewId: p.definition.views[0].LayoutID,
       resources: p.resources
     });
@@ -3496,4 +3756,4 @@ function validateOfflineFormReportCandidate(p) {
     requireValue(equal7(p, expected), "ReportCandidateDiffMismatch", "definition/diff");
   }
 }
-export { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReport, prepareLocalFormReportUpdate, configureReportViews, regenerateFormSampleIds, normalizeTypedWorkflowFormula, nativeWorkflowVariablesJsonType, nativeFormulaListFieldContextFrameJsonType, nativeFormulaWorkflowFrameJsonType, initializeDataListForm, insertDataListFormControls, insertDataListFormFields, validateDataListFormDefinition, readNativeFormulaWorkflowFrame, nativeFormulaWorkflowFrameValue, WorkflowFormulaValidator, hasCalculatedFieldFormula, validateCalculatedFieldFormulas, selectFieldAdditions, prepareFields, regenerateInsertedControlIds, LIST_FORM_SECTION_SAMPLE, PUBLIC_FORM_SECTION_SAMPLE, prepareFormFieldInsertion, prepareForm, allocateStandardListDefaultFormControls, prepareStandardListDefaultForm, prepareCompleteForm, prepareCompleteFormUpdate, prepareFormDisplay, validateNotificationDelivery, validateNotificationRules, prepareNotification, prepareNotificationUpdate, preparePublicForm, prepareCompletePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, validateAppIdentity, validateAppWorkspace, prepareAppCreate, validateAppBaseline, prepareAppSettings, prepareAppResources, updateListMetadata, validateDocumentMetadata, DocumentLibraryFacade, formReportListViewSample, formReportViewSample, buildFormReportListView, prepareFormReportMapping, prepareFormReportUpdate, validateOfflineFormReportCandidate };
+export { FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReport, prepareLocalFormReportUpdate, configureReportViews, regenerateFormSampleIds, normalizeTypedWorkflowFormula, initializeDataListForm, insertDataListFormControls, insertDataListFormFields, validateDataListFormDefinition, WorkflowFormulaValidator, hasCalculatedFieldFormula, validateCalculatedFieldFormulas, selectFieldAdditions, prepareFields, regenerateInsertedControlIds, LIST_FORM_SECTION_SAMPLE, PUBLIC_FORM_SECTION_SAMPLE, prepareFormFieldInsertion, prepareForm, allocateStandardListDefaultFormControls, prepareStandardListDefaultForm, prepareCompleteForm, prepareCompleteFormUpdate, prepareFormDisplay, validateNotificationDelivery, validateNotificationRules, prepareNotification, prepareNotificationUpdate, preparePublicForm, prepareCompletePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, validateAppIdentity, validateAppWorkspace, prepareAppCreate, validateAppBaseline, prepareAppSettings, prepareAppResources, updateListMetadata, validateDocumentMetadata, DocumentLibraryFacade, formReportListViewSample, formReportViewSample, buildFormReportListView, prepareFormReportMapping, prepareFormReportUpdate, validateOfflineFormReportCandidate };

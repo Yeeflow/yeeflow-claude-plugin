@@ -1,194 +1,18 @@
-import "./chunk-DRNITYI6-part12.js";
-import { nativeAppGroupDefinitionJsonType, nativeAppMetadataCategoryDefinitionJsonType, nativeAppTagCategoryDefinitionJsonType, nativeWorkflowNodeLeft, nativeWorkflowNodeTop, nativeWorkflowNodeRight, nativeWorkflowNodeBottom, nativeWorkflowNodeWidth, nativeWorkflowNodeHeight, nativeWorkflowNodeCenterX, nativeWorkflowNodeCenterY, readNativeWorkflowNodeStencil, readNativeWorkflowTaskOutcomeCondition, nativeWorkflowDefaultNodeWidth, nativeWorkflowDefaultNodeHeight, removeNativeWorkflowGraphReference, addNativeWorkflowGraphReference, createNativeWorkflowGraphReference, NativeLookupControlFieldError, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeControlToolOverrides, readNativeWorkflowNodeBuildContract, NativeDesignPlanAgentTypes, NativeServicePortalResourceConstants, NativeServicePortalDefinitionValidator, NativeDesignPlanBaselineFrame, NativeAkAgentBaselineDirectory, NativeAkAgentBaselineComponent, NativeDesignPlanBaselineContextCore, prepareKnowledgeDefinition, nativeWorkflowGatewayWidth, nativeWorkflowGatewayHeight, nativeWorkflowSupportedStencilTypes, materializeNativeWorkflowGuidFields, findNativeWorkflowDirectTaskOutcomeRoutingErrors } from "./chunk-DRNITYI6-part12.js";
-import { nativeDataListLayoutDefinitionJsonType, NATIVE_AI_JSON_DEFAULT_MAX_DEPTH, initializeCompleteNativeAkAgentDocumentSettings, readNativeAkAgentDefinition, validateCompleteNativeAkAgentArtifact, prepareCompleteNativeAkAgentSelectedSource, completeNativeAkAgentSelectedSourceBindings, initializeCompleteNativeAkAgentListBindings, evaluateWorkflowFormulaSubmission, deserializePermissionJson, serializePermissionJson, WORKFLOW_EXPRESSION_RESOURCES, buildWorkflowExpressionCatalog, enumerateWorkflowEmailReferences, serializeWorkflowExpression, WorkflowExpressionSubmitValidator, matchesNotificationSender, customServiceFromHost, prepareCompleteCustomServiceSave, prepareCustomServiceDefinitionSave, PORTAL_SETTINGS_RESOURCE_PATHS, verifyPortalBasicPatch, preparePortalSettings, validateWorkflowPermissionSnapshot, prepareViewLayoutUpdate, compileNativeFilterOutputSchema, NativeFilterClarificationError, nativeFilterEffectiveType, nativeFilterAllowedOperators, applyNativeFilterRawSchema, validateNativeFilterOutputRawSchema, NativeFilterHostException, nativeFilterExceptionType, nativeFilterExceptionMessage, readNativeFilterCheckpointMetadata, resolveNativeWorkflowDelegatedIntent, nativeContextFramesJsonType, nativeContextScopeChainJsonType, readNativeContextFrame, nativeAIJsonStorageOptions, nativeFilterFieldContractJsonType, requireNativeFilterMetadataValue, requireNativeFilterMetadataSequence, resolveNativeFilterMetadata } from "./chunk-DRNITYI6-part10.js";
-import { nativeDataListMetadataJsonTypes, nativeListObject, allNativeListSequence, nativeListEnumerable, filterSequence, mapNativeListSequence, anyNativeListSequence, concatNativeListSequence, checkCustomCode, initializeWorkflowDefinition, copyWorkflowForm, prepareDataReportGraphSaveDefinition, generateControlBehaviorSummary, buildBuilderInstructions, native_form_report_generated_default, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, projectReportVariables, validateRealSourceFormReportResources, formReportSourceAppId, fixedFormReportSource, realSourceFormReportSchema, prepareRealSourceFormReport, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, nativeDataListFieldDefinitionJsonType, nativeDataListInfoDefinitionJsonType, frame, nativeListAgentFrameFromDefinition, inactiveReportSchedule, dataReportGraphSaveRequirements, validateCustomCode, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, nativeControlFormulaArtifactJsonType, nativeControlExpressionArtifactJsonType, NativeControlOperationKind, prepareLocalApprovalWorkflow, readControlSchemaBehavior } from "./chunk-DRNITYI6-part9.js";
-import { nativeFormulaWorkflowFrameJsonType, initializeDataListForm, insertDataListFormControls, insertDataListFormFields, validateDataListFormDefinition, readNativeFormulaWorkflowFrame, nativeFormulaWorkflowFrameValue, WorkflowFormulaValidator, hasCalculatedFieldFormula, validateCalculatedFieldFormulas, selectFieldAdditions, prepareFields, regenerateInsertedControlIds, LIST_FORM_SECTION_SAMPLE, PUBLIC_FORM_SECTION_SAMPLE, prepareFormFieldInsertion, prepareForm, allocateStandardListDefaultFormControls, prepareStandardListDefaultForm, prepareCompleteForm, prepareCompleteFormUpdate, prepareFormDisplay, validateNotificationDelivery, validateNotificationRules, prepareNotification, prepareNotificationUpdate, preparePublicForm, prepareCompletePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, validateAppIdentity, validateAppWorkspace, prepareAppCreate, validateAppBaseline, prepareAppSettings, prepareAppResources, updateListMetadata, validateDocumentMetadata, DocumentLibraryFacade, formReportListViewSample, formReportViewSample, buildFormReportListView, FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReportMapping, prepareFormReport, prepareFormReportUpdate, validateOfflineFormReportCandidate } from "./chunk-DRNITYI6-part8.js";
-import { NativeJsonElement, NativeJsonDateTimeOffsetValue, NativeChildRuntimeError, trimBuilderWhitespace, isBuilderWhitespace, NativeTaskStatus, requireValue, exact, assertJson, object, prepareComponentPermissionChanges, ProtocolError, PermissionArgumentError, PermissionArgumentNullError, PermissionDataError, product, isNativeHost, matchesMcpEndpoint, PROTOCOL_VERSION, SDK_VERSION, int64, sha256, objectPlanId, text, canonicalJson, deepFreeze, validatePermissionApplication, normalizePermissionConfiguration, permissionPrincipalKey, validatePermissionConfiguration, resolveComponentPermissionToolTarget, validateComponentPermissionSnapshot, validatePermissionPreparationContext, checkComponentPermissionExecutionTarget, checkedComponentPermissionExecutionInput, assertAkAgentSecretFree, topologicalOrder, contentDigest, assertResourceReleaseIdentity, validateResourceContents, requireFixedResource, requireFixedResources, NativeJsonParseError, NativeJsonValueError, scanNativeJson, parseProviderJson, serializeNativeJsonString, serializeProviderJsonNode, NativeJsonDocument, isAkAgentKind, APP_SCHEMA_PATHS, appResourceWriteItems, dashboardStepTypes, dashboardCollectionStepTypes, dashboardActionSteps, dashboardControlTypes, hasDashboardSourceExtension, parseNativeGuidExact, isNativeGuid, ordinalIgnoreCaseKey, resourcePath, normalizedScopes, scopeAllows, WORKFLOW_BUILDER_PHASES, listWorkflowCaseLabel, isFieldWriteAcknowledgement, DOCUMENT_SAMPLE_PATH, DOCUMENT_LAYOUT_CARRIER_PATH, DOCUMENT_MCP_CONTRACT_HASHES, nativeLayoutTypes, nativeLayoutResources, ListFieldFormulaError, NativeDirectFormulaBuildError, isViewCreateInput, toolPrefix, registeredTool, logicalTool, pinnedTool, WORKFLOW_SAVE_CONTRACT, WORKFLOW_LIFECYCLE_TOOLS, NativeSuspendReason, nativeTaskStep, emptyNativeContextScope, NativeAgentArtifactSource, NativeChildAgentStartMode, nativeChildAgentRequest, NativeChildAgentSequence, NativeTodoStatus, NativePlanConfirmationStatus, nativeTaskRuntimeState, nativePlanRefEquals, nativePlanRefJsonType, NativeToolExecutionStatus, NativeToolExecutionErrorValue, NativeToolRecoveryWait, NativeToolChildAgentWaitItem, NativeToolChildAgentWait } from "./chunk-DRNITYI6-part2.js";
-import { nativeJsonDomTypes, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomValue, resolveNativeJsonSerializerPolicy, tryReadNativeJsonDecimal, NativeJsonDictionary, deserializeNativeJson, serializeNativeJson, NativeJsonDomHashContext, NativeJsonDomNode, nativeFormDomNode, nativeFormDomView, NativeFormTreeVisitAction, nativeFormTraverse, validateEditedVariableBindings, configureScheduledWorkflowSettings, SCHEDULED_WORKFLOW_NAME, scheduledDraftContractHash, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, validateScheduledWorkflowResources, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowConstructionResources, checkScheduledWorkflowTarget, validateScheduledWorkflow, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, WorkflowGraphValidationError, createWorkflowDefinitionValidationContext, validateFinalizedApprovalDefinitionStages, validateFinalizedApprovalDefinition, WORKFLOW_RESOURCE_PATHS, validateApprovalWorkflow, prepareApprovalWorkflowDefinition, prepareApprovalWorkflow, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflowUpdate, checkWorkflowExecutionTarget, isScheduledWorkflowExecutionInput, checkedWorkflowExecutionInput, checkFormReportExecutionTarget, checkRealSourceFormReportExecutionTarget, checkedFormReportExecutionInput, listWorkflowInitialLayout } from "./chunk-DRNITYI6-part6.js";
-import { compileJsonSchema, compileNativeJsonSchema, DataReportValidationError, JsonSchemaValidationError, compileNativeJsonSchemaRaw, DATA_REPORT_GRAPH_REQUIREMENTS, prepareCompleteDataReportGraph } from "./chunk-DRNITYI6-part3.js";
-import { configureLayout, defaultViewColumns, createListDefaultInfo, createListDefaultFields, configureDataListFields, notificationSamplePath, notificationDateFields, workflowExpressionHtmlEncode, evaluateListNotificationMetadata, LIST_WORKFLOW_NAME, LIST_WORKFLOW_RESOURCE_PATHS, prepareListWorkflowTrigger, replaceListWorkflowConditions, editListWorkflowTrigger, validateListWorkflowBundle, prepareListWorkflowBundle, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowLogicalTarget, checkListWorkflowExecutionTarget, checkedListWorkflowExecutionInput, candidate, prepareBasicList, nativeFilterJsonOptions, nativeFilterInputJsonType, nativeFilterPlanJsonType, normalizeNativeFilterCurrentElement, withNativeFilterDateSource, encodeNativeViewFilterDateRights, readJsonPointer, resolveJsonProperty, prepareListViewColumns, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, checkViewCreateInput, buildViewCreate, finishViewCreate, dataListLookupSourceIssue, validateDataListFieldRules, datePickerMode, datePickerTimeZoneResource, validateSpecifiedDatePickerDefault, collectFieldLookupBindings, DATA_LIST_FIELD_METADATA, normalizeDataListFieldDefault, validateListFieldCreateRules } from "./chunk-DRNITYI6-part7.js";
-import { FormMutationError, initializeCompleteDashboardForm, DASHBOARD_RESOURCE_REQUIREMENTS, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, dashboardOptionalControls, dashboardResourceRequirements, validateDashboardResources, prepareDashboardPage, prepareDashboardPageUpdate, validateOfflineDashboardCandidate, prepareDashboardNativeDomain, checkedDashboardNativeSaveInput, checkDashboardExecutionTarget, checkedDashboardExecutionInput, prepareDataReportParentDomain, validateDataReportParentDomain, prepareDataReportDraftDomain, checkDataReportParentExecutionTarget, checkedDataReportExecutionInput, WORKFLOW_VARIABLE_SCHEMA, workflowIdentifier, workflowGraphElements, workflowPathValues, normalizeWorkflowAgentInputs, WorkflowNodeContracts, workflowNodeSemanticErrors, workflowDocumentReferenceErrors, evaluateEmbeddedSchema, canonicalFormControlType, formPointerSet, applyFormActionArtifact, getFormActions } from "./chunk-DRNITYI6-part5.js";
-import { __template } from "./chunk-DRNITYI6-part0.js";
-import { formReportBackingRules, validateCompleteFormReportSettings, allocateReportBackingField, reportStorageType, DATA_REPORT_RESOURCE_REQUIREMENTS, validateDataReportResources, dataReportGraphStorageType, validateDataReportGraphSource, dataReportCalculatedSourceType, isActiveDataReportSourceField, isDashboardSystemField, dashboardStorageType, validateDashboardTableSource, prepareDataReport, prepareDataReportUpdate, validateOfflineDataReportCandidate, compileViewFilterSchema, nativeNodeObject, nativeJsonNodeDeepEquals, validateHostModelOptions, AKAGENT_RESOURCE_REQUIREMENTS, validateAkAgentResources, validateAkAgentReferences, prepareAkAgentCreate, prepareAkAgentUpdate, validateOfflineAkAgentCandidate, checkAppExecutionTarget, checkedAppExecutionInput, submittedAppIds, checkAkAgentExecutionTarget, checkedAkAgentExecutionInput, prepareAkAgentNativeDomain, checkedAkAgentNativeSaveInput, dashboardSaveContractHash, controlTreeEntries, validateControlIds, NativeFilterNullReferenceError } from "./chunk-DRNITYI6-part4.js";
-import { readNativeFilterPlanArtifact, readNativeFilterConfigureState, normalizeNativeLookupFilterFields, nativeFilterSourceFields, nativeFilterScopeFields, readNativeFilterTrustedControlFields, containsNativeFilterFormulaRequirement, normalizeNativeFilterPlanRequirement, collectNativeFilterFormulaExpressions, collectNativeFilterFormulaFunctions, routeNativeFilterTarget, nativeControlSortingProducerContextJsonType, NativeFormJsonPointer, validateNativeWorkflowFormPropertyIssues, readNativeWorkflowFormContextFrame, writeNativeWorkflowFormContextFrame, tryCreateNativeWorkflowFormContextFrame, readNativeFormRequiredString, projectNativeFormControlDetails, nativeDesignPlanJsonPolicy, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, readNativeFormDefinition, resolveNativeFormRoot, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, applyNativeFormControlPresentationDefaults, setNativeFormControlOneRow, validateNativeFormControlTypeName, isNativeFormAnalyticsControlType, resolveNativeFormControlAgentType, nativeFormSchemaTypesContain, parseNativeFormControlRequest, parseNativeFormControlBuildContract, isNativeFormAgentProperty, applyNativeFormControlOverrides, publishNativeFormControlNode, buildNativeFormCodeInitialDefinition, buildNativeFormFormulaInitialDefinition, applyNativeFormControlRunContextDefaults, prepareNativeFormControlReplacement, nativeListTriggerBindingJsonType, nativeListReminderMetadataJsonType, prepareNativeLegacyFormControlForEdit, NativeCollectionSceneToolSupport, NativeFormPropertySchemaCore, NativeAkAgentUpdatePlan } from "./chunk-DRNITYI6-part11.js";
+import "./chunk-POUN2SRS-part12.js";
+import { NativeChildRuntimeError, NativeJsonElement, NativeJsonDateTimeOffsetValue, NativeTaskStatus, prepareComponentPermissionChanges, PermissionArgumentError, PermissionArgumentNullError, PermissionDataError, validatePermissionApplication, normalizePermissionConfiguration, permissionPrincipalKey, validatePermissionConfiguration, resolveComponentPermissionToolTarget, validateComponentPermissionSnapshot, validatePermissionPreparationContext, checkComponentPermissionExecutionTarget, checkedComponentPermissionExecutionInput, topologicalOrder, contentDigest, assertResourceReleaseIdentity, validateResourceContents, requireFixedResource, requireFixedResources, NativeJsonDocument, resourcePath, normalizedScopes, scopeAllows, NativeDirectFormulaBuildError, NativeSuspendReason, nativeTaskStep, emptyNativeContextScope, NativeAgentArtifactSource, NativeChildAgentStartMode, nativeChildAgentRequest, NativeChildAgentSequence, NativeTodoStatus, NativePlanConfirmationStatus, nativeTaskRuntimeState, nativePlanRefEquals, nativePlanRefJsonType, NativeToolExecutionStatus, NativeToolExecutionErrorValue, NativeToolRecoveryWait, NativeToolChildAgentWaitItem, NativeToolChildAgentWait } from "./chunk-POUN2SRS-part2.js";
+import { nativeListObject, allNativeListSequence, nativeListEnumerable, filterSequence, mapNativeListSequence, anyNativeListSequence, concatNativeListSequence, checkCustomCode, initializeWorkflowDefinition, copyWorkflowForm, prepareDataReportGraphSaveDefinition, generateControlBehaviorSummary, buildBuilderInstructions, native_form_report_generated_default, REAL_SOURCE_FORM_REPORT_REQUIREMENTS, projectReportVariables, validateRealSourceFormReportResources, formReportSourceAppId, fixedFormReportSource, realSourceFormReportSchema, prepareRealSourceFormReport, FORM_REPORT_DRAFT_REQUIREMENTS, validateFormReportDraftResources, FORM_REPORT_STATUS_REPAIR_REQUIREMENTS, validateFormReportStatusRepairResources, nativeDataListMetadataJsonTypes, nativeDataListFieldDefinitionJsonType, nativeDataListInfoDefinitionJsonType, frame, nativeListAgentFrameFromDefinition, inactiveReportSchedule, dataReportGraphSaveRequirements, validateCustomCode, nativeWorkflowControlSchemaContextJsonType, nativeControlStyleParentFrameKind, nativeControlStyleParentContextJsonType, nativeControlFormulaArtifactJsonType, nativeControlExpressionArtifactJsonType, NativeControlOperationKind, prepareLocalApprovalWorkflow, readControlSchemaBehavior } from "./chunk-POUN2SRS-part9.js";
+import { nativeDesignerClientToolBridgeMaxResultBytes, NativeDesignerClientToolStatus, nativeWorkflowNodeLeft, nativeWorkflowNodeTop, nativeWorkflowNodeRight, nativeWorkflowNodeBottom, nativeWorkflowNodeWidth, nativeWorkflowNodeHeight, nativeWorkflowNodeCenterX, nativeWorkflowNodeCenterY, readNativeWorkflowNodeStencil, readNativeWorkflowTaskOutcomeCondition, nativeWorkflowDefaultNodeWidth, nativeWorkflowDefaultNodeHeight, removeNativeWorkflowGraphReference, addNativeWorkflowGraphReference, createNativeWorkflowGraphReference, NativeLookupControlFieldError, nativeLookupControlAttrs, resolveNativeLookupControlSourceFields, validateNativeLookupListBindings, buildNativeControlToolContract, buildNativeTogglePanelControlToolContract, applyNativeControlToolOverrides, readNativeWorkflowNodeBuildContract, NativeDesignPlanAgentTypes, NativeServicePortalResourceConstants, NativeServicePortalDefinitionValidator, NativeDesignPlanBaselineFrame, NativeAkAgentBaselineDirectory, NativeAkAgentBaselineComponent, NativeDesignPlanBaselineContextCore, prepareKnowledgeDefinition, nativeWorkflowGatewayWidth, nativeWorkflowGatewayHeight, nativeWorkflowSupportedStencilTypes, materializeNativeWorkflowGuidFields, findNativeWorkflowDirectTaskOutcomeRoutingErrors, NativeDesignerClientToolCall } from "./chunk-POUN2SRS-part12.js";
+import { nativeJsonDomTypes, NativeJsonDomArray, NativeJsonDomObject, NativeJsonDomValue, NativeJsonDomHashContext, NativeJsonDomNode, nativeFormDomNode, nativeFormDomView, NativeFormTreeVisitAction, nativeFormTraverse, validateEditedVariableBindings, configureScheduledWorkflowSettings, SCHEDULED_WORKFLOW_NAME, scheduledDraftContractHash, SCHEDULED_WORKFLOW_RESOURCE_REQUIREMENTS, validateScheduledWorkflowResources, SCHEDULED_WORKFLOW_CONSTRUCTION_REQUIREMENTS, validateScheduledWorkflowConstructionResources, checkScheduledWorkflowTarget, validateScheduledWorkflow, prepareScheduledWorkflow, prepareScheduledWorkflowUpdate, SCHEDULED_WORKFLOW_DRAFT_REQUIREMENTS, validateScheduledWorkflowDraftResources, WorkflowGraphValidationError, createWorkflowDefinitionValidationContext, validateFinalizedApprovalDefinitionStages, validateFinalizedApprovalDefinition, WORKFLOW_RESOURCE_PATHS, validateApprovalWorkflow, prepareApprovalWorkflowDefinition, prepareApprovalWorkflow, rebuildPreservedFinalizedWorkflow, prepareApprovalWorkflowUpdate, checkWorkflowExecutionTarget, isScheduledWorkflowExecutionInput, checkedWorkflowExecutionInput, checkFormReportExecutionTarget, checkRealSourceFormReportExecutionTarget, checkedFormReportExecutionInput, listWorkflowInitialLayout, notificationSamplePath, notificationDateFields, workflowExpressionHtmlEncode, evaluateListNotificationMetadata } from "./chunk-POUN2SRS-part6.js";
+import { trimBuilderWhitespace, isBuilderWhitespace, requireValue, exact, assertJson, object, ProtocolError, product, isNativeHost, matchesMcpEndpoint, PROTOCOL_VERSION, SDK_VERSION, int64, sha256, objectPlanId, text, canonicalJson, deepFreeze, assertAkAgentSecretFree, NativeJsonParseError, NativeJsonValueError, scanNativeJson, parseProviderJson, serializeNativeJsonString, serializeProviderJsonNode, isAkAgentKind, APP_SCHEMA_PATHS, appResourceWriteItems, dashboardStepTypes, dashboardCollectionStepTypes, dashboardActionSteps, dashboardControlTypes, hasDashboardSourceExtension, parseNativeGuidExact, isNativeGuid, ordinalIgnoreCaseKey, WORKFLOW_BUILDER_PHASES, listWorkflowCaseLabel, isFieldWriteAcknowledgement, DOCUMENT_SAMPLE_PATH, DOCUMENT_LAYOUT_CARRIER_PATH, DOCUMENT_MCP_CONTRACT_HASHES, nativeLayoutTypes, nativeLayoutResources, ListFieldFormulaError, isViewCreateInput, toolPrefix, registeredTool, logicalTool, pinnedTool, WORKFLOW_SAVE_CONTRACT, WORKFLOW_LIFECYCLE_TOOLS } from "./chunk-POUN2SRS-part1.js";
+import { resolveNativeJsonSerializerPolicy, FormMutationError, prepareDashboardNativeDomain, checkedDashboardNativeSaveInput, checkDashboardExecutionTarget, checkedDashboardExecutionInput, prepareDataReportParentDomain, validateDataReportParentDomain, prepareDataReportDraftDomain, checkDataReportParentExecutionTarget, checkedDataReportExecutionInput, WORKFLOW_VARIABLE_SCHEMA, workflowIdentifier, workflowGraphElements, workflowPathValues, normalizeWorkflowAgentInputs, WorkflowNodeContracts, workflowNodeSemanticErrors, workflowDocumentReferenceErrors, evaluateEmbeddedSchema, canonicalFormControlType, formPointerSet, applyFormActionArtifact, getFormActions, tryReadNativeJsonDecimal, NativeJsonDictionary, deserializeNativeJson, serializeNativeJson } from "./chunk-POUN2SRS-part5.js";
+import { NATIVE_AI_JSON_DEFAULT_MAX_DEPTH, initializeCompleteNativeAkAgentDocumentSettings, readNativeAkAgentDefinition, validateCompleteNativeAkAgentArtifact, prepareCompleteNativeAkAgentSelectedSource, completeNativeAkAgentSelectedSourceBindings, initializeCompleteNativeAkAgentListBindings, evaluateWorkflowFormulaSubmission, deserializePermissionJson, serializePermissionJson, WORKFLOW_EXPRESSION_RESOURCES, buildWorkflowExpressionCatalog, enumerateWorkflowEmailReferences, serializeWorkflowExpression, WorkflowExpressionSubmitValidator, matchesNotificationSender, customServiceFromHost, prepareCompleteCustomServiceSave, prepareCustomServiceDefinitionSave, PORTAL_SETTINGS_RESOURCE_PATHS, verifyPortalBasicPatch, preparePortalSettings, validateWorkflowPermissionSnapshot, prepareViewLayoutUpdate, compileNativeFilterOutputSchema, NativeFilterClarificationError, nativeFilterEffectiveType, nativeFilterAllowedOperators, applyNativeFilterRawSchema, validateNativeFilterOutputRawSchema, nativeDataListLayoutDefinitionJsonType, NativeFilterHostException, nativeFilterExceptionType, nativeFilterExceptionMessage, readNativeFilterCheckpointMetadata, resolveNativeWorkflowDelegatedIntent, nativeContextFramesJsonType, nativeContextScopeChainJsonType, readNativeContextFrame, nativeAIJsonStorageOptions, nativeFilterFieldContractJsonType, requireNativeFilterMetadataValue, requireNativeFilterMetadataSequence, resolveNativeFilterMetadata } from "./chunk-POUN2SRS-part10.js";
+import { compileJsonSchema, compileNativeJsonSchema, DataReportValidationError, JsonSchemaValidationError, compileNativeJsonSchemaRaw, DATA_REPORT_GRAPH_REQUIREMENTS, prepareCompleteDataReportGraph, formReportBackingRules, validateCompleteFormReportSettings, allocateReportBackingField, reportStorageType, DATA_REPORT_RESOURCE_REQUIREMENTS, validateDataReportResources, dataReportGraphStorageType, validateDataReportGraphSource, dataReportCalculatedSourceType, isActiveDataReportSourceField, isDashboardSystemField, dashboardStorageType, validateDashboardTableSource, prepareDataReport, prepareDataReportUpdate, validateOfflineDataReportCandidate, compileViewFilterSchema } from "./chunk-POUN2SRS-part3.js";
+import { configureLayout, defaultViewColumns, createListDefaultInfo, createListDefaultFields, configureDataListFields, LIST_WORKFLOW_NAME, LIST_WORKFLOW_RESOURCE_PATHS, prepareListWorkflowTrigger, replaceListWorkflowConditions, editListWorkflowTrigger, validateListWorkflowBundle, prepareListWorkflowBundle, rebuildListWorkflowBundleCreate, prepareListWorkflowBundleUpdate, listWorkflowLogicalTarget, checkListWorkflowExecutionTarget, checkedListWorkflowExecutionInput, candidate, prepareBasicList, nativeFilterJsonOptions, nativeFilterInputJsonType, nativeFilterPlanJsonType, normalizeNativeFilterCurrentElement, withNativeFilterDateSource, encodeNativeViewFilterDateRights, readJsonPointer, resolveJsonProperty, prepareListViewColumns, checkViewPrepareInput, buildViewFilter, validateViewFilter, finishViewFilter, checkViewCreateInput, buildViewCreate, finishViewCreate, dataListLookupSourceIssue, validateDataListFieldRules, datePickerMode, datePickerTimeZoneResource, validateSpecifiedDatePickerDefault, collectFieldLookupBindings, DATA_LIST_FIELD_METADATA, normalizeDataListFieldDefault, validateListFieldCreateRules, readNativeFormulaWorkflowFrame, nativeFormulaWorkflowFrameValue } from "./chunk-POUN2SRS-part7.js";
+import { initializeDataListForm, insertDataListFormControls, insertDataListFormFields, validateDataListFormDefinition, WorkflowFormulaValidator, hasCalculatedFieldFormula, validateCalculatedFieldFormulas, selectFieldAdditions, prepareFields, regenerateInsertedControlIds, LIST_FORM_SECTION_SAMPLE, PUBLIC_FORM_SECTION_SAMPLE, prepareFormFieldInsertion, prepareForm, allocateStandardListDefaultFormControls, prepareStandardListDefaultForm, prepareCompleteForm, prepareCompleteFormUpdate, prepareFormDisplay, validateNotificationDelivery, validateNotificationRules, prepareNotification, prepareNotificationUpdate, preparePublicForm, prepareCompletePublicForm, prepareCompletePublicFormUpdate, requirePublicFormTitlesWithoutReadback, validateAppIdentity, validateAppWorkspace, prepareAppCreate, validateAppBaseline, prepareAppSettings, prepareAppResources, updateListMetadata, validateDocumentMetadata, DocumentLibraryFacade, formReportListViewSample, formReportViewSample, buildFormReportListView, FORM_REPORT_RESOURCE_REQUIREMENTS, validateFormReportResources, validateFormReportSource, prepareFormReportMapping, prepareFormReport, prepareFormReportUpdate, validateOfflineFormReportCandidate } from "./chunk-POUN2SRS-part8.js";
+import { __template } from "./chunk-POUN2SRS-part0.js";
+import { nativeNodeObject, nativeJsonNodeDeepEquals, validateHostModelOptions, AKAGENT_RESOURCE_REQUIREMENTS, validateAkAgentResources, validateAkAgentReferences, prepareAkAgentCreate, prepareAkAgentUpdate, validateOfflineAkAgentCandidate, checkAppExecutionTarget, checkedAppExecutionInput, submittedAppIds, checkAkAgentExecutionTarget, checkedAkAgentExecutionInput, prepareAkAgentNativeDomain, checkedAkAgentNativeSaveInput, dashboardSaveContractHash, controlTreeEntries, validateControlIds, NativeFilterNullReferenceError, initializeCompleteDashboardForm, DASHBOARD_RESOURCE_REQUIREMENTS, DASHBOARD_BAR_CHART_SCHEMA, DASHBOARD_PIE_CHART_SCHEMA, DASHBOARD_DATA_LIST_SCHEMA, dashboardOptionalControls, dashboardResourceRequirements, validateDashboardResources, prepareDashboardPage, prepareDashboardPageUpdate, validateOfflineDashboardCandidate } from "./chunk-POUN2SRS-part4.js";
+import { readNativeFilterPlanArtifact, readNativeFilterConfigureState, normalizeNativeLookupFilterFields, nativeFilterSourceFields, nativeFilterScopeFields, readNativeFilterTrustedControlFields, containsNativeFilterFormulaRequirement, normalizeNativeFilterPlanRequirement, collectNativeFilterFormulaExpressions, collectNativeFilterFormulaFunctions, routeNativeFilterTarget, nativeControlSortingProducerContextJsonType, NativeFormJsonPointer, validateNativeWorkflowFormPropertyIssues, readNativeWorkflowFormContextFrame, writeNativeWorkflowFormContextFrame, tryCreateNativeWorkflowFormContextFrame, readNativeFormRequiredString, projectNativeFormControlDetails, nativeDesignPlanJsonPolicy, nativeListFlowMappingInfoJsonType, nativeDataListPublicFormInfoJsonType, readNativeFormDefinition, resolveNativeFormRoot, findNativeFormControlLocation, findNativeFormRequiredControl, readNativeFormParentId, applyNativeFormControlPresentationDefaults, setNativeFormControlOneRow, validateNativeFormControlTypeName, isNativeFormAnalyticsControlType, resolveNativeFormControlAgentType, nativeFormSchemaTypesContain, parseNativeFormControlRequest, parseNativeFormControlBuildContract, isNativeFormAgentProperty, applyNativeFormControlOverrides, publishNativeFormControlNode, buildNativeFormCodeInitialDefinition, buildNativeFormFormulaInitialDefinition, applyNativeFormControlRunContextDefaults, prepareNativeFormControlReplacement, nativeListTriggerBindingJsonType, nativeListReminderMetadataJsonType, prepareNativeLegacyFormControlForEdit, NativeCollectionSceneToolSupport, NativeFormPropertySchemaCore, NativeAkAgentUpdatePlan } from "./chunk-POUN2SRS-part11.js";
 
-
-// dist/core/domains/app/native-app-shared-resources.js
-var documentTypes = Object.fromEntries([
-  ["Groups", nativeAppGroupDefinitionJsonType],
-  ["Metadata", nativeAppMetadataCategoryDefinitionJsonType],
-  ["Tags", nativeAppTagCategoryDefinitionJsonType]
-].map(([name, type2]) => [name, { kind: "object", name: "AppSharedResources.Document." + name, members: [{ name, type: { kind: "array", collection: "System.Collections.Generic.IReadOnlyList`1", element: type2 } }] }]));
-
-// dist/core/domains/report/native-data-report-view-draft.js
-var string31 = { kind: "string" };
-var dto2 = (name, members2) => ({
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Context." + name,
-  constructorParameters: true,
-  members: members2
-});
-var nativeDataReportViewRequestJsonType = dto2("DataReportViewRequest", [
-  { name: "Title", type: string31 },
-  { name: "Type", type: { kind: "int32" } },
-  { name: "IsDefault", type: { kind: "boolean" } },
-  { name: "Requirement", type: string31 },
-  { name: "LayoutId", type: string31, defaultValue: null }
-]);
-var nativeDataReportViewOperationJsonType = dto2("DataReportViewOperation", [
-  { name: "Request", type: nativeDataReportViewRequestJsonType },
-  { name: "ChildRunId", type: { kind: "int64" } },
-  { name: "Result", type: nativeDataListLayoutDefinitionJsonType, defaultValue: null },
-  { name: "AppliedContentHash", type: string31, defaultValue: null }
-]);
-var nativeDataReportViewDraftJsonType = dto2("DataReportViewDraft", [
-  { name: "Operations", type: { kind: "array", element: nativeDataReportViewOperationJsonType, collection: "System.Collections.Generic.IReadOnlyList`1" } },
-  { name: "RetainedViews", type: { kind: "array", element: nativeDataListLayoutDefinitionJsonType, collection: "System.Collections.Generic.IReadOnlyList`1" } },
-  { name: "Completed", type: { kind: "boolean" }, defaultValue: false }
-]);
-
-// dist/core/domains/form/native-specialized-control-support.js
-var nativeKanbanFieldJsonType = {
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.KanbanField",
-  constructorParameters: true,
-  members: ["Id", "Label", "Type"].map((name) => ({ name, type: { kind: "string" } }))
-};
-var nativeGanttFieldJsonType = {
-  kind: "object",
-  name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.GanttField",
-  constructorParameters: true,
-  members: [...["Id", "Label", "Type", "FieldId"].map((name) => ({ name, type: { kind: "string" } })), { name: "Multiple", type: { kind: "boolean", nullable: true } }]
-};
-
-// dist/core/domains/data-report/native-filter-planning.js
-var nativeDataReportFilterContinuationStateJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.DataReport.DataReportFilterPlanningTool+FilterContinuationState", constructorParameters: true, members: [
-  { name: "Target", type: { kind: "string" } },
-  { name: "Fields", type: { kind: "array", element: nativeDataListMetadataJsonTypes.DataListFieldMetadata, collection: "System.Collections.Generic.IReadOnlyList`1" } },
-  { name: "NodeId", type: { kind: "string" }, defaultValue: null }
-] };
-var nativeDataReportFilterFieldJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.DataReport.DataReportFilterPlanningTool+DataReportFilterField", constructorParameters: true, members: [
-  { name: "Metadata", type: nativeDataListMetadataJsonTypes.DataListFieldMetadata }
-] };
-
-// dist/core/domains/designer/native-workflow-designer-operation-models.js
-var text26 = { kind: "string" };
-var element13 = { kind: "json-element", nullable: true };
-var int6 = { kind: "int32" };
-var nativeDesignerObjectAddressJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Designer.DesignerObjectAddress", constructorParameters: true, members: [
-  { name: "Kind", jsonName: "kind", type: text26 },
-  ...[["Id", "id"], ["FormId", "formID"], ["VariableGroup", "variableGroup"]].map(([name, jsonName]) => ({ name, jsonName, type: text26, ignore: "null" }))
-] };
-var nativeDesignerVariableMutationJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Designer.DesignerVariableMutation", constructorParameters: true, members: [
-  ...[["Operation", "operation"], ["VariableGroup", "variableGroup"], ["Id", "id"]].map(([name, jsonName]) => ({ name, jsonName, type: text26 })),
-  { name: "Value", jsonName: "value", type: element13 },
-  { name: "UnsetPaths", jsonName: "unsetPaths", type: { kind: "array", element: text26, clrArray: true } }
-] };
-var nativeDesignerGraphValidationResultJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Designer.DesignerGraphValidationResult", constructorParameters: true, members: [
-  { name: "ExecutionReady", type: { kind: "boolean", nullable: true } },
-  { name: "Warnings", type: { kind: "array", element: text26, collection: "System.Collections.Generic.IReadOnlyList`1" } }
-] };
-var nativeDesignerChildArtifactContextJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Designer.DesignerChildArtifactContext", constructorParameters: true, members: [
-  ...["AgentType", "ArtifactType", "TargetKey"].map((name) => ({ name, type: text26 })),
-  { name: "DraftVersion", type: element13 },
-  { name: "OriginalDefinition", type: { kind: "json-element" } },
-  ...["FormId", "ControlType"].map((name) => ({ name, type: text26 })),
-  { name: "ControlOnly", type: { kind: "boolean" } },
-  { name: "ReplacementType", type: text26 },
-  { name: "ApprovedRequest", type: text26, defaultValue: "" }
-] };
-var nativeWorkflowVariableDraftWarningJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Designer.WorkflowVariableDraftWarning", constructorParameters: true, members: [
-  ...[["Code", "code"], ["Message", "message"], ["Path", "path"], ["VariableGroup", "variableGroup"], ["Id", "id"], ["Name", "name"], ["ListrefId", "listrefId"]].map(([name, jsonName]) => ({ name, jsonName, type: text26 }))
-] };
-var nativeDesignerOperationStateJsonType = { kind: "object", name: "Akmii.AIBuilder.Engine.Designer.DesignerOperationState", members: [
-  { name: "SchemaVersion", type: int6, defaultValue: 2 },
-  { name: "Operation", type: text26, required: true },
-  { name: "Phase", type: text26, required: true },
-  { name: "Target", type: nativeDesignerObjectAddressJsonType },
-  ...["Requirement", "ReplacementType", "FormName"].map((name) => ({ name, type: text26 })),
-  { name: "FormType", type: { kind: "int32", nullable: true } },
-  { name: "SourceId", type: text26 },
-  { name: "Child", type: nativeDesignerChildArtifactContextJsonType },
-  { name: "CompletionSummary", type: text26 },
-  { name: "GraphValidation", type: nativeDesignerGraphValidationResultJsonType },
-  { name: "Original", type: element13 },
-  { name: "Changes", type: element13 },
-  { name: "Candidate", type: nativeFormulaWorkflowFrameJsonType },
-  { name: "Receipt", type: element13 },
-  { name: "Mutations", type: { kind: "array", element: nativeDesignerVariableMutationJsonType, collection: "System.Collections.Generic.IReadOnlyList`1" }, defaultValue: [] },
-  { name: "VariableTargets", type: { kind: "array", element: nativeDesignerObjectAddressJsonType, collection: "System.Collections.Generic.IReadOnlyList`1" }, defaultValue: [] },
-  { name: "Variables", type: element13 },
-  { name: "VariableWarnings", type: { kind: "array", element: nativeWorkflowVariableDraftWarningJsonType, collection: "System.Collections.Generic.IReadOnlyList`1" }, defaultValue: [] },
-  ...["Offset", "Page", "RecoveryAttempt"].map((name) => ({ name, type: int6 })),
-  { name: "Cursors", type: { kind: "array", element: text26, collection: "System.Collections.Generic.IReadOnlyList`1" }, defaultValue: [] },
-  { name: "ReadRevision", type: text26, ignore: "null" },
-  { name: "RebasedControlPatch", type: { kind: "boolean" }, ignore: "default" }
-] };
-
-// dist/contracts/native-designer-client-tools.js
-var NativeDesignerClientToolStatus = Object.freeze({
-  Pending: 1n,
-  ResultAccepted: 2n,
-  OutputCommitted: 3n,
-  Enqueued: 4n,
-  Cancelled: 5n,
-  Expired: 6n
-});
-var nativeDesignerClientToolBridgeMaxResultBytes = 512 * 1024;
-var NativeDesignerClientToolCall = class {
-  IsInternal;
-  MaxResultBytes;
-  EnvelopeAllowanceBytes;
-  TenantId;
-  PlanId;
-  ChatId;
-  RootRunId;
-  RunId;
-  RootMessageId;
-  MessageId;
-  EventId;
-  UserId;
-  CardId;
-  ToolCallId;
-  ToolName;
-  Arguments;
-  CreatedAt;
-  ExpiresAt;
-  Status;
-  Result;
-  ResultHash;
-  AuditSequence;
-  ReceiptLeaseOwner;
-  ReceiptLeaseExpiresAt;
-  Version;
-  constructor(values3) {
-    this.IsInternal = values3.IsInternal === void 0 ? false : values3.IsInternal;
-    this.MaxResultBytes = values3.MaxResultBytes === void 0 ? null : values3.MaxResultBytes;
-    this.EnvelopeAllowanceBytes = values3.EnvelopeAllowanceBytes === void 0 ? null : values3.EnvelopeAllowanceBytes;
-    this.TenantId = values3.TenantId === void 0 ? 0n : values3.TenantId;
-    this.PlanId = values3.PlanId === void 0 ? 0n : values3.PlanId;
-    this.ChatId = values3.ChatId === void 0 ? 0n : values3.ChatId;
-    this.RootRunId = values3.RootRunId === void 0 ? 0n : values3.RootRunId;
-    this.RunId = values3.RunId === void 0 ? 0n : values3.RunId;
-    this.RootMessageId = values3.RootMessageId === void 0 ? null : values3.RootMessageId;
-    this.MessageId = values3.MessageId === void 0 ? null : values3.MessageId;
-    this.EventId = values3.EventId === void 0 ? null : values3.EventId;
-    this.UserId = values3.UserId === void 0 ? 0n : values3.UserId;
-    this.CardId = values3.CardId === void 0 ? 0n : values3.CardId;
-    this.ToolCallId = values3.ToolCallId;
-    this.ToolName = values3.ToolName;
-    this.Arguments = values3.Arguments === void 0 ? new NativeJsonElement() : values3.Arguments;
-    this.CreatedAt = values3.CreatedAt === void 0 ? new NativeJsonDateTimeOffsetValue(0n) : values3.CreatedAt;
-    this.ExpiresAt = values3.ExpiresAt === void 0 ? new NativeJsonDateTimeOffsetValue(0n) : values3.ExpiresAt;
-    this.Status = values3.Status === void 0 ? NativeDesignerClientToolStatus.Pending : values3.Status;
-    this.Result = values3.Result === void 0 ? null : values3.Result;
-    this.ResultHash = values3.ResultHash === void 0 ? null : values3.ResultHash;
-    this.AuditSequence = values3.AuditSequence === void 0 ? null : values3.AuditSequence;
-    this.ReceiptLeaseOwner = values3.ReceiptLeaseOwner === void 0 ? null : values3.ReceiptLeaseOwner;
-    this.ReceiptLeaseExpiresAt = values3.ReceiptLeaseExpiresAt === void 0 ? null : values3.ReceiptLeaseExpiresAt;
-    this.Version = values3.Version === void 0 ? 0n : values3.Version;
-  }
-};
 
 // dist/core/domains/designer/native-designer-client-tool-options.js
 var NativeDesignerClientToolOptions = class _NativeDesignerClientToolOptions {
@@ -225,14 +49,18 @@ var nativeDesignerClientToolStatusJsonType = {
   enumName: "DesignerClientToolStatus",
   underlying: "int32",
   flags: false,
-  fields: Object.entries(NativeDesignerClientToolStatus).map(([name, value]) => ({ name, value })),
+  fields: Object.entries(NativeDesignerClientToolStatus).map(function([name, value]) {
+    return { name, value };
+  }),
   converter: { allowStrings: false, allowNumbers: true, namingPolicy: "none" }
 };
 var nativeDesignerClientToolCallJsonType = { kind: "object", name: ns7 + "DesignerClientToolCall", members: [
   { name: "IsInternal", type: boolean14 },
   { name: "MaxResultBytes", type: { kind: "int32", nullable: true } },
   { name: "EnvelopeAllowanceBytes", type: { kind: "int32", nullable: true } },
-  ...["TenantId", "PlanId", "ChatId", "RootRunId", "RunId"].map((name) => ({ name, type: long6 })),
+  ...["TenantId", "PlanId", "ChatId", "RootRunId", "RunId"].map(function(name) {
+    return { name, type: long6 };
+  }),
   { name: "RootMessageId", type: { kind: "int64", nullable: true } },
   { name: "MessageId", type: { kind: "int64", nullable: true } },
   { name: "EventId", type: text27 },
@@ -427,7 +255,9 @@ var nativeWorkflowNodePositionAdjustmentJsonType = {
   constructorParameters: true,
   members: [
     { name: "Alias", type: { kind: "string" } },
-    ...["PreviousX", "PreviousY", "X", "Y"].map((name) => ({ name, type: { kind: "double" } }))
+    ...["PreviousX", "PreviousY", "X", "Y"].map(function(name) {
+      return { name, type: { kind: "double" } };
+    })
   ]
 };
 
@@ -469,9 +299,13 @@ var NativeWorkflowNodeLayoutGeometry = class {
     return false;
   }
   IsNodePositionAvailable(moving, left, top, nodes2, clearance) {
-    return allNativeListSequence(nodes2, (node2) => node2 === moving || !this.RectanglesOverlap(this.Bounds(moving, left, top), this.Bounds(node2), clearance));
+    var _this = this;
+    return allNativeListSequence(nodes2, function(node2) {
+      return node2 === moving || !_this.RectanglesOverlap(_this.Bounds(moving, left, top), _this.Bounds(node2), clearance);
+    });
   }
   FindAvailableRightwardPosition(moving, desiredLeft, nodes2, clearance) {
+    var _this = this;
     let candidateLeft = desiredLeft;
     const top = nativeWorkflowNodeTop(moving);
     for (let attempt = 0; attempt <= nativeListObject(nodes2).length; attempt++) {
@@ -481,7 +315,9 @@ var NativeWorkflowNodeLayoutGeometry = class {
           collisions.push(node2);
       if (collisions.length === 0)
         return candidateLeft;
-      candidateLeft = this.Primitives.MaxDouble(collisions, (node2) => nativeWorkflowNodeRight(node2, this.Primitives)) + clearance;
+      candidateLeft = this.Primitives.MaxDouble(collisions, function(node2) {
+        return nativeWorkflowNodeRight(node2, _this.Primitives);
+      }) + clearance;
     }
     return candidateLeft;
   }
@@ -513,7 +349,9 @@ var NativeWorkflowNodeLayoutGeometry = class {
     points.push(...nativeListEnumerable(vertices));
     points.push(this.BoundaryAnchor(target6, last4));
     const result2 = [];
-    for (const segment of this.Primitives.Zip(points, this.Primitives.Skip(points, 1), (start, end) => new NativeWorkflowRouteSegment(start, end)))
+    for (const segment of this.Primitives.Zip(points, this.Primitives.Skip(points, 1), function(start, end) {
+      return new NativeWorkflowRouteSegment(start, end);
+    }))
       if (segment.Length > 1)
         result2.push(segment);
     return result2;
@@ -567,10 +405,13 @@ var NativeWorkflowNodeLayoutGeometry = class {
     return width;
   }
   BuildAxisBands(nodes2, rows5) {
+    var _this = this;
     const intervals = [];
     for (const node2 of nativeListEnumerable(nodes2))
       intervals.push(rows5 ? new NativeWorkflowAxisBand(nativeWorkflowNodeTop(node2), nativeWorkflowNodeBottom(node2, this.Primitives)) : new NativeWorkflowAxisBand(nativeWorkflowNodeLeft(node2), nativeWorkflowNodeRight(node2, this.Primitives)));
-    intervals.sort((left, right) => this.Primitives.CompareDouble(left.Start, right.Start) || this.Primitives.CompareDouble(left.End, right.End));
+    intervals.sort(function(left, right) {
+      return _this.Primitives.CompareDouble(left.Start, right.Start) || _this.Primitives.CompareDouble(left.End, right.End);
+    });
     const bands = [];
     for (const interval of intervals) {
       if (bands.length === 0 || interval.Start > bands[bands.length - 1].End + 1) {
@@ -583,7 +424,9 @@ var NativeWorkflowNodeLayoutGeometry = class {
     return bands;
   }
   BuildClearanceChannels(bands, minimumClearance) {
-    const gaps = this.Primitives.Zip(bands, this.Primitives.Skip(bands, 1), (first, second) => ({ Clearance: second.Start - first.End, Middle: (first.End + second.Start) / 2 }));
+    const gaps = this.Primitives.Zip(bands, this.Primitives.Skip(bands, 1), function(first, second) {
+      return { Clearance: second.Start - first.End, Middle: (first.End + second.Start) / 2 };
+    });
     const result2 = [];
     for (const gap of gaps)
       if (gap.Clearance >= minimumClearance)
@@ -611,8 +454,12 @@ var nativeCollectionActionUpsertRequestJsonType = {
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-flow-topology.js
-var text29 = (value) => value?.getValue(nativeJsonDomTypes.string) ?? null;
-var id3 = (value) => nativeListObject(nativeListObject(value).get("id")).getValue(nativeJsonDomTypes.string);
+var text29 = function(value) {
+  return value?.getValue(nativeJsonDomTypes.string) ?? null;
+};
+var id3 = function(value) {
+  return nativeListObject(nativeListObject(value).get("id")).getValue(nativeJsonDomTypes.string);
+};
 function nativeWorkflowLayoutAliasOf(context3, node2) {
   const identity2 = id3(node2);
   for (const [alias2, reference] of nativeListEnumerable(nativeListObject(nativeListObject(context3).State).Elements))
@@ -648,7 +495,9 @@ var NativeWorkflowNodeLayoutFlowTopology = class {
     return readNativeWorkflowTaskOutcomeCondition(conditions, this.Outcomes) === "Rejected";
   }
   HasOnlyRejectOutgoingFlow(source2, flows, nodes2) {
-    const sourceId7 = id3(source2), outgoing = [...filterSequence(flows, (flow) => text29(nativeListObject(flow).get("source")?.get("id") ?? null) === sourceId7)];
+    const sourceId7 = id3(source2), outgoing = [...filterSequence(flows, function(flow) {
+      return text29(nativeListObject(flow).get("source")?.get("id") ?? null) === sourceId7;
+    })];
     return outgoing.length === 1 && this.IsRejectEndFlow(outgoing[0], nodes2);
   }
   IsLoopFeedbackFlow(flow, nodes2) {
@@ -662,10 +511,24 @@ var NativeWorkflowNodeLayoutFlowTopology = class {
   }
   FindFeedbackFlows(nodes2, flows, byId, context3) {
     const p = this.Primitives, feedback = p.CreateObjectSet();
-    const groups = p.GroupByString(filterSequence(flows, (flow) => !feedback.Contains(flow)), (flow) => nativeListObject(nativeListObject(flow.get("source")).get("id")).getValue(nativeJsonDomTypes.string), "default");
-    const outgoing = p.ToOrdinalDictionary(groups, (group2) => group2.Key, (group2) => [...p.OrderBy(group2, (flow) => nativeWorkflowLayoutAliasOf(context3, byId.Get(nativeListObject(nativeListObject(flow.get("target")).get("id")).getValue(nativeJsonDomTypes.string))), "ordinal-string")], p.Types.NodeArray);
+    const groups = p.GroupByString(filterSequence(flows, function(flow) {
+      return !feedback.Contains(flow);
+    }), function(flow) {
+      return nativeListObject(nativeListObject(flow.get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+    }, "default");
+    const outgoing = p.ToOrdinalDictionary(groups, function(group2) {
+      return group2.Key;
+    }, function(group2) {
+      return [...p.OrderBy(group2, function(flow) {
+        return nativeWorkflowLayoutAliasOf(context3, byId.Get(nativeListObject(nativeListObject(flow.get("target")).get("id")).getValue(nativeJsonDomTypes.string)));
+      }, "ordinal-string")];
+    }, p.Types.NodeArray);
     const state = p.CreateOrdinalDictionary(p.Types.Int32);
-    const ordered = p.ThenBy(p.OrderBy(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "StartNoneEvent" ? 0 : 1, "int32"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string");
+    const ordered = p.ThenBy(p.OrderBy(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "StartNoneEvent" ? 0 : 1;
+    }, "int32"), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string");
     for (const node2 of ordered)
       visit(id3(node2));
     return [...feedback];
@@ -684,7 +547,13 @@ var NativeWorkflowNodeLayoutFlowTopology = class {
     }
   }
   GetOrderedComponents(nodes2, flows, context3) {
-    const p = this.Primitives, byId = p.ToOrdinalDictionary(nodes2, id3, (node2) => node2, p.Types.Node), neighbors = p.ToOrdinalDictionary(byId.Keys, (value) => value, () => [], p.Types.StringList);
+    const p = this.Primitives, byId = p.ToOrdinalDictionary(nodes2, id3, function(node2) {
+      return node2;
+    }, p.Types.Node), neighbors = p.ToOrdinalDictionary(byId.Keys, function(value) {
+      return value;
+    }, function() {
+      return [];
+    }, p.Types.StringList);
     for (const flow of nativeListEnumerable(flows)) {
       const source2 = text29(nativeListObject(flow).get("source")?.get("id") ?? null), target6 = text29(flow.get("target")?.get("id") ?? null);
       if (source2 === null || target6 === null || !neighbors.ContainsKey(source2) || !neighbors.ContainsKey(target6))
@@ -694,7 +563,9 @@ var NativeWorkflowNodeLayoutFlowTopology = class {
     }
     const remaining = p.CreateOrdinalStringSet(byId.Keys), components = [];
     while (remaining.Count > 0) {
-      const root = p.First(p.OrderBy(remaining, (value) => nativeWorkflowLayoutAliasOf(context3, byId.Get(value)), "ordinal-string"));
+      const root = p.First(p.OrderBy(remaining, function(value) {
+        return nativeWorkflowLayoutAliasOf(context3, byId.Get(value));
+      }, "ordinal-string"));
       const pending = p.CreateStringQueue([root]), componentIds = [];
       for (; ; ) {
         const item3 = pending.TryDequeue();
@@ -707,9 +578,19 @@ var NativeWorkflowNodeLayoutFlowTopology = class {
         for (const neighbor of neighbors.Get(identity2))
           pending.Enqueue(neighbor);
       }
-      components.push([...mapNativeListSequence(componentIds, (value) => byId.Get(value))]);
+      components.push([...mapNativeListSequence(componentIds, function(value) {
+        return byId.Get(value);
+      })]);
     }
-    return [...p.ThenBy(p.OrderBy(components, (component3) => component3.some((node2) => readNativeWorkflowNodeStencil(node2) === "SignalEvent"), "boolean"), (component3) => p.MinOrdinalString(mapNativeListSequence(component3, (node2) => nativeWorkflowLayoutAliasOf(context3, node2))), "ordinal-string")];
+    return [...p.ThenBy(p.OrderBy(components, function(component3) {
+      return component3.some(function(node2) {
+        return readNativeWorkflowNodeStencil(node2) === "SignalEvent";
+      });
+    }, "boolean"), function(component3) {
+      return p.MinOrdinalString(mapNativeListSequence(component3, function(node2) {
+        return nativeWorkflowLayoutAliasOf(context3, node2);
+      }));
+    }, "ordinal-string")];
   }
 };
 
@@ -738,15 +619,25 @@ var nativeFormAnalyticsContinuationJsonType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Form.FormAddAnalyticsControlTool+ContinuationState",
   constructorParameters: true,
-  members: ["ParentControlId", "BeforeControlId", "AfterControlId", "ControlType", "Operation", "TargetControlId"].map((name) => ({ name, type: { kind: "string" } }))
+  members: ["ParentControlId", "BeforeControlId", "AfterControlId", "ControlType", "Operation", "TargetControlId"].map(function(name) {
+    return { name, type: { kind: "string" } };
+  })
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-gateways.js
-var text30 = (v) => v?.getValue(nativeJsonDomTypes.string) ?? null;
-var id4 = (v) => nativeListObject(nativeListObject(v).get("id")).getValue(nativeJsonDomTypes.string);
-var sourceId = (v) => nativeListObject(nativeListObject(nativeListObject(v).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
-var targetId = (v) => nativeListObject(nativeListObject(nativeListObject(v).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
-var setNativeWorkflowNodeLayoutCoordinate = (node2, coordinate, value) => {
+var text30 = function(v) {
+  return v?.getValue(nativeJsonDomTypes.string) ?? null;
+};
+var id4 = function(v) {
+  return nativeListObject(nativeListObject(v).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var sourceId = function(v) {
+  return nativeListObject(nativeListObject(nativeListObject(v).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var targetId = function(v) {
+  return nativeListObject(nativeListObject(nativeListObject(v).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var setNativeWorkflowNodeLayoutCoordinate = function(node2, coordinate, value) {
   const position = nativeListObject(node2).get("position");
   const stored = NativeJsonDomValue.create(value(), nativeJsonDomTypes.double, void 0, node2.hashContext);
   nativeListObject(position).set(coordinate, stored);
@@ -759,8 +650,18 @@ var NativeWorkflowNodeLayoutGateways = class {
     this.Geometry = new NativeWorkflowNodeLayoutGeometry(Primitives);
   }
   ApplyFanOutLaneAnchors(flows, feedbackFlows, nodesById, levels, retryTargets, context3, laneSpacing) {
-    const p = this.Primitives, forwardFlows = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    const incomingCount = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, () => 0, p.Types.Int32), outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, () => [], p.Types.NodeList);
+    const p = this.Primitives, forwardFlows = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    const incomingCount = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function() {
+      return 0;
+    }, p.Types.Int32), outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function() {
+      return [];
+    }, p.Types.NodeList);
     for (const flow of forwardFlows) {
       const source2 = sourceId(flow), target6 = targetId(flow);
       if (!outgoing.ContainsKey(source2) || !incomingCount.ContainsKey(target6))
@@ -768,11 +669,25 @@ var NativeWorkflowNodeLayoutGateways = class {
       outgoing.Get(source2).push(flow);
       incomingCount.Set(target6, incomingCount.Get(target6) + 1);
     }
-    const sources2 = filterSequence(nativeListObject(nodesById).Values, (node2) => [...p.DistinctOrdinalString(mapNativeListSequence(outgoing.Get(id4(node2)), targetId))].length >= 2);
-    for (const source2 of p.ThenBy(p.OrderBy(sources2, (node2) => nativeListObject(levels).Get(id4(node2)), "int32"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")) {
-      const identity2 = id4(source2), routes = [...p.ThenBy(p.OrderBy(p.DistinctByOrdinalString(outgoing.Get(identity2), targetId), (flow) => nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(targetId(flow)), p), "double"), (flow) => nativeWorkflowLayoutAliasOf(context3, flow), "ordinal-string")];
+    const sources2 = filterSequence(nativeListObject(nodesById).Values, function(node2) {
+      return [...p.DistinctOrdinalString(mapNativeListSequence(outgoing.Get(id4(node2)), targetId))].length >= 2;
+    });
+    for (const source2 of p.ThenBy(p.OrderBy(sources2, function(node2) {
+      return nativeListObject(levels).Get(id4(node2));
+    }, "int32"), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string")) {
+      const identity2 = id4(source2), routes = [...p.ThenBy(p.OrderBy(p.DistinctByOrdinalString(outgoing.Get(identity2), targetId), function(flow) {
+        return nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(targetId(flow)), p);
+      }, "double"), function(flow) {
+        return nativeWorkflowLayoutAliasOf(context3, flow);
+      }, "ordinal-string")];
       const sourceCenterY = nativeWorkflowNodeCenterY(source2, p), symmetric = readNativeWorkflowNodeStencil(source2) === "InclusiveGateway";
-      const primary = routes.length === 2 && !symmetric ? p.First(p.ThenBy(p.OrderBy(p.Range(0, routes.length), (index2) => Math.abs(nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(targetId(routes[index2])), p) - sourceCenterY), "double"), (index2) => nativeWorkflowLayoutAliasOf(context3, routes[index2]), "ordinal-string")) : -1;
+      const primary = routes.length === 2 && !symmetric ? p.First(p.ThenBy(p.OrderBy(p.Range(0, routes.length), function(index2) {
+        return Math.abs(nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(targetId(routes[index2])), p) - sourceCenterY);
+      }, "double"), function(index2) {
+        return nativeWorkflowLayoutAliasOf(context3, routes[index2]);
+      }, "ordinal-string")) : -1;
       for (let index2 = 0; index2 < routes.length; index2++) {
         const target6 = targetId(routes[index2]);
         let desired;
@@ -796,7 +711,9 @@ var NativeWorkflowNodeLayoutGateways = class {
         if (!read2.found)
           break;
         const node2 = read2.value;
-        setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => laneCenterY - nativeWorkflowNodeHeight(node2, p) / 2);
+        setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+          return laneCenterY - nativeWorkflowNodeHeight(node2, p) / 2;
+        });
         const next = [...outgoing.Get(current)];
         if (next.length !== 1)
           break;
@@ -808,16 +725,42 @@ var NativeWorkflowNodeLayoutGateways = class {
     }
   }
   GetStructuredGatewayRegions(flows, feedbackFlows, nodesById, levels, retryTargets, context3) {
-    const p = this.Primitives, forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => [...p.DistinctOrdinalString(mapNativeListSequence(filterSequence(forward, (flow) => sourceId(flow) === identity2), targetId))], p.Types.StringArray);
+    const p = this.Primitives, forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return [...p.DistinctOrdinalString(mapNativeListSequence(filterSequence(forward, function(flow) {
+        return sourceId(flow) === identity2;
+      }), targetId))];
+    }, p.Types.StringArray);
     const regions = [];
-    for (const gateway of p.ThenBy(p.OrderBy(filterSequence(nativeListObject(nodesById).Values, (node2) => readNativeWorkflowNodeStencil(node2) === "InclusiveGateway"), (node2) => nativeListObject(levels).Get(id4(node2)), "int32"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")) {
+    for (const gateway of p.ThenBy(p.OrderBy(filterSequence(nativeListObject(nodesById).Values, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "InclusiveGateway";
+    }), function(node2) {
+      return nativeListObject(levels).Get(id4(node2));
+    }, "int32"), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string")) {
       const gatewayId = id4(gateway), starts = outgoing.Get(gatewayId);
       if (starts.length < 2)
         continue;
       const distances = [...mapNativeListSequence(starts, reachableDistances)];
-      const candidates2 = filterSequence(distances[0].Keys, (candidate2) => candidate2 !== gatewayId && nativeListObject(levels).GetValueOrDefault(candidate2) > nativeListObject(levels).Get(gatewayId) && outgoing.GetValueOrDefault(candidate2, []).length > 0 && allNativeListSequence(p.Skip(distances, 1), (reachable2) => reachable2.ContainsKey(candidate2)));
-      const joins = p.ThenBy(p.ThenBy(p.OrderBy(candidates2, (candidate2) => nativeListObject(levels).Get(candidate2), "int32"), (candidate2) => p.MaxInt32(distances, (reachable2) => reachable2.Get(candidate2)), "int32"), (candidate2) => nativeWorkflowLayoutAliasOf(context3, nativeListObject(nodesById).Get(candidate2)), "ordinal-string");
+      const candidates2 = filterSequence(distances[0].Keys, function(candidate2) {
+        return candidate2 !== gatewayId && nativeListObject(levels).GetValueOrDefault(candidate2) > nativeListObject(levels).Get(gatewayId) && outgoing.GetValueOrDefault(candidate2, []).length > 0 && allNativeListSequence(p.Skip(distances, 1), function(reachable2) {
+          return reachable2.ContainsKey(candidate2);
+        });
+      });
+      const joins = p.ThenBy(p.ThenBy(p.OrderBy(candidates2, function(candidate2) {
+        return nativeListObject(levels).Get(candidate2);
+      }, "int32"), function(candidate2) {
+        return p.MaxInt32(distances, function(reachable2) {
+          return reachable2.Get(candidate2);
+        });
+      }, "int32"), function(candidate2) {
+        return nativeWorkflowLayoutAliasOf(context3, nativeListObject(nodesById).Get(candidate2));
+      }, "ordinal-string");
       const join = p.FirstOrDefault(joins, null);
       if (join === null)
         continue;
@@ -829,14 +772,18 @@ var NativeWorkflowNodeLayoutGateways = class {
         const visited = p.CreateOrdinalStringSet();
         while (current !== join && visited.Add(current)) {
           path.push(current);
-          const next = [...filterSequence(outgoing.Get(current), (candidate2) => candidate2 === join || reachableDistances(candidate2).ContainsKey(join))];
+          const next = [...filterSequence(outgoing.Get(current), function(candidate2) {
+            return candidate2 === join || reachableDistances(candidate2).ContainsKey(join);
+          })];
           if (next.length !== 1) {
             valid = false;
             break;
           }
           current = next[0];
         }
-        if (!valid || current !== join || anyNativeListSequence(path, (nodeId) => !claimed.Add(nodeId))) {
+        if (!valid || current !== join || anyNativeListSequence(path, function(nodeId) {
+          return !claimed.Add(nodeId);
+        })) {
           valid = false;
           break;
         }
@@ -867,42 +814,100 @@ var NativeWorkflowNodeLayoutGateways = class {
     }
   }
   IsStructuredGatewayRegionEligibleAfterWrapping(region, levels, slots) {
-    const p = this.Primitives, rowOf = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    const p = this.Primitives, rowOf = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    };
     const gatewayRow = rowOf(nativeListObject(region).GatewayId), joinRow = rowOf(region.JoinId), participating = [];
     for (const branch of nativeListEnumerable(region.Branches))
       for (const nodeId of nativeListEnumerable(nativeListObject(branch).Path))
         participating.push(rowOf(nodeId));
     participating.push(rowOf(region.JoinId));
-    if (allNativeListSequence(participating, (row) => row === gatewayRow))
+    if (allNativeListSequence(participating, function(row) {
+      return row === gatewayRow;
+    }))
       return true;
-    if (anyNativeListSequence(region.Branches, (branch) => nativeListObject(nativeListObject(branch).Path).length === 0))
+    if (anyNativeListSequence(region.Branches, function(branch) {
+      return nativeListObject(nativeListObject(branch).Path).length === 0;
+    }))
       return false;
-    const rowShapes = [...mapNativeListSequence(region.Branches, (branch) => [...mapNativeListSequence(nativeListObject(branch).Path, rowOf)])], levelShapes = [...mapNativeListSequence(region.Branches, (branch) => [...mapNativeListSequence(nativeListObject(branch).Path, (nodeId) => nativeListObject(levels).Get(nodeId) - nativeListObject(levels).Get(region.GatewayId))])];
-    if (rowShapes.length < 2 || anyNativeListSequence(rowShapes, (shape2) => !p.SequenceEqualInt32(shape2, rowShapes[0])) || anyNativeListSequence(levelShapes, (shape2) => !p.SequenceEqualInt32(shape2, levelShapes[0])))
+    const rowShapes = [...mapNativeListSequence(region.Branches, function(branch) {
+      return [...mapNativeListSequence(nativeListObject(branch).Path, rowOf)];
+    })], levelShapes = [...mapNativeListSequence(region.Branches, function(branch) {
+      return [...mapNativeListSequence(nativeListObject(branch).Path, function(nodeId) {
+        return nativeListObject(levels).Get(nodeId) - nativeListObject(levels).Get(region.GatewayId);
+      })];
+    })];
+    if (rowShapes.length < 2 || anyNativeListSequence(rowShapes, function(shape2) {
+      return !p.SequenceEqualInt32(shape2, rowShapes[0]);
+    }) || anyNativeListSequence(levelShapes, function(shape2) {
+      return !p.SequenceEqualInt32(shape2, levelShapes[0]);
+    }))
       return false;
     const firstRow = Math.min(gatewayRow, joinRow), lastRow = Math.max(gatewayRow, joinRow);
-    return allNativeListSequence(selectManyRows(), (row) => row >= firstRow && row <= lastRow);
+    return allNativeListSequence(selectManyRows(), function(row) {
+      return row >= firstRow && row <= lastRow;
+    });
     function* selectManyRows() {
       for (const shape2 of rowShapes)
         yield* shape2;
     }
   }
   GetStructuredGatewayMergeRegions(flows, feedbackFlows, nodesById, levels, slots, retryTargets, structured) {
-    const p = this.Primitives, rowOf = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
-    const forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(filterSequence(forward, (flow) => sourceId(flow) === identity2), targetId), (target6) => nativeListObject(nodesById).ContainsKey(target6)))], p.Types.StringArray);
-    const incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(filterSequence(forward, (flow) => targetId(flow) === identity2), sourceId), (source2) => nativeListObject(nodesById).ContainsKey(source2)))], p.Types.StringArray);
-    const existingJoins = p.CreateOrdinalStringSet(mapNativeListSequence(structured, (region) => nativeListObject(region).JoinId)), reachability = p.CreateStringPairDictionary(p.Types.Boolean), regions = [];
-    for (const gateway of p.ThenBy(p.OrderBy(filterSequence(nativeListObject(nodesById).Values, (node2) => ["InclusiveGateway", "Connector"].includes(readNativeWorkflowNodeStencil(node2))), (node2) => nativeListObject(levels).Get(id4(node2)), "int32"), id4, "ordinal-string")) {
+    const p = this.Primitives, rowOf = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    };
+    const forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(filterSequence(forward, function(flow) {
+        return sourceId(flow) === identity2;
+      }), targetId), function(target6) {
+        return nativeListObject(nodesById).ContainsKey(target6);
+      }))];
+    }, p.Types.StringArray);
+    const incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(filterSequence(forward, function(flow) {
+        return targetId(flow) === identity2;
+      }), sourceId), function(source2) {
+        return nativeListObject(nodesById).ContainsKey(source2);
+      }))];
+    }, p.Types.StringArray);
+    const existingJoins = p.CreateOrdinalStringSet(mapNativeListSequence(structured, function(region) {
+      return nativeListObject(region).JoinId;
+    })), reachability = p.CreateStringPairDictionary(p.Types.Boolean), regions = [];
+    for (const gateway of p.ThenBy(p.OrderBy(filterSequence(nativeListObject(nodesById).Values, function(node2) {
+      return ["InclusiveGateway", "Connector"].includes(readNativeWorkflowNodeStencil(node2));
+    }), function(node2) {
+      return nativeListObject(levels).Get(id4(node2));
+    }, "int32"), id4, "ordinal-string")) {
       const gatewayId = id4(gateway), sources2 = incoming.Get(gatewayId);
       if (sources2.length < 2 || outgoing.Get(gatewayId).length !== 1 || existingJoins.Contains(gatewayId))
         continue;
       const gatewayRow = rowOf(gatewayId);
-      if (anyNativeListSequence(sources2, (source2) => rowOf(source2) !== gatewayRow))
+      if (anyNativeListSequence(sources2, function(source2) {
+        return rowOf(source2) !== gatewayRow;
+      }))
         continue;
       const ancestors = [...mapNativeListSequence(sources2, ancestorsOf)];
-      const candidates2 = filterSequence(ancestors[0], (candidate2) => allNativeListSequence(sources2, (source2) => candidate2 !== source2) && allNativeListSequence(p.Skip(ancestors, 1), (values3) => values3.Contains(candidate2)) && nativeListObject(levels).Get(candidate2) < p.MinInt32(sources2, (source2) => nativeListObject(levels).Get(source2)) && rowOf(candidate2) === gatewayRow && formsDistinctBranches(candidate2, sources2));
-      const split = p.FirstOrDefault(p.ThenBy(p.OrderBy(candidates2, (candidate2) => nativeListObject(levels).Get(candidate2), "int32", true), (candidate2) => candidate2, "ordinal-string"), null);
+      const candidates2 = filterSequence(ancestors[0], function(candidate2) {
+        return allNativeListSequence(sources2, function(source2) {
+          return candidate2 !== source2;
+        }) && allNativeListSequence(p.Skip(ancestors, 1), function(values3) {
+          return values3.Contains(candidate2);
+        }) && nativeListObject(levels).Get(candidate2) < p.MinInt32(sources2, function(source2) {
+          return nativeListObject(levels).Get(source2);
+        }) && rowOf(candidate2) === gatewayRow && formsDistinctBranches(candidate2, sources2);
+      });
+      const split = p.FirstOrDefault(p.ThenBy(p.OrderBy(candidates2, function(candidate2) {
+        return nativeListObject(levels).Get(candidate2);
+      }, "int32", true), function(candidate2) {
+        return candidate2;
+      }, "ordinal-string"), null);
       if (split !== null)
         regions.push(new NativeWorkflowStructuredGatewayMergeRegion(split, gatewayId, sources2));
     }
@@ -927,7 +932,9 @@ var NativeWorkflowNodeLayoutGateways = class {
         return false;
       const claimed = p.CreateOrdinalStringSet();
       for (const source2 of sources2) {
-        const matches6 = [...filterSequence(starts, (branch) => branch === source2 || canReach(branch, source2))];
+        const matches6 = [...filterSequence(starts, function(branch) {
+          return branch === source2 || canReach(branch, source2);
+        })];
         if (matches6.length !== 1 || !claimed.Add(matches6[0]))
           return false;
       }
@@ -957,16 +964,38 @@ var NativeWorkflowNodeLayoutGateways = class {
     }
   }
   ApplyStructuredGatewayMergeAnchors(regions, flows, feedbackFlows, nodesById, levels, slots, retryTargets) {
-    const p = this.Primitives, rowOf = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
-    const forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => [...filterSequence(forward, (flow) => sourceId(flow) === identity2)], p.Types.NodeArray), incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => p.Count(forward, (flow) => targetId(flow) === identity2), p.Types.Int32);
+    const p = this.Primitives, rowOf = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    };
+    const forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return [...filterSequence(forward, function(flow) {
+        return sourceId(flow) === identity2;
+      })];
+    }, p.Types.NodeArray), incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return p.Count(forward, function(flow) {
+        return targetId(flow) === identity2;
+      });
+    }, p.Types.Int32);
     for (const region of nativeListEnumerable(regions)) {
-      const mergeCenterY = (p.MinDouble(nativeListObject(region).SourceIds, (source2) => nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(source2), p)) + p.MaxDouble(region.SourceIds, (source2) => nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(source2), p))) / 2;
+      const mergeCenterY = (p.MinDouble(nativeListObject(region).SourceIds, function(source2) {
+        return nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(source2), p);
+      }) + p.MaxDouble(region.SourceIds, function(source2) {
+        return nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(source2), p);
+      })) / 2;
       let current = region.GatewayId;
       const mergeRow = rowOf(current), visited = p.CreateOrdinalStringSet();
       while (visited.Add(current)) {
         const node2 = nativeListObject(nodesById).Get(current);
-        setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => mergeCenterY - nativeWorkflowNodeHeight(node2, p) / 2);
+        setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+          return mergeCenterY - nativeWorkflowNodeHeight(node2, p) / 2;
+        });
         const next = outgoing.Get(current);
         if (next.length !== 1)
           break;
@@ -978,9 +1007,25 @@ var NativeWorkflowNodeLayoutGateways = class {
     }
   }
   CompactStructuredGatewayMergeContinuations(regions, nodes2, flows, feedbackFlows, nodesById, levels, slots, retryTargets) {
-    const p = this.Primitives, ordinaryGap = 280 - nativeWorkflowDefaultNodeWidth, rowOf = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
-    const forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => [...filterSequence(forward, (flow) => sourceId(flow) === identity2)], p.Types.NodeArray), incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => p.Count(forward, (flow) => targetId(flow) === identity2), p.Types.Int32);
+    const p = this.Primitives, ordinaryGap = 280 - nativeWorkflowDefaultNodeWidth, rowOf = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    };
+    const forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return [...filterSequence(forward, function(flow) {
+        return sourceId(flow) === identity2;
+      })];
+    }, p.Types.NodeArray), incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return p.Count(forward, function(flow) {
+        return targetId(flow) === identity2;
+      });
+    }, p.Types.Int32);
     for (const region of nativeListEnumerable(regions)) {
       let current = nativeListObject(region).GatewayId;
       const mergeRow = rowOf(current), visited = p.CreateOrdinalStringSet();
@@ -1002,33 +1047,81 @@ var NativeWorkflowNodeLayoutGateways = class {
         if (gap > required3 + 1) {
           const candidateLeft = isRight ? nativeWorkflowNodeRight(source2, p) + required3 : nativeWorkflowNodeLeft(source2) - required3 - nativeWorkflowNodeWidth(target6, p);
           if (this.Geometry.IsNodePositionAvailable(target6, candidateLeft, nativeWorkflowNodeTop(target6), nodes2, 20))
-            setNativeWorkflowNodeLayoutCoordinate(target6, "x", () => candidateLeft);
+            setNativeWorkflowNodeLayoutCoordinate(target6, "x", function() {
+              return candidateLeft;
+            });
         }
         current = nextId;
       }
     }
   }
   AlignCrossRowGatewayMainPaths(flows, feedbackFlows, nodesById, levels, slots, retryTargets) {
-    const p = this.Primitives, rowOf = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row, forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    for (const gateway of filterSequence(nativeListObject(nodesById).Values, (node2) => readNativeWorkflowNodeStencil(node2) === "InclusiveGateway")) {
-      const gatewayId = id4(gateway), targets = [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(filterSequence(forward, (flow) => sourceId(flow) === gatewayId), targetId), (target7) => nativeListObject(nodesById).ContainsKey(target7)))];
+    const p = this.Primitives, rowOf = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    }, forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    for (const gateway of filterSequence(nativeListObject(nodesById).Values, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "InclusiveGateway";
+    })) {
+      const gatewayId = id4(gateway), targets = [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(filterSequence(forward, function(flow) {
+        return sourceId(flow) === gatewayId;
+      }), targetId), function(target7) {
+        return nativeListObject(nodesById).ContainsKey(target7);
+      }))];
       if (targets.length < 2)
         continue;
-      const gatewayRow = rowOf(gatewayId), sameRow = [...filterSequence(targets, (target7) => rowOf(target7) === gatewayRow)];
-      if (sameRow.length !== 1 || allNativeListSequence(targets, (target7) => rowOf(target7) === gatewayRow))
+      const gatewayRow = rowOf(gatewayId), sameRow = [...filterSequence(targets, function(target7) {
+        return rowOf(target7) === gatewayRow;
+      })];
+      if (sameRow.length !== 1 || allNativeListSequence(targets, function(target7) {
+        return rowOf(target7) === gatewayRow;
+      }))
         continue;
       const target6 = nativeListObject(nodesById).Get(sameRow[0]);
-      setNativeWorkflowNodeLayoutCoordinate(target6, "y", () => nativeWorkflowNodeCenterY(gateway, p) - nativeWorkflowNodeHeight(target6, p) / 2);
+      setNativeWorkflowNodeLayoutCoordinate(target6, "y", function() {
+        return nativeWorkflowNodeCenterY(gateway, p) - nativeWorkflowNodeHeight(target6, p) / 2;
+      });
     }
   }
   ApplyStructuredGatewayLaneAnchors(regions, flows, feedbackFlows, nodesById, levels, slots, retryTargets, minimumLaneSpacing, context3) {
-    const p = this.Primitives, forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow)))];
-    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => [...filterSequence(forward, (flow) => sourceId(flow) === identity2)], p.Types.NodeArray), incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, (identity2) => identity2, (identity2) => p.Count(forward, (flow) => targetId(flow) === identity2), p.Types.Int32);
-    const wrappedRow = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    const p = this.Primitives, forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedbackFlows, flow) && !nativeListObject(retryTargets).ContainsKey(targetId(flow));
+    })];
+    const outgoing = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return [...filterSequence(forward, function(flow) {
+        return sourceId(flow) === identity2;
+      })];
+    }, p.Types.NodeArray), incoming = p.ToOrdinalDictionary(nativeListObject(nodesById).Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return p.Count(forward, function(flow) {
+        return targetId(flow) === identity2;
+      });
+    }, p.Types.Int32);
+    const wrappedRow = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    };
     for (const region of nativeListEnumerable(regions)) {
-      const gateway = nativeListObject(nodesById).Get(nativeListObject(region).GatewayId), center = nativeWorkflowNodeCenterY(gateway, p), gatewayRow = wrappedRow(region.GatewayId), directJoin = anyNativeListSequence(region.Branches, (branch) => nativeListObject(nativeListObject(branch).Path).length === 0);
-      const orderedBranches = [...p.ThenBy(p.OrderBy(mapNativeListSequence(region.Branches, (branch) => ({ StartId: nativeListObject(branch).StartId, LayoutPath: nativeListObject(branch.Path).length === 0 ? [branch.StartId] : branch.Path })), (branch) => nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(branch.StartId), p), "double"), (branch) => nativeWorkflowLayoutAliasOf(context3, nativeListObject(nodesById).Get(branch.StartId)), "ordinal-string")];
-      const paths2 = [...mapNativeListSequence(orderedBranches, (branch) => branch.LayoutPath)], heights = [...mapNativeListSequence(paths2, (path) => p.MaxDouble(path, (nodeId) => nativeWorkflowNodeHeight(nativeListObject(nodesById).Get(nodeId), p)))], laneCenters = new Array(paths2.length).fill(0);
+      const gateway = nativeListObject(nodesById).Get(nativeListObject(region).GatewayId), center = nativeWorkflowNodeCenterY(gateway, p), gatewayRow = wrappedRow(region.GatewayId), directJoin = anyNativeListSequence(region.Branches, function(branch) {
+        return nativeListObject(nativeListObject(branch).Path).length === 0;
+      });
+      const orderedBranches = [...p.ThenBy(p.OrderBy(mapNativeListSequence(region.Branches, function(branch) {
+        return { StartId: nativeListObject(branch).StartId, LayoutPath: nativeListObject(branch.Path).length === 0 ? [branch.StartId] : branch.Path };
+      }), function(branch) {
+        return nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(branch.StartId), p);
+      }, "double"), function(branch) {
+        return nativeWorkflowLayoutAliasOf(context3, nativeListObject(nodesById).Get(branch.StartId));
+      }, "ordinal-string")];
+      const paths2 = [...mapNativeListSequence(orderedBranches, function(branch) {
+        return branch.LayoutPath;
+      })], heights = [...mapNativeListSequence(paths2, function(path) {
+        return p.MaxDouble(path, function(nodeId) {
+          return nativeWorkflowNodeHeight(nativeListObject(nodesById).Get(nodeId), p);
+        });
+      })], laneCenters = new Array(paths2.length).fill(0);
       if (paths2.length > 0) {
         const relative = new Array(paths2.length).fill(0);
         for (let index2 = 1; index2 < relative.length; index2++) {
@@ -1045,17 +1138,29 @@ var NativeWorkflowNodeLayoutGateways = class {
           const containsStart = p.ContainsOrdinalString(segment, orderedBranches[index2].StartId), segmentCenter = segment.Key === gatewayRow || containsStart ? laneCenterY : nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(p.First(segment)), p);
           for (const nodeId of segment) {
             const node2 = nativeListObject(nodesById).Get(nodeId);
-            setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => segmentCenter - nativeWorkflowNodeHeight(node2, p) / 2);
+            setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+              return segmentCenter - nativeWorkflowNodeHeight(node2, p) / 2;
+            });
           }
         }
       }
       if (directJoin) {
-        const starts = [...p.DistinctByOrdinalString(mapNativeListSequence(filterSequence(region.Branches, (branch) => nativeListObject(nativeListObject(branch).Path).length > 0), (branch) => nativeListObject(nodesById).Get(nativeListObject(branch).StartId)), id4)];
+        const starts = [...p.DistinctByOrdinalString(mapNativeListSequence(filterSequence(region.Branches, function(branch) {
+          return nativeListObject(nativeListObject(branch).Path).length > 0;
+        }), function(branch) {
+          return nativeListObject(nodesById).Get(nativeListObject(branch).StartId);
+        }), id4)];
         if (starts.length > 0) {
-          const column = p.AverageDouble(starts, (node2) => nativeWorkflowNodeCenterX(node2, p));
-          for (const branch of filterSequence(region.Branches, (branch2) => nativeListObject(nativeListObject(branch2).Path).length === 0)) {
+          const column = p.AverageDouble(starts, function(node2) {
+            return nativeWorkflowNodeCenterX(node2, p);
+          });
+          for (const branch of filterSequence(region.Branches, function(branch2) {
+            return nativeListObject(nativeListObject(branch2).Path).length === 0;
+          })) {
             const join = nativeListObject(nodesById).Get(nativeListObject(branch).StartId);
-            setNativeWorkflowNodeLayoutCoordinate(join, "x", () => column - nativeWorkflowNodeWidth(join, p) / 2);
+            setNativeWorkflowNodeLayoutCoordinate(join, "x", function() {
+              return column - nativeWorkflowNodeWidth(join, p) / 2;
+            });
           }
         }
       }
@@ -1078,7 +1183,9 @@ var NativeWorkflowNodeLayoutGateways = class {
         const wrappedCenter = nativeWorkflowNodeCenterY(nativeListObject(nodesById).Get(p.First(segment)), p);
         for (const nodeId of segment) {
           const node2 = nativeListObject(nodesById).Get(nodeId), nodeCenter = segment.Key === gatewayRow ? center : wrappedCenter;
-          setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => nodeCenter - nativeWorkflowNodeHeight(node2, p) / 2);
+          setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+            return nodeCenter - nativeWorkflowNodeHeight(node2, p) / 2;
+          });
         }
       }
     }
@@ -1086,9 +1193,15 @@ var NativeWorkflowNodeLayoutGateways = class {
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-wrapping.js
-var id5 = (node2) => nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
-var sourceId2 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
-var targetId2 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+var id5 = function(node2) {
+  return nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var sourceId2 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var targetId2 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+};
 var NativeWorkflowNodeLayoutWrapping = class {
   Primitives;
   Topology;
@@ -1097,12 +1210,20 @@ var NativeWorkflowNodeLayoutWrapping = class {
     this.Topology = new NativeWorkflowNodeLayoutFlowTopology(Primitives, outcomes);
   }
   BuildWrappedLevelSlots(nodes2, flows, levels) {
-    const p = this.Primitives, maxLevel = p.MaxInt32(p.DefaultIfEmptyInt32(nativeListObject(levels).Values), (value) => value), nodesById = p.ToOrdinalDictionary(nodes2, id5, (node2) => node2, p.Types.Node);
-    const edges = mapNativeListSequence(flows, (flow) => ({ SourceId: sourceId2(flow), TargetId: targetId2(flow) }));
-    const gatewayLevels = p.CreateInt32Set(mapNativeListSequence(filterSequence(edges, (edge) => {
+    const p = this.Primitives, maxLevel = p.MaxInt32(p.DefaultIfEmptyInt32(nativeListObject(levels).Values), function(value) {
+      return value;
+    }), nodesById = p.ToOrdinalDictionary(nodes2, id5, function(node2) {
+      return node2;
+    }, p.Types.Node);
+    const edges = mapNativeListSequence(flows, function(flow) {
+      return { SourceId: sourceId2(flow), TargetId: targetId2(flow) };
+    });
+    const gatewayLevels = p.CreateInt32Set(mapNativeListSequence(filterSequence(edges, function(edge) {
       const source2 = nodesById.TryGetValue(edge.SourceId);
       return source2.found && nodesById.ContainsKey(edge.TargetId) && readNativeWorkflowNodeStencil(source2.value) === "InclusiveGateway" && nativeListObject(levels).Get(edge.TargetId) === levels.Get(edge.SourceId) + 1;
-    }), (edge) => nativeListObject(levels).Get(edge.SourceId)));
+    }), function(edge) {
+      return nativeListObject(levels).Get(edge.SourceId);
+    }));
     const result2 = p.CreateInt32Dictionary(p.Types.WrappedLevelSlot);
     let row = 0, rowStart = 0;
     while (rowStart <= maxLevel) {
@@ -1120,11 +1241,17 @@ var NativeWorkflowNodeLayoutWrapping = class {
   }
   ApplyLayeredWrapping(nodes2, levels, slots) {
     const p = this.Primitives, wrapped = [...nativeListEnumerable(nodes2)];
-    if (wrapped.length === 0 || [...p.DistinctInt32(mapNativeListSequence(nativeListObject(slots).Values, (slot) => nativeListObject(slot).Row))].length <= 1)
+    if (wrapped.length === 0 || [...p.DistinctInt32(mapNativeListSequence(nativeListObject(slots).Values, function(slot) {
+      return nativeListObject(slot).Row;
+    }))].length <= 1)
       return;
-    const rowOf = (node2) => nativeListObject(slots).Get(nativeListObject(levels).Get(id5(node2))).Row;
+    const rowOf = function(node2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(id5(node2))).Row;
+    };
     let previousBottom = null, firstCenter = 100 + nativeWorkflowDefaultNodeWidth / 2;
-    for (const row of p.OrderBy(p.GroupByInt32(wrapped, rowOf), (group2) => group2.Key, "int32")) {
+    for (const row of p.OrderBy(p.GroupByInt32(wrapped, rowOf), function(group2) {
+      return group2.Key;
+    }, "int32")) {
       const rowNodes = [...row], minimumTop = p.MinDouble(rowNodes, nativeWorkflowNodeTop), offset = previousBottom === null ? 0 : previousBottom + 180 - minimumTop, leftToRight = row.Key % 2 === 0, rowLength = nativeListObject(slots).Get(nativeListObject(levels).Get(id5(p.ArrayGet(rowNodes, 0)))).RowLength;
       for (const node2 of rowNodes) {
         const level = nativeListObject(levels).Get(id5(node2)), column = nativeListObject(slots).Get(level).Column, slotCenter = firstCenter + (leftToRight ? column : -column) * 350;
@@ -1133,13 +1260,27 @@ var NativeWorkflowNodeLayoutWrapping = class {
         position.set("y", NativeJsonDomValue.create(nativeWorkflowNodeTop(node2) + offset, nativeJsonDomTypes.double, void 0, node2.hashContext));
         node2.set("position", position);
       }
-      previousBottom = p.MaxDouble(rowNodes, (node2) => nativeWorkflowNodeBottom(node2, p));
+      previousBottom = p.MaxDouble(rowNodes, function(node2) {
+        return nativeWorkflowNodeBottom(node2, p);
+      });
       firstCenter += (leftToRight ? 1 : -1) * (rowLength - 1) * 350;
     }
   }
   AlignAndSeparateWrappedLanes(nodes2, flows, feedback, levels, slots, retry, rowSpacing, regions, structuredMergeIds, downgradedJoinIds) {
-    const p = this.Primitives, clearance = Math.max(60, rowSpacing - nativeWorkflowDefaultNodeHeight), gap = rowSpacing, byId = p.ToOrdinalDictionary(nodes2, id5, (node2) => node2, p.Types.Node);
-    const forward = [...filterSequence(flows, (flow) => !p.ContainsNode(feedback, flow) && !nativeListObject(retry).ContainsKey(targetId2(flow)))], incoming = p.ToOrdinalDictionary(byId.Keys, (identity2) => identity2, () => 0, p.Types.Int32), outgoing = p.ToOrdinalDictionary(byId.Keys, (identity2) => identity2, () => [], p.Types.NodeList);
+    const p = this.Primitives, clearance = Math.max(60, rowSpacing - nativeWorkflowDefaultNodeHeight), gap = rowSpacing, byId = p.ToOrdinalDictionary(nodes2, id5, function(node2) {
+      return node2;
+    }, p.Types.Node);
+    const forward = [...filterSequence(flows, function(flow) {
+      return !p.ContainsNode(feedback, flow) && !nativeListObject(retry).ContainsKey(targetId2(flow));
+    })], incoming = p.ToOrdinalDictionary(byId.Keys, function(identity2) {
+      return identity2;
+    }, function() {
+      return 0;
+    }, p.Types.Int32), outgoing = p.ToOrdinalDictionary(byId.Keys, function(identity2) {
+      return identity2;
+    }, function() {
+      return [];
+    }, p.Types.NodeList);
     for (const flow of forward) {
       const source2 = sourceId2(flow), target6 = targetId2(flow);
       if (!outgoing.ContainsKey(source2) || !incoming.ContainsKey(target6))
@@ -1147,7 +1288,13 @@ var NativeWorkflowNodeLayoutWrapping = class {
       outgoing.Get(source2).push(flow);
       incoming.Set(target6, incoming.Get(target6) + 1);
     }
-    const rowOf = (identity2) => nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row, parent = p.ToOrdinalDictionary(byId.Keys, (identity2) => identity2, (identity2) => identity2, p.StringType);
+    const rowOf = function(identity2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(identity2)).Row;
+    }, parent = p.ToOrdinalDictionary(byId.Keys, function(identity2) {
+      return identity2;
+    }, function(identity2) {
+      return identity2;
+    }, p.StringType);
     function find2(identity2) {
       let root = identity2;
       while (parent.Get(root) !== root)
@@ -1164,17 +1311,37 @@ var NativeWorkflowNodeLayoutWrapping = class {
       if (firstRoot !== secondRoot)
         parent.Set(secondRoot, firstRoot);
     }
-    const fanOutPairs = filterSequence(outgoing, (pair) => [...p.DistinctOrdinalString(mapNativeListSequence(pair[1], targetId2))].length >= 2);
-    const fanOutTargets = p.CreateOrdinalStringSet(mapNativeListSequence(flattenPairs(fanOutPairs), targetId2)), structuredJoins = p.CreateOrdinalStringSet(concatNativeListSequence(mapNativeListSequence(regions, (region) => nativeListObject(region).JoinId), structuredMergeIds));
-    const twoWayPairs = filterSequence(outgoing, (pair) => [...p.DistinctOrdinalString(mapNativeListSequence(pair[1], targetId2))].length === 2 && readNativeWorkflowNodeStencil(byId.Get(pair[0])) !== "InclusiveGateway");
-    const primaryTwoWay = p.CreateObjectSet(mapNativeListSequence(twoWayPairs, (pair) => p.First(p.ThenBy(p.OrderBy(p.DistinctByOrdinalString(pair[1], targetId2), (flow) => Math.abs(nativeWorkflowNodeCenterY(byId.Get(targetId2(flow)), p) - nativeWorkflowNodeCenterY(byId.Get(pair[0]), p)), "double"), id5, "ordinal-string"))));
-    const incomingFlows = p.ToOrdinalDictionary(p.GroupByString(forward, targetId2, "ordinal"), (group2) => group2.Key, (group2) => [...group2], p.Types.NodeArray), primaryMerge = p.CreateObjectSet();
-    for (const [target6, candidates2] of filterSequence(incomingFlows, (pair) => pair[1].length > 1 && (!fanOutTargets.Contains(pair[0]) || nativeListObject(downgradedJoinIds).Contains(pair[0])) && !structuredJoins.Contains(pair[0]))) {
-      const possible = filterSequence(candidates2, (flow) => {
+    const fanOutPairs = filterSequence(outgoing, function(pair) {
+      return [...p.DistinctOrdinalString(mapNativeListSequence(pair[1], targetId2))].length >= 2;
+    });
+    const fanOutTargets = p.CreateOrdinalStringSet(mapNativeListSequence(flattenPairs(fanOutPairs), targetId2)), structuredJoins = p.CreateOrdinalStringSet(concatNativeListSequence(mapNativeListSequence(regions, function(region) {
+      return nativeListObject(region).JoinId;
+    }), structuredMergeIds));
+    const twoWayPairs = filterSequence(outgoing, function(pair) {
+      return [...p.DistinctOrdinalString(mapNativeListSequence(pair[1], targetId2))].length === 2 && readNativeWorkflowNodeStencil(byId.Get(pair[0])) !== "InclusiveGateway";
+    });
+    const primaryTwoWay = p.CreateObjectSet(mapNativeListSequence(twoWayPairs, function(pair) {
+      return p.First(p.ThenBy(p.OrderBy(p.DistinctByOrdinalString(pair[1], targetId2), function(flow) {
+        return Math.abs(nativeWorkflowNodeCenterY(byId.Get(targetId2(flow)), p) - nativeWorkflowNodeCenterY(byId.Get(pair[0]), p));
+      }, "double"), id5, "ordinal-string"));
+    }));
+    const incomingFlows = p.ToOrdinalDictionary(p.GroupByString(forward, targetId2, "ordinal"), function(group2) {
+      return group2.Key;
+    }, function(group2) {
+      return [...group2];
+    }, p.Types.NodeArray), primaryMerge = p.CreateObjectSet();
+    for (const [target6, candidates2] of filterSequence(incomingFlows, function(pair) {
+      return pair[1].length > 1 && (!fanOutTargets.Contains(pair[0]) || nativeListObject(downgradedJoinIds).Contains(pair[0])) && !structuredJoins.Contains(pair[0]);
+    })) {
+      const possible = filterSequence(candidates2, function(flow) {
         const source2 = sourceId2(flow);
         return byId.ContainsKey(source2) && rowOf(source2) === rowOf(target6) && outgoing.Get(source2).length === 1;
       });
-      const primary = p.FirstOrDefault(p.ThenBy(p.OrderBy(possible, (flow) => Math.abs(nativeWorkflowNodeCenterY(byId.Get(sourceId2(flow)), p) - nativeWorkflowNodeCenterY(byId.Get(target6), p)), "double"), (flow) => nativeWorkflowNodeLeft(byId.Get(sourceId2(flow))), "double"), null);
+      const primary = p.FirstOrDefault(p.ThenBy(p.OrderBy(possible, function(flow) {
+        return Math.abs(nativeWorkflowNodeCenterY(byId.Get(sourceId2(flow)), p) - nativeWorkflowNodeCenterY(byId.Get(target6), p));
+      }, "double"), function(flow) {
+        return nativeWorkflowNodeLeft(byId.Get(sourceId2(flow)));
+      }, "double"), null);
       if (primary !== null)
         primaryMerge.Add(primary);
     }
@@ -1187,15 +1354,41 @@ var NativeWorkflowNodeLayoutWrapping = class {
         continue;
       union(source2, target6);
     }
-    const laneGroups = [...mapNativeListSequence(p.GroupByString(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent"), (node2) => find2(id5(node2)), "ordinal"), (group2) => [...group2])];
-    for (const group2 of filterSequence(laneGroups, (value) => value.length > 1)) {
-      const anchor2 = p.First(p.ThenBy(p.ThenBy(p.OrderBy(group2, (node2) => fanOutTargets.Contains(id5(node2)), "boolean", true), (node2) => nativeListObject(levels).Get(id5(node2)), "int32"), nativeWorkflowNodeLeft, "double")), laneCenter = nativeWorkflowNodeCenterY(anchor2, p);
+    const laneGroups = [...mapNativeListSequence(p.GroupByString(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent";
+    }), function(node2) {
+      return find2(id5(node2));
+    }, "ordinal"), function(group2) {
+      return [...group2];
+    })];
+    for (const group2 of filterSequence(laneGroups, function(value) {
+      return value.length > 1;
+    })) {
+      const anchor2 = p.First(p.ThenBy(p.ThenBy(p.OrderBy(group2, function(node2) {
+        return fanOutTargets.Contains(id5(node2));
+      }, "boolean", true), function(node2) {
+        return nativeListObject(levels).Get(id5(node2));
+      }, "int32"), nativeWorkflowNodeLeft, "double")), laneCenter = nativeWorkflowNodeCenterY(anchor2, p);
       for (const node2 of group2)
-        setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => laneCenter - nativeWorkflowNodeHeight(node2, p) / 2);
+        setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+          return laneCenter - nativeWorkflowNodeHeight(node2, p) / 2;
+        });
     }
-    for (const row of p.OrderBy(p.GroupByInt32(laneGroups, (group2) => rowOf(id5(p.ArrayGet(group2, 0)))), (group2) => group2.Key, "int32")) {
+    for (const row of p.OrderBy(p.GroupByInt32(laneGroups, function(group2) {
+      return rowOf(id5(p.ArrayGet(group2, 0)));
+    }), function(group2) {
+      return group2.Key;
+    }, "int32")) {
       const placed = [];
-      for (const group2 of p.ThenBy(p.ThenBy(p.OrderBy(row, (value) => anyNativeListSequence(value, (node2) => fanOutTargets.Contains(id5(node2))), "boolean", true), (value) => p.MinDouble(value, nativeWorkflowNodeTop), "double"), (value) => p.MinDouble(value, nativeWorkflowNodeLeft), "double")) {
+      for (const group2 of p.ThenBy(p.ThenBy(p.OrderBy(row, function(value) {
+        return anyNativeListSequence(value, function(node2) {
+          return fanOutTargets.Contains(id5(node2));
+        });
+      }, "boolean", true), function(value) {
+        return p.MinDouble(value, nativeWorkflowNodeTop);
+      }, "double"), function(value) {
+        return p.MinDouble(value, nativeWorkflowNodeLeft);
+      }, "double")) {
         for (; ; ) {
           let shift = 0;
           for (const node2 of group2)
@@ -1207,18 +1400,28 @@ var NativeWorkflowNodeLayoutWrapping = class {
           if (shift <= 0)
             break;
           for (const node2 of group2)
-            setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => nativeWorkflowNodeTop(node2) + shift);
+            setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+              return nativeWorkflowNodeTop(node2) + shift;
+            });
         }
         placed.push(group2);
       }
     }
     let previousBottom = null;
-    for (const row of p.OrderBy(p.GroupByInt32(nodes2, (node2) => rowOf(id5(node2))), (group2) => group2.Key, "int32")) {
+    for (const row of p.OrderBy(p.GroupByInt32(nodes2, function(node2) {
+      return rowOf(id5(node2));
+    }), function(group2) {
+      return group2.Key;
+    }, "int32")) {
       const rowNodes = [...row], rowTop = p.MinDouble(rowNodes, nativeWorkflowNodeTop), shift = previousBottom === null ? 0 : Math.max(0, previousBottom + gap - rowTop);
       if (shift > 0)
         for (const node2 of rowNodes)
-          setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => nativeWorkflowNodeTop(node2) + shift);
-      previousBottom = p.MaxDouble(rowNodes, (node2) => nativeWorkflowNodeBottom(node2, p));
+          setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+            return nativeWorkflowNodeTop(node2) + shift;
+          });
+      previousBottom = p.MaxDouble(rowNodes, function(node2) {
+        return nativeWorkflowNodeBottom(node2, p);
+      });
     }
     function* flattenPairs(values3) {
       for (const pair of values3)
@@ -1230,23 +1433,43 @@ var NativeWorkflowNodeLayoutWrapping = class {
     }
   }
   CompactWrappedRows(nodes2, levels, slots, rowGap) {
-    const p = this.Primitives, rowOf = (node2) => nativeListObject(slots).Get(nativeListObject(levels).Get(id5(node2))).Row;
+    const p = this.Primitives, rowOf = function(node2) {
+      return nativeListObject(slots).Get(nativeListObject(levels).Get(id5(node2))).Row;
+    };
     let previousBottom = null;
-    for (const row of p.OrderBy(p.GroupByInt32(nodes2, rowOf), (group2) => group2.Key, "int32")) {
+    for (const row of p.OrderBy(p.GroupByInt32(nodes2, rowOf), function(group2) {
+      return group2.Key;
+    }, "int32")) {
       const rowNodes = [...row], rowTop = p.MinDouble(rowNodes, nativeWorkflowNodeTop);
       if (previousBottom !== null) {
         const offset = previousBottom + rowGap - rowTop;
         for (const node2 of rowNodes)
-          setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => nativeWorkflowNodeTop(node2) + offset);
+          setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+            return nativeWorkflowNodeTop(node2) + offset;
+          });
       }
-      previousBottom = p.MaxDouble(rowNodes, (node2) => nativeWorkflowNodeBottom(node2, p));
+      previousBottom = p.MaxDouble(rowNodes, function(node2) {
+        return nativeWorkflowNodeBottom(node2, p);
+      });
     }
   }
   TryApplySequentialBackbone(nodes2, layoutFlows, allFlows, feedback, byId, context3) {
-    const p = this.Primitives, starts = [...p.OrderBy(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "StartNoneEvent"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")];
+    const p = this.Primitives, starts = [...p.OrderBy(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "StartNoneEvent";
+    }), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string")];
     if (starts.length !== 1)
       return false;
-    const outgoing = p.ToOrdinalDictionary(p.GroupByString(filterSequence(layoutFlows, (flow) => !p.ContainsNode(feedback, flow)), sourceId2, "ordinal"), (group2) => group2.Key, (group2) => [...p.OrderBy(group2, (flow) => nativeWorkflowLayoutAliasOf(context3, flow), "ordinal-string")], p.Types.NodeArray);
+    const outgoing = p.ToOrdinalDictionary(p.GroupByString(filterSequence(layoutFlows, function(flow) {
+      return !p.ContainsNode(feedback, flow);
+    }), sourceId2, "ordinal"), function(group2) {
+      return group2.Key;
+    }, function(group2) {
+      return [...p.OrderBy(group2, function(flow) {
+        return nativeWorkflowLayoutAliasOf(context3, flow);
+      }, "ordinal-string")];
+    }, p.Types.NodeArray);
     const start = p.ArrayGet(starts, 0), path = [start], visited = p.CreateOrdinalStringSet();
     visited.Add(id5(start));
     let current = start;
@@ -1261,7 +1484,9 @@ var NativeWorkflowNodeLayoutWrapping = class {
       current = read2.value;
     }
     const pathIds = p.CreateOrdinalStringSet(mapNativeListSequence(path, id5));
-    if (anyNativeListSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent" && !pathIds.Contains(id5(node2))))
+    if (anyNativeListSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent" && !pathIds.Contains(id5(node2));
+    }))
       return false;
     const execution = [...p.SkipLast(p.Skip(path, 1), 1)], rejectGroups = this.GetSequentialRejectEndGroups(execution, allFlows, byId), rows5 = this.PackSequentialRows(path, rejectGroups, 5, 2);
     let previousEndCenter = 100 + nativeWorkflowDefaultNodeWidth / 2;
@@ -1279,12 +1504,17 @@ var NativeWorkflowNodeLayoutWrapping = class {
     if (minimumX < 100) {
       const offsetX = 100 - minimumX;
       for (const node2 of positioned)
-        setNativeWorkflowNodeLayoutCoordinate(node2, "x", () => nativeWorkflowNodeLeft(node2) + offsetX);
+        setNativeWorkflowNodeLayoutCoordinate(node2, "x", function() {
+          return nativeWorkflowNodeLeft(node2) + offsetX;
+        });
     }
     return true;
   }
   GetSequentialRejectEndGroups(executionNodes, flows, byId) {
-    const p = this.Primitives, sourceIds = p.CreateOrdinalStringSet(mapNativeListSequence(filterSequence(flows, (flow) => this.Topology.IsRejectEndFlow(flow, byId)), sourceId2)), groups = [], current = [];
+    var _this = this;
+    const p = this.Primitives, sourceIds = p.CreateOrdinalStringSet(mapNativeListSequence(filterSequence(flows, function(flow) {
+      return _this.Topology.IsRejectEndFlow(flow, byId);
+    }), sourceId2)), groups = [], current = [];
     let startIndex = -1;
     for (let index2 = 0; index2 < p.ReadOnlyListCount(executionNodes); index2++) {
       const node2 = p.ReadOnlyListGet(executionNodes, index2);
@@ -1307,8 +1537,22 @@ var NativeWorkflowNodeLayoutWrapping = class {
     const p = this.Primitives;
     if (p.ReadOnlyListCount(path) === 0)
       return [];
-    const indexes = p.ToOrdinalDictionary(p.SelectIndexed(path, (node2, index2) => ({ Id: id5(node2), Index: index2 })), (item3) => item3.Id, (item3) => item3.Index, p.Types.Int32);
-    const groupIndexes = mapNativeListSequence(rejectGroups, (group2) => [...p.OrderBy(mapNativeListSequence(group2, (node2) => indexes.Get(id5(node2))), (value) => value, "int32")]), spans = [...mapNativeListSequence(groupIndexes, (values3) => [p.ArrayGet(values3, 0), p.ArrayGet(values3, values3.length - 1)])], rows5 = [];
+    const indexes = p.ToOrdinalDictionary(p.SelectIndexed(path, function(node2, index2) {
+      return { Id: id5(node2), Index: index2 };
+    }), function(item3) {
+      return item3.Id;
+    }, function(item3) {
+      return item3.Index;
+    }, p.Types.Int32);
+    const groupIndexes = mapNativeListSequence(rejectGroups, function(group2) {
+      return [...p.OrderBy(mapNativeListSequence(group2, function(node2) {
+        return indexes.Get(id5(node2));
+      }), function(value) {
+        return value;
+      }, "int32")];
+    }), spans = [...mapNativeListSequence(groupIndexes, function(values3) {
+      return [p.ArrayGet(values3, 0), p.ArrayGet(values3, values3.length - 1)];
+    })], rows5 = [];
     let rowStart = 0;
     while (rowStart < p.ReadOnlyListCount(path)) {
       const nominal = Math.min(rowStart + baseNodesPerRow - 1, p.ReadOnlyListCount(path) - 1);
@@ -1353,7 +1597,9 @@ var NativeDesignerClientToolBridgeCore = class _NativeDesignerClientToolBridgeCo
       validation("INVALID_ARGUMENT: Designer arguments must be an object.");
     const arguments_ = invocation2.Arguments;
     const allowed2 = invocation2.ToolName === "readDesignerObjects" ? ["targets", "detail", "limit", "cursor"] : invocation2.ToolName === "searchDesignerObjects" ? ["kinds", "formIDs", "variableGroups", "keyword", "fields", "match", "sourceID", "targetID", "limit", "cursor"] : ["changes", "expectedRevision"];
-    if (anyNativeListSequence(arguments_.enumerateObject(), (property2) => !allowed2.includes(property2.name)))
+    if (anyNativeListSequence(arguments_.enumerateObject(), function(property2) {
+      return !allowed2.includes(property2.name);
+    }))
       validation("INVALID_ARGUMENTS: Unknown Designer argument; depth and legacy query wrappers are not supported.");
     for (const name of ["cursor", "expectedRevision", "sourceID", "targetID"]) {
       const text36 = arguments_.tryGetProperty(name);
@@ -1371,12 +1617,16 @@ var NativeDesignerClientToolBridgeCore = class _NativeDesignerClientToolBridgeCo
       validation("INVALID_ARGUMENT: match must be contains or exact.");
     for (const name of ["kinds", "formIDs", "variableGroups", "fields"]) {
       const values3 = arguments_.tryGetProperty(name);
-      if (values3 !== void 0 && (values3.valueKind !== "Array" || anyNativeListSequence(values3.enumerateArray(), (value) => value.valueKind !== "String" || isBuilderWhitespace(value.getString() ?? ""))))
+      if (values3 !== void 0 && (values3.valueKind !== "Array" || anyNativeListSequence(values3.enumerateArray(), function(value) {
+        return value.valueKind !== "String" || isBuilderWhitespace(value.getString() ?? "");
+      })))
         validation("INVALID_ARGUMENT: ".concat(name, " must be an array of nonempty strings."));
     }
-    const validateEnumArray = (name, allowedValues) => {
+    const validateEnumArray = function(name, allowedValues) {
       const values3 = arguments_.tryGetProperty(name);
-      if (values3 !== void 0 && anyNativeListSequence(values3.enumerateArray(), (value) => !allowedValues.includes(value.getString())))
+      if (values3 !== void 0 && anyNativeListSequence(values3.enumerateArray(), function(value) {
+        return !allowedValues.includes(value.getString());
+      }))
         validation("INVALID_ARGUMENT: Unknown ".concat(name, " value."));
     };
     validateEnumArray("kinds", ["form", "control", "flow", "node", "sequenceFlow", "variable", "dataReport"]);
@@ -1403,8 +1653,12 @@ var NativeDesignerClientToolBridgeCore = class _NativeDesignerClientToolBridgeCo
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-routing-gateways.js
-var text31 = (value) => value?.getValue(nativeJsonDomTypes.string) ?? null;
-var id6 = (node2) => nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
+var text31 = function(value) {
+  return value?.getValue(nativeJsonDomTypes.string) ?? null;
+};
+var id6 = function(node2) {
+  return nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
+};
 function setNativeWorkflowLayoutRouteVertices(flow, points, hashContext) {
   const vertices = new NativeJsonDomArray(void 0, void 0, hashContext);
   for (const point of nativeListEnumerable(points)) {
@@ -1424,11 +1678,23 @@ var NativeWorkflowNodeLayoutGatewayRouting = class {
   }
   RouteGatewayFanOutFlows(nodes2, flows, byId) {
     const p = this.Primitives, g = this.Geometry;
-    for (const gateway of p.OrderBy(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "InclusiveGateway"), id6, "ordinal-string")) {
-      const gatewayId = id6(gateway), outgoing = [...filterSequence(flows, (flow) => text31(nativeListObject(flow).get("source")?.get("id") ?? null) === gatewayId)];
-      if (outgoing.length < 2 || anyNativeListSequence(outgoing, (flow) => g.ReadRouteVertices(flow).length > 0))
+    for (const gateway of p.OrderBy(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "InclusiveGateway";
+    }), id6, "ordinal-string")) {
+      const gatewayId = id6(gateway), outgoing = [...filterSequence(flows, function(flow) {
+        return text31(nativeListObject(flow).get("source")?.get("id") ?? null) === gatewayId;
+      })];
+      if (outgoing.length < 2 || anyNativeListSequence(outgoing, function(flow) {
+        return g.ReadRouteVertices(flow).length > 0;
+      }))
         continue;
-      const targets = [...mapNativeListSequence(filterSequence(mapNativeListSequence(outgoing, (flow) => text31(nativeListObject(flow).get("target")?.get("id") ?? null)), (identity2) => identity2 !== null && nativeListObject(byId).ContainsKey(identity2)), (identity2) => nativeListObject(byId).Get(identity2))];
+      const targets = [...mapNativeListSequence(filterSequence(mapNativeListSequence(outgoing, function(flow) {
+        return text31(nativeListObject(flow).get("target")?.get("id") ?? null);
+      }), function(identity2) {
+        return identity2 !== null && nativeListObject(byId).ContainsKey(identity2);
+      }), function(identity2) {
+        return nativeListObject(byId).Get(identity2);
+      })];
       if (targets.length !== outgoing.length || [...p.DistinctByOrdinalString(targets, id6)].length !== targets.length)
         continue;
       const gatewayRight = nativeWorkflowNodeRight(gateway, p), nearestLeft = p.MinDouble(targets, nativeWorkflowNodeLeft);
@@ -1438,7 +1704,11 @@ var NativeWorkflowNodeLayoutGatewayRouting = class {
       let safe2 = true;
       for (let index2 = 0; index2 < outgoing.length; index2++) {
         const target6 = p.ArrayGet(targets, index2), targetY = nativeWorkflowNodeCenterY(target6, p), vertices = Math.abs(targetY - gatewayY) <= 1 ? [] : [new NativeWorkflowRoutePoint(channelX, gatewayY), new NativeWorkflowRoutePoint(channelX, targetY)], segments = g.BuildSegments(gateway, target6, vertices);
-        if (anyNativeListSequence(segments, (segment) => anyNativeListSequence(nodes2, (node2) => node2 !== gateway && node2 !== target6 && g.IntersectsNode(segment, node2)))) {
+        if (anyNativeListSequence(segments, function(segment) {
+          return anyNativeListSequence(nodes2, function(node2) {
+            return node2 !== gateway && node2 !== target6 && g.IntersectsNode(segment, node2);
+          });
+        })) {
           safe2 = false;
           break;
         }
@@ -1457,23 +1727,41 @@ var NativeWorkflowNodeLayoutGatewayRouting = class {
     const channels = g.BuildClearanceChannels(g.BuildAxisBands(nodes2, true), 24);
     for (const region of nativeListEnumerable(regions)) {
       const gateway = nativeListObject(byId).Get(nativeListObject(region).GatewayId), gatewayCenter = g.Center(gateway);
-      for (const sourceId7 of p.OrderBy(region.SourceIds, (identity2) => nativeWorkflowNodeCenterY(nativeListObject(byId).Get(identity2), p), "double")) {
+      for (const sourceId7 of p.OrderBy(region.SourceIds, function(identity2) {
+        return nativeWorkflowNodeCenterY(nativeListObject(byId).Get(identity2), p);
+      }, "double")) {
         const source2 = nativeListObject(byId).Get(sourceId7), sourceCenter = g.Center(source2);
         if (Math.abs(sourceCenter.Y - gatewayCenter.Y) <= 1)
           continue;
-        const flow = p.FirstOrDefault(flows, null, (candidate2) => nativeListObject(nativeListObject(nativeListObject(candidate2).get("source")).get("id")).getValue(nativeJsonDomTypes.string) === sourceId7 && nativeListObject(nativeListObject(nativeListObject(candidate2).get("target")).get("id")).getValue(nativeJsonDomTypes.string) === region.GatewayId);
+        const flow = p.FirstOrDefault(flows, null, function(candidate2) {
+          return nativeListObject(nativeListObject(nativeListObject(candidate2).get("source")).get("id")).getValue(nativeJsonDomTypes.string) === sourceId7 && nativeListObject(nativeListObject(nativeListObject(candidate2).get("target")).get("id")).getValue(nativeJsonDomTypes.string) === region.GatewayId;
+        });
         if (flow === null)
           continue;
-        const minY = Math.min(sourceCenter.Y, gatewayCenter.Y), maxY = Math.max(sourceCenter.Y, gatewayCenter.Y), applicable = [...filterSequence(channels, (channel) => channel > minY && channel < maxY)], channelY = applicable.length === 0 ? (sourceCenter.Y + gatewayCenter.Y) / 2 : sourceCenter.Y < gatewayCenter.Y ? p.MinDouble(applicable, (value) => value) : p.MaxDouble(applicable, (value) => value);
+        const minY = Math.min(sourceCenter.Y, gatewayCenter.Y), maxY = Math.max(sourceCenter.Y, gatewayCenter.Y), applicable = [...filterSequence(channels, function(channel) {
+          return channel > minY && channel < maxY;
+        })], channelY = applicable.length === 0 ? (sourceCenter.Y + gatewayCenter.Y) / 2 : sourceCenter.Y < gatewayCenter.Y ? p.MinDouble(applicable, function(value) {
+          return value;
+        }) : p.MaxDouble(applicable, function(value) {
+          return value;
+        });
         const targetIsRight = gatewayCenter.X > sourceCenter.X, horizontalGap = targetIsRight ? nativeWorkflowNodeLeft(gateway) - nativeWorkflowNodeRight(source2, p) : nativeWorkflowNodeLeft(source2) - nativeWorkflowNodeRight(gateway, p);
         if (horizontalGap <= 0)
           continue;
         const stub = Math.min(36, horizontalGap / 3), sourceStub = targetIsRight ? nativeWorkflowNodeRight(source2, p) + stub : nativeWorkflowNodeLeft(source2) - stub, targetStub = targetIsRight ? nativeWorkflowNodeLeft(gateway) - stub : nativeWorkflowNodeRight(gateway, p) + stub;
         let vertices = [new NativeWorkflowRoutePoint(targetStub, sourceCenter.Y), new NativeWorkflowRoutePoint(targetStub, gatewayCenter.Y)], segments = g.BuildSegments(source2, gateway, vertices);
-        if (anyNativeListSequence(segments, (segment) => anyNativeListSequence(nodes2, (node2) => node2 !== source2 && node2 !== gateway && g.IntersectsNode(segment, node2)))) {
+        if (anyNativeListSequence(segments, function(segment) {
+          return anyNativeListSequence(nodes2, function(node2) {
+            return node2 !== source2 && node2 !== gateway && g.IntersectsNode(segment, node2);
+          });
+        })) {
           vertices = [new NativeWorkflowRoutePoint(sourceStub, sourceCenter.Y), new NativeWorkflowRoutePoint(sourceStub, channelY), new NativeWorkflowRoutePoint(targetStub, channelY), new NativeWorkflowRoutePoint(targetStub, gatewayCenter.Y)];
           segments = g.BuildSegments(source2, gateway, vertices);
-          if (anyNativeListSequence(segments, (segment) => anyNativeListSequence(nodes2, (node2) => node2 !== source2 && node2 !== gateway && g.IntersectsNode(segment, node2))))
+          if (anyNativeListSequence(segments, function(segment) {
+            return anyNativeListSequence(nodes2, function(node2) {
+              return node2 !== source2 && node2 !== gateway && g.IntersectsNode(segment, node2);
+            });
+          }))
             continue;
         }
         setNativeWorkflowLayoutRouteVertices(flow, vertices, p.HashContext);
@@ -1483,10 +1771,18 @@ var NativeWorkflowNodeLayoutGatewayRouting = class {
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-routing-obstacles.js
-var text32 = (value) => value?.getValue(nativeJsonDomTypes.string) ?? null;
-var id7 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("id"))).getValue(nativeJsonDomTypes.string);
-var sourceId3 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
-var targetId3 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+var text32 = function(value) {
+  return value?.getValue(nativeJsonDomTypes.string) ?? null;
+};
+var id7 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("id"))).getValue(nativeJsonDomTypes.string);
+};
+var sourceId3 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var targetId3 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+};
 var NativeWorkflowNodeLayoutObstacleRouting = class {
   Primitives;
   Geometry;
@@ -1501,7 +1797,7 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
     const rows5 = g.BuildAxisBands(nodes2, true), columns = g.BuildAxisBands(nodes2, false), rowChannels = g.BuildClearanceChannels(rows5, 24), columnChannels = g.BuildClearanceChannels(columns, 24);
     const graphTop = p.ArrayGet(rows5, 0).Start, graphBottom = p.ArrayGet(rows5, rows5.length - 1).End, graphLeft = p.ArrayGet(columns, 0).Start, graphRight = p.ArrayGet(columns, columns.length - 1).End;
     const reroutedIds = p.CreateOrdinalStringSet(mapNativeListSequence(flows, id7));
-    const initialRoutes = mapNativeListSequence(p.DistinctByOrdinalString(concatNativeListSequence(flows, fixedObstacleFlows ?? []), id7), (flow) => {
+    const initialRoutes = mapNativeListSequence(p.DistinctByOrdinalString(concatNativeListSequence(flows, fixedObstacleFlows ?? []), id7), function(flow) {
       const flowId = id7(flow), source2 = sourceId3(flow), target6 = targetId3(flow), vertices = g.ReadRouteVertices(flow), sourceRead = nativeListObject(byId).TryGetValue(source2);
       if (!sourceRead.found)
         return null;
@@ -1511,11 +1807,19 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
       const aligned = Math.abs(nativeWorkflowNodeCenterX(sourceRead.value, p) - nativeWorkflowNodeCenterX(targetRead.value, p)) <= 1 || Math.abs(nativeWorkflowNodeCenterY(sourceRead.value, p) - nativeWorkflowNodeCenterY(targetRead.value, p)) <= 1;
       return vertices.length > 0 || !reroutedIds.Contains(flowId) && aligned ? new NativeWorkflowOccupiedRoute(-1, source2, target6, g.BuildSegments(sourceRead.value, targetRead.value, vertices)) : null;
     });
-    const occupied = [...mapNativeListSequence(filterSequence(initialRoutes, (route) => route !== null), (route) => route)];
+    const occupied = [...mapNativeListSequence(filterSequence(initialRoutes, function(route) {
+      return route !== null;
+    }), function(route) {
+      return route;
+    })];
     let exteriorCount = 0;
     for (const flow of p.OrderBy(flows, id7, "ordinal-string")) {
       let hasNodeCollision = function(segments, routeSource, routeTarget) {
-        return anyNativeListSequence(segments, (segment) => anyNativeListSequence(nodes2, (node2) => node2 !== routeSource && node2 !== routeTarget && g.IntersectsNode(segment, node2)));
+        return anyNativeListSequence(segments, function(segment) {
+          return anyNativeListSequence(nodes2, function(node2) {
+            return node2 !== routeSource && node2 !== routeTarget && g.IntersectsNode(segment, node2);
+          });
+        });
       };
       if (g.ReadRouteVertices(flow).length > 0)
         continue;
@@ -1531,7 +1835,11 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
       const elbows = [[new NativeWorkflowRoutePoint(sourceCenter.X, targetCenter.Y)], [new NativeWorkflowRoutePoint(targetCenter.X, sourceCenter.Y)]], columnThenRowBlocked = hasNodeCollision(g.BuildSegments(sourceNode, targetNode, p.ArrayGet(elbows, 0)), sourceNode, targetNode), rowThenColumnBlocked = hasNodeCollision(g.BuildSegments(sourceNode, targetNode, p.ArrayGet(elbows, 1)), sourceNode, targetNode);
       if (!columnThenRowBlocked && !rowThenColumnBlocked)
         continue;
-      const minY = Math.min(sourceCenter.Y, targetCenter.Y), maxY = Math.max(sourceCenter.Y, targetCenter.Y), minX = Math.min(sourceCenter.X, targetCenter.X), maxX = Math.max(sourceCenter.X, targetCenter.X), applicableRows = [...filterSequence(rowChannels, (channel) => channel > minY && channel < maxY)], applicableColumns = [...filterSequence(columnChannels, (channel) => channel > minX && channel < maxX)];
+      const minY = Math.min(sourceCenter.Y, targetCenter.Y), maxY = Math.max(sourceCenter.Y, targetCenter.Y), minX = Math.min(sourceCenter.X, targetCenter.X), maxX = Math.max(sourceCenter.X, targetCenter.X), applicableRows = [...filterSequence(rowChannels, function(channel) {
+        return channel > minY && channel < maxY;
+      })], applicableColumns = [...filterSequence(columnChannels, function(channel) {
+        return channel > minX && channel < maxX;
+      })];
       const candidates2 = [];
       for (const channel of applicableRows)
         candidates2.push({ Vertices: [new NativeWorkflowRoutePoint(sourceCenter.X, channel), new NativeWorkflowRoutePoint(targetCenter.X, channel)], Exterior: false });
@@ -1557,16 +1865,26 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
         const vertices = candidate2.Vertices, exterior = candidate2.Exterior, segments = g.BuildSegments(sourceNode, targetNode, vertices);
         if (hasNodeCollision(segments, sourceNode, targetNode))
           continue;
-        const overlap = p.SumDouble(occupied, (existing) => {
+        const overlap = p.SumDouble(occupied, function(existing) {
           const shares = source2 === existing.SourceId || source2 === existing.TargetId || target6 === existing.SourceId || target6 === existing.TargetId, allowed2 = shares ? 100 : 1;
-          return p.SumDouble(segments, (segment) => p.SumDouble(existing.Segments, (old) => Math.max(0, g.OverlapLength(segment, old) - allowed2)));
+          return p.SumDouble(segments, function(segment) {
+            return p.SumDouble(existing.Segments, function(old) {
+              return Math.max(0, g.OverlapLength(segment, old) - allowed2);
+            });
+          });
         });
-        const crossings = p.SumInt32(occupied, (existing) => {
+        const crossings = p.SumInt32(occupied, function(existing) {
           const shares = source2 === existing.SourceId || source2 === existing.TargetId || target6 === existing.SourceId || target6 === existing.TargetId;
-          return shares ? 0 : p.SumInt32(segments, (segment) => p.Count(existing.Segments, (old) => g.Crosses(segment, old)));
+          return shares ? 0 : p.SumInt32(segments, function(segment) {
+            return p.Count(existing.Segments, function(old) {
+              return g.Crosses(segment, old);
+            });
+          });
         });
         const horizontal = vertices.length === 2 && Math.abs(p.ArrayGet(vertices, 0).Y - p.ArrayGet(vertices, 1).Y) <= 1, vertical2 = vertices.length === 2 && Math.abs(p.ArrayGet(vertices, 0).X - p.ArrayGet(vertices, 1).X) <= 1;
-        const orientationPenalty = horizontal && !columnThenRowBlocked ? 1e4 : vertical2 && !rowThenColumnBlocked ? 1e4 : 0, score = crossings * 1e6 + overlap * 1e4 + (exterior ? 1e8 : 0) + orientationPenalty + segments.length * 100 + p.SumDouble(segments, (segment) => segment.Length);
+        const orientationPenalty = horizontal && !columnThenRowBlocked ? 1e4 : vertical2 && !rowThenColumnBlocked ? 1e4 : 0, score = crossings * 1e6 + overlap * 1e4 + (exterior ? 1e8 : 0) + orientationPenalty + segments.length * 100 + p.SumDouble(segments, function(segment) {
+          return segment.Length;
+        });
         if (score >= scoreSelected)
           continue;
         selected = vertices;
@@ -1586,7 +1904,11 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
     const p = this.Primitives, g = this.Geometry;
     if (nativeListObject(nodes2).length === 0)
       return;
-    const graphLeft = p.MinDouble(nodes2, nativeWorkflowNodeLeft), graphTop = p.MinDouble(nodes2, nativeWorkflowNodeTop), graphRight = p.MaxDouble(nodes2, (node2) => nativeWorkflowNodeRight(node2, p)), graphBottom = p.MaxDouble(nodes2, (node2) => nativeWorkflowNodeBottom(node2, p)), alignedRoutes = [];
+    const graphLeft = p.MinDouble(nodes2, nativeWorkflowNodeLeft), graphTop = p.MinDouble(nodes2, nativeWorkflowNodeTop), graphRight = p.MaxDouble(nodes2, function(node2) {
+      return nativeWorkflowNodeRight(node2, p);
+    }), graphBottom = p.MaxDouble(nodes2, function(node2) {
+      return nativeWorkflowNodeBottom(node2, p);
+    }), alignedRoutes = [];
     for (const flow of nativeListEnumerable(flows)) {
       const source2 = sourceId3(flow), target6 = targetId3(flow), sourceRead = nativeListObject(byId).TryGetValue(source2);
       if (!sourceRead.found)
@@ -1597,28 +1919,60 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
       const sourceNode = sourceRead.value, targetNode = targetRead.value, sourceCenter = g.Center(sourceNode), targetCenter = g.Center(targetNode), vertical2 = Math.abs(sourceCenter.X - targetCenter.X) <= 1, horizontal = Math.abs(sourceCenter.Y - targetCenter.Y) <= 1;
       if (vertical2 === horizontal)
         continue;
-      const direct2 = g.BuildSegments(sourceNode, targetNode, []), blockers = [...filterSequence(nodes2, (node2) => node2 !== sourceNode && node2 !== targetNode && anyNativeListSequence(direct2, (segment) => g.IntersectsNode(segment, node2)))];
+      const direct2 = g.BuildSegments(sourceNode, targetNode, []), blockers = [...filterSequence(nodes2, function(node2) {
+        return node2 !== sourceNode && node2 !== targetNode && anyNativeListSequence(direct2, function(segment) {
+          return g.IntersectsNode(segment, node2);
+        });
+      })];
       alignedRoutes.push(new NativeWorkflowAlignedFlowRoute(flow, source2, target6, sourceNode, targetNode, direct2, blockers, vertical2));
     }
     const fixedSegments = [...concatNativeListSequence(unblockedSegments(), fixedObstacleSegments())], occupied = [];
-    for (const route of p.OrderBy(filterSequence(alignedRoutes, (route2) => route2.Blockers.length > 0), (route2) => id7(route2.Flow), "ordinal-string")) {
+    for (const route of p.OrderBy(filterSequence(alignedRoutes, function(route2) {
+      return route2.Blockers.length > 0;
+    }), function(route2) {
+      return id7(route2.Flow);
+    }, "ordinal-string")) {
       const sourceCenter = g.Center(route.Source), targetCenter = g.Center(route.Target), detours = [route.Source, route.Target, ...route.Blockers];
       let candidates2;
       if (route.Vertical) {
-        const detourLeft = p.MinDouble(detours, nativeWorkflowNodeLeft), detourRight = p.MaxDouble(detours, (node2) => nativeWorkflowNodeRight(node2, p));
-        candidates2 = mapNativeListSequence(p.DistinctDouble([detourLeft - 36, detourRight + 36, graphLeft - 120, graphRight + 120]), (x) => [new NativeWorkflowRoutePoint(x, sourceCenter.Y), new NativeWorkflowRoutePoint(x, targetCenter.Y)]);
+        const detourLeft = p.MinDouble(detours, nativeWorkflowNodeLeft), detourRight = p.MaxDouble(detours, function(node2) {
+          return nativeWorkflowNodeRight(node2, p);
+        });
+        candidates2 = mapNativeListSequence(p.DistinctDouble([detourLeft - 36, detourRight + 36, graphLeft - 120, graphRight + 120]), function(x) {
+          return [new NativeWorkflowRoutePoint(x, sourceCenter.Y), new NativeWorkflowRoutePoint(x, targetCenter.Y)];
+        });
       } else {
-        const detourTop = p.MinDouble(detours, nativeWorkflowNodeTop), detourBottom = p.MaxDouble(detours, (node2) => nativeWorkflowNodeBottom(node2, p));
-        candidates2 = mapNativeListSequence(p.DistinctDouble([detourTop - 36, detourBottom + 36, graphTop - 120, graphBottom + 120]), (y) => [new NativeWorkflowRoutePoint(sourceCenter.X, y), new NativeWorkflowRoutePoint(targetCenter.X, y)]);
+        const detourTop = p.MinDouble(detours, nativeWorkflowNodeTop), detourBottom = p.MaxDouble(detours, function(node2) {
+          return nativeWorkflowNodeBottom(node2, p);
+        });
+        candidates2 = mapNativeListSequence(p.DistinctDouble([detourTop - 36, detourBottom + 36, graphTop - 120, graphBottom + 120]), function(y) {
+          return [new NativeWorkflowRoutePoint(sourceCenter.X, y), new NativeWorkflowRoutePoint(targetCenter.X, y)];
+        });
       }
       let selected = null, selectedSegments = null, scoreSelected = Number.POSITIVE_INFINITY;
       for (const vertices of candidates2) {
         const segments = g.BuildSegments(route.Source, route.Target, vertices);
-        if (anyNativeListSequence(segments, (segment) => anyNativeListSequence(nodes2, (node2) => node2 !== route.Source && node2 !== route.Target && g.IntersectsNode(segment, node2))))
+        if (anyNativeListSequence(segments, function(segment) {
+          return anyNativeListSequence(nodes2, function(node2) {
+            return node2 !== route.Source && node2 !== route.Target && g.IntersectsNode(segment, node2);
+          });
+        }))
           continue;
-        let conflicts = p.SumInt32(fixedSegments, (fixedSegment) => p.Count(segments, (segment) => g.Crosses(segment, fixedSegment) || g.OverlapLength(segment, fixedSegment) > 1));
-        conflicts = p.AddInt32Unchecked(conflicts, p.SumInt32(occupied, (existing) => p.SumInt32(segments, (segment) => p.Count(existing.Segments, (old) => g.Crosses(segment, old) || g.OverlapLength(segment, old) > 1))));
-        const score = conflicts * 1e6 + p.SumDouble(segments, (segment) => segment.Length);
+        let conflicts = p.SumInt32(fixedSegments, function(fixedSegment) {
+          return p.Count(segments, function(segment) {
+            return g.Crosses(segment, fixedSegment) || g.OverlapLength(segment, fixedSegment) > 1;
+          });
+        });
+        conflicts = p.AddInt32Unchecked(conflicts, p.SumInt32(occupied, function(existing) {
+          return p.SumInt32(segments, function(segment) {
+            return p.Count(existing.Segments, function(old) {
+              return g.Crosses(segment, old) || g.OverlapLength(segment, old) > 1;
+            });
+          });
+        }));
+        const score = conflicts * 1e6 + p.SumDouble(segments, function(segment) {
+          return segment.Length;
+        });
         if (score >= scoreSelected)
           continue;
         selected = vertices;
@@ -1631,7 +1985,9 @@ var NativeWorkflowNodeLayoutObstacleRouting = class {
       occupied.push(new NativeWorkflowOccupiedRoute(-1, route.SourceId, route.TargetId, selectedSegments));
     }
     function* unblockedSegments() {
-      for (const route of filterSequence(alignedRoutes, (route2) => route2.Blockers.length === 0))
+      for (const route of filterSequence(alignedRoutes, function(route2) {
+        return route2.Blockers.length === 0;
+      }))
         yield* route.DirectSegments;
     }
     function* fixedObstacleSegments() {
@@ -1656,12 +2012,18 @@ var nativeTableMergedRegionJsonType = {
   kind: "object",
   name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.TableAddMergedRegionsTool+MergedRegion",
   constructorParameters: true,
-  members: [...["StartRow", "StartColumn", "EndRow", "EndColumn"].map((name) => ({ name, type: { kind: "int32" } })), { name: "Text", type: { kind: "string" } }]
+  members: [...["StartRow", "StartColumn", "EndRow", "EndColumn"].map(function(name) {
+    return { name, type: { kind: "int32" } };
+  }), { name: "Text", type: { kind: "string" } }]
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-routing-reverse.js
-var sourceId4 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
-var targetId4 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+var sourceId4 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var targetId4 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+};
 var NativeWorkflowNodeLayoutReverseRouting = class {
   Primitives;
   Geometry;
@@ -1674,13 +2036,41 @@ var NativeWorkflowNodeLayoutReverseRouting = class {
     for (const orientation of p.GetAlignedRouteOrientations())
       routeOrientation(orientation);
     function routeOrientation(orientation) {
-      const horizontal = orientation === NativeWorkflowAlignedRouteOrientation.Horizontal, graphLaneMin = horizontal ? p.MinDouble(nodes2, nativeWorkflowNodeTop) : p.MinDouble(nodes2, nativeWorkflowNodeLeft), graphLaneMax = horizontal ? p.MaxDouble(nodes2, (node2) => nativeWorkflowNodeBottom(node2, p)) : p.MaxDouble(nodes2, (node2) => nativeWorkflowNodeRight(node2, p)), occupied = [];
-      const laneCenter = (node2) => horizontal ? nativeWorkflowNodeCenterY(node2, p) : nativeWorkflowNodeCenterX(node2, p), primaryCenter = (node2) => horizontal ? nativeWorkflowNodeCenterX(node2, p) : nativeWorkflowNodeCenterY(node2, p), laneStart = (node2) => horizontal ? nativeWorkflowNodeTop(node2) : nativeWorkflowNodeLeft(node2), laneEnd = (node2) => horizontal ? nativeWorkflowNodeBottom(node2, p) : nativeWorkflowNodeRight(node2, p), primaryStart = (node2) => horizontal ? nativeWorkflowNodeLeft(node2) : nativeWorkflowNodeTop(node2), primaryEnd = (node2) => horizontal ? nativeWorkflowNodeRight(node2, p) : nativeWorkflowNodeBottom(node2, p), laneOf = (node2) => p.RoundDoubleToInt32(laneCenter(node2) / 1), laneOfId = (identity2) => laneOf(nativeListObject(byId).Get(identity2));
-      const forward = filterSequence(flows, (flow) => {
+      const horizontal = orientation === NativeWorkflowAlignedRouteOrientation.Horizontal, graphLaneMin = horizontal ? p.MinDouble(nodes2, nativeWorkflowNodeTop) : p.MinDouble(nodes2, nativeWorkflowNodeLeft), graphLaneMax = horizontal ? p.MaxDouble(nodes2, function(node2) {
+        return nativeWorkflowNodeBottom(node2, p);
+      }) : p.MaxDouble(nodes2, function(node2) {
+        return nativeWorkflowNodeRight(node2, p);
+      }), occupied = [];
+      const laneCenter = function(node2) {
+        return horizontal ? nativeWorkflowNodeCenterY(node2, p) : nativeWorkflowNodeCenterX(node2, p);
+      }, primaryCenter = function(node2) {
+        return horizontal ? nativeWorkflowNodeCenterX(node2, p) : nativeWorkflowNodeCenterY(node2, p);
+      }, laneStart = function(node2) {
+        return horizontal ? nativeWorkflowNodeTop(node2) : nativeWorkflowNodeLeft(node2);
+      }, laneEnd = function(node2) {
+        return horizontal ? nativeWorkflowNodeBottom(node2, p) : nativeWorkflowNodeRight(node2, p);
+      }, primaryStart = function(node2) {
+        return horizontal ? nativeWorkflowNodeLeft(node2) : nativeWorkflowNodeTop(node2);
+      }, primaryEnd = function(node2) {
+        return horizontal ? nativeWorkflowNodeRight(node2, p) : nativeWorkflowNodeBottom(node2, p);
+      }, laneOf = function(node2) {
+        return p.RoundDoubleToInt32(laneCenter(node2) / 1);
+      }, laneOfId = function(identity2) {
+        return laneOf(nativeListObject(byId).Get(identity2));
+      };
+      const forward = filterSequence(flows, function(flow) {
         const source2 = sourceId4(flow), target6 = targetId4(flow);
         return nativeListObject(byId).ContainsKey(source2) && byId.ContainsKey(target6) && laneOfId(source2) === laneOfId(target6) && nativeListObject(levels).Get(target6) > levels.Get(source2) && Math.abs(primaryCenter(byId.Get(target6)) - primaryCenter(byId.Get(source2))) > 1;
       });
-      const directions = p.ToInt32Dictionary(p.GroupByInt32(forward, (flow) => laneOfId(sourceId4(flow))), (group2) => group2.Key, (group2) => p.SignDouble(p.SumDouble(group2, (flow) => primaryCenter(nativeListObject(byId).Get(targetId4(flow))) - primaryCenter(nativeListObject(byId).Get(sourceId4(flow))))), p.Types.Int32);
+      const directions = p.ToInt32Dictionary(p.GroupByInt32(forward, function(flow) {
+        return laneOfId(sourceId4(flow));
+      }), function(group2) {
+        return group2.Key;
+      }, function(group2) {
+        return p.SignDouble(p.SumDouble(group2, function(flow) {
+          return primaryCenter(nativeListObject(byId).Get(targetId4(flow))) - primaryCenter(nativeListObject(byId).Get(sourceId4(flow)));
+        }));
+      }, p.Types.Int32);
       function mainDirection(source2, target6) {
         const lane = laneOfId(source2), read2 = directions.TryGetValue(lane);
         if (read2.found && read2.value !== 0)
@@ -1688,8 +2078,10 @@ var NativeWorkflowNodeLayoutReverseRouting = class {
         const levelDelta = p.SubtractInt32Unchecked(nativeListObject(levels).Get(target6), levels.Get(source2)), primaryDelta = primaryCenter(nativeListObject(byId).Get(target6)) - primaryCenter(byId.Get(source2));
         return levelDelta === 0 ? 0 : p.SignDouble(primaryDelta * levelDelta);
       }
-      const reverse = filterSequence(flows, (flow) => {
-        const source2 = sourceId4(flow), target6 = targetId4(flow), terminalRetry = nativeListObject(retryTargets).GetValueOrDefault(source2) === target6, reciprocal = terminalRetry && anyNativeListSequence(flows, (candidate2) => sourceId4(candidate2) === target6 && targetId4(candidate2) === source2);
+      const reverse = filterSequence(flows, function(flow) {
+        const source2 = sourceId4(flow), target6 = targetId4(flow), terminalRetry = nativeListObject(retryTargets).GetValueOrDefault(source2) === target6, reciprocal = terminalRetry && anyNativeListSequence(flows, function(candidate2) {
+          return sourceId4(candidate2) === target6 && targetId4(candidate2) === source2;
+        });
         if (!nativeListObject(byId).ContainsKey(source2) || !byId.ContainsKey(target6) || terminalRetry && !reciprocal || laneOfId(source2) !== laneOfId(target6))
           return false;
         const sourceNode = byId.Get(source2), targetNode = byId.Get(target6);
@@ -1698,29 +2090,67 @@ var NativeWorkflowNodeLayoutReverseRouting = class {
         const direction = primaryCenter(targetNode) - primaryCenter(sourceNode), main = mainDirection(source2, target6);
         return main !== 0 && direction * main < 0;
       });
-      const reverseFlows = [...p.ThenBy(p.ThenBy(p.ThenBy(p.OrderBy(reverse, (flow) => laneOfId(sourceId4(flow)), "int32"), (flow) => primaryStart(nativeListObject(byId).Get(sourceId4(flow))), "double"), (flow) => primaryStart(nativeListObject(byId).Get(targetId4(flow))), "double"), (flow) => nativeWorkflowLayoutAliasOf(context3, flow), "ordinal-string")], reverseSet = p.CreateObjectSet(reverseFlows), reserved = [...reservedSegments()];
-      for (const laneFlows of p.GroupByInt32(reverseFlows, (flow) => laneOfId(sourceId4(flow)))) {
+      const reverseFlows = [...p.ThenBy(p.ThenBy(p.ThenBy(p.OrderBy(reverse, function(flow) {
+        return laneOfId(sourceId4(flow));
+      }, "int32"), function(flow) {
+        return primaryStart(nativeListObject(byId).Get(sourceId4(flow)));
+      }, "double"), function(flow) {
+        return primaryStart(nativeListObject(byId).Get(targetId4(flow)));
+      }, "double"), function(flow) {
+        return nativeWorkflowLayoutAliasOf(context3, flow);
+      }, "ordinal-string")], reverseSet = p.CreateObjectSet(reverseFlows), reserved = [...reservedSegments()];
+      for (const laneFlows of p.GroupByInt32(reverseFlows, function(flow) {
+        return laneOfId(sourceId4(flow));
+      })) {
         let availableSideClearance = function(positive2, first, second, currentMin, currentMax) {
-          const min = Math.min(first, second), max = Math.max(first, second), distances = [...filterSequence(mapDistances(), (distance) => distance >= -1)];
-          return distances.length === 0 ? graphLaneMax - graphLaneMin + 36 : p.MinDouble(distances, (value) => value);
+          const min = Math.min(first, second), max = Math.max(first, second), distances = [...filterSequence(mapDistances(), function(distance) {
+            return distance >= -1;
+          })];
+          return distances.length === 0 ? graphLaneMax - graphLaneMin + 36 : p.MinDouble(distances, function(value) {
+            return value;
+          });
           function* mapDistances() {
-            for (const node2 of filterSequence(nodes2, (node3) => primaryEnd(node3) >= min && primaryStart(node3) <= max))
+            for (const node2 of filterSequence(nodes2, function(node3) {
+              return primaryEnd(node3) >= min && primaryStart(node3) <= max;
+            }))
               yield positive2 ? laneStart(node2) - currentMax : currentMin - laneEnd(node2);
           }
         };
-        const laneNodes = [...filterSequence(nodes2, (node2) => laneOf(node2) === laneFlows.Key)], laneMin = p.MinDouble(laneNodes, laneStart), laneMax = p.MaxDouble(laneNodes, laneEnd), ordered = [...laneFlows];
+        const laneNodes = [...filterSequence(nodes2, function(node2) {
+          return laneOf(node2) === laneFlows.Key;
+        })], laneMin = p.MinDouble(laneNodes, laneStart), laneMax = p.MaxDouble(laneNodes, laneEnd), ordered = [...laneFlows];
         for (let flowIndex = 0; flowIndex < ordered.length; flowIndex++) {
           const flow = p.ArrayGet(ordered, flowIndex), source2 = sourceId4(flow), target6 = targetId4(flow), sourceNode = nativeListObject(byId).Get(source2), targetNode = byId.Get(target6), sourceCenter = g.Center(sourceNode), targetCenter = g.Center(targetNode);
           let selected = null, selectedSegments = null, selectedClearance = Number.NEGATIVE_INFINITY, selectedLength = Number.POSITIVE_INFINITY;
           for (let attempt = 0; attempt < p.AddInt32Unchecked(ordered.length, 6); attempt++) {
             const slot = p.AddInt32Unchecked(flowIndex, p.MultiplyInt32Unchecked(p.DivideInt32(attempt, 2), ordered.length)), positive2 = attempt % 2 === 0, channel = positive2 ? laneMax + 36 + slot * 36 : laneMin - 36 - slot * 36, vertices = horizontal ? [new NativeWorkflowRoutePoint(sourceCenter.X, channel), new NativeWorkflowRoutePoint(targetCenter.X, channel)] : [new NativeWorkflowRoutePoint(channel, sourceCenter.Y), new NativeWorkflowRoutePoint(channel, targetCenter.Y)], segments = g.BuildSegments(sourceNode, targetNode, vertices);
-            if (anyNativeListSequence(segments, (segment) => anyNativeListSequence(nodes2, (node2) => node2 !== sourceNode && node2 !== targetNode && g.IntersectsNode(segment, node2))))
+            if (anyNativeListSequence(segments, function(segment) {
+              return anyNativeListSequence(nodes2, function(node2) {
+                return node2 !== sourceNode && node2 !== targetNode && g.IntersectsNode(segment, node2);
+              });
+            }))
               continue;
-            if (anyNativeListSequence(occupied, (existing) => anyNativeListSequence(segments, (segment) => anyNativeListSequence(existing.Segments, (old) => g.OverlapLength(segment, old) > (source2 === existing.SourceId || source2 === existing.TargetId || target6 === existing.SourceId || target6 === existing.TargetId ? 100 : 0)))))
+            if (anyNativeListSequence(occupied, function(existing) {
+              return anyNativeListSequence(segments, function(segment) {
+                return anyNativeListSequence(existing.Segments, function(old) {
+                  return g.OverlapLength(segment, old) > (source2 === existing.SourceId || source2 === existing.TargetId || target6 === existing.SourceId || target6 === existing.TargetId ? 100 : 0);
+                });
+              });
+            }))
               continue;
-            if (anyNativeListSequence(segments, (segment) => anyNativeListSequence(reserved, (old) => g.Crosses(segment, old) || g.OverlapLength(segment, old) > 1)))
+            if (anyNativeListSequence(segments, function(segment) {
+              return anyNativeListSequence(reserved, function(old) {
+                return g.Crosses(segment, old) || g.OverlapLength(segment, old) > 1;
+              });
+            }))
               continue;
-            const routeMin = p.MinDouble(segments, (segment) => horizontal ? segment.MinX : segment.MinY), routeMax = p.MaxDouble(segments, (segment) => horizontal ? segment.MaxX : segment.MaxY), clearance = availableSideClearance(positive2, routeMin, routeMax, laneMin, laneMax), length2 = p.SumDouble(segments, (segment) => segment.Length), more = clearance > selectedClearance + 1, shorter = Math.abs(clearance - selectedClearance) <= 1 && length2 < selectedLength;
+            const routeMin = p.MinDouble(segments, function(segment) {
+              return horizontal ? segment.MinX : segment.MinY;
+            }), routeMax = p.MaxDouble(segments, function(segment) {
+              return horizontal ? segment.MaxX : segment.MaxY;
+            }), clearance = availableSideClearance(positive2, routeMin, routeMax, laneMin, laneMax), length2 = p.SumDouble(segments, function(segment) {
+              return segment.Length;
+            }), more = clearance > selectedClearance + 1, shorter = Math.abs(clearance - selectedClearance) <= 1 && length2 < selectedLength;
             if (!more && !shorter)
               continue;
             selected = vertices;
@@ -1738,7 +2168,9 @@ var NativeWorkflowNodeLayoutReverseRouting = class {
         }
       }
       function* reservedSegments() {
-        for (const flow of filterSequence(flows, (flow2) => !reverseSet.Contains(flow2))) {
+        for (const flow of filterSequence(flows, function(flow2) {
+          return !reverseSet.Contains(flow2);
+        })) {
           const source2 = sourceId4(flow), target6 = targetId4(flow), sourceRead = nativeListObject(byId).TryGetValue(source2);
           if (!sourceRead.found)
             continue;
@@ -1753,7 +2185,9 @@ var NativeWorkflowNodeLayoutReverseRouting = class {
           const sourceCenter = g.Center(sourceNode), targetCenter = g.Center(targetNode), aligned = Math.abs(sourceCenter.X - targetCenter.X) <= 1 || Math.abs(sourceCenter.Y - targetCenter.Y) <= 1;
           if (!aligned)
             continue;
-          const segment = new NativeWorkflowRouteSegment(g.BoundaryAnchor(sourceNode, targetCenter), g.BoundaryAnchor(targetNode, sourceCenter)), blocked = anyNativeListSequence(nodes2, (node2) => node2 !== sourceNode && node2 !== targetNode && g.IntersectsNode(segment, node2));
+          const segment = new NativeWorkflowRouteSegment(g.BoundaryAnchor(sourceNode, targetCenter), g.BoundaryAnchor(targetNode, sourceCenter)), blocked = anyNativeListSequence(nodes2, function(node2) {
+            return node2 !== sourceNode && node2 !== targetNode && g.IntersectsNode(segment, node2);
+          });
           if (blocked || segment.Length <= 1)
             continue;
           yield segment;
@@ -1764,10 +2198,18 @@ var NativeWorkflowNodeLayoutReverseRouting = class {
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-rejection.js
-var text33 = (node2) => node2?.getValue(nativeJsonDomTypes.string) ?? null;
-var id8 = (node2) => nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
-var sourceId5 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
-var targetId5 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+var text33 = function(node2) {
+  return node2?.getValue(nativeJsonDomTypes.string) ?? null;
+};
+var id8 = function(node2) {
+  return nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var sourceId5 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var targetId5 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+};
 var NativeWorkflowNodeLayoutRejection = class {
   Primitives;
   Geometry;
@@ -1778,21 +2220,38 @@ var NativeWorkflowNodeLayoutRejection = class {
     this.Topology = new NativeWorkflowNodeLayoutFlowTopology(Primitives, outcomes);
   }
   GetRejectEndGroups(flows, byId, context3) {
-    const p = this.Primitives, sources2 = [...p.ThenBy(p.ThenBy(p.OrderBy(p.DistinctByOrdinalString(mapNativeListSequence(filterSequence(flows, (flow) => this.Topology.IsRejectEndFlow(flow, byId)), (flow) => nativeListObject(byId).Get(sourceId5(flow))), id8), nativeWorkflowNodeTop, "double"), nativeWorkflowNodeLeft, "double"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")], rows5 = [];
+    var _this = this;
+    const p = this.Primitives, sources2 = [...p.ThenBy(p.ThenBy(p.OrderBy(p.DistinctByOrdinalString(mapNativeListSequence(filterSequence(flows, function(flow) {
+      return _this.Topology.IsRejectEndFlow(flow, byId);
+    }), function(flow) {
+      return nativeListObject(byId).Get(sourceId5(flow));
+    }), id8), nativeWorkflowNodeTop, "double"), nativeWorkflowNodeLeft, "double"), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string")], rows5 = [];
     for (const source2 of sources2) {
       const sourceTop = nativeWorkflowNodeTop(source2);
-      let row = p.FirstOrDefault(rows5, null, (candidate2) => Math.abs(p.AverageDouble(candidate2, nativeWorkflowNodeTop) - sourceTop) <= 60);
+      let row = p.FirstOrDefault(rows5, null, function(candidate2) {
+        return Math.abs(p.AverageDouble(candidate2, nativeWorkflowNodeTop) - sourceTop) <= 60;
+      });
       if (row === null) {
         row = [];
         rows5.push(row);
       }
       row.push(source2);
     }
-    const groups = [], layoutNodes = [...p.DistinctByOrdinalString(filterSequence(nativeListObject(byId).Values, (node2) => readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent"), id8)];
-    for (const row of p.OrderBy(rows5, (value) => p.AverageDouble(value, nativeWorkflowNodeTop), "double")) {
-      const ordered = [...p.ThenBy(p.OrderBy(row, nativeWorkflowNodeLeft, "double"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")], current = [];
+    const groups = [], layoutNodes = [...p.DistinctByOrdinalString(filterSequence(nativeListObject(byId).Values, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent";
+    }), id8)];
+    for (const row of p.OrderBy(rows5, function(value) {
+      return p.AverageDouble(value, nativeWorkflowNodeTop);
+    }, "double")) {
+      const ordered = [...p.ThenBy(p.OrderBy(row, nativeWorkflowNodeLeft, "double"), function(node2) {
+        return nativeWorkflowLayoutAliasOf(context3, node2);
+      }, "ordinal-string")], current = [];
       for (const source2 of ordered) {
-        const crossesColumns = anyNativeListSequence(current, (old) => this.CountInterveningOccupiedColumns(old, source2, layoutNodes) >= 2);
+        const crossesColumns = anyNativeListSequence(current, function(old) {
+          return _this.CountInterveningOccupiedColumns(old, source2, layoutNodes) >= 2;
+        });
         if (current.length === 3 || crossesColumns) {
           groups.push([...current]);
           current.length = 0;
@@ -1806,14 +2265,18 @@ var NativeWorkflowNodeLayoutRejection = class {
   }
   CountInterveningOccupiedColumns(first, second, nodes2) {
     const p = this.Primitives, tolerance = nativeWorkflowDefaultNodeWidth / 2, firstId = id8(first), secondId = id8(second), firstCenter = nativeWorkflowNodeCenterX(first, p), secondCenter = nativeWorkflowNodeCenterX(second, p), min = Math.min(firstCenter, secondCenter), max = Math.max(firstCenter, secondCenter);
-    const filtered = filterSequence(nodes2, (node2) => {
+    const filtered = filterSequence(nodes2, function(node2) {
       const identity2 = id8(node2);
       if (identity2 === firstId || identity2 === secondId || readNativeWorkflowNodeStencil(node2) === "SequenceFlow")
         return false;
       const center = nativeWorkflowNodeCenterX(node2, p);
       return center > min && center < max;
     });
-    const centers = [...p.OrderBy(mapNativeListSequence(filtered, (node2) => nativeWorkflowNodeCenterX(node2, p)), (value) => value, "double")];
+    const centers = [...p.OrderBy(mapNativeListSequence(filtered, function(node2) {
+      return nativeWorkflowNodeCenterX(node2, p);
+    }), function(value) {
+      return value;
+    }, "double")];
     let count2 = 0, current = null;
     for (const center of centers) {
       if (current !== null && center - current <= tolerance)
@@ -1827,11 +2290,17 @@ var NativeWorkflowNodeLayoutRejection = class {
     const p = this.Primitives;
     if (nativeListObject(sourceNodes).length === 0)
       throw new NativeChildRuntimeError("ArgumentException", "At least one rejection source is required. (Parameter 'sourceNodes')", null, "sourceNodes");
-    const centers = [...p.OrderBy(mapNativeListSequence(sourceNodes, (node2) => nativeWorkflowNodeCenterX(node2, p)), (value) => value, "double")], middle = p.DivideInt32(centers.length, 2), anchor2 = centers.length % 2 === 1 ? p.ArrayGet(centers, middle) : (p.ArrayGet(centers, middle - 1) + p.ArrayGet(centers, middle)) / 2;
+    const centers = [...p.OrderBy(mapNativeListSequence(sourceNodes, function(node2) {
+      return nativeWorkflowNodeCenterX(node2, p);
+    }), function(value) {
+      return value;
+    }, "double")], middle = p.DivideInt32(centers.length, 2), anchor2 = centers.length % 2 === 1 ? p.ArrayGet(centers, middle) : (p.ArrayGet(centers, middle - 1) + p.ArrayGet(centers, middle)) / 2;
     return anchor2 - nativeWorkflowNodeWidth(rejectEnd, p) / 2;
   }
   FindAvailableRejectEndPosition(rejectEnd, preferredX, preferredY, sideY, groupLeft, groupRight, nodes2, placed, sources2, preferSide, compareOpenRight, allowBlockedSide, preferredDirection) {
-    const p = this.Primitives, g = this.Geometry, occupied = [...concatNativeListSequence(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent"), placed)], rejectWidth = nativeWorkflowNodeWidth(rejectEnd, p);
+    const p = this.Primitives, g = this.Geometry, occupied = [...concatNativeListSequence(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent";
+    }), placed)], rejectWidth = nativeWorkflowNodeWidth(rejectEnd, p);
     if (!preferSide && compareOpenRight) {
       const sourceCenterX = (groupLeft + groupRight) / 2, sourceCenterY = sideY + nativeWorkflowNodeHeight(rejectEnd, p) / 2, candidates2 = [];
       for (let offset = 0; offset <= occupied.length; offset++) {
@@ -1841,8 +2310,18 @@ var NativeWorkflowNodeLayoutRejection = class {
       }
       for (let offset = 0; offset <= occupied.length; offset++)
         candidates2.push({ X: groupRight + 110 + offset * 350, Y: sideY, Priority: 0 });
-      const safe2 = filterSequence(candidates2, (candidate2) => available(candidate2.X, candidate2.Y) && safeDirect(candidate2.X, candidate2.Y));
-      const ordered = p.ThenBy(p.ThenBy(p.ThenBy(p.OrderBy(safe2, (candidate2) => Math.abs(candidate2.X + rejectWidth / 2 - sourceCenterX) + 2 * Math.abs(candidate2.Y + nativeWorkflowNodeHeight(rejectEnd, p) / 2 - sourceCenterY), "double"), (candidate2) => candidate2.Priority, "int32"), (candidate2) => candidate2.X, "double"), (candidate2) => candidate2.Y, "double");
+      const safe2 = filterSequence(candidates2, function(candidate2) {
+        return available(candidate2.X, candidate2.Y) && safeDirect(candidate2.X, candidate2.Y);
+      });
+      const ordered = p.ThenBy(p.ThenBy(p.ThenBy(p.OrderBy(safe2, function(candidate2) {
+        return Math.abs(candidate2.X + rejectWidth / 2 - sourceCenterX) + 2 * Math.abs(candidate2.Y + nativeWorkflowNodeHeight(rejectEnd, p) / 2 - sourceCenterY);
+      }, "double"), function(candidate2) {
+        return candidate2.Priority;
+      }, "int32"), function(candidate2) {
+        return candidate2.X;
+      }, "double"), function(candidate2) {
+        return candidate2.Y;
+      }, "double");
       for (const selected of p.Take(ordered, 1))
         return [selected.X, selected.Y];
     }
@@ -1909,7 +2388,7 @@ var NativeWorkflowNodeLayoutRejection = class {
     return [groupRight + 110 + (occupied.length + 1) * 350, sideY];
     function available(candidateX, candidateY) {
       const candidateRight = candidateX + rejectWidth, candidateBottom = candidateY + nativeWorkflowNodeHeight(rejectEnd, p);
-      return allNativeListSequence(occupied, (node2) => {
+      return allNativeListSequence(occupied, function(node2) {
         const nodeWidth = node2.get("size")?.get("width")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeWidth(node2, p), nodeHeight = node2.get("size")?.get("height")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeHeight(node2, p), nodeLeft = nativeWorkflowNodeLeft(node2), nodeTop = nativeWorkflowNodeTop(node2);
         return candidateRight + 20 <= nodeLeft || candidateX >= nodeLeft + nodeWidth + 20 || candidateBottom + 20 <= nodeTop || candidateY >= nodeTop + nodeHeight + 20;
       });
@@ -1922,22 +2401,52 @@ var NativeWorkflowNodeLayoutRejection = class {
       position.set("y", NativeJsonDomValue.create(candidateY, nativeJsonDomTypes.double, void 0, p.HashContext));
       candidate2.set("position", position);
       const segments = g.BuildSegments(source2, candidate2, []);
-      return allNativeListSequence(segments, (segment) => allNativeListSequence(occupied, (node2) => node2 === source2 || !g.IntersectsNode(segment, node2)));
+      return allNativeListSequence(segments, function(segment) {
+        return allNativeListSequence(occupied, function(node2) {
+          return node2 === source2 || !g.IntersectsNode(segment, node2);
+        });
+      });
     }
   }
   ArrangeRejectEnds(nodes2, flows, byId, context3, groups, visualRows) {
-    const p = this.Primitives, g = this.Geometry, topology = this.Topology, rejectionFlows = [...filterSequence(flows, (flow) => topology.IsRejectEndFlow(flow, byId))];
-    const rawRoutes = mapNativeListSequence(p.GroupByString(rejectionFlows, sourceId5, "ordinal"), (group2) => ({ Source: nativeListObject(byId).Get(group2.Key), Flows: [...p.OrderBy(group2, (flow) => nativeWorkflowLayoutAliasOf(context3, flow), "ordinal-string")] }));
-    const approvals = [...p.ThenBy(p.ThenBy(p.OrderBy(rawRoutes, (route) => nativeWorkflowNodeTop(route.Source), "double"), (route) => nativeWorkflowNodeLeft(route.Source), "double"), (route) => nativeWorkflowLayoutAliasOf(context3, route.Source), "ordinal-string")];
+    const p = this.Primitives, g = this.Geometry, topology = this.Topology, rejectionFlows = [...filterSequence(flows, function(flow) {
+      return topology.IsRejectEndFlow(flow, byId);
+    })];
+    const rawRoutes = mapNativeListSequence(p.GroupByString(rejectionFlows, sourceId5, "ordinal"), function(group2) {
+      return { Source: nativeListObject(byId).Get(group2.Key), Flows: [...p.OrderBy(group2, function(flow) {
+        return nativeWorkflowLayoutAliasOf(context3, flow);
+      }, "ordinal-string")] };
+    });
+    const approvals = [...p.ThenBy(p.ThenBy(p.OrderBy(rawRoutes, function(route) {
+      return nativeWorkflowNodeTop(route.Source);
+    }, "double"), function(route) {
+      return nativeWorkflowNodeLeft(route.Source);
+    }, "double"), function(route) {
+      return nativeWorkflowLayoutAliasOf(context3, route.Source);
+    }, "ordinal-string")];
     if (approvals.length === 0)
       return p.CreateOrdinalStringSet();
-    const ends = [...p.OrderBy(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "EndRejectEvent"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")], required3 = p.ReadOnlyListCount(groups);
+    const ends = [...p.OrderBy(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "EndRejectEvent";
+    }), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string")], required3 = p.ReadOnlyListCount(groups);
     if (ends.length < required3)
       throw new NativeChildRuntimeError("InvalidOperationException", "Rejection layout does not have enough EndRejectEvent nodes.");
-    const unused = p.CreateOrdinalStringSet(mapNativeListSequence(ends, id8)), placed = [], placedRows = p.CreateNodeDictionary(p.Types.Int32), channelIds = p.CreateOrdinalStringSet(), ordinary = [...filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent")], ordinaryRight = p.MaxDouble(ordinary, (node2) => nativeWorkflowNodeRight(node2, p));
+    const unused = p.CreateOrdinalStringSet(mapNativeListSequence(ends, id8)), placed = [], placedRows = p.CreateNodeDictionary(p.Types.Int32), channelIds = p.CreateOrdinalStringSet(), ordinary = [...filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent";
+    })], ordinaryRight = p.MaxDouble(ordinary, function(node2) {
+      return nativeWorkflowNodeRight(node2, p);
+    });
     for (let groupIndex = 0; groupIndex < required3; groupIndex++) {
-      const sourceIds = p.CreateOrdinalStringSet(mapNativeListSequence(p.ReadOnlyListGet(groups, groupIndex), id8)), group2 = [...filterSequence(approvals, (route) => sourceIds.Contains(id8(route.Source)))], oldTargets = mapNativeListSequence(flattenRoutes(group2), targetId5);
-      const firstTarget = p.FirstOrDefault(oldTargets, null, (identity2) => unused.Contains(identity2)), endId = firstTarget ?? p.First(mapNativeListSequence(ends, id8), (identity2) => unused.Contains(identity2));
+      const sourceIds = p.CreateOrdinalStringSet(mapNativeListSequence(p.ReadOnlyListGet(groups, groupIndex), id8)), group2 = [...filterSequence(approvals, function(route) {
+        return sourceIds.Contains(id8(route.Source));
+      })], oldTargets = mapNativeListSequence(flattenRoutes(group2), targetId5);
+      const firstTarget = p.FirstOrDefault(oldTargets, null, function(identity2) {
+        return unused.Contains(identity2);
+      }), endId = firstTarget ?? p.First(mapNativeListSequence(ends, id8), function(identity2) {
+        return unused.Contains(identity2);
+      });
       unused.Remove(endId);
       const end = nativeListObject(byId).Get(endId);
       for (const flow of flattenRoutes(group2)) {
@@ -1949,16 +2458,40 @@ var NativeWorkflowNodeLayoutRejection = class {
         addNativeWorkflowGraphReference(nativeListObject(end.get("incoming")).asArray(), flowId, p.HashContext);
         flow.set("target", createNativeWorkflowGraphReference(endId, p.HashContext));
       }
-      const groupLeft = p.MinDouble(group2, (route) => nativeWorkflowNodeLeft(route.Source)), groupRight = p.MaxDouble(group2, (route) => nativeWorkflowNodeRight(route.Source, p)), rowTop = p.MinDouble(group2, (route) => nativeWorkflowNodeTop(route.Source)), firstRowTop = p.MinDouble(approvals, (route) => nativeWorkflowNodeTop(route.Source));
-      const targets = filterSequence(mapNativeListSequence(outgoingForGroup(group2), (flow) => text33(nativeListObject(flow).get("target")?.get("id") ?? null)), (identity2) => {
+      const groupLeft = p.MinDouble(group2, function(route) {
+        return nativeWorkflowNodeLeft(route.Source);
+      }), groupRight = p.MaxDouble(group2, function(route) {
+        return nativeWorkflowNodeRight(route.Source, p);
+      }), rowTop = p.MinDouble(group2, function(route) {
+        return nativeWorkflowNodeTop(route.Source);
+      }), firstRowTop = p.MinDouble(approvals, function(route) {
+        return nativeWorkflowNodeTop(route.Source);
+      });
+      const targets = filterSequence(mapNativeListSequence(outgoingForGroup(group2), function(flow) {
+        return text33(nativeListObject(flow).get("target")?.get("id") ?? null);
+      }), function(identity2) {
         if (identity2 === null)
           return false;
         const read2 = nativeListObject(byId).TryGetValue(identity2);
         return read2.found && readNativeWorkflowNodeStencil(read2.value) !== "EndRejectEvent";
       });
-      const offsets = mapNativeListSequence(mapNativeListSequence(targets, (identity2) => nativeListObject(byId).Get(identity2)), (target6) => nativeWorkflowNodeCenterY(target6, p) - (rowTop + p.AverageDouble(group2, (route) => nativeWorkflowNodeHeight(route.Source, p)) / 2)), crossDirection = p.SumDouble(filterSequence(offsets, (offset) => Math.abs(offset) > 60), (value) => value);
-      const above = crossDirection > 0 || Math.abs(crossDirection) <= 1 && Math.abs(rowTop - firstRowTop) <= 60, preferredX = this.PreferredSharedRejectEndX([...mapNativeListSequence(group2, (route) => route.Source)], end), preferredY = above ? rowTop - 125 : rowTop + 135, sideY = p.AverageDouble(group2, (route) => nativeWorkflowNodeCenterY(route.Source, p)) - nativeWorkflowNodeHeight(end, p) / 2, singleAtBoundary = group2.length === 1 && groupRight >= ordinaryRight - 1;
-      const converging = group2.length === 1 && p.Count(flows, (flow) => {
+      const offsets = mapNativeListSequence(mapNativeListSequence(targets, function(identity2) {
+        return nativeListObject(byId).Get(identity2);
+      }), function(target6) {
+        return nativeWorkflowNodeCenterY(target6, p) - (rowTop + p.AverageDouble(group2, function(route) {
+          return nativeWorkflowNodeHeight(route.Source, p);
+        }) / 2);
+      }), crossDirection = p.SumDouble(filterSequence(offsets, function(offset) {
+        return Math.abs(offset) > 60;
+      }), function(value) {
+        return value;
+      });
+      const above = crossDirection > 0 || Math.abs(crossDirection) <= 1 && Math.abs(rowTop - firstRowTop) <= 60, preferredX = this.PreferredSharedRejectEndX([...mapNativeListSequence(group2, function(route) {
+        return route.Source;
+      })], end), preferredY = above ? rowTop - 125 : rowTop + 135, sideY = p.AverageDouble(group2, function(route) {
+        return nativeWorkflowNodeCenterY(route.Source, p);
+      }) - nativeWorkflowNodeHeight(end, p) / 2, singleAtBoundary = group2.length === 1 && groupRight >= ordinaryRight - 1;
+      const converging = group2.length === 1 && p.Count(flows, function(flow) {
         if (text33(nativeListObject(flow).get("target")?.get("id") ?? null) !== id8(p.ArrayGet(group2, 0).Source))
           return false;
         const source2 = text33(flow.get("source")?.get("id") ?? null);
@@ -1967,7 +2500,7 @@ var NativeWorkflowNodeLayoutRejection = class {
         const read2 = nativeListObject(byId).TryGetValue(source2);
         return read2.found && readNativeWorkflowNodeStencil(read2.value) !== "EndRejectEvent";
       }) >= 2;
-      const rightward = group2.length === 1 && anyNativeListSequence(flows, (flow) => {
+      const rightward = group2.length === 1 && anyNativeListSequence(flows, function(flow) {
         const source2 = id8(p.ArrayGet(group2, 0).Source), target6 = text33(nativeListObject(flow).get("target")?.get("id") ?? null);
         if (text33(flow.get("source")?.get("id") ?? null) !== source2 || target6 === null)
           return false;
@@ -1975,12 +2508,20 @@ var NativeWorkflowNodeLayoutRejection = class {
         return read2.found && readNativeWorkflowNodeStencil(read2.value) !== "EndRejectEvent" && nativeWorkflowNodeCenterX(read2.value, p) > nativeWorkflowNodeCenterX(p.ArrayGet(group2, 0).Source, p) + 1;
       });
       const preferSide = group2.length === 1 && topology.HasOnlyRejectOutgoingFlow(p.ArrayGet(group2, 0).Source, flows, byId), compareOpen = singleAtBoundary && converging && !rightward && Math.abs(crossDirection) > 60;
-      const horizontalDirection = group2.length === 1 ? p.SumDouble(mapNativeListSequence(filterSequence(mapNativeListSequence(filterSequence(flows, (flow) => text33(nativeListObject(flow).get("source")?.get("id") ?? null) === id8(p.ArrayGet(group2, 0).Source)), (flow) => text33(nativeListObject(flow).get("target")?.get("id") ?? null)), (identity2) => {
+      const horizontalDirection = group2.length === 1 ? p.SumDouble(mapNativeListSequence(filterSequence(mapNativeListSequence(filterSequence(flows, function(flow) {
+        return text33(nativeListObject(flow).get("source")?.get("id") ?? null) === id8(p.ArrayGet(group2, 0).Source);
+      }), function(flow) {
+        return text33(nativeListObject(flow).get("target")?.get("id") ?? null);
+      }), function(identity2) {
         if (identity2 === null)
           return false;
         const read2 = nativeListObject(byId).TryGetValue(identity2);
         return read2.found && readNativeWorkflowNodeStencil(read2.value) !== "EndRejectEvent";
-      }), (identity2) => nativeWorkflowNodeCenterX(nativeListObject(byId).Get(identity2), p) - nativeWorkflowNodeCenterX(p.ArrayGet(group2, 0).Source, p)), (value) => value) : 0, direction = horizontalDirection < -1 ? 1 : horizontalDirection > 1 ? -1 : 1;
+      }), function(identity2) {
+        return nativeWorkflowNodeCenterX(nativeListObject(byId).Get(identity2), p) - nativeWorkflowNodeCenterX(p.ArrayGet(group2, 0).Source, p);
+      }), function(value) {
+        return value;
+      }) : 0, direction = horizontalDirection < -1 ? 1 : horizontalDirection > 1 ? -1 : 1;
       if (group2.length === 1 && converging && Math.abs(crossDirection) <= 60) {
         const channel = tryExpanded(p.ArrayGet(group2, 0).Source, end, above);
         if (channel.success) {
@@ -1995,7 +2536,9 @@ var NativeWorkflowNodeLayoutRejection = class {
           continue;
         }
       }
-      const selected = this.FindAvailableRejectEndPosition(end, preferredX, preferredY, sideY, groupLeft, groupRight, nodes2, placed, [...mapNativeListSequence(group2, (route) => route.Source)], preferSide, compareOpen, converging, direction), position = new NativeJsonDomObject([], void 0, p.HashContext);
+      const selected = this.FindAvailableRejectEndPosition(end, preferredX, preferredY, sideY, groupLeft, groupRight, nodes2, placed, [...mapNativeListSequence(group2, function(route) {
+        return route.Source;
+      })], preferSide, compareOpen, converging, direction), position = new NativeJsonDomObject([], void 0, p.HashContext);
       position.set("x", NativeJsonDomValue.create(selected[0], nativeJsonDomTypes.double, void 0, p.HashContext));
       position.set("y", NativeJsonDomValue.create(selected[1], nativeJsonDomTypes.double, void 0, p.HashContext));
       end.set("position", position);
@@ -2013,21 +2556,33 @@ var NativeWorkflowNodeLayoutRejection = class {
     }
     function* outgoingForGroup(routes) {
       for (const route of routes)
-        yield* filterSequence(flows, (flow) => text33(nativeListObject(flow).get("source")?.get("id") ?? null) === id8(route.Source));
+        yield* filterSequence(flows, function(flow) {
+          return text33(nativeListObject(flow).get("source")?.get("id") ?? null) === id8(route.Source);
+        });
     }
     function tryExpanded(source2, rejectEnd, preferAbove) {
       const sourceRead = nativeListObject(visualRows).TryGetValue(id8(source2));
       if (!sourceRead.found)
         return { success: false, X: 0, Y: 0 };
       const sourceRow = sourceRead.value;
-      const minimumRow = p.MinInt32(p.DefaultIfEmptyInt32(visualRows.Values), (value) => value), maximumRow = p.MaxInt32(p.DefaultIfEmptyInt32(visualRows.Values), (value) => value), directions = preferAbove ? [-1, 1] : [1, -1], selectedDirection = p.FirstOrDefault(directions, 0, (direction2) => direction2 < 0 ? sourceRow > minimumRow && !hasVerticalExit(source2, sourceRow, -1) : sourceRow < maximumRow && !hasVerticalExit(source2, sourceRow, 1));
+      const minimumRow = p.MinInt32(p.DefaultIfEmptyInt32(visualRows.Values), function(value) {
+        return value;
+      }), maximumRow = p.MaxInt32(p.DefaultIfEmptyInt32(visualRows.Values), function(value) {
+        return value;
+      }), directions = preferAbove ? [-1, 1] : [1, -1], selectedDirection = p.FirstOrDefault(directions, 0, function(direction2) {
+        return direction2 < 0 ? sourceRow > minimumRow && !hasVerticalExit(source2, sourceRow, -1) : sourceRow < maximumRow && !hasVerticalExit(source2, sourceRow, 1);
+      });
       if (selectedDirection === null || selectedDirection === 0)
         return { success: false, X: 0, Y: 0 };
       const direction = selectedDirection;
       let currentRow = localRow(sourceRow), adjacentRow = localRow(p.AddInt32Unchecked(sourceRow, direction));
       if (currentRow.length === 0 || adjacentRow.length === 0)
         return { success: false, X: 0, Y: 0 };
-      let currentTop = p.MinDouble(currentRow, nativeWorkflowNodeTop), currentBottom = p.MaxDouble(currentRow, (node2) => nativeWorkflowNodeBottom(node2, p)), adjacentTop = p.MinDouble(adjacentRow, nativeWorkflowNodeTop), adjacentBottom = p.MaxDouble(adjacentRow, (node2) => nativeWorkflowNodeBottom(node2, p));
+      let currentTop = p.MinDouble(currentRow, nativeWorkflowNodeTop), currentBottom = p.MaxDouble(currentRow, function(node2) {
+        return nativeWorkflowNodeBottom(node2, p);
+      }), adjacentTop = p.MinDouble(adjacentRow, nativeWorkflowNodeTop), adjacentBottom = p.MaxDouble(adjacentRow, function(node2) {
+        return nativeWorkflowNodeBottom(node2, p);
+      });
       const gap = direction < 0 ? currentTop - adjacentBottom : adjacentTop - currentBottom, halfRequirement = nativeWorkflowNodeHeight(rejectEnd, p) + 71, requiredGap = halfRequirement * 2, expansion = Math.max(0, requiredGap - gap);
       if (expansion > 0) {
         const firstShifted = direction < 0 ? sourceRow : p.AddInt32Unchecked(sourceRow, 1);
@@ -2035,9 +2590,13 @@ var NativeWorkflowNodeLayoutRejection = class {
         currentRow = localRow(sourceRow);
         adjacentRow = localRow(p.AddInt32Unchecked(sourceRow, direction));
         currentTop = p.MinDouble(currentRow, nativeWorkflowNodeTop);
-        currentBottom = p.MaxDouble(currentRow, (node2) => nativeWorkflowNodeBottom(node2, p));
+        currentBottom = p.MaxDouble(currentRow, function(node2) {
+          return nativeWorkflowNodeBottom(node2, p);
+        });
         adjacentTop = p.MinDouble(adjacentRow, nativeWorkflowNodeTop);
-        adjacentBottom = p.MaxDouble(adjacentRow, (node2) => nativeWorkflowNodeBottom(node2, p));
+        adjacentBottom = p.MaxDouble(adjacentRow, function(node2) {
+          return nativeWorkflowNodeBottom(node2, p);
+        });
       }
       const candidateY = direction < 0 ? currentTop - 71 - nativeWorkflowNodeHeight(rejectEnd, p) : currentBottom + 71, sourceCenter = nativeWorkflowNodeCenterX(source2, p), rejectWidth = nativeWorkflowNodeWidth(rejectEnd, p), central = sourceCenter - rejectWidth / 2;
       if (candidateSafe(central, candidateY, []))
@@ -2051,28 +2610,40 @@ var NativeWorkflowNodeLayoutRejection = class {
       }
       return { success: false, X: 0, Y: 0 };
       function rowNodes(row) {
-        return [...filterSequence(ordinary, (node2) => {
+        return [...filterSequence(ordinary, function(node2) {
           const read2 = nativeListObject(visualRows).TryGetValue(id8(node2));
           return read2.found && read2.value === row;
         })];
       }
       function localRow(row) {
-        const rowValues = rowNodes(row), local = [...filterSequence(rowValues, (node2) => nativeWorkflowNodeLeft(node2) < nativeWorkflowNodeRight(source2, p) && nativeWorkflowNodeRight(node2, p) > nativeWorkflowNodeLeft(source2))];
+        const rowValues = rowNodes(row), local = [...filterSequence(rowValues, function(node2) {
+          return nativeWorkflowNodeLeft(node2) < nativeWorkflowNodeRight(source2, p) && nativeWorkflowNodeRight(node2, p) > nativeWorkflowNodeLeft(source2);
+        })];
         return local.length > 0 ? local : rowValues;
       }
       function hasVerticalExit(exitSource, row, direction2) {
-        const rowValues = rowNodes(row), x = nativeWorkflowNodeCenterX(exitSource, p), start = direction2 < 0 ? p.MinDouble(rowValues, nativeWorkflowNodeTop) - 20 : nativeWorkflowNodeBottom(exitSource, p), end = direction2 < 0 ? nativeWorkflowNodeTop(exitSource) : p.MaxDouble(rowValues, (node2) => nativeWorkflowNodeBottom(node2, p)) + 20, minY = Math.min(start, end), maxY = Math.max(start, end);
-        return anyNativeListSequence(rowValues, (node2) => node2 !== exitSource && x >= nativeWorkflowNodeLeft(node2) && x <= nativeWorkflowNodeRight(node2, p) && maxY >= nativeWorkflowNodeTop(node2) && minY <= nativeWorkflowNodeBottom(node2, p));
+        const rowValues = rowNodes(row), x = nativeWorkflowNodeCenterX(exitSource, p), start = direction2 < 0 ? p.MinDouble(rowValues, nativeWorkflowNodeTop) - 20 : nativeWorkflowNodeBottom(exitSource, p), end = direction2 < 0 ? nativeWorkflowNodeTop(exitSource) : p.MaxDouble(rowValues, function(node2) {
+          return nativeWorkflowNodeBottom(node2, p);
+        }) + 20, minY = Math.min(start, end), maxY = Math.max(start, end);
+        return anyNativeListSequence(rowValues, function(node2) {
+          return node2 !== exitSource && x >= nativeWorkflowNodeLeft(node2) && x <= nativeWorkflowNodeRight(node2, p) && maxY >= nativeWorkflowNodeTop(node2) && minY <= nativeWorkflowNodeBottom(node2, p);
+        });
       }
       function shiftRows(first, offset) {
-        for (const node2 of filterSequence(ordinary, (node3) => {
+        for (const node2 of filterSequence(ordinary, function(node3) {
           const read2 = nativeListObject(visualRows).TryGetValue(id8(node3));
           return read2.found && read2.value >= first;
         }))
-          setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => nativeWorkflowNodeTop(node2) + offset);
-        for (const [end, row] of filterSequence(placedRows, (pair) => pair[1] >= first)) {
+          setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+            return nativeWorkflowNodeTop(node2) + offset;
+          });
+        for (const [end, row] of filterSequence(placedRows, function(pair) {
+          return pair[1] >= first;
+        })) {
           void row;
-          setNativeWorkflowNodeLayoutCoordinate(end, "y", () => nativeWorkflowNodeTop(end) + offset);
+          setNativeWorkflowNodeLayoutCoordinate(end, "y", function() {
+            return nativeWorkflowNodeTop(end) + offset;
+          });
         }
       }
       function candidateSafe(x, candidateTop, vertices) {
@@ -2080,16 +2651,30 @@ var NativeWorkflowNodeLayoutRejection = class {
         position.set("x", NativeJsonDomValue.create(x, nativeJsonDomTypes.double, void 0, p.HashContext));
         position.set("y", NativeJsonDomValue.create(candidateTop, nativeJsonDomTypes.double, void 0, p.HashContext));
         candidate2.set("position", position);
-        const nodeAvailable = allNativeListSequence(concatNativeListSequence(ordinary, placed), (node2) => nativeWorkflowNodeRight(candidate2, p) + 20 <= nativeWorkflowNodeLeft(node2) || nativeWorkflowNodeLeft(candidate2) >= nativeWorkflowNodeRight(node2, p) + 20 || nativeWorkflowNodeBottom(candidate2, p) + 20 <= nativeWorkflowNodeTop(node2) || nativeWorkflowNodeTop(candidate2) >= nativeWorkflowNodeBottom(node2, p) + 20);
+        const nodeAvailable = allNativeListSequence(concatNativeListSequence(ordinary, placed), function(node2) {
+          return nativeWorkflowNodeRight(candidate2, p) + 20 <= nativeWorkflowNodeLeft(node2) || nativeWorkflowNodeLeft(candidate2) >= nativeWorkflowNodeRight(node2, p) + 20 || nativeWorkflowNodeBottom(candidate2, p) + 20 <= nativeWorkflowNodeTop(node2) || nativeWorkflowNodeTop(candidate2) >= nativeWorkflowNodeBottom(node2, p) + 20;
+        });
         if (!nodeAvailable)
           return false;
         const route = g.BuildSegments(source2, candidate2, vertices);
-        if (anyNativeListSequence(route, (segment) => anyNativeListSequence(concatNativeListSequence(ordinary, placed), (node2) => node2 !== source2 && g.IntersectsNode(segment, node2))))
+        if (anyNativeListSequence(route, function(segment) {
+          return anyNativeListSequence(concatNativeListSequence(ordinary, placed), function(node2) {
+            return node2 !== source2 && g.IntersectsNode(segment, node2);
+          });
+        }))
           return false;
         const segments = [...ordinarySegments()];
-        return !anyNativeListSequence(segments, (segment) => g.IntersectsNode(segment, candidate2)) && !anyNativeListSequence(route, (candidateSegment) => anyNativeListSequence(segments, (old) => g.RouteSegmentsConflict(candidateSegment, old, 36)));
+        return !anyNativeListSequence(segments, function(segment) {
+          return g.IntersectsNode(segment, candidate2);
+        }) && !anyNativeListSequence(route, function(candidateSegment) {
+          return anyNativeListSequence(segments, function(old) {
+            return g.RouteSegmentsConflict(candidateSegment, old, 36);
+          });
+        });
         function* ordinarySegments() {
-          for (const flow of filterSequence(flows, (flow2) => !topology.IsRejectEndFlow(flow2, byId))) {
+          for (const flow of filterSequence(flows, function(flow2) {
+            return !topology.IsRejectEndFlow(flow2, byId);
+          })) {
             const source3 = text33(nativeListObject(flow).get("source")?.get("id") ?? null), target6 = text33(flow.get("target")?.get("id") ?? null);
             if (source3 === null || target6 === null)
               continue;
@@ -2108,10 +2693,18 @@ var NativeWorkflowNodeLayoutRejection = class {
 };
 
 // dist/core/domains/workflow/native-workflow-node-layout-overlays.js
-var text34 = (node2) => node2?.getValue(nativeJsonDomTypes.string) ?? null;
-var id9 = (node2) => nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
-var sourceId6 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
-var targetId6 = (node2) => nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+var text34 = function(node2) {
+  return node2?.getValue(nativeJsonDomTypes.string) ?? null;
+};
+var id9 = function(node2) {
+  return nativeListObject(nativeListObject(node2).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var sourceId6 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("source")).get("id")).getValue(nativeJsonDomTypes.string);
+};
+var targetId6 = function(node2) {
+  return nativeListObject(nativeListObject(nativeListObject(node2).get("target")).get("id")).getValue(nativeJsonDomTypes.string);
+};
 function* objects2(nodes2) {
   for (const node2 of nodes2)
     if (node2 instanceof NativeJsonDomObject)
@@ -2133,7 +2726,11 @@ var NativeWorkflowNodeLayoutOverlays = class {
     this.Rejection = new NativeWorkflowNodeLayoutRejection(Primitives, outcomes);
   }
   ResolvePositionConflicts(nodes2, context3) {
-    const p = this.Primitives, g = this.Geometry, occupied = p.CreateDoublePairSet(), adjustments = [], ordered = [...p.OrderBy(filterSequence(nodes2, (node2) => nativeListObject(node2).get("position") instanceof NativeJsonDomObject), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string")];
+    const p = this.Primitives, g = this.Geometry, occupied = p.CreateDoublePairSet(), adjustments = [], ordered = [...p.OrderBy(filterSequence(nodes2, function(node2) {
+      return nativeListObject(node2).get("position") instanceof NativeJsonDomObject;
+    }), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string")];
     for (const node2 of ordered) {
       const nodeLeft = nativeWorkflowNodeLeft(node2), nodeTop = nativeWorkflowNodeTop(node2);
       if (occupied.Add([nodeLeft, nodeTop]))
@@ -2160,31 +2757,51 @@ var NativeWorkflowNodeLayoutOverlays = class {
     return adjustments;
   }
   FindAvailableLaneY(nodes2, moving, center, spacing) {
+    var _this = this;
     const p = this.Primitives, movingIds = p.CreateOrdinalStringSet(mapNativeListSequence(moving, id9));
     for (let lane = 1; lane <= p.AddInt32Unchecked(nativeListObject(nodes2).length, 1); lane++)
       for (const direction of [1, -1]) {
-        const candidate2 = center + p.MultiplyInt32Unchecked(direction, lane) * spacing, occupied = anyNativeListSequence(nodes2, (node2) => !movingIds.Contains(id9(node2)) && Math.abs(this.Geometry.PositionY(node2) - candidate2) < spacing * 0.75);
+        const candidate2 = center + p.MultiplyInt32Unchecked(direction, lane) * spacing, occupied = anyNativeListSequence(nodes2, function(node2) {
+          return !movingIds.Contains(id9(node2)) && Math.abs(_this.Geometry.PositionY(node2) - candidate2) < spacing * 0.75;
+        });
         if (!occupied)
           return candidate2;
       }
     return center + p.AddInt32Unchecked(nativeListObject(nodes2).length, 1) * spacing;
   }
   ApplyFeedbackLoopLanes(nodes2, feedback, byId, spacing) {
-    const p = this.Primitives, loops = [...p.OrderBy(p.DistinctOrdinalString(mapNativeListSequence(filterSequence(feedback, (flow) => this.Topology.IsLoopFeedbackFlow(flow, byId)), sourceId6)), (identity2) => nativeWorkflowNodeLeft(nativeListObject(byId).Get(identity2)), "double")];
+    var _this = this;
+    const p = this.Primitives, loops = [...p.OrderBy(p.DistinctOrdinalString(mapNativeListSequence(filterSequence(feedback, function(flow) {
+      return _this.Topology.IsLoopFeedbackFlow(flow, byId);
+    }), sourceId6)), function(identity2) {
+      return nativeWorkflowNodeLeft(nativeListObject(byId).Get(identity2));
+    }, "double")];
     if (loops.length === 0)
       return;
-    let laneY = p.MaxDouble(p.DefaultIfEmptyDouble(mapNativeListSequence(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) !== "LoopBody"), (node2) => this.Geometry.PositionY(node2)), 400), (value) => value) + spacing;
+    let laneY = p.MaxDouble(p.DefaultIfEmptyDouble(mapNativeListSequence(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "LoopBody";
+    }), function(node2) {
+      return _this.Geometry.PositionY(node2);
+    }), 400), function(value) {
+      return value;
+    }) + spacing;
     for (const identity2 of loops) {
-      setNativeWorkflowNodeLayoutCoordinate(nativeListObject(byId).Get(identity2), "y", () => laneY);
+      setNativeWorkflowNodeLayoutCoordinate(nativeListObject(byId).Get(identity2), "y", function() {
+        return laneY;
+      });
       laneY += spacing;
     }
   }
   CollectRoutingObstacles(roots) {
     return [...concatNativeListSequence(roots, children3())];
     function* children3() {
-      for (const node2 of filterSequence(roots, (node3) => readNativeWorkflowNodeStencil(node3) === "LoopBody")) {
+      for (const node2 of filterSequence(roots, function(node3) {
+        return readNativeWorkflowNodeStencil(node3) === "LoopBody";
+      })) {
         const value = node2.get("children"), items = value instanceof NativeJsonDomArray ? value : [];
-        yield* filterSequence(objects2(items), (child2) => readNativeWorkflowNodeStencil(child2) !== "SequenceFlow");
+        yield* filterSequence(objects2(items), function(child2) {
+          return readNativeWorkflowNodeStencil(child2) !== "SequenceFlow";
+        });
       }
     }
   }
@@ -2192,8 +2809,18 @@ var NativeWorkflowNodeLayoutOverlays = class {
     const p = this.Primitives;
     if (nativeListObject(retry).Count === 0)
       return;
-    const retries = p.CreateOrdinalStringSet(retry.Keys), shared = p.CreateOrdinalStringSet(mapNativeListSequence(filterSequence(p.GroupByString(retry.Values, (value) => value, "ordinal"), (group2) => p.CountAll(group2) > 1), (group2) => group2.Key)), occupied = [...filterSequence(nodes2, (node2) => !retries.Contains(id9(node2)))];
-    for (const [retryId, targetId7] of p.OrderBy(retry, (pair) => nativeWorkflowLayoutAliasOf(context3, nativeListObject(byId).Get(pair[0])), "ordinal-string")) {
+    const retries = p.CreateOrdinalStringSet(retry.Keys), shared = p.CreateOrdinalStringSet(mapNativeListSequence(filterSequence(p.GroupByString(retry.Values, function(value) {
+      return value;
+    }, "ordinal"), function(group2) {
+      return p.CountAll(group2) > 1;
+    }), function(group2) {
+      return group2.Key;
+    })), occupied = [...filterSequence(nodes2, function(node2) {
+      return !retries.Contains(id9(node2));
+    })];
+    for (const [retryId, targetId7] of p.OrderBy(retry, function(pair) {
+      return nativeWorkflowLayoutAliasOf(context3, nativeListObject(byId).Get(pair[0]));
+    }, "ordinal-string")) {
       const node2 = nativeListObject(byId).Get(retryId), target6 = byId.Get(targetId7), nodeLeft = nativeWorkflowNodeLeft(target6), targetTop = nativeWorkflowNodeTop(target6), shares = shared.Contains(targetId7);
       let selected = null;
       for (let lane = 1; selected === null; lane++) {
@@ -2214,7 +2841,11 @@ var NativeWorkflowNodeLayoutOverlays = class {
   }
   ExpandStraightHorizontalFlowSpacingForLabels(nodes2, flows, byId, levels) {
     const p = this.Primitives, g = this.Geometry;
-    for (const flow of p.ThenBy(p.ThenBy(p.OrderBy(flows, (flow2) => nativeListObject(levels).GetValueOrDefault(sourceId6(flow2)), "int32"), (flow2) => nativeListObject(levels).GetValueOrDefault(targetId6(flow2)), "int32"), id9, "ordinal-string")) {
+    for (const flow of p.ThenBy(p.ThenBy(p.OrderBy(flows, function(flow2) {
+      return nativeListObject(levels).GetValueOrDefault(sourceId6(flow2));
+    }, "int32"), function(flow2) {
+      return nativeListObject(levels).GetValueOrDefault(targetId6(flow2));
+    }, "int32"), id9, "ordinal-string")) {
       const source2 = sourceId6(flow), target6 = targetId6(flow), first = nativeListObject(byId).TryGetValue(source2);
       if (!first.found)
         continue;
@@ -2230,55 +2861,101 @@ var NativeWorkflowNodeLayoutOverlays = class {
       if (label.length === 0)
         continue;
       const segments = g.BuildSegments(sourceNode, targetNode, []);
-      if (segments.length !== 1 || !p.ArrayGet(segments, 0).IsHorizontal || anyNativeListSequence(nodes2, (node2) => node2 !== sourceNode && node2 !== targetNode && g.IntersectsNode(p.ArrayGet(segments, 0), node2)))
+      if (segments.length !== 1 || !p.ArrayGet(segments, 0).IsHorizontal || anyNativeListSequence(nodes2, function(node2) {
+        return node2 !== sourceNode && node2 !== targetNode && g.IntersectsNode(p.ArrayGet(segments, 0), node2);
+      }))
         continue;
       const required3 = Math.min(266, g.EstimateFlowLabelWidth(label) + 24), isRight = nativeWorkflowNodeCenterX(targetNode, p) > nativeWorkflowNodeCenterX(sourceNode, p), available = isRight ? nativeWorkflowNodeLeft(targetNode) - nativeWorkflowNodeRight(sourceNode, p) : nativeWorkflowNodeLeft(sourceNode) - nativeWorkflowNodeRight(targetNode, p), deficit = required3 - available;
       if (deficit <= 0)
         continue;
       const boundary = isRight ? nativeWorkflowNodeCenterX(targetNode, p) : nativeWorkflowNodeCenterX(sourceNode, p);
-      for (const node2 of filterSequence(nodes2, (node3) => nativeWorkflowNodeCenterX(node3, p) >= boundary - 1))
-        setNativeWorkflowNodeLayoutCoordinate(node2, "x", () => nativeWorkflowNodeLeft(node2) + deficit);
+      for (const node2 of filterSequence(nodes2, function(node3) {
+        return nativeWorkflowNodeCenterX(node3, p) >= boundary - 1;
+      }))
+        setNativeWorkflowNodeLayoutCoordinate(node2, "x", function() {
+          return nativeWorkflowNodeLeft(node2) + deficit;
+        });
     }
   }
   ResolveTerminalConnectorClearance(nodes2, flows, byId, reserved = null) {
-    const p = this.Primitives, g = this.Geometry, maybeRoutes = mapNativeListSequence(flows, (flow) => {
+    const p = this.Primitives, g = this.Geometry, maybeRoutes = mapNativeListSequence(flows, function(flow) {
       const source2 = sourceId6(flow), target6 = targetId6(flow), first = nativeListObject(byId).TryGetValue(source2);
       if (!first.found)
         return null;
       const second = byId.TryGetValue(target6);
       return second.found ? new NativeWorkflowTerminalRoute(source2, target6, g.BuildSegments(first.value, second.value, g.ReadRouteVertices(flow))) : null;
-    }), routes = [...mapNativeListSequence(filterSequence(maybeRoutes, (route) => route !== null), (route) => route)];
-    const rejectEnds = [...p.ThenBy(p.ThenBy(p.OrderBy(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "EndRejectEvent"), nativeWorkflowNodeTop, "double"), nativeWorkflowNodeLeft, "double"), id9, "ordinal-string")];
+    }), routes = [...mapNativeListSequence(filterSequence(maybeRoutes, function(route) {
+      return route !== null;
+    }), function(route) {
+      return route;
+    })];
+    const rejectEnds = [...p.ThenBy(p.ThenBy(p.OrderBy(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "EndRejectEvent";
+    }), nativeWorkflowNodeTop, "double"), nativeWorkflowNodeLeft, "double"), id9, "ordinal-string")];
     let moved = false;
     const movedNormal = p.CreateOrdinalStringSet();
-    for (const normal of p.ThenBy(p.ThenBy(p.OrderBy(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "EndNoneEvent"), nativeWorkflowNodeTop, "double"), nativeWorkflowNodeLeft, "double"), id9, "ordinal-string")) {
-      const identity2 = id9(normal), incoming = [...filterSequence(routes, (route) => route.TargetId === identity2)];
+    for (const normal of p.ThenBy(p.ThenBy(p.OrderBy(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "EndNoneEvent";
+    }), nativeWorkflowNodeTop, "double"), nativeWorkflowNodeLeft, "double"), id9, "ordinal-string")) {
+      const identity2 = id9(normal), incoming = [...filterSequence(routes, function(route) {
+        return route.TargetId === identity2;
+      })];
       if (incoming.length < 2)
         continue;
-      const conflicts = [...filterSequence(rejectEnds, (end) => anyNativeListSequence(incoming, (route) => anyNativeListSequence(route.Segments, (segment) => g.IsWithinConnectorClearance(segment, g.Bounds(end), 36))))];
+      const conflicts = [...filterSequence(rejectEnds, function(end) {
+        return anyNativeListSequence(incoming, function(route) {
+          return anyNativeListSequence(route.Segments, function(segment) {
+            return g.IsWithinConnectorClearance(segment, g.Bounds(end), 36);
+          });
+        });
+      })];
       if (conflicts.length < 2)
         continue;
-      const desired = p.MaxDouble(conflicts, (node2) => nativeWorkflowNodeRight(node2, p)) + 36;
+      const desired = p.MaxDouble(conflicts, function(node2) {
+        return nativeWorkflowNodeRight(node2, p);
+      }) + 36;
       if (nativeWorkflowNodeLeft(normal) >= desired - 1)
         continue;
       const available = g.FindAvailableRightwardPosition(normal, desired, nodes2, 20);
-      setNativeWorkflowNodeLayoutCoordinate(normal, "x", () => available);
+      setNativeWorkflowNodeLayoutCoordinate(normal, "x", function() {
+        return available;
+      });
       movedNormal.Add(identity2);
       moved = true;
     }
-    const stable = [...filterSequence(routes, (route) => !movedNormal.Contains(route.TargetId))];
+    const stable = [...filterSequence(routes, function(route) {
+      return !movedNormal.Contains(route.TargetId);
+    })];
     for (const end of rejectEnds) {
       const identity2 = id9(end);
       if (reserved?.Contains(identity2) === true)
         continue;
-      const bounds = g.Bounds(end), segments = [...filterSequence(flattenRoutes(filterSequence(stable, (route) => route.TargetId !== identity2)), (segment) => g.IsWithinConnectorClearance(segment, bounds, 36))];
+      const bounds = g.Bounds(end), segments = [...filterSequence(flattenRoutes(filterSequence(stable, function(route) {
+        return route.TargetId !== identity2;
+      })), function(segment) {
+        return g.IsWithinConnectorClearance(segment, bounds, 36);
+      })];
       if (segments.length === 0)
         continue;
-      const endWidth = nativeWorkflowNodeWidth(end, p), currentLeft = nativeWorkflowNodeLeft(end), endTop = nativeWorkflowNodeTop(end), candidates2 = [...p.ThenBy(p.OrderBy(p.DistinctDouble(candidateXs()), (candidate2) => Math.abs(candidate2 - currentLeft), "double"), (value) => value, "double")];
-      const selected = p.FirstOrDefault(candidates2, Number.NaN, (candidate2) => g.IsNodePositionAvailable(end, candidate2, endTop, nodes2, 20) && allNativeListSequence(filterSequence(stable, (route) => route.TargetId !== identity2), (route) => allNativeListSequence(route.Segments, (segment) => !g.IsWithinConnectorClearance(segment, g.Bounds(end, candidate2, endTop), 36))));
+      const endWidth = nativeWorkflowNodeWidth(end, p), currentLeft = nativeWorkflowNodeLeft(end), endTop = nativeWorkflowNodeTop(end), candidates2 = [...p.ThenBy(p.OrderBy(p.DistinctDouble(candidateXs()), function(candidate2) {
+        return Math.abs(candidate2 - currentLeft);
+      }, "double"), function(value) {
+        return value;
+      }, "double")];
+      const selected = p.FirstOrDefault(candidates2, Number.NaN, function(candidate2) {
+        return g.IsNodePositionAvailable(end, candidate2, endTop, nodes2, 20) && allNativeListSequence(filterSequence(stable, function(route) {
+          return route.TargetId !== identity2;
+        }), function(route) {
+          return allNativeListSequence(route.Segments, function(segment) {
+            return !g.IsWithinConnectorClearance(segment, g.Bounds(end, candidate2, endTop), 36);
+          });
+        });
+      });
       if (selected === null || Number.isNaN(selected) || Math.abs(selected - currentLeft) <= 1)
         continue;
-      setNativeWorkflowNodeLayoutCoordinate(end, "x", () => selected);
+      setNativeWorkflowNodeLayoutCoordinate(end, "x", function() {
+        return selected;
+      });
       moved = true;
       function* candidateXs() {
         for (const segment of segments) {
@@ -2299,9 +2976,22 @@ var NativeWorkflowNodeLayoutOverlays = class {
     }
   }
   MoveSignalBranchesToFirstRows(nodes2, flows, context3) {
-    const p = this.Primitives, byId = p.ToOrdinalDictionary(nodes2, id9, (node2) => node2, p.Types.Node);
-    const eligible = filterSequence(flows, (flow) => nativeListObject(flow).get("source")?.get("id") != null && flow.get("target")?.get("id") != null), targetsBySource = p.ToOrdinalDictionary(p.GroupByString(eligible, sourceId6, "ordinal"), (group2) => group2.Key, (group2) => [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(group2, targetId6), (identity2) => byId.ContainsKey(identity2)))], p.Types.StringArray);
-    const ordinaryReachable = p.CreateOrdinalStringSet(), ordinaryPending = p.CreateStringQueue(mapNativeListSequence(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "StartNoneEvent"), id9));
+    var _this = this;
+    const p = this.Primitives, byId = p.ToOrdinalDictionary(nodes2, id9, function(node2) {
+      return node2;
+    }, p.Types.Node);
+    const eligible = filterSequence(flows, function(flow) {
+      return nativeListObject(flow).get("source")?.get("id") != null && flow.get("target")?.get("id") != null;
+    }), targetsBySource = p.ToOrdinalDictionary(p.GroupByString(eligible, sourceId6, "ordinal"), function(group2) {
+      return group2.Key;
+    }, function(group2) {
+      return [...p.DistinctOrdinalString(filterSequence(mapNativeListSequence(group2, targetId6), function(identity2) {
+        return byId.ContainsKey(identity2);
+      }))];
+    }, p.Types.StringArray);
+    const ordinaryReachable = p.CreateOrdinalStringSet(), ordinaryPending = p.CreateStringQueue(mapNativeListSequence(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "StartNoneEvent";
+    }), id9));
     for (; ; ) {
       const read2 = ordinaryPending.TryDequeue();
       if (!read2.found)
@@ -2313,7 +3003,11 @@ var NativeWorkflowNodeLayoutOverlays = class {
         for (const target6 of targets.value)
           ordinaryPending.Enqueue(target6);
     }
-    const claimed = p.CreateOrdinalStringSet(), components = [...filterSequence(mapNativeListSequence(p.OrderBy(filterSequence(nodes2, (node2) => readNativeWorkflowNodeStencil(node2) === "SignalEvent"), (node2) => nativeWorkflowLayoutAliasOf(context3, node2), "ordinal-string"), (signal) => {
+    const claimed = p.CreateOrdinalStringSet(), components = [...filterSequence(mapNativeListSequence(p.OrderBy(filterSequence(nodes2, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "SignalEvent";
+    }), function(node2) {
+      return nativeWorkflowLayoutAliasOf(context3, node2);
+    }, "ordinal-string"), function(signal) {
       const exclusive = [], pending = p.CreateStringQueue([id9(signal)]);
       for (; ; ) {
         const read2 = pending.TryDequeue();
@@ -2332,10 +3026,20 @@ var NativeWorkflowNodeLayoutOverlays = class {
             pending.Enqueue(target6);
       }
       return [...exclusive];
-    }), (component3) => component3.length > 0)];
+    }), function(component3) {
+      return component3.length > 0;
+    })];
     if (components.length === 0)
       return;
-    const ordinary = [...filterSequence(nodes2, (node2) => !claimed.Contains(id9(node2)))], layout2 = [...filterSequence(ordinary, (node2) => readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent")], rejects = this.Rejection.GetRejectEndGroups(flows, byId, context3), needsSlot = anyNativeListSequence(rejects, (group2) => anyNativeListSequence(group2, (source2) => !claimed.Contains(id9(source2))) && (group2.length !== 1 || !this.Topology.HasOnlyRejectOutgoingFlow(p.ArrayGet(group2, 0), flows, byId)));
+    const ordinary = [...filterSequence(nodes2, function(node2) {
+      return !claimed.Contains(id9(node2));
+    })], layout2 = [...filterSequence(ordinary, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) !== "EndRejectEvent";
+    })], rejects = this.Rejection.GetRejectEndGroups(flows, byId, context3), needsSlot = anyNativeListSequence(rejects, function(group2) {
+      return anyNativeListSequence(group2, function(source2) {
+        return !claimed.Contains(id9(source2));
+      }) && (group2.length !== 1 || !_this.Topology.HasOnlyRejectOutgoingFlow(p.ArrayGet(group2, 0), flows, byId));
+    });
     let nextTop = 100;
     for (const component3 of components) {
       const currentTop = p.MinDouble(component3, nativeWorkflowNodeTop), offset = nextTop - currentTop;
@@ -2351,15 +3055,23 @@ var NativeWorkflowNodeLayoutOverlays = class {
     if (layout2.length > 0) {
       const ordinaryTop = p.MinDouble(layout2, nativeWorkflowNodeTop), offset = nextTop - ordinaryTop;
       for (const node2 of ordinary)
-        setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => nativeWorkflowNodeTop(node2) + offset);
+        setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+          return nativeWorkflowNodeTop(node2) + offset;
+        });
     }
     function alignPrefix(component3) {
-      const ids = p.CreateOrdinalStringSet(mapNativeListSequence(component3, id9)), incoming = p.ToOrdinalDictionary(ids, (identity2) => identity2, () => 0, p.Types.Int32);
+      const ids = p.CreateOrdinalStringSet(mapNativeListSequence(component3, id9)), incoming = p.ToOrdinalDictionary(ids, function(identity2) {
+        return identity2;
+      }, function() {
+        return 0;
+      }, p.Types.Int32);
       for (const source2 of ids) {
         const targets = targetsBySource.TryGetValue(source2);
         if (!targets.found)
           continue;
-        for (const target6 of filterSequence(targets.value, (identity2) => ids.Contains(identity2)))
+        for (const target6 of filterSequence(targets.value, function(identity2) {
+          return ids.Contains(identity2);
+        }))
           incoming.Set(target6, p.AddInt32Unchecked(incoming.Get(target6), 1));
       }
       const signal = p.First(component3), anchor2 = nativeWorkflowNodeCenterY(signal, p);
@@ -2367,8 +3079,12 @@ var NativeWorkflowNodeLayoutOverlays = class {
       const visited = p.CreateOrdinalStringSet();
       while (visited.Add(current)) {
         const node2 = byId.Get(current);
-        setNativeWorkflowNodeLayoutCoordinate(node2, "y", () => anchor2 - nativeWorkflowNodeHeight(node2, p) / 2);
-        const next = [...filterSequence(targetsBySource.GetValueOrDefault(current, []), (identity2) => ids.Contains(identity2))];
+        setNativeWorkflowNodeLayoutCoordinate(node2, "y", function() {
+          return anchor2 - nativeWorkflowNodeHeight(node2, p) / 2;
+        });
+        const next = [...filterSequence(targetsBySource.GetValueOrDefault(current, []), function(identity2) {
+          return ids.Contains(identity2);
+        })];
         if (next.length !== 1 || incoming.Get(p.ArrayGet(next, 0)) !== 1)
           break;
         current = p.ArrayGet(next, 0);
@@ -2379,22 +3095,40 @@ var NativeWorkflowNodeLayoutOverlays = class {
     }
   }
   ApplyLoopBodyLayout(roots, flows, context3) {
-    const p = this.Primitives, g = this.Geometry, bodies = p.ToOrdinalDictionary(filterSequence(roots, (node2) => readNativeWorkflowNodeStencil(node2) === "LoopBody"), id9, (node2) => node2, p.Types.Node), byId = p.ToOrdinalDictionary(roots, id9, (node2) => node2, p.Types.Node), loops = [...p.OrderBy(filterSequence(roots, (node2) => readNativeWorkflowNodeStencil(node2) === "Loop"), nativeWorkflowNodeLeft, "double")];
+    const p = this.Primitives, g = this.Geometry, bodies = p.ToOrdinalDictionary(filterSequence(roots, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "LoopBody";
+    }), id9, function(node2) {
+      return node2;
+    }, p.Types.Node), byId = p.ToOrdinalDictionary(roots, id9, function(node2) {
+      return node2;
+    }, p.Types.Node), loops = [...p.OrderBy(filterSequence(roots, function(node2) {
+      return readNativeWorkflowNodeStencil(node2) === "Loop";
+    }), nativeWorkflowNodeLeft, "double")];
     const placedBodies = [];
     for (const loop of loops) {
       let overlapsBody = function(node2) {
         const nodeLeft = nativeWorkflowNodeLeft(node2), nodeWidth = node2.get("size")?.get("width")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeWidth(node2, p);
         return nodeLeft < bodyRight && nodeLeft + nodeWidth > bodyX;
       }, moveTerminalExits = function() {
-        const loopId = id9(loop), ids = filterSequence(mapNativeListSequence(filterSequence(flows, (flow) => text34(nativeListObject(flow).get("source")?.get("id") ?? null) === loopId), (flow) => text34(nativeListObject(flow).get("target")?.get("id") ?? null)), (identity2) => {
+        const loopId = id9(loop), ids = filterSequence(mapNativeListSequence(filterSequence(flows, function(flow) {
+          return text34(nativeListObject(flow).get("source")?.get("id") ?? null) === loopId;
+        }), function(flow) {
+          return text34(nativeListObject(flow).get("target")?.get("id") ?? null);
+        }), function(identity2) {
           if (identity2 === null || identity2 === bodyId)
             return false;
           const read3 = byId.TryGetValue(identity2);
           return read3.found && readNativeWorkflowNodeStencil(read3.value) === "EndNoneEvent";
-        }), exits = [...filterSequence(p.DistinctByOrdinalString(mapNativeListSequence(ids, (identity2) => byId.Get(identity2)), id9), (exit) => nativeWorkflowNodeTop(exit) > loopY && overlapsBody(exit))];
+        }), exits = [...filterSequence(p.DistinctByOrdinalString(mapNativeListSequence(ids, function(identity2) {
+          return byId.Get(identity2);
+        }), id9), function(exit) {
+          return nativeWorkflowNodeTop(exit) > loopY && overlapsBody(exit);
+        })];
         for (const exit of exits) {
           const exitWidth = nativeWorkflowNodeWidth(exit, p), rightX = bodyRight + 100, leftX = bodyX - 100 - exitWidth, initial = nativeWorkflowNodeCenterX(exit, p) >= nativeWorkflowNodeCenterX(loop, p) ? [rightX, leftX] : [leftX, rightX];
-          let selected = p.FirstOrDefault(initial, Number.NaN, (candidate2) => exitAvailable(exit, candidate2, loopY));
+          let selected = p.FirstOrDefault(initial, Number.NaN, function(candidate2) {
+            return exitAvailable(exit, candidate2, loopY);
+          });
           if (selected === null || Number.isNaN(selected))
             for (let offset = 1; offset <= nativeListObject(roots).length; offset++) {
               const rightCandidate = rightX + offset * 280;
@@ -2410,12 +3144,16 @@ var NativeWorkflowNodeLayoutOverlays = class {
             }
           if (selected === null || Number.isNaN(selected))
             selected = rightX + p.AddInt32Unchecked(nativeListObject(roots).length, 1) * 280;
-          setNativeWorkflowNodeLayoutCoordinate(exit, "x", () => nativeListObject(selected));
-          setNativeWorkflowNodeLayoutCoordinate(exit, "y", () => loopY);
+          setNativeWorkflowNodeLayoutCoordinate(exit, "x", function() {
+            return nativeListObject(selected);
+          });
+          setNativeWorkflowNodeLayoutCoordinate(exit, "y", function() {
+            return loopY;
+          });
         }
       }, exitAvailable = function(exit, candidateX, candidateY) {
         const candidateRight = candidateX + nativeWorkflowNodeWidth(exit, p), candidateBottom = candidateY + nativeWorkflowNodeHeight(exit, p);
-        return allNativeListSequence(roots, (node2) => {
+        return allNativeListSequence(roots, function(node2) {
           if (node2 === exit || node2 === body)
             return true;
           const nodeLeft = nativeWorkflowNodeLeft(node2), nodeTop = nativeWorkflowNodeTop(node2), nodeWidth = node2.get("size")?.get("width")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeWidth(node2, p), nodeHeight = node2.get("size")?.get("height")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeHeight(node2, p);
@@ -2428,7 +3166,15 @@ var NativeWorkflowNodeLayoutOverlays = class {
       const read2 = bodies.TryGetValue(bodyId);
       if (!read2.found)
         continue;
-      const body = read2.value, childrenValue = body.get("children"), children3 = childrenValue instanceof NativeJsonDomArray ? childrenValue : new NativeJsonDomArray(void 0, void 0, p.HashContext), childNodes = [...filterSequence(objects2(children3), (node2) => readNativeWorkflowNodeStencil(node2) !== "SequenceFlow")], childFlows = [...filterSequence(objects2(children3), (node2) => readNativeWorkflowNodeStencil(node2) === "SequenceFlow")], childById = p.ToOrdinalDictionary(childNodes, id9, (node2) => node2, p.Types.Node), levels = p.ToOrdinalDictionary(childNodes, id9, () => 0, p.Types.Int32);
+      const body = read2.value, childrenValue = body.get("children"), children3 = childrenValue instanceof NativeJsonDomArray ? childrenValue : new NativeJsonDomArray(void 0, void 0, p.HashContext), childNodes = [...filterSequence(objects2(children3), function(node2) {
+        return readNativeWorkflowNodeStencil(node2) !== "SequenceFlow";
+      })], childFlows = [...filterSequence(objects2(children3), function(node2) {
+        return readNativeWorkflowNodeStencil(node2) === "SequenceFlow";
+      })], childById = p.ToOrdinalDictionary(childNodes, id9, function(node2) {
+        return node2;
+      }, p.Types.Node), levels = p.ToOrdinalDictionary(childNodes, id9, function() {
+        return 0;
+      }, p.Types.Int32);
       let changed3;
       do {
         changed3 = false;
@@ -2450,14 +3196,24 @@ var NativeWorkflowNodeLayoutOverlays = class {
           changed3 = true;
         }
       } while (changed3);
-      const maxLevel = p.MaxInt32(p.DefaultIfEmptyInt32Value(levels.Values, 0), (value) => value), maxRows = p.MaxInt32(p.DefaultIfEmptyInt32Value(mapNativeListSequence(p.GroupByInt32(levels.Values, (value) => value), (group2) => p.CountAll(group2)), 1), (value) => value), bodyWidth = Math.max(340, 80 * 2 + p.AddInt32Unchecked(maxLevel, 1) * nativeWorkflowDefaultNodeWidth + maxLevel * 70);
+      const maxLevel = p.MaxInt32(p.DefaultIfEmptyInt32Value(levels.Values, 0), function(value) {
+        return value;
+      }), maxRows = p.MaxInt32(p.DefaultIfEmptyInt32Value(mapNativeListSequence(p.GroupByInt32(levels.Values, function(value) {
+        return value;
+      }), function(group2) {
+        return p.CountAll(group2);
+      }), 1), function(value) {
+        return value;
+      }), bodyWidth = Math.max(340, 80 * 2 + p.AddInt32Unchecked(maxLevel, 1) * nativeWorkflowDefaultNodeWidth + maxLevel * 70);
       let bodyHeight = Math.max(172, 70 + 2 + maxRows * nativeWorkflowDefaultNodeHeight + p.SubtractInt32Unchecked(maxRows, 1) * 80 + 40);
       const loopY = g.PositionY(loop), bodyX = nativeWorkflowNodeCenterX(loop, p) - bodyWidth / 2, bodyRight = bodyX + bodyWidth, position = new NativeJsonDomObject([], void 0, p.HashContext);
       let bodyY = loopY + 140;
       position.set("x", NativeJsonDomValue.create(bodyX, nativeJsonDomTypes.double, void 0, p.HashContext));
       position.set("y", NativeJsonDomValue.create(bodyY, nativeJsonDomTypes.double, void 0, p.HashContext));
       body.set("position", position);
-      for (const column of p.GroupByInt32(childNodes, (node2) => levels.Get(id9(node2)))) {
+      for (const column of p.GroupByInt32(childNodes, function(node2) {
+        return levels.Get(id9(node2));
+      })) {
         const ordered = [...p.OrderBy(column, id9, "ordinal-string")];
         for (let row = 0; row < ordered.length; row++) {
           const node2 = p.ArrayGet(ordered, row), position2 = new NativeJsonDomObject([], void 0, p.HashContext);
@@ -2472,9 +3228,13 @@ var NativeWorkflowNodeLayoutOverlays = class {
         if (actual < desired) {
           const offset = desired - actual;
           for (const child2 of childNodes)
-            setNativeWorkflowNodeLayoutCoordinate(child2, "y", () => nativeWorkflowNodeTop(child2) + offset);
+            setNativeWorkflowNodeLayoutCoordinate(child2, "y", function() {
+              return nativeWorkflowNodeTop(child2) + offset;
+            });
         }
-        const childrenBottom = p.MaxDouble(childNodes, (node2) => nativeWorkflowNodeBottom(node2, p));
+        const childrenBottom = p.MaxDouble(childNodes, function(node2) {
+          return nativeWorkflowNodeBottom(node2, p);
+        });
         bodyHeight = Math.max(bodyHeight, childrenBottom - bodyY + 40);
       }
       const size = new NativeJsonDomObject([], void 0, p.HashContext);
@@ -2487,14 +3247,22 @@ var NativeWorkflowNodeLayoutOverlays = class {
       }
       const offsetY = bodyY - nativeWorkflowNodeTop(body);
       if (offsetY > 0) {
-        setNativeWorkflowNodeLayoutCoordinate(body, "y", () => bodyY);
+        setNativeWorkflowNodeLayoutCoordinate(body, "y", function() {
+          return bodyY;
+        });
         for (const child2 of childNodes)
-          setNativeWorkflowNodeLayoutCoordinate(child2, "y", () => nativeWorkflowNodeTop(child2) + offsetY);
+          setNativeWorkflowNodeLayoutCoordinate(child2, "y", function() {
+            return nativeWorkflowNodeTop(child2) + offsetY;
+          });
       }
       placedBodies.push(body);
       moveTerminalExits();
       const bodyBottom = bodyY + bodyHeight, placed = [];
-      for (const blocker of p.OrderBy(filterSequence(roots, (node2) => node2 !== loop && node2 !== body && readNativeWorkflowNodeStencil(node2) !== "LoopBody" && overlapsBody(node2)), (node2) => g.PositionY(node2), "double")) {
+      for (const blocker of p.OrderBy(filterSequence(roots, function(node2) {
+        return node2 !== loop && node2 !== body && readNativeWorkflowNodeStencil(node2) !== "LoopBody" && overlapsBody(node2);
+      }), function(node2) {
+        return g.PositionY(node2);
+      }, "double")) {
         let overlapsHorizontally = function(old) {
           const blockerLeft = nativeWorkflowNodeLeft(blocker), blockerRight = blockerLeft + (blocker.get("size")?.get("width")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeWidth(blocker, p)), oldLeft = nativeWorkflowNodeLeft(old), oldRight = oldLeft + (old.get("size")?.get("width")?.getValue(nativeJsonDomTypes.double) ?? nativeWorkflowNodeWidth(old, p));
           return blockerLeft < oldRight + 20 && blockerRight + 20 > oldLeft;
@@ -2508,7 +3276,9 @@ var NativeWorkflowNodeLayoutOverlays = class {
           minimum = Math.max(minimum, nativeWorkflowNodeBottom(old, p) + 20);
         if (blockerTop < minimum) {
           blockerTop = minimum;
-          setNativeWorkflowNodeLayoutCoordinate(blocker, "y", () => blockerTop);
+          setNativeWorkflowNodeLayoutCoordinate(blocker, "y", function() {
+            return blockerTop;
+          });
         }
         placed.push(blocker);
       }
@@ -2521,7 +3291,9 @@ var NativeWorkflowNodeLayoutOverlays = class {
 };
 
 // dist/core/domains/form/native-sublist-table-columns.js
-var record44 = (name, members2) => ({ kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.SublistConfigureTableColumnsTool+" + name, constructorParameters: true, members: members2 });
+var record44 = function(name, members2) {
+  return { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.SublistConfigureTableColumnsTool+" + name, constructorParameters: true, members: members2 };
+};
 var string32 = { kind: "string" };
 var nativeSublistColumnRequestJsonType = record44("ColumnRequest", [{ name: "Field", type: string32 }, { name: "Title", type: string32 }, { name: "Id", type: string32 }, { name: "Children", type: { kind: "json-element", nullable: true } }]);
 var nativeSublistOperationActionRequestJsonType = record44("OperationActionRequest", [{ name: "Label", type: string32 }, { name: "Kind", type: string32 }, { name: "Order", type: { kind: "int32", nullable: true } }]);
@@ -2561,12 +3333,20 @@ var nativeWorkflowNodeStrictValidationContentJsonType = { kind: "object", name: 
 // dist/core/domains/workflow/native-workflow-node-edit-content.js
 var string33 = { kind: "string" };
 var boolean16 = { kind: "boolean" };
-var nativeWorkflowNodeBoundContentJsonType = { kind: "object", name: "System.Object", members: [{ name: "bound", type: boolean16 }, ...["loopAlias", "bodyAlias", "bodyRef"].map((name) => ({ name, type: string33 }))] };
+var nativeWorkflowNodeBoundContentJsonType = { kind: "object", name: "System.Object", members: [{ name: "bound", type: boolean16 }, ...["loopAlias", "bodyAlias", "bodyRef"].map(function(name) {
+  return { name, type: string33 };
+})] };
 
 // dist/core/domains/form/native-sublist-dynamic-child.js
-var record45 = (name, members2) => ({ kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.SublistAddDynamicChildTool+" + name, constructorParameters: true, members: members2 });
-var nativeSublistDynamicContinuationJsonType = record45("ContinuationState", ["ChildId", "Type", "Placement"].map((name) => ({ name, type: { kind: "string" } })));
-var nativeSublistDynamicRequestJsonType = record45("Request", [...["Type", "Label", "Placement", "ColumnField", "ParentId", "ValueMode"].map((name) => ({ name, type: { kind: "string" } })), { name: "FixedValues", type: { kind: "array", collection: "System.Collections.Generic.IReadOnlyList`1", element: { kind: "string" } } }, { name: "FormulaTask", type: { kind: "string" } }, { name: "FormulaDirectSource", type: { kind: "json-element", nullable: true } }]);
+var record45 = function(name, members2) {
+  return { kind: "object", name: "Akmii.AIBuilder.Engine.Tools.BuiltIn.Workflow.SublistAddDynamicChildTool+" + name, constructorParameters: true, members: members2 };
+};
+var nativeSublistDynamicContinuationJsonType = record45("ContinuationState", ["ChildId", "Type", "Placement"].map(function(name) {
+  return { name, type: { kind: "string" } };
+}));
+var nativeSublistDynamicRequestJsonType = record45("Request", [...["Type", "Label", "Placement", "ColumnField", "ParentId", "ValueMode"].map(function(name) {
+  return { name, type: { kind: "string" } };
+}), { name: "FixedValues", type: { kind: "array", collection: "System.Collections.Generic.IReadOnlyList`1", element: { kind: "string" } } }, { name: "FormulaTask", type: { kind: "string" } }, { name: "FormulaDirectSource", type: { kind: "json-element", nullable: true } }]);
 
 // dist/runtime/shared-core.js
 function jsonArray(value, path) {
@@ -2575,7 +3355,9 @@ function jsonArray(value, path) {
 }
 function strings7(value, path) {
   const entries2 = jsonArray(value, path);
-  requireValue(entries2.every((entry) => typeof entry === "string"), "InvalidStringArray", path);
+  requireValue(entries2.every(function(entry) {
+    return typeof entry === "string";
+  }), "InvalidStringArray", path);
   return entries2;
 }
 function flag2(value, path) {
@@ -2586,7 +3368,9 @@ function insertion(value) {
   if (value === void 0)
     return void 0;
   const options = exact(value, [], ["parentControlId", "beforeControlId", "afterControlId"], "insertion");
-  requireValue(Object.values(options).every((id10) => id10 === null || typeof id10 === "string"), "InvalidFormInsertion", "insertion");
+  requireValue(Object.values(options).every(function(id10) {
+    return id10 === null || typeof id10 === "string";
+  }), "InvalidFormInsertion", "insertion");
   return options;
 }
 function executeSharedCoreRequest(value) {
@@ -2621,9 +3405,13 @@ function executeSharedCoreRequest(value) {
         if (options.references !== void 0)
           object(options.references, "input.options.references");
         if (options.referenceBaseUris !== void 0)
-          requireValue(Object.values(object(options.referenceBaseUris, "input.options.referenceBaseUris")).every((uri2) => typeof uri2 === "string"), "InvalidJsonSchemaOptions", "referenceBaseUris");
+          requireValue(Object.values(object(options.referenceBaseUris, "input.options.referenceBaseUris")).every(function(uri2) {
+            return typeof uri2 === "string";
+          }), "InvalidJsonSchemaOptions", "referenceBaseUris");
         if (options.ignoredAnnotations !== void 0)
-          requireValue(Array.isArray(options.ignoredAnnotations) && options.ignoredAnnotations.every((name) => typeof name === "string"), "InvalidJsonSchemaOptions", "ignoredAnnotations");
+          requireValue(Array.isArray(options.ignoredAnnotations) && options.ignoredAnnotations.every(function(name) {
+            return typeof name === "string";
+          }), "InvalidJsonSchemaOptions", "ignoredAnnotations");
         const schema3 = input2.schema, candidate2 = input2.value;
         if (output2 === "issues")
           result2 = compileJsonSchema(schema3, options).evaluate(candidate2, input2.baseline);
@@ -2688,7 +3476,9 @@ function executeSharedCoreRequest(value) {
             requireValue(typeof options[key2] === "string", "InvalidString", key2);
         if (options.titleFieldRequired !== void 0)
           requireValue(typeof options.titleFieldRequired === "boolean", "InvalidBoolean", "titleFieldRequired");
-        requireValue(Array.isArray(input2.generatedIds) && input2.generatedIds.every((id11) => typeof id11 === "string"), "InvalidArray", "generatedIds");
+        requireValue(Array.isArray(input2.generatedIds) && input2.generatedIds.every(function(id11) {
+          return typeof id11 === "string";
+        }), "InvalidArray", "generatedIds");
         requireValue(Array.isArray(input2.resources), "InvalidArray", "resources");
         result2 = createListDefaultFields(input2.type, options, input2.generatedIds, input2.resources);
         break;
@@ -2697,7 +3487,9 @@ function executeSharedCoreRequest(value) {
         const input2 = exact(request.input, ["fields", "changes", "resources", "allocations"], ["reservedFields", "createOnly", "dateContext", "lookupSources"], "input");
         for (const key2 of ["fields", "changes", "resources", "allocations", "reservedFields"])
           if (input2[key2] !== void 0)
-            jsonArray(input2[key2], key2).forEach((entry) => object(entry, key2));
+            jsonArray(input2[key2], key2).forEach(function(entry) {
+              return object(entry, key2);
+            });
         flag2(input2.createOnly, "createOnly");
         const dateContext = input2.dateContext === void 0 ? {} : exact(input2.dateContext, [], ["currentTime", "timeZone"], "dateContext");
         if (input2.lookupSources !== void 0)
@@ -2726,17 +3518,21 @@ function executeSharedCoreRequest(value) {
       case "list.insertFormFields": {
         const input2 = exact(request.input, ["definition", "fields", "references", "allocations", "insertedIds"], ["insertion", "workflowForm", "readonlyOverride", "properties"], "input");
         requireValue(input2.readonlyOverride === void 0 || input2.readonlyOverride === null || typeof input2.readonlyOverride === "boolean", "InvalidBoolean", "readonlyOverride");
-        const allocations = jsonArray(input2.allocations, "allocations").map((entry) => {
+        const allocations = jsonArray(input2.allocations, "allocations").map(function(entry) {
           const allocation = exact(entry, ["controlId"], ["uuids"], "allocations");
           requireValue(typeof allocation.controlId === "string", "InvalidString", "controlId");
           return { controlId: allocation.controlId, ...allocation.uuids === void 0 ? {} : { uuids: strings7(allocation.uuids, "uuids") } };
         });
-        result2 = insertDataListFormFields(input2.definition, jsonArray(input2.fields, "fields").map((field3) => object(field3, "fields")), strings7(input2.references, "references"), allocations, strings7(input2.insertedIds, "insertedIds"), insertion(input2.insertion), flag2(input2.workflowForm, "workflowForm"), input2.readonlyOverride, input2.properties);
+        result2 = insertDataListFormFields(input2.definition, jsonArray(input2.fields, "fields").map(function(field3) {
+          return object(field3, "fields");
+        }), strings7(input2.references, "references"), allocations, strings7(input2.insertedIds, "insertedIds"), insertion(input2.insertion), flag2(input2.workflowForm, "workflowForm"), input2.readonlyOverride, input2.properties);
         break;
       }
       case "list.validateForm": {
         const input2 = exact(request.input, ["definition", "fields", "resources"], ["publicForm", "isNew"], "input");
-        result2 = validateDataListFormDefinition(input2.definition, jsonArray(input2.fields, "fields").map((field3) => object(field3, "fields")), jsonArray(input2.resources, "resources"), flag2(input2.publicForm, "publicForm"), flag2(input2.isNew, "isNew"));
+        result2 = validateDataListFormDefinition(input2.definition, jsonArray(input2.fields, "fields").map(function(field3) {
+          return object(field3, "fields");
+        }), jsonArray(input2.resources, "resources"), flag2(input2.publicForm, "publicForm"), flag2(input2.isNew, "isNew"));
         break;
       }
       case "dataReport.prepareGraphDefinition": {
@@ -2767,7 +3563,9 @@ function executeSharedCoreRequest(value) {
         requireValue(typeof binding3.role === "string" && typeof binding3.instructionPath === "string", "InvalidInstructionBinding", "binding");
         requireValue(!Object.hasOwn(binding3, "includeSharedExecutionInstructions") || typeof binding3.includeSharedExecutionInstructions === "boolean", "InvalidInstructionBinding", "includeSharedExecutionInstructions");
         for (const key2 of ["instructionResourcePaths", "preloadedResourcePaths", "toolNames"])
-          requireValue(Array.isArray(binding3[key2]) && binding3[key2].every((value2) => typeof value2 === "string"), "InvalidInstructionBinding", key2);
+          requireValue(Array.isArray(binding3[key2]) && binding3[key2].every(function(value2) {
+            return typeof value2 === "string";
+          }), "InvalidInstructionBinding", key2);
         requireValue(Array.isArray(input2.documents), "InvalidArray", "documents");
         for (const document of input2.documents) {
           const checked = exact(document, ["relativePath", "content"], [], "documents");
