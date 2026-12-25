@@ -2,7 +2,7 @@
 
 Build Yeeflow object definitions with the bundled SDK and operate Yeeflow through MCP.
 
-## Install version 2.0.4
+## Install version 2.0.5
 
 Add this repository as a marketplace and install **yeeflow** from **yeeflow-claude**.
 Connect Yeeflow when Claude prompts you. Disable previous Yeeflow skills to avoid duplicate routing.
