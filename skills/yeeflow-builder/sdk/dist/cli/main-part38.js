@@ -2060,6 +2060,12 @@ var gantt = object3("ListCreateStandardViews.Gantt", [...["Scope", "TaskNameFiel
 }), ...["Sort", "query", "Filter"].map(function(name) {
   return member2(name, emptyArray);
 })]);
+var galleryExt = object3("ListCreateStandardViews.GalleryExt1", [
+  member2("Url", string7),
+  member2("TitleField", object3("ListCreateStandardViews.TitleField", ["DisplayName", "FieldName", "FieldID"].map(function(name) {
+    return member2(name, string7);
+  })))
+]);
 var ext = object3("ListCreateStandardViews.Ext1", [member2("Url", string7)]);
 
 // dist/runtime/native-specialized-control-context.js
