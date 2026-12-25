@@ -172,14 +172,17 @@ async function arrangeNativeWorkflowGraph(graph, current, services, ensureReject
       }, "ordinal-string")], preferred = [...mapNativeListSequence(ordered, preferredY)], positions = [...preferred];
       for (let index = 1; index < positions.length; index++)
         positions[index] = Math.max(p.ArrayGet(positions, index), p.ArrayGet(positions, index - 1) + Math.max(180, nativeWorkflowNodeHeight(p.ArrayGet(ordered, index - 1), p) + 60));
-      const offset = positions.length === 0 ? 0 : p.AverageDouble(positions, function(value) {
+      if (ordered.length === 0)
+        continue;
+      const layerIndex = layer.Key, columnX = layerX.Get(layerIndex);
+      const offset = p.AverageDouble(positions, function(value) {
         return value;
       }) - p.AverageDouble(preferred, function(value) {
         return value;
       });
       for (let index = 0; index < ordered.length; index++) {
         const node = p.ArrayGet(ordered, index), position = new NativeJsonDomObject([], void 0, p.HashContext);
-        position.set("x", NativeJsonDomValue.create(layerX.Get(layer.Key), nativeJsonDomTypes.double, void 0, p.HashContext));
+        position.set("x", NativeJsonDomValue.create(columnX, nativeJsonDomTypes.double, void 0, p.HashContext));
         position.set("y", NativeJsonDomValue.create(p.ArrayGet(positions, index) - offset, nativeJsonDomTypes.double, void 0, p.HashContext));
         node.set("position", position);
       }
@@ -250,7 +253,7 @@ async function arrangeNativeWorkflowGraph(graph, current, services, ensureReject
     gateways.AlignCrossRowGatewayMainPaths(layoutFlows, feedback, byId, level, slots, retry2);
     gateways.ApplyStructuredGatewayMergeAnchors(merges, layoutFlows, feedback, byId, level, slots, retry2);
     overlays.MoveSignalBranchesToFirstRows(nodes, flows, current);
-    for (let pass = 0; pass < 2; pass++) {
+    for (let compactionRound = 0; compactionRound < 2; compactionRound++) {
       wrapping.CompactWrappedRows(wrappedNodes, level, slots, 180);
       gateways.ApplyStructuredGatewayLaneAnchors(regions, layoutFlows, feedback, byId, level, slots, retry2, 180, current);
       gateways.ApplyStructuredGatewayMergeAnchors(merges, layoutFlows, feedback, byId, level, slots, retry2);
@@ -283,7 +286,7 @@ async function arrangeNativeWorkflowGraph(graph, current, services, ensureReject
     return region.GatewayId;
   })];
   routeOrdinary();
-  for (let pass = 0; pass < 8; pass++) {
+  for (let clearanceAttempt = 0; clearanceAttempt < 8; clearanceAttempt++) {
     if (!overlays.ResolveTerminalConnectorClearance(nodes, layoutFlows, byId, protectedEnds))
       break;
     routeOrdinary();
